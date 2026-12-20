@@ -56,7 +56,7 @@ function sim(dt){
   const sp=P.pl.sp*(1+Math.min(.6,.008*up('engine')));if(K.ArrowLeft||K.KeyA)P.tx-=sp*dt;if(K.ArrowRight||K.KeyD)P.tx+=sp*dt;if(K.ArrowUp||K.KeyW)P.ty-=sp*dt;if(K.ArrowDown||K.KeyS)P.ty+=sp*dt;
   P.tx=cl2(P.tx,26,W-26);P.ty=cl2(P.ty,50,H-40);const ox=P.x,k=Math.min(1,dt*16);P.x+=(P.tx-P.x)*k;P.y+=(P.ty-P.y)*k;
   P.tilt+=(cl2((P.x-ox)/Math.max(dt,.001)/450,-1,1)-P.tilt)*Math.min(1,dt*10);P.inv-=dt;P.sht+=dt;if(P.sh<P.shm&&P.sht>=Math.max(1.5,3-.02*up('srech')))P.sh=Math.min(P.shm,P.sh+(6+.15*up('srech'))*dt);P.cd-=dt;P.bcd-=dt;
-  if(P.cd<=0&&st=='play'){P.cd=WP[P.w].rate/((1+Math.min(1,.01*up('rate')))*od());fireW(P);tone(520,.04,'triangle',.012,260)}}
+  if(P.cd<=0&&st=='play'){P.cd=WP[P.w].rate/((1+Math.min(1,.01*up('rate')))*od());fireW(P);if(WP[P.w].kind==='pattern'||WP[P.w].kind==='blade')tone(520,.04,'triangle',.012,260)}if(st=='play')weaponTick(dt)}else beam=null;
  upDr(dt);for(const b of pb){if(b.k==2){let t=null,m=1e9;for(const e of en)if(!e.dead&&e.y>0&&e.y<b.y){const q=(e.x-b.x)**2+(e.y-b.y)**2;if(q<m){m=q;t=e}}
    let a=Math.atan2(b.vy,b.vx);if(t){let da=Math.atan2(t.y-b.y,t.x-b.x)-a;da=Math.atan2(Math.sin(da),Math.cos(da));a+=cl2(da,-6*dt,6*dt)}const v=Math.min(650,Math.hypot(b.vx,b.vy)+500*dt);b.vx=Math.cos(a)*v;b.vy=Math.sin(a)*v;
    if(R()<dt*40)fx.push({x:b.x,y:b.y+8,vx:0,vy:30,life:.4,m:.4,r:6,k:1})}
@@ -64,13 +64,13 @@ function sim(dt){
  for(const b of eb){b.x+=b.vx*dt*sl;b.y+=b.vy*dt*sl;if(b.y<-40||b.y>H+40||b.x<-40||b.x>W+40)b.dead=1;
   if(!b.dead&&P.dead<=0&&(b.x-P.x)**2+(b.y-P.y)**2<(5+(b.k?6:4))**2){b.dead=1;hitP(b.d)}}
  for(const e of en){upE(e,dt*sl);if(e.dead)continue;
-  for(const b of pb)if(!b.dead&&Math.abs(b.x-e.x)<e.d.r+6&&Math.abs(b.y-e.y)<e.d.r+6&&(b.x-e.x)**2+(b.y-e.y)**2<(e.d.r+6)**2){if(b.k!=3)b.dead=1;hurt(e,b.d);if(b.k==4)chain(e,b.d);if(b.c&&R()<.5)tx.push({x:b.x,y:b.y-10,s:'CRIT!',c:'#ffd34d',life:.6});fx.push({x:b.x,y:b.y,vx:rr(-60,60),vy:rr(-60,0),life:.25,m:.25,r:2,k:2})}
+  for(const b of pb){const br=e.d.r+(b.r||6);if(!b.dead&&Math.abs(b.x-e.x)<br&&Math.abs(b.y-e.y)<br&&(b.x-e.x)**2+(b.y-e.y)**2<br*br){if(b.k==5){if(b.hit.includes(e))continue;b.hit.push(e);if(--b.p<0)b.dead=1}else if(b.k!=3)b.dead=1;hurt(e,b.d);if(b.k==4)chain(e,b.d);if(b.k==2&&b.bl){boom(b.x,b.y,.55);for(const o of en)if(o!==e&&!o.dead&&(o.x-b.x)**2+(o.y-b.y)**2<b.bl*b.bl)hurt(o,b.d*.5)}if(b.c&&R()<.5)tx.push({x:b.x,y:b.y-10,s:'CRIT!',c:'#ffd34d',life:.6});fx.push({x:b.x,y:b.y,vx:rr(-60,60),vy:rr(-60,0),life:.25,m:.25,r:2,k:2})}}
   if(!e.dead&&!e.d.g&&P.dead<=0&&e.y>0&&(e.x-P.x)**2+(e.y-P.y)**2<(e.d.r*.8+7)**2){if(!e.d.boss)hurt(e,3);hitP(Math.round((e.d.ram||12)*(LEVELS[lvl].dm||1)*DIF[dif].dm))}}
  for(const p of pk){p.t+=dt;if(p.k=='G'&&P.dead<=0){const dx=P.x-p.x,dy=P.y-p.y;if(dx*dx+dy*dy<12100){p.x+=dx*5*dt;p.y+=dy*5*dt}}p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.x<20||p.x>W-20)p.vx*=-1;if(p.y>H+30)p.dead=1;
   if(!p.dead&&P.dead<=0&&(p.x-P.x)**2+(p.y-P.y)**2<32**2){p.dead=1;tone(660,.12,'triangle',.05,1320);let m;
    if(p.k=='G'){SAVE.gold+=p.v}else if(p.k=='C'){SAVE.gold+=50;m='+50 Gold'}else if(p.k=='B'){P.bombs=Math.min(5,P.bombs+1);m='BOMBE +1'}else{P.score+=1000;m='+1000'}
    if(m)tx.push({x:p.x,y:p.y,s:m,life:1})}}
- for(const f of fx){f.life-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.k==3)f.r+=700*dt}
+ weaponsUpdate(dt);for(const f of fx){f.life-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.k==3)f.r+=700*dt}
  for(const t of tx){t.life-=dt;t.y-=40*dt}
  pb=pb.filter(b=>!b.dead);eb=eb.filter(b=>!b.dead);en=en.filter(e=>!e.dead);pk=pk.filter(p=>!p.dead);fx=fx.filter(f=>f.life>0);tx=tx.filter(t=>t.life>0)}
 function bg(dt){seaY+=70*dt;foamY+=100*dt;

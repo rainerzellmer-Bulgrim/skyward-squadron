@@ -18,7 +18,7 @@ Die fertige Datei ist `docs/index.html`, einfach im Browser öffnen. Über GitHu
 ## Inhalte
 
 - 3 Stages mit je 3 Schwierigkeitsgraden, Bosse, Zwischensequenzen
-- 5 Flugzeuge mit eigener Hauptwaffe (Vulkan, Streuung, Raketen, Laser, Kettenblitz)
+- 5 Flugzeuge als gerenderte 3D-Modelle, jedes mit eigener Waffe (Vulkan, Windklinge, Schwarmraketen, Ionenstrahl, Kettenblitz), siehe `design/flugzeuge-und-waffen.md`
 - RPG-Kampfwerte: Panzerung (HP), aufladbares Schild, Rüstung, Crit
 - Zwei Währungen: Gold (jeder Gegner) für Werte-Upgrades ohne Obergrenze, Kristalle (Minibosse, Bosse) für Flugzeuge, Waffenausbau, Drohnenplätze und Ultima-Waffen
 - 4 Drohnen, 15 Ultima-Waffen (3 eigene pro Flugzeug)
@@ -49,6 +49,7 @@ Die Module in `src/` werden in Dateinamen-Reihenfolge verkettet und teilen sich 
 | `06-cutscenes.js` | Zwischensequenzen und Porträts |
 | `07-missions.js` | Missionswahl und Schwierigkeitsgrade |
 | `08-hangar.js` | Hangar, Drohnen, Ultima-Waffen |
+| `08-weapons.js` | Verhalten und Grafik der Waffen (Windklinge, Schwarmraketen, Ionenstrahl, Kettenblitz) |
 | `09-logic.js` | Spiellogik, Kampf, Kollisionen |
 | `10-render.js` | Zeichnen, HUD, Spielschleife |
 | `index.template.html` | HTML-Gerüst und Styles |

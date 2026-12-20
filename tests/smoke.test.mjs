@@ -28,7 +28,7 @@ function boot(save) {
     get st(){return st}, get P(){return P}, get en(){return en}, get pb(){return pb}, get SAVE(){return SAVE},
     get lvl(){return lvl}, set sel(v){sel=v}, set hv(v){hv=v}, set hs(v){hs=v}, set bmi(v){bmi=v}, set dif(v){dif=v},
     WP, PL, ULT, ULC, SC, LEVELS, fireW, startMission, action, shopTap, shopGo, openShop, openSelect, bomb, curU,
-    sim, bg, render, spawn, lvUnl, up, Plane3D: globalThis.Plane3D, F3,
+    sim, bg, render, spawn, lvUnl, up, Plane3D: globalThis.Plane3D, F3, weaponTick, get bolts(){return bolts}, get beam(){return beam},
     talkAll(){let n=0;while(st==='talk'&&n++<400){tc+=999;render();if(st==='talk')adv()}},
   };`;
   const fn = new Function(...Object.keys(env), bundleJs() + '\n' + api);
@@ -54,7 +54,8 @@ test('Waffen feuern auf jeder Ausbaustufe die erwartete Schusszahl', () => {
     g.SAVE.upg.hornet = { main: u }; g.P.w = i; g.pb.length = 0; g.fireW(g.P); return g.pb.length;
   }));
   assert.deepEqual(counts[0], [1, 2, 3, 4, 5, 6]);
-  assert.deepEqual(counts[1], [3, 3, 5, 7, 9, 11]);
+  assert.deepEqual(counts[1], [3, 3, 5, 5, 7, 9], 'Windklinge: Klingen je Stufe');
+  assert.ok(g.pb.every(b => b.k === 5 && b.p >= 1), 'Klingen schneiden durch mindestens einen Gegner');
 });
 
 test('Stages werden der Reihe nach freigeschaltet, Schwierigkeitsgrade auch', () => {
@@ -115,5 +116,39 @@ test('3D-Renderer liefert ein Hornet-Bild mit Ankerpunkten', () => {
   assert.ok(opaque > 200, 'Flugzeug ist sichtbar');
   assert.equal(r.anchors.guns.length, 6);
   assert.equal(r.anchors.exh.length, 10);
-  assert.equal(g.F3.hornet.size, 0, 'ohne Browser wird nichts im Hintergrund gerendert');
+  assert.ok(!g.F3.hornet || g.F3.hornet.size === 0, 'ohne Browser wird nichts im Hintergrund gerendert');
+  for (const id of Object.keys(g.Plane3D.SPECS)) { const m = g.Plane3D.build(id); const q = g.Plane3D.render(m, { w: 40, h: 40, scale: 3, ss: 1, roll: 0, shadowRes: 64 }); assert.ok(q.data.some((v, i) => i % 4 === 3 && v === 255), id + ' wird gerendert'); }
+});
+
+/* Gegner direkt über dem Spieler, Waffe w auf Stufe lv; liefert verlorene Lebenspunkte */
+function trial(w, lv, secs = 1.5, n = 1) {
+  const g = boot({ v: 1, own: { hornet: 1 }, upg: { hornet: { main: lv } }, intro: 1 });
+  g.startMission(0, 0); g.talkAll();
+  g.en.length = 0; g.P.w = w; g.P.inv = 99;
+  for (let i = 0; i < n; i++) g.spawn('bomber', g.P.x + (i - (n - 1) / 2) * 30, { y: g.P.y - 220 });
+  g.en.forEach(e => { e.y = g.P.y - 220; e.hp = e.mhp = 999; e.d = { ...e.d, ai: 'none', fire: null }; });
+  for (let k = 0; k < 60 * secs; k++) { g.P.inv = 99; g.sim(1 / 60); }
+  return { g, lost: g.en.reduce((a, e) => a + 999 - e.hp, 0) };
+}
+test('Ionenstrahl trifft den ersten Gegner und heizt auf', () => {
+  const a = trial(3, 0, .6).lost, b = trial(3, 0, 1.8).lost;
+  assert.ok(a > 4, 'Strahl macht Schaden: ' + a);
+  assert.ok(b / 1.8 > a / .6, 'längeres Halten macht mehr Schaden pro Sekunde (Fokus)');
+});
+test('Kettenblitz trifft sofort und springt auf weitere Gegner', () => {
+  const r = trial(4, 2, 1.2, 3);
+  assert.ok(r.lost > 20, 'Blitze machen Schaden: ' + r.lost);
+  assert.ok(r.g.en.filter(e => e.hp < 999).length >= 2, 'mehrere Gegner getroffen');
+});
+test('Schwarmraketen treffen mit Flächenschaden', () => {
+  const r = trial(2, 2, 2.5, 3);
+  assert.ok(r.g.en.filter(e => e.hp < 999).length >= 2, 'Explosion trifft Nachbarn');
+});
+test('Windklinge schneidet durch hintereinander stehende Gegner', () => {
+  const g = boot({ v: 1, own: { hornet: 1 }, upg: { hornet: { main: 0 } }, intro: 1 });
+  g.startMission(0, 0); g.talkAll(); g.en.length = 0; g.P.w = 1; g.P.inv = 99;
+  for (const dy of [160, 240]) g.spawn('bomber', g.P.x, {});
+  g.en.forEach((e, i) => { e.y = g.P.y - (i ? 240 : 160); e.hp = e.mhp = 999; e.d = { ...e.d, ai: 'none', fire: null }; });
+  for (let k = 0; k < 60; k++) { g.P.inv = 99; g.sim(1 / 60); }
+  assert.ok(g.en.every(e => e.hp < 999), 'beide Gegner getroffen');
 });

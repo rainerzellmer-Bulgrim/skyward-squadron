@@ -4,17 +4,25 @@ const sh=(x,y,vx,vy,d,k,c)=>pb.push({x,y,vx,vy,d,k,c});
 const row=(xs,v,d,k)=>xs.map(x=>[x,-26,0,-v,d,k]);
 const fan=(n,st,v,d,k)=>Array.from({length:n},(_,i)=>{const a=(i-(n-1)/2)*st;return[0,-22,Math.sin(a)*v,-Math.cos(a)*v,d,k]});
 const rk=n=>[[0,-26,0,-900,1,0],...Array.from({length:n},(_,i)=>{const s=i%2?1:-1;return[s*(10+(i>>1)*8),-8,s*(80+(i>>1)*60),-300,3,2]})];
+/* Waffen als Daten. kind bestimmt das Verhalten (08-weapons.js), lv die 6 Kristall-Ausbaustufen */
 const WP=[
- {id:'vulcan',n:'VULKAN',rate:.1,lv:[row([0],900,1,0),row([-7,7],900,1,0),row([-12,0,12],900,1,0),row([-16,-5,5,16],900,1,0)]},
- {id:'spread',n:'STREUUNG',rate:.15,lv:[fan(3,.12,800,1,1),fan(3,.2,800,1,1),fan(5,.15,800,1,1),fan(7,.13,800,1,1)]},
- {id:'rocket',n:'RAKETEN',rate:.2,lv:[rk(2),rk(2),rk(4),rk(4)]},
- {id:'laser',n:'LASER',rate:.05,lv:[row([0],1100,.6,3),row([-6,6],1100,.6,3),row([-10,0,10],1100,.6,3),row([-14,-5,5,14],1100,.6,3)]}];
-WP[0].lv.push(row([-18,-9,0,9,18],900,1,0),row([-20,-12,-4,4,12,20],900,1,0));WP[1].lv.push(fan(9,.12,800,1,1),fan(11,.11,800,1,1));WP[2].lv.push(rk(6),rk(6));WP[3].lv.push(row([-18,-9,0,9,18],1100,.6,3),row([-20,-12,-4,4,12,20],1100,.6,3));
-function fireW(p){const w=WP[p.w],m=dmgM(),cc=critP(),cm=critM();for(const[dx,dy,vx,vy,d,k]of w.lv[Math.min(w.lv.length,1+up('main'))-1]){const c=R()<cc;sh(p.x+dx,p.y+dy,vx,vy,d*m*(c?cm:1),k,c)}}
-const PL=[{id:'hornet',n:'HORNET',sp:330,bombs:3,hp:100,sh:30,ar:0,w:0,s:'hornet',d:'Ausgewogen',cost:0},{id:'falcon',n:'FALCON',sp:420,bombs:2,hp:80,sh:25,ar:0,w:1,s:'falcon',d:'Schnell',cost:8},{id:'kestrel',n:'KESTREL',sp:340,bombs:3,hp:100,sh:30,ar:0,w:2,s:'kestrel',d:'Zielsuchend',cost:14},{id:'aegis',n:'AEGIS',sp:300,bombs:3,hp:140,sh:45,ar:10,w:3,s:'aegis',d:'Robust',cost:20},{id:'tempest',n:'TEMPEST',sp:350,bombs:3,hp:90,sh:40,ar:0,w:4,s:'tempest',d:'Kettenblitz',cost:26}];
+ {id:'vulcan',n:'VULKAN',kind:'pattern',rate:.1,lv:[row([0],900,1,0),row([-7,7],900,1,0),row([-12,0,12],900,1,0),row([-16,-5,5,16],900,1,0),row([-18,-9,0,9,18],900,1,0),row([-20,-12,-4,4,12,20],900,1,0)]},
+ // Fächer leuchtender Sichelklingen, die durch Gegner schneiden
+ {id:'blade',n:'WINDKLINGE',kind:'blade',rate:.17,lv:[{n:3,sp:.13,d:1.6},{n:3,sp:.2,d:2},{n:5,sp:.14,d:2},{n:5,sp:.18,d:2.4},{n:7,sp:.13,d:2.4},{n:9,sp:.12,d:2.6}]},
+ // Bordkanone im Takt von rate, dazu zielsuchende Raketensalven mit Flächenschaden
+ {id:'swarm',n:'SCHWARMRAKETEN',kind:'swarm',rate:.12,salvo:.6,lv:[{m:2,d:4},{m:2,d:5},{m:4,d:5},{m:4,d:6},{m:6,d:6},{m:8,d:6.5}]},
+ // Dauerstrahl bis zum ersten Gegner, heizt auf demselben Ziel auf (Schaden pro Sekunde)
+ {id:'ion',n:'IONENSTRAHL',kind:'beam',rate:.05,lv:[{w:6,dps:14},{w:8,dps:22},{w:10,dps:30},{w:12,dps:40},{w:14,dps:52,side:1},{w:16,dps:64,side:1}]},
+ // sofort treffende Blitze auf die nächsten Ziele, springen weiter (siehe chain)
+ {id:'chain',n:'KETTENBLITZ',kind:'chain',rate:.22,lv:[{t:1,d:3.5},{t:1,d:5},{t:2,d:5},{t:2,d:6.5},{t:3,d:7},{t:4,d:7.5}]}];
+const PL=[{id:'hornet',n:'HORNET',sp:330,bombs:3,hp:100,sh:30,ar:0,w:0,s:'hornet',d:'Ausgewogen',cost:0},{id:'falcon',n:'FALCON',sp:420,bombs:2,hp:80,sh:25,ar:0,w:1,s:'falcon',d:'Schnell',cost:8},{id:'kestrel',n:'KESTREL',sp:340,bombs:3,hp:100,sh:30,ar:0,w:2,s:'kestrel',d:'Zielsuchend',cost:14},{id:'aegis',n:'AEGIS',sp:300,bombs:3,hp:140,sh:45,ar:10,w:3,s:'aegis',d:'Robust',cost:20},{id:'tempest',n:'TEMPEST',sp:350,bombs:3,hp:90,sh:40,ar:0,w:4,s:'tempest',d:'Experimentell',cost:26}];
 /* Gold-Upgrades (Zahlenwerte, max Stufe 10), Kristall-Ausbaustufen der Waffe, Drohnen */
-const STATS={dmg:{n:'Schaden pro Schuss',b:100},crit:{n:'Crit-Chance',b:140},critm:{n:'Crit-Multiplikator',b:160},rate:{n:'Feuerrate',b:120},engine:{n:'Triebwerk',b:80},hull:{n:'Panzerung (HP)',b:100},armor:{n:'Rüstung (Schadensminderung)',b:150},shield:{n:'Schild (Kapazität)',b:100},srech:{n:'Schild-Aufladung',b:130},ult:{n:'Ultima-Stärke',b:120},loot:{n:'Beutegier (Gold)',b:200}},WSTATS={chain:{n:'Blitz-Sprünge',b:150},chainp:{n:'Sprung-Wahrscheinlichkeit',b:150},chainr:{n:'Sprung-Reichweite',b:120}};
-const STAGEC=[2,3,5,8,12],SC=(k,l)=>Math.round((STATS[k]||WSTATS[k]).b*1.1**l);
+const STATS={dmg:{n:'Schaden pro Schuss',b:100},crit:{n:'Crit-Chance',b:140},critm:{n:'Crit-Multiplikator',b:160},rate:{n:'Feuerrate',b:120},engine:{n:'Triebwerk',b:80},hull:{n:'Panzerung (HP)',b:100},armor:{n:'Rüstung (Schadensminderung)',b:150},shield:{n:'Schild (Kapazität)',b:100},srech:{n:'Schild-Aufladung',b:130},ult:{n:'Ultima-Stärke',b:120},loot:{n:'Beutegier (Gold)',b:200}};
+/* Gold-Werte der einzelnen Waffen (zusätzlich zu STATS) */
+const WST={blade:{pierce:{n:'Durchschlag',b:150},bsize:{n:'Klingenbreite',b:130}},swarm:{blast:{n:'Sprengradius',b:140},reload:{n:'Salven-Takt',b:150}},
+ ion:{focus:{n:'Fokus (Aufheizen)',b:150},width:{n:'Strahlbreite',b:130}},chain:{chain:{n:'Blitz-Sprünge',b:150},chainp:{n:'Sprung-Wahrscheinlichkeit',b:150},chainr:{n:'Sprung-Reichweite',b:120}}};
+const WSTALL=Object.assign({},...Object.values(WST));
+const STAGEC=[2,3,5,8,12],SC=(k,l)=>Math.round((STATS[k]||WSTALL[k]).b*1.1**l);
 const DRN={shot:{n:'SPATZ',d:'Feuert Dauerschüsse',cost:5,b:80},homing:{n:'WESPE',d:'Zielsuchende Raketen',cost:7,b:100},guard:{n:'WÄCHTER',d:'Fängt gegnerische Schüsse ab',cost:6,b:90},medic:{n:'MEDIC',d:'Heilt dich regelmäßig',cost:8,b:110}};
 const EN={
  scout:{bd:0,ram:8,hp:1,sc:100,s:'scout',r:20,vy:170,ai:'sine'},
