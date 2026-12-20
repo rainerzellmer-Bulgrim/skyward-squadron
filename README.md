@@ -1,27 +1,29 @@
-# Skyward Squadron
+# Akanezora – Roter Himmel
 
-Ein vertikaler Top-Down-Flugzeug-Shooter für den Browser, spielbar am Handy (Touch) und am PC (Tastatur).
+Ein Einzelspieler-Flugzeug-Shooter aus der Vogelperspektive über den Luftkrieg im Pazifik 1943 bis 1945, spielbar im Browser am Handy (Touch) und am PC (Tastatur).
 
-**Kapitel 1 – Der Aurora-Kern:** Aurora-Archipel, 1944. Die Obsidian-Armada hat den Kristallkern gestohlen, der alle Staffeln antreibt. Als Käpt’n Mara Voss holst du ihn dir zurück: über das Korallenmeer, die Glutküste und die Sturmfront bis zu Admiral Vex.
+Ren Takigawa, Jagdflieger der japanischen Marine, fliegt 19 Missionen von Guadalcanal bis zur Sagami-Bucht. Die Ereignisse sind historisch, die Hauptfiguren erfunden. Die ganze Geschichte steht im [Story-Dokument](https://claude.ai/artifact/3XvFKqresnvNNBnbhJBQ6h).
 
 ## Spielen
 
-Die fertige Datei ist `docs/index.html`, einfach im Browser öffnen. Über GitHub Pages (Quelle: Branch `main`, Ordner `/docs`) ist das Spiel auch online spielbar.
+Die fertige Datei ist `docs/index.html`, einfach im Browser öffnen. Online über GitHub Pages: https://rainerzellmer-bulgrim.github.io/skyward-squadron/
 
 | Aktion | Touch | Tastatur |
 | --- | --- | --- |
 | Fliegen | Finger ziehen | Pfeile oder WASD |
-| Schießen | automatisch | automatisch |
-| Ultima | Button unten rechts | Leertaste oder B |
+| 7,7-mm-MGs | feuern selbst, sobald ein Ziel vor der Nase liegt | ebenso |
+| 20-mm-Kanonen | Knopf unten rechts gedrückt halten | Leertaste oder B halten |
 | Pause | – | P oder Esc |
 
-## Inhalte
+## Stand
 
-- 3 Stages mit je 3 Schwierigkeitsgraden, Bosse, Zwischensequenzen
-- 5 Flugzeuge als gerenderte 3D-Modelle, jedes mit eigener Waffe (Vulkan, Windklinge, Schwarmraketen, Ionenstrahl, Kettenblitz), siehe `design/flugzeuge-und-waffen.md`
-- RPG-Kampfwerte: Panzerung (HP), aufladbares Schild, Rüstung, Crit
-- Zwei Währungen: Gold (jeder Gegner) für Werte-Upgrades ohne Obergrenze, Kristalle (Minibosse, Bosse) für Flugzeuge, Waffenausbau, Drohnenplätze und Ultima-Waffen
-- 4 Drohnen, 15 Ultima-Waffen (3 eigene pro Flugzeug)
+- Missionen 1 und 2 spielbar (Akt I, April 1943), Missionen 3 bis 19 in Vorbereitung
+- Historische Maschinen als 3D-Datenblätter: A6M2 Zero, D3A2, G4M1, F4F-4 Wildcat, F4U-1 Corsair, P-38G Lightning
+- Bewaffnung der A6M2: 2 × 7,7 mm mit je 680 Schuss, 2 × 20 mm mit je 60 Schuss; keine Panzerung, keine selbstdichtenden Tanks
+- Eskorte mit eigenen Bordschützen, Drehbuch-Ereignisse, Funksprüche im Flug, Briefe, Einsatzkarten, Nachbesprechung mit historischer Notiz
+- Drei Schwierigkeitsgrade, Spielstand im Browser
+
+Die frühere Arcade-Fassung (Upgrades, Drohnen, Ultima-Waffen) liegt im Branch `arcade`.
 
 ## Entwicklung
 
@@ -32,28 +34,24 @@ npm run build   # baut docs/index.html aus src/
 npm test        # Rauchtests ohne Browser
 ```
 
-### Aufbau
-
 Die Module in `src/` werden in Dateinamen-Reihenfolge verkettet und teilen sich einen Gültigkeitsbereich.
 
 | Datei | Inhalt |
 | --- | --- |
 | `00-core.js` | Canvas, Skalierung, Hilfsfunktionen |
-| `01-plane3d.js` | Software-3D-Renderer: Flugzeugmodelle, Lackierung, Licht, Schatten |
-| `01-sprites.js` | prozedural gezeichnete Grafiken |
-| `01-sprites3d.js` | rendert die 3D-Flugzeuge, Gegner und Bosse im Hintergrund (Web Worker) und zeichnet sie mit Propeller und Lichtern |
-| `01-terrain.js` | Gelände: Streifen im Worker rendern, mit dem Meer scrollen, Land und Wasser abfragen |
-| `02-data.js` | Waffen, Flugzeuge, Gegner, Werte, Level, Story |
-| `03-state.js` | Spielzustand, Spielstand (localStorage) |
+| `01-plane3d.js` | Software-3D-Renderer: Flugzeug- und Schiffsmodelle, Anstriche, Hoheitszeichen, Gelände, Wolken |
+| `01-sprites.js` | prozedural gezeichnete Grafiken und Ersatzbilder |
+| `01-sprites3d.js` | rendert Flugzeuge, Schiffe und Gelände im Hintergrund (Web Worker) |
+| `01-terrain.js` | Gelände: Streifen rendern, mit dem Meer scrollen, Land und Wasser abfragen |
+| `02-data.js` | Bordwaffen, Flugzeuge, Gegner, Verbündete, Missionen mit Drehbuch und Texten |
+| `03-state.js` | Spielzustand, Spielstand (localStorage), Missionsende |
 | `04-audio.js` | Soundeffekte (Web Audio) |
-| `05-input.js` | Tastatur und Touch |
-| `06-cutscenes.js` | Zwischensequenzen und Porträts |
-| `07-missions.js` | Missionswahl und Schwierigkeitsgrade |
-| `08-hangar.js` | Hangar, Drohnen, Ultima-Waffen |
-| `08-uicons.js` | Symbole der 15 Ultima-Waffen und der Ultima-Knopf |
-| `08-weapons.js` | Verhalten und Grafik der Waffen (Windklinge, Schwarmraketen, Ionenstrahl, Kettenblitz) |
-| `09-logic.js` | Spiellogik, Kampf, Kollisionen |
-| `10-render.js` | Zeichnen, HUD, Spielschleife |
+| `05-input.js` | Tastatur, Touch, Kanonenknopf |
+| `06-cutscenes.js` | Zwischensequenzen, Porträts, Briefe, Einsatzkarten |
+| `07-missions.js` | Titel, Kampagnenliste, Missionsstart |
+| `08-guns.js` | Bordwaffen mit Feuerdisziplin, Verband und Bordschützen, Drehbuch-Ereignisse, Funk |
+| `09-logic.js` | Spiellogik, Gegnerverhalten, Kollisionen |
+| `10-render.js` | Zeichnen, HUD, Nachbesprechung, Spielschleife |
 | `index.template.html` | HTML-Gerüst und Styles |
 
 Nach jeder Änderung an `src/` den Build laufen lassen und `docs/index.html` mit committen.

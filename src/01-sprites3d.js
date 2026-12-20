@@ -4,16 +4,17 @@
 const ROLLS3 = [0, -10, 10, -20, 20, -30, 30, -40, 40], F3 = {}, Q3 = [], PEND3 = new Set();
 // weitere Bilder: Schlüssel = Spritename (S[...]); fit = Zielgröße in logischen Pixeln, s = logische Pixel je Modelleinheit
 const ARTS = {
-  scout: { id: 'e_scout', fit: 58, yaw: Math.PI }, raider: { id: 'e_raider', fit: 66, yaw: Math.PI }, diver: { id: 'e_diver', fit: 56, yaw: Math.PI },
-  ace: { id: 'e_ace', fit: 54, yaw: Math.PI }, bomber: { id: 'e_bomber', fit: 116, yaw: Math.PI }, gunship: { id: 'e_gunship', fit: 124, yaw: Math.PI },
+  // Flugzeuge im selben Maßstab wie die Spielermaschine (5,95 px je Meter), Nase nach unten; das Spiel dreht sie in Flugrichtung
+  zero: { id: 'a6m2w', s: 5.95, yaw: Math.PI }, val: { id: 'd3a2', s: 5.95, yaw: Math.PI }, betty: { id: 'g4m1', s: 5.95, yaw: Math.PI },
+  f4f: { s: 5.95, yaw: Math.PI }, f4u: { s: 5.95, yaw: Math.PI }, p38: { s: 5.95, yaw: Math.PI },
   boat: { s: 14 }, cruiser: { s: 14 }, bunker: { s: 14 }, flak: { s: 14 },
-  tur_aa: { s: 14 }, tur_mid: { s: 14 }, tur_heavy: { s: 13 }, tur_quad: { s: 12 }, tur_cannon: { s: 12 }, tur_rocket: { s: 12 },
-  battleship: { s: 13, boss: 1 }, carrier: { s: 12, boss: 1 }, catapult: { s: 12 }, fortress: { id: 'e_gunship', s: 22, yaw: Math.PI, boss: 1, later: 1 }, train: { s: 12, boss: 1, later: 1 }, zeppelin: { s: 11, yaw: Math.PI, boss: 1 }, zp_engine: { s: 11, yaw: Math.PI }, tesla: { s: 11 }, zp_hatch: { s: 11, yaw: Math.PI },
+  tur_aa: { s: 14 }, tur_mid: { s: 14 }, tur_heavy: { s: 13, later: 1 },
+  battleship: { s: 13, boss: 1, later: 1 }, carrier: { s: 12, boss: 1, later: 1 }, // für spätere Missionen
 };
 for (const k in ARTS) ARTS[k].id = ARTS[k].id || k;
 let W3 = null, M3 = {};
 const can3 = typeof ImageData !== 'undefined';
-function optArt(key) { const A = ARTS[key], k = DPR; return A.fit ? { fitPx: A.fit * k, yaw: A.yaw || 0, ss: 3, shadowRes: 512 } : { scale: A.s * k, auto: true, yaw: A.yaw || 0, ss: A.boss ? 2 : 3, shadowRes: A.boss ? 1024 : 384 }; }
+function optArt(key) { const A = ARTS[key], k = DPR; return A.fit ? { fitPx: A.fit * k, yaw: A.yaw || 0, ss: 3, shadowRes: 512 } : { scale: A.s * k, auto: true, yaw: A.yaw || 0, ss: A.boss ? 2 : 3, shadowRes: A.boss ? 1024 : 512 }; }
 function doneArt(key, res) {
   PEND3.delete('a:' + key);
   const c = document.createElement('canvas'); c.width = res.w; c.height = res.h; c.k = DPR;
@@ -74,9 +75,8 @@ function pump3() {
 }
 setTimeout(() => { // nach dem Laden aller Module
   if (!can3) return;
-  need3(PL[sel].s, true); PL.forEach(p => need3(p.s, false));
-  for (const k in ARTS) if (!ARTS[k].boss) needArt(k, false);
-  PL.forEach(p => ROLLS3.forEach(r => queue3(p.s, r, false)));
+  need3(PL[0].s, true); // zuerst die Spielermaschine in allen Neigungen, dann die Flugzeuge und Schiffe der ersten Missionen
+  for (const k in ARTS) if (!ARTS[k].boss && !ARTS[k].later) needArt(k, false);
   for (const k in ARTS) if (ARTS[k].boss && !ARTS[k].later) needArt(k, false); // later: Assets für spätere Level erst bei Bedarf
   pump3();
 }, 0);

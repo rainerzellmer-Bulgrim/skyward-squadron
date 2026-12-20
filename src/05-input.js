@@ -1,14 +1,16 @@
-/* ===== INPUT ===== */
+/* ===== EINGABE ===== */
 const K={};
 addEventListener('keydown',e=>{K[e.code]=1;au();if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
- if(st=='title'){}
- if(e.code=='Space'||e.code=='KeyB')bomb();if(e.code=='Space'&&st=='talk')adv();if(e.code=='KeyP'||e.code=='Escape')pause();if(e.code=='Enter')action()});
-addEventListener('keyup',e=>K[e.code]=0);addEventListener('blur',()=>{if(st=='play')st='pause'});
+ if(e.code=='Space'&&st=='talk')adv();else if((e.code=='Space'||e.code=='KeyB')&&P)P.cf=1;
+ if(e.code=='KeyP'||e.code=='Escape')pause();if(e.code=='Enter'){if(st=='over')startMission(lvl,1);else action()}});
+addEventListener('keyup',e=>{K[e.code]=0;if((e.code=='Space'||e.code=='KeyB')&&P)P.cf=0});addEventListener('blur',()=>{if(st=='play')st='pause';if(P)P.cf=0});
 const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
 cv.addEventListener('pointerdown',e=>{au();const[x,y]=pt(e);
- if(st=='title'){if(y>=560&&y<670){if(x<240)startGame();else openShop(()=>{st='title'},0)}}
- else if(st=='talk'){if(x>W-160&&y<60)skipTalk();else adv()}else if(st=='shop')shopTap(x,y);else if(st=='lsel')lselTap(x,y);else if(st=='over'||st=='clear')action();else if(st=='pause')pause();
+ if(st=='title')titleTap(x,y);
+ else if(st=='talk'){if(x>W-160&&y<60)skipTalk();else adv()}else if(st=='camp')campDown(x,y,e.pointerId);else if(st=='debrief')action();else if(st=='over')overTap(x,y);else if(st=='pause')pause();
  else if(st=='play'&&P){drag={id:e.pointerId,sx:x,sy:y,px:P.tx,py:P.ty};cv.setPointerCapture(e.pointerId)}});
-cv.addEventListener('pointermove',e=>{if(drag&&drag.id==e.pointerId){const[x,y]=pt(e);P.tx=drag.px+(x-drag.sx)*1.15;P.ty=drag.py+(y-drag.sy)*1.15}});
-cv.addEventListener('pointerup',()=>drag=null);cv.addEventListener('pointercancel',()=>drag=null);
-document.getElementById('bomb').addEventListener('pointerdown',e=>{e.stopPropagation();au();bomb()});
+cv.addEventListener('pointermove',e=>{const[x,y]=pt(e);if(st=='camp')campMove(x,y,e.pointerId);else if(drag&&drag.id==e.pointerId){P.tx=drag.px+(x-drag.sx)*1.15;P.ty=drag.py+(y-drag.sy)*1.15}});
+cv.addEventListener('pointerup',e=>{if(st=='camp'){const[x,y]=pt(e);campUp(x,y,e.pointerId)}drag=null});cv.addEventListener('pointercancel',()=>{drag=null;cdrag=null});
+/* Kanonenknopf: solange gedrückt, feuern die 20-mm-Kanonen */
+{const b=document.getElementById('bomb'),on=v=>e=>{e.stopPropagation&&e.stopPropagation();au();if(P)P.cf=v};
+ b.addEventListener('pointerdown',on(1));b.addEventListener('pointerup',on(0));b.addEventListener('pointercancel',on(0));b.addEventListener('pointerleave',on(0));b.addEventListener('contextmenu',e=>e.preventDefault&&e.preventDefault())}

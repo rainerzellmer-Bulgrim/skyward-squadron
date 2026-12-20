@@ -270,8 +270,19 @@ function livery(mdl, part, pa, pb, x, y, z) {
       if (T && u > tipU) coat(T.c);
       if (T && T.pin && Math.abs(u - tipU) * span < 0.022 && top) coat(T.pin);
       if (part === WTOP) {
-        const Em = Wp.emblem;
-        if (Em) {
+        const Em = Wp.emblem, IL = Wp.idLE;
+        if (IL && X > IL.u0 * span && X < IL.u1 * span && vy < IL.w) coat(IL.c); // gelber Kennstreifen (japanische Maschinen ab Ende 1942)
+        if (Em && Em.only && Math.sign(x) !== Em.only) { /* Hoheitszeichen nur auf einer Flügelseite */ }
+        else if (Em && (Em.shape === 'hinomaru' || Em.shape === 'star' || Em.shape === 'starbar')) {
+          const k = (Em.r || 0.62) / 0.62, dx = (X - Em.u * G.span) / k, dy = (y - midAt(G, Em.u)) / k, rr = Math.hypot(dx, dy);
+          if (Em.shape === 'hinomaru') { if (rr < 0.62) coat(Em.ring && rr > 0.52 ? Em.ring : Em.disc); }
+          else {
+            const bar = Em.shape === 'starbar' && Math.abs(dy) < 0.2 && Math.abs(dx) < 1.15;
+            if (bar && rr >= 0.5) coat(Math.abs(dy) > 0.15 || Math.abs(dx) > 1.1 ? Em.disc : Em.mark);
+            if (rr < 0.5) { coat(Em.disc); if (inStar(dx, dy, 0.44)) coat(Em.mark); }
+          }
+        }
+        else if (Em) {
           const k = (Em.r || 0.62) / 0.62, ex = Em.u * G.span, dx = (X - ex) / k, dy = (y - midAt(G, Em.u)) / k, rr = Math.hypot(dx, dy);
           if (rr < 0.62) {
             if (rr > 0.51) coat(Em.ring); else if (rr > 0.48) coat(Em.mark); else coat(Em.disc);
@@ -318,6 +329,13 @@ function livery(mdl, part, pa, pb, x, y, z) {
     default: paint([0.5, 0.5, 0.5]);
   }
   return finish(pl);
+}
+/* Punkt in einem fünfzackigen Stern (Spitze zur Flügelvorderkante, +y) */
+function inStar(x, y, R) {
+  let inside = false; const P = [];
+  for (let i = 0; i < 10; i++) { const a = PI / 2 + i * PI / 5, r = i % 2 ? R * 0.382 : R; P.push([Math.cos(a) * r, Math.sin(a) * r]); }
+  for (let i = 0, j = 9; i < 10; j = i++) { const [xi, yi] = P[i], [xj, yj] = P[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside; }
+  return inside;
 }
 function finish(pl) { if (pl > 0) { mulC(1 - 0.5 * pl); M.gloss = mix(M.gloss, 8, pl * 0.6); } return M; }
 
@@ -436,6 +454,92 @@ const SPECS = {
   },
 };
 
+/* ---------- Historische Flugzeuge 1943–1945 (Maße in Metern, Farben dunkel angesetzt, weil der Renderer aufhellt) ---------- */
+const HINO = { shape: 'hinomaru', u: 0.6, r: 0.62, disc: '#7c141b', ring: '#c8c4ba' }, IJN_LE = { u0: 0.06, u1: 0.42, w: 0.2, c: '#a2771f' };
+const STAR = { shape: 'star', u: 0.62, r: 0.6, disc: '#1d2a44', mark: '#c9ccd0', only: -1 }, STARBAR = { ...STAR, shape: 'starbar', r: 0.52 };
+Object.assign(SPECS, {
+  a6m2: { // Mitsubishi A6M2 Typ 0 Modell 21: Spannweite 12,0 m, Länge 9,06 m, Sternmotor Sakae 12, 2× 7,7 mm im Rumpf, 2× 20 mm in den Flügeln
+    fit: 1,
+    fuse: { y0: -5.05, y1: 4.0, n: 2.2, W: [[0, .08], [.08, .16], [.25, .32], [.45, .48], [.62, .56], [.75, .58], [.86, .6], [.94, .6], [1, .55]], H: [[0, .12], [.08, .2], [.25, .36], [.45, .52], [.62, .6], [.75, .62], [.86, .6], [.94, .58], [1, .53]], Z: [[0, .32], [.3, .14], [.5, .03], [.65, 0], [1, 0]] },
+    wing: { span: 6.0, cr: 2.65, ct: 1.25, le0: 1.45, le1: 0.75, u0: 0.82, t0: 0.15, t1: 0.08, z0: -0.38, dih: 6, camber: 0.02 },
+    stab: { span: 2.45, cr: 1.2, ct: 0.7, le0: -3.65, le1: -3.95, u0: 0.7, t0: 0.1, z0: 0.12, dih: 0 },
+    fin: { cr: 1.5, ct: 0.7, le0: -3.35, le1: -4.45, u0: 0.6, t0: 0.1, z0: 0.18, z1: 1.55 },
+    canopy: CAN([[0, .32], [.1, .4], [.3, .43], [.55, .42], [.75, .35], [.9, .22], [1, .04]], [[0, .05], [.1, .36], [.3, .45], [.55, .45], [.75, .38], [.9, .24], [1, .03]], 1.7, -1.55),
+    spinner: { y0: 3.95, y1: 4.6, r: 0.36 }, prop: { R: 1.45, n: 3 }, exh: { y0: 2.9, dy: 0.2, n: 3, z: -0.1 },
+    guns: { u: [0.45], len: 0.35 }, noseGuns: [{ x: -0.16, z: 0.42, y0: 2.6, y1: 3.75 }, { x: 0.16, z: 0.42, y0: 2.6, y1: 3.75 }],
+    pilot: { y: 0.4 }, antenna: { y: -0.6 }, tail: [0, -4.95, 1.45],
+    paint: { fs: [-4.0, -2.9, -1.7, 1.75, 2.5, 3.2], body: { c: '#2a3224', gloss: 30, spec: 0.16 }, nose: { y: 2.55, c: '#141517', pin: '#141517' }, spin: { c: '#5a4c3c', tip: '#5a4c3c' },
+      stripes: [{ y0: -2.45, y1: -2.1, n: 1, cols: ['#b4ae9e'] }], // Rens Maschine: weißes Führungsband am Rumpf (Rottenführer)
+      wing: { gl: 30, sp: 0.1, c: '#2a3224', under: '#7a7a66', emblem: HINO, idLE: IJN_LE } },
+  },
+  d3a2: { // Aichi D3A2 Typ 99 Sturzkampfbomber ("Val"): Spannweite 14,4 m, Länge 10,2 m, elliptische Flügel, zwei Mann Besatzung
+    fit: 1,
+    fuse: { y0: -5.6, y1: 4.4, n: 2.2, W: [[0, .08], [.1, .18], [.3, .36], [.5, .5], [.65, .56], [.8, .6], [.92, .62], [1, .58]], H: [[0, .12], [.1, .22], [.3, .4], [.5, .54], [.65, .6], [.8, .62], [.92, .6], [1, .56]], Z: [[0, .3], [.4, .08], [.6, 0], [1, 0]] },
+    wing: { span: 7.2, cr: 2.8, ct: 1.2, le0: 1.5, le1: 0.35, u0: 0.55, t0: 0.15, t1: 0.09, z0: -0.42, dih: 6, camber: 0.02 },
+    stab: { span: 2.6, cr: 1.3, ct: 0.75, le0: -4.1, le1: -4.4, u0: 0.55, t0: 0.1, z0: 0.15 },
+    fin: { cr: 1.8, ct: 0.75, le0: -3.6, le1: -4.9, u0: 0.55, t0: 0.1, z0: 0.2, z1: 1.7 },
+    canopy: CAN([[0, .3], [.08, .38], [.3, .42], [.6, .42], [.85, .34], [1, .05]], [[0, .05], [.08, .34], [.3, .42], [.6, .42], [.85, .32], [1, .04]], 1.9, -2.3),
+    spinner: { y0: 4.35, y1: 4.95, r: 0.36 }, prop: { R: 1.6, n: 3 }, exh: { y0: 3.3, dy: 0.2, n: 3, z: -0.1 },
+    pilot: { y: 1.0 }, tail: [0, -5.5, 1.6],
+    paint: { fs: [-4.6, -3.4, -2.4, 2.0, 3.0, 3.7], body: { c: '#2c3226', gloss: 30, spec: 0.16 }, nose: { y: 3.2, c: '#141517' }, spin: { c: '#5a4c3c' },
+      stripes: [{ y0: -3.5, y1: -2.6, n: 3, cols: ['#5e1a18', '#2c3226'] }], // zwei rote Rumpfbänder wie bei den Bombern der Jun’yō (I-Gō, April 1943)
+      wing: { gl: 30, sp: 0.1, c: '#2c3226', under: '#7a7a66', emblem: { ...HINO, u: 0.55, r: 0.68 }, idLE: IJN_LE } },
+  },
+  g4m1: { // Mitsubishi G4M1 Typ 1 Landangriffsbomber: Spannweite 25 m, Länge 20 m, zwei Kasei-Sternmotoren, Heckstand mit 20 mm
+    fit: 1,
+    fuse: { y0: -10.0, y1: 9.6, n: 2.1, W: [[0, .2], [.06, .45], [.2, .82], [.4, 1.02], [.6, 1.05], [.8, .95], [.92, .75], [.98, .5], [1, .3]], H: [[0, .24], [.06, .48], [.2, .84], [.4, 1.04], [.6, 1.06], [.8, .96], [.92, .76], [.98, .52], [1, .3]], Z: [[0, .2], [.5, 0], [1, -.05]] },
+    nac: { x: 3.5, y0: -2.2, y1: 3.6, n: 2.1, Z: -0.15, W: [[0, .1], [.2, .5], [.5, .78], [.8, .8], [1, .7]], H: [[0, .1], [.2, .48], [.5, .76], [.8, .78], [1, .68]], spinner: { y0: 3.55, y1: 4.3, r: 0.48 }, prop: { R: 1.65, n: 3 }, exh: { y0: 2.2, dy: 0.25, n: 3, z: 0 } },
+    wing: { span: 12.5, cr: 4.6, ct: 1.6, le0: 2.6, le1: 0.6, u0: 0.85, t0: 0.15, t1: 0.09, z0: -0.2, dih: 5, camber: 0.02 },
+    stab: { span: 4.4, cr: 2.0, ct: 1.0, le0: -7.6, le1: -8.1, u0: 0.65, t0: 0.1, z0: 0.3 },
+    fin: { cr: 2.6, ct: 1.0, le0: -7.0, le1: -9.0, u0: 0.6, t0: 0.1, z0: 0.4, z1: 3.0 },
+    canopy: CAN([[0, .3], [.2, .5], [.5, .55], [.8, .45], [1, .05]], [[0, .05], [.2, .45], [.5, .56], [.8, .44], [1, .04]], 6.3, 4.2),
+    pilot: { y: 5.3 }, tail: [0, -9.9, 1.0],
+    paint: { fs: [-8.0, -5.5, -3.0, 0.0, 3.0, 5.5, 8.0], body: { c: '#2a3224', gloss: 30, spec: 0.16 }, glare: { y0: 7.8, y1: 9.6, w0: 0.6, w1: 0.6, c: '#283038' },
+      nac: { c: '#2a3224', ring: '#141517', pin: '#141517' }, spin: { c: '#5a4c3c' },
+      wing: { gl: 30, sp: 0.1, c: '#2a3224', under: '#6e6e5e', emblem: { ...HINO, u: 0.72, r: 0.95 }, idLE: { u0: 0.32, u1: 0.62, w: 0.3, c: '#a2771f' } } },
+  },
+  f4f: { // Grumman F4F-4 Wildcat: Spannweite 11,6 m, Länge 8,8 m, gedrungener Rumpf, eckige Flügel, 6× 12,7 mm
+    fit: 1,
+    fuse: { y0: -4.6, y1: 4.0, n: 2.0, W: [[0, .08], [.1, .2], [.3, .42], [.5, .6], [.65, .68], [.8, .72], [.92, .72], [1, .66]], H: [[0, .12], [.1, .24], [.3, .46], [.5, .64], [.65, .72], [.8, .74], [.92, .72], [1, .64]], Z: [[0, .3], [.4, .06], [.6, 0], [1, 0]] },
+    wing: { span: 5.8, cr: 2.5, ct: 1.6, le0: 1.3, le1: 0.85, u0: 0.95, t0: 0.15, t1: 0.1, z0: -0.05, dih: 4, camber: 0.02 },
+    stab: { span: 2.1, cr: 1.2, ct: 0.9, le0: -3.25, le1: -3.45, u0: 0.85, t0: 0.1, z0: 0.15 },
+    fin: { cr: 1.5, ct: 0.9, le0: -3.0, le1: -3.9, u0: 0.75, t0: 0.1, z0: 0.2, z1: 1.55 },
+    canopy: CAN([[0, .3], [.12, .4], [.35, .42], [.65, .38], [.88, .22], [1, .04]], [[0, .05], [.12, .38], [.35, .45], [.65, .4], [.88, .22], [1, .03]], 1.0, -0.9),
+    spinner: { y0: 3.95, y1: 4.5, r: 0.4 }, prop: { R: 1.5, n: 3 }, exh: { y0: 2.9, dy: 0.18, n: 2, z: -0.25 },
+    guns: { u: [0.5, 0.56, 0.62], len: 0.3 }, pilot: { y: 0.0 }, tail: [0, -4.5, 1.5],
+    paint: { fs: [-3.6, -2.5, -1.4, 1.6, 2.6, 3.3], body: { c: '#2b3540', gloss: 28, spec: 0.14 }, spin: { c: '#1d2024' },
+      wing: { gl: 28, sp: 0.1, c: '#2b3540', under: '#8a8f94', emblem: STAR } },
+  },
+  f4u: { // Vought F4U-1 Corsair: Spannweite 12,5 m, Länge 10,2 m, Knickflügel, Cockpit weit hinten, 6× 12,7 mm
+    fit: 1,
+    fuse: { y0: -5.4, y1: 4.8, n: 2.1, W: [[0, .08], [.1, .2], [.3, .4], [.5, .56], [.65, .64], [.8, .68], [.92, .7], [1, .66]], H: [[0, .12], [.1, .24], [.3, .44], [.5, .6], [.65, .68], [.8, .72], [.92, .7], [1, .64]], Z: [[0, .3], [.4, .06], [.6, 0], [1, 0]] },
+    wing: { span: 6.25, cr: 2.8, ct: 1.3, le0: 1.9, le1: 1.0, u0: 0.85, t0: 0.15, t1: 0.09, z0: -0.25, dih: 3, camber: 0.02 },
+    stab: { span: 2.3, cr: 1.3, ct: 0.8, le0: -3.9, le1: -4.2, u0: 0.65, t0: 0.1, z0: 0.12 },
+    fin: { cr: 1.7, ct: 0.8, le0: -3.6, le1: -4.7, u0: 0.6, t0: 0.1, z0: 0.2, z1: 1.7 },
+    canopy: CAN([[0, .3], [.12, .38], [.35, .4], [.65, .36], [.88, .2], [1, .04]], [[0, .05], [.12, .36], [.35, .44], [.65, .4], [.88, .22], [1, .03]], -0.4, -2.0),
+    spinner: { y0: 4.75, y1: 5.3, r: 0.38 }, prop: { R: 2.0, n: 3 }, exh: { y0: 3.6, dy: 0.2, n: 3, z: -0.2 },
+    guns: { u: [0.42, 0.48, 0.54], len: 0.3 }, pilot: { y: -1.2 }, tail: [0, -5.3, 1.7],
+    paint: { fs: [-4.4, -3.2, -2.2, 0.5, 2.0, 3.6], body: { c: '#2b3540', gloss: 28, spec: 0.14 }, spin: { c: '#1d2024' },
+      wing: { gl: 28, sp: 0.1, c: '#2b3540', under: '#8a8f94', emblem: STAR } }, // April 1943: Stern noch ohne Balken (Balken ab 28. Juni 1943)
+  },
+  p38: { // Lockheed P-38G Lightning: Spannweite 15,85 m, Länge 11,5 m, zwei Leitwerksträger, Bewaffnung in der Rumpfgondel
+    fit: 1,
+    fuse: { y0: -1.6, y1: 3.4, n: 2.2, W: [[0, .2], [.15, .48], [.4, .58], [.7, .56], [.9, .42], [1, .18]], H: [[0, .22], [.15, .5], [.4, .6], [.7, .58], [.9, .44], [1, .2]], Z: [[0, .1], [1, 0]] },
+    nac: [{ x: 2.45, y0: -7.0, y1: 3.6, n: 2.2, Z: -0.05, W: [[0, .08], [.12, .2], [.45, .32], [.65, .48], [.82, .55], [.95, .52], [1, .46]], H: [[0, .1], [.12, .22], [.45, .34], [.65, .5], [.82, .56], [.95, .52], [1, .46]], spinner: { y0: 3.55, y1: 4.2, r: 0.4 }, prop: { R: 1.75, n: 3 }, exh: { y0: 0.6, dy: 0.2, n: 2, z: 0.25 } }],
+    wing: { span: 7.9, cr: 3.0, ct: 1.0, le0: 1.6, le1: 0.4, u0: 0.9, t0: 0.15, t1: 0.09, z0: -0.1, dih: 2, camber: 0.02 },
+    stab: { span: 2.9, cr: 1.3, ct: 1.2, le0: -5.9, le1: -6.0, u0: 0.97, t0: 0.1, z0: 0.3 },
+    fins: [{ x: 2.45, cr: 1.5, ct: 1.1, le0: -5.6, le1: -6.2, u0: 0.4, t0: 0.11, z0: -0.4, z1: 1.2 }, { x: -2.45, cr: 1.5, ct: 1.1, le0: -5.6, le1: -6.2, u0: 0.4, t0: 0.11, z0: -0.4, z1: 1.2 }],
+    canopy: CAN([[0, .3], [.15, .4], [.4, .42], [.7, .38], [.9, .22], [1, .04]], [[0, .05], [.15, .38], [.4, .45], [.7, .4], [.9, .22], [1, .03]], 1.6, -0.6),
+    noseGuns: [{ x: -0.12, z: 0.15, y0: 3.0, y1: 3.75 }, { x: 0.12, z: 0.15, y0: 3.0, y1: 3.75 }, { x: 0, z: 0.3, y0: 3.0, y1: 3.7 }],
+    pilot: { y: 0.6 }, tail: [0, -1.5, 0.6],
+    paint: { fs: [-1.0, 0.0, 1.0, 2.2, 2.9], body: { c: '#2f2f22', gloss: 28, spec: 0.14 }, nac: { c: '#2f2f22', ring: '#2f2f22', pin: '#1a1a14' }, spin: { c: '#2a2a20' },
+      wing: { gl: 28, sp: 0.1, c: '#2f2f22', under: '#7c7e80', emblem: { ...STAR, u: 0.66, r: 0.66 } } },
+  },
+});
+
+// Zero der Begleitjäger und des Rottenfliegers: ohne Führungsband
+SPECS.a6m2w = { ...SPECS.a6m2, paint: { ...SPECS.a6m2.paint, stripes: [] } };
+
 /* ---------- Gegnerflugzeuge der Obsidian-Armada ---------- */
 const ARMADA = { ring: '#6a1419', mark: '#6a1419', disc: '#141518', shape: 'shard' };
 Object.assign(SPECS, {
@@ -515,9 +619,9 @@ const MT = {
   HULL: 20, STEEL: 21, SUPER: 22, DARK: 23, RED: 24, CANVAS: 25, GLOW: 26, CONCRETE: 27, BAG: 28, COPPER: 29, ARMOR: 30, GLASSW: 31, BRASS: 32, WOOD: 33, FUNNEL: 34, HAZARD: 35, TUBES: 36, FLOOR: 37, WHITE: 38, GUNM: 39, FDECK: 40, RAFT: 41, LENS: 42,
 };
 const MATS = {
-  [MT.HULL]: { c: '#3d434c', metal: 1, gloss: 40, spec: 0.5, pat: 'hull', deck: '#6b553e' },
-  [MT.STEEL]: { c: '#555d68', metal: 1, gloss: 45, spec: 0.55, pat: 'plates' },
-  [MT.SUPER]: { c: '#5f6873', metal: 0, gloss: 45, spec: 0.28, pat: 'plates' },
+  [MT.HULL]: { c: '#283040', metal: 1, gloss: 40, spec: 0.5, pat: 'hull', deck: '#2c323c' }, // US Navy 1943, Anstrich Measure 21: Rumpf Navy Blue, Deck Deck Blue
+  [MT.STEEL]: { c: '#3a4352', metal: 1, gloss: 45, spec: 0.55, pat: 'plates' },
+  [MT.SUPER]: { c: '#313a48', metal: 0, gloss: 45, spec: 0.28, pat: 'plates' },
   [MT.DARK]: { c: '#1e2126', metal: 1, gloss: 40, spec: 0.5 },
   [MT.GUNM]: { c: '#3c424a', metal: 1, gloss: 60, spec: 0.7 },
   [MT.RED]: { c: '#a51f28', metal: 0, gloss: 60, spec: 0.3 },
@@ -530,7 +634,7 @@ const MATS = {
   [MT.GLASSW]: { c: '#1d2a36', metal: 0, gloss: 160, spec: 1.3 },
   [MT.BRASS]: { c: '#c9a24a', metal: 1, gloss: 90, spec: 1.0 },
   [MT.WOOD]: { c: '#8a6b45', metal: 0, gloss: 15, spec: 0.1, pat: 'planks' },
-  [MT.FUNNEL]: { c: '#6c7480', metal: 0, gloss: 40, spec: 0.3, pat: 'funnel' },
+  [MT.FUNNEL]: { c: '#323b48', metal: 0, gloss: 40, spec: 0.3, pat: 'funnel' },
   [MT.HAZARD]: { c: '#e8b830', metal: 0, gloss: 50, spec: 0.3, pat: 'hazard' },
   [MT.TUBES]: { c: '#3a3f47', metal: 1, gloss: 45, spec: 0.5, pat: 'tubes' },
   [MT.FLOOR]: { c: '#4a4538', metal: 0, gloss: 10, spec: 0.05 },
@@ -757,6 +861,9 @@ const TPAL = {
   coast: { sh: [60, 136, 132], sh2: [22, 90, 104], sand: [192, 168, 122], wet: [160, 140, 98], veg: [138, 128, 80], veg2: [94, 102, 58], rock: [126, 92, 68], tree: [66, 80, 42], surf: [212, 218, 214] },
   land: { sh: [56, 84, 80], sh2: [28, 52, 56], sand: [138, 126, 96], wet: [98, 90, 70], veg: [88, 98, 58], veg2: [38, 56, 34], rock: [104, 100, 92], tree: [30, 50, 30], hedge: [46, 62, 38], surf: [150, 158, 150],
     fields: [[100, 108, 62], [118, 114, 70], [92, 100, 56], [132, 120, 80], [108, 92, 60], [84, 96, 54], [122, 122, 86], [96, 84, 56]] },
+  // Dschungel (Bougainville): dichter Regenwald, schlammige Flüsse
+  jungle: { sh: [58, 80, 62], sh2: [34, 56, 44], sand: [112, 98, 70], wet: [84, 76, 56], veg: [52, 76, 40], veg2: [26, 50, 26], rock: [88, 86, 74], tree: [20, 46, 22], hedge: [30, 52, 28], surf: [140, 146, 128],
+    fields: [[56, 80, 42], [48, 72, 38], [62, 84, 46], [44, 66, 34]] },
   storm: { sh: [46, 100, 108], sh2: [20, 62, 76], sand: [140, 136, 120], wet: [108, 104, 92], veg: [64, 88, 58], veg2: [44, 64, 44], rock: [92, 96, 100], tree: [34, 56, 38], surf: [196, 206, 210] },
 };
 function coastX(L, d) { // Küstenlinie links (stückweise linear zwischen Stützpunkten)
@@ -797,7 +904,7 @@ function landH(L, x, d) {
 }
 function inRect(S, x, d) { const c = Math.cos(S.a || 0), s = Math.sin(S.a || 0), lx = (x - S.x) * c + (d - S.d) * s, ld = -(x - S.x) * s + (d - S.d) * c; return [lx, ld, Math.abs(lx) < S.w / 2 && Math.abs(ld) < S.h / 2]; }
 function terrain(L, d1, w, hgt, k) {
-  const P = TPAL[L.type] || TPAL.reef, W = Math.round(w * k), Hh = Math.round(hgt * k), out = new Uint8ClampedArray(W * Hh * 4);
+  const P = TPAL[L.pal || L.type] || TPAL.reef, W = Math.round(w * k), Hh = Math.round(hgt * k), out = new Uint8ClampedArray(W * Hh * 4);
   const G = new Float32Array((W + 2) * (Hh + 2));
   for (let j = 0; j < Hh + 2; j++) for (let i = 0; i < W + 2; i++) G[j * (W + 2) + i] = terrainH(L, (i - 1) / k, d1 - (j - 1) / k);
   const ln = S => S.t === 'road' || S.t === 'rail';

@@ -1,16 +1,37 @@
-/* ===== MISSIONSWAHL & SCHWIERIGKEIT ===== */
-let dif=0,fc=0;const DNAME=['LEICHT','NORMAL','SCHWER'],DIF=[{hp:1,fr:1,bv:1,cr:1,dm:1},{hp:1.35,fr:.8,bv:1.12,cr:1.5,dm:1.3},{hp:1.8,fr:.62,bv:1.25,cr:2.2,dm:1.7}];
-const lvUnl=i=>i==0||(SAVE.prog[i-1]|0)>0;
-function openSelect(){lvl=0;st='lsel';store()}
-/* Endgegner-Bilder eines Levels früh anstellen (große Bilder, die beim Start nicht vorgerendert werden) */
-function prefBoss(i){if(typeof needArt!=='function')return;for(const w of expand(LEVELS[i]))if(EN[w.ty].boss)[EN[w.ty].s,...(EN[w.ty].parts||[]).map(p=>p.s)].forEach(k=>needArt(k,false))}
-function startMission(i,d){if(typeof need3==='function')need3(PL[SAVE.own[PL[sel].id]?sel:0].s,true);terPrefetch(i);prefBoss(i);if(!SAVE.own[PL[sel].id])sel=0;P=newP(PL[sel]);lvl=i;dif=d;store();let l=[];if(i==0&&!SAVE.intro){l=STORY.intro;SAVE.intro=1}l=l.concat(LEVELS[i].pre||[]);if(l.length)cut(l,startLevel);else startLevel()}
-function lselTap(x,y){if(y>=724){if(x<240)openShop(()=>{st='lsel'},0);else st='title';return}
- LEVELS.forEach((L,i)=>{const cy=88+i*126;if(!lvUnl(i)||y<cy+60||y>=cy+108)return;for(let j=0;j<3;j++){const bx=24+j*148;if(x>=bx&&x<bx+136&&j<=(SAVE.prog[i]|0))startMission(i,j)}})}
-function lselR(){g.fillStyle='rgba(7,9,11,.93)';g.fillRect(0,0,W,H);T('MISSION WÄHLEN',240,46,30,'#d6b260','center');T(PL[sel].n+'  ·  ● '+SAVE.gold+'  ·  ◆ '+SAVE.crystals,240,76,17,'#93c4cf','center');
- LEVELS.forEach((L,i)=>{const y=88+i*126,u=lvUnl(i),pg=SAVE.prog[i]|0;g.fillStyle='rgba(255,255,255,.07)';g.strokeStyle=u?'rgba(214,178,96,.5)':'rgba(255,255,255,.15)';g.lineWidth=1.5;g.beginPath();g.roundRect(14,y,452,118,6);g.fill();g.stroke();
-  T('STAGE '+(i+1)+' · '+L.name,28,y+28,19,u?'#fff':'#5f6a73');
-  if(!u){T('Schließe die vorherige Stage ab',28,y+64,14,'#7f8b94');return}
-  T((pg?'Geschafft: '+DNAME[pg-1]:'Neu')+(L.layer?'  ·  '+L.layer:''),28,y+48,12,'#b4bec6');
-  for(let j=0;j<3;j++){const bx=24+j*148,ok=j<=pg,dn=j<pg;btn(bx,y+60,136,46,(dn?'✓ ':'')+DNAME[j],ok,dn?'#9aa07a':0)}});
- btn(20,730,210,48,'HANGAR',1,'#93c4cf');btn(250,730,210,48,'ZURÜCK',1,'#9aa7b0')}
+/* ===== TITEL, KAMPAGNE UND MISSIONSSTART ===== */
+/* Knopf: ok = wählbar, c = Akzentfarbe */
+function btn(x,y,w,h,s,ok=1,c='#b89a5a'){g.fillStyle=ok?'rgba(184,154,90,.1)':'rgba(255,255,255,.03)';g.strokeStyle=ok?c:'rgba(255,255,255,.12)';g.lineWidth=1.5;g.beginPath();g.roundRect(x,y,w,h,5);g.fill();g.stroke();T(s,x+w/2,y+h/2+6,16,ok?'#ece6da':'#5c5a55','center')}
+const playable=i=>!!LEVELS[i].script,unl=i=>i==0||(SAVE.cp[i-1]|0)>0,nextM=()=>{let i=0;while(i<LEVELS.length-1&&(SAVE.cp[i]|0)>0&&playable(i+1))i++;return i};
+/* Kampagnenliste: Akt-Überschriften und Missionszeilen, scrollbar zwischen LY0 und LY1 */
+const LY0=150,LY1=712;let cy=0,cdrag=null;
+function campRows(){const r=[];let y=0;LEVELS.forEach((L,i)=>{if(!i||L.act!==LEVELS[i-1].act){r.push({a:L.act,y});y+=46}r.push({i,y});y+=74});return{r,h:y}}
+const cyMax=()=>Math.max(0,campRows().h-(LY1-LY0)+12);
+function openCamp(){st='camp';RES=null;store();const r=campRows().r.find(q=>q.i===nextM());cy=cl2(r?r.y-150:0,0,cyMax())}
+function campDown(x,y,id){if(y>=LY0&&y<LY1)cdrag={id,y0:y,c0:cy,m:0};else campTap(x,y)}
+function campMove(x,y,id){if(!cdrag||cdrag.id!==id)return;if(Math.abs(y-cdrag.y0)>8)cdrag.m=1;if(cdrag.m)cy=cl2(cdrag.c0-(y-cdrag.y0),0,cyMax())}
+function campUp(x,y,id){if(cdrag&&cdrag.id===id&&!cdrag.m)campTap(x,y);cdrag=null}
+function campTap(x,y){
+ if(y>=88&&y<132){for(let j=0;j<3;j++)if(x>=24+j*148&&x<160+j*148){dif=j;store()}return}
+ if(y>=724){st='title';return}
+ if(y<LY0||y>=LY1)return;for(const q of campRows().r)if(q.i!=null){const ry=LY0+q.y-cy;if(y>=ry&&y<ry+66&&unl(q.i)&&playable(q.i))startMission(q.i)}}
+function campR(){g.fillStyle='rgba(8,8,9,.94)';g.fillRect(0,0,W,H);const q=g.createLinearGradient(0,0,0,220);q.addColorStop(0,'rgba(124,42,32,.38)');q.addColorStop(1,'rgba(124,42,32,0)');g.fillStyle=q;g.fillRect(0,0,W,220);
+ T('KAMPAGNE',240,48,28,'#e8e2d4','center');T('Abschüsse insgesamt: '+(SAVE.kills|0),240,74,13,'#9a9a90','center');
+ for(let j=0;j<3;j++)btn(24+j*148,88,136,40,DNAME[j],1,j===dif?'#d0b070':'rgba(184,154,90,.35)');
+ g.save();g.beginPath();g.rect(0,LY0,W,LY1-LY0);g.clip();
+ for(const r of campRows().r){const y=LY0+r.y-cy;if(y<LY0-80||y>LY1)continue;
+  if(r.a!=null){T(ACTS[r.a],24,y+30,14,'#b89a5a');g.fillStyle='rgba(184,154,90,.3)';g.fillRect(24,y+38,432,1);continue}
+  const i=r.i,L=LEVELS[i],u=unl(i),p=playable(i),dn=SAVE.cp[i]|0,ok=u&&p;
+  g.fillStyle=ok?'rgba(255,255,255,.06)':'rgba(255,255,255,.025)';g.strokeStyle=ok?'rgba(184,154,90,.55)':'rgba(255,255,255,.08)';g.lineWidth=1.2;g.beginPath();g.roundRect(14,y,452,66,5);g.fill();g.stroke();
+  T(String(i+1).padStart(2,'0'),30,y+40,22,ok?'#b89a5a':'#4a4842');T(L.name,78,y+28,17,ok?'#ece6da':'#6a6862');T(L.date+' · '+L.place,78,y+50,13,ok?'#9a9a90':'#55534e');
+  T(!p?'in Vorbereitung':!u?'gesperrt':dn?'✓ '+DNAME[dn-1]:'▸',452,y+40,13,!p?'#55534e':!u?'#6a6862':dn?'#9aa07a':'#d0b070','right')}
+ g.restore();const m=cyMax();if(m>0){const h=(LY1-LY0)*(LY1-LY0)/(LY1-LY0+m);g.fillStyle='rgba(184,154,90,.35)';g.fillRect(470,LY0+(LY1-LY0-h)*cy/m,3,h)}
+ btn(140,730,200,48,'ZURÜCK',1,'#7a7870')}
+/* Titel: Fortsetzen startet die nächste offene Mission, Kampagne öffnet die Liste */
+function titleTap(x,y){if(y>=560&&y<616&&x>=90&&x<390)startMission(nextM());else if(y>=632&&y<688&&x>=90&&x<390)openCamp()}
+/* Gescheitert: neu versuchen oder zurück zur Kampagne */
+function overTap(x,y){if(y>=470&&y<522){if(x<240)startMission(lvl,1);else openCamp()}}
+/* Bilder einer Mission vorziehen: Flugzeuge, Schiffe und Verbündete aus dem Drehbuch */
+function prefM(i){if(typeof needArt!=='function')return;const L=LEVELS[i],ks=new Set();for(const s of L.script||[])if(s.ty){ks.add(EN[s.ty].s);if(EN[s.ty].ts)ks.add(EN[s.ty].ts)}for(const a of L.allies||[])ks.add(AL[a.k].s);for(const d of(L.terrain.defs||[])){ks.add(EN[d[0]].s);ks.add(EN[d[0]].ts)}ks.forEach(k=>k&&ARTS[k]&&needArt(k,true))}
+/* again = direkt nach einem Fehlschlag: nur die Einsatzkarte, keine Vorgeschichte */
+function startMission(i,again){const L=LEVELS[i];if(!playable(i))return;if(typeof need3==='function')need3(L.pl,true);terPrefetch(i);prefM(i);lvl=i;store();
+ let l=again?[CARD()]:(L.pre||[]);if(!again&&i==0&&!SAVE.ci){l=STORY.intro.concat(l);SAVE.ci=1;store()}cut(l,startLevel)}
