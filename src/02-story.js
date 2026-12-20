@@ -141,6 +141,11 @@ otaka: Gut geflogen, Takigawa. Sakaki.
 [koji nah lacht]
 koji: Hast du den Zerstörer brennen sehen? Wie eine Fackel!
 :abend
+{if m1_n1} = 2
+{if m1_n1} [flugfeld dämmerung]
+{if m1_n1} > Spät am Abend steht ein Bomberpilot vor der Baracke, den Arm in einer Schlinge. Leutnant Mori, Bomber drei.
+{if m1_n1} [ren nah ruhig]
+{if m1_n1} > Er sagt nichts. Er verbeugt sich, stellt eine Flasche Sake auf die Stufe und geht.
 = 2-1
 [baracke]
 > Im Radio meldet Tokio zwölf versenkte Schiffe.
@@ -236,6 +241,7 @@ otaka: Sie sind zurückgekommen. Das wird man Ihnen nicht verzeihen.
 koji: Was heißt das, Herr Kapitän?
 [otaka nah kalt schatten]
 otaka: Dass Sie ab morgen auf jeder Startliste stehen. Bis die Rechnung beglichen ist.
+{if m2_n1} otaka: Eine Lightning ist heute nicht nach Hause gekommen. Das ist kein Trost. Aber es ist ein Gruß zurück.
 @scene m3_vor
 `,
 m3_vor:`
@@ -342,6 +348,8 @@ ren: Wir sind quitt, wenn wir beide alt und grau sind. Vorher nicht.
 = 2
 [koji nah lacht dämmerung]
 koji: Das war knapp. Die Corsair saß dir im Nacken wie ein Hund.
+{if m3_n1} koji: Vier Corsairs, bevor sie dich erwischt haben. In Rabaul reden sie schon über dich.
+{if m3_n1} {ruf+1}
 [ren nah ruhig dämmerung]
 ren: Ich schulde dir was.
 = 1

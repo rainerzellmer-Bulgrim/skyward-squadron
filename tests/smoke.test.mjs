@@ -126,9 +126,9 @@ test('Mission 1: Eskorte bis zum Ziel, Bomber stürzen auf die Schiffe, Nachbesp
   const g = boot(); g.dif = 0; g.startMissionId('m1');
   assert.equal(g.al.filter(a => a.k === 'val').length, 6); assert.ok(g.al.some(a => a.wing), 'Kōji fliegt als Rottenflieger mit');
   let dived = 0;
-  for (let k = 0; k < 60 * 150 && g.st === 'play'; k++) { fly(g, 1 / 60 + 1e-9); if (g.al.some(a => a.st === 'dive')) dived = 1; }
+  let strag = 0; for (let k = 0; k < 60 * 180 && g.st === 'play'; k++) { fly(g, 1 / 60 + 1e-9); if (g.al.some(a => a.st === 'dive')) dived = 1; if (g.al.some(a => a.strag)) strag = 1; }
   assert.equal(g.st, 'debrief', 'Mission 1 geschafft (Leicht), Ergebnis: ' + JSON.stringify(g.RES));
-  assert.ok(dived, 'Sturzangriff'); assert.ok(g.RES.allies >= 2 && g.RES.kills > 0, JSON.stringify(g.RES));
+  assert.ok(dived, 'Sturzangriff'); assert.ok(strag, 'angeschossener Bomber auf dem Rückflug'); assert.ok(g.RES.allies >= 2 && g.RES.kills > 0, JSON.stringify(g.RES)); assert.equal(g.RES.obs.length, 1);
   g.render(); g.action(); assert.equal(g.st, 'manga'); assert.equal(g.MG.id, 'm1_nach'); assert.equal(g.SAVE.sto.f.m1, 'win');
 });
 
@@ -162,6 +162,14 @@ test('Mission 3: Motortreffer, Kōji muss überleben', () => {
   fly(g, 70); assert.equal(g.st, 'debrief', 'Leicht zu schaffen: ' + JSON.stringify(g.RES));
   const h = boot(); h.startMissionId('m3'); fly(h, 63); h.allyDown(h.al.find(a => a.who === 'koji')); fly(h, 4);
   assert.equal(h.st, 'over'); assert.equal(h.RES.why, 'Kōji abgeschossen');
+});
+
+test('Nebenziele: Lightning-Abschuss in Mission 2 wird zum Wert der Geschichte, Corsair-Ziel verfällt beim Motortreffer', () => {
+  const g = boot(); g.startMissionId('m2'); fly(g, 18, { aim: false });
+  const e = g.en.find(e => e.ty === 'p38') || (g.spawn('p38', 240), g.en[g.en.length - 1]); e.byP = 1; g.hurt(e, 999);
+  fly(g, 2, { aim: false }); g.endMission(1); assert.equal(g.RES.obs[0].st, 'ok'); g.action(); assert.equal(g.SAVE.sto.f.m2_n1, 1);
+  const h = boot(); h.startMissionId('m3'); h.P.mg = 0; h.P.ca = 0;
+  for (let k = 0; k < 60 * 60; k++) { h.P.inv = 9; h.P.tx = 26; h.P.ty = 790; h.sim(1 / 60); } h.endMission(1); // weit weg vom Geschehen: kein eigener Abschuss assert.equal(h.RES.obs[0].st, 'fail');
 });
 
 test('Abschuss beendet die Mission mit Neustart-Angebot', () => {

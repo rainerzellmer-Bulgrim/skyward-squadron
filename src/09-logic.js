@@ -2,7 +2,7 @@
 /* Gegner erscheinen: Jäger oben (oder unten mit from 's'), Schiffe suchen sich freies Wasser, Ziel eines Jägers: Verbündeter (ta = Index) oder Spieler */
 function spawn(ty,x,o={}){const d=EN[ty];if(d.ship&&!d.boss){const wx=waterX(x,o.y??-100,d.wr||20,-(d.wl||40),d.wu||400);if(wx==null)return;x=wx}
  const hp=Math.round(d.hp*DIF[dif].hp),e={ty,d,x,x0:x,y:d.g?-100:o.from=='s'?H+d.r+20:-d.r-20,hp,mhp:hp,t:0,fc:rr(.3,.9),ph:rr(0,6),hit:0,rot:0,f1:1,f2:2,f3:0,sp:0,dir:x<240?1:-1,ta:Math.PI/2,...o};
- if(d.ai=='ftr'){if(o.ta!=null)e.tg=al[o.ta];else{const c=al.filter(a=>flying(a)&&(!a.wing||!a.inv));if(c.length&&R()<d.tgt)e.tg=c[R()*c.length|0]}
+ if(d.ai=='ftr'){if(o.tg==='strag')e.tg=al.find(a=>a.strag&&flying(a));else if(o.ta!=null)e.tg=al[o.ta];else{const c=al.filter(a=>flying(a)&&(!a.wing||!a.inv));if(c.length&&R()<d.tgt)e.tg=c[R()*c.length|0]}
   const T=tgtOf(e);e.hd=T?Math.atan2(T.y-e.y,T.x-e.x):(o.from=='s'?-Math.PI/2:Math.PI/2);if(o.from=='s')e.hd=cl2(e.hd,-Math.PI*.8,-Math.PI*.2);else e.hd=cl2(e.hd,Math.PI*.2,Math.PI*.8);e.rot=e.hd-Math.PI/2}
  en.push(e);if(d.parts)bossParts(e);if(d.boss){warn=2.5;if(typeof needArt==='function')[d.s,...d.parts.map(p=>p.s)].forEach(k=>needArt(k))}}
 /* Waffenzonen eines großen Ziels als eigene Ziele anlegen (Position relativ zum Ziel, aus den Montagepunkten des Modells) */
@@ -23,7 +23,7 @@ function boom(x,y,n=1){for(let i=0;i<4+n*5;i++){const a=rr(0,TAU),v=rr(20,120)*n
  shk=Math.max(shk,n*3);noise(.25+n*.1,.08+n*.03);tone(120,.2,'sawtooth',.05,40)}
 function hurt(e,d){if(e.dead||e.y<-10)return;if(e.armored){e.hit=.03;return}e.hp-=d;e.hit=.06;tone(300,.04,'square',.012);if(e.hp<=0)kill(e)}
 /* Abschuss: zählt für den Spieler nur, wenn sein Geschoss den letzten Treffer gesetzt hat */
-function kill(e){e.dead=1;if(e.byP&&!e.d.part)P.kills++;boom(e.x,e.y,e.d.boss?2:e.d.r/22);
+function kill(e){e.dead=1;if(e.byP&&!e.d.part){P.kills++;objKill(e)}boom(e.x,e.y,e.d.boss?2:e.d.r/22);
  if(!e.d.g&&!e.d.part)for(let i=0;i<5;i++)fx.push({x:e.x+rr(-6,6),y:e.y+rr(-6,6),vx:rr(-20,20),vy:V*.6,life:rr(1,1.8),m:1.8,r:rr(8,14),k:1});
  if(e.d.part){const b=e.par;b.wrecks.push({ox:e.ox,oy:e.oy,r:e.d.r});if(e.d.eng)b.engLeft--;if(--b.left<=0){b.armored=false;flash=Math.max(flash,.35);shk=10}return}
  if(e.d.boss){eb=[];for(const p of e.parts||[])p.dead=1;for(let i=1;i<=16;i++)ev.push({t:i*.2,f:()=>boom(e.x+rr(-e.d.hx,e.d.hx),e.y+rr(-e.d.hy,e.d.hy),1.6)})}}

@@ -1326,17 +1326,20 @@ function optArt(key) { const A = ARTS[key], k = DPR; return A.fit ? { fitPx: A.f
 function inkify(c) {
   const w = c.width, h = c.height, x = c.getContext('2d'), d = x.getImageData(0, 0, w, h), p = d.data, o = x.createImageData(w, h), q = o.data, z = Math.max(3, Math.round(2.6 * DPR));
   const A = (i, j) => (i < 0 || j < 0 || i >= w || j >= h) ? 0 : p[(j * w + i) * 4 + 3], L = k => p[k] * .3 + p[k + 1] * .59 + p[k + 2] * .11;
+  const hx = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)), ST = typeof MSTYLES !== 'undefined' ? MSTYLES[MST] : null, INKC = ST ? hx(ST.ink) : [21, 19, 17], AKAC = ST ? hx(ST.aka) : [163, 39, 31], PAPC = ST ? hx(ST.paper) : [235, 229, 214], WB = ST && ST.pal ? ST.pal.map(hx) : null;
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
     const k = (j * w + i) * 4; if (p[k + 3] < 110) continue;
     const l = L(k), r = p[k], gg = p[k + 1], b = p[k + 2];
-    let col;
-    if (A(i - 2, j) < 110 || A(i + 2, j) < 110 || A(i, j - 2) < 110 || A(i, j + 2) < 110) col = 0;
-    else if (i + 1 < w && j + 1 < h && Math.abs(l - L(k + 4)) + Math.abs(l - L(k + w * 4)) > 70) col = 0;
+    let col, ed = 0;
+    if (A(i - 2, j) < 110 || A(i + 2, j) < 110 || A(i, j - 2) < 110 || A(i, j + 2) < 110) { col = 0; ed = 1; }
+    else if (i + 1 < w && j + 1 < h && Math.abs(l - L(k + 4)) + Math.abs(l - L(k + w * 4)) > 70) { col = 0; ed = 1; }
     else if (r > 95 && r > gg * 1.7 && r > b * 1.7) col = 2;
     else if (l < 30) col = 0;
     else if (l < 150) { const u = (i + j) % z - z / 2, v = (i - j + 1e4 * z) % z - z / 2, rad = Math.sqrt((150 - l) / 120) * z * .6; col = u * u + v * v < rad * rad ? 0 : 1; }
     else if (l < 195) col = (i + j) % (z + 2) === 0 ? 0 : 1; else col = 1;
-    const C = col === 0 ? [21, 19, 17] : col === 2 ? [163, 39, 31] : [235, 229, 214]; q[k] = C[0]; q[k + 1] = C[1]; q[k + 2] = C[2]; q[k + 3] = 255;
+    let C = col === 0 ? INKC : col === 2 ? AKAC : PAPC;
+    if (WB && col !== 2 && !ed) { C = l < 40 ? INKC : l < 78 ? WB[5] : l < 112 ? WB[4] : l < 150 ? WB[3] : l < 196 ? WB[1] : PAPC; } // Holzschnitt: Tonstufen als Farbflächen
+    const gr = WB && j % 5 === 0 ? .93 : 1; q[k] = C[0] * gr; q[k + 1] = C[1] * gr; q[k + 2] = C[2] * gr; q[k + 3] = 255;
   }
   x.putImageData(o, 0, 0); c.ink = 1; return c;
 }
@@ -1603,7 +1606,11 @@ const LEVELS=[
   ...grp(80,'f4f',4,70,110,.35),...grp(92,'p38',3,90,150,.4),...grp(96,'f4u',2,130,220,.5,{dmin:2}),...grp(104,'f4f',3,100,140,.4),...grp(106,'p38',2,140,200,.3),
   say(112,'funk','Ziel in Sicht. Schiffe vor Lunga Point.'),{t:113,ty:'dd',x:300},{t:115,ty:'dd',x:150},{t:116,ty:'pc',x:390},{t:118,ty:'pc',x:80},
   evt(121,'dive'),say(121,'funk','Bomber stürzen. Haltet ihnen die Wildcats vom Leib!'),...grp(123,'f4f',3,120,120,.5),...grp(127,'f4f',2,70,340,.4,{dmin:1}),
-  evt(134,'home'),say(134,'koji','Bomben sind weg. Nach Hause, Ren.'),evt(141,'end')],
+  evt(134,'home'),say(134,'koji','Bomben sind weg. Nach Hause, Ren.'),
+  evt(138,'straggler'),say(138,'funk','Mori hier, Bomber drei. Motor getroffen, ich falle zurück …'),...grp(142,'p38',2,120,240,.5,{tg:'strag'}),
+  ...grp(148,'f4f',2,90,300,.5,{tg:'strag'}),say(152,'koji','Bleib bei ihm, Ren. Ich decke von oben.'),...grp(155,'p38',2,140,200,.4,{from:'s',tg:'strag'}),...grp(160,'f4f',2,70,340,.4,{tg:'strag',dmin:1}),
+  say(166,'funk','Mori hier. Ich sehe Rabaul. Danke, Jäger.'),evt(170,'end')],
+ objs:[{id:'n1',t:'Bring den angeschossenen Bomber heim',kind:'protect',hidden:1}],
  note:'Am 7. April 1943 griffen 67 Sturzkampfbomber und 110 Zeros die Schiffe vor Guadalcanal und Tulagi an, 76 alliierte Jäger stiegen auf. Versenkt wurden der Zerstörer Aaron Ward, die Korvette Moa und der Tanker Kanawha. Japan verlor 21 Maschinen, die Alliierten sieben. In Tokio meldete man weit größere Erfolge.'},
 {id:'m2',after:'m2_nach',before:'m2_vor',name:'Der Admiral',date:'18. April 1943',place:'Bougainville',act:0,layer:'Land: Dschungel',pl:'a6m2',terrain:TER_M2,noSea:1,
  obj:'Hohe Deckung für die Maschinen des Oberbefehlshabers. Komm zurück.',goal:{t:'survive'},
@@ -1612,23 +1619,25 @@ const LEVELS=[
  script:[say(4,'koji','Dschungel, so weit man sieht. Da unten will keiner runter.'),say(10,'funk','Buin in Sicht. Die Bomber gehen tiefer.'),
   evt(16,'ambush'),say(16,'koji','Lightnings! Von hinten unten!'),
   {t:17,ty:'p38',x:170,o:{from:'s',ta:0}},{t:17.5,ty:'p38',x:230,o:{from:'s',ta:0}},{t:18,ty:'p38',x:290,o:{from:'s',ta:1}},{t:18.5,ty:'p38',x:350,o:{from:'s',ta:1}},
-  ...grp(20,'p38',2,70,340,.6),evt(22,'doom',{a:0}),say(23,'koji','Die Maschine des Admirals brennt!'),evt(30,'crash',{a:0}),evt(31,'doom',{a:1}),
+  evt(17,'obj',{id:'n1'}),...grp(20,'p38',2,70,340,.6),evt(22,'doom',{a:0}),say(23,'koji','Die Maschine des Admirals brennt!'),evt(30,'crash',{a:0}),evt(31,'doom',{a:1}),
   ...grp(33,'p38',2,130,220,.5,{from:'s'}),evt(39,'ditch',{a:1}),say(40,'funk','Die zweite Maschine geht aufs Wasser. Vor der Küste.'),
   say(47,'koji','Ren! Sie kommen zurück. Bleib bei mir!'),...grp(49,'p38',2,90,300,.4),...grp(58,'p38',3,80,160,.5),...grp(66,'p38',2,140,200,.4,{from:'s'}),
   ...grp(76,'p38',3,90,150,.4),...grp(84,'p38',2,60,360,.5,{dmin:1}),...grp(92,'p38',2,120,240,.3),...grp(96,'p38',2,100,280,.4,{from:'s',dmin:2}),...grp(102,'p38',3,80,160,.5),
   say(111,'koji','Sie drehen ab. Sie haben, was sie wollten.'),evt(118,'end')],
+ objs:[{id:'n1',t:'Schieß eine Lightning ab',kind:'kills',ty:'p38',n:1,hidden:1}],
  note:'Am 18. April 1943 fingen 16 amerikanische P-38 die beiden G4M über Bougainville ab. Die Amerikaner hatten den Funkspruch mit dem Flugplan entschlüsselt. Admiral Yamamoto starb im Dschungel bei Buin, Vizeadmiral Ugaki überlebte die Notwasserung der zweiten Maschine. Die Amerikaner verloren eine P-38. Von den sechs Begleitpiloten überlebte nur einer den Krieg.'},
 {id:'m3',after:'m3_nach',before:'m3_vor',name:'Die Rechnung',date:'12. Juni 1943',place:'Russell-Inseln',act:0,layer:'Meer mit Inseln',pl:'a6m2',terrain:TER_M3,
  obj:'Jagdvorstoß über den Russell-Inseln. Bring Kōji nach Hause.',goal:{t:'protect',who:'koji'},
  allies:[{k:'zero',wing:1,inv:1,who:'koji'},{k:'zero',x:90,y:430,inv:1},{k:'zero',x:150,y:470,inv:1},{k:'zero',x:330,y:470,inv:1},{k:'zero',x:390,y:430,inv:1}],
  script:[say(3,'koji','Russell-Inseln voraus. Sie wissen längst, dass wir kommen.'),...grp(9,'f4u',2,150,180,.5),...grp(14,'f4f',3,90,150,.4),
   say(20,'koji','Corsairs! Die sind schneller als wir. Nicht geradeaus fliegen!'),...grp(22,'p38',2,120,240,.3),...grp(28,'f4u',3,80,160,.4),...grp(36,'f4f',2,100,280,.4),...grp(38,'f4u',2,160,160,.5,{dmin:1}),
-  ...grp(45,'p38',3,90,150,.4),...grp(52,'f4u',2,120,240,.4),evt(58,'engine'),say(58,'ren','Öldruck fällt … Der Motor zieht eine Fahne.'),
+  ...grp(45,'p38',3,90,150,.4),...grp(52,'f4u',2,120,240,.4),evt(58,'objend',{id:'n1'}),evt(58,'engine'),say(58,'ren','Öldruck fällt … Der Motor zieht eine Fahne.'),
   say(61,'koji','Ich hab dich, Ren. Bleib hinter mir!'),evt(61,'expose',{who:'koji'}),
   {t:64,ty:'f4u',x:140,o:{ta:0}},{t:64.5,ty:'f4u',x:340,o:{ta:0}},...grp(72,'f4u',2,120,240,.5,{from:'s'}),...grp(80,'f4f',3,100,140,.4),
   {t:88,ty:'f4u',x:200,o:{ta:0}},{t:88.4,ty:'f4u',x:280,o:{ta:0}},...grp(89,'f4u',1,90,0,0,{dmin:1}),...grp(96,'p38',2,140,200,.4,{from:'s'}),
   {t:104,ty:'f4u',x:160,o:{ta:0}},{t:104.5,ty:'f4u',x:320,o:{ta:0}},...grp(106,'f4u',2,60,360,.4,{dmin:2}),
   say(112,'koji','Sie lassen ab. Halt durch, Ren. Noch eine Stunde bis Buin.'),evt(118,'end')],
+ objs:[{id:'n1',t:'Vier Corsairs vor dem Motortreffer',kind:'kills',ty:'f4u',n:4}],
  note:'Am 12. Juni 1943 fingen rund neunzig alliierte Jäger einen japanischen Jagdvorstoß nordwestlich und östlich der Russell-Inseln ab. 25 japanische Maschinen gingen verloren, die Alliierten verloren fünf amerikanische und eine neuseeländische. Schon am 7. Juni hatte ein ähnlicher Vorstoß über den Inseln schwere Verluste gebracht.'},
 ...[['Die Stadt unter dem Vulkan','2. November 1943','Rabaul',0,'Land: Hafen und Vulkan'],['Hagel','17. Februar 1944','Truk',0,'Meer: Atoll'],
  ['Kirschblüten','April 1944','Kantō-Ebene',1,'Land'],['Über den Wolken','19. Juni 1944','Philippinensee',1,'Über den Wolken'],['Göttlicher Wind','25. Oktober 1944','Golf von Leyte',1,'Meer'],['Die Liste','Dezember 1944','vor Luzon',1,'Meer'],
@@ -1778,6 +1787,11 @@ otaka: Gut geflogen, Takigawa. Sakaki.
 [koji nah lacht]
 koji: Hast du den Zerstörer brennen sehen? Wie eine Fackel!
 :abend
+{if m1_n1} = 2
+{if m1_n1} [flugfeld dämmerung]
+{if m1_n1} > Spät am Abend steht ein Bomberpilot vor der Baracke, den Arm in einer Schlinge. Leutnant Mori, Bomber drei.
+{if m1_n1} [ren nah ruhig]
+{if m1_n1} > Er sagt nichts. Er verbeugt sich, stellt eine Flasche Sake auf die Stufe und geht.
 = 2-1
 [baracke]
 > Im Radio meldet Tokio zwölf versenkte Schiffe.
@@ -1873,6 +1887,7 @@ otaka: Sie sind zurückgekommen. Das wird man Ihnen nicht verzeihen.
 koji: Was heißt das, Herr Kapitän?
 [otaka nah kalt schatten]
 otaka: Dass Sie ab morgen auf jeder Startliste stehen. Bis die Rechnung beglichen ist.
+{if m2_n1} otaka: Eine Lightning ist heute nicht nach Hause gekommen. Das ist kein Trost. Aber es ist ein Gruß zurück.
 @scene m3_vor
 `,
 m3_vor:`
@@ -1979,6 +1994,8 @@ ren: Wir sind quitt, wenn wir beide alt und grau sind. Vorher nicht.
 = 2
 [koji nah lacht dämmerung]
 koji: Das war knapp. Die Corsair saß dir im Nacken wie ein Hund.
+{if m3_n1} koji: Vier Corsairs, bevor sie dich erwischt haben. In Rabaul reden sie schon über dich.
+{if m3_n1} {ruf+1}
 [ren nah ruhig dämmerung]
 ren: Ich schulde dir was.
 = 1
@@ -1991,23 +2008,23 @@ koji: Wir sind quitt, wenn wir beide alt und grau sind. Vorher nicht.
 };
 /* ===== ZUSTAND ===== */
 let st='title',sel=0,lvl=0,lt=0,si=0,script=[],P,boss=null,shk=0,flash=0,warn=0,banner=0,hi=0,last=0,drag=null,dif=1;
-let pb=[],eb=[],en=[],pk=[],fx=[],tx=[],ev=[],cs=[],al=[],seaY=0,foamY=0,ctm=0,V=70,RAD=null,RES=null,home=0;
+let pb=[],eb=[],en=[],pk=[],fx=[],tx=[],ev=[],cs=[],al=[],seaY=0,foamY=0,ctm=0,V=70,RAD=null,RES=null,home=0,OBS=[],OBJB=null;
 /* Spielstand (Version 1 bleibt): Felder der Arcade-Fassung bleiben unangetastet erhalten.
    Kampagne: cp[i] = beste geschaffte Schwierigkeit + 1 je Mission, kills = Abschüsse insgesamt, dif = gewählte Schwierigkeit.
    Geschichte (sto): at = nächster Schritt ('s:szene' oder 'm:mission'), f = Werte und Ausgänge, log = Weg durch die Geschichte, snap = Stand am Szenenanfang */
 let SAVE={v:1,hi:0,cp:[],kills:0,dif:1,ci:0,sto:{at:null,f:{},log:[]}};
 try{const r=JSON.parse(localStorage.getItem('sq_save')||'null');if(r&&r.v==1)SAVE={...SAVE,...r}}catch(e){}
-if(!Array.isArray(SAVE.cp))SAVE.cp=[];if(typeof SAVE.mst!=='string')SAVE.mst='gekiga';if(!SAVE.sto||typeof SAVE.sto!=='object')SAVE.sto={at:null,f:{},log:[]};SAVE.sto.f=SAVE.sto.f||{};SAVE.sto.log=SAVE.sto.log||[];dif=cl2(SAVE.dif|0,0,2);
+if(!Array.isArray(SAVE.cp))SAVE.cp=[];SAVE.mst='hanga'; // Holzschnitt ist der Stil des Spielsif(!SAVE.sto||typeof SAVE.sto!=='object')SAVE.sto={at:null,f:{},log:[]};SAVE.sto.f=SAVE.sto.f||{};SAVE.sto.log=SAVE.sto.log||[];dif=cl2(SAVE.dif|0,0,2);
 const store=()=>{SAVE.dif=dif;try{localStorage.setItem('sq_save',JSON.stringify(SAVE))}catch(e){}};
 const ang=e=>Math.atan2(P.y-e.y,P.x-e.x);
 /* Gegnerfeuer: ED = Schaden des Schützen (bd), wirkt auf Spieler und Verbündete */
 let ED=8;const eShot=(x,y,a,v,k=0)=>eb.push({x,y,vx:Math.cos(a)*v*DIF[dif].bv,vy:Math.sin(a)*v*DIF[dif].bv,k,d:ED*DIF[dif].dm*rr(.9,1.1)});
 function newP(pl){return{pl,x:240,y:700,tx:240,ty:700,hp:pl.hp,hpm:pl.hp,inv:2,mg:pl.mg.ammo,ca:pl.can.ammo,mc:0,cc:0,cf:0,dead:0,tilt:0,kills:0,shots:0,hits:0}}
 function startLevel(){const L=LEVELS[lvl];script=expand(L);V=70;terStart(lvl);si=0;lt=0;pb=[];eb=[];en=[];pk=[];fx=[];tx=[];ev=[];boss=null;banner=3.5;RAD=null;RES=null;home=0;st='play';
- P=newP(PL.find(p=>p.id===L.pl)||PL[0]);al=makeAllies(L);drag=null}
+ P=newP(PL.find(p=>p.id===L.pl)||PL[0]);al=makeAllies(L);drag=null;OBJB=null;OBS=(L.objs||[]).map(o=>({...o,st:o.hidden?'verborgen':'aktiv',c:0}))}
 /* Mission beenden: ok = Auftrag erfüllt, why = Grund beim Scheitern */
 function endMission(ok,why){if(st!=='play')return;const L=LEVELS[lvl],n=L.goal&&L.goal.ally?al.filter(a=>a.k===L.goal.ally):[];
- RES={ok,why,kills:P.kills,shots:P.shots,hits:P.hits,mg:P.mg,ca:P.ca,hp:Math.max(0,P.hp/P.hpm),allies:n.filter(a=>!a.lost).length,of:n.length};
+ objFinish();RES={ok,why,kills:P.kills,shots:P.shots,hits:P.hits,mg:P.mg,ca:P.ca,hp:Math.max(0,P.hp/P.hpm),allies:n.filter(a=>!a.lost).length,of:n.length,obs:OBS.filter(o=>o.st!=='verborgen').map(o=>({id:o.id,t:o.t,st:o.st}))};
  if(ok){SAVE.cp[lvl]=Math.max(SAVE.cp[lvl]|0,dif+1);SAVE.kills=(SAVE.kills|0)+P.kills;store();st='debrief'}
  else{eb=[];st='over'}}
 function action(){if(st=='title')titleTap(240,580);else if(st=='debrief')afterMission('win');else if(st=='manga')mTap(240,400)}
@@ -2042,7 +2059,7 @@ const MSTYLES={
  druck:{n:'Kriegsdruck',d:'Zweifarbendruck der 1940er',paper:'#e3d6b8',ink:'#1c1a17',aka:'#b8281e',aka2:'#7d1a12',tone:'dots2',tc:'#a87a32',bw:3},
  noir:{n:'Noir',d:'Nur Schwarz und Weiß, harte Schatten',paper:'#efebe2',ink:'#0c0b0a',aka:'#b01e18',aka2:'#6a120e',tone:'noir',bw:3.5},
 };
-let MST='gekiga';
+let MST='hanga';
 function mStyle(id){const s=MSTYLES[id]||MSTYLES.gekiga;MST=MSTYLES[id]?id:'gekiga';PAPER=s.paper;INK=s.ink;AKA=s.aka;AKA2=s.aka2;TN={};MPAPER=null;
  if(MG&&MG.page)for(const p of MG.page.panels)mDraw(p)}
 /* Figuren: hair = Frisur oder Kopfbedeckung, wear = Kleidung, f = Frau, age = Falten, side = Standardseite im Panel (−1 links) */
@@ -2372,15 +2389,15 @@ function campR(){g.fillStyle='rgba(8,8,9,.94)';g.fillRect(0,0,W,H);const q=g.cre
  g.restore();const m=cyMax();if(m>0){const h=(LY1-LY0)*(LY1-LY0)/(LY1-LY0+m);g.fillStyle='rgba(184,154,90,.35)';g.fillRect(470,LY0+(LY1-LY0-h)*cy/m,3,h)}
  const end=SAVE.sto.at==='s:ende';btn(16,716,136,52,'TITEL',1,'#7a7870');btn(162,716,152,52,newAsk?'WIRKLICH NEU?':'NEUE KAMPAGNE',1,newAsk?'#b04a3a':'#7a7870');btn(324,716,140,52,end?'AKT II FOLGT':SAVE.sto.at?'WEITER':'BEGINNEN',!end)}
 /* Titel: Fortsetzen oder neu beginnen, Logbuch */
-function titleTap(x,y){if(y>=698&&y<730&&x>=90&&x<390){const k=Object.keys(MSTYLES);mStyle(k[(k.indexOf(MST)+1)%k.length]);SAVE.mst=MST;store();return} // Zeichenstil der Manga-Seiten wechseln
- if(x<90||x>=390)return;if(y>=560&&y<616){if(SAVE.sto.at&&SAVE.sto.at!=='s:ende')resume();else if(SAVE.sto.at==='s:ende')openLog();else newCampaign()}else if(y>=632&&y<688)openLog()}
+function titleTap(x,y){if(x<90||x>=390)return;if(y>=560&&y<616){if(SAVE.sto.at&&SAVE.sto.at!=='s:ende')resume();else if(SAVE.sto.at==='s:ende')openLog();else newCampaign()}else if(y>=632&&y<688)openLog()}
 /* Gescheitert: neu versuchen oder die Niederlage annehmen (die Geschichte geht weiter) */
 function overTap(x,y){if(y>=500&&y<552){if(x<240)startLevel();else afterMission(RES&&RES.why==='Abgeschossen'?'down':'lose')}}
 /* Bilder einer Mission vorziehen: Flugzeuge, Schiffe und Verbündete aus dem Drehbuch */
 function prefM(i){if(typeof needArt!=='function')return;const L=LEVELS[i],ks=new Set();for(const s of L.script||[])if(s.ty){ks.add(EN[s.ty].s);if(EN[s.ty].ts)ks.add(EN[s.ty].ts)}for(const a of L.allies||[])ks.add(AL[a.k].s);for(const d of(L.terrain.defs||[])){ks.add(EN[d[0]].s);ks.add(EN[d[0]].ts)}ks.forEach(k=>k&&ARTS[k]&&needArt(k,true))}
 /* Mission aus dem Drehbuch starten; nach dem Ende geht es in der Szene after weiter */
 function startMissionId(id){const i=LEVELS.findIndex(L=>L.id===id);if(i<0||!playable(i)){mEnd('akt1');return}lvl=i;store();startLevel()}
-function afterMission(r){const L=LEVELS[lvl],f=SAVE.sto.f;f[L.id]=r;f.ruf=(+f.ruf||0)+(r==='win'?1:-1);SAVE.sto.log.push({m:L.id,r});store();if(L.after)story(L.after);else openLog()}
+function afterMission(r){const L=LEVELS[lvl],f=SAVE.sto.f;f[L.id]=r;f.ruf=(+f.ruf||0)+(r==='win'?1:-1);SAVE.sto.log.push({m:L.id,r});
+ for(const o of(RES&&RES.obs)||[]){f[L.id+'_'+o.id]=o.st==='ok'?1:0;SAVE.sto.log.push({c:'Nebenziel '+(o.st==='ok'?'erfüllt':'verfehlt')+': '+o.t})} /* Nebenziele wirken in der Geschichte weiter */store();if(L.after)story(L.after);else openLog()}
 /* ===== BORDWAFFEN, VERBAND UND DREHBUCH ===== */
 /* Feuerdisziplin: die Rumpf-MGs schießen nur, wenn ein Ziel vor der Nase liegt (Kegel nach vorn, in Reichweite) */
 function onTarget(x,y,rng=520){for(const e of en){if(e.dead||e.armored||e.d.part||e.y<-20)continue;const dy=y-e.y;if(dy<10||dy>rng)continue;if(Math.abs(e.x-x)<e.d.r*.8+8+dy*.04)return e}return null}
@@ -2396,6 +2413,7 @@ function makeAllies(L){return(L.allies||[]).map((a,i)=>{const d=AL[a.k];return{.
 const flying=a=>a.st=='fly'||a.st=='burn'||a.st=='dive';
 function allyHit(a,d){a.hit=.08;if(a.inv)return;a.hp-=d*.5*DIF[dif].ad/DIF[dif].dm;if(a.hp<=0)allyDown(a)}
 function allyDown(a){a.st='fall';a.lost=1;a.vx=rr(-40,40);a.vy=rr(30,60);a.spin=rr(-1.2,1.2);boom(a.x,a.y,.8);tx.push({x:a.x,y:a.y-30,s:a.k=='val'?'Bomber verloren':'Maschine verloren',c:'#c45a4c',life:1.8});
+ if(a.strag)for(const o of OBS)if(o.kind==='protect')objSet(o.id,'fail');
  const G=LEVELS[lvl].goal;if(G&&G.t=='protect'&&a.who==G.who){radio('funk','Sakaki ist getroffen!');ev.push({t:2.6,f:()=>endMission(0,'Kōji abgeschossen')})}
  if(G&&G.t=='escort'&&a.k==G.ally){const left=al.filter(b=>b.k==G.ally&&!b.lost).length;if(left<G.need[dif])ev.push({t:2.2,f:()=>endMission(0,'Zu viele Bomber verloren')})}}
 function allyGun(a,dt){const G=a.d.gun;if(!G||(a.gc-=dt)>0)return;let t=null,m=G.rng*G.rng;for(const e of en){if(e.dead||e.d.g||e.y<0)continue;const dx=e.x-a.x,dy=e.y-a.y;if(G.fwd&&(dy>-20||Math.abs(dx)>60))continue;const q=dx*dx+dy*dy;if(q<m){m=q;t=e}}
@@ -2413,7 +2431,7 @@ function upAl(dt){for(const a of al){a.t+=dt;a.hit-=dt;
  else if(a.st=='dive'){a.q+=dt/2.6;const s=a.tg,tx2=s&&!s.dead?s.x:a.ex,ty2=s&&!s.dead?s.y:a.ey;if(s&&!s.dead){a.ex=s.x;a.ey=s.y}const u=Math.min(1,a.q),e2=u*u*(3-2*u);
   a.x=a.sx+(tx2-a.sx)*e2;a.y=a.sy+(ty2-a.sy)*e2;a.gs=1-.5*u;a.rot=Math.atan2(ty2-a.sy,tx2-a.sx)-Math.PI/2;
   if(u>=1){a.st='pull';a.done=1;const t=a.tg;if(t&&!t.dead&&R()<.8){t.byP=0;boom(t.x+rr(-10,10),t.y+rr(-20,20),1.4);t.hp-=45;t.hit=.1;if(t.hp<=0){kill(t);tx.push({x:t.x,y:t.y-40,s:'versenkt',c:'#b89a5a',life:2})}}else fx.push({x:a.x,y:a.y,vx:0,vy:V,life:1,m:1,r:22,k:1})}}
- else if(a.st=='pull'){a.y-=230*dt;a.gs=Math.min(.95,a.gs+dt*.4);a.rot+=(Math.PI-a.rot)*Math.min(1,dt*3);if(a.y<-100)a.st='gone'}}
+ else if(a.st=='pull'){a.y-=150*dt;a.pt=(a.pt||0)+dt;a.gs=Math.min(1,a.gs+dt*.4);a.rot+=(Math.PI-a.rot)*Math.min(1,dt*3);if(a.pt>1.4){a.st='fly';a.gs=1;a.t=0}}}
 }
 function drawAl(){for(const a of al){if(a.st=='gone')continue;const s=S[a.d.s];if(!s)continue;const q=a.gs,hq=Math.max(0,(q-.3)/.7);
  rot(S[a.d.s+'s'],a.x+5+14*hq,a.y+8+22*hq,a.rot,.25*shK(a.x+5+14*hq,a.y+8+22*hq),q);rot(s,a.x,a.y,a.rot,1,q);rot(S[a.d.s+'s'],a.x,a.y,a.rot,.2,q); // etwas dunkler, damit die eigene Maschine heraussticht
@@ -2423,14 +2441,22 @@ function drawAl(){for(const a of al){if(a.st=='gone')continue;const s=S[a.d.s];i
 function tgtOf(e){if(e.tg&&flying(e.tg))return e.tg;e.tg=null;return P.dead>0?null:P}
 function nearT(e){let t=P.dead>0?null:P,m=t?(P.x-e.x)**2+(P.y-e.y)**2:1e12;for(const a of al)if(flying(a)){const q=(a.x-e.x)**2+(a.y-e.y)**2;if(q<m){m=q;t=a}}return t}
 
-/* Funksprüche während des Flugs */
-function radio(w,s){RAD={w,s,life:4.2}}
+/* Funksprüche während des Flugs, mit kleinem Holzschnitt-Porträt des Sprechers */
+function radio(w,s){RAD={w,s,life:4.6}}
+const RPC={};
+function rPort(w){if(!CH[w]||w==='funk')return null;if(RPC[w]!==undefined)return RPC[w];const q=document.createElement('canvas');q.width=q.height=Math.round(56*DPR);const c=q.getContext('2d');if(!c||!c.setTransform)return RPC[w]=null;c._b=[DPR];mB(c);c.fillStyle=PAPER;c.fillRect(0,0,56,56);gt(c,56,56,.35,.05);head(c,CH[w],{x:28,y:27,s:12.5,ex:'ernst'});return RPC[w]=q}
+/* Nebenziele: kills (Abschüsse eines Typs), protect (der Nachzügler kommt durch); Folgen in der Geschichte über Werte m1_n1 usw. */
+function objSet(id,s){const o=OBS.find(o=>o.id===id);if(!o||o.st===s)return;if(o.st==='ok'||o.st==='fail')return;o.st=s;OBJB={s,t:o.t,life:3};if(s==='ok')tone(660,.2,'triangle',.03);else if(s==='fail')tone(140,.3,'sawtooth',.03,80)}
+function objKill(e){for(const o of OBS)if(o.kind==='kills'&&o.st==='aktiv'&&(!o.ty||o.ty===e.ty)&&++o.c>=o.n)objSet(o.id,'ok')}
+function objFinish(){for(const o of OBS)if(o.st==='aktiv'){if(o.kind==='protect'){const a=al.find(a=>a.strag);objSet(o.id,a&&!a.lost?'ok':'fail')}else objSet(o.id,'fail')}}
 /* Ereignisse aus dem Drehbuch (evt in 02-data.js) */
 const MEV={
  dive(){const ships=en.filter(e=>e.d.ship&&!e.dead&&e.y>-60&&e.y<H-60);let k=0;for(const a of al)if(a.k=='val'&&flying(a)){a.st='dive';a.q=0;a.sx=a.x;a.sy=a.y;a.tg=ships.length?ships[k++%ships.length]:null;a.ex=a.x+rr(-60,60);a.ey=a.y-260}},
  home(){home=.01},
  end(){const G=LEVELS[lvl].goal||{};if(G.t=='protect'){const k=al.find(a=>a.who==G.who);endMission(!k||!k.lost,'Kōji abgeschossen')}else if(G.t=='escort'){const n=al.filter(a=>a.k==G.ally&&!a.lost).length;endMission(n>=G.need[dif],n>=G.need[dif]?0:'Zu viele Bomber verloren')}else endMission(1)},
  ambush(){warn=2.4},
+ obj(o){objSet(o.id,o.s||'aktiv')},objend(o){const b=OBS.find(b=>b.id===o.id);if(b&&b.st==='aktiv')objSet(o.id,'fail')},
+ straggler(){const c=al.filter(a=>a.k=='val'&&!a.lost&&(a.st=='fly'||a.st=='burn')).sort((a,b)=>a.hp-b.hp)[0];if(!c)return;c.strag=1;c.st='burn';c.hp=Math.max(c.hp,c.mhp*.7);c.fy=Math.min(H-70,c.fy+120);c.fx=240;objSet('n1','aktiv')}, // ein angeschossener Bomber fällt zurück
  engine(){P.slow=.62;P.oil=1;shk=8;boom(P.x,P.y+10,.4)}, // Motortreffer: weniger Tempo, Ölfahne
  expose(o){const a=al.find(a=>a.who==o.who);if(a)a.inv=0}, // ab hier kann der Verbündete fallen
  doom(o){const a=al[o.a];if(a){a.st='burn';a.fate=1}},
@@ -2447,7 +2473,7 @@ function canBtn(){const on=st=='play'&&!!P&&P.dead<=0,s=on?String(P.ca):'';if(s=
 /* Gegner erscheinen: Jäger oben (oder unten mit from 's'), Schiffe suchen sich freies Wasser, Ziel eines Jägers: Verbündeter (ta = Index) oder Spieler */
 function spawn(ty,x,o={}){const d=EN[ty];if(d.ship&&!d.boss){const wx=waterX(x,o.y??-100,d.wr||20,-(d.wl||40),d.wu||400);if(wx==null)return;x=wx}
  const hp=Math.round(d.hp*DIF[dif].hp),e={ty,d,x,x0:x,y:d.g?-100:o.from=='s'?H+d.r+20:-d.r-20,hp,mhp:hp,t:0,fc:rr(.3,.9),ph:rr(0,6),hit:0,rot:0,f1:1,f2:2,f3:0,sp:0,dir:x<240?1:-1,ta:Math.PI/2,...o};
- if(d.ai=='ftr'){if(o.ta!=null)e.tg=al[o.ta];else{const c=al.filter(a=>flying(a)&&(!a.wing||!a.inv));if(c.length&&R()<d.tgt)e.tg=c[R()*c.length|0]}
+ if(d.ai=='ftr'){if(o.tg==='strag')e.tg=al.find(a=>a.strag&&flying(a));else if(o.ta!=null)e.tg=al[o.ta];else{const c=al.filter(a=>flying(a)&&(!a.wing||!a.inv));if(c.length&&R()<d.tgt)e.tg=c[R()*c.length|0]}
   const T=tgtOf(e);e.hd=T?Math.atan2(T.y-e.y,T.x-e.x):(o.from=='s'?-Math.PI/2:Math.PI/2);if(o.from=='s')e.hd=cl2(e.hd,-Math.PI*.8,-Math.PI*.2);else e.hd=cl2(e.hd,Math.PI*.2,Math.PI*.8);e.rot=e.hd-Math.PI/2}
  en.push(e);if(d.parts)bossParts(e);if(d.boss){warn=2.5;if(typeof needArt==='function')[d.s,...d.parts.map(p=>p.s)].forEach(k=>needArt(k))}}
 /* Waffenzonen eines großen Ziels als eigene Ziele anlegen (Position relativ zum Ziel, aus den Montagepunkten des Modells) */
@@ -2468,7 +2494,7 @@ function boom(x,y,n=1){for(let i=0;i<4+n*5;i++){const a=rr(0,TAU),v=rr(20,120)*n
  shk=Math.max(shk,n*3);noise(.25+n*.1,.08+n*.03);tone(120,.2,'sawtooth',.05,40)}
 function hurt(e,d){if(e.dead||e.y<-10)return;if(e.armored){e.hit=.03;return}e.hp-=d;e.hit=.06;tone(300,.04,'square',.012);if(e.hp<=0)kill(e)}
 /* Abschuss: zählt für den Spieler nur, wenn sein Geschoss den letzten Treffer gesetzt hat */
-function kill(e){e.dead=1;if(e.byP&&!e.d.part)P.kills++;boom(e.x,e.y,e.d.boss?2:e.d.r/22);
+function kill(e){e.dead=1;if(e.byP&&!e.d.part){P.kills++;objKill(e)}boom(e.x,e.y,e.d.boss?2:e.d.r/22);
  if(!e.d.g&&!e.d.part)for(let i=0;i<5;i++)fx.push({x:e.x+rr(-6,6),y:e.y+rr(-6,6),vx:rr(-20,20),vy:V*.6,life:rr(1,1.8),m:1.8,r:rr(8,14),k:1});
  if(e.d.part){const b=e.par;b.wrecks.push({ox:e.ox,oy:e.oy,r:e.d.r});if(e.d.eng)b.engLeft--;if(--b.left<=0){b.armored=false;flash=Math.max(flash,.35);shk=10}return}
  if(e.d.boss){eb=[];for(const p of e.parts||[])p.dead=1;for(let i=1;i<=16;i++)ev.push({t:i*.2,f:()=>boom(e.x+rr(-e.d.hx,e.d.hx),e.y+rr(-e.d.hy,e.d.hy),1.6)})}}
@@ -2590,14 +2616,16 @@ function hud(){canBtn();if(st=='log'){campR();return}
   T('Pazifik 1943 – 1945',240,300,15,'#9a9a90','center');
   if(S.a6m2){g.globalAlpha=.25;g.drawImage(S.a6m2s,240-76+22,420-76+34,152,152);g.globalAlpha=.95;g.drawImage(S.a6m2,240-76,420-76,152,152);g.globalAlpha=1}
   const at=SAVE.sto.at;btn(90,560,300,56,at==='s:ende'?'ENDE VON AKT I':at?'FORTSETZEN':'KAMPAGNE BEGINNEN');btn(90,632,300,56,'LOGBUCH',1,'#7a7870');
-  g.strokeStyle='rgba(184,154,90,.45)';g.lineWidth=1;g.beginPath();g.roundRect(90,698,300,32,5);g.stroke();T('Zeichenstil: '+MSTYLES[MST].n+' ▸',240,719,13,'#cfc6b4','center');
   T('Ziehen oder Pfeiltasten · Kanonen: Knopf oder Leertaste',240,752,12,'#8a8a82','center');T('Die Ereignisse sind historisch, die Hauptfiguren erfunden.',240,772,12,'#6a6a64','center');return}
  const L=LEVELS[lvl];
  T(L.name,14,28,15,'#b89a5a');T('Abschüsse '+P.kills,W-14,28,15,'#ece6da','right');
  const G=L.goal||{};if(G.t=='escort'){const n=al.filter(a=>a.k==G.ally),ok=n.filter(a=>!a.lost).length,need=G.need[dif];T('Bomber '+ok+'/'+n.length+'  ·  nötig '+need,14,50,13,ok>need?'#cfc6b4':ok==need?'#d0a060':'#c45a4c')}
  else T('Ziel: überleben',14,50,13,'#cfc6b4');
- if(RAD){const c=CH[RAD.w]||{n:'Funk'},a=Math.min(1,RAD.life*2);g.globalAlpha=a;g.fillStyle='rgba(12,12,11,.72)';g.beginPath();g.roundRect(12,62,456,54,6);g.fill();g.fillStyle='rgba(184,154,90,.7)';g.fillRect(12,62,3,54);
-  T(c.n,24,82,13,'#b89a5a');g.font='600 15px system-ui,sans-serif';g.fillStyle='#ece6da';g.textAlign='left';wrap(RAD.s,420).slice(0,2).forEach((s,i)=>g.fillText(s,24,102+i*18));g.globalAlpha=1}
+ let oy=68;for(const o of OBS)if(o.st!=='verborgen'){T((o.st==='ok'?'✓ ':o.st==='fail'?'✗ ':'◇ ')+'Nebenziel: '+o.t,14,oy,12,o.st==='ok'?'#9aa07a':o.st==='fail'?'#8a6a60':'#cfc6b4');oy+=17}
+ if(RAD){const c=CH[RAD.w]||{n:'Funk'},a=Math.min(1,RAD.life*2),pt=rPort(RAD.w),y0=oy+4,tx0=pt?76:24;g.globalAlpha=a;g.fillStyle='rgba(12,12,11,.76)';g.beginPath();g.roundRect(12,y0,456,60,6);g.fill();g.fillStyle='rgba(184,154,90,.7)';g.fillRect(12,y0,3,60);
+  if(pt){g.drawImage(pt,18,y0+4,52,52);g.strokeStyle='rgba(184,154,90,.8)';g.lineWidth=1.5;g.strokeRect(18,y0+4,52,52)}
+  T(c.n,tx0,y0+20,13,'#b89a5a');g.font='600 15px system-ui,sans-serif';g.fillStyle='#ece6da';g.textAlign='left';wrap(RAD.s,pt?384:430).slice(0,2).forEach((s,i)=>g.fillText(s,tx0,y0+40+i*18));g.globalAlpha=1}
+ if(OBJB&&st=='play'&&(OBJB.life-=FDT)>0){g.globalAlpha=Math.min(1,OBJB.life*1.5);T(OBJB.s==='ok'?'NEBENZIEL ERFÜLLT':OBJB.s==='fail'?'NEBENZIEL VERFEHLT':'NEUES NEBENZIEL',240,236,15,OBJB.s==='fail'?'#b0705a':'#c9a56a','center');T(OBJB.t,240,260,18,'#ece6da','center');g.globalAlpha=1}
  // Zelle und Munition unten links
  T(P.pl.n,14,H-86,12,'#9a9a90');bar(14,H-76,170,10,P.hp/P.hpm,P.hp/P.hpm>.35?'#8a9a6a':'#b04a3a');T('ZELLE',190,H-66,11,'#9a9a90');
  bar(14,H-58,170,6,P.mg/P.pl.mg.ammo,'#b89a5a');T('7,7 mm  '+P.mg,190,H-51,11,P.mg?'#cfc6b4':'#c45a4c');
@@ -2611,8 +2639,8 @@ function hud(){canBtn();if(st=='log'){campR();return}
   btn(30,500,200,52,'NEU VERSUCHEN');btn(250,500,200,52,'WEITER',1,'#b04a3a')}
  if(st=='debrief'&&RES){g.fillStyle='rgba(6,6,7,.8)';g.fillRect(0,0,W,H);T('AUFTRAG ERFÜLLT',240,120,32,'#b89a5a','center');T(L.name+' · '+L.date,240,152,15,'#9a9a90','center');
   const rows=[['Abschüsse',RES.kills],['Trefferquote',RES.shots?Math.round(RES.hits/RES.shots*100)+' %':'–'],['Munition übrig',RES.mg+' / '+RES.ca],['Zustand der Maschine',Math.round(RES.hp*100)+' %']];
-  if(RES.of)rows.splice(1,0,['Bomber am Ziel',RES.allies+' von '+RES.of]);
-  rows.forEach(([a,b],i)=>{T(a,70,210+i*34,16,'#cfc6b4');T(String(b),410,210+i*34,16,'#ece6da','right')});
+  if(RES.of)rows.splice(1,0,['Bomber am Ziel',RES.allies+' von '+RES.of]);for(const o of RES.obs||[])rows.push([o.t,o.st==='ok'?'erfüllt':'verfehlt']);
+  rows.forEach(([a,b],i)=>{g.font='800 16px system-ui';while(g.measureText(a).width>250&&a.length>8)a=a.slice(0,-2)+'…';T(a,70,210+i*34,16,'#cfc6b4');T(String(b),410,210+i*34,16,'#ece6da','right')});
   g.fillStyle='rgba(184,154,90,.4)';g.fillRect(70,232+rows.length*34-14,340,1);T('WAS WIRKLICH GESCHAH',240,268+rows.length*34,13,'#b89a5a','center');
   g.font='italic 16px Georgia,serif';g.textAlign='center';g.fillStyle='#d6cdb8';wrap(L.note||'',380).forEach((s,i)=>g.fillText(s,240,298+rows.length*34+i*23));T('Tippen ▸',W-24,H-30,14,'#9a9a90','right')}
  g.font='800 16px system-ui';for(const t of tx){g.globalAlpha=Math.min(1,t.life*2);T(t.s,t.x,t.y,14,t.c||'#ece6da','center')}g.globalAlpha=1}

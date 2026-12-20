@@ -13,6 +13,7 @@ function makeAllies(L){return(L.allies||[]).map((a,i)=>{const d=AL[a.k];return{.
 const flying=a=>a.st=='fly'||a.st=='burn'||a.st=='dive';
 function allyHit(a,d){a.hit=.08;if(a.inv)return;a.hp-=d*.5*DIF[dif].ad/DIF[dif].dm;if(a.hp<=0)allyDown(a)}
 function allyDown(a){a.st='fall';a.lost=1;a.vx=rr(-40,40);a.vy=rr(30,60);a.spin=rr(-1.2,1.2);boom(a.x,a.y,.8);tx.push({x:a.x,y:a.y-30,s:a.k=='val'?'Bomber verloren':'Maschine verloren',c:'#c45a4c',life:1.8});
+ if(a.strag)for(const o of OBS)if(o.kind==='protect')objSet(o.id,'fail');
  const G=LEVELS[lvl].goal;if(G&&G.t=='protect'&&a.who==G.who){radio('funk','Sakaki ist getroffen!');ev.push({t:2.6,f:()=>endMission(0,'Kōji abgeschossen')})}
  if(G&&G.t=='escort'&&a.k==G.ally){const left=al.filter(b=>b.k==G.ally&&!b.lost).length;if(left<G.need[dif])ev.push({t:2.2,f:()=>endMission(0,'Zu viele Bomber verloren')})}}
 function allyGun(a,dt){const G=a.d.gun;if(!G||(a.gc-=dt)>0)return;let t=null,m=G.rng*G.rng;for(const e of en){if(e.dead||e.d.g||e.y<0)continue;const dx=e.x-a.x,dy=e.y-a.y;if(G.fwd&&(dy>-20||Math.abs(dx)>60))continue;const q=dx*dx+dy*dy;if(q<m){m=q;t=e}}
@@ -30,7 +31,7 @@ function upAl(dt){for(const a of al){a.t+=dt;a.hit-=dt;
  else if(a.st=='dive'){a.q+=dt/2.6;const s=a.tg,tx2=s&&!s.dead?s.x:a.ex,ty2=s&&!s.dead?s.y:a.ey;if(s&&!s.dead){a.ex=s.x;a.ey=s.y}const u=Math.min(1,a.q),e2=u*u*(3-2*u);
   a.x=a.sx+(tx2-a.sx)*e2;a.y=a.sy+(ty2-a.sy)*e2;a.gs=1-.5*u;a.rot=Math.atan2(ty2-a.sy,tx2-a.sx)-Math.PI/2;
   if(u>=1){a.st='pull';a.done=1;const t=a.tg;if(t&&!t.dead&&R()<.8){t.byP=0;boom(t.x+rr(-10,10),t.y+rr(-20,20),1.4);t.hp-=45;t.hit=.1;if(t.hp<=0){kill(t);tx.push({x:t.x,y:t.y-40,s:'versenkt',c:'#b89a5a',life:2})}}else fx.push({x:a.x,y:a.y,vx:0,vy:V,life:1,m:1,r:22,k:1})}}
- else if(a.st=='pull'){a.y-=230*dt;a.gs=Math.min(.95,a.gs+dt*.4);a.rot+=(Math.PI-a.rot)*Math.min(1,dt*3);if(a.y<-100)a.st='gone'}}
+ else if(a.st=='pull'){a.y-=150*dt;a.pt=(a.pt||0)+dt;a.gs=Math.min(1,a.gs+dt*.4);a.rot+=(Math.PI-a.rot)*Math.min(1,dt*3);if(a.pt>1.4){a.st='fly';a.gs=1;a.t=0}}}
 }
 function drawAl(){for(const a of al){if(a.st=='gone')continue;const s=S[a.d.s];if(!s)continue;const q=a.gs,hq=Math.max(0,(q-.3)/.7);
  rot(S[a.d.s+'s'],a.x+5+14*hq,a.y+8+22*hq,a.rot,.25*shK(a.x+5+14*hq,a.y+8+22*hq),q);rot(s,a.x,a.y,a.rot,1,q);rot(S[a.d.s+'s'],a.x,a.y,a.rot,.2,q); // etwas dunkler, damit die eigene Maschine heraussticht
@@ -40,14 +41,22 @@ function drawAl(){for(const a of al){if(a.st=='gone')continue;const s=S[a.d.s];i
 function tgtOf(e){if(e.tg&&flying(e.tg))return e.tg;e.tg=null;return P.dead>0?null:P}
 function nearT(e){let t=P.dead>0?null:P,m=t?(P.x-e.x)**2+(P.y-e.y)**2:1e12;for(const a of al)if(flying(a)){const q=(a.x-e.x)**2+(a.y-e.y)**2;if(q<m){m=q;t=a}}return t}
 
-/* Funksprüche während des Flugs */
-function radio(w,s){RAD={w,s,life:4.2}}
+/* Funksprüche während des Flugs, mit kleinem Holzschnitt-Porträt des Sprechers */
+function radio(w,s){RAD={w,s,life:4.6}}
+const RPC={};
+function rPort(w){if(!CH[w]||w==='funk')return null;if(RPC[w]!==undefined)return RPC[w];const q=document.createElement('canvas');q.width=q.height=Math.round(56*DPR);const c=q.getContext('2d');if(!c||!c.setTransform)return RPC[w]=null;c._b=[DPR];mB(c);c.fillStyle=PAPER;c.fillRect(0,0,56,56);gt(c,56,56,.35,.05);head(c,CH[w],{x:28,y:27,s:12.5,ex:'ernst'});return RPC[w]=q}
+/* Nebenziele: kills (Abschüsse eines Typs), protect (der Nachzügler kommt durch); Folgen in der Geschichte über Werte m1_n1 usw. */
+function objSet(id,s){const o=OBS.find(o=>o.id===id);if(!o||o.st===s)return;if(o.st==='ok'||o.st==='fail')return;o.st=s;OBJB={s,t:o.t,life:3};if(s==='ok')tone(660,.2,'triangle',.03);else if(s==='fail')tone(140,.3,'sawtooth',.03,80)}
+function objKill(e){for(const o of OBS)if(o.kind==='kills'&&o.st==='aktiv'&&(!o.ty||o.ty===e.ty)&&++o.c>=o.n)objSet(o.id,'ok')}
+function objFinish(){for(const o of OBS)if(o.st==='aktiv'){if(o.kind==='protect'){const a=al.find(a=>a.strag);objSet(o.id,a&&!a.lost?'ok':'fail')}else objSet(o.id,'fail')}}
 /* Ereignisse aus dem Drehbuch (evt in 02-data.js) */
 const MEV={
  dive(){const ships=en.filter(e=>e.d.ship&&!e.dead&&e.y>-60&&e.y<H-60);let k=0;for(const a of al)if(a.k=='val'&&flying(a)){a.st='dive';a.q=0;a.sx=a.x;a.sy=a.y;a.tg=ships.length?ships[k++%ships.length]:null;a.ex=a.x+rr(-60,60);a.ey=a.y-260}},
  home(){home=.01},
  end(){const G=LEVELS[lvl].goal||{};if(G.t=='protect'){const k=al.find(a=>a.who==G.who);endMission(!k||!k.lost,'Kōji abgeschossen')}else if(G.t=='escort'){const n=al.filter(a=>a.k==G.ally&&!a.lost).length;endMission(n>=G.need[dif],n>=G.need[dif]?0:'Zu viele Bomber verloren')}else endMission(1)},
  ambush(){warn=2.4},
+ obj(o){objSet(o.id,o.s||'aktiv')},objend(o){const b=OBS.find(b=>b.id===o.id);if(b&&b.st==='aktiv')objSet(o.id,'fail')},
+ straggler(){const c=al.filter(a=>a.k=='val'&&!a.lost&&(a.st=='fly'||a.st=='burn')).sort((a,b)=>a.hp-b.hp)[0];if(!c)return;c.strag=1;c.st='burn';c.hp=Math.max(c.hp,c.mhp*.7);c.fy=Math.min(H-70,c.fy+120);c.fx=240;objSet('n1','aktiv')}, // ein angeschossener Bomber fällt zurück
  engine(){P.slow=.62;P.oil=1;shk=8;boom(P.x,P.y+10,.4)}, // Motortreffer: weniger Tempo, Ölfahne
  expose(o){const a=al.find(a=>a.who==o.who);if(a)a.inv=0}, // ab hier kann der Verbündete fallen
  doom(o){const a=al[o.a];if(a){a.st='burn';a.fate=1}},

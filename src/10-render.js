@@ -68,14 +68,16 @@ function hud(){canBtn();if(st=='log'){campR();return}
   T('Pazifik 1943 – 1945',240,300,15,'#9a9a90','center');
   if(S.a6m2){g.globalAlpha=.25;g.drawImage(S.a6m2s,240-76+22,420-76+34,152,152);g.globalAlpha=.95;g.drawImage(S.a6m2,240-76,420-76,152,152);g.globalAlpha=1}
   const at=SAVE.sto.at;btn(90,560,300,56,at==='s:ende'?'ENDE VON AKT I':at?'FORTSETZEN':'KAMPAGNE BEGINNEN');btn(90,632,300,56,'LOGBUCH',1,'#7a7870');
-  g.strokeStyle='rgba(184,154,90,.45)';g.lineWidth=1;g.beginPath();g.roundRect(90,698,300,32,5);g.stroke();T('Zeichenstil: '+MSTYLES[MST].n+' ▸',240,719,13,'#cfc6b4','center');
   T('Ziehen oder Pfeiltasten · Kanonen: Knopf oder Leertaste',240,752,12,'#8a8a82','center');T('Die Ereignisse sind historisch, die Hauptfiguren erfunden.',240,772,12,'#6a6a64','center');return}
  const L=LEVELS[lvl];
  T(L.name,14,28,15,'#b89a5a');T('Abschüsse '+P.kills,W-14,28,15,'#ece6da','right');
  const G=L.goal||{};if(G.t=='escort'){const n=al.filter(a=>a.k==G.ally),ok=n.filter(a=>!a.lost).length,need=G.need[dif];T('Bomber '+ok+'/'+n.length+'  ·  nötig '+need,14,50,13,ok>need?'#cfc6b4':ok==need?'#d0a060':'#c45a4c')}
  else T('Ziel: überleben',14,50,13,'#cfc6b4');
- if(RAD){const c=CH[RAD.w]||{n:'Funk'},a=Math.min(1,RAD.life*2);g.globalAlpha=a;g.fillStyle='rgba(12,12,11,.72)';g.beginPath();g.roundRect(12,62,456,54,6);g.fill();g.fillStyle='rgba(184,154,90,.7)';g.fillRect(12,62,3,54);
-  T(c.n,24,82,13,'#b89a5a');g.font='600 15px system-ui,sans-serif';g.fillStyle='#ece6da';g.textAlign='left';wrap(RAD.s,420).slice(0,2).forEach((s,i)=>g.fillText(s,24,102+i*18));g.globalAlpha=1}
+ let oy=68;for(const o of OBS)if(o.st!=='verborgen'){T((o.st==='ok'?'✓ ':o.st==='fail'?'✗ ':'◇ ')+'Nebenziel: '+o.t,14,oy,12,o.st==='ok'?'#9aa07a':o.st==='fail'?'#8a6a60':'#cfc6b4');oy+=17}
+ if(RAD){const c=CH[RAD.w]||{n:'Funk'},a=Math.min(1,RAD.life*2),pt=rPort(RAD.w),y0=oy+4,tx0=pt?76:24;g.globalAlpha=a;g.fillStyle='rgba(12,12,11,.76)';g.beginPath();g.roundRect(12,y0,456,60,6);g.fill();g.fillStyle='rgba(184,154,90,.7)';g.fillRect(12,y0,3,60);
+  if(pt){g.drawImage(pt,18,y0+4,52,52);g.strokeStyle='rgba(184,154,90,.8)';g.lineWidth=1.5;g.strokeRect(18,y0+4,52,52)}
+  T(c.n,tx0,y0+20,13,'#b89a5a');g.font='600 15px system-ui,sans-serif';g.fillStyle='#ece6da';g.textAlign='left';wrap(RAD.s,pt?384:430).slice(0,2).forEach((s,i)=>g.fillText(s,tx0,y0+40+i*18));g.globalAlpha=1}
+ if(OBJB&&st=='play'&&(OBJB.life-=FDT)>0){g.globalAlpha=Math.min(1,OBJB.life*1.5);T(OBJB.s==='ok'?'NEBENZIEL ERFÜLLT':OBJB.s==='fail'?'NEBENZIEL VERFEHLT':'NEUES NEBENZIEL',240,236,15,OBJB.s==='fail'?'#b0705a':'#c9a56a','center');T(OBJB.t,240,260,18,'#ece6da','center');g.globalAlpha=1}
  // Zelle und Munition unten links
  T(P.pl.n,14,H-86,12,'#9a9a90');bar(14,H-76,170,10,P.hp/P.hpm,P.hp/P.hpm>.35?'#8a9a6a':'#b04a3a');T('ZELLE',190,H-66,11,'#9a9a90');
  bar(14,H-58,170,6,P.mg/P.pl.mg.ammo,'#b89a5a');T('7,7 mm  '+P.mg,190,H-51,11,P.mg?'#cfc6b4':'#c45a4c');
@@ -89,8 +91,8 @@ function hud(){canBtn();if(st=='log'){campR();return}
   btn(30,500,200,52,'NEU VERSUCHEN');btn(250,500,200,52,'WEITER',1,'#b04a3a')}
  if(st=='debrief'&&RES){g.fillStyle='rgba(6,6,7,.8)';g.fillRect(0,0,W,H);T('AUFTRAG ERFÜLLT',240,120,32,'#b89a5a','center');T(L.name+' · '+L.date,240,152,15,'#9a9a90','center');
   const rows=[['Abschüsse',RES.kills],['Trefferquote',RES.shots?Math.round(RES.hits/RES.shots*100)+' %':'–'],['Munition übrig',RES.mg+' / '+RES.ca],['Zustand der Maschine',Math.round(RES.hp*100)+' %']];
-  if(RES.of)rows.splice(1,0,['Bomber am Ziel',RES.allies+' von '+RES.of]);
-  rows.forEach(([a,b],i)=>{T(a,70,210+i*34,16,'#cfc6b4');T(String(b),410,210+i*34,16,'#ece6da','right')});
+  if(RES.of)rows.splice(1,0,['Bomber am Ziel',RES.allies+' von '+RES.of]);for(const o of RES.obs||[])rows.push([o.t,o.st==='ok'?'erfüllt':'verfehlt']);
+  rows.forEach(([a,b],i)=>{g.font='800 16px system-ui';while(g.measureText(a).width>250&&a.length>8)a=a.slice(0,-2)+'…';T(a,70,210+i*34,16,'#cfc6b4');T(String(b),410,210+i*34,16,'#ece6da','right')});
   g.fillStyle='rgba(184,154,90,.4)';g.fillRect(70,232+rows.length*34-14,340,1);T('WAS WIRKLICH GESCHAH',240,268+rows.length*34,13,'#b89a5a','center');
   g.font='italic 16px Georgia,serif';g.textAlign='center';g.fillStyle='#d6cdb8';wrap(L.note||'',380).forEach((s,i)=>g.fillText(s,240,298+rows.length*34+i*23));T('Tippen ▸',W-24,H-30,14,'#9a9a90','right')}
  g.font='800 16px system-ui';for(const t of tx){g.globalAlpha=Math.min(1,t.life*2);T(t.s,t.x,t.y,14,t.c||'#ece6da','center')}g.globalAlpha=1}

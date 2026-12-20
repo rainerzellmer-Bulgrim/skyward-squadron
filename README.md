@@ -21,7 +21,8 @@ Die fertige Datei ist `docs/index.html`, einfach im Browser öffnen. Online übe
 - Akt I spielbar: Missionen 1 bis 3 (April bis Juni 1943), Missionen 4 bis 19 in Vorbereitung
 - Historische Maschinen als 3D-Datenblätter: A6M2 Zero, D3A2, G4M1, F4F-4 Wildcat, F4U-1 Corsair, P-38G Lightning
 - Bewaffnung der A6M2: 2 × 7,7 mm mit je 680 Schuss, 2 × 20 mm mit je 60 Schuss; keine Panzerung, keine selbstdichtenden Tanks
-- Zwischensequenzen als gezeichnete Manga-Seiten (Tusche, Raster, Krapprot) mit Entscheidungen; die Geschichte verzweigt nach Sieg, Niederlage und Abschuss wie bei Wing Commander
+- Zwischensequenzen als Manga-Seiten im Stil japanischer Farbholzschnitte (Indigo, Ocker, Krapprot) mit Entscheidungen; die Geschichte verzweigt nach Sieg, Niederlage und Abschuss wie bei Wing Commander
+- Nebenziele mit Folgen für die Geschichte, Funksprüche mit Porträt im Flug
 - Logbuch mit dem eigenen Weg, Eskorte mit eigenen Bordschützen, Funksprüche im Flug, Nachbesprechung mit historischer Notiz
 - Drei Schwierigkeitsgrade, Spielstand im Browser
 

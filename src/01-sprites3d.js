@@ -19,17 +19,20 @@ function optArt(key) { const A = ARTS[key], k = DPR; return A.fit ? { fitPx: A.f
 function inkify(c) {
   const w = c.width, h = c.height, x = c.getContext('2d'), d = x.getImageData(0, 0, w, h), p = d.data, o = x.createImageData(w, h), q = o.data, z = Math.max(3, Math.round(2.6 * DPR));
   const A = (i, j) => (i < 0 || j < 0 || i >= w || j >= h) ? 0 : p[(j * w + i) * 4 + 3], L = k => p[k] * .3 + p[k + 1] * .59 + p[k + 2] * .11;
+  const hx = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)), ST = typeof MSTYLES !== 'undefined' ? MSTYLES[MST] : null, INKC = ST ? hx(ST.ink) : [21, 19, 17], AKAC = ST ? hx(ST.aka) : [163, 39, 31], PAPC = ST ? hx(ST.paper) : [235, 229, 214], WB = ST && ST.pal ? ST.pal.map(hx) : null;
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
     const k = (j * w + i) * 4; if (p[k + 3] < 110) continue;
     const l = L(k), r = p[k], gg = p[k + 1], b = p[k + 2];
-    let col;
-    if (A(i - 2, j) < 110 || A(i + 2, j) < 110 || A(i, j - 2) < 110 || A(i, j + 2) < 110) col = 0;
-    else if (i + 1 < w && j + 1 < h && Math.abs(l - L(k + 4)) + Math.abs(l - L(k + w * 4)) > 70) col = 0;
+    let col, ed = 0;
+    if (A(i - 2, j) < 110 || A(i + 2, j) < 110 || A(i, j - 2) < 110 || A(i, j + 2) < 110) { col = 0; ed = 1; }
+    else if (i + 1 < w && j + 1 < h && Math.abs(l - L(k + 4)) + Math.abs(l - L(k + w * 4)) > 70) { col = 0; ed = 1; }
     else if (r > 95 && r > gg * 1.7 && r > b * 1.7) col = 2;
     else if (l < 30) col = 0;
     else if (l < 150) { const u = (i + j) % z - z / 2, v = (i - j + 1e4 * z) % z - z / 2, rad = Math.sqrt((150 - l) / 120) * z * .6; col = u * u + v * v < rad * rad ? 0 : 1; }
     else if (l < 195) col = (i + j) % (z + 2) === 0 ? 0 : 1; else col = 1;
-    const C = col === 0 ? [21, 19, 17] : col === 2 ? [163, 39, 31] : [235, 229, 214]; q[k] = C[0]; q[k + 1] = C[1]; q[k + 2] = C[2]; q[k + 3] = 255;
+    let C = col === 0 ? INKC : col === 2 ? AKAC : PAPC;
+    if (WB && col !== 2 && !ed) { C = l < 40 ? INKC : l < 78 ? WB[5] : l < 112 ? WB[4] : l < 150 ? WB[3] : l < 196 ? WB[1] : PAPC; } // Holzschnitt: Tonstufen als Farbflächen
+    const gr = WB && j % 5 === 0 ? .93 : 1; q[k] = C[0] * gr; q[k + 1] = C[1] * gr; q[k + 2] = C[2] * gr; q[k + 3] = 255;
   }
   x.putImageData(o, 0, 0); c.ink = 1; return c;
 }

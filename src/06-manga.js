@@ -8,7 +8,7 @@ const MSTYLES={
  druck:{n:'Kriegsdruck',d:'Zweifarbendruck der 1940er',paper:'#e3d6b8',ink:'#1c1a17',aka:'#b8281e',aka2:'#7d1a12',tone:'dots2',tc:'#a87a32',bw:3},
  noir:{n:'Noir',d:'Nur Schwarz und Weiß, harte Schatten',paper:'#efebe2',ink:'#0c0b0a',aka:'#b01e18',aka2:'#6a120e',tone:'noir',bw:3.5},
 };
-let MST='gekiga';
+let MST='hanga';
 function mStyle(id){const s=MSTYLES[id]||MSTYLES.gekiga;MST=MSTYLES[id]?id:'gekiga';PAPER=s.paper;INK=s.ink;AKA=s.aka;AKA2=s.aka2;TN={};MPAPER=null;
  if(MG&&MG.page)for(const p of MG.page.panels)mDraw(p)}
 /* Figuren: hair = Frisur oder Kopfbedeckung, wear = Kleidung, f = Frau, age = Falten, side = Standardseite im Panel (−1 links) */
