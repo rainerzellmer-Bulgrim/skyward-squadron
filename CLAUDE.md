@@ -1,0 +1,9 @@
+# Hinweise für Claude
+
+- Spieltexte, Kommentare und Commit-Nachrichten auf Deutsch.
+- Code liegt in `src/` (Module, verkettet in Dateinamen-Reihenfolge, gemeinsamer Gültigkeitsbereich, keine Imports). `docs/index.html` ist ein Build-Ergebnis: nie von Hand bearbeiten.
+- Nach jeder Änderung: `npm run build` und `npm test`, dann `docs/index.html` mitcommitten.
+- Neue Inhalte als Daten in `src/02-data.js` anlegen (Waffen `WP`, Flugzeuge `PL`, Gegner `EN`, Level `LEVELS`), nicht als Sonderfälle in der Logik.
+- Eigenständiges Spiel im Genre klassischer Flieger-Shooter: keine Namen, Grafiken oder Texte bestehender Spiele übernehmen.
+- Spielstand in `localStorage` unter `sq_save` (Version `v:1`). Änderungen am Format müssen alte Spielstände übernehmen.
+- Ziel ist das Handy: Touch-Bedienung, 480×800-Spielfeld, Leistung auf älteren Geräten im Blick behalten.
