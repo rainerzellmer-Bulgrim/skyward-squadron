@@ -2,6 +2,7 @@
 const CH={mara:{n:'Käpt’n Mara Voss',sk:'#e8b48c',hat:'#c8832a',u:'#3d6fb5',g:'#ffd34d'},hale:{n:'Kommandant Hale',sk:'#c99a74',hat:'#4a5a3a',u:'#56684a',g:'#9cd'},sparks:{n:'Sparks',sk:'#f0c39a',hat:'#d6403a',u:'#8a6a3a',g:'#fff'},vex:{n:'Admiral Vex',sk:'#1c1c24',hat:'#2a1b3d',u:'#3b2552',g:'#f33'}};
 let tl=[],ti=0,tc=0,tn=null;
 function cut(l,f){tl=l;ti=0;tc=0;tn=f;st='talk';en=[];eb=[];pb=[];pk=[];drag=null}
+function skipTalk(){if(st=='talk'){ti=tl.length;tn()}}
 function adv(){const l=tl[ti];if(tc<l.t.length){tc=l.t.length;return}ti++;tc=0;if(ti>=tl.length)tn()}
 const dot=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()};
 function face(c,x,y,talk){g.save();g.translate(x,y);const vx=c.g=='#f33';
@@ -18,4 +19,5 @@ function talkR(){const l=tl[ti],n=Math.min(l.t.length,tc|0),done=n>=l.t.length;
   g.fillStyle='rgba(12,14,16,.95)';g.strokeStyle='#d6b260';g.lineWidth=3;g.beginPath();g.roundRect(10,520,460,250,16);g.fill();g.stroke();
   g.save();g.beginPath();g.roundRect(24,534,130,150,12);g.clip();g.fillStyle=l.w=='vex'?'#3a1020':'#1d4468';g.fillRect(24,534,130,150);face(c,89,590,!done);g.restore();
   T(c.n,24,712,15,'#d6b260');g.font='600 19px system-ui,sans-serif';g.fillStyle='#fff';g.textAlign='left';wrap(l.t.slice(0,n),270).forEach((s,i)=>g.fillText(s,172,556+i*28))}
- if(done)T('Tippen ▸',W-24,H-30,14,'#b4bec6','right')}
+ if(done)T('Tippen ▸',W-24,H-30,14,'#b4bec6','right');
+ g.strokeStyle='rgba(214,178,96,.6)';g.lineWidth=1.2;g.beginPath();g.roundRect(W-150,14,136,34,6);g.stroke();T('Überspringen ▸▸',W-82,37,13,'#d6b260','center')}

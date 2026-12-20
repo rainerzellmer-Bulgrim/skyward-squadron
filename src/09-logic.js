@@ -1,7 +1,7 @@
 /* ===== LOGIK ===== */
 function spawn(ty,x,o={}){const d=EN[ty];if(d.ship&&!d.boss){const wx=waterX(x,o.y??-100,d.wr||20,-(d.wl||40),d.wu||400);if(wx==null)return;x=wx}const e={ty,d,x,x0:x,y:d.g?-100:-d.r-20,hp:d.hp*DIF[dif].hp|0,mhp:d.hp*DIF[dif].hp|0,t:0,fc:rr(.6,1.4),ph:rr(0,6),hit:0,rot:0,f1:1,f2:2,f3:0,sp:0,dir:x<240?1:-1,ta:Math.PI/2,...o};en.push(e);if(d.parts)bossParts(e);if(d.boss){warn=2.5;if(typeof needArt==='function')[d.s,...d.parts.map(p=>p.s)].forEach(k=>needArt(k))}}
 /* Waffenzonen eines Bosses als eigene Ziele anlegen (Position relativ zum Boss, aus den Montagepunkten des Modells) */
-function bossParts(e){const d=e.d,A=ARTS[d.s],M=Plane3D.MODELS[A.id],yaw=A.yaw||0,c=Math.cos(yaw),sn=Math.sin(yaw);
+function bossParts(e){const d=e.d,A=ARTS[d.s],M=d.mounts?{mounts:d.mounts}:Plane3D.MODELS[A.id],yaw=A.yaw||0,c=Math.cos(yaw),sn=Math.sin(yaw);
  const off=([mx,my])=>[(mx*c-my*sn)*A.s,-(mx*sn+my*c)*A.s];
  e.parts=[];e.wrecks=[];e.left=d.parts.length;e.armored=true;e.x=240;e.y=-d.hy-30;e.engLeft=d.parts.filter(p=>p.eng).length;e.p2=0;
  [e.cox,e.coy]=off(M.mounts[d.core.m]);e.smk=(d.smoke||[]).map(i=>off(M.mounts[i]));

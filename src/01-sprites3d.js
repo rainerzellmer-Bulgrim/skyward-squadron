@@ -8,7 +8,7 @@ const ARTS = {
   ace: { id: 'e_ace', fit: 54, yaw: Math.PI }, bomber: { id: 'e_bomber', fit: 116, yaw: Math.PI }, gunship: { id: 'e_gunship', fit: 124, yaw: Math.PI },
   boat: { s: 14 }, cruiser: { s: 14 }, bunker: { s: 14 }, flak: { s: 14 },
   tur_aa: { s: 14 }, tur_mid: { s: 14 }, tur_heavy: { s: 13 }, tur_quad: { s: 12 }, tur_cannon: { s: 12 }, tur_rocket: { s: 12 },
-  battleship: { s: 13, boss: 1 }, carrier: { s: 12, boss: 1 }, catapult: { s: 12 }, train: { s: 12, boss: 1, later: 1 }, zeppelin: { s: 11, yaw: Math.PI, boss: 1 }, zp_engine: { s: 11, yaw: Math.PI }, tesla: { s: 11 }, zp_hatch: { s: 11, yaw: Math.PI },
+  battleship: { s: 13, boss: 1 }, carrier: { s: 12, boss: 1 }, catapult: { s: 12 }, fortress: { id: 'e_gunship', s: 22, yaw: Math.PI, boss: 1, later: 1 }, train: { s: 12, boss: 1, later: 1 }, zeppelin: { s: 11, yaw: Math.PI, boss: 1 }, zp_engine: { s: 11, yaw: Math.PI }, tesla: { s: 11 }, zp_hatch: { s: 11, yaw: Math.PI },
 };
 for (const k in ARTS) ARTS[k].id = ARTS[k].id || k;
 let W3 = null, M3 = {};
@@ -52,7 +52,7 @@ function pump3() {
   if (!W3) {
     W3 = [];
     try {
-      const src = `(${plane3dModule})(self);const M={};onmessage=e=>{const d=e.data;if(d.t){const r=Plane3D.terrain(d.o.L,d.o.d1,d.o.w,d.o.h,d.o.k);postMessage({t:d.t,w:r.w,h:r.h,data:r.data.buffer},[r.data.buffer]);return}const m=M[d.id]||(M[d.id]=Plane3D.build(d.id)),r=Plane3D.render(m,d.o);postMessage({id:d.id,a:d.a,roll:d.roll,w:r.w,h:r.h,data:r.data.buffer,anchors:r.anchors},[r.data.buffer])};`;
+      const src = `(${plane3dModule})(self);const M={};onmessage=e=>{const d=e.data;if(d.t){const o=d.o,r=o.cloud?Plane3D.clouds(o.C,o.d1,o.w,o.h,o.k):Plane3D.terrain(o.L,o.d1,o.w,o.h,o.k);postMessage({t:d.t,w:r.w,h:r.h,data:r.data.buffer},[r.data.buffer]);return}const m=M[d.id]||(M[d.id]=Plane3D.build(d.id)),r=Plane3D.render(m,d.o);postMessage({id:d.id,a:d.a,roll:d.roll,w:r.w,h:r.h,data:r.data.buffer,anchors:r.anchors},[r.data.buffer])};`;
       const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
       for (let i = 0; i < ((navigator.hardwareConcurrency || 2) >= 4 ? 2 : 1); i++) {
         const w = new Worker(url); w.job = null;
@@ -67,7 +67,7 @@ function pump3() {
   pump3.busy = true;
   setTimeout(() => {
     const j = Q3.shift(); pump3.busy = false; if (!j) return;
-    if (j.t) { const o = optTer(j), r = Plane3D.terrain(o.L, o.d1, o.w, o.h, o.k); doneTer(j.t, { ...r, data: r.data.buffer }); return; }
+    if (j.t) { const o = optTer(j), r = o.cloud ? Plane3D.clouds(o.C, o.d1, o.w, o.h, o.k) : Plane3D.terrain(o.L, o.d1, o.w, o.h, o.k); doneTer(j.t, { ...r, data: r.data.buffer }); return; }
     const id = j.a ? ARTS[j.a].id : j.id, m = M3[id] || (M3[id] = Plane3D.build(id)), res = Plane3D.render(m, j.a ? optArt(j.a) : opt3(j.id, j.r));
     j.a ? doneArt(j.a, { ...res, data: res.data.buffer }) : done3(j.id, j.r, { ...res, data: res.data.buffer });
   }, 0);
@@ -103,7 +103,7 @@ function prop3(x, y, s, Rr, n, dir, t) {
 /* Spielerflugzeug: zwei benachbarte Neigungsbilder überblendet, dazu Propeller, Düsen, Spulen, Lichter */
 function drawPlayer3(set, deg, x, y, t) {
   const [A, B, f] = frame3(set, deg), L = 76, k = A.img.width / L, hw = A.img.width / 2;
-  g.globalAlpha = .25; g.drawImage(A.sh, x - L / 2 + 16, y - L / 2 + 26, L, L); g.globalAlpha = 1;
+  g.globalAlpha = .25 * shK(x + 16, y + 26); g.drawImage(A.sh, x - L / 2 + 16, y - L / 2 + 26, L, L); g.globalAlpha = 1;
   g.drawImage(A.img, x - L / 2, y - L / 2, L, L);
   if (B !== A && f > .02) { g.globalAlpha = f; g.drawImage(B.img, x - L / 2, y - L / 2, L, L); g.globalAlpha = 1; }
   const P2 = (p, q) => [x + (p[0] + (q[0] - p[0]) * f - hw) / k, y + (p[1] + (q[1] - p[1]) * f - hw) / k], s = A.an.scale / k;

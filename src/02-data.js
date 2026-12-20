@@ -49,7 +49,12 @@ const EN={
    {m:2,s:'tur_aa',hp:30,r:13,sc:300,rate:1,fire:{n:2,sp:.12,v:260}},{m:3,s:'tur_aa',hp:30,r:13,sc:300,rate:1.05,fire:{n:2,sp:.12,v:260}},
    {m:4,s:'tur_mid',hp:65,r:16,sc:700,rate:2.1,fire:{n:3,sp:.2,v:210,k:1}},{m:5,s:'tur_mid',hp:65,r:16,sc:700,rate:2.3,fire:{n:3,sp:.2,v:210,k:1}},
    {m:6,s:'catapult',hp:90,r:20,sc:1200,rot:0,launch:'scout',rate:3.4}],core:{m:7}},
- /* Panzerzug: fertige Assets für einen späteren reinen Landlevel (zurzeit in keinem Level eingesetzt) */
+ /* Sturmfestung: riesiger Bomber über den Wolken, Geschütztürme auf Rumpf und Flügeln (Montagepunkte in Modelleinheiten des Kampfflugschiffs) */
+ boss5:{bd:18,ram:0,hp:320,sc:30000,s:'fortress',r:30,ai:'boss',g:1,air:1,rot:0,boss:1,name:'Sturmfestung',m:.75,kr:[1,16],move:'float',hx:170,hy:110,hull:2,
+  mounts:[[0,4.6],[0,2.0],[0,-2.4],[3.75,-0.4],[-3.75,-0.4],[0,-5.0],[0,0.6]],
+  parts:[{m:0,s:'tur_cannon',hp:90,r:18,sc:1000,rate:2.2,fire:{n:3,sp:.14,v:230,k:1}},{m:1,s:'tur_quad',hp:55,r:15,sc:600,rate:.8,fire:{n:2,sp:.1,v:260}},{m:2,s:'tur_quad',hp:55,r:15,sc:600,rate:.85,fire:{n:2,sp:.1,v:260}},
+   {m:3,s:'tur_quad',hp:50,r:14,sc:500,rate:.9,fire:{n:2,sp:.1,v:250}},{m:4,s:'tur_quad',hp:50,r:14,sc:500,rate:.95,fire:{n:2,sp:.1,v:250}},{m:5,s:'tur_aa',hp:45,r:13,sc:400,rate:1.1,fire:{n:1,sp:0,v:270}}],core:{m:6}},
+ /* Panzerzug: fährt im Landlevel Bahnlinie auf den Schienen des Geländes */
  train_boss:{bd:16,ram:0,hp:220,sc:16000,s:'train',r:24,ai:'boss',g:1,rot:0,boss:1,name:'Glutexpress',m:.85,kr:[1,9],move:'rail',hx:17,hy:184,hull:4,smoke:[5],
   parts:[{m:0,s:'tur_rocket',hp:80,r:18,sc:900,rate:2.6,fire:{n:7,sp:.14,v:200},rot:0},{m:1,s:'tur_cannon',hp:90,r:20,sc:1000,rate:2,fire:{n:3,sp:.12,v:230,k:1}},
    {m:2,s:'tur_quad',hp:45,r:14,sc:500,rate:.7,fire:{n:2,sp:.1,v:260}},{m:3,s:'tur_quad',hp:45,r:14,sc:500,rate:.75,fire:{n:2,sp:.1,v:260}}],core:{m:4}},
@@ -74,21 +79,21 @@ const L1W=[
  {t:52,ty:'scout',n:6,x:60,dx:70,dt:.4,o:{amp:80}},
  {t:22,ty:'cruiser',x:240,drop:{0:'C'}},{t:30,ty:'ace',n:3,x:80,dx:160,dt:.5},{t:42,ty:'gunship',x:240,drop:{0:'C'}},
  {t:58,ty:'boss',x:240}];
-function expand(L){if(L.gen!=null)return buildL(L.gen).sort((a,b)=>a.t-b.t);const s=[];for(const w of L.waves)for(let i=0;i<(w.n||1);i++)s.push({t:w.t+i*(w.dt||0),ty:w.ty,x:w.sc?40+(i*173)%400:w.x+i*(w.dx||0),o:{...w.o,drop:(w.drop||{})[i]||0}});return s.sort((a,b)=>a.t-b.t)}
+function expand(L){if(L.gen!=null)return buildL(L.gen,L).sort((a,b)=>a.t-b.t);const s=[];for(const w of L.waves)for(let i=0;i<(w.n||1);i++)s.push({t:w.t+i*(w.dt||0),ty:w.ty,x:w.sc?40+(i*173)%400:w.x+i*(w.dx||0),o:{...w.o,drop:(w.drop||{})[i]||0}});return s.sort((a,b)=>a.t-b.t)}
 const D=(w,t)=>({w,t});
-function buildL(k){const s=[],a=(t,ty,x,o)=>s.push({t,ty,x,o});let t=2;
+function buildL(k,L={}){const s=[],a=(t,ty,x,o)=>s.push({t,ty,x,o});let t=2; // L.noSea: Level ohne Wasser, statt Schiffen kommen Flugzeuge
  for(let w=0;w<13;w++){const m=(w+k*2)%9,n=4+k+(w%3);
   if(m==0)for(let i=0;i<n;i++)a(t+i*.4,'scout',50+i*(380/n),{amp:60+k*12});
   else if(m==1){a(t,'raider',100+w*13%80);a(t+.8,'raider',380-w*17%80,{drop:w%4==1?'P':0})}
   else if(m==2)for(let i=0;i<n+2;i++)a(t+i*.3,'diver',40+(i*173+w*61)%400);
-  else if(m==3){a(t,'boat',120+w*20%100);a(t+1,'boat',300+w*7%80,{drop:w%5==3?'W':0})}
+  else if(m==3){if(L.noSea){a(t,'raider',120+w*20%100);a(t+.8,'raider',360-w*7%80,{drop:w%5==3?'W':0})}else{a(t,'boat',120+w*20%100);a(t+1,'boat',300+w*7%80,{drop:w%5==3?'W':0})}}
   else if(m==4)a(t,'bomber',140+w*29%200,{drop:w%2?'B':'P'});
   else if(m==5)for(let i=0;i<n;i++)a(t+i*.35,'scout',430-i*(380/n),{amp:50});
   else if(m==6){} // Stellungen an Land kommen aus dem Gelände (LEVELS[...].terrain.defs)
   else if(m==7)for(let i=0;i<3;i++)a(t+i*.5,'ace',80+i*160);
-  else a(t,w%2?'gunship':'cruiser',240,{drop:'C'});
+  else a(t,w%2||L.noSea?'gunship':'cruiser',240,{drop:'C'});
   t+=4.2-k*.3}
- a(t+3,'boss'+(k+1),240);return s}
+ a(t+3,L.boss||'boss'+(k+1),240);return s}
 const STORY={intro:[D('','Aurora-Archipel, 1944. Seit dem Frühjahr brennen die Inseln. Die Obsidian-Armada nimmt sich, was sie will.'),D('hale','Voss. Die Armada hat den Aurora-Kern erbeutet. Ohne seine Kristalle stehen unsere Maschinen in einer Woche still.'),D('mara','Dann holen wir ihn zurück. Wo liegt ihre Flotte?'),D('hale','Im Korallenmeer. Du fliegst allein. Von der Dritten Staffel ist gestern niemand zurückgekommen.'),D('sparks','Ich habe die Maschine die ganze Nacht durchgesehen. Bring Gold und Kristalle mit, dann rüste ich im Hangar nach. Und bring sie heil zurück.'),D('mara','Ich verspreche nichts, Sparks. Skyward Squadron, Start.')],
  end:[D('','Der Aurora-Kern ist zurück. Was er gekostet hat, steht auf keiner Karte.'),D('','Am Horizont sammelt sich bereits die nächste Flotte.'),D('','ENDE von KAPITEL 1 – Fortsetzung folgt')]};
 /* Gelände je Stage. Kartenweg d in Pixeln (70 px je Sekunde, bis der Endgegner kommt); x 0..480.
@@ -125,7 +130,22 @@ const TER3={type:'storm',seed:7,open:950,
   {x:115,d:4650,r:95,s:14,h:1.9},{x:405,d:5250,r:80,s:15,h:1.8},{x:160,d:5950,r:100,s:16,h:1.9},{x:420,d:6650,r:72,s:17,h:1.8},{x:95,d:7350,r:90,s:18,h:1.9},{x:380,d:8050,r:85,s:19,h:1.8}],
  structs:[{t:'light',x:435,d:3305},...fortW(50,1150,56,.1),...fortW(100,1480,70,.15),...fortW(390,1530,64,-.1),...fortW(95,3760,70,-.12),...fortW(390,3800,68,.1),...fortW(115,4650,90,.05),...fortW(160,5950,96,-.1)],
  defs:[['flak',50,1150],['flak',430,1030],['bunker',100,1480],['bunker',390,1530],['flak',245,1600],['flak',455,2500],['flak',60,3150],['bunker',95,3760],['bunker',390,3800,'P'],['flak',245,3890]]};
+/* Landlevel: Felder, Wälder, Flüsse mit Brücken, Dörfer; die Bahnlinie läuft ab d 2700 gerade bei x 240, dort fährt der Panzerzug */
+const TER4={type:'land',seed:11,rails:1,base:'rgb(94,98,60)',
+ rivers:[{pts:[[-20,1750],[140,1900],[300,2080],[520,2280]],w:44},{pts:[[520,5200],[380,5380],[260,5560],[120,5760],[-20,5900]],w:40}],
+ lakes:[{x:90,d:3800,r:58},{x:410,d:6500,r:70}],
+ structs:[{t:'road',x1:-10,d1:420,x2:490,d2:640,w:8},{t:'road',x1:100,d1:2900,x2:490,d2:3300,w:7},{t:'road',x1:300,d1:1320,x2:470,d2:1250,w:6},
+  {t:'bridge',x:257,d:2033,w:18,h:170,a:.04},{t:'bridge',x:240,d:5589,w:18,h:170,a:0},
+  {t:'rail',x1:360,d1:-20,x2:330,d2:900},{t:'rail',x1:330,d1:900,x2:270,d2:1700},{t:'rail',x1:270,d1:1700,x2:243,d2:2400},{t:'rail',x1:243,d1:2400,x2:240,d2:2700},{t:'rail',x1:240,d1:2700,x2:240,d2:9800},
+  hz(80,480,13,10,RED),hz(104,520,11,12,WALL),hz(60,540,12,9,OCH),hz(130,470,10,10,RED,.2),hz(92,560,14,9,WALL),
+  hz(318,1360,16,9,WALL),hz(342,1300,11,10,RED),hz(280,1290,12,9,OCH),
+  hz(110,3000,12,10,RED),hz(136,3030,11,9,WALL),hz(84,3050,10,12,OCH),hz(380,4200,13,10,RED),hz(404,4230,10,11,WALL),hz(360,4250,12,9,RED,.3)],
+ defs:[['flak',180,820],['flak',410,900],['bunker',300,1400],['flak',120,1500],['flak',380,1900],['bunker',180,2250],['flak',330,2500],['bunker',140,3100,'P'],['flak',350,3150],['flak',150,3600],['bunker',340,3700],['flak',120,4300],['flak',360,4400]]};
+/* Über den Wolken: der Boden (Riffinseln) liegt weit unten, zieht mit 45 % des Tempos vorbei und liegt im Dunst */
+const TER5={type:'reef',seed:9,reef:1,open:950,par:.45,islands:[{x:120,d:1300,r:70,s:3},{x:380,d:1900,r:55,s:4},{x:200,d:2600,r:90,s:5},{x:420,d:3300,r:60,s:6},{x:90,d:4000,r:75,s:7}],structs:[],defs:[]};
 const LEVELS=[
-{name:'Korallenmeer',dm:1,waves:L1W,terrain:TER1,pre:[D('hale','Ihre Schiffe riegeln den Pass ab, Bomber decken sie von oben. Brich durch, Voss.')],post:[D('vex','Nicht schlecht, Voss. Aber der Kern ist längst auf dem Weg zur Glutküste. Komm und hol ihn dir, wenn du dich traust.'),D('hale','Er zieht sich nach Osten zurück. Folge ihm.')]},
-{name:'Glutküste',dm:1.4,gen:1,terrain:TER2,tint:'rgba(235,150,60,.1)',pre:[D('sparks','Glutküste. Batterien an Land, Kanonenboote vor der Küste und irgendwo da draußen ein Träger. Sammle die Versorgungskisten ein, wir brauchen jedes Teil.')],post:[D('sparks','Ich empfange den Kern noch … Vex bringt ihn in die Sturmfront. Dort kommt kein Funk mehr durch.'),D('vex','Kein Funk. Kein Ausweg. Nur ich und du, Voss.'),D('mara','Dann bleibt nur der Sturm.')]},
-{name:'Sturmfront',dm:1.9,gen:2,terrain:TER3,tint:'rgba(10,16,48,.3)',rain:1,pre:[D('','Die Sturmfront. Blitze zerreißen den Himmel.'),D('mara','Sparks, ich höre dich kaum … Alles auf eine Karte.')],post:[D('vex','Unmöglich … der Kern …'),D('mara','Er gehört niemandem, Vex. Am wenigsten dir.')]}];
+{name:'Korallenmeer',layer:'Meer',dm:1,waves:L1W,terrain:TER1,pre:[D('hale','Ihre Schiffe riegeln den Pass ab, Bomber decken sie von oben. Brich durch, Voss.')],post:[D('vex','Nicht schlecht, Voss. Aber der Kern ist längst auf dem Weg zur Glutküste. Komm und hol ihn dir, wenn du dich traust.'),D('hale','Er zieht sich nach Osten zurück. Folge ihm.')]},
+{name:'Glutküste',layer:'Küste',dm:1.4,gen:1,terrain:TER2,tint:'rgba(235,150,60,.1)',pre:[D('sparks','Glutküste. Batterien an Land, Kanonenboote vor der Küste und irgendwo da draußen ein Träger. Sammle die Versorgungskisten ein, wir brauchen jedes Teil.')],post:[D('sparks','Ich empfange den Kern noch … Vex bringt ihn in die Sturmfront. Dort kommt kein Funk mehr durch.'),D('vex','Kein Funk. Kein Ausweg. Nur ich und du, Voss.'),D('mara','Dann bleibt nur der Sturm.')]},
+{name:'Sturmfront',layer:'Felsinseln',dm:1.9,gen:2,fin:1,terrain:TER3,tint:'rgba(10,16,48,.3)',rain:1,pre:[D('','Die Sturmfront. Blitze zerreißen den Himmel.'),D('mara','Sparks, ich höre dich kaum … Alles auf eine Karte.')],post:[D('vex','Unmöglich … der Kern …'),D('mara','Er gehört niemandem, Vex. Am wenigsten dir.')]},
+{name:'Bahnlinie',layer:'Land',dm:2.1,gen:3,noSea:1,boss:'train_boss',terrain:TER4,pre:[D('hale','Hinterland. Die Armada schafft Nachschub mit einem Panzerzug an die Front. Folge den Schienen, Voss, und halte ihn auf.')],post:[D('sparks','Der Zug steht. Ab jetzt muss ihr Nachschub laufen.')]},
+{name:'Über den Wolken',layer:'Über den Wolken',dm:2.3,gen:4,noSea:1,boss:'boss5',terrain:TER5,clouds:{seed:7,cover:.62},haze:'rgba(108,122,138,.42)',pre:[D('mara','Unter uns nur Wolken. Wenn sie von oben kommen, sehe ich zuerst ihre Schatten.')],post:[D('hale','Die Sturmfestung ist gefallen. Komm nach Hause, Voss.')]}];

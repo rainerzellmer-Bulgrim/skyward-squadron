@@ -59,7 +59,11 @@ Ideen für weitere Bosse: Festung auf einer Klippe, U-Boot-Mutterschiff, das auf
 - Das Gelände ist eine Höhenkarte (`Plane3D.terrain`, `terrainH`) und wird in Streifen von 256 px im Web Worker gerendert. Meer, Schaum und Tönung sind in die Streifen eingebacken, deshalb kostet das Gelände keine zusätzliche Füllrate.
 - Bunker und Flak stehen immer an Land, weil sie aus `defs` an festen Kartenpunkten erscheinen und mit dem Boden mitlaufen. Schiffe suchen sich beim Erscheinen eine Wasserbahn ohne Land auf ihrem ganzen Weg (`waterX`). Ein Test prüft beides für alle Stages.
 - Die Fluggeschwindigkeit `V` steuert Meer, Gelände, Wolken und Bodenziele gemeinsam; beim Endgegner wird sie langsamer.
-- Jede Stage beginnt mit offenem Meer (`open`, erste 950 px), dann kommt Land.
+- Jede Meer-Stage beginnt mit offenem Meer (`open`, erste 950 px), dann kommt Land.
+- Landlevel (`type: 'land'`): Hügel als Grundebene, Felder mit Hecken, Wälder, Flüsse (`rivers`, Polylinien mit Breite) mit Brücken (`bridge`), Seen (`lakes`), Straßen, Schienen (`rail`), Dörfer. `rails: 1` lässt den Panzerzug auf den Geländeschienen fahren, `base` ist die Farbe, solange ein Streifen lädt.
+- Über den Wolken (`clouds: { seed, cover }` am Level): Wolkendecke im vollen Tempo, der Boden darunter mit `par` (z. B. 0,45) langsamer und im Dunst (`haze`). Schatten von Flugzeugen und Bossen fallen nur auf Wolken.
+- Stage 4 Bahnlinie (Land, Panzerzug) und Stage 5 Über den Wolken (Sturmfestung) zeigen die neuen Ebenen.
+- Story-Entwurf für den Umbau zur Pazifik-Geschichte: [Akanezora – Roter Himmel](https://claude.ai/artifact/3XvFKqresnvNNBnbhJBQ6h).
 - Stage 1 Korallenmeer: Riffinseln mit Palmen und Korallenbänken. Stage 2 Glutküste: Küste mit Straße, Hafen, Dörfern, Leuchtturm und Küstenbatterien. Stage 3 Sturmfront: dunkle Felsinseln mit Festungsmauern.
 
 ## Nächste Ideen

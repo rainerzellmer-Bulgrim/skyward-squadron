@@ -58,7 +58,8 @@ S.pkM=pk2(36,x=>{x.fillStyle='#5e1a1e';x.fillRect(-5,-15,10,10);x.fillStyle='#1c
  x.fillStyle='#c4a467';x.beginPath();x.arc(0,3,3.6,0,TAU);x.fill();x.strokeStyle='rgba(0,0,0,.4)';x.lineWidth=.8;x.stroke()});
 S.pkG=pk2(14,x=>{x.fillStyle='#7a6128';x.beginPath();x.arc(0,0,6,0,TAU);x.fill();x.fillStyle='#b9963f';x.beginPath();x.arc(-.4,-.4,4.6,0,TAU);x.fill();x.fillStyle='rgba(255,240,200,.35)';x.beginPath();x.arc(-1.6,-1.8,1.6,0,TAU);x.fill()});
 /* Vignette: dunkle Ränder für eine gedrückte Stimmung (halbe Auflösung, wird nur in Randstreifen gezeichnet) */
-S.vig=spr(240,400,x=>{const q=x.createRadialGradient(120,190,90,120,200,300);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(.55,'rgba(0,4,8,.16)');q.addColorStop(1,'rgba(0,4,8,.62)');x.fillStyle=q;x.fillRect(0,0,240,400)});
+const vg=(w,h,x0,y0,x1,y1,a)=>spr(w,h,x=>{const q=x.createLinearGradient(x0,y0,x1,y1);q.addColorStop(0,`rgba(0,4,8,${a})`);q.addColorStop(1,'rgba(0,4,8,0)');x.fillStyle=q;x.fillRect(0,0,w,h)});
+S.vig=[vg(8,120,0,0,0,120,.5),vg(8,140,0,140,0,0,.55),vg(60,8,0,0,60,0,.42),vg(60,8,60,0,0,0,.42)]; // oben, unten, links, rechts: laufen nach innen auf null aus
 /* Gegnerfeuer: Leuchtspurgeschoss (0) und schwere Granate (1), Spitze oben, im Spiel in Flugrichtung gedreht (2-fache Auflösung) */
 const tracer=(w,h,hw,core,glowC,tail)=>spr(w,h,x=>{const cx=w/2;x.save();x.translate(cx,h*.3);x.scale(1,h/w*.9);const q=x.createRadialGradient(0,0,0,0,0,w/2);q.addColorStop(0,glowC);q.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=q;x.fillRect(-w/2,-w/2,w,w);x.restore();
  const l=x.createLinearGradient(0,h*.12,0,h*.95);l.addColorStop(0,core);l.addColorStop(.25,tail);l.addColorStop(1,'rgba(120,40,10,0)');x.strokeStyle=l;x.lineCap='round';x.lineWidth=hw;x.beginPath();x.moveTo(cx,h*.12);x.lineTo(cx,h*.95);x.stroke();

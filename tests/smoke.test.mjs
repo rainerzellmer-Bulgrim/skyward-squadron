@@ -66,9 +66,9 @@ test('Stages werden der Reihe nach freigeschaltet, Schwierigkeitsgrade auch', ()
   assert.equal(g.lvUnl(1), true);
 });
 
-test('Alle drei Stages lassen sich mit Zwischensequenzen abschließen', () => {
+test('Alle Stages lassen sich mit Zwischensequenzen abschließen', () => {
   const g = boot({ v: 1, own: { hornet: 1 }, upg: { hornet: { main: 3 } } });
-  for (const s of [0, 1, 2]) {
+  for (let s = 0; s < g.LEVELS.length; s++) {
     assert.equal(play(g, s, 0), 'clear', `Stage ${s + 1}`);
     g.action(); g.talkAll();
     if (g.st === 'shop') g.shopGo();
@@ -154,7 +154,7 @@ test('Windklinge schneidet durch hintereinander stehende Gegner', () => {
 });
 
 test('Bosse: Waffenzonen zuerst, dann der Kern', () => {
-  for (const [lv, key] of [[0, 'boss'], [1, 'boss2'], [2, 'boss3'], [1, 'train_boss']]) {
+  for (const [lv, key] of [[0, 'boss'], [1, 'boss2'], [2, 'boss3'], [3, 'train_boss'], [4, 'boss5']]) {
     const g = boot({ v: 1, own: { hornet: 1 }, upg: {}, intro: 1, prog: [1, 1, 1] });
     g.startMission(lv, 0); g.talkAll(); g.en.length = 0; g.P.inv = 999;
     g.spawn(key, 240); const b = g.en.find(e => e.d.boss);
@@ -173,8 +173,8 @@ test('Bosse: Waffenzonen zuerst, dann der Kern', () => {
 });
 
 test('Gelände: Stellungen stehen an Land, Schiffe fahren auf Wasser', () => {
-  for (const lv of [0, 1, 2]) {
-    const g = boot({ v: 1, own: { hornet: 1 }, upg: {}, intro: 1, prog: [1, 1, 1] });
+  for (let lv = 0; lv < 5; lv++) {
+    const g = boot({ v: 1, own: { hornet: 1 }, upg: {}, intro: 1, prog: [1, 1, 1, 1, 1] });
     g.startMission(lv, 0); g.talkAll();
     const L = g.LEVELS[lv].terrain, H3 = (x, d) => g.Plane3D.terrainH(L, x, d), seen = new Set();
     let ground = 0, ships = 0;
@@ -188,7 +188,7 @@ test('Gelände: Stellungen stehen an Land, Schiffe fahren auf Wasser', () => {
       }
     }
     assert.equal(ground, L.defs.length, `Stage ${lv + 1}: alle Stellungen aus dem Gelände erscheinen`);
-    assert.ok(ships >= 2, `Stage ${lv + 1}: Schiffe erscheinen (${ships})`);
+    if (g.LEVELS[lv].noSea) assert.equal(ships, 0, `Stage ${lv + 1}: keine Schiffe ohne Wasser`); else assert.ok(ships >= 2, `Stage ${lv + 1}: Schiffe erscheinen (${ships})`);
   }
 });
 
@@ -226,10 +226,18 @@ test('Ultima-Knopf nur mit ausgerüsteter Ultima sichtbar', () => {
 
 test('Jede Stage beginnt mit offenem Meer, Land kommt erst später', () => {
   const g = boot({ v: 1, own: { hornet: 1 }, upg: {} });
-  for (const L of g.LEVELS) {
+  for (const L of g.LEVELS.filter(L => L.terrain.type !== 'land')) {
     let land = -1;
     for (let d = 0; d < 950; d += 8) for (let x = -40; x <= 520; x += 8) land = Math.max(land, g.Plane3D.terrainH(L.terrain, x, d));
     assert.ok(land < -0.98, L.name + ': die ersten 950 px sind reines Meer (höchster Wert ' + land.toFixed(2) + ')');
     assert.ok(L.terrain.defs.every(([, , d]) => d > 950), L.name + ': keine Stellung am Levelanfang');
   }
+});
+
+test('Über den Wolken: Wolkendecke mit Lücken, Schatten nur auf Wolken', () => {
+  const g = boot({ v: 1, own: { hornet: 1 }, upg: {} });
+  const C = g.LEVELS[4].clouds; let lo = 1, hi = 0;
+  for (let d = 0; d < 3000; d += 37) for (let x = 0; x < 480; x += 41) { const v = g.Plane3D.cloudD(C, x, d); lo = Math.min(lo, v); hi = Math.max(hi, v); }
+  assert.equal(lo, 0, 'es gibt Lücken in der Wolkendecke'); assert.equal(hi, 1, 'es gibt geschlossene Wolken');
+  assert.ok(g.LEVELS[4].terrain.par < 1, 'der Boden unter den Wolken zieht langsamer vorbei');
 });

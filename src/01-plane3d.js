@@ -755,6 +755,8 @@ const MODELS = {
 const TPAL = {
   reef: { sh: [52, 136, 134], sh2: [20, 88, 104], sand: [186, 172, 132], wet: [156, 142, 102], veg: [62, 106, 56], veg2: [36, 80, 44], rock: [108, 110, 104], tree: [24, 66, 36], palm: 1, surf: [214, 222, 222] },
   coast: { sh: [60, 136, 132], sh2: [22, 90, 104], sand: [192, 168, 122], wet: [160, 140, 98], veg: [138, 128, 80], veg2: [94, 102, 58], rock: [126, 92, 68], tree: [66, 80, 42], surf: [212, 218, 214] },
+  land: { sh: [56, 84, 80], sh2: [28, 52, 56], sand: [138, 126, 96], wet: [98, 90, 70], veg: [88, 98, 58], veg2: [38, 56, 34], rock: [104, 100, 92], tree: [30, 50, 30], hedge: [46, 62, 38], surf: [150, 158, 150],
+    fields: [[100, 108, 62], [118, 114, 70], [92, 100, 56], [132, 120, 80], [108, 92, 60], [84, 96, 54], [122, 122, 86], [96, 84, 56]] },
   storm: { sh: [46, 100, 108], sh2: [20, 62, 76], sand: [140, 136, 120], wet: [108, 104, 92], veg: [64, 88, 58], veg2: [44, 64, 44], rock: [92, 96, 100], tree: [34, 56, 38], surf: [196, 206, 210] },
 };
 function coastX(L, d) { // Küstenlinie links (stückweise linear zwischen Stützpunkten)
@@ -764,6 +766,7 @@ function coastX(L, d) { // Küstenlinie links (stückweise linear zwischen Stüt
   const t = (d - c[i][0]) / (c[i + 1][0] - c[i][0]), s = t * t * (3 - 2 * t); return mix(c[i][1], c[i + 1][1], s);
 }
 function terrainH(L, x, d) {
+  if (L.type === 'land') return landH(L, x, d);
   const op = L.open || 0; if (d < op) return -1; // offenes Meer am Levelanfang
   let h = -1;
   if (L.reef) h = Math.max(h, -1 + (0.38 + 0.5 * sstep(0.56, 0.78, vnoise(x * 0.006 + L.seed, d * 0.006, 1) * 0.7 + vnoise(x * 0.02, d * 0.02, 2) * 0.3)) * sstep(op, op + 500, d));
@@ -777,12 +780,28 @@ function terrainH(L, x, d) {
   if (L.type === 'storm' && h > 0) h += Math.min(1, h * 4) * (0.3 * (vnoise(x * 0.045, d * 0.045, 19) - 0.5) + 0.12 * (vnoise(x * 0.14, d * 0.14, 20) - 0.5));
   return h;
 }
+/* Landlevel: sanfte Hügel als Grundebene, Flüsse (Polylinien [x, d] mit Breite w) und Seen schneiden sich ein */
+function landH(L, x, d) {
+  let h = 0.24 + 0.2 * vnoise(x * 0.0035 + L.seed, d * 0.0035, 21) + 0.06 * vnoise(x * 0.018, d * 0.018, 22);
+  for (const R of L.rivers || []) {
+    const p = R.pts, xs = x + 34 * (vnoise(d * 0.005 + L.seed, x * 0.004, 27) - 0.5); let dm = 1e9;
+    for (let i = 0; i < p.length - 1; i++) dm = Math.min(dm, segDist(xs, d, p[i][0], p[i][1], p[i + 1][0], p[i + 1][1]));
+    const w = R.w * (0.85 + 0.3 * vnoise(d * 0.01, x * 0.01, 26));
+    if (dm < w * 1.6) h = Math.min(h, dm < w * 0.9 ? mix(-0.55, 0.06, sstep(w * 0.3, w * 0.9, dm)) : mix(0.06, h, sstep(w * 0.9, w * 1.6, dm)));
+  }
+  for (const K of L.lakes || []) {
+    const q = Math.hypot((x - K.x) / (K.rx || K.r), (d - K.d) / (K.ry || K.r)) * (1 + 0.25 * (vnoise(x * 0.03, d * 0.03, 28) - 0.5));
+    if (q < 1.2) h = Math.min(h, mix(-0.5, h, sstep(0.7, 1.15, q)));
+  }
+  return h;
+}
 function inRect(S, x, d) { const c = Math.cos(S.a || 0), s = Math.sin(S.a || 0), lx = (x - S.x) * c + (d - S.d) * s, ld = -(x - S.x) * s + (d - S.d) * c; return [lx, ld, Math.abs(lx) < S.w / 2 && Math.abs(ld) < S.h / 2]; }
 function terrain(L, d1, w, hgt, k) {
   const P = TPAL[L.type] || TPAL.reef, W = Math.round(w * k), Hh = Math.round(hgt * k), out = new Uint8ClampedArray(W * Hh * 4);
   const G = new Float32Array((W + 2) * (Hh + 2));
   for (let j = 0; j < Hh + 2; j++) for (let i = 0; i < W + 2; i++) G[j * (W + 2) + i] = terrainH(L, (i - 1) / k, d1 - (j - 1) / k);
-  const structs = (L.structs || []).filter(S => { const lo = S.t === 'road' ? Math.min(S.d1, S.d2) : S.d - (S.h || 12), hi = S.t === 'road' ? Math.max(S.d1, S.d2) : S.d + (S.h || 12); return lo < d1 + 30 && hi > d1 - hgt - 30; });
+  const ln = S => S.t === 'road' || S.t === 'rail';
+  const structs = (L.structs || []).filter(S => { const lo = ln(S) ? Math.min(S.d1, S.d2) : S.d - (S.h || 12), hi = ln(S) ? Math.max(S.d1, S.d2) : S.d + (S.h || 12); return lo < d1 + 30 && hi > d1 - hgt - 30; });
   const LX = -0.52, LY = 0.42, LZ = 0.75; const TOK = new Map();
   for (let j = 0; j < Hh; j++) for (let i = 0; i < W; i++) {
     const gi = (j + 1) * (W + 2) + (i + 1), h = G[gi], x = i / k, d = d1 - j / k, o = (j * W + i) * 4;
@@ -793,25 +812,35 @@ function terrain(L, d1, w, hgt, k) {
         const t = (h + 0.45) / 0.45, n = vnoise(x * 0.08, d * 0.08, 5);
         r = mix(P.sh2[0], P.sh[0], t); g = mix(P.sh2[1], P.sh[1], t); b = mix(P.sh2[2], P.sh[2], t); a = 0.12 + 0.72 * Math.pow(t, 1.4);
         if (L.reef) { const c = vnoise(x * 0.11 + 7, d * 0.11, 6); if (c > 0.62 && t > 0.35) { const q = (c - 0.62) * 2.2; r = mix(r, 150, q * 0.4); g = mix(g, 110, q * 0.3); b = mix(b, 100, q * 0.35); } }
+        if (L.type === 'land') a = Math.max(a, 0.9);
         r *= 0.92 + 0.12 * n; g *= 0.92 + 0.12 * n; b *= 0.92 + 0.12 * n;
         if (h > -0.05) { const f = sstep(-0.05, -0.008, h) * (0.65 + 0.35 * vnoise(x * 0.3, d * 0.3, 8)); r = mix(r, P.surf[0], f); g = mix(g, P.surf[1], f); b = mix(b, P.surf[2], f); a = Math.max(a, f * 0.9); }
       }
     } else {
       a = 1; const slope = Math.hypot(gx, gy), n = vnoise(x * 0.05, d * 0.05, 9), n2 = vnoise(x * 0.2, d * 0.2, 10);
       let c;
-      if (h < 0.035) c = P.wet; else if (h < 0.09) c = P.sand;
+      if (L.type === 'land') { // Felder mit Furchen und Hecken, dazwischen Wald
+        if (h < 0.03) c = P.wet; else if (h < 0.06) c = P.sand;
+        else if (vnoise(x * 0.006 + 3, d * 0.006, 23) + (L.forest || 0) > 0.62) c = P.veg2;
+        else {
+          const an = (vnoise(x * 0.0016, d * 0.0016, 24) - 0.5) * 0.9, ca = Math.cos(an), sn = Math.sin(an), u = x * ca + d * sn + 500, v = d * ca - x * sn + 500;
+          const fw = 62 + 30 * hash3(Math.floor(v / 44), 7, 30), fi = Math.floor(u / fw), fj = Math.floor(v / 44), id = hash3(fi, fj, 25), lu = u - fi * fw, lv = v - fj * 44, F = P.fields[Math.floor(id * P.fields.length) % P.fields.length];
+          const fk = (0.92 + 0.08 * Math.sin((id > 0.5 ? lu : lv) * 1.7)) * (0.94 + 0.1 * vnoise(x * 0.04, d * 0.04, 29));
+          c = [F[0] * fk, F[1] * fk, F[2] * fk]; if (Math.min(lu, fw - lu, lv, 44 - lv) < 1) { const hq = id > 0.3 ? 0.55 : 0.85; c = [mix(c[0], P.hedge[0], hq), mix(c[1], P.hedge[1], hq), mix(c[2], P.hedge[2], hq)]; }
+        }
+      } else if (h < 0.035) c = P.wet; else if (h < 0.09) c = P.sand;
       else { const v = sstep(0.35, 0.65, n); c = [mix(P.veg[0], P.veg2[0], v), mix(P.veg[1], P.veg2[1], v), mix(P.veg[2], P.veg2[2], v)]; }
-      const rock = L.type === 'storm' ? sstep(0.01, 0.03, slope) + 0.9 * sstep(0.5, 0.7, vnoise(x * 0.035, d * 0.035, 18)) * sstep(0.2, 0.5, h)
+      const rock = L.type === 'land' ? 0 : L.type === 'storm' ? sstep(0.01, 0.03, slope) + 0.9 * sstep(0.5, 0.7, vnoise(x * 0.035, d * 0.035, 18)) * sstep(0.2, 0.5, h)
         : sstep(0.012, 0.03, slope) * (L.type === 'reef' ? 0.4 : 1) + (L.type === 'reef' ? 0.6 * sstep(0.85, 1, h) : sstep(0.62, 0.8, h)) * (0.6 + 0.6 * vnoise(x * 0.07, d * 0.07, 16));
       if (h >= 0.09 && rock > 0) { const cr = 0.78 + 0.4 * vnoise(x * 0.16, d * 0.16, 17); c = [c[0], c[1], c[2]]; for (let q = 0; q < 3; q++) c[q] = mix(c[q], P.rock[q] * cr, Math.min(1, rock)); }
       r = c[0]; g = c[1]; b = c[2];
       const s = 26, nx = -gx * s, ny = -gy * s, nl = Math.hypot(nx, ny, 1), sh = 0.62 + 0.55 * Math.max(0, (nx * LX + ny * LY + LZ) / nl);
       const gr = 0.9 + 0.16 * n2; r *= sh * gr; g *= sh * gr; b *= sh * gr;
       // Bäume (auf Wiese, nicht am Strand oder Fels)
-      if (h > 0.12 && rock < 0.5) {
+      if (h > (L.type === 'land' ? 0.08 : 0.12) && rock < 0.5) {
         const cs = 8, ci = Math.floor(x / cs), cj = Math.floor(d / cs); let tr = 0, shd = 0, tc = null;
         for (let v = -1; v <= 1; v++) for (let u = -1; u <= 1; u++) {
-          const qi = ci + u, qj = cj + v; if (hash3(qi, qj, 11) > 0.62 * sstep(0.3, 0.6, vnoise(qi * cs * 0.012, qj * cs * 0.012, 12)) + 0.02) continue;
+          const qi = ci + u, qj = cj + v, dn = L.type === 'land' ? 0.9 * sstep(0.6, 0.68, vnoise(qi * cs * 0.006 + 3, qj * cs * 0.006, 23) + (L.forest || 0)) + 0.025 : 0.62 * sstep(0.3, 0.6, vnoise(qi * cs * 0.012, qj * cs * 0.012, 12)) + 0.02; if (hash3(qi, qj, 11) > dn) continue;
           const tx = (qi + 0.2 + 0.6 * hash3(qi, qj, 13)) * cs, td = (qj + 0.2 + 0.6 * hash3(qi, qj, 14)) * cs, rad = 2.6 + 2 * hash3(qi, qj, 15);
           const ck = qi * 7919 + qj; let ok = TOK.get(ck); if (ok === undefined) { ok = terrainH(L, tx, td) >= 0.14; TOK.set(ck, ok); } if (!ok) continue;
           const dx = x - tx, dd = d - td, q = Math.hypot(dx, dd) / rad;
@@ -825,16 +854,39 @@ function terrain(L, d1, w, hgt, k) {
     }
     // Bauwerke: Straßen, Häuser, Stege, Mauern, Leuchtturm
     for (const S of structs) {
+      if (S.t === 'rail') { const dd = segDist(x, d, S.x1, S.d1, S.x2, S.d2); if (dd < 6.5) { a = 1; const along = Math.hypot(x - S.x1, d - S.d1), nb = 0.82 + 0.3 * hash3(Math.floor(x * 2), Math.floor(d * 2), 31);
+          r = 92 * nb; g = 86 * nb; b = 78 * nb; if (dd < 5 && along % 3.6 < 1.4) { r = 66; g = 50; b = 38; } if (Math.abs(dd - 2.2) < 0.55) { r = 170; g = 174; b = 178; } if (dd > 5.6) { r *= 0.7; g *= 0.7; b *= 0.7; } } continue; }
       if (S.t === 'road') { const dd = segDist(x, d, S.x1, S.d1, S.x2, S.d2); if (dd < S.w / 2) { a = 1; const e = dd > S.w / 2 - 1.2; r = e ? 150 : 92; g = e ? 145 : 88; b = e ? 135 : 84; const along = Math.hypot(x - S.x1, d - S.d1); if (dd < 0.6 && along % 14 < 7) { r = 235; g = 220; b = 160; } } continue; }
       const [lx, ld, inside] = inRect(S, x, d);
       if (S.t === 'house') {
         if (inside) { a = 1; const side = lx < 0 ? 1.12 : 0.78, c = S.c || [181, 85, 58]; r = c[0] * side; g = c[1] * side; b = c[2] * side; if (Math.abs(lx) < 0.5) { r *= 0.8; g *= 0.8; b *= 0.8; } }
         else if (Math.abs(lx - 2) < S.w / 2 && Math.abs(ld + 2.5) < S.h / 2 && a > 0.5) { r *= 0.6; g *= 0.6; b *= 0.64; }
       } else if (S.t === 'pier') { if (inside) { a = 1; const pl = Math.floor((ld + 100) / 2.2) % 2; r = pl ? 132 : 112; g = pl ? 96 : 80; b = pl ? 62 : 52; } else if (Math.abs(lx - 2) < S.w / 2 && Math.abs(ld + 2.5) < S.h / 2) { r *= 0.7; g *= 0.7; b *= 0.75; a = Math.max(a, 0.35); } }
+      else if (S.t === 'bridge') { if (inside) { a = 1; const e = Math.abs(lx) > S.w / 2 - 2.2, dg = e && Math.floor((ld + 100) / 4) % 2 === 0; r = e ? (dg ? 58 : 82) : 72; g = e ? (dg ? 62 : 86) : 74; b = e ? (dg ? 66 : 90) : 76; }
+        else { const q = inRect({ ...S, x: S.x + 3, d: S.d - 4 }, x, d); if (q[2]) { r *= 0.55; g *= 0.55; b *= 0.6; a = Math.max(a, 0.5); } } }
       else if (S.t === 'wall') { if (inside) { a = 1; const th = Math.min(S.w, S.h), along = S.w > S.h ? lx : ld, across = S.w > S.h ? ld : lx, cr = Math.floor((along + 100) / 3.2) % 2 && across > th / 2 - 1.8, l = (cr ? 1.25 : 1.02) * (across > 0 ? 1.08 : 0.9); r = 150 * l; g = 144 * l; b = 132 * l; } else { const q = inRect({ ...S, x: S.x - 2.2, d: S.d + 2.6 }, x, d); if (q[2] && a > 0.5) { r *= 0.55; g *= 0.55; b *= 0.6; } } }
       else if (S.t === 'light') { const q = Math.hypot(x - S.x, d - S.d); if (q < 6) { a = 1; const band = Math.floor(q / 2) % 2; r = band ? 210 : 240; g = band ? 50 : 240; b = band ? 50 : 240; if (q < 2) { r = 255; g = 230; b = 140; } } }
     }
     out[o] = r; out[o + 1] = g; out[o + 2] = b; out[o + 3] = 255 * a;
+  }
+  return { data: out, w: W, h: Hh };
+}
+
+/* ---------- Wolkendecke für Level über den Wolken ---------- */
+// C = { seed, cover }: Dichte 0..1 an (x, d); Streifen mit Lichtseite oben links, kühlen Schatten in den Tälern, weichen Rändern
+const billow = (x, d, s) => 1 - Math.abs(2 * vnoise(x * 0.8 + d * 0.6, d * 0.8 - x * 0.6, s) - 1); // gedreht, damit kein Raster sichtbar wird
+const cloudB = (C, x, d) => 0.62 * vnoise(x * 0.003 + C.seed, d * 0.003, 41) + 0.38 * vnoise(x * 0.0075, d * 0.0075, 42); // große, runde Formen
+function cloudN(C, x, d) { return cloudB(C, x, d) + 0.1 * (billow(x * 0.02, d * 0.02, 43) - 0.5) + 0.04 * (vnoise(x * 0.06, d * 0.06, 45) - 0.5); }
+function cloudD(C, x, d) { const t = 1 - (C.cover ?? 0.55); return sstep(t - 0.025, t + 0.09, cloudN(C, x, d)); }
+function clouds(C, d1, w, hgt, k) {
+  const W = Math.round(w * k), Hh = Math.round(hgt * k), out = new Uint8ClampedArray(W * Hh * 4), G = new Float32Array((W + 2) * (Hh + 2)), B = new Float32Array((W + 2) * (Hh + 2)), t = 1 - (C.cover ?? 0.55);
+  for (let j = 0; j < Hh + 2; j++) for (let i = 0; i < W + 2; i++) { const x = (i - 1) / k, d = d1 - (j - 1) / k, q = j * (W + 2) + i; B[q] = cloudB(C, x, d) + 0.025 * (billow(x * 0.02, d * 0.02, 43) - 0.5); G[q] = cloudN(C, x, d); }
+  const top = C.top || [224, 224, 222], low = C.low || [70, 80, 96];
+  for (let j = 0; j < Hh; j++) for (let i = 0; i < W; i++) {
+    const gi = (j + 1) * (W + 2) + (i + 1), n = G[gi], dn = sstep(t - 0.025, t + 0.09, n), o = (j * W + i) * 4; if (dn <= 0) continue;
+    const gx = (B[gi + 1] - B[gi - 1]) * k * 150, gy = (B[gi - (W + 2)] - B[gi + (W + 2)]) * k * 150, nl = Math.hypot(gx, gy, 1);
+    const li = clamp(0.3 + 0.7 * ((gx * 0.52 - gy * 0.42) / nl) + 0.5 * sstep(t, t + 0.22, B[gi]) - 0.3 * (1 - sstep(t - 0.01, t + 0.06, n)), 0, 1.1) * (0.95 + 0.08 * vnoise(i / k * 0.08, (d1 - j / k) * 0.08, 44));
+    out[o] = mix(low[0], top[0], li); out[o + 1] = mix(low[1], top[1], li); out[o + 2] = mix(low[2], top[2], li); out[o + 3] = 255 * Math.pow(dn, 0.8);
   }
   return { data: out, w: W, h: Hh };
 }
@@ -1058,7 +1110,7 @@ function outline(px, w, h, k) {
   }
 }
 
-const api = { build, buildHornet: () => build('hornet'), SPECS, MODELS, render, terrain, terrainH, LOOK, PARTS: { FUSE, WTOP, GLASS } };
+const api = { build, buildHornet: () => build('hornet'), SPECS, MODELS, render, terrain, terrainH, clouds, cloudD, LOOK, PARTS: { FUSE, WTOP, GLASS } };
 root.Plane3D = api;
 }
 plane3dModule(globalThis);
