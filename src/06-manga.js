@@ -1,5 +1,16 @@
 /* ===== MANGA: Zwischensequenzen als gezeichnete Seiten. Tusche und Rasterfolie auf altem Papier, einzige Farbe Krapprot ===== */
-const PAPER='#ebe5d6',INK='#151311',AKA='#a3271f',AKA2='#6e1813',PGX=8,PGY=58,PGW=464,PGH=736;
+let PAPER='#ebe5d6',INK='#151311',AKA='#a3271f',AKA2='#6e1813';const PGX=8,PGY=58,PGW=464,PGH=736;
+/* Zeichenstile zur Auswahl: Papier, Tusche, Rot und die Art der Schattierung (tone) */
+const MSTYLES={
+ gekiga:{n:'Gekiga',d:'Tusche, Rasterpunkte, Krapprot',paper:'#ebe5d6',ink:'#151311',aka:'#a3271f',aka2:'#6e1813',tone:'dots',bw:3},
+ sumi:{n:'Sumi-e',d:'Tuschmalerei mit grauen Lavuren',paper:'#e8dec6',ink:'#1b1916',aka:'#b0362a',aka2:'#7a2219',tone:'wash',bw:3.5,fib:1},
+ hanga:{n:'Holzschnitt',d:'Farbholzschnitt in Indigo und Ocker',paper:'#efe3c4',ink:'#1f2533',aka:'#b5432f',aka2:'#7c2a1f',tone:'flat',bw:4,grain:1,pal:['#e2d3ad','#c9b38a','#a3a89c','#76858d','#4c5d70','#2c3b50']},
+ druck:{n:'Kriegsdruck',d:'Zweifarbendruck der 1940er',paper:'#e3d6b8',ink:'#1c1a17',aka:'#b8281e',aka2:'#7d1a12',tone:'dots2',tc:'#a87a32',bw:3},
+ noir:{n:'Noir',d:'Nur Schwarz und Weiß, harte Schatten',paper:'#efebe2',ink:'#0c0b0a',aka:'#b01e18',aka2:'#6a120e',tone:'noir',bw:3.5},
+};
+let MST='gekiga';
+function mStyle(id){const s=MSTYLES[id]||MSTYLES.gekiga;MST=MSTYLES[id]?id:'gekiga';PAPER=s.paper;INK=s.ink;AKA=s.aka;AKA2=s.aka2;TN={};MPAPER=null;
+ if(MG&&MG.page)for(const p of MG.page.panels)mDraw(p)}
 /* Figuren: hair = Frisur oder Kopfbedeckung, wear = Kleidung, f = Frau, age = Falten, side = Standardseite im Panel (−1 links) */
 const CH={
  ren:{n:'Ren',hair:'ren',wear:'pilot',side:-1},
@@ -16,10 +27,14 @@ function sk(c,w,col=INK){c.save();mB(c);c.lineWidth=w;c.strokeStyle=col;c.lineJo
 function fl(c,col){c.save();mB(c);c.fillStyle=col;c.fill();c.restore()}
 let TN={};
 /* Rasterfolie: d = Deckung 0..1, Punkte im 45-Grad-Raster */
-function tnP(c,d){const k=Math.round(cl2(d,0,1)*10)/10;if(TN[k]!==undefined)return TN[k];const z=Math.round(5*DPR),q=document.createElement('canvas');q.width=q.height=z;const x=q.getContext('2d');
- if(x&&x.arc){x.fillStyle=INK;const r=Math.sqrt(k/Math.PI)*z;x.beginPath();x.arc(z/2,z/2,Math.min(r,z*.72),0,TAU);x.fill();if(r>z*.5){for(const[a,b]of[[0,0],[z,0],[0,z],[z,z]]){x.beginPath();x.arc(a,b,r-z*.5,0,TAU);x.fill()}}}
+function tnP(c,d){const k=Math.round(cl2(d,0,1)*10)/10;if(TN[k]!==undefined)return TN[k];const S2=MSTYLES[MST],z=Math.round((S2.tone==='dots2'?7:5)*DPR),q=document.createElement('canvas');q.width=q.height=z;const x=q.getContext('2d');
+ if(x&&x.arc){x.fillStyle=S2.tone==='dots2'?S2.tc:INK;const r=Math.sqrt(k/Math.PI)*z;x.beginPath();x.arc(z/2,z/2,Math.min(r,z*.72),0,TAU);x.fill();if(r>z*.5){for(const[a,b]of[[0,0],[z,0],[0,z],[z,z]]){x.beginPath();x.arc(a,b,r-z*.5,0,TAU);x.fill()}}}
  const p=c.createPattern?c.createPattern(q,'repeat'):null;if(p&&p.setTransform&&typeof DOMMatrix!=='undefined')p.setTransform(new DOMMatrix().rotateSelf(45));return TN[k]=p}
-function ft(c,d){const p=tnP(c,d);if(!p)return;c.save();mB(c);c.fillStyle=p;c.fill();c.restore()}
+function ft(c,d){const S2=MSTYLES[MST],t=S2.tone;
+ if(t==='wash'){c.save();mB(c);c.fillStyle=`rgba(27,25,22,${cl2(d,0,1)*.78})`;c.fill();c.restore();return} // Lavur: graue Tusche, durchscheinend
+ if(t==='flat'){const P2=S2.pal,i=Math.min(P2.length-1,Math.floor(cl2(d,0,1)*P2.length*1.25));c.save();mB(c);c.globalCompositeOperation='multiply';c.fillStyle=P2[i];c.fill();c.restore();return} // Holzschnitt: flache Farbflächen, über dunklen Flächen bleibt es dunkel
+ if(t==='noir'){if(d<.3)return;c.save();mB(c);c.fillStyle=INK;c.fill();c.restore();return} // Noir: nur volle Schatten
+ const p=tnP(c,d);if(!p)return;c.save();mB(c);c.fillStyle=p;c.fill();c.restore()}
 function pl(c,a,cl){c.beginPath();c.moveTo(a[0],a[1]);for(let i=2;i<a.length;i+=2)c.lineTo(a[i],a[i+1]);if(cl)c.closePath()}
 /* weiche Kurve durch Punkte (Catmull-Rom) */
 function crv(c,a,cl,cont){const n=a.length/2,P=i=>cl?[a[((i%n+n)%n)*2],a[((i%n+n)%n)*2+1]]:[a[cl2(i,0,n-1)*2],a[cl2(i,0,n-1)*2+1]];if(!cont){c.beginPath();c.moveTo(a[0],a[1])}else c.lineTo(a[0],a[1]);
@@ -272,9 +287,12 @@ function bubble(b,p,a){const o=b.o;if(o.ty==='sfx'){g.save();g.globalAlpha*=a;g.
  g.font=o.ty==='ruft'?'800 16px system-ui,sans-serif':MFONT;g.fillStyle=INK;g.textAlign='center';b.lines.forEach((l,i)=>g.fillText(l,cx,y+11+b.lh*(i+.72)));g.restore()}
 /* ---------- Zeichnen der Seite ---------- */
 let MPAPER=null;
-function paperBg(){if(MPAPER!==null)return MPAPER;const q=document.createElement('canvas');q.width=W;q.height=H;const x=q.getContext('2d');if(x&&x.fillRect){x.fillStyle=PAPER;x.fillRect(0,0,W,H);const r=SR(3);for(let i=0;i<5000;i++){x.fillStyle=`rgba(90,70,40,${r()*.06})`;x.fillRect(r()*W,r()*H,1+r()*2,1)}}return MPAPER=q}
+function paperBg(){if(MPAPER!==null)return MPAPER;const q=document.createElement('canvas');q.width=W;q.height=H;const x=q.getContext('2d');if(x&&x.fillRect){x.fillStyle=PAPER;x.fillRect(0,0,W,H);const S2=MSTYLES[MST],r0=SR(5);
+  if(S2.grain)for(let y=0;y<H;y+=3){x.fillStyle=`rgba(80,60,30,${.04+r0()*.05})`;x.fillRect(0,y+r0()*2,W,1)} // Holzmaserung
+  if(S2.fib)for(let i=0;i<900;i++){x.strokeStyle=`rgba(90,70,40,${r0()*.12})`;x.lineWidth=.6;x.beginPath();const a=r0()*W,b=r0()*H;x.moveTo(a,b);x.lineTo(a+(r0()-.5)*30,b+(r0()-.5)*30);x.stroke()} // Papierfasern
+ const r=SR(3);for(let i=0;i<5000;i++){x.fillStyle=`rgba(90,70,40,${r()*.06})`;x.fillRect(r()*W,r()*H,1+r()*2,1)}}return MPAPER=q}
 function drawPage(pg,al2,dx){g.save();g.globalAlpha=al2;g.translate(dx,0);if(pg.dark){g.fillStyle=INK;g.fillRect(0,PGY-6,W,H-PGY+6)}
- for(const p of pg.panels){const a=Math.min(1,p.t/.28);if(p.need&&S[p.need]&&S[p.need].ink)mDraw(p);g.globalAlpha=al2*a;const[x,y,w,h]=p.bb;g.drawImage(p.cv,x,y+(1-a)*10,w,h);g.globalAlpha=al2;pl(g,p.poly,1);g.lineWidth=3;g.strokeStyle=pg.dark?PAPER:INK;g.stroke();
+ for(const p of pg.panels){const a=Math.min(1,p.t/.28);if(p.need&&S[p.need]&&S[p.need].ink)mDraw(p);g.globalAlpha=al2*a;const[x,y,w,h]=p.bb;g.drawImage(p.cv,x,y+(1-a)*10,w,h);g.globalAlpha=al2;pl(g,p.poly,1);const S2=MSTYLES[MST];g.lineWidth=S2.bw;g.strokeStyle=pg.dark?PAPER:INK;g.stroke();if(S2.tone==='wash'){g.save();g.translate(1.5,1);g.globalAlpha=al2*.45;g.lineWidth=1.5;g.stroke();g.restore()}
   for(const b of p.bs)bubble(b,p,Math.min(1,b.t/.16))}g.restore()}
 function mangaR(dt){const M=MG;if(!M)return;M.t+=dt;g.drawImage(paperBg(),0,0,W,H);if(M.page)M.page.panels.forEach(p=>{p.t+=dt;p.bs.forEach(b=>b.t+=dt)});
  if(M.prev){M.prev.t+=dt;const k=Math.min(1,M.prev.t/.35);drawPage(M.prev.pg,1-k,-k*60);if(M.page)drawPage(M.page,k,(1-k)*60);if(k>=1)M.prev=null}else if(M.page)drawPage(M.page,1,0);

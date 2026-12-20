@@ -68,7 +68,8 @@ function hud(){canBtn();if(st=='log'){campR();return}
   T('Pazifik 1943 – 1945',240,300,15,'#9a9a90','center');
   if(S.a6m2){g.globalAlpha=.25;g.drawImage(S.a6m2s,240-76+22,420-76+34,152,152);g.globalAlpha=.95;g.drawImage(S.a6m2,240-76,420-76,152,152);g.globalAlpha=1}
   const at=SAVE.sto.at;btn(90,560,300,56,at==='s:ende'?'ENDE VON AKT I':at?'FORTSETZEN':'KAMPAGNE BEGINNEN');btn(90,632,300,56,'LOGBUCH',1,'#7a7870');
-  T('Ziehen oder Pfeiltasten · Kanonen: Knopf oder Leertaste · P = Pause',240,736,12,'#8a8a82','center');T('Die Ereignisse sind historisch, die Hauptfiguren erfunden.',240,760,12,'#6a6a64','center');return}
+  g.strokeStyle='rgba(184,154,90,.45)';g.lineWidth=1;g.beginPath();g.roundRect(90,698,300,32,5);g.stroke();T('Zeichenstil: '+MSTYLES[MST].n+' ▸',240,719,13,'#cfc6b4','center');
+  T('Ziehen oder Pfeiltasten · Kanonen: Knopf oder Leertaste',240,752,12,'#8a8a82','center');T('Die Ereignisse sind historisch, die Hauptfiguren erfunden.',240,772,12,'#6a6a64','center');return}
  const L=LEVELS[lvl];
  T(L.name,14,28,15,'#b89a5a');T('Abschüsse '+P.kills,W-14,28,15,'#ece6da','right');
  const G=L.goal||{};if(G.t=='escort'){const n=al.filter(a=>a.k==G.ally),ok=n.filter(a=>!a.lost).length,need=G.need[dif];T('Bomber '+ok+'/'+n.length+'  ·  nötig '+need,14,50,13,ok>need?'#cfc6b4':ok==need?'#d0a060':'#c45a4c')}
@@ -94,4 +95,4 @@ function hud(){canBtn();if(st=='log'){campR();return}
   g.font='italic 16px Georgia,serif';g.textAlign='center';g.fillStyle='#d6cdb8';wrap(L.note||'',380).forEach((s,i)=>g.fillText(s,240,298+rows.length*34+i*23));T('Tippen ▸',W-24,H-30,14,'#9a9a90','right')}
  g.font='800 16px system-ui';for(const t of tx){g.globalAlpha=Math.min(1,t.life*2);T(t.s,t.x,t.y,14,t.c||'#ece6da','center')}g.globalAlpha=1}
 function frame(t){const dt=Math.min(.033,(t-last)/1000||0);last=t;FDT=dt;if(st!='pause'&&st!='manga')bg(dt);if(P&&(st=='play'||st=='debrief'||st=='over'))sim(dt);render();requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
+mStyle(SAVE.mst);requestAnimationFrame(frame);
