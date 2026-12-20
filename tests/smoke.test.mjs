@@ -28,7 +28,7 @@ function boot(save) {
     get st(){return st}, get P(){return P}, get en(){return en}, get pb(){return pb}, get SAVE(){return SAVE},
     get lvl(){return lvl}, set sel(v){sel=v}, set hv(v){hv=v}, set hs(v){hs=v}, set bmi(v){bmi=v}, set dif(v){dif=v},
     WP, PL, ULT, ULC, SC, LEVELS, fireW, startMission, action, shopTap, shopGo, openShop, openSelect, bomb, curU,
-    sim, bg, render, spawn, lvUnl, up,
+    sim, bg, render, spawn, lvUnl, up, Plane3D: globalThis.Plane3D, F3,
     talkAll(){let n=0;while(st==='talk'&&n++<400){tc+=999;render();if(st==='talk')adv()}},
   };`;
   const fn = new Function(...Object.keys(env), bundleJs() + '\n' + api);
@@ -104,4 +104,16 @@ test('Alle Hangar-Seiten lassen sich zeichnen', () => {
   g.openShop(() => {});
   for (const hv of [0, 4]) for (const hs of [0, 1, 2, 3]) { g.hv = hv; g.hs = hs; g.render(); }
   g.openSelect(); g.render();
+});
+
+test('3D-Renderer liefert ein Hornet-Bild mit Ankerpunkten', () => {
+  const g = boot({ v: 1, own: { hornet: 1 }, upg: {} });
+  const mdl = g.Plane3D.buildHornet();
+  assert.ok(mdl.T.length / 3 > 20000, 'Modell hat genug Dreiecke');
+  const r = g.Plane3D.render(mdl, { w: 48, h: 48, scale: 3.8, ss: 2, roll: 0.3, shadowRes: 128 });
+  let opaque = 0; for (let i = 3; i < r.data.length; i += 4) if (r.data[i] === 255) opaque++;
+  assert.ok(opaque > 200, 'Flugzeug ist sichtbar');
+  assert.equal(r.anchors.guns.length, 6);
+  assert.equal(r.anchors.exh.length, 10);
+  assert.equal(g.F3.hornet.size, 0, 'ohne Browser wird nichts im Hintergrund gerendert');
 });

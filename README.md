@@ -39,7 +39,9 @@ Die Module in `src/` werden in Dateinamen-Reihenfolge verkettet und teilen sich 
 | Datei | Inhalt |
 | --- | --- |
 | `00-core.js` | Canvas, Skalierung, Hilfsfunktionen |
+| `01-plane3d.js` | Software-3D-Renderer: Flugzeugmodelle, Lackierung, Licht, Schatten |
 | `01-sprites.js` | prozedural gezeichnete Grafiken |
+| `01-sprites3d.js` | rendert die 3D-Flugzeuge im Hintergrund (Web Worker) und zeichnet sie mit Propeller und Lichtern |
 | `02-data.js` | Waffen, Flugzeuge, Gegner, Werte, Level, Story |
 | `03-state.js` | Spielzustand, Spielstand (localStorage) |
 | `04-audio.js` | Soundeffekte (Web Audio) |

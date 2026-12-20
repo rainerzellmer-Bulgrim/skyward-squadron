@@ -11,9 +11,9 @@ function render(){g.setTransform(DPR,0,0,DPR,0,0);g.imageSmoothingQuality='high'
    rot(S[o.d.s+'s'],x+16,y+26,a,.25);rot(s,x,y,a);if(o.hit>0){g.globalCompositeOperation='lighter';rot(s,x,y,a,.7);g.globalCompositeOperation='source-over'}};
   for(const e of en)if(!e.d.g)fl(e,e.x,e.y,e.rot);
   for(const p of pk){const c={P:'#ff4b4b',W:'#4aa8ff',C:'#ffd34d',G:'#ffd34d',B:'#ffb020',M:'#ffd34d'}[p.k],s=1+.08*Math.sin(p.t*8);g.save();g.translate(p.x,p.y);g.scale(p.k=='M'?Math.abs(Math.cos(p.t*4)):s,s);g.fillStyle=c;g.beginPath();g.arc(0,0,p.k=='G'?8:15,0,TAU);g.fill();g.strokeStyle='#fff';g.lineWidth=3;g.stroke();g.restore();if(p.k!='M'&&p.k!='G')T(p.k=='C'?'$':p.k,p.x,p.y+6,17,'#fff','center')}
-  if(P.dead<=0&&!(P.inv>0&&(P.inv*12|0)%2)&&st!='over'){const s=S[P.pl.s],sx=1-.14*Math.abs(P.tilt);g.save();g.translate(P.x+16,P.y+26);g.globalAlpha=.25;g.scale(sx,1);g.drawImage(S[P.pl.s+'s'],-38,-38);g.restore();g.save();g.translate(P.x,P.y);g.scale(sx,1);g.drawImage(s,-38,-38);g.restore();
+  if(P.dead<=0&&!(P.inv>0&&(P.inv*12|0)%2)&&st!='over'){const f3=F3[P.pl.s];if(f3&&f3.size)drawPlayer3(f3,P.tilt*40,P.x,P.y,lt);else{const s=S[P.pl.s],sx=1-.14*Math.abs(P.tilt);g.save();g.translate(P.x+16,P.y+26);g.globalAlpha=.25;g.scale(sx,1);g.drawImage(S[P.pl.s+'s'],-38,-38);g.restore();g.save();g.translate(P.x,P.y);g.scale(sx,1);g.drawImage(s,-38,-38);g.restore();}
    drawDr();if(P.sh>1){g.strokeStyle=`rgba(120,230,255,${.2+.5*P.sh/P.shm})`;g.lineWidth=2;g.beginPath();g.arc(P.x,P.y,30,0,TAU);g.stroke()}
-   g.globalCompositeOperation='lighter';g.globalAlpha=.5+R()*.2;g.drawImage(S.b1,P.x-8,P.y+28,16,16);g.globalAlpha=1;g.globalCompositeOperation='source-over'}
+   if(!(f3&&f3.size)){g.globalCompositeOperation='lighter';g.globalAlpha=.5+R()*.2;g.drawImage(S.b1,P.x-8,P.y+28,16,16);g.globalAlpha=1;g.globalCompositeOperation='source-over'}}
   g.globalCompositeOperation='lighter';
   for(const b of pb){if(b.k==0)g.drawImage(S.b0,b.x-4.5,b.y-12,9,24);else if(b.k==3)g.drawImage(S.b3,b.x-3,b.y-20,6,40);else if(b.k==4)g.drawImage(S.b4,b.x-8,b.y-8,16,16);else if(b.k==1)g.drawImage(S.b1,b.x-7,b.y-7,14,14);else{g.globalCompositeOperation='source-over';rot(S.b2,b.x,b.y,Math.atan2(b.vy,b.vx)+Math.PI/2,1,.7);g.globalCompositeOperation='lighter'}}
   for(const b of eb){const s=S.eb[b.k],w=s.width*.7;g.drawImage(s,b.x-w/2,b.y-w/2,w,w)}
