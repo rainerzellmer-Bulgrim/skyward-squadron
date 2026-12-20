@@ -264,7 +264,7 @@ function livery(mdl, part, pa, pb, x, y, z) {
     case WTOP: case WBOT: case STOP: case SBOT: case FIN: {
       const isFin = part === FIN, G = isFin ? (mdl.fins.find(f => Math.sign(f.x) === Math.sign(x) && f.x !== 0) || mdl.FI) : part <= WBOT ? mdl.WG : mdl.ST;
       const u = pa, v = pb, c = chordAt(G, u), X = isFin ? z : Math.abs(x), span = isFin ? 1 : G.span, vy = v * c, left = x < 0;
-      const top = part === WTOP || part === STOP || isFin, Wp = Pn.wing, GL = top ? 110 : 35, SP = top ? 0.2 : 0.35, coat = h => paint(C(h), GL, SP);
+      const top = part === WTOP || part === STOP || isFin, Wp = Pn.wing, GL = top ? Wp.gl || 110 : 35, SP = top ? Wp.sp ?? 0.2 : 0.35, coat = h => paint(C(h), GL, SP);
       if (top) { coat(Wp.c); mulC(0.92 + 0.12 * vnoise(X * 1.4, y * 1.4, part)); if (Pn.camo) camo(Pn.camo, x, y, z); } else coat(Wp.under);
       const T = Wp.tip, tipU = isFin ? 0.84 : part <= WBOT ? (T ? T.u : 0.865) : 0.8;
       if (T && u > tipU) coat(T.c);
@@ -437,7 +437,7 @@ const SPECS = {
 };
 
 /* ---------- Gegnerflugzeuge der Obsidian-Armada ---------- */
-const ARMADA = { ring: '#b3202a', mark: '#b3202a', disc: '#17191e', shape: 'shard' };
+const ARMADA = { ring: '#6a1419', mark: '#6a1419', disc: '#141518', shape: 'shard' };
 Object.assign(SPECS, {
   e_scout: { // leichter Jäger
     fuse: { y0: -4.2, y1: 3.4, n: 2.2, W: [[0, .09], [.1, .2], [.3, .42], [.55, .66], [.72, .7], [.86, .62], [.96, .5], [1, .45]], H: [[0, .13], [.1, .22], [.3, .44], [.55, .66], [.72, .7], [.86, .62], [.96, .5], [1, .45]], Z: [[0, .25], [.4, .05], [.6, 0], [1, 0]] },
@@ -446,9 +446,9 @@ Object.assign(SPECS, {
     canopy: CAN([[0, .28], [.15, .38], [.4, .4], [.7, .3], [1, .03]], [[0, .05], [.15, .34], [.4, .42], [.7, .3], [1, .03]], 0.9, -0.8),
     spinner: { y0: 3.35, y1: 4.1, r: 0.38 }, prop: { R: 1.3, n: 3 }, exh: { y0: 2.1, dy: 0.24, n: 3, z: 0.1 }, guns: { u: [0.35], len: 0.25 },
     pilot: { y: 0.1 }, tail: [0, -4.1, 1.3],
-    paint: { fs: [-3.2, -1.9, -0.8, 0.9, 1.9, 2.8], body: { c: '#4d6338', gloss: 55, spec: 0.25 }, nose: { y: 2.9, c: '#b3202a', pin: '#17191e' },
-      stripes: [{ y0: -2.6, y1: -2.0, n: 3, cols: ['#b3202a', '#17191e'] }], spin: { c: '#b3202a', tip: '#17191e' },
-      wing: { c: '#5f7a43', under: '#9aa58c', tip: { u: 0.84, c: '#b3202a', pin: '#17191e' }, emblem: { u: 0.6, r: 0.5, ...ARMADA } } },
+    paint: { fs: [-3.2, -1.9, -0.8, 0.9, 1.9, 2.8], body: { c: '#20241d', gloss: 45, spec: 0.22 }, nose: { y: 2.9, c: '#420c10', pin: '#141518' },
+      stripes: [{ y0: -2.6, y1: -2.0, n: 3, cols: ['#420c10', '#141518'] }], spin: { c: '#420c10', tip: '#141518' },
+      wing: { gl: 34, sp: 0.1, c: '#22261f', under: '#5a6056', tip: { u: 0.84, c: '#420c10', pin: '#141518' }, emblem: { u: 0.6, r: 0.5, ...ARMADA } } },
   },
   e_raider: { // schwerer Jäger mit Sternmotor, Sandtarnung
     fuse: { y0: -4.4, y1: 3.4, n: 2.0, W: [[0, .1], [.1, .24], [.3, .5], [.55, .78], [.72, .88], [.86, .9], [.96, .86], [1, .8]], H: [[0, .14], [.1, .26], [.3, .5], [.55, .76], [.72, .84], [.86, .86], [.96, .82], [1, .76]], Z: [[0, .28], [.4, .05], [.6, 0], [1, 0]] },
@@ -457,9 +457,9 @@ Object.assign(SPECS, {
     canopy: CAN([[0, .32], [.15, .44], [.4, .47], [.7, .36], [1, .04]], [[0, .05], [.15, .38], [.4, .48], [.7, .34], [1, .03]], 1.0, -1.0),
     spinner: { y0: 3.35, y1: 3.95, r: 0.36 }, prop: { R: 1.5, n: 3 }, exh: { y0: 2.3, dy: 0.3, n: 3, z: -0.05 }, guns: { u: [0.38, 0.44], len: 0.25 },
     pilot: { y: 0.0 }, tail: [0, -4.3, 1.5],
-    paint: { fs: [-3.4, -2.3, -1.0, 1.0, 2.0, 2.9], body: { c: '#b48544', gloss: 45, spec: 0.22 }, camo: { c2: '#6d4e2a', s: 0.85, th: 0.55 },
-      nose: { y: 2.95, c: '#17191e', pin: '#b3202a' }, spin: { c: '#17191e', tip: '#b3202a' },
-      wing: { c: '#b48544', under: '#c9b48e', tip: { u: 0.88, c: '#17191e', pin: '#b3202a' }, emblem: { u: 0.62, r: 0.56, ...ARMADA } } },
+    paint: { fs: [-3.4, -2.3, -1.0, 1.0, 2.0, 2.9], body: { c: '#34332d', gloss: 40, spec: 0.2 }, camo: { c2: '#1e1f1a', s: 0.85, th: 0.55 },
+      nose: { y: 2.95, c: '#141518', pin: '#6a1419' }, spin: { c: '#141518', tip: '#6a1419' },
+      wing: { gl: 34, sp: 0.1, c: '#3e3d35', under: '#62615a', tip: { u: 0.88, c: '#141518', pin: '#6a1419' }, emblem: { u: 0.62, r: 0.56, ...ARMADA } } },
   },
   e_diver: { // Sturzkampfflieger, violett, leicht gepfeilt
     fuse: { y0: -4.3, y1: 3.6, n: 2.2, W: [[0, .1], [.1, .2], [.3, .42], [.55, .64], [.72, .68], [.86, .6], [.96, .5], [1, .44]], H: [[0, .14], [.1, .24], [.3, .46], [.55, .68], [.72, .72], [.86, .64], [.96, .52], [1, .46]], Z: [[0, .3], [.4, .06], [.6, 0], [1, 0]] },
@@ -468,9 +468,9 @@ Object.assign(SPECS, {
     canopy: CAN([[0, .28], [.12, .38], [.3, .41], [.6, .38], [.85, .26], [1, .03]], [[0, .05], [.12, .34], [.3, .42], [.6, .4], [.85, .26], [1, .03]], 1.2, -1.4),
     spinner: { y0: 3.55, y1: 4.25, r: 0.38 }, prop: { R: 1.4, n: 3 }, exh: { y0: 2.3, dy: 0.22, n: 4, z: 0.1 }, guns: { u: [0.4], len: 0.22 },
     pilot: { y: 0.4 }, tail: [0, -4.2, 1.45],
-    paint: { fs: [-3.3, -2.2, -1.4, 1.2, 2.1, 3.0], body: { c: '#4f3f80', gloss: 70, spec: 0.3 }, nose: { y: 3.1, c: '#ffd34d', pin: '#17191e' }, spin: { c: '#ffd34d', tip: '#17191e' },
-      stripes: [{ y0: -2.7, y1: -2.2, n: 1, cols: ['#ffd34d'] }],
-      wing: { c: '#6650a3', under: '#a99cc8', tip: { u: 0.86, c: '#ffd34d', pin: '#17191e' }, emblem: { u: 0.55, r: 0.5, ...ARMADA } } },
+    paint: { fs: [-3.3, -2.2, -1.4, 1.2, 2.1, 3.0], body: { c: '#191c22', gloss: 55, spec: 0.26 }, nose: { y: 3.1, c: '#4a3d22', pin: '#141518' }, spin: { c: '#4a3d22', tip: '#141518' },
+      stripes: [{ y0: -2.7, y1: -2.2, n: 1, cols: ['#4a3d22'] }],
+      wing: { gl: 34, sp: 0.1, c: '#1c1f26', under: '#575c66', tip: { u: 0.86, c: '#4a3d22', pin: '#141518' }, emblem: { u: 0.55, r: 0.5, ...ARMADA } } },
   },
   e_ace: { // Fliegerass: schlanker gelber Renner mit Schachbrettnase
     fuse: { y0: -4.6, y1: 3.9, n: 2.1, W: [[0, .08], [.1, .18], [.3, .38], [.55, .6], [.72, .66], [.86, .58], [.96, .46], [1, .4]], H: [[0, .12], [.1, .22], [.3, .42], [.55, .64], [.72, .68], [.86, .6], [.96, .48], [1, .42]], Z: [[0, .26], [.4, .05], [.6, 0], [1, 0]] },
@@ -479,9 +479,9 @@ Object.assign(SPECS, {
     canopy: CAN([[0, .27], [.12, .36], [.3, .39], [.6, .35], [.85, .22], [1, .03]], [[0, .05], [.12, .33], [.3, .43], [.6, .4], [.85, .24], [1, .03]], 0.7, -1.1),
     spinner: { y0: 3.85, y1: 4.6, r: 0.36 }, prop: { R: 1.35, n: 4 }, exh: { y0: 2.4, dy: 0.2, n: 5, z: 0.1 }, guns: { u: [0.3, 0.36], len: 0.24 },
     pilot: { y: -0.2 }, tail: [0, -4.5, 1.4],
-    paint: { fs: [-3.6, -2.4, -1.2, 0.7, 1.6, 2.7, 3.3], body: { c: '#e3c14a', gloss: 95, spec: 0.3 }, nose: { y: 3.45, c: '#17191e', pin: '#b3202a' },
-      check: { y0: 2.85, y1: 3.4, rows: 2, n: 14, c1: '#17191e', c2: '#e3c14a' }, cheat: { y0: -3.9, y1: 2.85, w: 0.18, c: '#17191e' }, spin: { c: '#b3202a', tip: '#17191e' },
-      wing: { c: '#e3c14a', under: '#d9cfa4', tip: { u: 0.86, c: '#b3202a', pin: '#17191e' }, emblem: { u: 0.56, r: 0.48, ...ARMADA } } },
+    paint: { fs: [-3.6, -2.4, -1.2, 0.7, 1.6, 2.7, 3.3], body: { c: '#16171a', gloss: 90, spec: 0.32 }, nose: { y: 3.45, c: '#141518', pin: '#6a1419' },
+      check: { y0: 2.85, y1: 3.4, rows: 2, n: 14, c1: '#141518', c2: '#6a1419' }, cheat: { y0: -3.9, y1: 2.85, w: 0.18, c: '#6a1419' }, spin: { c: '#420c10', tip: '#141518' },
+      wing: { gl: 34, sp: 0.1, c: '#18191c', under: '#4a4d52', tip: { u: 0.86, c: '#420c10', pin: '#141518' }, emblem: { u: 0.56, r: 0.48, ...ARMADA } } },
   },
   e_bomber: { // zweimotoriger Bomber mit Glasnase
     fuse: { y0: -5.2, y1: 5.0, n: 2.2, W: [[0, .12], [.1, .26], [.3, .52], [.55, .72], [.75, .74], [.88, .66], [.96, .5], [1, .3]], H: [[0, .16], [.1, .28], [.3, .54], [.55, .74], [.75, .76], [.88, .68], [.96, .52], [1, .32]], Z: [[0, .3], [.4, .05], [.6, 0], [1, -.05]] },
@@ -491,9 +491,9 @@ Object.assign(SPECS, {
     stab: { span: 3.0, cr: 1.5, ct: 0.9, le0: -3.8, le1: -4.3, u0: 0.75, t0: 0.1, z0: 0.22 }, fin: { cr: 2.0, ct: 0.9, le0: -3.5, le1: -4.6, z0: 0.25, z1: 2.0 },
     canopy: CAN([[0, .26], [.2, .45], [.5, .62], [.8, .66], [1, .5]], [[0, .25], [.2, .5], [.5, .62], [.8, .62], [1, .4]], 5.05, 3.1),
     pilot: { y: 1.6 }, tail: [0, -5.1, 1.9],
-    paint: { fs: [-4.2, -3.0, -1.5, 0.5, 1.8, 3.0], body: { c: '#6d7883', gloss: 60, spec: 0.28 }, stripes: [{ y0: -3.4, y1: -2.8, n: 3, cols: ['#b3202a', '#17191e'] }],
-      nac: { c: '#6d7883', ring: '#b3202a', pin: '#17191e' }, spin: { c: '#17191e', tip: '#b3202a' },
-      wing: { c: '#7b8794', under: '#a7b0b9', tip: { u: 0.88, c: '#b3202a', pin: '#17191e' }, emblem: { u: 0.7, r: 0.62, ...ARMADA } } },
+    paint: { fs: [-4.2, -3.0, -1.5, 0.5, 1.8, 3.0], body: { c: '#22262a', gloss: 50, spec: 0.25 }, stripes: [{ y0: -3.4, y1: -2.8, n: 3, cols: ['#420c10', '#141518'] }],
+      nac: { c: '#22262a', ring: '#6a1419', pin: '#141518' }, spin: { c: '#141518', tip: '#6a1419' },
+      wing: { gl: 34, sp: 0.1, c: '#262a2f', under: '#44484d', tip: { u: 0.88, c: '#420c10', pin: '#141518' }, emblem: { u: 0.7, r: 0.62, ...ARMADA } } },
   },
   e_gunship: { // viermotoriges Kampfflugschiff
     fuse: { y0: -5.6, y1: 5.2, n: 2.2, W: [[0, .14], [.1, .3], [.3, .62], [.55, .86], [.75, .88], [.88, .8], [.96, .62], [1, .36]], H: [[0, .18], [.1, .32], [.3, .62], [.55, .86], [.75, .88], [.88, .8], [.96, .62], [1, .36]], Z: [[0, .3], [.4, .05], [.6, 0], [1, -.05]] },
@@ -503,9 +503,9 @@ Object.assign(SPECS, {
     stab: { span: 3.4, cr: 1.6, ct: 1.0, le0: -4.1, le1: -4.6, u0: 0.75, t0: 0.1, z0: 0.22 }, fin: { cr: 2.2, ct: 1.0, le0: -3.8, le1: -5.0, z0: 0.25, z1: 2.2 },
     canopy: CAN([[0, .3], [.15, .44], [.4, .48], [.7, .38], [1, .04]], [[0, .05], [.15, .4], [.4, .5], [.7, .36], [1, .03]], 3.6, 1.8),
     pilot: { y: 2.7 }, tail: [0, -5.5, 2.1],
-    paint: { fs: [-4.6, -3.4, -2.0, 0.0, 1.8, 3.6, 4.4], body: { c: '#6b2026', gloss: 60, spec: 0.28 }, glare: { y0: 3.6, y1: 4.9, w0: 0.4, w1: 0.3, c: '#17191e' },
-      stripes: [{ y0: -3.8, y1: -3.1, n: 3, cols: ['#17191e', '#e0752a'] }], nac: { c: '#4a161b', ring: '#e0752a', pin: '#17191e' }, spin: { c: '#17191e', tip: '#e0752a' },
-      wing: { c: '#7e262d', under: '#a78a8c', tip: { u: 0.9, c: '#17191e', pin: '#e0752a' }, emblem: { u: 0.36, r: 0.62, ring: '#e0752a', mark: '#e0752a', disc: '#17191e', shape: 'shard' } } },
+    paint: { fs: [-4.6, -3.4, -2.0, 0.0, 1.8, 3.6, 4.4], body: { c: '#250b0d', gloss: 50, spec: 0.25 }, glare: { y0: 3.6, y1: 4.9, w0: 0.4, w1: 0.3, c: '#141518' },
+      stripes: [{ y0: -3.8, y1: -3.1, n: 3, cols: ['#141518', '#5e381b'] }], nac: { c: '#290c0e', ring: '#5e381b', pin: '#141518' }, spin: { c: '#141518', tip: '#5e381b' },
+      wing: { gl: 34, sp: 0.1, c: '#2b0d10', under: '#463a3c', tip: { u: 0.9, c: '#141518', pin: '#5e381b' }, emblem: { u: 0.36, r: 0.62, ring: '#5e381b', mark: '#5e381b', disc: '#141518', shape: 'shard' } } },
   },
 });
 
@@ -523,7 +523,7 @@ const MATS = {
   [MT.RED]: { c: '#a51f28', metal: 0, gloss: 60, spec: 0.3 },
   [MT.CANVAS]: { c: '#6e1d24', metal: 0, gloss: 30, spec: 0.22, pat: 'canvas' },
   [MT.GLOW]: { c: '#ffb347', metal: 0, gloss: 150, spec: 1.2, emit: 0.9 },
-  [MT.CONCRETE]: { c: '#a9a497', metal: 0, gloss: 12, spec: 0.08, pat: 'concrete' },
+  [MT.CONCRETE]: { c: '#5c5a52', metal: 0, gloss: 12, spec: 0.08, pat: 'concrete' },
   [MT.BAG]: { c: '#a8916a', metal: 0, gloss: 10, spec: 0.06, pat: 'bag' },
   [MT.COPPER]: { c: '#c8793a', metal: 1, gloss: 80, spec: 1.0 },
   [MT.ARMOR]: { c: '#2f343c', metal: 1, gloss: 45, spec: 0.5, pat: 'plates' },
@@ -753,9 +753,9 @@ const MODELS = {
 // Koordinaten: x in logischen Pixeln (0..480), d = Kartenweg in Pixeln (wächst nach oben, Richtung Levelende).
 // Höhe h: < -0.45 Tiefwasser (durchsichtig, darunter liegt das animierte Meer), -0.45..0 Flachwasser, ab 0 Land.
 const TPAL = {
-  reef: { sh: [63, 208, 201], sh2: [24, 150, 170], sand: [241, 221, 155], wet: [214, 190, 128], veg: [84, 168, 74], veg2: [46, 128, 58], rock: [138, 143, 134], tree: [34, 110, 50], palm: 1 },
-  coast: { sh: [76, 195, 181], sh2: [30, 140, 150], sand: [233, 201, 138], wet: [205, 172, 112], veg: [176, 160, 92], veg2: [122, 128, 64], rock: [160, 104, 66], tree: [92, 108, 52] },
-  storm: { sh: [52, 116, 128], sh2: [24, 70, 86], sand: [154, 149, 131], wet: [118, 114, 100], veg: [70, 98, 64], veg2: [48, 70, 48], rock: [96, 100, 104], tree: [38, 62, 42] },
+  reef: { sh: [52, 136, 134], sh2: [20, 88, 104], sand: [186, 172, 132], wet: [156, 142, 102], veg: [62, 106, 56], veg2: [36, 80, 44], rock: [108, 110, 104], tree: [24, 66, 36], palm: 1, surf: [214, 222, 222] },
+  coast: { sh: [60, 136, 132], sh2: [22, 90, 104], sand: [192, 168, 122], wet: [160, 140, 98], veg: [138, 128, 80], veg2: [94, 102, 58], rock: [126, 92, 68], tree: [66, 80, 42], surf: [212, 218, 214] },
+  storm: { sh: [46, 100, 108], sh2: [20, 62, 76], sand: [140, 136, 120], wet: [108, 104, 92], veg: [64, 88, 58], veg2: [44, 64, 44], rock: [92, 96, 100], tree: [34, 56, 38], surf: [196, 206, 210] },
 };
 function coastX(L, d) { // Küstenlinie links (stückweise linear zwischen Stützpunkten)
   const c = L.coast; if (!c || !c.length) return -1e9;
@@ -764,8 +764,9 @@ function coastX(L, d) { // Küstenlinie links (stückweise linear zwischen Stüt
   const t = (d - c[i][0]) / (c[i + 1][0] - c[i][0]), s = t * t * (3 - 2 * t); return mix(c[i][1], c[i + 1][1], s);
 }
 function terrainH(L, x, d) {
+  const op = L.open || 0; if (d < op) return -1; // offenes Meer am Levelanfang
   let h = -1;
-  if (L.reef) h = Math.max(h, -0.62 + 0.5 * sstep(0.56, 0.78, vnoise(x * 0.006 + L.seed, d * 0.006, 1) * 0.7 + vnoise(x * 0.02, d * 0.02, 2) * 0.3));
+  if (L.reef) h = Math.max(h, -1 + (0.38 + 0.5 * sstep(0.56, 0.78, vnoise(x * 0.006 + L.seed, d * 0.006, 1) * 0.7 + vnoise(x * 0.02, d * 0.02, 2) * 0.3)) * sstep(op, op + 500, d));
   if (L.coast) { const cx = coastX(L, d) + 26 * (vnoise(d * 0.012 + L.seed, 3, 0) - 0.5) + 10 * (vnoise(x * 0.05, d * 0.05, 4) - 0.5); let hc = (cx - x) / 110; if (hc > 0.38) hc = 0.38 + (hc - 0.38) * 0.12; h = Math.max(h, hc); }
   for (const I of L.islands || []) {
     const rx = I.rx || I.r, ry = I.ry || I.r, dx = (x - I.x) / rx, dy = (d - I.d) / ry, r2 = dx * dx + dy * dy;
@@ -791,9 +792,9 @@ function terrain(L, d1, w, hgt, k) {
       if (h > -0.45) {
         const t = (h + 0.45) / 0.45, n = vnoise(x * 0.08, d * 0.08, 5);
         r = mix(P.sh2[0], P.sh[0], t); g = mix(P.sh2[1], P.sh[1], t); b = mix(P.sh2[2], P.sh[2], t); a = 0.12 + 0.72 * Math.pow(t, 1.4);
-        if (L.reef) { const c = vnoise(x * 0.11 + 7, d * 0.11, 6); if (c > 0.62 && t > 0.35) { const q = (c - 0.62) * 2.2; r = mix(r, 190, q * 0.5); g = mix(g, 120, q * 0.35); b = mix(b, 110, q * 0.4); } }
+        if (L.reef) { const c = vnoise(x * 0.11 + 7, d * 0.11, 6); if (c > 0.62 && t > 0.35) { const q = (c - 0.62) * 2.2; r = mix(r, 150, q * 0.4); g = mix(g, 110, q * 0.3); b = mix(b, 100, q * 0.35); } }
         r *= 0.92 + 0.12 * n; g *= 0.92 + 0.12 * n; b *= 0.92 + 0.12 * n;
-        if (h > -0.05) { const f = sstep(-0.05, -0.008, h) * (0.65 + 0.35 * vnoise(x * 0.3, d * 0.3, 8)); r = mix(r, 250, f); g = mix(g, 253, f); b = mix(b, 255, f); a = Math.max(a, f * 0.95); }
+        if (h > -0.05) { const f = sstep(-0.05, -0.008, h) * (0.65 + 0.35 * vnoise(x * 0.3, d * 0.3, 8)); r = mix(r, P.surf[0], f); g = mix(g, P.surf[1], f); b = mix(b, P.surf[2], f); a = Math.max(a, f * 0.9); }
       }
     } else {
       a = 1; const slope = Math.hypot(gx, gy), n = vnoise(x * 0.05, d * 0.05, 9), n2 = vnoise(x * 0.2, d * 0.2, 10);

@@ -46,12 +46,20 @@ Ideen für weitere Bosse: Festung auf einer Klippe, U-Boot-Mutterschiff, das auf
 - Waffen sind Daten in `src/02-data.js` (`WP`, `WST`); das Verhalten je Waffenart steht in `src/08-weapons.js`.
 - Schiffe, Stellungen, Türme und Bosse sind Bausteinmodelle in `MODELS` mit Materialbibliothek (`MATS`). Bosse in `EN` verweisen mit `m` auf Montagepunkte ihres Modells. Kleinteile (Lüfter, Luken, Flöße, Scheinwerfer, Masten, Ankerketten, Brückenfenster) kommen aus `shipKit`.
 
+## Stil
+
+- Ernster, düsterer Ton: gedecktes Meer, matte dunkle Gegnerlackierungen (Oliv, Schiefer, Schwarz, Ochsenblut), Vignette an den Rändern.
+- Gegnerfeuer sind Leuchtspurgeschosse und schwere Granaten, in Flugrichtung ausgerichtet.
+- Keine Wolken im Bild, nur ihre Schatten: wir fliegen unter der Wolkendecke.
+- Aufsammelbares in Militärfarben: Versorgungskiste (Gold), Bombe (Ultima-Ladung), Orden (Punkte), Münze.
+
 ## Gelände und Level
 
 - Jede Stage hat ein Gelände als Daten (`LEVELS[...].terrain` in `src/02-data.js`): Inseln, Küstenlinie, Bauwerke (Straßen, Häuser, Stege, Mauern, Leuchtturm) und Bodenstellungen (`defs`).
 - Das Gelände ist eine Höhenkarte (`Plane3D.terrain`, `terrainH`) und wird in Streifen von 256 px im Web Worker gerendert. Meer, Schaum und Tönung sind in die Streifen eingebacken, deshalb kostet das Gelände keine zusätzliche Füllrate.
 - Bunker und Flak stehen immer an Land, weil sie aus `defs` an festen Kartenpunkten erscheinen und mit dem Boden mitlaufen. Schiffe suchen sich beim Erscheinen eine Wasserbahn ohne Land auf ihrem ganzen Weg (`waterX`). Ein Test prüft beides für alle Stages.
 - Die Fluggeschwindigkeit `V` steuert Meer, Gelände, Wolken und Bodenziele gemeinsam; beim Endgegner wird sie langsamer.
+- Jede Stage beginnt mit offenem Meer (`open`, erste 950 px), dann kommt Land.
 - Stage 1 Korallenmeer: Riffinseln mit Palmen und Korallenbänken. Stage 2 Glutküste: Küste mit Straße, Hafen, Dörfern, Leuchtturm und Küstenbatterien. Stage 3 Sturmfront: dunkle Felsinseln mit Festungsmauern.
 
 ## Nächste Ideen

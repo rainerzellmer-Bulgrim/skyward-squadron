@@ -89,43 +89,43 @@ function buildL(k){const s=[],a=(t,ty,x,o)=>s.push({t,ty,x,o});let t=2;
   else a(t,w%2?'gunship':'cruiser',240,{drop:'C'});
   t+=4.2-k*.3}
  a(t+3,'boss'+(k+1),240);return s}
-const STORY={intro:[D('','Aurora-Archipel, 1944. Eine Welt aus Inseln, Wind und Licht – bis die Obsidian-Armada kam.'),D('hale','Käpt’n Voss, die Armada hat den Aurora-Kern gestohlen. Die Kristallquelle, die jede Staffel dieser Meere antreibt.'),D('mara','Dann holen wir ihn uns zurück. Wo steht ihre Flotte?'),D('hale','Korallenmeer. Du fliegst allein, die anderen Staffeln sind am Boden.'),D('sparks','Ich hab deine Kiste aufgemotzt! Im Hangar rüstest du alles mit Gold und Kristallen auf. Und bring sie heil zurück!'),D('mara','Kein Versprechen, Sparks. Skyward Squadron, Start!')],
- end:[D('','Der Aurora-Kern leuchtet wieder über dem Archipel.'),D('','Doch am Horizont sammelt sich bereits eine neue Flotte …'),D('','ENDE von KAPITEL 1 – Fortsetzung folgt')]};
+const STORY={intro:[D('','Aurora-Archipel, 1944. Seit dem Frühjahr brennen die Inseln. Die Obsidian-Armada nimmt sich, was sie will.'),D('hale','Voss. Die Armada hat den Aurora-Kern erbeutet. Ohne seine Kristalle stehen unsere Maschinen in einer Woche still.'),D('mara','Dann holen wir ihn zurück. Wo liegt ihre Flotte?'),D('hale','Im Korallenmeer. Du fliegst allein. Von der Dritten Staffel ist gestern niemand zurückgekommen.'),D('sparks','Ich habe die Maschine die ganze Nacht durchgesehen. Bring Gold und Kristalle mit, dann rüste ich im Hangar nach. Und bring sie heil zurück.'),D('mara','Ich verspreche nichts, Sparks. Skyward Squadron, Start.')],
+ end:[D('','Der Aurora-Kern ist zurück. Was er gekostet hat, steht auf keiner Karte.'),D('','Am Horizont sammelt sich bereits die nächste Flotte.'),D('','ENDE von KAPITEL 1 – Fortsetzung folgt')]};
 /* Gelände je Stage. Kartenweg d in Pixeln (70 px je Sekunde, bis der Endgegner kommt); x 0..480.
    islands: Inseln (r/ry Radius, s Formvariante, h Höhe), coast: Küste links als [d, x], structs: Straßen, Häuser, Stege, Mauern, Leuchtturm,
    defs: Bodenstellungen [Gegner, x, d, Abwurf] – stehen immer auf Land. Schiffe suchen sich beim Erscheinen selbst freies Wasser. */
 const fortW=(x,d,s,a=0)=>[[0,s/2,s+5,5],[0,-s/2,s+5,5],[s/2,0,5,s],[-s/2,0,5,s]].map(([ox,od,w,h])=>({t:'wall',x:x+ox*Math.cos(a)-od*Math.sin(a),d:d+ox*Math.sin(a)+od*Math.cos(a),w,h,a}));
 const hz=(x,d,w,h,c,a)=>({t:'house',x,d,w,h,c,a}),WALL=[214,206,186],RED=[181,85,58],OCH=[200,150,90];
-const TER1={type:'reef',seed:3,reef:1,
- islands:[{x:30,d:230,r:110,ry:150,s:1},{x:425,d:830,r:46,s:2},{x:255,d:1180,r:20,s:9},
-  {x:105,d:1500,r:70,s:3},{x:390,d:1580,r:60,s:4},{x:55,d:2060,r:32,s:10},
+const TER1={type:'reef',seed:3,reef:1,open:950,
+ islands:[{x:425,d:1060,r:46,s:2},{x:255,d:1200,r:20,s:9},
+  {x:105,d:1500,r:70,s:3},{x:390,d:1580,r:60,s:4},{x:25,d:2150,r:105,ry:130,s:1},
   {x:85,d:2720,r:80,ry:94,s:5},{x:400,d:2820,r:74,s:6},{x:30,d:3330,r:58,s:11},{x:455,d:3420,r:40,s:12},
   {x:90,d:3990,r:56,s:7},{x:245,d:4140,r:42,s:13},{x:400,d:4060,r:54,s:8},
   {x:-5,d:5200,r:52,s:14},{x:485,d:5800,r:52,s:15},{x:-10,d:6600,r:62,s:16},{x:490,d:7400,r:48,s:17},{x:0,d:8300,r:56,s:18}],
- structs:[{t:'pier',x:150,d:205,w:62,h:7,a:0},{t:'pier',x:138,d:300,w:44,h:6,a:.08},hz(40,215,16,12,WALL),hz(64,262,12,10,RED),hz(22,290,11,14,WALL),hz(78,180,10,9,RED,.3),hz(50,330,13,9,RED,-.2),
+ structs:[{t:'pier',x:150,d:2130,w:62,h:7,a:0},{t:'pier',x:138,d:2220,w:44,h:6,a:.08},hz(38,2140,16,12,WALL),hz(62,2185,12,10,RED),hz(20,2212,11,14,WALL),hz(76,2105,10,9,RED,.3),hz(48,2250,13,9,RED,-.2),
   hz(395,1600,10,8,RED),hz(410,2835,12,9,WALL),{t:'pier',x:450,d:2820,w:34,h:6,a:-.1},hz(85,4005,9,8,WALL)],
  defs:[['flak',105,1500],['flak',390,1580],['bunker',85,2720],['bunker',400,2820,'P'],['flak',90,3990],['flak',245,4140],['flak',400,4060]]};
-const TER2={type:'coast',seed:5,
- coast:[[0,170],[500,150],[800,212],[1100,205],[1380,182],[1550,262],[1720,180],[2000,205],[2400,150],[2700,130],[3100,170],[3500,140],[3800,168],[4100,130],[4450,70],[5200,55],[6400,65],[9000,50]],
+const TER2={type:'coast',seed:5,open:950,
+ coast:[[0,-240],[880,-240],[1180,150],[1400,182],[1550,262],[1720,180],[2000,205],[2400,150],[2700,130],[3100,170],[3500,140],[3800,168],[4100,130],[4450,70],[5200,55],[6400,65],[9000,50]],
  islands:[{x:395,d:2050,r:62,s:4,h:1.2},{x:440,d:3300,r:30,s:8},{x:470,d:5400,r:44,s:9}],
- structs:[{t:'road',x1:70,d1:-20,x2:95,d2:700,w:9},{t:'road',x1:95,d1:700,x2:110,d2:1300,w:9},{t:'road',x1:110,d1:1300,x2:70,d2:2300,w:9},{t:'road',x1:70,d1:2300,x2:60,d2:3600,w:9},{t:'road',x1:60,d1:3600,x2:25,d2:4600,w:9},
-  {t:'road',x1:110,d1:1300,x2:190,d2:1520,w:6},
-  hz(40,230,14,11,RED),hz(118,260,12,10,WALL),hz(40,300,10,14,OCH),hz(120,330,13,9,RED,.15),hz(132,420,11,8,WALL),
-  hz(130,880,14,10,RED),hz(132,930,12,12,WALL),hz(150,1000,16,10,OCH),hz(60,960,13,11,RED),hz(62,1030,10,13,WALL),hz(140,1080,12,9,RED),
-  {t:'pier',x:240,d:950,w:74,h:8,a:0},{t:'pier',x:232,d:1045,w:58,h:7,a:0},{t:'pier',x:262,d:1000,w:6,h:40,a:0},
+ structs:[{t:'road',x1:-14,d1:1010,x2:85,d2:1320,w:9},{t:'road',x1:85,d1:1320,x2:110,d2:1480,w:9},{t:'road',x1:110,d1:1480,x2:70,d2:2300,w:9},{t:'road',x1:70,d1:2300,x2:60,d2:3600,w:9},{t:'road',x1:60,d1:3600,x2:25,d2:4600,w:9},
+  {t:'road',x1:100,d1:1410,x2:190,d2:1520,w:6},
+  hz(28,1290,14,11,RED),hz(124,1300,12,10,WALL),hz(30,1360,10,14,OCH),hz(130,1372,13,9,RED,.15),hz(142,1440,11,8,WALL),
+  hz(108,2425,14,10,RED),hz(112,2480,12,12,WALL),hz(55,2455,13,11,RED),hz(58,2525,10,13,WALL),hz(118,2560,12,9,OCH),
+  {t:'pier',x:178,d:2450,w:52,h:8,a:0},{t:'pier',x:172,d:2535,w:44,h:7,a:0},
   {t:'light',x:238,d:1560},hz(215,1530,10,8,WALL),
   hz(30,2950,13,10,RED),hz(118,2980,11,9,WALL),hz(36,3030,10,13,OCH),hz(120,3060,12,10,RED,.2),
   hz(30,4180,12,10,WALL),hz(80,4230,11,9,RED),{t:'pier',x:150,d:4210,w:40,h:6,a:0},...fortW(395,2050,56,.2)],
- defs:[['flak',120,700],['flak',200,1500],['bunker',90,2010],['bunker',150,2085],['bunker',395,2050,'P'],['flak',62,2120],['flak',85,2960],['flak',95,3110],['bunker',85,3620,'W'],['flak',110,3740]]};
-const TER3={type:'storm',seed:7,
- islands:[{x:425,d:300,r:50,s:1,h:1.7},{x:55,d:660,r:70,s:2,h:1.8},{x:430,d:1010,r:40,s:3,h:1.6},
+ defs:[['flak',112,1325],['flak',200,1500],['bunker',90,2010],['bunker',150,2085],['bunker',395,2050,'P'],['flak',62,2120],['flak',85,2960],['flak',95,3110],['bunker',85,3620,'W'],['flak',110,3740]]};
+const TER3={type:'storm',seed:7,open:950,
+ islands:[{x:430,d:1030,r:40,s:3,h:1.6},{x:50,d:1150,r:62,s:2,h:1.8},
   {x:100,d:1480,r:72,s:4,h:1.7},{x:390,d:1530,r:66,s:5,h:1.7},{x:245,d:1600,r:30,s:6,h:1.6},
   {x:35,d:2250,r:55,s:7,h:1.7},{x:455,d:2500,r:46,s:8,h:1.6},{x:60,d:3150,r:50,s:9,h:1.7},{x:435,d:3300,r:40,s:10,h:1.6},
   {x:95,d:3760,r:72,s:11,h:1.8},{x:390,d:3800,r:70,s:12,h:1.8},{x:245,d:3890,r:36,s:13,h:1.6},
   {x:115,d:4650,r:95,s:14,h:1.9},{x:405,d:5250,r:80,s:15,h:1.8},{x:160,d:5950,r:100,s:16,h:1.9},{x:420,d:6650,r:72,s:17,h:1.8},{x:95,d:7350,r:90,s:18,h:1.9},{x:380,d:8050,r:85,s:19,h:1.8}],
- structs:[{t:'light',x:425,d:305},...fortW(55,660,64,.1),...fortW(100,1480,70,.15),...fortW(390,1530,64,-.1),...fortW(95,3760,70,-.12),...fortW(390,3800,68,.1),...fortW(115,4650,90,.05),...fortW(160,5950,96,-.1)],
- defs:[['flak',55,660],['flak',430,1010],['bunker',100,1480],['bunker',390,1530],['flak',245,1600],['flak',455,2500],['flak',60,3150],['bunker',95,3760],['bunker',390,3800,'P'],['flak',245,3890]]};
+ structs:[{t:'light',x:435,d:3305},...fortW(50,1150,56,.1),...fortW(100,1480,70,.15),...fortW(390,1530,64,-.1),...fortW(95,3760,70,-.12),...fortW(390,3800,68,.1),...fortW(115,4650,90,.05),...fortW(160,5950,96,-.1)],
+ defs:[['flak',50,1150],['flak',430,1030],['bunker',100,1480],['bunker',390,1530],['flak',245,1600],['flak',455,2500],['flak',60,3150],['bunker',95,3760],['bunker',390,3800,'P'],['flak',245,3890]]};
 const LEVELS=[
-{name:'Korallenmeer',dm:1,waves:L1W,terrain:TER1,pre:[D('hale','Ihre Schiffe riegeln den Pass ab, und Bomber sichern den Himmel. Räum den Weg frei, Voss.')],post:[D('vex','Hübsch geflogen, kleine Möwe. Doch der Kern gehört jetzt mir. Komm zur Glutküste, wenn du ihn willst.'),D('hale','Er flieht nach Osten. Folge ihm!')]},
-{name:'Glutküste',dm:1.4,gen:1,terrain:TER2,tint:'rgba(235,150,60,.1)',pre:[D('sparks','Glutküste: Batterien an Land, Kanonenboote vor der Küste und irgendwo da draußen ein Träger der Armada. Sammle Kapseln, sonst wird es heiß!')],post:[D('sparks','Der Kern funkt! Vex bringt ihn in die Sturmfront, dort ist der Funk tot.'),D('vex','Kein Funk. Kein Ausweg. Nur ich und du, Voss.'),D('mara','Dann bleibt nur der Sturm.')]},
-{name:'Sturmfront',dm:1.9,gen:2,terrain:TER3,tint:'rgba(10,16,48,.3)',rain:1,pre:[D('','Die Sturmfront. Blitze zerreißen den Himmel.'),D('mara','Sparks, ich höre dich kaum … Alles auf eine Karte.')],post:[D('vex','Unmöglich … der Kern …'),D('mara','Er gehört niemandem, Vex. Er gehört dem Himmel.')]}];
+{name:'Korallenmeer',dm:1,waves:L1W,terrain:TER1,pre:[D('hale','Ihre Schiffe riegeln den Pass ab, Bomber decken sie von oben. Brich durch, Voss.')],post:[D('vex','Nicht schlecht, Voss. Aber der Kern ist längst auf dem Weg zur Glutküste. Komm und hol ihn dir, wenn du dich traust.'),D('hale','Er zieht sich nach Osten zurück. Folge ihm.')]},
+{name:'Glutküste',dm:1.4,gen:1,terrain:TER2,tint:'rgba(235,150,60,.1)',pre:[D('sparks','Glutküste. Batterien an Land, Kanonenboote vor der Küste und irgendwo da draußen ein Träger. Sammle die Versorgungskisten ein, wir brauchen jedes Teil.')],post:[D('sparks','Ich empfange den Kern noch … Vex bringt ihn in die Sturmfront. Dort kommt kein Funk mehr durch.'),D('vex','Kein Funk. Kein Ausweg. Nur ich und du, Voss.'),D('mara','Dann bleibt nur der Sturm.')]},
+{name:'Sturmfront',dm:1.9,gen:2,terrain:TER3,tint:'rgba(10,16,48,.3)',rain:1,pre:[D('','Die Sturmfront. Blitze zerreißen den Himmel.'),D('mara','Sparks, ich höre dich kaum … Alles auf eine Karte.')],post:[D('vex','Unmöglich … der Kern …'),D('mara','Er gehört niemandem, Vex. Am wenigsten dir.')]}];

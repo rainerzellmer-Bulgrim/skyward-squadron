@@ -1,6 +1,6 @@
 /* ===== STATE ===== */
 let st='title',sel=0,lvl=0,lt=0,si=0,script=[],P,boss=null,shk=0,flash=0,warn=0,banner=0,hi=0,bonus=0,last=0,drag=null;
-let pb=[],eb=[],en=[],pk=[],fx=[],tx=[],ev=[],cs=[],cl=[],seaY=0,foamY=0,ctm=0,V=70;
+let pb=[],eb=[],en=[],pk=[],fx=[],tx=[],ev=[],cs=[],seaY=0,foamY=0,ctm=0,V=70;
 /* Spielstand: Kristalle, Upgrades pro Flugzeug, freigeschaltete Level, Rekord, Flugzeugwahl */
 let SAVE={v:1,hi:0,crystals:0,sel:0,upg:{},prog:[0,0,0],intro:0,own:{hornet:1},dr:{},dlv:{},pdsl:{},uo:{},ue:{}};
 try{const r=JSON.parse(localStorage.getItem('sq_save')||'null');if(r&&r.v==1)SAVE={...SAVE,...r};else SAVE.hi=+localStorage.getItem('sq_hi')||0}catch(e){}

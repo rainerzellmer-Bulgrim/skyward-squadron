@@ -223,3 +223,13 @@ test('Ultima-Knopf nur mit ausgerüsteter Ultima sichtbar', () => {
   assert.equal(h.UB.el.hidden, false, 'mit Ultima sichtbar');
   assert.equal(h.UB.t, 'nuke', 'Symbol der gewählten Ultima');
 });
+
+test('Jede Stage beginnt mit offenem Meer, Land kommt erst später', () => {
+  const g = boot({ v: 1, own: { hornet: 1 }, upg: {} });
+  for (const L of g.LEVELS) {
+    let land = -1;
+    for (let d = 0; d < 950; d += 8) for (let x = -40; x <= 520; x += 8) land = Math.max(land, g.Plane3D.terrainH(L.terrain, x, d));
+    assert.ok(land < -0.98, L.name + ': die ersten 950 px sind reines Meer (höchster Wert ' + land.toFixed(2) + ')');
+    assert.ok(L.terrain.defs.every(([, , d]) => d > 950), L.name + ': keine Stellung am Levelanfang');
+  }
+});

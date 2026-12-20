@@ -7,5 +7,6 @@
 - Bodenstellungen nur über `terrain.defs` auf Land setzen, nicht über Wellen. Schiffe brauchen freies Wasser (`waterX`).
 - Flugzeugmodelle sind Datenblätter in `SPECS` (`src/01-plane3d.js`). Nach Änderungen die Modelle rendern und ansehen, nicht nur testen.
 - Eigenständiges Spiel im Genre klassischer Flieger-Shooter: keine Namen, Grafiken oder Texte bestehender Spiele übernehmen.
+- Stil: ernst und düster, für Erwachsene. Gedeckte Farben, keine knallbunten Gegnergeschosse oder Effekte; Gegner in dunklen, matten Lackierungen. Wir fliegen unter der Wolkendecke: nur Wolkenschatten, keine Wolken.
 - Spielstand in `localStorage` unter `sq_save` (Version `v:1`). Änderungen am Format müssen alte Spielstände übernehmen.
 - Ziel ist das Handy: Touch-Bedienung, 480×800-Spielfeld, Leistung auf älteren Geräten im Blick behalten.
