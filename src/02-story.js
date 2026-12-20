@@ -1,0 +1,354 @@
+/* ===== DREHBUCH: Akt I als Manga-Szenen mit Entscheidungen =====
+   Schreibweise (eine Anweisung pro Zeile):
+   = LAYOUT [dunkel]        neue Seite. Layouts: 1, 2, 3, 2v, 1-2, 2-1, 4, s2, s3, w3, 1-3
+   [bild optionen]          neues Panel. Figur (ren, koji, otaka, hirano, akane, shimura) mit Bild (nah, augen, halb, profil, rücken, cockpit),
+                            Ausdruck (ruhig, ernst, zorn, trauer, schreck, lacht, lächelt, müde, kalt, weint), Seite (links, rechts),
+                            Extras (schatten, haube, brille, fokus, linien, regen, silh) und Hintergrund (siehe BG in 06-manga.js).
+                            Flugzeuge: zero, val, betty, f4u, f4f, p38 mit Haltung (steigt, kurve, oben, front, nah) und formation, brennt, abend, nacht.
+                            Brief: [brief #farbe] (Farbe des gemalten Himmels), Text mit > wird dann als Handschrift gesetzt.
+   > Text                   Erzählkasten          ! LAUT / !! LAUT    Lautmalerei (rot mit !!)
+   name: Text               Sprechblase           name (funk|denkt|ruft): Text
+   ? Antwort -> marke {werte}   Entscheidung (aufeinanderfolgende ?-Zeilen gehören zusammen)
+   :marke   -> marke   {koji+1, set code, set x=wert}   {if bedingung} vor jeder Zeile
+   @mission id   @scene id   @ende id
+   Werte: ruf, herz, pflicht, koji, akane, otaka. Missionsausgang: m1=win|lose|down. */
+const SCENES={
+prolog:`
+= 1 dunkel
+[schwarz]
+> 茜空 · Akanezora. Der abendrote Himmel.
+> Die Ereignisse dieser Geschichte sind historisch. Ren, Akane, Kōji und die anderen sind erfunden.
+= 3
+[sumida]
+> Tokio, Fukagawa. Herbst 1942. Am Kanal trocknen die Stoffbahnen der Färberei Seto.
+[akane nah lächelt rechts abend]
+akane: Siehst du? Wenn Vater färbt, wird sogar das Wasser rot.
+[ren nah ruhig links abend]
+ren: Bei uns riecht es nur nach Teer und nassem Holz.
+= 2-1
+[akane halb ernst]
+akane: Du gehst morgen.
+[ren halb ernst links]
+ren: Zur Marine. Jagdflieger. Ich habe es dir gesagt.
+[ren profil abend links]
+akane: Dann schreib mir, welche Farbe der Himmel dort hat.
+akane: Ich male dir unseren in jede Ecke. Damit du nicht vergisst, wie er aussieht.
+= 1
+[zero steigt abend]
+!! ゴォォォ
+> Ein halbes Jahr später fliegt Ren im Südpazifik. Japan verliert dort seit Monaten Schiffe, Flugzeuge und Männer. Die Zeitungen zu Hause schreiben von Siegen.
+@scene m1_vor
+`,
+m1_vor:`
+= s3
+[rabaul]
+> Rabaul, Neubritannien. 7. April 1943, kurz vor Sonnenaufgang. Über dem Hafen raucht der Vulkan.
+[hirano halb lacht rechts]
+hirano: Na, Takigawa. Schon gesehen?
+[reiher]
+> Auf dem Seitenleitwerk: ein weißer Reiher, frisch gemalt.
+= 3
+[hirano nah lächelt]
+hirano: Hab ihn heute Nacht gemalt. Bei Taschenlampenlicht. Die Mücken haben mitgeholfen.
+[ren nah ruhig]
+ren: Er sieht aus, als wollte er wegfliegen.
+[hirano nah ernst]
+hirano: Soll er auch. Mit dir drin. Und dann bringst du ihn mir heil zurück.
+= 2-1
+[koji halb lacht flugfeld]
+koji: Post aus Tokio! Und wer hat einen Brief mit rotem Himmel in der Ecke?
+[ren nah schreck]
+ren (denkt): Akane.
+[koji nah lacht fokus]
+koji: Lass mich lesen. Einer von uns muss ja lernen, wie Liebesbriefe gehen.
+? Gib ihm den Brief. -> lies {koji+1, set kojiliest}
+? Steck den Brief ein. -> nicht {akane+1}
+:lies
+= 2
+[koji halb lächelt]
+koji: „… über dem Sumida war der Himmel so rot, dass die Kinder ans Fenster gelaufen sind …“
+koji: Eine Lehrerin. Sie schreibt schöner als unser Kommandeur.
+[koji augen ernst]
+koji (denkt): Seto Akane. Fukagawa.
+-> brief
+:nicht
+= 2
+[ren halb ernst]
+ren: Der gehört mir.
+[koji nah lacht]
+koji: Schon gut. Ich will nur wissen, ob sie eine Schwester hat.
+:brief
+= 1
+[brief #7c2a20]
+> Lieber Ren, über dem Sumida war der Himmel gestern so rot, dass die Kinder mitten im Rechnen ans Fenster gelaufen sind. Ich habe sie gelassen.
+> Pass auf dich auf. Und schreib mir, welche Farbe der Himmel bei dir hat.
+> Deine Akane
+= 3
+[büro]
+> Gefechtsstand. Kapitän Ōtaka vor der Karte.
+[otaka nah ernst]
+otaka: Operation I-Gō. Siebenundsechzig Sturzkampfbomber gegen die Schiffe vor Guadalcanal. Wir bringen sie hin.
+[otaka nah kalt schatten]
+otaka: Jede Wildcat, die durchkommt, kostet zwei Männer. Merken Sie sich das.
+= 2
+[koji nah lacht]
+koji: Wir bleiben über ihnen. Wie in der Fliegerschule.
+[otaka nah ernst]
+otaka: Ihre Kanonen haben sechzig Schuss pro Seite. Sparen Sie sie für die Maschinen, die Sie treffen müssen.
+@mission m1
+`,
+m1_nach:`
+{if m1=win} -> sieg
+= 3
+[flugfeld dämmerung]
+{if m1=down} > Ren springt über dem Meer ab. Ein Zerstörer fischt ihn am Nachmittag auf, halb erfroren in der Sonne.
+> Rabaul, am Abend. Von achtzehn Bombern der Gruppe sind elf zurückgekommen.
+[otaka nah zorn fokus]
+otaka (ruft): Takigawa! Wie viele?
+[ren nah ernst schatten]
+ren (denkt): Sieben. Ich habe sie gezählt.
+= 2
+[otaka halb zorn]
+otaka: Ich habe gefragt, wie viele Bomber Ihre Rotte verloren hat!
+[ren augen ernst]
+? „Meine Schuld, Herr Kapitän.“ -> schuld {pflicht+1, otaka+1}
+? „Wir waren zu wenige.“ -> wenige {herz+1, otaka-1}
+:schuld
+= 2
+[ren nah ernst]
+ren: Meine Schuld, Herr Kapitän. Ich war zu langsam.
+[koji nah ernst]
+koji: Bei allem Respekt. Takigawa hat zwei Wildcats von den Bombern geholt. Ich habe es gesehen.
+{koji+1}
+-> abend
+:wenige
+= 3
+[ren nah zorn]
+ren: Wir waren zu wenige, Herr Kapitän. Auf jeden Bomber kamen drei Wildcats.
+[otaka nah kalt schatten]
+otaka: Ein Offizier zählt keine Gegner. Er zählt seine Toten.
+[koji nah ernst]
+koji: Er hat recht, Herr Kapitän. Wir hätten doppelt so viele sein müssen.
+{koji+1}
+-> abend
+:sieg
+= 3
+[flugfeld dämmerung]
+> Rabaul, am Abend. Die Bomber sind über dem Ziel gewesen.
+[otaka nah ruhig]
+otaka: Gut geflogen, Takigawa. Sakaki.
+{otaka+1}
+[koji nah lacht]
+koji: Hast du den Zerstörer brennen sehen? Wie eine Fackel!
+:abend
+= 2-1
+[baracke]
+> Im Radio meldet Tokio zwölf versenkte Schiffe.
+[ren nah müde]
+ren (denkt): Im Radio gewinnen wir jeden Tag. Am Himmel zähle ich die Lücken in unserer Formation.
+[ren rücken baracke]
+> Ren schreibt an Akane. Die Zensur liest mit.
+? Schreib ihr die Wahrheit. -> wahr {akane+1, herz+1, set briefwahr}
+? Schreib ihr vom Abendhimmel. -> schoen
+:wahr
+= 1
+[brief]
+> Akane, heute sind Bomber nicht zurückgekommen. Im Radio hieß es: zwölf Schiffe. Ich habe zwei brennen sehen.
+> Ich weiß nicht, warum ich dir das schreibe. Vielleicht, damit es einer weiß, der nicht hier ist.
+@scene m2_vor
+:schoen
+= 1
+[brief]
+> Akane, der Himmel über Rabaul wird kurz vor der Dunkelheit grün. Ich wusste nicht, dass ein Himmel grün werden kann.
+> Mal mir deinen roten dagegen.
+@scene m2_vor
+`,
+m2_vor:`
+= 3
+[rabaul dämmerung]
+> Rabaul, 17. April 1943, abends.
+[otaka nah ernst]
+otaka: Der Oberbefehlshaber besucht morgen die Frontbasen. Sechs Maschinen der 204. Gruppe begleiten ihn.
+[otaka nah kalt]
+otaka: Sie beide fliegen hoch darüber. Sie sieht keiner. Sie sehen alles.
+= 2
+[koji nah lacht]
+koji: Sechs Zeros für den wichtigsten Mann der Flotte, und dann noch wir. Was soll da passieren?
+[ren nah ernst]
+ren: Wann starten sie?
+= 1-2
+[otaka nah schatten kalt]
+otaka: Um sechs. Er ist pünktlich. Er ist immer pünktlich.
+[hirano nah ernst]
+hirano: Der Motor läuft rund. Ich hab die halbe Nacht nichts anderes gehört.
+[ren augen ernst]
+ren (denkt): Immer pünktlich. Das weiß jeder, der ihn kennt.
+@mission m2
+`,
+m2_nach:`
+= 1
+[rauch]
+{if m2=down} > Ren springt über dem Dschungel ab. Eine Armeepatrouille findet ihn zwei Tage später.
+> Über dem Dschungel bei Buin steht eine Rauchsäule. Vor der Küste treibt ein Flügel im Wasser.
+= 3
+[büro]
+> Rabaul. Ein Offizier vom Flottenstab ist aus Truk gekommen.
+[shimura nah kalt]
+shimura: Korvettenkapitän Shimura. Sie waren über den Maschinen. Was haben Sie gesehen?
+[ren nah ernst schatten]
+ren (denkt): Sie kamen aus dem Dunst. Genau dort. Genau in der Minute.
+= 2
+[shimura nah kalt]
+shimura: Ich brauche einen Bericht. Keinen Roman.
+[ren augen ernst]
+? „Wir haben versagt. Ich trage die Verantwortung.“ -> schuld {pflicht+2, otaka+1}
+? „Sie haben auf uns gewartet. Unser Funkschlüssel ist gebrochen.“ -> code {herz+1, otaka-1, set code}
+? Schweigen. Kōji reden lassen. -> still {set kojiluege, koji-1}
+:schuld
+= 2
+[ren nah ernst]
+ren: Wir haben versagt. Ich trage die Verantwortung.
+[shimura nah kalt]
+shimura: Das wird man sich merken, Oberleutnant.
+-> ende
+:code
+= 3
+[ren nah zorn]
+ren: Sie haben auf uns gewartet. Sie kannten die Minute. Unser Funkschlüssel ist gebrochen.
+[shimura nah zorn]
+shimura: Unsinn. Unsere Schlüssel sind sicher. Wer so etwas sagt, sucht eine Ausrede.
+[otaka nah ernst schatten]
+otaka (denkt): …
+-> ende
+:still
+= 3
+[koji nah ernst]
+koji: Die Begleitjäger der 204. flogen zu tief, Herr Korvettenkapitän. Wir hatten keine Chance, rechtzeitig unten zu sein.
+[ren nah schreck]
+ren (denkt): Das ist nicht wahr, Kōji.
+[shimura nah ruhig]
+shimura: Das deckt sich mit anderen Aussagen.
+:ende
+= 2-1
+[otaka halb ernst baracke]
+otaka: Sie sind zurückgekommen. Das wird man Ihnen nicht verzeihen.
+[koji nah trauer]
+koji: Was heißt das, Herr Kapitän?
+[otaka nah kalt schatten]
+otaka: Dass Sie ab morgen auf jeder Startliste stehen. Bis die Rechnung beglichen ist.
+@scene m3_vor
+`,
+m3_vor:`
+= s3
+[flugfeld dämmerung]
+> Mai 1943. Jeden Morgen dieselbe Startliste. Jeden Abend weniger Namen an der Tafel.
+[ren nah müde]
+ren (denkt): Takigawa, Sakaki. Takigawa, Sakaki. Jeden Tag.
+[zero oben]
+> Von den sechs Begleitpiloten des Admirals wird nur einer den Krieg überleben.
+= 1
+{if briefwahr} [brief #2e4a66]
+{if briefwahr} > Ein Zensor hat drei Zeilen geschwärzt. Ich habe den Brief gegen das Licht gehalten und sie trotzdem gelesen. Ich bin froh, dass du es mir sagst. Sag es mir immer.
+{if !briefwahr} [brief #3a6a8a]
+{if !briefwahr} > Grün? Das glaube ich dir nicht. Ich male dir einen blauen dagegen, so blau wie im Mai über dem Kanal. Du schreibst so wenig, Ren.
+= 3
+[strand]
+> Die Nacht vor dem 12. Juni. Am Strand von Rabaul.
+[koji halb ruhig nacht]
+koji: Weißt du, was mein Vater gesagt hat, als ich zur Marine bin? „Ein Sakaki stirbt nicht für nichts.“
+[ren nah ruhig nacht]
+ren: Und?
+= 2
+[koji nah trauer nacht]
+koji: Jetzt sterben wir für eine Startliste.
+koji: Wenn mir etwas passiert, schreibst du meiner Mutter? Nicht meinem Vater. Meiner Mutter.
+[ren augen ruhig]
+? „Ich verspreche es.“ -> verspr {koji+1, set kojiversprechen}
+? „Dir passiert nichts.“ -> nichts
+:verspr
+= 2
+[ren nah ernst nacht]
+ren: Ich verspreche es. Und du schreibst Akane, wenn es mich trifft.
+[koji nah ruhig nacht]
+koji: Akane. Ja. Natürlich.
+-> start
+:nichts
+= 2
+[ren nah lacht nacht]
+ren: Dir passiert nichts. Du bist zu eitel zum Sterben.
+[koji nah lacht nacht]
+koji: Da hast du recht.
+:start
+= 2
+[büro]
+> 12. Juni 1943. Jagdvorstoß gegen die Russell-Inseln.
+[otaka nah ernst]
+otaka: Keine Bomber diesmal. Nur Jäger. Die Amerikaner sollen aufsteigen, und Sie holen sie herunter.
+@mission m3
+`,
+m3_nach:`
+{if m3=win} -> sieg
+{if m3=down} -> unten
+= 1
+[zero brennt kurve]
+!! ドン
+koji (funk): Ren – flieg weiter – ich steig aus –
+= 3
+[meer]
+> Kōjis Fallschirm öffnet sich über dem Meer vor Kolombangara.
+[ren cockpit schreck fokus]
+ren (ruft): Kōji!
+[meer dämmerung]
+> Am nächsten Morgen zieht ihn ein Landungsboot der Armee aus dem Wasser. Verbrannt an Gesicht und Händen.
+= 2
+[baracke]
+> Zwei Wochen später läuft ein Lazarettschiff nach Japan aus. Kōji ist an Bord.
+[koji nah trauer schatten]
+koji: Ich fahre nach Tokio, Ren. Soll ich Akane etwas ausrichten?
+{set kojiheim, koji+1}
+= 2
+[ren augen ernst]
+? „Sag ihr, dass ich lebe.“ -> e1
+? „Sag ihr nichts. Ich schreibe selbst.“ -> e2 {akane+1}
+:e1
+[koji nah ruhig]
+koji: Mach ich. Ich passe auf sie auf.
+ren (denkt): Darum hat ihn keiner gebeten.
+-> ende
+:e2
+[koji nah lächelt]
+koji: Du und deine Briefe.
+-> ende
+:unten
+= 3
+[meer]
+> Rens Zero schlägt vor den Russell-Inseln auf das Wasser.
+[ren cockpit schreck haube]
+ren (denkt): Raus. Raus!
+[zero kurve]
+> Kōji kreist über ihm, bis ein Zerstörer kommt. Zwei Stunden lang, mit fast leerem Tank.
+= 2
+[baracke]
+> Lazarett Rabaul.
+koji: Jetzt schuldest du mir was.
+[ren nah müde]
+ren: Wir sind quitt, wenn wir beide alt und grau sind. Vorher nicht.
+{set renverwundet, koji+1}
+-> ende
+:sieg
+= 1
+[zero formation abend]
+> Kōji bringt Ren im Formationsflug nach Hause, Flügelspitze an Flügelspitze, eine Stunde über dem Meer.
+= 2
+[koji nah lacht dämmerung]
+koji: Das war knapp. Die Corsair saß dir im Nacken wie ein Hund.
+[ren nah ruhig dämmerung]
+ren: Ich schulde dir was.
+= 1
+[koji nah lächelt abend]
+koji: Wir sind quitt, wenn wir beide alt und grau sind. Vorher nicht.
+{koji+1}
+:ende
+@ende akt1
+`,
+};

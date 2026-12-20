@@ -13,14 +13,16 @@ Die fertige Datei ist `docs/index.html`, einfach im Browser öffnen. Online übe
 | Fliegen | Finger ziehen | Pfeile oder WASD |
 | 7,7-mm-MGs | feuern selbst, sobald ein Ziel vor der Nase liegt | ebenso |
 | 20-mm-Kanonen | Knopf unten rechts gedrückt halten | Leertaste oder B halten |
+| Zwischensequenz | tippen, Entscheidungen antippen | Leertaste |
 | Pause | – | P oder Esc |
 
 ## Stand
 
-- Missionen 1 und 2 spielbar (Akt I, April 1943), Missionen 3 bis 19 in Vorbereitung
+- Akt I spielbar: Missionen 1 bis 3 (April bis Juni 1943), Missionen 4 bis 19 in Vorbereitung
 - Historische Maschinen als 3D-Datenblätter: A6M2 Zero, D3A2, G4M1, F4F-4 Wildcat, F4U-1 Corsair, P-38G Lightning
 - Bewaffnung der A6M2: 2 × 7,7 mm mit je 680 Schuss, 2 × 20 mm mit je 60 Schuss; keine Panzerung, keine selbstdichtenden Tanks
-- Eskorte mit eigenen Bordschützen, Drehbuch-Ereignisse, Funksprüche im Flug, Briefe, Einsatzkarten, Nachbesprechung mit historischer Notiz
+- Zwischensequenzen als gezeichnete Manga-Seiten (Tusche, Raster, Krapprot) mit Entscheidungen; die Geschichte verzweigt nach Sieg, Niederlage und Abschuss wie bei Wing Commander
+- Logbuch mit dem eigenen Weg, Eskorte mit eigenen Bordschützen, Funksprüche im Flug, Nachbesprechung mit historischer Notiz
 - Drei Schwierigkeitsgrade, Spielstand im Browser
 
 Die frühere Arcade-Fassung (Upgrades, Drohnen, Ultima-Waffen) liegt im Branch `arcade`.
@@ -43,12 +45,13 @@ Die Module in `src/` werden in Dateinamen-Reihenfolge verkettet und teilen sich 
 | `01-sprites.js` | prozedural gezeichnete Grafiken und Ersatzbilder |
 | `01-sprites3d.js` | rendert Flugzeuge, Schiffe und Gelände im Hintergrund (Web Worker) |
 | `01-terrain.js` | Gelände: Streifen rendern, mit dem Meer scrollen, Land und Wasser abfragen |
-| `02-data.js` | Bordwaffen, Flugzeuge, Gegner, Verbündete, Missionen mit Drehbuch und Texten |
+| `02-data.js` | Bordwaffen, Flugzeuge, Gegner, Verbündete, Missionen mit Wellen und historischer Notiz |
+| `02-story.js` | Drehbuch der Zwischensequenzen mit Entscheidungen und Verzweigungen |
 | `03-state.js` | Spielzustand, Spielstand (localStorage), Missionsende |
 | `04-audio.js` | Soundeffekte (Web Audio) |
 | `05-input.js` | Tastatur, Touch, Kanonenknopf |
-| `06-cutscenes.js` | Zwischensequenzen, Porträts, Briefe, Einsatzkarten |
-| `07-missions.js` | Titel, Kampagnenliste, Missionsstart |
+| `06-manga.js` | Manga-Seiten: Figuren, Hintergründe, Sprechblasen, Entscheidungen, Missionskarten |
+| `07-missions.js` | Titel, Logbuch, Missionsstart und -ende |
 | `08-guns.js` | Bordwaffen mit Feuerdisziplin, Verband und Bordschützen, Drehbuch-Ereignisse, Funk |
 | `09-logic.js` | Spiellogik, Gegnerverhalten, Kollisionen |
 | `10-render.js` | Zeichnen, HUD, Nachbesprechung, Spielschleife |

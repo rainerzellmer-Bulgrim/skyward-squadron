@@ -14,11 +14,30 @@ const ARTS = {
 for (const k in ARTS) ARTS[k].id = ARTS[k].id || k;
 let W3 = null, M3 = {};
 const can3 = typeof ImageData !== 'undefined';
-function optArt(key) { const A = ARTS[key], k = DPR; return A.fit ? { fitPx: A.fit * k, yaw: A.yaw || 0, ss: 3, shadowRes: 512 } : { scale: A.s * k, auto: true, yaw: A.yaw || 0, ss: A.boss ? 2 : 3, shadowRes: A.boss ? 1024 : 512 }; }
+function optArt(key) { const A = ARTS[key], k = DPR; return A.fit ? { fitPx: A.fit * k, yaw: A.yaw || 0, ss: 3, shadowRes: 512 } : { scale: A.s * k, auto: true, yaw: A.yaw || 0, roll: A.roll || 0, ss: A.boss || A.ink ? 2 : 3, shadowRes: A.boss ? 1024 : 512 }; }
+/* 3D-Bild in Manga-Tusche umrechnen: Umriss, Schwarz, Rasterpunkte, Papier; rote Hoheitszeichen bleiben Krapprot */
+function inkify(c) {
+  const w = c.width, h = c.height, x = c.getContext('2d'), d = x.getImageData(0, 0, w, h), p = d.data, o = x.createImageData(w, h), q = o.data, z = Math.max(3, Math.round(2.6 * DPR));
+  const A = (i, j) => (i < 0 || j < 0 || i >= w || j >= h) ? 0 : p[(j * w + i) * 4 + 3], L = k => p[k] * .3 + p[k + 1] * .59 + p[k + 2] * .11;
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    const k = (j * w + i) * 4; if (p[k + 3] < 110) continue;
+    const l = L(k), r = p[k], gg = p[k + 1], b = p[k + 2];
+    let col;
+    if (A(i - 2, j) < 110 || A(i + 2, j) < 110 || A(i, j - 2) < 110 || A(i, j + 2) < 110) col = 0;
+    else if (i + 1 < w && j + 1 < h && Math.abs(l - L(k + 4)) + Math.abs(l - L(k + w * 4)) > 70) col = 0;
+    else if (r > 95 && r > gg * 1.7 && r > b * 1.7) col = 2;
+    else if (l < 30) col = 0;
+    else if (l < 150) { const u = (i + j) % z - z / 2, v = (i - j + 1e4 * z) % z - z / 2, rad = Math.sqrt((150 - l) / 120) * z * .6; col = u * u + v * v < rad * rad ? 0 : 1; }
+    else if (l < 195) col = (i + j) % (z + 2) === 0 ? 0 : 1; else col = 1;
+    const C = col === 0 ? [21, 19, 17] : col === 2 ? [163, 39, 31] : [235, 229, 214]; q[k] = C[0]; q[k + 1] = C[1]; q[k + 2] = C[2]; q[k + 3] = 255;
+  }
+  x.putImageData(o, 0, 0); c.ink = 1; return c;
+}
 function doneArt(key, res) {
   PEND3.delete('a:' + key);
   const c = document.createElement('canvas'); c.width = res.w; c.height = res.h; c.k = DPR;
   c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(res.data), res.w, res.h), 0, 0);
+  if (ARTS[key] && ARTS[key].ink) { S[key] = inkify(c); pump3(); return; }
   const sh = shade(c); sh.k = DPR; S[key] = c; S[key + 's'] = sh; S[key].an = res.anchors;
   pump3();
 }

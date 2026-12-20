@@ -2,10 +2,11 @@
 let st='title',sel=0,lvl=0,lt=0,si=0,script=[],P,boss=null,shk=0,flash=0,warn=0,banner=0,hi=0,last=0,drag=null,dif=1;
 let pb=[],eb=[],en=[],pk=[],fx=[],tx=[],ev=[],cs=[],al=[],seaY=0,foamY=0,ctm=0,V=70,RAD=null,RES=null,home=0;
 /* Spielstand (Version 1 bleibt): Felder der Arcade-Fassung bleiben unangetastet erhalten.
-   Kampagne: cp[i] = beste geschaffte Schwierigkeit + 1 je Mission, kills = Abschüsse insgesamt, dif = gewählte Schwierigkeit, ci = Einleitung gesehen */
-let SAVE={v:1,hi:0,cp:[],kills:0,dif:1,ci:0};
+   Kampagne: cp[i] = beste geschaffte Schwierigkeit + 1 je Mission, kills = Abschüsse insgesamt, dif = gewählte Schwierigkeit.
+   Geschichte (sto): at = nächster Schritt ('s:szene' oder 'm:mission'), f = Werte und Ausgänge, log = Weg durch die Geschichte, snap = Stand am Szenenanfang */
+let SAVE={v:1,hi:0,cp:[],kills:0,dif:1,ci:0,sto:{at:null,f:{},log:[]}};
 try{const r=JSON.parse(localStorage.getItem('sq_save')||'null');if(r&&r.v==1)SAVE={...SAVE,...r}}catch(e){}
-if(!Array.isArray(SAVE.cp))SAVE.cp=[];dif=cl2(SAVE.dif|0,0,2);
+if(!Array.isArray(SAVE.cp))SAVE.cp=[];if(!SAVE.sto||typeof SAVE.sto!=='object')SAVE.sto={at:null,f:{},log:[]};SAVE.sto.f=SAVE.sto.f||{};SAVE.sto.log=SAVE.sto.log||[];dif=cl2(SAVE.dif|0,0,2);
 const store=()=>{SAVE.dif=dif;try{localStorage.setItem('sq_save',JSON.stringify(SAVE))}catch(e){}};
 const ang=e=>Math.atan2(P.y-e.y,P.x-e.x);
 /* Gegnerfeuer: ED = Schaden des Schützen (bd), wirkt auf Spieler und Verbündete */
@@ -17,6 +18,6 @@ function startLevel(){const L=LEVELS[lvl];script=expand(L);V=70;terStart(lvl);si
 function endMission(ok,why){if(st!=='play')return;const L=LEVELS[lvl],n=L.goal&&L.goal.ally?al.filter(a=>a.k===L.goal.ally):[];
  RES={ok,why,kills:P.kills,shots:P.shots,hits:P.hits,mg:P.mg,ca:P.ca,hp:Math.max(0,P.hp/P.hpm),allies:n.filter(a=>!a.lost).length,of:n.length};
  if(ok){SAVE.cp[lvl]=Math.max(SAVE.cp[lvl]|0,dif+1);SAVE.kills=(SAVE.kills|0)+P.kills;store();st='debrief'}
- else{eb=[];if(why!=='Abgeschossen'&&L.fail){const f=L.fail;cut(f,()=>{st='over'});return}st='over'}}
-function action(){if(st=='title')openCamp();else if(st=='debrief')cut(LEVELS[lvl].post||[D('','')],openCamp);else if(st=='talk')adv()}
+ else{eb=[];st='over'}}
+function action(){if(st=='title')titleTap(240,580);else if(st=='debrief')afterMission('win');else if(st=='manga')mTap(240,400)}
 function pause(){if(st=='play')st='pause';else if(st=='pause')st='play'}
