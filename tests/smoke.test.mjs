@@ -28,7 +28,7 @@ function boot(save) {
     get st(){return st}, get P(){return P}, get en(){return en}, get pb(){return pb}, get SAVE(){return SAVE},
     get lvl(){return lvl}, set sel(v){sel=v}, set hv(v){hv=v}, set hs(v){hs=v}, set bmi(v){bmi=v}, set dif(v){dif=v},
     WP, PL, ULT, ULC, SC, LEVELS, fireW, startMission, action, shopTap, shopGo, openShop, openSelect, bomb, curU,
-    sim, bg, render, spawn, lvUnl, up, Plane3D: globalThis.Plane3D, F3, weaponTick, get bolts(){return bolts}, get beam(){return beam},
+    sim, bg, render, spawn, lvUnl, up, hurt, Plane3D: globalThis.Plane3D, F3, weaponTick, get bolts(){return bolts}, get beam(){return beam},
     talkAll(){let n=0;while(st==='talk'&&n++<400){tc+=999;render();if(st==='talk')adv()}},
   };`;
   const fn = new Function(...Object.keys(env), bundleJs() + '\n' + api);
@@ -41,7 +41,7 @@ function play(g, stage, diff, seconds = 95) {
   for (let k = 0; k < 60 * seconds && g.st !== 'clear' && g.st !== 'over'; k++) {
     t += 1 / 60; g.bg(1 / 60);
     g.P.tx = 240 + Math.sin(t * 1.3) * 190; g.P.ty = 620; g.P.inv = 9;
-    const b = g.en.find(e => e.d.boss && e.y >= 150); if (b) b.hp -= 3;
+    const b = g.en.find(e => e.d.boss && e.y >= 100); if (b) { (b.parts || []).forEach(p => !p.dead && g.hurt(p, 2)); g.hurt(b, 3); }
     g.sim(1 / 60); g.render();
   }
   return g.st;
@@ -151,4 +151,23 @@ test('Windklinge schneidet durch hintereinander stehende Gegner', () => {
   g.en.forEach((e, i) => { e.y = g.P.y - (i ? 240 : 160); e.hp = e.mhp = 999; e.d = { ...e.d, ai: 'none', fire: null }; });
   for (let k = 0; k < 60; k++) { g.P.inv = 99; g.sim(1 / 60); }
   assert.ok(g.en.every(e => e.hp < 999), 'beide Gegner getroffen');
+});
+
+test('Bosse: Waffenzonen zuerst, dann der Kern', () => {
+  for (const [lv, key] of [[0, 'boss'], [1, 'boss2'], [2, 'boss3']]) {
+    const g = boot({ v: 1, own: { hornet: 1 }, upg: {}, intro: 1, prog: [1, 1, 1] });
+    g.startMission(lv, 0); g.talkAll(); g.en.length = 0; g.P.inv = 999;
+    g.spawn(key, 240); const b = g.en.find(e => e.d.boss);
+    assert.ok(b.parts.length >= 4, key + ': hat Waffenzonen');
+    for (let k = 0; k < 60 * 6; k++) { g.P.inv = 999; g.sim(1 / 60); }
+    assert.ok(Math.abs(b.y - 200) < 60, key + ': Boss ist eingeflogen');
+    const hp0 = b.hp; g.hurt(b, 50); assert.equal(b.hp, hp0, key + ': Kern ist gepanzert, solange Waffen stehen');
+    b.parts.forEach(p => g.hurt(p, 9999));
+    assert.equal(b.armored, false, key + ': nach allen Waffen ist der Kern frei');
+    let maxJump = 0, px = b.x, py = b.y;
+    for (let k = 0; k < 60 * 3; k++) { g.P.inv = 999; g.sim(1 / 60); maxJump = Math.max(maxJump, Math.hypot(b.x - px, b.y - py)); px = b.x; py = b.y; }
+    assert.ok(maxJump < 4, key + ': ruckelfreie Bewegung, größter Schritt ' + maxJump.toFixed(2) + ' px');
+    g.hurt(b, 99999); for (let k = 0; k < 60 * 6 && g.st !== 'clear'; k++) { g.P.inv = 999; g.sim(1 / 60); }
+    assert.equal(g.st, 'clear', key + ': Stage geschafft');
+  }
 });

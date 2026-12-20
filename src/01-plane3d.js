@@ -128,7 +128,8 @@ function addSpinner(m, s) {
 const wingDef = G => ({ camber: 0, t1: G.t0, u0: 0.86, ...G, dih: rad(G.dih || 0) });
 
 function build(id) {
-  const D = SPECS[id]; if (!D) throw new Error('Unbekanntes Flugzeug: ' + id);
+  if (MODELS[id]) return MODELS[id].build();
+  const D = SPECS[id]; if (!D) throw new Error('Unbekanntes Modell: ' + id);
   const m = new Mesh(), um = u => 1 - Math.pow(1 - u, 2), vm = v => 0.5 - 0.5 * Math.cos(PI * v);
   const F = bodyDef(D.fuse);
   F.t = y => (y - F.y0) / (F.y1 - F.y0);
@@ -154,14 +155,14 @@ function build(id) {
   const stacks = (E, xOf, sides) => { for (const s of sides) for (let i = 0; i < E.n; i++) { const y = E.y0 + i * E.dy, x = xOf(s, y); m.ellipsoid([x, y, E.z], [0.06, 0.1, 0.05], EXH, 6, 10); an.exh.push([x + Math.sign(x || s) * 0.08, y - 0.05, E.z]); } };
   if (D.exh) stacks(D.exh, (s, y) => s * (F.W(clamp(F.t(y), 0, 1)) * 0.97 + 0.02), [1, -1]);
   // Triebwerksgondeln (zweimotorig)
-  let N = null;
-  if (D.nac) {
-    N = bodyDef({ ...D.nac, x: 0 });
+  const NCs = [];
+  for (const nd of D.nac ? [].concat(D.nac) : []) {
+    const N = bodyDef({ ...nd, x: 0 }); N.xa = nd.x; N.exh = nd.exh; NCs.push(N);
     for (const s of [1, -1]) {
-      const B = { ...N, x: s * D.nac.x }; addBody(m, B, NAC, 64, 32);
-      addSpinner(m, { ...D.nac.spinner, x: s * D.nac.x, z: N.Z(1) });
-      an.props.push({ p: [s * D.nac.x, D.nac.spinner.y0 + 0.08, N.Z(1)], R: D.nac.prop.R, n: D.nac.prop.n, dir: s });
-      if (D.nac.exh) stacks(D.nac.exh, (q, y) => s * (D.nac.x + N.W(clamp((y - N.y0) / (N.y1 - N.y0), 0, 1)) * 0.97 + 0.02), [s]);
+      const B = { ...N, x: s * nd.x }; addBody(m, B, NAC, 64, 32);
+      addSpinner(m, { ...nd.spinner, x: s * nd.x, z: N.Z(1) });
+      an.props.push({ p: [s * nd.x, nd.spinner.y0 + 0.08, N.Z(1)], R: nd.prop.R, n: nd.prop.n, dir: s });
+      if (nd.exh) stacks(nd.exh, (q, y) => s * (nd.x + N.W(clamp((y - N.y0) / (N.y1 - N.y0), 0, 1)) * 0.97 + 0.02), [s]);
     }
   }
   // Waffen und Anbauteile
@@ -188,13 +189,14 @@ function build(id) {
   for (const j of D.jets || []) an.jets.push({ p: j.p, r: j.r });
 
   const mesh = m.finish();
-  let ext = 0, rx = 0;
-  for (let i = 0; i < mesh.P.length; i += 3) { ext = Math.max(ext, Math.hypot(mesh.P[i], mesh.P[i + 1])); rx = Math.max(rx, Math.abs(mesh.P[i])); }
+  let ext = 0, box = 0;
+  for (let i = 0; i < mesh.P.length; i += 3) { ext = Math.max(ext, Math.hypot(mesh.P[i], mesh.P[i + 1])); box = Math.max(box, Math.abs(mesh.P[i]), Math.abs(mesh.P[i + 1])); }
+  for (const q of an.props) box = Math.max(box, Math.abs(q.p[0]) + q.R * 0.6);
   const tipY = midAt(WG, 1), tipZ = wingZ(WG.span);
   an.navL = [-WG.span + 0.04, tipY, tipZ]; an.navR = [WG.span - 0.04, tipY, tipZ];
   if (D.pods) { an.navL = [-WG.span, podY - D.pods.r[1] * 0.8, tipZ]; an.navR = [WG.span, podY - D.pods.r[1] * 0.8, tipZ]; }
   an.tail = D.tail; an.nose = [0, D.spinner ? D.spinner.y1 : F.y1, 0];
-  return { ...mesh, D, F, WG, ST, fins, FI: fins[0], CA, NC: N, podY, paint: D.paint, radius: ext + 0.4, anchors: an };
+  return { ...mesh, D, F, WG, ST, fins, FI: fins[0], CA, NCs, podY, paint: D.paint, radius: ext + 0.4, ext: box, anchors: an };
 }
 
 /* ---------- Lackierung nach Datenblatt ---------- */
@@ -248,13 +250,13 @@ function livery(mdl, part, pa, pb, x, y, z) {
       break;
     }
     case NAC: {
-      const N = mdl.NC, A = Pn.nac, a = pb * TAU, ca = Math.cos(a), sa = Math.sin(a);
+      const N = mdl.NCs.reduce((q, n) => Math.abs(Math.abs(x) - n.xa) < Math.abs(Math.abs(x) - q.xa) ? n : q), A = Pn.nac, a = pb * TAU, ca = Math.cos(a), sa = Math.sin(a);
       base({ ...Pn.body, c: A.c }, x, y, z, Math.floor(pa * 4), Math.floor((pb * 8 + 0.5) % 8));
       if (Pn.camo && sa > -0.3) camo(Pn.camo, x, y, z);
       if (y > N.y1 - 0.4) paint(C(A.ring), 55, 0.5); else if (A.pin && y > N.y1 - 0.46) paint(C(A.pin), 40, 0.4);
       let dy = 9; for (const s of [N.y1 - 1.3, N.y0 + 1.3, N.y0 + 2.4]) dy = Math.min(dy, Math.abs(y - s));
       pl = line(dy, LW);
-      const E = mdl.D.nac.exh;
+      const E = N.exh;
       if (E && (x > 0) === (ca > 0)) { const s0 = E.y0 - 0.15, band = sstep(E.z - 0.38, E.z - 0.13, z) * (1 - sstep(E.z + 0.19, E.z + 0.47, z));
         soot(sstep(0.35, 0.8, Math.abs(ca)) * band * sstep(s0 - 1.6, s0, y) * (1 - sstep(E.y0 + E.dy * E.n, E.y0 + E.dy * E.n + 0.15, y)) * (0.45 + 0.7 * vnoise(z * 10, y * 0.9, x))); }
       break;
@@ -273,7 +275,8 @@ function livery(mdl, part, pa, pb, x, y, z) {
           const k = (Em.r || 0.62) / 0.62, ex = Em.u * G.span, dx = (X - ex) / k, dy = (y - midAt(G, Em.u)) / k, rr = Math.hypot(dx, dy);
           if (rr < 0.62) {
             if (rr > 0.51) coat(Em.ring); else if (rr > 0.48) coat(Em.mark); else coat(Em.disc);
-            if (rr < 0.48 && Math.min(segDist(dx, dy, -0.29, -0.17, 0, 0.19), segDist(dx, dy, 0, 0.19, 0.29, -0.17)) < 0.075) coat(Em.mark);
+            if (Em.shape === 'shard') { if (rr < 0.48 && dy < 0.3 && dy > -0.22 && Math.abs(dx) < (0.3 - dy) * 0.5) coat(Em.mark); }
+            else if (rr < 0.48 && Math.min(segDist(dx, dy, -0.29, -0.17, 0, 0.19), segDist(dx, dy, 0, 0.19, 0.29, -0.17)) < 0.075) coat(Em.mark);
           }
         }
         const sxA0 = 0.53 * span, sxA1 = tipU * span, sxF0 = 0.16 * span;
@@ -433,6 +436,253 @@ const SPECS = {
   },
 };
 
+/* ---------- Gegnerflugzeuge der Obsidian-Armada ---------- */
+const ARMADA = { ring: '#b3202a', mark: '#b3202a', disc: '#17191e', shape: 'shard' };
+Object.assign(SPECS, {
+  e_scout: { // leichter Jäger
+    fuse: { y0: -4.2, y1: 3.4, n: 2.2, W: [[0, .09], [.1, .2], [.3, .42], [.55, .66], [.72, .7], [.86, .62], [.96, .5], [1, .45]], H: [[0, .13], [.1, .22], [.3, .44], [.55, .66], [.72, .7], [.86, .62], [.96, .5], [1, .45]], Z: [[0, .25], [.4, .05], [.6, 0], [1, 0]] },
+    wing: { span: 4.8, cr: 2.2, ct: 1.2, le0: 1.4, le1: 0.7, u0: 0.82, t0: 0.14, t1: 0.09, z0: -0.3, dih: 6, camber: 0.02 },
+    stab: { span: 1.8, cr: 1.1, ct: 0.7, le0: -2.9, le1: -3.3, u0: 0.6, t0: 0.1, z0: 0.18 }, fin: { cr: 1.4, ct: 0.6, le0: -2.7, le1: -3.5, z0: 0.2, z1: 1.35 },
+    canopy: CAN([[0, .28], [.15, .38], [.4, .4], [.7, .3], [1, .03]], [[0, .05], [.15, .34], [.4, .42], [.7, .3], [1, .03]], 0.9, -0.8),
+    spinner: { y0: 3.35, y1: 4.1, r: 0.38 }, prop: { R: 1.3, n: 3 }, exh: { y0: 2.1, dy: 0.24, n: 3, z: 0.1 }, guns: { u: [0.35], len: 0.25 },
+    pilot: { y: 0.1 }, tail: [0, -4.1, 1.3],
+    paint: { fs: [-3.2, -1.9, -0.8, 0.9, 1.9, 2.8], body: { c: '#4d6338', gloss: 55, spec: 0.25 }, nose: { y: 2.9, c: '#b3202a', pin: '#17191e' },
+      stripes: [{ y0: -2.6, y1: -2.0, n: 3, cols: ['#b3202a', '#17191e'] }], spin: { c: '#b3202a', tip: '#17191e' },
+      wing: { c: '#5f7a43', under: '#9aa58c', tip: { u: 0.84, c: '#b3202a', pin: '#17191e' }, emblem: { u: 0.6, r: 0.5, ...ARMADA } } },
+  },
+  e_raider: { // schwerer Jäger mit Sternmotor, Sandtarnung
+    fuse: { y0: -4.4, y1: 3.4, n: 2.0, W: [[0, .1], [.1, .24], [.3, .5], [.55, .78], [.72, .88], [.86, .9], [.96, .86], [1, .8]], H: [[0, .14], [.1, .26], [.3, .5], [.55, .76], [.72, .84], [.86, .86], [.96, .82], [1, .76]], Z: [[0, .28], [.4, .05], [.6, 0], [1, 0]] },
+    wing: { span: 5.6, cr: 2.7, ct: 1.8, le0: 1.5, le1: 0.9, u0: 0.92, t0: 0.15, t1: 0.1, z0: -0.4, dih: 5, camber: 0.02 },
+    stab: { span: 2.1, cr: 1.3, ct: 0.85, le0: -2.95, le1: -3.35, u0: 0.75, t0: 0.1, z0: 0.2 }, fin: { cr: 1.7, ct: 0.75, le0: -2.7, le1: -3.6, z0: 0.22, z1: 1.55 },
+    canopy: CAN([[0, .32], [.15, .44], [.4, .47], [.7, .36], [1, .04]], [[0, .05], [.15, .38], [.4, .48], [.7, .34], [1, .03]], 1.0, -1.0),
+    spinner: { y0: 3.35, y1: 3.95, r: 0.36 }, prop: { R: 1.5, n: 3 }, exh: { y0: 2.3, dy: 0.3, n: 3, z: -0.05 }, guns: { u: [0.38, 0.44], len: 0.25 },
+    pilot: { y: 0.0 }, tail: [0, -4.3, 1.5],
+    paint: { fs: [-3.4, -2.3, -1.0, 1.0, 2.0, 2.9], body: { c: '#b48544', gloss: 45, spec: 0.22 }, camo: { c2: '#6d4e2a', s: 0.85, th: 0.55 },
+      nose: { y: 2.95, c: '#17191e', pin: '#b3202a' }, spin: { c: '#17191e', tip: '#b3202a' },
+      wing: { c: '#b48544', under: '#c9b48e', tip: { u: 0.88, c: '#17191e', pin: '#b3202a' }, emblem: { u: 0.62, r: 0.56, ...ARMADA } } },
+  },
+  e_diver: { // Sturzkampfflieger, violett, leicht gepfeilt
+    fuse: { y0: -4.3, y1: 3.6, n: 2.2, W: [[0, .1], [.1, .2], [.3, .42], [.55, .64], [.72, .68], [.86, .6], [.96, .5], [1, .44]], H: [[0, .14], [.1, .24], [.3, .46], [.55, .68], [.72, .72], [.86, .64], [.96, .52], [1, .46]], Z: [[0, .3], [.4, .06], [.6, 0], [1, 0]] },
+    wing: { span: 5.3, cr: 2.5, ct: 1.1, le0: 1.3, le1: 0.0, u0: 0.85, t0: 0.14, t1: 0.08, z0: -0.35, dih: 7, camber: 0.02 },
+    stab: { span: 1.9, cr: 1.2, ct: 0.7, le0: -2.9, le1: -3.45, u0: 0.6, t0: 0.1, z0: 0.2 }, fin: { cr: 1.6, ct: 0.7, le0: -2.75, le1: -3.6, z0: 0.22, z1: 1.5 },
+    canopy: CAN([[0, .28], [.12, .38], [.3, .41], [.6, .38], [.85, .26], [1, .03]], [[0, .05], [.12, .34], [.3, .42], [.6, .4], [.85, .26], [1, .03]], 1.2, -1.4),
+    spinner: { y0: 3.55, y1: 4.25, r: 0.38 }, prop: { R: 1.4, n: 3 }, exh: { y0: 2.3, dy: 0.22, n: 4, z: 0.1 }, guns: { u: [0.4], len: 0.22 },
+    pilot: { y: 0.4 }, tail: [0, -4.2, 1.45],
+    paint: { fs: [-3.3, -2.2, -1.4, 1.2, 2.1, 3.0], body: { c: '#4f3f80', gloss: 70, spec: 0.3 }, nose: { y: 3.1, c: '#ffd34d', pin: '#17191e' }, spin: { c: '#ffd34d', tip: '#17191e' },
+      stripes: [{ y0: -2.7, y1: -2.2, n: 1, cols: ['#ffd34d'] }],
+      wing: { c: '#6650a3', under: '#a99cc8', tip: { u: 0.86, c: '#ffd34d', pin: '#17191e' }, emblem: { u: 0.55, r: 0.5, ...ARMADA } } },
+  },
+  e_ace: { // Fliegerass: schlanker gelber Renner mit Schachbrettnase
+    fuse: { y0: -4.6, y1: 3.9, n: 2.1, W: [[0, .08], [.1, .18], [.3, .38], [.55, .6], [.72, .66], [.86, .58], [.96, .46], [1, .4]], H: [[0, .12], [.1, .22], [.3, .42], [.55, .64], [.72, .68], [.86, .6], [.96, .48], [1, .42]], Z: [[0, .26], [.4, .05], [.6, 0], [1, 0]] },
+    wing: { span: 4.9, cr: 2.3, ct: 0.9, le0: 1.3, le1: 0.35, u0: 0.9, t0: 0.13, t1: 0.08, z0: -0.3, dih: 6, camber: 0.02 },
+    stab: { span: 1.8, cr: 1.1, ct: 0.6, le0: -3.2, le1: -3.6, u0: 0.7, t0: 0.09, z0: 0.18 }, fin: { cr: 1.5, ct: 0.6, le0: -3.0, le1: -3.8, z0: 0.2, z1: 1.45 },
+    canopy: CAN([[0, .27], [.12, .36], [.3, .39], [.6, .35], [.85, .22], [1, .03]], [[0, .05], [.12, .33], [.3, .43], [.6, .4], [.85, .24], [1, .03]], 0.7, -1.1),
+    spinner: { y0: 3.85, y1: 4.6, r: 0.36 }, prop: { R: 1.35, n: 4 }, exh: { y0: 2.4, dy: 0.2, n: 5, z: 0.1 }, guns: { u: [0.3, 0.36], len: 0.24 },
+    pilot: { y: -0.2 }, tail: [0, -4.5, 1.4],
+    paint: { fs: [-3.6, -2.4, -1.2, 0.7, 1.6, 2.7, 3.3], body: { c: '#e3c14a', gloss: 95, spec: 0.3 }, nose: { y: 3.45, c: '#17191e', pin: '#b3202a' },
+      check: { y0: 2.85, y1: 3.4, rows: 2, n: 14, c1: '#17191e', c2: '#e3c14a' }, cheat: { y0: -3.9, y1: 2.85, w: 0.18, c: '#17191e' }, spin: { c: '#b3202a', tip: '#17191e' },
+      wing: { c: '#e3c14a', under: '#d9cfa4', tip: { u: 0.86, c: '#b3202a', pin: '#17191e' }, emblem: { u: 0.56, r: 0.48, ...ARMADA } } },
+  },
+  e_bomber: { // zweimotoriger Bomber mit Glasnase
+    fuse: { y0: -5.2, y1: 5.0, n: 2.2, W: [[0, .12], [.1, .26], [.3, .52], [.55, .72], [.75, .74], [.88, .66], [.96, .5], [1, .3]], H: [[0, .16], [.1, .28], [.3, .54], [.55, .74], [.75, .76], [.88, .68], [.96, .52], [1, .32]], Z: [[0, .3], [.4, .05], [.6, 0], [1, -.05]] },
+    nac: { x: 2.7, y0: -1.6, y1: 2.9, n: 2.1, Z: -0.1, W: [[0, .08], [.15, .3], [.45, .52], [.75, .55], [.95, .48], [1, .44]], H: [[0, .08], [.15, .28], [.45, .5], [.75, .52], [.95, .46], [1, .42]],
+      spinner: { y0: 2.85, y1: 3.5, r: 0.4 }, prop: { R: 1.4, n: 3 }, exh: { y0: 1.6, dy: 0.25, n: 3, z: 0.05 } },
+    wing: { span: 8.0, cr: 3.0, ct: 1.3, le0: 1.9, le1: 0.6, u0: 0.88, t0: 0.15, t1: 0.09, z0: -0.25, dih: 4, camber: 0.02 },
+    stab: { span: 3.0, cr: 1.5, ct: 0.9, le0: -3.8, le1: -4.3, u0: 0.75, t0: 0.1, z0: 0.22 }, fin: { cr: 2.0, ct: 0.9, le0: -3.5, le1: -4.6, z0: 0.25, z1: 2.0 },
+    canopy: CAN([[0, .26], [.2, .45], [.5, .62], [.8, .66], [1, .5]], [[0, .25], [.2, .5], [.5, .62], [.8, .62], [1, .4]], 5.05, 3.1),
+    pilot: { y: 1.6 }, tail: [0, -5.1, 1.9],
+    paint: { fs: [-4.2, -3.0, -1.5, 0.5, 1.8, 3.0], body: { c: '#6d7883', gloss: 60, spec: 0.28 }, stripes: [{ y0: -3.4, y1: -2.8, n: 3, cols: ['#b3202a', '#17191e'] }],
+      nac: { c: '#6d7883', ring: '#b3202a', pin: '#17191e' }, spin: { c: '#17191e', tip: '#b3202a' },
+      wing: { c: '#7b8794', under: '#a7b0b9', tip: { u: 0.88, c: '#b3202a', pin: '#17191e' }, emblem: { u: 0.7, r: 0.62, ...ARMADA } } },
+  },
+  e_gunship: { // viermotoriges Kampfflugschiff
+    fuse: { y0: -5.6, y1: 5.2, n: 2.2, W: [[0, .14], [.1, .3], [.3, .62], [.55, .86], [.75, .88], [.88, .8], [.96, .62], [1, .36]], H: [[0, .18], [.1, .32], [.3, .62], [.55, .86], [.75, .88], [.88, .8], [.96, .62], [1, .36]], Z: [[0, .3], [.4, .05], [.6, 0], [1, -.05]] },
+    nac: [{ x: 2.6, y0: -1.2, y1: 2.9, n: 2.1, Z: -0.1, W: [[0, .08], [.15, .3], [.45, .5], [.75, .52], [.95, .46], [1, .42]], spinner: { y0: 2.85, y1: 3.45, r: 0.38 }, prop: { R: 1.2, n: 3 }, exh: { y0: 1.6, dy: 0.25, n: 2, z: 0.05 } },
+      { x: 4.9, y0: -1.0, y1: 2.3, n: 2.1, Z: -0.05, W: [[0, .07], [.15, .27], [.45, .45], [.75, .47], [.95, .42], [1, .38]], spinner: { y0: 2.25, y1: 2.8, r: 0.34 }, prop: { R: 1.1, n: 3 } }],
+    wing: { span: 8.6, cr: 3.3, ct: 1.3, le0: 2.0, le1: 0.4, u0: 0.9, t0: 0.15, t1: 0.09, z0: -0.25, dih: 3, camber: 0.02 },
+    stab: { span: 3.4, cr: 1.6, ct: 1.0, le0: -4.1, le1: -4.6, u0: 0.75, t0: 0.1, z0: 0.22 }, fin: { cr: 2.2, ct: 1.0, le0: -3.8, le1: -5.0, z0: 0.25, z1: 2.2 },
+    canopy: CAN([[0, .3], [.15, .44], [.4, .48], [.7, .38], [1, .04]], [[0, .05], [.15, .4], [.4, .5], [.7, .36], [1, .03]], 3.6, 1.8),
+    pilot: { y: 2.7 }, tail: [0, -5.5, 2.1],
+    paint: { fs: [-4.6, -3.4, -2.0, 0.0, 1.8, 3.6, 4.4], body: { c: '#6b2026', gloss: 60, spec: 0.28 }, glare: { y0: 3.6, y1: 4.9, w0: 0.4, w1: 0.3, c: '#17191e' },
+      stripes: [{ y0: -3.8, y1: -3.1, n: 3, cols: ['#17191e', '#e0752a'] }], nac: { c: '#4a161b', ring: '#e0752a', pin: '#17191e' }, spin: { c: '#17191e', tip: '#e0752a' },
+      wing: { c: '#7e262d', under: '#a78a8c', tip: { u: 0.9, c: '#17191e', pin: '#e0752a' }, emblem: { u: 0.36, r: 0.62, ring: '#e0752a', mark: '#e0752a', disc: '#17191e', shape: 'shard' } } },
+  },
+});
+
+/* ---------- Schiffe, Stellungen, Türme und Bosse ---------- */
+// Materialien: Teile-Kennung → { c, metal, gloss, spec, pat, ... }; Muster siehe matLivery
+const MT = {
+  HULL: 20, STEEL: 21, SUPER: 22, DARK: 23, RED: 24, CANVAS: 25, GLOW: 26, CONCRETE: 27, BAG: 28, COPPER: 29, ARMOR: 30, GLASSW: 31, BRASS: 32, WOOD: 33, FUNNEL: 34, HAZARD: 35, TUBES: 36, FLOOR: 37, WHITE: 38, GUNM: 39,
+};
+const MATS = {
+  [MT.HULL]: { c: '#3d434c', metal: 1, gloss: 40, spec: 0.5, pat: 'hull', deck: '#6b553e' },
+  [MT.STEEL]: { c: '#555d68', metal: 1, gloss: 45, spec: 0.55, pat: 'plates' },
+  [MT.SUPER]: { c: '#5f6873', metal: 0, gloss: 45, spec: 0.28, pat: 'plates' },
+  [MT.DARK]: { c: '#1e2126', metal: 1, gloss: 40, spec: 0.5 },
+  [MT.GUNM]: { c: '#3c424a', metal: 1, gloss: 60, spec: 0.7 },
+  [MT.RED]: { c: '#a51f28', metal: 0, gloss: 60, spec: 0.3 },
+  [MT.CANVAS]: { c: '#6e1d24', metal: 0, gloss: 30, spec: 0.22, pat: 'canvas' },
+  [MT.GLOW]: { c: '#ffb347', metal: 0, gloss: 150, spec: 1.2, emit: 0.9 },
+  [MT.CONCRETE]: { c: '#a9a497', metal: 0, gloss: 12, spec: 0.08, pat: 'concrete' },
+  [MT.BAG]: { c: '#a8916a', metal: 0, gloss: 10, spec: 0.06, pat: 'bag' },
+  [MT.COPPER]: { c: '#c8793a', metal: 1, gloss: 80, spec: 1.0 },
+  [MT.ARMOR]: { c: '#2f343c', metal: 1, gloss: 45, spec: 0.5, pat: 'plates' },
+  [MT.GLASSW]: { c: '#1d2a36', metal: 0, gloss: 160, spec: 1.3 },
+  [MT.BRASS]: { c: '#c9a24a', metal: 1, gloss: 90, spec: 1.0 },
+  [MT.WOOD]: { c: '#8a6b45', metal: 0, gloss: 15, spec: 0.1, pat: 'planks' },
+  [MT.FUNNEL]: { c: '#6c7480', metal: 0, gloss: 40, spec: 0.3, pat: 'funnel' },
+  [MT.HAZARD]: { c: '#e8b830', metal: 0, gloss: 50, spec: 0.3, pat: 'hazard' },
+  [MT.TUBES]: { c: '#3a3f47', metal: 1, gloss: 45, spec: 0.5, pat: 'tubes' },
+  [MT.FLOOR]: { c: '#4a4538', metal: 0, gloss: 10, spec: 0.05 },
+  [MT.WHITE]: { c: '#dfe3e6', metal: 0, gloss: 60, spec: 0.3 },
+};
+function matLivery(mdl, part, pa, pb, x, y, z) {
+  const mt = mdl.mats[part] || MATS[part] || { c: '#888888' }, a = pb * TAU, sa = Math.sin(a);
+  if (mt.metal) metal(C(mt.c), mt.gloss || 60, mt.spec ?? 0.6); else paint(C(mt.c), mt.gloss || 40, mt.spec ?? 0.25);
+  mulC(0.95 + 0.08 * vnoise(x * 1.7 + part, y * 1.7, z * 1.7));
+  if (mt.emit) M.emit = mt.emit;
+  let pl = 0;
+  switch (mt.pat) {
+    case 'hull': {
+      if (sa > 0.5) { // Deck: Holzplanken in Längsrichtung, Stahlrand
+        const B = mdl.hullW ? mdl.hullW(y) : 9;
+        if (Math.abs(x) > B - 0.28) { metal(C('#4a515b'), 45, 0.5); pl = line(Math.abs(x) - (B - 0.28), LW); }
+        else {
+          const i = Math.floor((x + 50) / 0.22), j = Math.floor((y + 50 + hash3(i, 3, 9) * 2.4) / 2.4);
+          paint(C(mt.deck), 18, 0.12); mulC(0.86 + 0.24 * hash3(i, j, 5)); mulC(0.94 + 0.1 * vnoise(x * 3, y * 0.6, 2));
+          const off = (x + 50) % 0.22; pl = Math.max(0.5 * line(off, LW * 0.8), 0.5 * line(off - 0.22, LW * 0.8), 0.35 * line((y + 50 + hash3(i, 3, 9) * 2.4) % 2.4, LW));
+        }
+      } else if (z < 0.12) paint(C('#7a2a26'), 30, 0.2);
+      break;
+    }
+    case 'plates': { const px = Math.floor((x + 50) / 1.1), py = Math.floor((y + 50) / 0.8); mulC(0.92 + 0.14 * hash3(px, py, part)); pl = Math.max(line(((x + 50) % 1.1), LW), line(((y + 50) % 0.8), LW)) * 0.6; break; }
+    case 'canvas': { // Luftschiffhülle: Bahnen, Spanten, Streifen, Emblem
+      const gore = (pb * 24) % 1, ring = ((y + 50) % 1.5) / 1.5;
+      pl = Math.max(0.5 * line(gore - 0.5, 0.06), 0.35 * line(ring - 0.5, 0.03));
+      mulC(0.92 + 0.1 * Math.sin(pb * 24 * TAU));
+      for (const b of mt.bands || []) if (y > b[0] && y < b[1]) paint(C(b[2]), 40, 0.25);
+      if (mt.spine && sa > 0.985) paint(C('#1e2126'), 30, 0.2);
+      const e = mt.emblem; if (e && sa > 0.4) { const dx = x / e.r, dy = (y - e.y) / e.r, rr = Math.hypot(dx, dy); if (rr < 1) { if (rr > 0.82) paint(C('#b3202a'), 40, 0.25); else { paint(C('#17191e'), 40, 0.25); if (dy < 0.48 && dy > -0.36 && Math.abs(dx) < (0.48 - dy) * 0.5) paint(C('#b3202a'), 40, 0.25); } } }
+      break;
+    }
+    case 'concrete': { mulC(0.85 + 0.25 * vnoise(x * 4, y * 4, z * 4)); if (vnoise(x * 1.3 + 9, y * 1.3, 1) > 0.7) mulC(0.75); break; }
+    case 'bag': { const row = Math.floor((z + 5) / 0.13), col = Math.floor((pb * 10 + (row % 2) * 0.5)); mulC(0.85 + 0.25 * hash3(row, col, 1)); pl = 0.6 * line(((z + 5) % 0.13) - 0.065, 0.03); break; }
+    case 'planks': { const i = Math.floor((x + 50) / 0.3); mulC(0.85 + 0.25 * hash3(i, 2, 7)); pl = 0.6 * line(((x + 50) % 0.3), LW); break; }
+    case 'funnel': { if (z > mdl.funTop - 0.05) { paint(C('#111316'), 20, 0.1); mulC(0.3); } else if (z > mdl.funTop - 0.45) paint(C(mt.band || '#a51f28'), 60, 0.3); break; }
+    case 'hazard': { const k = Math.floor((x + y + 50) / 0.35); if (k % 2) paint(C('#17191e'), 40, 0.25); break; }
+    case 'tubes': { if (sa > 0.6) { const fx = ((x + 50) % 0.42) / 0.42 - 0.5, fy = ((y + 50) % 0.42) / 0.42 - 0.5; if (Math.hypot(fx, fy) < 0.32) { paint(C('#0d0e10'), 10, 0.1); if (Math.hypot(fx, fy) > 0.26) paint(C('#b3202a'), 40, 0.3); } } break; }
+  }
+  return finish(pl);
+}
+/* Bausteine */
+const kBox = (m, x, y0, y1, w, h, z0, part, n = 6, nu = 6, nv = 24) => addBody(m, bodyDef({ y0, y1, x, n, W: [[0, w / 2], [1, w / 2]], H: [[0, h / 2], [1, h / 2]], Z: z0 + h / 2 }), part, nu, nv);
+const kDisc = (m, x, y, z, r, h, part) => m.ellipsoid([x, y, z], [r, r, h], part, 6, 24);
+function finishModel(m, extra) {
+  const mesh = m.finish(); let ext = 0, box = 0;
+  for (let i = 0; i < mesh.P.length; i += 3) { ext = Math.max(ext, Math.hypot(mesh.P[i], mesh.P[i + 1])); box = Math.max(box, Math.abs(mesh.P[i]), Math.abs(mesh.P[i + 1])); }
+  return { ...mesh, mats: MATS, radius: ext + 0.6, ext: box, anchors: {}, ...extra };
+}
+/* Geschütztürme: Rohre zeigen nach vorn (+y), im Spiel werden sie zum Ziel gedreht */
+function turret(o) {
+  const m = new Mesh();
+  kDisc(m, 0, 0, 0.08, o.base, 0.22, MT.ARMOR);
+  if (o.dome) m.ellipsoid([0, -0.05, 0.28], [o.house * 0.75, o.house * 0.8, o.house * 0.6], MT.SUPER, 8, 18);
+  else addBody(m, bodyDef({ y0: -o.house * 1.1, y1: o.house * 0.95, n: 3, W: [[0, o.house * .8], [.3, o.house], [.8, o.house], [1, o.house * .72]], H: [[0, o.hh], [1, o.hh]], Z: o.hh + 0.12 }), o.mat || MT.SUPER, 8, 28);
+  if (o.tubes) kBox(m, 0, -o.house * 0.8, o.house * 0.9, o.house * 1.5, 0.5, 0.5, MT.TUBES, 6);
+  const n = o.barrels || 0;
+  for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * o.gap; m.cylY(x, o.hh + 0.15, o.house * 0.5, o.house * 0.5 + o.len, o.br, MT.GUNM, 10); m.ellipsoid([x, o.house * 0.62, o.hh + 0.15], [o.br * 1.5, o.br * 2.5, o.br * 1.5], MT.ARMOR, 6, 10); if (o.brake) m.ellipsoid([x, o.house * 0.5 + o.len, o.hh + 0.15], [o.br * 1.6, o.br * 2.2, o.br * 1.6], MT.DARK, 6, 10); }
+  return finishModel(m, { anchors: { muzzle: [0, o.house * 0.5 + o.len, 0] } });
+}
+/* Schiffsrumpf mit Deck; W über die Länge, Bug vorne (+y) */
+function hull(m, y0, y1, W, H) {
+  const B = bodyDef({ y0, y1, n: 3.6, W, H: [[0, H], [1, H * 1.15]], Z: 0 });
+  addBody(m, B, MT.HULL, 70, 36);
+  return y => B.W(clamp((y - y0) / (y1 - y0), 0, 1));
+}
+const MODELS = {
+  tur_aa: { build: () => turret({ base: 0.62, house: 0.45, hh: 0.22, dome: 1, barrels: 2, gap: 0.32, len: 1.15, br: 0.09 }) },
+  tur_mid: { build: () => turret({ base: 0.85, house: 0.66, hh: 0.3, barrels: 2, gap: 0.46, len: 1.5, br: 0.13 }) },
+  tur_heavy: { build: () => turret({ base: 1.2, house: 1.0, hh: 0.42, barrels: 3, gap: 0.46, len: 2.2, br: 0.17 }) },
+  tur_quad: { build: () => turret({ base: 0.8, house: 0.55, hh: 0.22, dome: 1, barrels: 4, gap: 0.24, len: 1.15, br: 0.07 }) },
+  tur_cannon: { build: () => turret({ base: 1.05, house: 0.76, hh: 0.4, barrels: 1, gap: 0, len: 2.7, br: 0.26, brake: 1 }) },
+  tur_rocket: { build: () => turret({ base: 0.85, house: 0.68, hh: 0.3, tubes: 1, mat: MT.ARMOR }) },
+  boat: { build: () => { // Kanonenboot (Bug nach oben)
+    const m = new Mesh(), hw = hull(m, -3.0, 3.6, [[0, .85], [.1, 1.0], [.5, 1.05], [.8, .88], [.93, .5], [1, .07]], 0.4);
+    kBox(m, 0, 0.4, 1.7, 1.1, 0.6, 0.4, MT.SUPER); kBox(m, 0, 0.9, 1.5, 0.8, 0.35, 1.0, MT.SUPER); kDisc(m, 0, -0.43, 0.42, 0.62, 0.1, MT.STEEL); m.ellipsoid([0, -2.3, 0.55], [0.3, 0.45, 0.25], MT.DARK, 6, 12);
+    m.ellipsoid([0.55, -1.6, 0.5], [0.18, 0.5, 0.15], MT.WHITE, 6, 12);
+    return finishModel(m, { hullW: hw });
+  } },
+  cruiser: { build: () => { // Kreuzer mit drei Turmplätzen
+    const m = new Mesh(), hw = hull(m, -6.0, 6.0, [[0, 1.35], [.1, 1.6], [.5, 1.72], [.8, 1.48], [.93, .8], [1, .08]], 0.5);
+    for (const y of [3.43, -0.71, -4.0]) kDisc(m, 0, y, 0.55, 0.95, 0.12, MT.STEEL);
+    kBox(m, 0, 0.5, 2.5, 1.7, 0.9, 0.55, MT.SUPER); kBox(m, 0, 1.2, 2.3, 1.1, 0.6, 1.45, MT.SUPER); kBox(m, 0, 1.6, 2.2, 0.7, 0.35, 2.05, MT.SUPER);
+    m.ellipsoid([0, -2.35, 1.4], [0.5, 0.62, 0.9], MT.FUNNEL, 8, 16);
+    for (const s of [1, -1]) m.ellipsoid([s * 1.15, 1.0, 0.75], [0.2, 0.6, 0.18], MT.WHITE, 6, 12);
+    return finishModel(m, { hullW: hw, funTop: 2.3 });
+  } },
+  bunker: { build: () => { // achteckiger Betonbunker
+    const m = new Mesh();
+    addBody(m, bodyDef({ y0: -2.3, y1: 2.3, n: 5, W: [[0, 1.3], [.27, 2.3], [.73, 2.3], [1, 1.3]], H: [[0, 0.55], [1, 0.55]], Z: 0.55 }), MT.CONCRETE, 30, 30);
+    kDisc(m, 0, 0, 1.15, 1.15, 0.15, MT.CONCRETE);
+    return finishModel(m);
+  } },
+  flak: { build: () => { // Flakstellung im Sandsackring
+    const m = new Mesh();
+    kDisc(m, 0, 0, 0.05, 1.7, 0.08, MT.FLOOR);
+    for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; m.ellipsoid([Math.cos(a) * 1.55, Math.sin(a) * 1.55, 0.3], [0.38, 0.38, 0.28], MT.BAG, 6, 12); }
+    return finishModel(m);
+  } },
+  battleship: { // Boss 1: Schlachtschiff, Bug nach oben
+    mounts: [[0, 7.6], [0, -9.0], [1.6, 4.4], [-1.6, 4.4], [1.65, -4.6], [-1.65, -4.6], [0, -6.3], [0, 2.0], [0, -2.3], [0, -3.8]], // …, Brücke (Kern), Schornsteine
+    build() {
+      const m = new Mesh(), hw = hull(m, -12.5, 13.5, [[0, 1.75], [.05, 2.1], [.15, 2.35], [.5, 2.4], [.75, 2.25], [.88, 1.75], [.95, 1.0], [1, .12]], 0.7);
+      for (const [x, y] of this.mounts.slice(0, 7)) kDisc(m, x, y, 0.72, Math.abs(x) > 0 ? 0.75 : x === 0 && Math.abs(y) > 7 ? 1.4 : 1.0, 0.12, MT.STEEL);
+      kBox(m, 0, -1.2, 3.4, 2.4, 1.3, 0.7, MT.SUPER); kBox(m, 0, 0.0, 3.0, 1.7, 1.0, 2.0, MT.SUPER); kBox(m, 0, 1.2, 2.8, 1.1, 0.7, 3.0, MT.SUPER);
+      kBox(m, 0, 3.45, 3.6, 0.14, 2.6, 2.0, MT.DARK, 6); kBox(m, 0, 3.47, 3.58, 2.2, 0.12, 4.3, MT.DARK, 6);
+      for (const y of [-2.3, -3.8]) m.ellipsoid([0, y, 2.1], [0.6, 0.75, 1.1], MT.FUNNEL, 8, 16);
+      for (const s of [1, -1]) { m.ellipsoid([s * 1.45, 0.2, 1.05], [0.22, 0.75, 0.2], MT.WHITE, 6, 12); m.ellipsoid([s * 1.45, -2.0, 1.05], [0.22, 0.75, 0.2], MT.WHITE, 6, 12); }
+      for (const y of [11.0, 10.2]) for (const s of [1, -1]) kDisc(m, s * 0.5, y, 0.75, 0.18, 0.15, MT.DARK);
+      return finishModel(m, { hullW: hw, funTop: 3.2, mats: { ...MATS, [MT.FUNNEL]: { ...MATS[MT.FUNNEL], band: '#a51f28' } } });
+    },
+  },
+  train: { // Boss 2: Panzerzug, Lok vorne (+y), dahinter drei Wagen
+    mounts: [[0, 2.2], [0, -5.0], [-0.55, -12.0], [0.55, -14.4], [0, 9.1], [0, 12.9]], // Raketenwerfer, Kanone, Flak, Flak, Kern (Führerstand), Schornstein
+    build() {
+      const m = new Mesh(), wag = (y) => { kBox(m, 0, y - 3.1, y + 3.1, 2.3, 0.5, 0.35, MT.ARMOR, 5); for (const s of [1, -1]) kBox(m, s * 1.05, y - 3.0, y + 3.0, 0.18, 0.55, 0.85, MT.RED, 5); };
+      // Lokomotive
+      addBody(m, bodyDef({ y0: 10.4, y1: 16.2, n: 2.2, W: [[0, .95], [1, .95]], H: [[0, .95], [1, .95]], Z: 1.55 }), MT.ARMOR, 30, 28);
+      kDisc(m, 0, 16.2, 1.55, 0.92, 0.25, MT.DARK); m.ellipsoid([0, 16.3, 1.75], [0.2, 0.08, 0.2], MT.GLOW, 6, 10);
+      addBody(m, bodyDef({ y0: 16.2, y1: 17.3, n: 2.5, W: [[0, 1.0], [1, 0.12]], H: [[0, .35], [1, .2]], Z: 0.45 }), MT.HAZARD, 10, 20);
+      m.ellipsoid([0, 15.0, 2.7], [0.42, 0.42, 0.75], MT.FUNNEL, 8, 16); m.ellipsoid([0, 13.0, 2.45], [0.4, 0.5, 0.4], MT.BRASS, 8, 14);
+      kBox(m, 0, 9.0, 11.3, 2.3, 1.7, 0.6, MT.ARMOR, 5); kBox(m, 0, 9.0, 11.3, 2.5, 0.18, 2.3, MT.RED, 5); kBox(m, 0, 8.8, 16.2, 2.5, 0.2, 0.4, MT.DARK, 5);
+      // Wagen: Raketen, Kanone, Flak
+      wag(3.6); kBox(m, 0, 1.2, 6.0, 2.0, 0.9, 0.85, MT.ARMOR, 5);
+      wag(-3.2); kDisc(m, 0, -2.9, 0.9, 1.15, 0.12, MT.STEEL); for (const y of [-5.6, -0.7]) for (const s of [1, -1]) m.ellipsoid([s * 0.7, y, 1.05], [0.32, 0.28, 0.25], MT.WOOD, 6, 10);
+      wag(-10.0); for (let i = 0; i < 18; i++) { const a = i / 18 * TAU; m.ellipsoid([Math.cos(a) * 0.95, -11.1 + Math.sin(a) * 2.3, 1.05], [0.3, 0.42, 0.22], MT.BAG, 5, 10); }
+      for (let i = 1; i < m.P.length; i += 3) m.P[i] -= 2.1; // Zug um die Mitte zentrieren
+      return finishModel(m, { funTop: 3.4 });
+    },
+  },
+  zeppelin: { // Boss 3: Luftschiff, Nase vorne (+y)
+    mounts: [[6.5, 2.0], [-6.5, 2.0], [6.5, -4.2], [-6.5, -4.2], [1.75, -0.6], [-1.75, -0.6], [0, -6.4], [0, 6.6]], // 4 Motoren, 2 Teslatürme, Bombenluke, Brücke (Kern)
+    build() {
+      const m = new Mesh(), z0 = 3.4;
+      addBody(m, bodyDef({ y0: -11, y1: 11, n: 2, W: [[0, .2], [.04, 1.1], [.12, 2.2], [.3, 3.1], [.5, 3.4], [.7, 3.2], [.88, 2.4], [.96, 1.4], [1, .2]], Z: z0 }), MT.CANVAS, 90, 56);
+      const fin = wingDef({ span: 5.8, cr: 3.4, ct: 2.0, le0: -6.6, le1: -7.9, u0: 0.8, t0: 0.09, z0, dih: 0 });
+      for (const s of [1, -1]) { m.surf(wingSurf(fin, s, true), 20, 14, MT.RED, { hint: () => [0, 0, 1] }); m.surf(wingSurf(fin, s, false), 12, 8, MT.RED, { hint: () => [0, 0, -1] }); }
+      const vf = { cr: 3.2, ct: 1.8, le0: -6.5, le1: -7.9, u0: 0.6, t0: 0.09, z0: z0 + 2.6, z1: z0 + 5.6, x: 0 };
+      for (const s of [1, -1]) m.surf(finSurf(vf, s), 14, 12, MT.RED, { hint: () => [s, 0, 0] });
+      for (const y of [2.0, -4.2]) { const st = wingDef({ span: 6.4, cr: 0.8, ct: 0.6, le0: y + 0.4, le1: y + 0.3, u0: 0.95, t0: 0.12, z0: z0 - 0.4 }); for (const s of [1, -1]) m.surf(wingSurf(st, s, true), 12, 8, MT.STEEL, { hint: () => [0, 0, 1] }); }
+      kBox(m, 0, 5.6, 7.4, 1.3, 0.7, z0 + 3.05, MT.ARMOR, 4); m.ellipsoid([0, 7.2, z0 + 3.55], [0.5, 0.25, 0.22], MT.GLOW, 6, 12);
+      kBox(m, 0, -7.2, 7.0, 0.6, 0.12, z0 + 3.38, MT.STEEL, 6, 30, 12);
+      return finishModel(m, { mats: { ...MATS, [MT.CANVAS]: { ...MATS[MT.CANVAS], spine: 1, bands: [[8.3, 8.9, '#17191e'], [-8.6, -8.0, '#17191e']], emblem: { y: 2.7, r: 1.35 } } } });
+    },
+  },
+  zp_engine: { build: () => { const m = new Mesh(); m.ellipsoid([0, 0, 0], [0.6, 1.6, 0.6], MT.ARMOR, 10, 20); kBox(m, 0, -1.7, -1.0, 1.6, 0.08, -0.04, MT.RED, 4); m.ellipsoid([0, 1.45, 0], [0.3, 0.3, 0.3], MT.BRASS, 6, 12); return finishModel(m, { anchors: { prop: [0, 1.75, 0] } }); } },
+  tesla: { build: () => { const m = new Mesh(); kDisc(m, 0, 0, 0.1, 0.85, 0.2, MT.ARMOR); for (let i = 0; i < 4; i++) kDisc(m, 0, 0, 0.35 + i * 0.32, 0.66 - i * 0.09, 0.1, i % 2 ? MT.DARK : MT.COPPER); m.ellipsoid([0, 0, 1.75], [0.42, 0.42, 0.42], MT.GLOW, 10, 18); return finishModel(m, { mats: { ...MATS, [MT.GLOW]: { c: '#8fe3ff', gloss: 160, spec: 1.3, emit: 1.0 } } }); } },
+  zp_hatch: { build: () => { const m = new Mesh(); kBox(m, 0, -1.1, 1.1, 1.8, 0.4, 0, MT.ARMOR, 5); kBox(m, -0.45, -0.9, 0.9, 0.8, 0.1, 0.4, MT.HAZARD, 5); kBox(m, 0.45, -0.9, 0.9, 0.8, 0.1, 0.4, MT.HAZARD, 5); return finishModel(m); } },
+};
+
 /* ---------- Licht und Umgebung ---------- */
 const LD = norm3([-0.52, 0.42, 0.75]);            // Richtung zur Sonne (oben links)
 const LU = norm3(cross([0, 0, 1], LD)), LVv = cross(LD, LU);
@@ -487,16 +737,24 @@ function raster(T, TP, X, Y, Z, W, H, zb, tb, b0, b1, accept, depthBelow, x0b = 
 function setLook(l) { Object.assign(LOOK, l || {}); const k = LOOK.sun; SUN[0] = k; SUN[1] = k * 0.956; SUN[2] = k * 0.868; }
 function render(mdl, o) {
   setLook(o.look);
+  o = { ...o }; const yaw = o.yaw || 0, cY = Math.cos(yaw), sY = Math.sin(yaw);
+  if (o.fitPx) { o.scale = o.fitPx * 0.95 / (2 * mdl.ext); o.w = o.h = Math.round(o.fitPx); }
+  else if (o.auto) { // Bildgröße aus den Abmessungen des gedrehten Modells
+    let mx = 0, my = 0; const cr0 = Math.cos(o.roll || 0), sr0 = Math.sin(o.roll || 0);
+    for (let i = 0; i < mdl.P.length; i += 3) { const x = mdl.P[i] * cY - mdl.P[i + 1] * sY, y = mdl.P[i] * sY + mdl.P[i + 1] * cY; mx = Math.max(mx, Math.abs(x * cr0 + mdl.P[i + 2] * sr0)); my = Math.max(my, Math.abs(y)); }
+    o.w = Math.ceil(2 * mx * o.scale) + 6; o.h = Math.ceil(2 * my * o.scale) + 6; o.cx = o.w / 2; o.cy = o.h / 2;
+  }
+  const paintFn = mdl.mats ? matLivery : livery;
   const ss = o.ss || 3, w = o.w, h = o.h, W = w * ss, H = h * ss, sc = o.scale * ss;
   const cx = (o.cx ?? w / 2) * ss, cy = (o.cy ?? h / 2) * ss, roll = o.roll || 0, cr = Math.cos(roll), sr = Math.sin(roll);
   const { P, N, A, T, TP } = mdl, nV = P.length / 3;
-  const X = new Float32Array(nV), Y = new Float32Array(nV), Z = new Float32Array(nV), RX = new Float32Array(nV), NX = new Float32Array(nV), NZ = new Float32Array(nV);
+  const X = new Float32Array(nV), Y = new Float32Array(nV), Z = new Float32Array(nV), RX = new Float32Array(nV), NX = new Float32Array(nV), NY = new Float32Array(nV), NZ = new Float32Array(nV);
   const SU = new Float32Array(nV), SV = new Float32Array(nV), SD = new Float32Array(nV);
   const smR = o.shadowRes || 512, smE = mdl.radius, smS = smR / (2 * smE);
   for (let i = 0; i < nV; i++) {
-    const x = P[3 * i], y = P[3 * i + 1], z = P[3 * i + 2], xr = x * cr + z * sr, zr = -x * sr + z * cr;
+    const x0 = P[3 * i], y0 = P[3 * i + 1], x = x0 * cY - y0 * sY, y = x0 * sY + y0 * cY, z = P[3 * i + 2], xr = x * cr + z * sr, zr = -x * sr + z * cr;
     RX[i] = xr; X[i] = cx + xr * sc; Y[i] = cy - y * sc; Z[i] = zr;
-    const nx = N[3 * i], nz = N[3 * i + 2]; NX[i] = nx * cr + nz * sr; NZ[i] = -nx * sr + nz * cr;
+    const nx0 = N[3 * i], ny0 = N[3 * i + 1], nx = nx0 * cY - ny0 * sY, nz = N[3 * i + 2]; NY[i] = nx0 * sY + ny0 * cY; NX[i] = nx * cr + nz * sr; NZ[i] = -nx * sr + nz * cr;
     SU[i] = (xr * LU[0] + y * LU[1] + zr * LU[2] + smE) * smS; SV[i] = (smE - (xr * LVv[0] + y * LVv[1] + zr * LVv[2])) * smS;
     SD[i] = xr * LD[0] + y * LD[1] + zr * LD[2];
   }
@@ -524,7 +782,7 @@ function render(mdl, o) {
 
   function attrib(tri, w0, w1, out) { // interpoliert Normale, Modellposition, Parameter
     const k = tri * 3, i0 = T[k], i1 = T[k + 1], i2 = T[k + 2], w2 = 1 - w0 - w1;
-    let nx = w0 * NX[i0] + w1 * NX[i1] + w2 * NX[i2], ny = w0 * N[3 * i0 + 1] + w1 * N[3 * i1 + 1] + w2 * N[3 * i2 + 1], nz = w0 * NZ[i0] + w1 * NZ[i1] + w2 * NZ[i2];
+    let nx = w0 * NX[i0] + w1 * NX[i1] + w2 * NX[i2], ny = w0 * NY[i0] + w1 * NY[i1] + w2 * NY[i2], nz = w0 * NZ[i0] + w1 * NZ[i1] + w2 * NZ[i2];
     const l = Math.hypot(nx, ny, nz) || 1; out.nx = nx / l; out.ny = ny / l; out.nz = nz / l;
     out.x = w0 * P[3 * i0] + w1 * P[3 * i1] + w2 * P[3 * i2]; out.y = w0 * P[3 * i0 + 1] + w1 * P[3 * i1 + 1] + w2 * P[3 * i2 + 1]; out.z = w0 * P[3 * i0 + 2] + w1 * P[3 * i1 + 2] + w2 * P[3 * i2 + 2];
     out.pa = w0 * A[2 * i0] + w1 * A[2 * i1] + w2 * A[2 * i2]; out.pb = w0 * A[2 * i0 + 1] + w1 * A[2 * i1 + 1] + w2 * A[2 * i2 + 1];
@@ -577,7 +835,7 @@ function render(mdl, o) {
       let r = 0, g = 0, b = 0;
       if (tri >= 0) {
         attrib(tri, b0[i], b1[i], at);
-        livery(mdl, at.part, at.pa, at.pb, at.x, at.y, at.z);
+        paintFn(mdl, at.part, at.pa, at.pb, at.x, at.y, at.z);
         at.wy = wy;
         if (bump > 0) {
           const f = 1.7, e = 0.05, bx = at.x * f, by = at.y * f, bz = at.z * f;
@@ -629,10 +887,9 @@ function render(mdl, o) {
   }
   if (o.outline !== false) outline(out, w, h, o.outline ?? 0.35);
   // Ankerpunkte in Bildpixeln
-  const tf = p => { const xr = p[0] * cr + p[2] * sr; return [(cx / ss) + xr * o.scale, (cy / ss) - p[1] * o.scale]; };
-  const an = mdl.anchors;
-  const anchors = { props: an.props.map(q => ({ p: tf(q.p), R: q.R * o.scale, n: q.n, dir: q.dir })), navL: tf(an.navL), navR: tf(an.navR), tail: tf(an.tail),
-    guns: an.guns.map(tf), exh: an.exh.map(tf), jets: an.jets.map(q => ({ p: tf(q.p), r: q.r * o.scale })), coils: an.coils.map(tf), rails: an.rails.map(tf), nose: tf(an.nose), scale: o.scale, roll };
+  const tf = p => { const x = p[0] * cY - p[1] * sY, y = p[0] * sY + p[1] * cY, xr = x * cr + p[2] * sr; return [(cx / ss) + xr * o.scale, (cy / ss) - y * o.scale]; };
+  const conv = v => Array.isArray(v) ? (typeof v[0] === 'number' ? tf(v) : v.map(conv)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, q]) => [k, k === 'R' || k === 'r' ? q * o.scale : conv(q)])) : v;
+  const anchors = { ...conv(mdl.anchors || {}), scale: o.scale, roll, w, h };
   return { data: out, w, h, anchors };
 }
 /* dunkle Kante an der Silhouette, damit das Sprite vor jedem Hintergrund steht */
@@ -645,7 +902,7 @@ function outline(px, w, h, k) {
   }
 }
 
-const api = { build, buildHornet: () => build('hornet'), SPECS, render, LOOK, PARTS: { FUSE, WTOP, GLASS } };
+const api = { build, buildHornet: () => build('hornet'), SPECS, MODELS, render, LOOK, PARTS: { FUSE, WTOP, GLASS } };
 root.Plane3D = api;
 }
 plane3dModule(globalThis);

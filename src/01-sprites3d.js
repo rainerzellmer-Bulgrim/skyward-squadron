@@ -2,8 +2,31 @@
 // F3[id] = Map(Neigung in Grad → {img, sh, an}). Solange ein Bild fehlt, zeichnet das Spiel das alte Sprite.
 // Reihenfolge: zuerst alle Neigungen des gewählten Flugzeugs, dann das Hangarbild jedes Flugzeugs, dann der Rest.
 const ROLLS3 = [0, -10, 10, -20, 20, -30, 30, -40, 40], F3 = {}, Q3 = [], PEND3 = new Set();
+// weitere Bilder: Schlüssel = Spritename (S[...]); fit = Zielgröße in logischen Pixeln, s = logische Pixel je Modelleinheit
+const ARTS = {
+  scout: { id: 'e_scout', fit: 58, yaw: Math.PI }, raider: { id: 'e_raider', fit: 66, yaw: Math.PI }, diver: { id: 'e_diver', fit: 56, yaw: Math.PI },
+  ace: { id: 'e_ace', fit: 54, yaw: Math.PI }, bomber: { id: 'e_bomber', fit: 116, yaw: Math.PI }, gunship: { id: 'e_gunship', fit: 124, yaw: Math.PI },
+  boat: { s: 14 }, cruiser: { s: 14 }, bunker: { s: 14 }, flak: { s: 14 },
+  tur_aa: { s: 14 }, tur_mid: { s: 14 }, tur_heavy: { s: 13 }, tur_quad: { s: 12 }, tur_cannon: { s: 12 }, tur_rocket: { s: 12 },
+  battleship: { s: 13, boss: 1 }, train: { s: 12, boss: 1 }, zeppelin: { s: 11, yaw: Math.PI, boss: 1 }, zp_engine: { s: 11, yaw: Math.PI }, tesla: { s: 11 }, zp_hatch: { s: 11, yaw: Math.PI },
+};
+for (const k in ARTS) ARTS[k].id = ARTS[k].id || k;
 let W3 = null, M3 = {};
 const can3 = typeof ImageData !== 'undefined';
+function optArt(key) { const A = ARTS[key], k = DPR; return A.fit ? { fitPx: A.fit * k, yaw: A.yaw || 0, ss: 3, shadowRes: 512 } : { scale: A.s * k, auto: true, yaw: A.yaw || 0, ss: A.boss ? 2 : 3, shadowRes: A.boss ? 1024 : 384 }; }
+function doneArt(key, res) {
+  PEND3.delete('a:' + key);
+  const c = document.createElement('canvas'); c.width = res.w; c.height = res.h; c.k = DPR;
+  c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(res.data), res.w, res.h), 0, 0);
+  const sh = shade(c); sh.k = DPR; S[key] = c; S[key + 's'] = sh; S[key].an = res.anchors;
+  pump3();
+}
+/* Bild eines Gegners, Turms oder Bosses vorziehen (front) oder hinten anstellen */
+function needArt(key, front = true) {
+  if (!can3 || (S[key] && S[key].k) || PEND3.has('a:' + key)) return;
+  const i = Q3.findIndex(q => q.a === key); if (i >= 0) { if (!front) return; Q3.splice(i, 1); }
+  front ? Q3.unshift({ a: key }) : Q3.push({ a: key }); pump3();
+}
 function opt3(id, r) { const k = DPR, fit = Plane3D.SPECS[id].fit; return { w: Math.round(76 * k), h: Math.round(76 * k), scale: 5.95 * k * fit, ss: 3, roll: r * Math.PI / 180, shadowRes: 384 }; }
 function done3(id, r, res) {
   PEND3.delete(id + ':' + r);
@@ -29,28 +52,32 @@ function pump3() {
   if (!W3) {
     W3 = [];
     try {
-      const src = `(${plane3dModule})(self);const M={};onmessage=e=>{const d=e.data,m=M[d.id]||(M[d.id]=Plane3D.build(d.id)),r=Plane3D.render(m,d.o);postMessage({id:d.id,roll:d.roll,w:r.w,h:r.h,data:r.data.buffer,anchors:r.anchors},[r.data.buffer])};`;
+      const src = `(${plane3dModule})(self);const M={};onmessage=e=>{const d=e.data,m=M[d.id]||(M[d.id]=Plane3D.build(d.id)),r=Plane3D.render(m,d.o);postMessage({id:d.id,a:d.a,roll:d.roll,w:r.w,h:r.h,data:r.data.buffer,anchors:r.anchors},[r.data.buffer])};`;
       const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
       for (let i = 0; i < ((navigator.hardwareConcurrency || 2) >= 4 ? 2 : 1); i++) {
         const w = new Worker(url); w.job = null;
-        w.onmessage = e => { w.job = null; done3(e.data.id, e.data.roll, e.data); };
-        w.onerror = e => { e.preventDefault(); if (w.job) { PEND3.delete(w.job.id + ':' + w.job.r); Q3.unshift(w.job); } w.terminate(); W3 = W3.filter(x => x !== w); pump3(); };
+        w.onmessage = e => { w.job = null; e.data.a ? doneArt(e.data.a, e.data) : done3(e.data.id, e.data.roll, e.data); };
+        w.onerror = e => { e.preventDefault(); if (w.job) { PEND3.delete(w.job.a ? 'a:' + w.job.a : w.job.id + ':' + w.job.r); Q3.unshift(w.job); } w.terminate(); W3 = W3.filter(x => x !== w); pump3(); };
         W3.push(w);
       }
     } catch (e) { W3 = []; }
   }
-  if (W3.length) { for (const w of W3) if (!w.job && Q3.length) { const j = Q3.shift(); w.job = j; PEND3.add(j.id + ':' + j.r); w.postMessage({ id: j.id, roll: j.r, o: opt3(j.id, j.r) }); } return; }
+  if (W3.length) { for (const w of W3) if (!w.job && Q3.length) { const j = Q3.shift(); w.job = j; if (j.a) { PEND3.add('a:' + j.a); w.postMessage({ id: ARTS[j.a].id, a: j.a, o: optArt(j.a) }); } else { PEND3.add(j.id + ':' + j.r); w.postMessage({ id: j.id, roll: j.r, o: opt3(j.id, j.r) }); } } return; }
   if (pump3.busy || !Q3.length) return; // Ersatzweg ohne Worker: ein Bild pro Durchgang im Hauptthread
   pump3.busy = true;
   setTimeout(() => {
     const j = Q3.shift(); pump3.busy = false; if (!j) return;
-    const m = M3[j.id] || (M3[j.id] = Plane3D.build(j.id)), res = Plane3D.render(m, opt3(j.id, j.r));
-    done3(j.id, j.r, { ...res, data: res.data.buffer });
+    const id = j.a ? ARTS[j.a].id : j.id, m = M3[id] || (M3[id] = Plane3D.build(id)), res = Plane3D.render(m, j.a ? optArt(j.a) : opt3(j.id, j.r));
+    j.a ? doneArt(j.a, { ...res, data: res.data.buffer }) : done3(j.id, j.r, { ...res, data: res.data.buffer });
   }, 0);
 }
 setTimeout(() => { // nach dem Laden aller Module
   if (!can3) return;
-  need3(PL[sel].s, true); PL.forEach(p => need3(p.s, false)); PL.forEach(p => ROLLS3.forEach(r => queue3(p.s, r, false))); pump3();
+  need3(PL[sel].s, true); PL.forEach(p => need3(p.s, false));
+  for (const k in ARTS) if (!ARTS[k].boss) needArt(k, false);
+  PL.forEach(p => ROLLS3.forEach(r => queue3(p.s, r, false)));
+  for (const k in ARTS) if (ARTS[k].boss) needArt(k, false);
+  pump3();
 }, 0);
 function frame3(set, deg) {
   const keys = [...set.keys()].sort((a, b) => a - b); let a = keys[0], b = keys[keys.length - 1];

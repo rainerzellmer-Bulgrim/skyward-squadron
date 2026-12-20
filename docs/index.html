@@ -145,7 +145,8 @@ function addSpinner(m, s) {
 const wingDef = G => ({ camber: 0, t1: G.t0, u0: 0.86, ...G, dih: rad(G.dih || 0) });
 
 function build(id) {
-  const D = SPECS[id]; if (!D) throw new Error('Unbekanntes Flugzeug: ' + id);
+  if (MODELS[id]) return MODELS[id].build();
+  const D = SPECS[id]; if (!D) throw new Error('Unbekanntes Modell: ' + id);
   const m = new Mesh(), um = u => 1 - Math.pow(1 - u, 2), vm = v => 0.5 - 0.5 * Math.cos(PI * v);
   const F = bodyDef(D.fuse);
   F.t = y => (y - F.y0) / (F.y1 - F.y0);
@@ -171,14 +172,14 @@ function build(id) {
   const stacks = (E, xOf, sides) => { for (const s of sides) for (let i = 0; i < E.n; i++) { const y = E.y0 + i * E.dy, x = xOf(s, y); m.ellipsoid([x, y, E.z], [0.06, 0.1, 0.05], EXH, 6, 10); an.exh.push([x + Math.sign(x || s) * 0.08, y - 0.05, E.z]); } };
   if (D.exh) stacks(D.exh, (s, y) => s * (F.W(clamp(F.t(y), 0, 1)) * 0.97 + 0.02), [1, -1]);
   // Triebwerksgondeln (zweimotorig)
-  let N = null;
-  if (D.nac) {
-    N = bodyDef({ ...D.nac, x: 0 });
+  const NCs = [];
+  for (const nd of D.nac ? [].concat(D.nac) : []) {
+    const N = bodyDef({ ...nd, x: 0 }); N.xa = nd.x; N.exh = nd.exh; NCs.push(N);
     for (const s of [1, -1]) {
-      const B = { ...N, x: s * D.nac.x }; addBody(m, B, NAC, 64, 32);
-      addSpinner(m, { ...D.nac.spinner, x: s * D.nac.x, z: N.Z(1) });
-      an.props.push({ p: [s * D.nac.x, D.nac.spinner.y0 + 0.08, N.Z(1)], R: D.nac.prop.R, n: D.nac.prop.n, dir: s });
-      if (D.nac.exh) stacks(D.nac.exh, (q, y) => s * (D.nac.x + N.W(clamp((y - N.y0) / (N.y1 - N.y0), 0, 1)) * 0.97 + 0.02), [s]);
+      const B = { ...N, x: s * nd.x }; addBody(m, B, NAC, 64, 32);
+      addSpinner(m, { ...nd.spinner, x: s * nd.x, z: N.Z(1) });
+      an.props.push({ p: [s * nd.x, nd.spinner.y0 + 0.08, N.Z(1)], R: nd.prop.R, n: nd.prop.n, dir: s });
+      if (nd.exh) stacks(nd.exh, (q, y) => s * (nd.x + N.W(clamp((y - N.y0) / (N.y1 - N.y0), 0, 1)) * 0.97 + 0.02), [s]);
     }
   }
   // Waffen und Anbauteile
@@ -205,13 +206,14 @@ function build(id) {
   for (const j of D.jets || []) an.jets.push({ p: j.p, r: j.r });
 
   const mesh = m.finish();
-  let ext = 0, rx = 0;
-  for (let i = 0; i < mesh.P.length; i += 3) { ext = Math.max(ext, Math.hypot(mesh.P[i], mesh.P[i + 1])); rx = Math.max(rx, Math.abs(mesh.P[i])); }
+  let ext = 0, box = 0;
+  for (let i = 0; i < mesh.P.length; i += 3) { ext = Math.max(ext, Math.hypot(mesh.P[i], mesh.P[i + 1])); box = Math.max(box, Math.abs(mesh.P[i]), Math.abs(mesh.P[i + 1])); }
+  for (const q of an.props) box = Math.max(box, Math.abs(q.p[0]) + q.R * 0.6);
   const tipY = midAt(WG, 1), tipZ = wingZ(WG.span);
   an.navL = [-WG.span + 0.04, tipY, tipZ]; an.navR = [WG.span - 0.04, tipY, tipZ];
   if (D.pods) { an.navL = [-WG.span, podY - D.pods.r[1] * 0.8, tipZ]; an.navR = [WG.span, podY - D.pods.r[1] * 0.8, tipZ]; }
   an.tail = D.tail; an.nose = [0, D.spinner ? D.spinner.y1 : F.y1, 0];
-  return { ...mesh, D, F, WG, ST, fins, FI: fins[0], CA, NC: N, podY, paint: D.paint, radius: ext + 0.4, anchors: an };
+  return { ...mesh, D, F, WG, ST, fins, FI: fins[0], CA, NCs, podY, paint: D.paint, radius: ext + 0.4, ext: box, anchors: an };
 }
 
 /* ---------- Lackierung nach Datenblatt ---------- */
@@ -265,13 +267,13 @@ function livery(mdl, part, pa, pb, x, y, z) {
       break;
     }
     case NAC: {
-      const N = mdl.NC, A = Pn.nac, a = pb * TAU, ca = Math.cos(a), sa = Math.sin(a);
+      const N = mdl.NCs.reduce((q, n) => Math.abs(Math.abs(x) - n.xa) < Math.abs(Math.abs(x) - q.xa) ? n : q), A = Pn.nac, a = pb * TAU, ca = Math.cos(a), sa = Math.sin(a);
       base({ ...Pn.body, c: A.c }, x, y, z, Math.floor(pa * 4), Math.floor((pb * 8 + 0.5) % 8));
       if (Pn.camo && sa > -0.3) camo(Pn.camo, x, y, z);
       if (y > N.y1 - 0.4) paint(C(A.ring), 55, 0.5); else if (A.pin && y > N.y1 - 0.46) paint(C(A.pin), 40, 0.4);
       let dy = 9; for (const s of [N.y1 - 1.3, N.y0 + 1.3, N.y0 + 2.4]) dy = Math.min(dy, Math.abs(y - s));
       pl = line(dy, LW);
-      const E = mdl.D.nac.exh;
+      const E = N.exh;
       if (E && (x > 0) === (ca > 0)) { const s0 = E.y0 - 0.15, band = sstep(E.z - 0.38, E.z - 0.13, z) * (1 - sstep(E.z + 0.19, E.z + 0.47, z));
         soot(sstep(0.35, 0.8, Math.abs(ca)) * band * sstep(s0 - 1.6, s0, y) * (1 - sstep(E.y0 + E.dy * E.n, E.y0 + E.dy * E.n + 0.15, y)) * (0.45 + 0.7 * vnoise(z * 10, y * 0.9, x))); }
       break;
@@ -290,7 +292,8 @@ function livery(mdl, part, pa, pb, x, y, z) {
           const k = (Em.r || 0.62) / 0.62, ex = Em.u * G.span, dx = (X - ex) / k, dy = (y - midAt(G, Em.u)) / k, rr = Math.hypot(dx, dy);
           if (rr < 0.62) {
             if (rr > 0.51) coat(Em.ring); else if (rr > 0.48) coat(Em.mark); else coat(Em.disc);
-            if (rr < 0.48 && Math.min(segDist(dx, dy, -0.29, -0.17, 0, 0.19), segDist(dx, dy, 0, 0.19, 0.29, -0.17)) < 0.075) coat(Em.mark);
+            if (Em.shape === 'shard') { if (rr < 0.48 && dy < 0.3 && dy > -0.22 && Math.abs(dx) < (0.3 - dy) * 0.5) coat(Em.mark); }
+            else if (rr < 0.48 && Math.min(segDist(dx, dy, -0.29, -0.17, 0, 0.19), segDist(dx, dy, 0, 0.19, 0.29, -0.17)) < 0.075) coat(Em.mark);
           }
         }
         const sxA0 = 0.53 * span, sxA1 = tipU * span, sxF0 = 0.16 * span;
@@ -450,6 +453,253 @@ const SPECS = {
   },
 };
 
+/* ---------- Gegnerflugzeuge der Obsidian-Armada ---------- */
+const ARMADA = { ring: '#b3202a', mark: '#b3202a', disc: '#17191e', shape: 'shard' };
+Object.assign(SPECS, {
+  e_scout: { // leichter Jäger
+    fuse: { y0: -4.2, y1: 3.4, n: 2.2, W: [[0, .09], [.1, .2], [.3, .42], [.55, .66], [.72, .7], [.86, .62], [.96, .5], [1, .45]], H: [[0, .13], [.1, .22], [.3, .44], [.55, .66], [.72, .7], [.86, .62], [.96, .5], [1, .45]], Z: [[0, .25], [.4, .05], [.6, 0], [1, 0]] },
+    wing: { span: 4.8, cr: 2.2, ct: 1.2, le0: 1.4, le1: 0.7, u0: 0.82, t0: 0.14, t1: 0.09, z0: -0.3, dih: 6, camber: 0.02 },
+    stab: { span: 1.8, cr: 1.1, ct: 0.7, le0: -2.9, le1: -3.3, u0: 0.6, t0: 0.1, z0: 0.18 }, fin: { cr: 1.4, ct: 0.6, le0: -2.7, le1: -3.5, z0: 0.2, z1: 1.35 },
+    canopy: CAN([[0, .28], [.15, .38], [.4, .4], [.7, .3], [1, .03]], [[0, .05], [.15, .34], [.4, .42], [.7, .3], [1, .03]], 0.9, -0.8),
+    spinner: { y0: 3.35, y1: 4.1, r: 0.38 }, prop: { R: 1.3, n: 3 }, exh: { y0: 2.1, dy: 0.24, n: 3, z: 0.1 }, guns: { u: [0.35], len: 0.25 },
+    pilot: { y: 0.1 }, tail: [0, -4.1, 1.3],
+    paint: { fs: [-3.2, -1.9, -0.8, 0.9, 1.9, 2.8], body: { c: '#4d6338', gloss: 55, spec: 0.25 }, nose: { y: 2.9, c: '#b3202a', pin: '#17191e' },
+      stripes: [{ y0: -2.6, y1: -2.0, n: 3, cols: ['#b3202a', '#17191e'] }], spin: { c: '#b3202a', tip: '#17191e' },
+      wing: { c: '#5f7a43', under: '#9aa58c', tip: { u: 0.84, c: '#b3202a', pin: '#17191e' }, emblem: { u: 0.6, r: 0.5, ...ARMADA } } },
+  },
+  e_raider: { // schwerer Jäger mit Sternmotor, Sandtarnung
+    fuse: { y0: -4.4, y1: 3.4, n: 2.0, W: [[0, .1], [.1, .24], [.3, .5], [.55, .78], [.72, .88], [.86, .9], [.96, .86], [1, .8]], H: [[0, .14], [.1, .26], [.3, .5], [.55, .76], [.72, .84], [.86, .86], [.96, .82], [1, .76]], Z: [[0, .28], [.4, .05], [.6, 0], [1, 0]] },
+    wing: { span: 5.6, cr: 2.7, ct: 1.8, le0: 1.5, le1: 0.9, u0: 0.92, t0: 0.15, t1: 0.1, z0: -0.4, dih: 5, camber: 0.02 },
+    stab: { span: 2.1, cr: 1.3, ct: 0.85, le0: -2.95, le1: -3.35, u0: 0.75, t0: 0.1, z0: 0.2 }, fin: { cr: 1.7, ct: 0.75, le0: -2.7, le1: -3.6, z0: 0.22, z1: 1.55 },
+    canopy: CAN([[0, .32], [.15, .44], [.4, .47], [.7, .36], [1, .04]], [[0, .05], [.15, .38], [.4, .48], [.7, .34], [1, .03]], 1.0, -1.0),
+    spinner: { y0: 3.35, y1: 3.95, r: 0.36 }, prop: { R: 1.5, n: 3 }, exh: { y0: 2.3, dy: 0.3, n: 3, z: -0.05 }, guns: { u: [0.38, 0.44], len: 0.25 },
+    pilot: { y: 0.0 }, tail: [0, -4.3, 1.5],
+    paint: { fs: [-3.4, -2.3, -1.0, 1.0, 2.0, 2.9], body: { c: '#b48544', gloss: 45, spec: 0.22 }, camo: { c2: '#6d4e2a', s: 0.85, th: 0.55 },
+      nose: { y: 2.95, c: '#17191e', pin: '#b3202a' }, spin: { c: '#17191e', tip: '#b3202a' },
+      wing: { c: '#b48544', under: '#c9b48e', tip: { u: 0.88, c: '#17191e', pin: '#b3202a' }, emblem: { u: 0.62, r: 0.56, ...ARMADA } } },
+  },
+  e_diver: { // Sturzkampfflieger, violett, leicht gepfeilt
+    fuse: { y0: -4.3, y1: 3.6, n: 2.2, W: [[0, .1], [.1, .2], [.3, .42], [.55, .64], [.72, .68], [.86, .6], [.96, .5], [1, .44]], H: [[0, .14], [.1, .24], [.3, .46], [.55, .68], [.72, .72], [.86, .64], [.96, .52], [1, .46]], Z: [[0, .3], [.4, .06], [.6, 0], [1, 0]] },
+    wing: { span: 5.3, cr: 2.5, ct: 1.1, le0: 1.3, le1: 0.0, u0: 0.85, t0: 0.14, t1: 0.08, z0: -0.35, dih: 7, camber: 0.02 },
+    stab: { span: 1.9, cr: 1.2, ct: 0.7, le0: -2.9, le1: -3.45, u0: 0.6, t0: 0.1, z0: 0.2 }, fin: { cr: 1.6, ct: 0.7, le0: -2.75, le1: -3.6, z0: 0.22, z1: 1.5 },
+    canopy: CAN([[0, .28], [.12, .38], [.3, .41], [.6, .38], [.85, .26], [1, .03]], [[0, .05], [.12, .34], [.3, .42], [.6, .4], [.85, .26], [1, .03]], 1.2, -1.4),
+    spinner: { y0: 3.55, y1: 4.25, r: 0.38 }, prop: { R: 1.4, n: 3 }, exh: { y0: 2.3, dy: 0.22, n: 4, z: 0.1 }, guns: { u: [0.4], len: 0.22 },
+    pilot: { y: 0.4 }, tail: [0, -4.2, 1.45],
+    paint: { fs: [-3.3, -2.2, -1.4, 1.2, 2.1, 3.0], body: { c: '#4f3f80', gloss: 70, spec: 0.3 }, nose: { y: 3.1, c: '#ffd34d', pin: '#17191e' }, spin: { c: '#ffd34d', tip: '#17191e' },
+      stripes: [{ y0: -2.7, y1: -2.2, n: 1, cols: ['#ffd34d'] }],
+      wing: { c: '#6650a3', under: '#a99cc8', tip: { u: 0.86, c: '#ffd34d', pin: '#17191e' }, emblem: { u: 0.55, r: 0.5, ...ARMADA } } },
+  },
+  e_ace: { // Fliegerass: schlanker gelber Renner mit Schachbrettnase
+    fuse: { y0: -4.6, y1: 3.9, n: 2.1, W: [[0, .08], [.1, .18], [.3, .38], [.55, .6], [.72, .66], [.86, .58], [.96, .46], [1, .4]], H: [[0, .12], [.1, .22], [.3, .42], [.55, .64], [.72, .68], [.86, .6], [.96, .48], [1, .42]], Z: [[0, .26], [.4, .05], [.6, 0], [1, 0]] },
+    wing: { span: 4.9, cr: 2.3, ct: 0.9, le0: 1.3, le1: 0.35, u0: 0.9, t0: 0.13, t1: 0.08, z0: -0.3, dih: 6, camber: 0.02 },
+    stab: { span: 1.8, cr: 1.1, ct: 0.6, le0: -3.2, le1: -3.6, u0: 0.7, t0: 0.09, z0: 0.18 }, fin: { cr: 1.5, ct: 0.6, le0: -3.0, le1: -3.8, z0: 0.2, z1: 1.45 },
+    canopy: CAN([[0, .27], [.12, .36], [.3, .39], [.6, .35], [.85, .22], [1, .03]], [[0, .05], [.12, .33], [.3, .43], [.6, .4], [.85, .24], [1, .03]], 0.7, -1.1),
+    spinner: { y0: 3.85, y1: 4.6, r: 0.36 }, prop: { R: 1.35, n: 4 }, exh: { y0: 2.4, dy: 0.2, n: 5, z: 0.1 }, guns: { u: [0.3, 0.36], len: 0.24 },
+    pilot: { y: -0.2 }, tail: [0, -4.5, 1.4],
+    paint: { fs: [-3.6, -2.4, -1.2, 0.7, 1.6, 2.7, 3.3], body: { c: '#e3c14a', gloss: 95, spec: 0.3 }, nose: { y: 3.45, c: '#17191e', pin: '#b3202a' },
+      check: { y0: 2.85, y1: 3.4, rows: 2, n: 14, c1: '#17191e', c2: '#e3c14a' }, cheat: { y0: -3.9, y1: 2.85, w: 0.18, c: '#17191e' }, spin: { c: '#b3202a', tip: '#17191e' },
+      wing: { c: '#e3c14a', under: '#d9cfa4', tip: { u: 0.86, c: '#b3202a', pin: '#17191e' }, emblem: { u: 0.56, r: 0.48, ...ARMADA } } },
+  },
+  e_bomber: { // zweimotoriger Bomber mit Glasnase
+    fuse: { y0: -5.2, y1: 5.0, n: 2.2, W: [[0, .12], [.1, .26], [.3, .52], [.55, .72], [.75, .74], [.88, .66], [.96, .5], [1, .3]], H: [[0, .16], [.1, .28], [.3, .54], [.55, .74], [.75, .76], [.88, .68], [.96, .52], [1, .32]], Z: [[0, .3], [.4, .05], [.6, 0], [1, -.05]] },
+    nac: { x: 2.7, y0: -1.6, y1: 2.9, n: 2.1, Z: -0.1, W: [[0, .08], [.15, .3], [.45, .52], [.75, .55], [.95, .48], [1, .44]], H: [[0, .08], [.15, .28], [.45, .5], [.75, .52], [.95, .46], [1, .42]],
+      spinner: { y0: 2.85, y1: 3.5, r: 0.4 }, prop: { R: 1.4, n: 3 }, exh: { y0: 1.6, dy: 0.25, n: 3, z: 0.05 } },
+    wing: { span: 8.0, cr: 3.0, ct: 1.3, le0: 1.9, le1: 0.6, u0: 0.88, t0: 0.15, t1: 0.09, z0: -0.25, dih: 4, camber: 0.02 },
+    stab: { span: 3.0, cr: 1.5, ct: 0.9, le0: -3.8, le1: -4.3, u0: 0.75, t0: 0.1, z0: 0.22 }, fin: { cr: 2.0, ct: 0.9, le0: -3.5, le1: -4.6, z0: 0.25, z1: 2.0 },
+    canopy: CAN([[0, .26], [.2, .45], [.5, .62], [.8, .66], [1, .5]], [[0, .25], [.2, .5], [.5, .62], [.8, .62], [1, .4]], 5.05, 3.1),
+    pilot: { y: 1.6 }, tail: [0, -5.1, 1.9],
+    paint: { fs: [-4.2, -3.0, -1.5, 0.5, 1.8, 3.0], body: { c: '#6d7883', gloss: 60, spec: 0.28 }, stripes: [{ y0: -3.4, y1: -2.8, n: 3, cols: ['#b3202a', '#17191e'] }],
+      nac: { c: '#6d7883', ring: '#b3202a', pin: '#17191e' }, spin: { c: '#17191e', tip: '#b3202a' },
+      wing: { c: '#7b8794', under: '#a7b0b9', tip: { u: 0.88, c: '#b3202a', pin: '#17191e' }, emblem: { u: 0.7, r: 0.62, ...ARMADA } } },
+  },
+  e_gunship: { // viermotoriges Kampfflugschiff
+    fuse: { y0: -5.6, y1: 5.2, n: 2.2, W: [[0, .14], [.1, .3], [.3, .62], [.55, .86], [.75, .88], [.88, .8], [.96, .62], [1, .36]], H: [[0, .18], [.1, .32], [.3, .62], [.55, .86], [.75, .88], [.88, .8], [.96, .62], [1, .36]], Z: [[0, .3], [.4, .05], [.6, 0], [1, -.05]] },
+    nac: [{ x: 2.6, y0: -1.2, y1: 2.9, n: 2.1, Z: -0.1, W: [[0, .08], [.15, .3], [.45, .5], [.75, .52], [.95, .46], [1, .42]], spinner: { y0: 2.85, y1: 3.45, r: 0.38 }, prop: { R: 1.2, n: 3 }, exh: { y0: 1.6, dy: 0.25, n: 2, z: 0.05 } },
+      { x: 4.9, y0: -1.0, y1: 2.3, n: 2.1, Z: -0.05, W: [[0, .07], [.15, .27], [.45, .45], [.75, .47], [.95, .42], [1, .38]], spinner: { y0: 2.25, y1: 2.8, r: 0.34 }, prop: { R: 1.1, n: 3 } }],
+    wing: { span: 8.6, cr: 3.3, ct: 1.3, le0: 2.0, le1: 0.4, u0: 0.9, t0: 0.15, t1: 0.09, z0: -0.25, dih: 3, camber: 0.02 },
+    stab: { span: 3.4, cr: 1.6, ct: 1.0, le0: -4.1, le1: -4.6, u0: 0.75, t0: 0.1, z0: 0.22 }, fin: { cr: 2.2, ct: 1.0, le0: -3.8, le1: -5.0, z0: 0.25, z1: 2.2 },
+    canopy: CAN([[0, .3], [.15, .44], [.4, .48], [.7, .38], [1, .04]], [[0, .05], [.15, .4], [.4, .5], [.7, .36], [1, .03]], 3.6, 1.8),
+    pilot: { y: 2.7 }, tail: [0, -5.5, 2.1],
+    paint: { fs: [-4.6, -3.4, -2.0, 0.0, 1.8, 3.6, 4.4], body: { c: '#6b2026', gloss: 60, spec: 0.28 }, glare: { y0: 3.6, y1: 4.9, w0: 0.4, w1: 0.3, c: '#17191e' },
+      stripes: [{ y0: -3.8, y1: -3.1, n: 3, cols: ['#17191e', '#e0752a'] }], nac: { c: '#4a161b', ring: '#e0752a', pin: '#17191e' }, spin: { c: '#17191e', tip: '#e0752a' },
+      wing: { c: '#7e262d', under: '#a78a8c', tip: { u: 0.9, c: '#17191e', pin: '#e0752a' }, emblem: { u: 0.36, r: 0.62, ring: '#e0752a', mark: '#e0752a', disc: '#17191e', shape: 'shard' } } },
+  },
+});
+
+/* ---------- Schiffe, Stellungen, Türme und Bosse ---------- */
+// Materialien: Teile-Kennung → { c, metal, gloss, spec, pat, ... }; Muster siehe matLivery
+const MT = {
+  HULL: 20, STEEL: 21, SUPER: 22, DARK: 23, RED: 24, CANVAS: 25, GLOW: 26, CONCRETE: 27, BAG: 28, COPPER: 29, ARMOR: 30, GLASSW: 31, BRASS: 32, WOOD: 33, FUNNEL: 34, HAZARD: 35, TUBES: 36, FLOOR: 37, WHITE: 38, GUNM: 39,
+};
+const MATS = {
+  [MT.HULL]: { c: '#3d434c', metal: 1, gloss: 40, spec: 0.5, pat: 'hull', deck: '#6b553e' },
+  [MT.STEEL]: { c: '#555d68', metal: 1, gloss: 45, spec: 0.55, pat: 'plates' },
+  [MT.SUPER]: { c: '#5f6873', metal: 0, gloss: 45, spec: 0.28, pat: 'plates' },
+  [MT.DARK]: { c: '#1e2126', metal: 1, gloss: 40, spec: 0.5 },
+  [MT.GUNM]: { c: '#3c424a', metal: 1, gloss: 60, spec: 0.7 },
+  [MT.RED]: { c: '#a51f28', metal: 0, gloss: 60, spec: 0.3 },
+  [MT.CANVAS]: { c: '#6e1d24', metal: 0, gloss: 30, spec: 0.22, pat: 'canvas' },
+  [MT.GLOW]: { c: '#ffb347', metal: 0, gloss: 150, spec: 1.2, emit: 0.9 },
+  [MT.CONCRETE]: { c: '#a9a497', metal: 0, gloss: 12, spec: 0.08, pat: 'concrete' },
+  [MT.BAG]: { c: '#a8916a', metal: 0, gloss: 10, spec: 0.06, pat: 'bag' },
+  [MT.COPPER]: { c: '#c8793a', metal: 1, gloss: 80, spec: 1.0 },
+  [MT.ARMOR]: { c: '#2f343c', metal: 1, gloss: 45, spec: 0.5, pat: 'plates' },
+  [MT.GLASSW]: { c: '#1d2a36', metal: 0, gloss: 160, spec: 1.3 },
+  [MT.BRASS]: { c: '#c9a24a', metal: 1, gloss: 90, spec: 1.0 },
+  [MT.WOOD]: { c: '#8a6b45', metal: 0, gloss: 15, spec: 0.1, pat: 'planks' },
+  [MT.FUNNEL]: { c: '#6c7480', metal: 0, gloss: 40, spec: 0.3, pat: 'funnel' },
+  [MT.HAZARD]: { c: '#e8b830', metal: 0, gloss: 50, spec: 0.3, pat: 'hazard' },
+  [MT.TUBES]: { c: '#3a3f47', metal: 1, gloss: 45, spec: 0.5, pat: 'tubes' },
+  [MT.FLOOR]: { c: '#4a4538', metal: 0, gloss: 10, spec: 0.05 },
+  [MT.WHITE]: { c: '#dfe3e6', metal: 0, gloss: 60, spec: 0.3 },
+};
+function matLivery(mdl, part, pa, pb, x, y, z) {
+  const mt = mdl.mats[part] || MATS[part] || { c: '#888888' }, a = pb * TAU, sa = Math.sin(a);
+  if (mt.metal) metal(C(mt.c), mt.gloss || 60, mt.spec ?? 0.6); else paint(C(mt.c), mt.gloss || 40, mt.spec ?? 0.25);
+  mulC(0.95 + 0.08 * vnoise(x * 1.7 + part, y * 1.7, z * 1.7));
+  if (mt.emit) M.emit = mt.emit;
+  let pl = 0;
+  switch (mt.pat) {
+    case 'hull': {
+      if (sa > 0.5) { // Deck: Holzplanken in Längsrichtung, Stahlrand
+        const B = mdl.hullW ? mdl.hullW(y) : 9;
+        if (Math.abs(x) > B - 0.28) { metal(C('#4a515b'), 45, 0.5); pl = line(Math.abs(x) - (B - 0.28), LW); }
+        else {
+          const i = Math.floor((x + 50) / 0.22), j = Math.floor((y + 50 + hash3(i, 3, 9) * 2.4) / 2.4);
+          paint(C(mt.deck), 18, 0.12); mulC(0.86 + 0.24 * hash3(i, j, 5)); mulC(0.94 + 0.1 * vnoise(x * 3, y * 0.6, 2));
+          const off = (x + 50) % 0.22; pl = Math.max(0.5 * line(off, LW * 0.8), 0.5 * line(off - 0.22, LW * 0.8), 0.35 * line((y + 50 + hash3(i, 3, 9) * 2.4) % 2.4, LW));
+        }
+      } else if (z < 0.12) paint(C('#7a2a26'), 30, 0.2);
+      break;
+    }
+    case 'plates': { const px = Math.floor((x + 50) / 1.1), py = Math.floor((y + 50) / 0.8); mulC(0.92 + 0.14 * hash3(px, py, part)); pl = Math.max(line(((x + 50) % 1.1), LW), line(((y + 50) % 0.8), LW)) * 0.6; break; }
+    case 'canvas': { // Luftschiffhülle: Bahnen, Spanten, Streifen, Emblem
+      const gore = (pb * 24) % 1, ring = ((y + 50) % 1.5) / 1.5;
+      pl = Math.max(0.5 * line(gore - 0.5, 0.06), 0.35 * line(ring - 0.5, 0.03));
+      mulC(0.92 + 0.1 * Math.sin(pb * 24 * TAU));
+      for (const b of mt.bands || []) if (y > b[0] && y < b[1]) paint(C(b[2]), 40, 0.25);
+      if (mt.spine && sa > 0.985) paint(C('#1e2126'), 30, 0.2);
+      const e = mt.emblem; if (e && sa > 0.4) { const dx = x / e.r, dy = (y - e.y) / e.r, rr = Math.hypot(dx, dy); if (rr < 1) { if (rr > 0.82) paint(C('#b3202a'), 40, 0.25); else { paint(C('#17191e'), 40, 0.25); if (dy < 0.48 && dy > -0.36 && Math.abs(dx) < (0.48 - dy) * 0.5) paint(C('#b3202a'), 40, 0.25); } } }
+      break;
+    }
+    case 'concrete': { mulC(0.85 + 0.25 * vnoise(x * 4, y * 4, z * 4)); if (vnoise(x * 1.3 + 9, y * 1.3, 1) > 0.7) mulC(0.75); break; }
+    case 'bag': { const row = Math.floor((z + 5) / 0.13), col = Math.floor((pb * 10 + (row % 2) * 0.5)); mulC(0.85 + 0.25 * hash3(row, col, 1)); pl = 0.6 * line(((z + 5) % 0.13) - 0.065, 0.03); break; }
+    case 'planks': { const i = Math.floor((x + 50) / 0.3); mulC(0.85 + 0.25 * hash3(i, 2, 7)); pl = 0.6 * line(((x + 50) % 0.3), LW); break; }
+    case 'funnel': { if (z > mdl.funTop - 0.05) { paint(C('#111316'), 20, 0.1); mulC(0.3); } else if (z > mdl.funTop - 0.45) paint(C(mt.band || '#a51f28'), 60, 0.3); break; }
+    case 'hazard': { const k = Math.floor((x + y + 50) / 0.35); if (k % 2) paint(C('#17191e'), 40, 0.25); break; }
+    case 'tubes': { if (sa > 0.6) { const fx = ((x + 50) % 0.42) / 0.42 - 0.5, fy = ((y + 50) % 0.42) / 0.42 - 0.5; if (Math.hypot(fx, fy) < 0.32) { paint(C('#0d0e10'), 10, 0.1); if (Math.hypot(fx, fy) > 0.26) paint(C('#b3202a'), 40, 0.3); } } break; }
+  }
+  return finish(pl);
+}
+/* Bausteine */
+const kBox = (m, x, y0, y1, w, h, z0, part, n = 6, nu = 6, nv = 24) => addBody(m, bodyDef({ y0, y1, x, n, W: [[0, w / 2], [1, w / 2]], H: [[0, h / 2], [1, h / 2]], Z: z0 + h / 2 }), part, nu, nv);
+const kDisc = (m, x, y, z, r, h, part) => m.ellipsoid([x, y, z], [r, r, h], part, 6, 24);
+function finishModel(m, extra) {
+  const mesh = m.finish(); let ext = 0, box = 0;
+  for (let i = 0; i < mesh.P.length; i += 3) { ext = Math.max(ext, Math.hypot(mesh.P[i], mesh.P[i + 1])); box = Math.max(box, Math.abs(mesh.P[i]), Math.abs(mesh.P[i + 1])); }
+  return { ...mesh, mats: MATS, radius: ext + 0.6, ext: box, anchors: {}, ...extra };
+}
+/* Geschütztürme: Rohre zeigen nach vorn (+y), im Spiel werden sie zum Ziel gedreht */
+function turret(o) {
+  const m = new Mesh();
+  kDisc(m, 0, 0, 0.08, o.base, 0.22, MT.ARMOR);
+  if (o.dome) m.ellipsoid([0, -0.05, 0.28], [o.house * 0.75, o.house * 0.8, o.house * 0.6], MT.SUPER, 8, 18);
+  else addBody(m, bodyDef({ y0: -o.house * 1.1, y1: o.house * 0.95, n: 3, W: [[0, o.house * .8], [.3, o.house], [.8, o.house], [1, o.house * .72]], H: [[0, o.hh], [1, o.hh]], Z: o.hh + 0.12 }), o.mat || MT.SUPER, 8, 28);
+  if (o.tubes) kBox(m, 0, -o.house * 0.8, o.house * 0.9, o.house * 1.5, 0.5, 0.5, MT.TUBES, 6);
+  const n = o.barrels || 0;
+  for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * o.gap; m.cylY(x, o.hh + 0.15, o.house * 0.5, o.house * 0.5 + o.len, o.br, MT.GUNM, 10); m.ellipsoid([x, o.house * 0.62, o.hh + 0.15], [o.br * 1.5, o.br * 2.5, o.br * 1.5], MT.ARMOR, 6, 10); if (o.brake) m.ellipsoid([x, o.house * 0.5 + o.len, o.hh + 0.15], [o.br * 1.6, o.br * 2.2, o.br * 1.6], MT.DARK, 6, 10); }
+  return finishModel(m, { anchors: { muzzle: [0, o.house * 0.5 + o.len, 0] } });
+}
+/* Schiffsrumpf mit Deck; W über die Länge, Bug vorne (+y) */
+function hull(m, y0, y1, W, H) {
+  const B = bodyDef({ y0, y1, n: 3.6, W, H: [[0, H], [1, H * 1.15]], Z: 0 });
+  addBody(m, B, MT.HULL, 70, 36);
+  return y => B.W(clamp((y - y0) / (y1 - y0), 0, 1));
+}
+const MODELS = {
+  tur_aa: { build: () => turret({ base: 0.62, house: 0.45, hh: 0.22, dome: 1, barrels: 2, gap: 0.32, len: 1.15, br: 0.09 }) },
+  tur_mid: { build: () => turret({ base: 0.85, house: 0.66, hh: 0.3, barrels: 2, gap: 0.46, len: 1.5, br: 0.13 }) },
+  tur_heavy: { build: () => turret({ base: 1.2, house: 1.0, hh: 0.42, barrels: 3, gap: 0.46, len: 2.2, br: 0.17 }) },
+  tur_quad: { build: () => turret({ base: 0.8, house: 0.55, hh: 0.22, dome: 1, barrels: 4, gap: 0.24, len: 1.15, br: 0.07 }) },
+  tur_cannon: { build: () => turret({ base: 1.05, house: 0.76, hh: 0.4, barrels: 1, gap: 0, len: 2.7, br: 0.26, brake: 1 }) },
+  tur_rocket: { build: () => turret({ base: 0.85, house: 0.68, hh: 0.3, tubes: 1, mat: MT.ARMOR }) },
+  boat: { build: () => { // Kanonenboot (Bug nach oben)
+    const m = new Mesh(), hw = hull(m, -3.0, 3.6, [[0, .85], [.1, 1.0], [.5, 1.05], [.8, .88], [.93, .5], [1, .07]], 0.4);
+    kBox(m, 0, 0.4, 1.7, 1.1, 0.6, 0.4, MT.SUPER); kBox(m, 0, 0.9, 1.5, 0.8, 0.35, 1.0, MT.SUPER); kDisc(m, 0, -0.43, 0.42, 0.62, 0.1, MT.STEEL); m.ellipsoid([0, -2.3, 0.55], [0.3, 0.45, 0.25], MT.DARK, 6, 12);
+    m.ellipsoid([0.55, -1.6, 0.5], [0.18, 0.5, 0.15], MT.WHITE, 6, 12);
+    return finishModel(m, { hullW: hw });
+  } },
+  cruiser: { build: () => { // Kreuzer mit drei Turmplätzen
+    const m = new Mesh(), hw = hull(m, -6.0, 6.0, [[0, 1.35], [.1, 1.6], [.5, 1.72], [.8, 1.48], [.93, .8], [1, .08]], 0.5);
+    for (const y of [3.43, -0.71, -4.0]) kDisc(m, 0, y, 0.55, 0.95, 0.12, MT.STEEL);
+    kBox(m, 0, 0.5, 2.5, 1.7, 0.9, 0.55, MT.SUPER); kBox(m, 0, 1.2, 2.3, 1.1, 0.6, 1.45, MT.SUPER); kBox(m, 0, 1.6, 2.2, 0.7, 0.35, 2.05, MT.SUPER);
+    m.ellipsoid([0, -2.35, 1.4], [0.5, 0.62, 0.9], MT.FUNNEL, 8, 16);
+    for (const s of [1, -1]) m.ellipsoid([s * 1.15, 1.0, 0.75], [0.2, 0.6, 0.18], MT.WHITE, 6, 12);
+    return finishModel(m, { hullW: hw, funTop: 2.3 });
+  } },
+  bunker: { build: () => { // achteckiger Betonbunker
+    const m = new Mesh();
+    addBody(m, bodyDef({ y0: -2.3, y1: 2.3, n: 5, W: [[0, 1.3], [.27, 2.3], [.73, 2.3], [1, 1.3]], H: [[0, 0.55], [1, 0.55]], Z: 0.55 }), MT.CONCRETE, 30, 30);
+    kDisc(m, 0, 0, 1.15, 1.15, 0.15, MT.CONCRETE);
+    return finishModel(m);
+  } },
+  flak: { build: () => { // Flakstellung im Sandsackring
+    const m = new Mesh();
+    kDisc(m, 0, 0, 0.05, 1.7, 0.08, MT.FLOOR);
+    for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; m.ellipsoid([Math.cos(a) * 1.55, Math.sin(a) * 1.55, 0.3], [0.38, 0.38, 0.28], MT.BAG, 6, 12); }
+    return finishModel(m);
+  } },
+  battleship: { // Boss 1: Schlachtschiff, Bug nach oben
+    mounts: [[0, 7.6], [0, -9.0], [1.6, 4.4], [-1.6, 4.4], [1.65, -4.6], [-1.65, -4.6], [0, -6.3], [0, 2.0], [0, -2.3], [0, -3.8]], // …, Brücke (Kern), Schornsteine
+    build() {
+      const m = new Mesh(), hw = hull(m, -12.5, 13.5, [[0, 1.75], [.05, 2.1], [.15, 2.35], [.5, 2.4], [.75, 2.25], [.88, 1.75], [.95, 1.0], [1, .12]], 0.7);
+      for (const [x, y] of this.mounts.slice(0, 7)) kDisc(m, x, y, 0.72, Math.abs(x) > 0 ? 0.75 : x === 0 && Math.abs(y) > 7 ? 1.4 : 1.0, 0.12, MT.STEEL);
+      kBox(m, 0, -1.2, 3.4, 2.4, 1.3, 0.7, MT.SUPER); kBox(m, 0, 0.0, 3.0, 1.7, 1.0, 2.0, MT.SUPER); kBox(m, 0, 1.2, 2.8, 1.1, 0.7, 3.0, MT.SUPER);
+      kBox(m, 0, 3.45, 3.6, 0.14, 2.6, 2.0, MT.DARK, 6); kBox(m, 0, 3.47, 3.58, 2.2, 0.12, 4.3, MT.DARK, 6);
+      for (const y of [-2.3, -3.8]) m.ellipsoid([0, y, 2.1], [0.6, 0.75, 1.1], MT.FUNNEL, 8, 16);
+      for (const s of [1, -1]) { m.ellipsoid([s * 1.45, 0.2, 1.05], [0.22, 0.75, 0.2], MT.WHITE, 6, 12); m.ellipsoid([s * 1.45, -2.0, 1.05], [0.22, 0.75, 0.2], MT.WHITE, 6, 12); }
+      for (const y of [11.0, 10.2]) for (const s of [1, -1]) kDisc(m, s * 0.5, y, 0.75, 0.18, 0.15, MT.DARK);
+      return finishModel(m, { hullW: hw, funTop: 3.2, mats: { ...MATS, [MT.FUNNEL]: { ...MATS[MT.FUNNEL], band: '#a51f28' } } });
+    },
+  },
+  train: { // Boss 2: Panzerzug, Lok vorne (+y), dahinter drei Wagen
+    mounts: [[0, 2.2], [0, -5.0], [-0.55, -12.0], [0.55, -14.4], [0, 9.1], [0, 12.9]], // Raketenwerfer, Kanone, Flak, Flak, Kern (Führerstand), Schornstein
+    build() {
+      const m = new Mesh(), wag = (y) => { kBox(m, 0, y - 3.1, y + 3.1, 2.3, 0.5, 0.35, MT.ARMOR, 5); for (const s of [1, -1]) kBox(m, s * 1.05, y - 3.0, y + 3.0, 0.18, 0.55, 0.85, MT.RED, 5); };
+      // Lokomotive
+      addBody(m, bodyDef({ y0: 10.4, y1: 16.2, n: 2.2, W: [[0, .95], [1, .95]], H: [[0, .95], [1, .95]], Z: 1.55 }), MT.ARMOR, 30, 28);
+      kDisc(m, 0, 16.2, 1.55, 0.92, 0.25, MT.DARK); m.ellipsoid([0, 16.3, 1.75], [0.2, 0.08, 0.2], MT.GLOW, 6, 10);
+      addBody(m, bodyDef({ y0: 16.2, y1: 17.3, n: 2.5, W: [[0, 1.0], [1, 0.12]], H: [[0, .35], [1, .2]], Z: 0.45 }), MT.HAZARD, 10, 20);
+      m.ellipsoid([0, 15.0, 2.7], [0.42, 0.42, 0.75], MT.FUNNEL, 8, 16); m.ellipsoid([0, 13.0, 2.45], [0.4, 0.5, 0.4], MT.BRASS, 8, 14);
+      kBox(m, 0, 9.0, 11.3, 2.3, 1.7, 0.6, MT.ARMOR, 5); kBox(m, 0, 9.0, 11.3, 2.5, 0.18, 2.3, MT.RED, 5); kBox(m, 0, 8.8, 16.2, 2.5, 0.2, 0.4, MT.DARK, 5);
+      // Wagen: Raketen, Kanone, Flak
+      wag(3.6); kBox(m, 0, 1.2, 6.0, 2.0, 0.9, 0.85, MT.ARMOR, 5);
+      wag(-3.2); kDisc(m, 0, -2.9, 0.9, 1.15, 0.12, MT.STEEL); for (const y of [-5.6, -0.7]) for (const s of [1, -1]) m.ellipsoid([s * 0.7, y, 1.05], [0.32, 0.28, 0.25], MT.WOOD, 6, 10);
+      wag(-10.0); for (let i = 0; i < 18; i++) { const a = i / 18 * TAU; m.ellipsoid([Math.cos(a) * 0.95, -11.1 + Math.sin(a) * 2.3, 1.05], [0.3, 0.42, 0.22], MT.BAG, 5, 10); }
+      for (let i = 1; i < m.P.length; i += 3) m.P[i] -= 2.1; // Zug um die Mitte zentrieren
+      return finishModel(m, { funTop: 3.4 });
+    },
+  },
+  zeppelin: { // Boss 3: Luftschiff, Nase vorne (+y)
+    mounts: [[6.5, 2.0], [-6.5, 2.0], [6.5, -4.2], [-6.5, -4.2], [1.75, -0.6], [-1.75, -0.6], [0, -6.4], [0, 6.6]], // 4 Motoren, 2 Teslatürme, Bombenluke, Brücke (Kern)
+    build() {
+      const m = new Mesh(), z0 = 3.4;
+      addBody(m, bodyDef({ y0: -11, y1: 11, n: 2, W: [[0, .2], [.04, 1.1], [.12, 2.2], [.3, 3.1], [.5, 3.4], [.7, 3.2], [.88, 2.4], [.96, 1.4], [1, .2]], Z: z0 }), MT.CANVAS, 90, 56);
+      const fin = wingDef({ span: 5.8, cr: 3.4, ct: 2.0, le0: -6.6, le1: -7.9, u0: 0.8, t0: 0.09, z0, dih: 0 });
+      for (const s of [1, -1]) { m.surf(wingSurf(fin, s, true), 20, 14, MT.RED, { hint: () => [0, 0, 1] }); m.surf(wingSurf(fin, s, false), 12, 8, MT.RED, { hint: () => [0, 0, -1] }); }
+      const vf = { cr: 3.2, ct: 1.8, le0: -6.5, le1: -7.9, u0: 0.6, t0: 0.09, z0: z0 + 2.6, z1: z0 + 5.6, x: 0 };
+      for (const s of [1, -1]) m.surf(finSurf(vf, s), 14, 12, MT.RED, { hint: () => [s, 0, 0] });
+      for (const y of [2.0, -4.2]) { const st = wingDef({ span: 6.4, cr: 0.8, ct: 0.6, le0: y + 0.4, le1: y + 0.3, u0: 0.95, t0: 0.12, z0: z0 - 0.4 }); for (const s of [1, -1]) m.surf(wingSurf(st, s, true), 12, 8, MT.STEEL, { hint: () => [0, 0, 1] }); }
+      kBox(m, 0, 5.6, 7.4, 1.3, 0.7, z0 + 3.05, MT.ARMOR, 4); m.ellipsoid([0, 7.2, z0 + 3.55], [0.5, 0.25, 0.22], MT.GLOW, 6, 12);
+      kBox(m, 0, -7.2, 7.0, 0.6, 0.12, z0 + 3.38, MT.STEEL, 6, 30, 12);
+      return finishModel(m, { mats: { ...MATS, [MT.CANVAS]: { ...MATS[MT.CANVAS], spine: 1, bands: [[8.3, 8.9, '#17191e'], [-8.6, -8.0, '#17191e']], emblem: { y: 2.7, r: 1.35 } } } });
+    },
+  },
+  zp_engine: { build: () => { const m = new Mesh(); m.ellipsoid([0, 0, 0], [0.6, 1.6, 0.6], MT.ARMOR, 10, 20); kBox(m, 0, -1.7, -1.0, 1.6, 0.08, -0.04, MT.RED, 4); m.ellipsoid([0, 1.45, 0], [0.3, 0.3, 0.3], MT.BRASS, 6, 12); return finishModel(m, { anchors: { prop: [0, 1.75, 0] } }); } },
+  tesla: { build: () => { const m = new Mesh(); kDisc(m, 0, 0, 0.1, 0.85, 0.2, MT.ARMOR); for (let i = 0; i < 4; i++) kDisc(m, 0, 0, 0.35 + i * 0.32, 0.66 - i * 0.09, 0.1, i % 2 ? MT.DARK : MT.COPPER); m.ellipsoid([0, 0, 1.75], [0.42, 0.42, 0.42], MT.GLOW, 10, 18); return finishModel(m, { mats: { ...MATS, [MT.GLOW]: { c: '#8fe3ff', gloss: 160, spec: 1.3, emit: 1.0 } } }); } },
+  zp_hatch: { build: () => { const m = new Mesh(); kBox(m, 0, -1.1, 1.1, 1.8, 0.4, 0, MT.ARMOR, 5); kBox(m, -0.45, -0.9, 0.9, 0.8, 0.1, 0.4, MT.HAZARD, 5); kBox(m, 0.45, -0.9, 0.9, 0.8, 0.1, 0.4, MT.HAZARD, 5); return finishModel(m); } },
+};
+
 /* ---------- Licht und Umgebung ---------- */
 const LD = norm3([-0.52, 0.42, 0.75]);            // Richtung zur Sonne (oben links)
 const LU = norm3(cross([0, 0, 1], LD)), LVv = cross(LD, LU);
@@ -504,16 +754,24 @@ function raster(T, TP, X, Y, Z, W, H, zb, tb, b0, b1, accept, depthBelow, x0b = 
 function setLook(l) { Object.assign(LOOK, l || {}); const k = LOOK.sun; SUN[0] = k; SUN[1] = k * 0.956; SUN[2] = k * 0.868; }
 function render(mdl, o) {
   setLook(o.look);
+  o = { ...o }; const yaw = o.yaw || 0, cY = Math.cos(yaw), sY = Math.sin(yaw);
+  if (o.fitPx) { o.scale = o.fitPx * 0.95 / (2 * mdl.ext); o.w = o.h = Math.round(o.fitPx); }
+  else if (o.auto) { // Bildgröße aus den Abmessungen des gedrehten Modells
+    let mx = 0, my = 0; const cr0 = Math.cos(o.roll || 0), sr0 = Math.sin(o.roll || 0);
+    for (let i = 0; i < mdl.P.length; i += 3) { const x = mdl.P[i] * cY - mdl.P[i + 1] * sY, y = mdl.P[i] * sY + mdl.P[i + 1] * cY; mx = Math.max(mx, Math.abs(x * cr0 + mdl.P[i + 2] * sr0)); my = Math.max(my, Math.abs(y)); }
+    o.w = Math.ceil(2 * mx * o.scale) + 6; o.h = Math.ceil(2 * my * o.scale) + 6; o.cx = o.w / 2; o.cy = o.h / 2;
+  }
+  const paintFn = mdl.mats ? matLivery : livery;
   const ss = o.ss || 3, w = o.w, h = o.h, W = w * ss, H = h * ss, sc = o.scale * ss;
   const cx = (o.cx ?? w / 2) * ss, cy = (o.cy ?? h / 2) * ss, roll = o.roll || 0, cr = Math.cos(roll), sr = Math.sin(roll);
   const { P, N, A, T, TP } = mdl, nV = P.length / 3;
-  const X = new Float32Array(nV), Y = new Float32Array(nV), Z = new Float32Array(nV), RX = new Float32Array(nV), NX = new Float32Array(nV), NZ = new Float32Array(nV);
+  const X = new Float32Array(nV), Y = new Float32Array(nV), Z = new Float32Array(nV), RX = new Float32Array(nV), NX = new Float32Array(nV), NY = new Float32Array(nV), NZ = new Float32Array(nV);
   const SU = new Float32Array(nV), SV = new Float32Array(nV), SD = new Float32Array(nV);
   const smR = o.shadowRes || 512, smE = mdl.radius, smS = smR / (2 * smE);
   for (let i = 0; i < nV; i++) {
-    const x = P[3 * i], y = P[3 * i + 1], z = P[3 * i + 2], xr = x * cr + z * sr, zr = -x * sr + z * cr;
+    const x0 = P[3 * i], y0 = P[3 * i + 1], x = x0 * cY - y0 * sY, y = x0 * sY + y0 * cY, z = P[3 * i + 2], xr = x * cr + z * sr, zr = -x * sr + z * cr;
     RX[i] = xr; X[i] = cx + xr * sc; Y[i] = cy - y * sc; Z[i] = zr;
-    const nx = N[3 * i], nz = N[3 * i + 2]; NX[i] = nx * cr + nz * sr; NZ[i] = -nx * sr + nz * cr;
+    const nx0 = N[3 * i], ny0 = N[3 * i + 1], nx = nx0 * cY - ny0 * sY, nz = N[3 * i + 2]; NY[i] = nx0 * sY + ny0 * cY; NX[i] = nx * cr + nz * sr; NZ[i] = -nx * sr + nz * cr;
     SU[i] = (xr * LU[0] + y * LU[1] + zr * LU[2] + smE) * smS; SV[i] = (smE - (xr * LVv[0] + y * LVv[1] + zr * LVv[2])) * smS;
     SD[i] = xr * LD[0] + y * LD[1] + zr * LD[2];
   }
@@ -541,7 +799,7 @@ function render(mdl, o) {
 
   function attrib(tri, w0, w1, out) { // interpoliert Normale, Modellposition, Parameter
     const k = tri * 3, i0 = T[k], i1 = T[k + 1], i2 = T[k + 2], w2 = 1 - w0 - w1;
-    let nx = w0 * NX[i0] + w1 * NX[i1] + w2 * NX[i2], ny = w0 * N[3 * i0 + 1] + w1 * N[3 * i1 + 1] + w2 * N[3 * i2 + 1], nz = w0 * NZ[i0] + w1 * NZ[i1] + w2 * NZ[i2];
+    let nx = w0 * NX[i0] + w1 * NX[i1] + w2 * NX[i2], ny = w0 * NY[i0] + w1 * NY[i1] + w2 * NY[i2], nz = w0 * NZ[i0] + w1 * NZ[i1] + w2 * NZ[i2];
     const l = Math.hypot(nx, ny, nz) || 1; out.nx = nx / l; out.ny = ny / l; out.nz = nz / l;
     out.x = w0 * P[3 * i0] + w1 * P[3 * i1] + w2 * P[3 * i2]; out.y = w0 * P[3 * i0 + 1] + w1 * P[3 * i1 + 1] + w2 * P[3 * i2 + 1]; out.z = w0 * P[3 * i0 + 2] + w1 * P[3 * i1 + 2] + w2 * P[3 * i2 + 2];
     out.pa = w0 * A[2 * i0] + w1 * A[2 * i1] + w2 * A[2 * i2]; out.pb = w0 * A[2 * i0 + 1] + w1 * A[2 * i1 + 1] + w2 * A[2 * i2 + 1];
@@ -594,7 +852,7 @@ function render(mdl, o) {
       let r = 0, g = 0, b = 0;
       if (tri >= 0) {
         attrib(tri, b0[i], b1[i], at);
-        livery(mdl, at.part, at.pa, at.pb, at.x, at.y, at.z);
+        paintFn(mdl, at.part, at.pa, at.pb, at.x, at.y, at.z);
         at.wy = wy;
         if (bump > 0) {
           const f = 1.7, e = 0.05, bx = at.x * f, by = at.y * f, bz = at.z * f;
@@ -646,10 +904,9 @@ function render(mdl, o) {
   }
   if (o.outline !== false) outline(out, w, h, o.outline ?? 0.35);
   // Ankerpunkte in Bildpixeln
-  const tf = p => { const xr = p[0] * cr + p[2] * sr; return [(cx / ss) + xr * o.scale, (cy / ss) - p[1] * o.scale]; };
-  const an = mdl.anchors;
-  const anchors = { props: an.props.map(q => ({ p: tf(q.p), R: q.R * o.scale, n: q.n, dir: q.dir })), navL: tf(an.navL), navR: tf(an.navR), tail: tf(an.tail),
-    guns: an.guns.map(tf), exh: an.exh.map(tf), jets: an.jets.map(q => ({ p: tf(q.p), r: q.r * o.scale })), coils: an.coils.map(tf), rails: an.rails.map(tf), nose: tf(an.nose), scale: o.scale, roll };
+  const tf = p => { const x = p[0] * cY - p[1] * sY, y = p[0] * sY + p[1] * cY, xr = x * cr + p[2] * sr; return [(cx / ss) + xr * o.scale, (cy / ss) - y * o.scale]; };
+  const conv = v => Array.isArray(v) ? (typeof v[0] === 'number' ? tf(v) : v.map(conv)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, q]) => [k, k === 'R' || k === 'r' ? q * o.scale : conv(q)])) : v;
+  const anchors = { ...conv(mdl.anchors || {}), scale: o.scale, roll, w, h };
   return { data: out, w, h, anchors };
 }
 /* dunkle Kante an der Silhouette, damit das Sprite vor jedem Hintergrund steht */
@@ -662,7 +919,7 @@ function outline(px, w, h, k) {
   }
 }
 
-const api = { build, buildHornet: () => build('hornet'), SPECS, render, LOOK, PARTS: { FUSE, WTOP, GLASS } };
+const api = { build, buildHornet: () => build('hornet'), SPECS, MODELS, render, LOOK, PARTS: { FUSE, WTOP, GLASS } };
 root.Plane3D = api;
 }
 plane3dModule(globalThis);
@@ -725,8 +982,31 @@ S.b2=spr(14,34,x=>{x.fillStyle=lg(x,0,22,0,34,0,'#ffb040',1,'rgba(255,80,0,0)');
 // F3[id] = Map(Neigung in Grad → {img, sh, an}). Solange ein Bild fehlt, zeichnet das Spiel das alte Sprite.
 // Reihenfolge: zuerst alle Neigungen des gewählten Flugzeugs, dann das Hangarbild jedes Flugzeugs, dann der Rest.
 const ROLLS3 = [0, -10, 10, -20, 20, -30, 30, -40, 40], F3 = {}, Q3 = [], PEND3 = new Set();
+// weitere Bilder: Schlüssel = Spritename (S[...]); fit = Zielgröße in logischen Pixeln, s = logische Pixel je Modelleinheit
+const ARTS = {
+  scout: { id: 'e_scout', fit: 58, yaw: Math.PI }, raider: { id: 'e_raider', fit: 66, yaw: Math.PI }, diver: { id: 'e_diver', fit: 56, yaw: Math.PI },
+  ace: { id: 'e_ace', fit: 54, yaw: Math.PI }, bomber: { id: 'e_bomber', fit: 116, yaw: Math.PI }, gunship: { id: 'e_gunship', fit: 124, yaw: Math.PI },
+  boat: { s: 14 }, cruiser: { s: 14 }, bunker: { s: 14 }, flak: { s: 14 },
+  tur_aa: { s: 14 }, tur_mid: { s: 14 }, tur_heavy: { s: 13 }, tur_quad: { s: 12 }, tur_cannon: { s: 12 }, tur_rocket: { s: 12 },
+  battleship: { s: 13, boss: 1 }, train: { s: 12, boss: 1 }, zeppelin: { s: 11, yaw: Math.PI, boss: 1 }, zp_engine: { s: 11, yaw: Math.PI }, tesla: { s: 11 }, zp_hatch: { s: 11, yaw: Math.PI },
+};
+for (const k in ARTS) ARTS[k].id = ARTS[k].id || k;
 let W3 = null, M3 = {};
 const can3 = typeof ImageData !== 'undefined';
+function optArt(key) { const A = ARTS[key], k = DPR; return A.fit ? { fitPx: A.fit * k, yaw: A.yaw || 0, ss: 3, shadowRes: 512 } : { scale: A.s * k, auto: true, yaw: A.yaw || 0, ss: A.boss ? 2 : 3, shadowRes: A.boss ? 1024 : 384 }; }
+function doneArt(key, res) {
+  PEND3.delete('a:' + key);
+  const c = document.createElement('canvas'); c.width = res.w; c.height = res.h; c.k = DPR;
+  c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(res.data), res.w, res.h), 0, 0);
+  const sh = shade(c); sh.k = DPR; S[key] = c; S[key + 's'] = sh; S[key].an = res.anchors;
+  pump3();
+}
+/* Bild eines Gegners, Turms oder Bosses vorziehen (front) oder hinten anstellen */
+function needArt(key, front = true) {
+  if (!can3 || (S[key] && S[key].k) || PEND3.has('a:' + key)) return;
+  const i = Q3.findIndex(q => q.a === key); if (i >= 0) { if (!front) return; Q3.splice(i, 1); }
+  front ? Q3.unshift({ a: key }) : Q3.push({ a: key }); pump3();
+}
 function opt3(id, r) { const k = DPR, fit = Plane3D.SPECS[id].fit; return { w: Math.round(76 * k), h: Math.round(76 * k), scale: 5.95 * k * fit, ss: 3, roll: r * Math.PI / 180, shadowRes: 384 }; }
 function done3(id, r, res) {
   PEND3.delete(id + ':' + r);
@@ -752,28 +1032,32 @@ function pump3() {
   if (!W3) {
     W3 = [];
     try {
-      const src = `(${plane3dModule})(self);const M={};onmessage=e=>{const d=e.data,m=M[d.id]||(M[d.id]=Plane3D.build(d.id)),r=Plane3D.render(m,d.o);postMessage({id:d.id,roll:d.roll,w:r.w,h:r.h,data:r.data.buffer,anchors:r.anchors},[r.data.buffer])};`;
+      const src = `(${plane3dModule})(self);const M={};onmessage=e=>{const d=e.data,m=M[d.id]||(M[d.id]=Plane3D.build(d.id)),r=Plane3D.render(m,d.o);postMessage({id:d.id,a:d.a,roll:d.roll,w:r.w,h:r.h,data:r.data.buffer,anchors:r.anchors},[r.data.buffer])};`;
       const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
       for (let i = 0; i < ((navigator.hardwareConcurrency || 2) >= 4 ? 2 : 1); i++) {
         const w = new Worker(url); w.job = null;
-        w.onmessage = e => { w.job = null; done3(e.data.id, e.data.roll, e.data); };
-        w.onerror = e => { e.preventDefault(); if (w.job) { PEND3.delete(w.job.id + ':' + w.job.r); Q3.unshift(w.job); } w.terminate(); W3 = W3.filter(x => x !== w); pump3(); };
+        w.onmessage = e => { w.job = null; e.data.a ? doneArt(e.data.a, e.data) : done3(e.data.id, e.data.roll, e.data); };
+        w.onerror = e => { e.preventDefault(); if (w.job) { PEND3.delete(w.job.a ? 'a:' + w.job.a : w.job.id + ':' + w.job.r); Q3.unshift(w.job); } w.terminate(); W3 = W3.filter(x => x !== w); pump3(); };
         W3.push(w);
       }
     } catch (e) { W3 = []; }
   }
-  if (W3.length) { for (const w of W3) if (!w.job && Q3.length) { const j = Q3.shift(); w.job = j; PEND3.add(j.id + ':' + j.r); w.postMessage({ id: j.id, roll: j.r, o: opt3(j.id, j.r) }); } return; }
+  if (W3.length) { for (const w of W3) if (!w.job && Q3.length) { const j = Q3.shift(); w.job = j; if (j.a) { PEND3.add('a:' + j.a); w.postMessage({ id: ARTS[j.a].id, a: j.a, o: optArt(j.a) }); } else { PEND3.add(j.id + ':' + j.r); w.postMessage({ id: j.id, roll: j.r, o: opt3(j.id, j.r) }); } } return; }
   if (pump3.busy || !Q3.length) return; // Ersatzweg ohne Worker: ein Bild pro Durchgang im Hauptthread
   pump3.busy = true;
   setTimeout(() => {
     const j = Q3.shift(); pump3.busy = false; if (!j) return;
-    const m = M3[j.id] || (M3[j.id] = Plane3D.build(j.id)), res = Plane3D.render(m, opt3(j.id, j.r));
-    done3(j.id, j.r, { ...res, data: res.data.buffer });
+    const id = j.a ? ARTS[j.a].id : j.id, m = M3[id] || (M3[id] = Plane3D.build(id)), res = Plane3D.render(m, j.a ? optArt(j.a) : opt3(j.id, j.r));
+    j.a ? doneArt(j.a, { ...res, data: res.data.buffer }) : done3(j.id, j.r, { ...res, data: res.data.buffer });
   }, 0);
 }
 setTimeout(() => { // nach dem Laden aller Module
   if (!can3) return;
-  need3(PL[sel].s, true); PL.forEach(p => need3(p.s, false)); PL.forEach(p => ROLLS3.forEach(r => queue3(p.s, r, false))); pump3();
+  need3(PL[sel].s, true); PL.forEach(p => need3(p.s, false));
+  for (const k in ARTS) if (!ARTS[k].boss) needArt(k, false);
+  PL.forEach(p => ROLLS3.forEach(r => queue3(p.s, r, false)));
+  for (const k in ARTS) if (ARTS[k].boss) needArt(k, false);
+  pump3();
 }, 0);
 function frame3(set, deg) {
   const keys = [...set.keys()].sort((a, b) => a - b); let a = keys[0], b = keys[keys.length - 1];
@@ -845,15 +1129,27 @@ const EN={
  raider:{bd:9,ram:12,hp:3,sc:250,s:'raider',r:23,vy:130,ai:'strafe',rate:1.7,fire:{n:1,sp:0,v:230,oy:10}},
  diver:{bd:0,ram:14,hp:1,sc:150,s:'diver',r:17,vy:90,ai:'dive'},
  bomber:{bd:11,ram:30,hp:18,sc:900,s:'bomber',r:48,vy:50,ai:'line',rot:0,rate:1.5,fire:{n:3,sp:.28,v:210,oy:30}},
- boat:{bd:12,ram:10,hp:6,sc:400,s:'boat',r:26,vy:0,ai:'boat',g:1,rot:0,tu:[[0,6]],rate:2.2,fire:{n:1,sp:0,v:200,oy:6,at:'ta'}},
+ boat:{bd:12,ram:10,hp:6,sc:400,s:'boat',r:26,vy:0,ai:'boat',g:1,rot:0,tu:[[0,6]],ts:'tur_aa',ship:1,rate:2.2,fire:{n:1,sp:0,v:200,oy:6,at:'ta'}},
  ace:{bd:7,ram:12,hp:4,sc:300,s:'ace',r:17,vy:200,ai:'sine',f:4,rate:1.4,fire:{n:3,sp:.12,v:260,oy:8}},
  gunship:{bd:12,ram:40,hp:40,sc:2500,s:'gunship',r:44,vy:45,ai:'line',rot:0,rate:1.1,fire:{n:5,sp:.2,v:200,oy:36},kr:[.5,2]},
- bunker:{bd:10,ram:10,hp:12,sc:700,s:'bunker',r:30,ai:'ground',g:1,rot:0,tu:[[0,0]],rate:2,fire:{n:5,sp:.22,v:170,oy:0,at:'ta'}},
- flak:{bd:8,ram:10,hp:3,sc:200,s:'flak',r:19,ai:'ground',g:1,rot:0,tu:[[0,0]],rate:.9,fire:{n:1,sp:0,v:250,oy:0,at:'ta'}},
- cruiser:{bd:14,ram:20,hp:45,sc:3000,s:'cruiser',r:55,gv:40,ai:'ground',g:1,rot:0,tu:[[0,-48],[0,10],[0,56]],rate:1.3,fire:{n:3,sp:.3,v:190,oy:0,at:'ta'},kr:[.6,3]},
- boss:{bd:14,ram:35,hp:300,sc:10000,s:'boss',r:78,vy:60,ai:'boss',rot:0,boss:1,name:'Eiserner Leviathan',m:1,kr:[1,6]},
- boss2:{bd:16,ram:40,hp:480,sc:15000,s:'boss2',r:78,vy:60,ai:'boss',rot:0,boss:1,name:'Sandschatten',m:.85,kr:[1,9]},
- boss3:{bd:18,ram:45,hp:700,sc:25000,s:'boss3',r:78,vy:60,ai:'boss',rot:0,boss:1,name:'Donnerfalke',m:.7,kr:[1,14]}};
+ bunker:{bd:10,ram:10,hp:12,sc:700,s:'bunker',r:30,ai:'ground',g:1,rot:0,tu:[[0,0]],ts:'tur_mid',rate:2,fire:{n:5,sp:.22,v:170,oy:0,at:'ta'}},
+ flak:{bd:8,ram:10,hp:3,sc:200,s:'flak',r:19,ai:'ground',g:1,rot:0,tu:[[0,0]],ts:'tur_aa',rate:.9,fire:{n:1,sp:0,v:250,oy:0,at:'ta'}},
+ cruiser:{bd:14,ram:20,hp:45,sc:3000,s:'cruiser',r:55,gv:40,ai:'ground',g:1,rot:0,tu:[[0,-48],[0,10],[0,56]],ts:'tur_mid',ship:1,rate:1.3,fire:{n:3,sp:.3,v:190,oy:0,at:'ta'},kr:[.6,3]},
+ /* Bosse: Waffenzonen (parts) zuerst zerstören, dann ist der Kern verwundbar.
+    m = Montagepunkt im Modell (Plane3D.MODELS[...].mounts), s = Bild des Teils, hull = Form der Panzerung (2 Ellipse, 4 kastig) */
+ boss:{bd:14,ram:0,hp:160,sc:12000,s:'battleship',r:26,ai:'boss',g:1,rot:0,boss:1,name:'Eiserner Leviathan',m:1,kr:[1,6],move:'cruise',hx:31,hy:172,hull:4,smoke:[8,9],
+  parts:[{m:0,s:'tur_heavy',hp:70,r:22,sc:900,rate:2.4,fire:{n:3,sp:.18,v:190,k:1}},{m:1,s:'tur_heavy',hp:70,r:22,sc:900,rate:2.7,fire:{n:3,sp:.18,v:190,k:1}},
+   {m:2,s:'tur_aa',hp:26,r:13,sc:300,rate:.9,fire:{n:1,sp:0,v:270}},{m:3,s:'tur_aa',hp:26,r:13,sc:300,rate:1,fire:{n:1,sp:0,v:270}},
+   {m:4,s:'tur_aa',hp:26,r:13,sc:300,rate:.95,fire:{n:1,sp:0,v:270}},{m:5,s:'tur_aa',hp:26,r:13,sc:300,rate:1.05,fire:{n:1,sp:0,v:270}},
+   {m:6,s:'tur_rocket',hp:45,r:15,sc:500,rate:3.2,fire:{ring:12,v:150},rot:0}],core:{m:7}},
+ boss2:{bd:16,ram:0,hp:220,sc:16000,s:'train',r:24,ai:'boss',g:1,rot:0,boss:1,name:'Glutexpress',m:.85,kr:[1,9],move:'rail',hx:17,hy:184,hull:4,smoke:[5],
+  parts:[{m:0,s:'tur_rocket',hp:80,r:18,sc:900,rate:2.6,fire:{n:7,sp:.14,v:200},rot:0},{m:1,s:'tur_cannon',hp:90,r:20,sc:1000,rate:2,fire:{n:3,sp:.12,v:230,k:1}},
+   {m:2,s:'tur_quad',hp:45,r:14,sc:500,rate:.7,fire:{n:2,sp:.1,v:260}},{m:3,s:'tur_quad',hp:45,r:14,sc:500,rate:.75,fire:{n:2,sp:.1,v:260}}],core:{m:4}},
+ boss3:{bd:18,ram:0,hp:300,sc:26000,s:'zeppelin',r:24,ai:'boss',g:1,air:1,rot:0,boss:1,name:'Donnerwal',m:.7,kr:[1,14],move:'float',hx:40,hy:124,hull:2,
+  parts:[{m:0,s:'zp_engine',hp:55,r:16,sc:700,rate:1.6,fire:{n:1,sp:0,v:240},rot:0,prop:1,eng:1},{m:1,s:'zp_engine',hp:55,r:16,sc:700,rate:1.7,fire:{n:1,sp:0,v:240},rot:0,prop:1,eng:1},
+   {m:2,s:'zp_engine',hp:55,r:16,sc:700,rate:1.65,fire:{n:1,sp:0,v:240},rot:0,prop:1,eng:1},{m:3,s:'zp_engine',hp:55,r:16,sc:700,rate:1.75,fire:{n:1,sp:0,v:240},rot:0,prop:1,eng:1},
+   {m:4,s:'tesla',hp:70,r:15,sc:900,rate:2.8,fire:{ring:10,v:160,k:1},rot:0,glow:1},{m:5,s:'tesla',hp:70,r:15,sc:900,rate:3.1,fire:{ring:10,v:160,k:1},rot:0,glow:1},
+   {m:6,s:'zp_hatch',hp:60,r:16,sc:800,rate:3.4,fire:{n:3,sp:.3,v:120,k:1},rot:0}],core:{m:7}}};
 /* Level als Daten. Welle: t=Zeit, ty=Gegner, n=Anzahl, x/dx=Startpunkt/Abstand, dt=Zeitabstand, o=Optionen, drop={Index:'P'|'W'|'B'}, sc=gestreut */
 const L1W=[
  {t:2,ty:'scout',n:5,x:100,dx:70,dt:.45,o:{amp:70},drop:{2:'P'}},
@@ -982,7 +1278,7 @@ function uaTick(dt){if(!ua)return;ua.tm-=dt;const t=ua.t,m=ua.m;
   else{const c=en.filter(e=>!e.dead&&e.y>20);if(c.length){const e=c[R()*c.length|0];hurt(e,3*m);bolts.push(mkBolt(e.x+rr(-30,30),-10,e.x,e.y,1.3));chain(e,3*m)}}}}
  if(ua.tm<=0)ua=null}
 function chain(e0,d){const U=SAVE.upg[P.pl.id]||{},cp=Math.min(.95,.4+.005*(U.chainp|0)),cr=Math.min(400,140+2*(U.chainr|0)),N=1+((U.chain|0)/8|0);let cur=e0,dm=d;const hit=new Set([e0]);
- for(let j=0;j<N;j++){if(R()>cp)break;let t=null,m=cr*cr;for(const e of en)if(!e.dead&&!hit.has(e)&&e.y>0&&(e.x-cur.x)**2+(e.y-cur.y)**2<m){m=(e.x-cur.x)**2+(e.y-cur.y)**2;t=e}
+ for(let j=0;j<N;j++){if(R()>cp)break;let t=null,m=cr*cr;for(const e of en)if(!e.dead&&!e.armored&&!hit.has(e)&&e.y>0&&(e.x-cur.x)**2+(e.y-cur.y)**2<m){m=(e.x-cur.x)**2+(e.y-cur.y)**2;t=e}
   if(!t)break;dm*=.8;hurt(t,dm);hit.add(t);bolts.push(mkBolt(cur.x,cur.y,t.x,t.y,.8));cur=t}}
 const SEFF={dmg:l=>`+${l*2}%`,crit:l=>`${(5+Math.min(55,l*.4)).toFixed(1)}%`,critm:l=>`x${(1.5+Math.min(2.5,l*.02)).toFixed(2)}`,rate:l=>`+${Math.min(100,l)}%`,engine:l=>`+${Math.min(60,l*.8).toFixed(1)}%`,hull:l=>`+${l*3}% HP`,armor:l=>`-${(100-10000/(100+l)).toFixed(1)}% Schaden`,shield:l=>`+${l*3}%`,srech:l=>`${(6+.15*l).toFixed(1)}/s`,ult:l=>`+${(l*1.5).toFixed(1)}%`,loot:l=>`+${l}% Gold`,chain:l=>`${1+(l/8|0)} Sprünge`,chainp:l=>`${Math.min(95,40+.5*l).toFixed(1)}%`,chainr:l=>`${Math.min(400,140+2*l)} px`,pierce:l=>`${Math.min(6,1+(l/6|0))} Gegner`,bsize:l=>`${Math.min(22,10+.3*l).toFixed(1)} px`,blast:l=>`${Math.min(90,34+1.2*l).toFixed(0)} px`,reload:l=>`${(.6/(1+Math.min(1,.015*l))).toFixed(2)} s`,focus:l=>`+${Math.round(100*Math.min(1.5,.5+.02*l))} %`,width:l=>`+${Math.min(10,.25*l).toFixed(1)} px`};
 const DEFF={shot:l=>`${(.6+.05*l).toFixed(2)} Schaden`,homing:l=>`Rakete ${(2+.15*l).toFixed(1)}`,guard:l=>`Schild ${40+6*l}, +${(6+.5*l).toFixed(1)}/s`,medic:l=>`alle ${Math.max(15,40-.4*l).toFixed(0)}s, +${Math.min(40,8+.3*l).toFixed(0)}% HP`};
@@ -1069,7 +1365,7 @@ function beamTick(dt, L, rm) {
   if (!beam) beam = { t: null, f: 0, tick: 0, lanes: [] };
   beam.lanes = lanes.map(([dx, k, w]) => { // jeder Strahl endet am nächsten Gegner darüber
     const x = P.x + dx; let t = null, ty = -1e9;
-    for (const e of en) if (!e.dead && e.y < y0 && e.y > -40 && e.y > ty && Math.abs(e.x - x) < e.d.r * .8 + w / 2) { ty = e.y; t = e; }
+    for (const e of en) if (!e.dead && !e.armored && e.y < y0 && e.y > -40 && e.y > ty && Math.abs(e.x - x) < e.d.r * .8 + w / 2) { ty = e.y; t = e; }
     return { x, w, k, t, y1: t ? t.y + t.d.r * .4 : -20 };
   });
   const main = beam.lanes[0];
@@ -1096,7 +1392,7 @@ function mkBolt(x0, y0, x1, y1, w = 1) {
 }
 function zap(L) {
   const nx = P.x, ny = P.y - 32, R0 = chainRange();
-  const c = en.filter(e => !e.dead && e.y > -20 && e.y < P.y + 10 && (e.x - nx) ** 2 + (e.y - ny) ** 2 < R0 * R0)
+  const c = en.filter(e => !e.dead && !e.armored && e.y > -20 && e.y < P.y + 10 && (e.x - nx) ** 2 + (e.y - ny) ** 2 < R0 * R0)
     .sort((a, b) => ((a.x - nx) ** 2 + (a.y - ny) ** 2) - ((b.x - nx) ** 2 + (b.y - ny) ** 2)).slice(0, L.t);
   if (!c.length) { // kein Ziel: die Spulen an den Flügelspitzen knistern
     for (const s of [-1, 1]) if (R() < .6) bolts.push(mkBolt(P.x + s * 30, P.y + 2, P.x + s * rr(20, 46), P.y - rr(30, 70), .55));
@@ -1135,16 +1431,25 @@ function drawWeapons() {
   g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
 }
 /* ===== LOGIK ===== */
-function spawn(ty,x,o={}){const d=EN[ty];en.push({ty,d,x,x0:x,y:d.g?-100:-d.r-20,hp:d.hp*DIF[dif].hp|0,mhp:d.hp*DIF[dif].hp|0,t:0,fc:rr(.6,1.4),ph:rr(0,6),hit:0,rot:0,f1:1,f2:2,f3:0,sp:0,dir:x<240?1:-1,ta:Math.PI/2,...o});if(d.boss)warn=2.5}
+function spawn(ty,x,o={}){const d=EN[ty],e={ty,d,x,x0:x,y:d.g?-100:-d.r-20,hp:d.hp*DIF[dif].hp|0,mhp:d.hp*DIF[dif].hp|0,t:0,fc:rr(.6,1.4),ph:rr(0,6),hit:0,rot:0,f1:1,f2:2,f3:0,sp:0,dir:x<240?1:-1,ta:Math.PI/2,...o};en.push(e);if(d.parts)bossParts(e);if(d.boss){warn=2.5;if(typeof needArt==='function')[d.s,...d.parts.map(p=>p.s)].forEach(k=>needArt(k))}}
+/* Waffenzonen eines Bosses als eigene Ziele anlegen (Position relativ zum Boss, aus den Montagepunkten des Modells) */
+function bossParts(e){const d=e.d,A=ARTS[d.s],M=Plane3D.MODELS[A.id],yaw=A.yaw||0,c=Math.cos(yaw),sn=Math.sin(yaw);
+ const off=([mx,my])=>[(mx*c-my*sn)*A.s,-(mx*sn+my*c)*A.s];
+ e.parts=[];e.wrecks=[];e.left=d.parts.length;e.armored=true;e.x=240;e.y=-d.hy-30;e.engLeft=d.parts.filter(p=>p.eng).length;e.p2=0;
+ [e.cox,e.coy]=off(M.mounts[d.core.m]);e.smk=(d.smoke||[]).map(i=>off(M.mounts[i]));
+ for(const p of d.parts){const[ox,oy]=off(M.mounts[p.m]),hp=Math.round(p.hp*DIF[dif].hp);
+  const q={ty:'part',d:{part:1,g:1,ai:'part',bd:d.bd,ram:0,...p},par:e,ox,oy,x:e.x+ox,y:e.y+oy,hp,mhp:hp,t:0,fc:rr(1,2.2),ph:0,hit:0,rot:0,ta:Math.PI/2,f1:1,f2:2,f3:0,sp:0,dir:1};
+  e.parts.push(q);en.push(q)}}
 function boom(x,y,n=1){for(let i=0;i<4+n*5;i++){const a=rr(0,TAU),v=rr(20,120)*n**.5;fx.push({x:x+rr(-8,8)*n,y:y+rr(-8,8)*n,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rr(.4,.9),m:.9,r:rr(14,26)*n**.6,k:0})}
  for(let i=0;i<3+n*2;i++)fx.push({x,y,vx:rr(-40,40),vy:rr(-40,40),life:rr(.8,1.4),m:1.4,r:rr(14,24)*n**.5,k:1});
  for(let i=0;i<6+n*3;i++){const a=rr(0,TAU),v=rr(120,300);fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rr(.2,.5),m:.5,r:2,k:2})}
  shk=Math.max(shk,n*3);noise(.25+n*.1,.08+n*.03);tone(120,.2,'sawtooth',.05,40)}
 function drop(x,y,k,v){pk.push({x,y,k:k=='P'||k=='W'?'C':k,v,vx:rr(-30,30),vy:70,t:0})}
-function hurt(e,d){if(e.dead||e.y<-10)return;e.hp-=d*(e.mk>0?2:1);e.hit=.06;tone(300,.04,'square',.015);if(e.hp<=0)kill(e)}
+function hurt(e,d){if(e.dead||e.y<-10)return;if(e.armored){e.hit=.03;return}e.hp-=d*(e.mk>0?2:1);e.hit=.06;tone(300,.04,'square',.015);if(e.hp<=0)kill(e)}
 function kill(e){e.dead=1;P.score+=e.d.sc;{const gd=Math.max(1,Math.round(e.d.sc/10*DIF[dif].cr*(1+.01*up('loot'))));if(e.d.boss)SAVE.gold+=gd;else drop(e.x,e.y,'G',gd);const kr=e.d.kr;if(kr&&R()<kr[0]){const n=Math.ceil(kr[1]*[1,1.25,1.5][dif]);SAVE.crystals+=n;tx.push({x:e.x,y:e.y-20,s:'◆ +'+n,life:2})}}boom(e.x,e.y,e.d.boss?2:e.d.r/22);
+ if(e.d.part){const b=e.par;b.wrecks.push({ox:e.ox,oy:e.oy,r:e.d.r});if(e.d.eng)b.engLeft--;if(--b.left<=0){b.armored=false;flash=Math.max(flash,.35);shk=10;tone(140,.5,'sawtooth',.06,60);tx.push({x:b.x+b.cox,y:b.y+b.coy-30,s:'KERN FREIGELEGT',c:'#ffd34d',life:2.2})}return}
  if(e.drop)drop(e.x,e.y,e.drop);else if(R()<.06)drop(e.x,e.y,'M');
- if(e.d.boss){eb=[];for(let i=1;i<=14;i++)ev.push({t:i*.2,f:()=>boom(e.x+rr(-90,90),e.y+rr(-50,50),1.6)});ev.push({t:3.4,f:()=>{flash=1;boom(e.x,e.y,4)}});
+ if(e.d.boss){eb=[];for(const p of e.parts||[])p.dead=1;for(let i=1;i<=16;i++)ev.push({t:i*.2,f:()=>boom(e.x+rr(-e.d.hx,e.d.hx),e.y+rr(-e.d.hy,e.d.hy),1.6)});ev.push({t:3.4,f:()=>{flash=1;boom(e.x,e.y,4)}});
   ev.push({t:5,f:()=>{bonus=P.bombs*1000+Math.round(P.hp/P.hpm*3000);P.score+=bonus;fc=(SAVE.prog[lvl]|0)==0;SAVE.prog[lvl]=Math.max(SAVE.prog[lvl]|0,dif+1);saveHi();st='clear'}})}}
 function hitP(dm=10){if(P.inv>0||P.dead>0||st!='play')return;
  dm*=100/(100+up('armor')+(P.pl.ar||0));P.sht=0;P.inv=.3;const a=Math.min(P.sh,dm);P.sh-=a;dm-=a;
@@ -1164,7 +1469,7 @@ function bomb(){if(st!='play'||!P||P.dead>0||P.bcd>0||P.bombs<=0)return;const u=
  else if(t=='repair'){P.hp=Math.min(P.hpm,P.hp+P.hpm*.4*m);P.sh=P.shm;eb=[];tx.push({x:P.x,y:P.y-30,s:'Reparatur',c:'#4be08a',life:1.2})}
  else if(t=='cruise'){const g1=en.filter(e=>!e.dead&&e.y>0).sort((a,b)=>b.hp-a.hp)[0];if(g1){hurt(g1,(g1.d.boss?50:120)*m);boom(g1.x,g1.y,2);all(e=>{if(e!==g1&&(e.x-g1.x)**2+(e.y-g1.y)**2<22500)hurt(e,40*m)})}}
  else ua={t,tm:DUR[t]*m,m,w:80,k:0}}
-function eFire(e,f){const a=f.at=='ta'?e.ta:ang(e);for(let i=0;i<f.n;i++)eShot(e.x,e.y+(f.oy||0),a+(i-(f.n-1)/2)*f.sp,f.v)}
+function eFire(e,f){if(f.ring){for(let i=0;i<f.ring;i++)eShot(e.x,e.y,i/f.ring*TAU+e.t,f.v,f.k|0);return}const a=f.at=='ta'?e.ta:ang(e);for(let i=0;i<f.n;i++)eShot(e.x,e.y+(f.oy||0),a+(i-(f.n-1)/2)*f.sp,f.v,f.k|0)}
 function upE(e,dt){e.t+=dt;e.hit-=dt;if(e.stun>0){e.stun-=dt;return}e.mk-=dt;if(e.burn>0&&!e.dead){e.burn-=dt;e.hp-=6*dt;if(e.hp<=0)kill(e)}const d=e.d,px=e.x,py=e.y;ED=d.bd||10;
  switch(d.ai){
  case'sine':e.y+=d.vy*dt;e.x=e.x0+Math.sin(e.t*(d.f||2.2)+e.ph)*(e.amp||70);break;
@@ -1173,11 +1478,19 @@ function upE(e,dt){e.t+=dt;e.hit-=dt;if(e.stun>0){e.stun-=dt;return}e.mk-=dt;if(
  case'line':e.y+=(e.y<130?d.vy:22)*dt;e.x=e.x0+Math.sin(e.t*.8)*40;break;
  case'boat':e.y+=(70+10)*dt;e.ta=ang(e);break;
  case'ground':e.y+=(d.gv||70)*dt;e.ta=ang(e);break;
- case'boss':if(e.y<150)e.y+=d.vy*dt;else{e.x=240+Math.sin(e.t*.55)*140;e.y=150+Math.sin(e.t*.9)*14;const f=e.hp/e.mhp;
-  if((e.f1-=dt)<=0){e.f1=(f>.66?1.2:.9)*(d.m||1);const a=ang(e);for(let i=-2;i<=2;i++)eShot(e.x,e.y+50,a+i*.16,240)}
-  if(f<.66&&(e.f2-=dt)<=0){e.f2=2.4*(d.m||1);for(let i=0;i<16;i++)eShot(e.x,e.y+30,i/16*TAU+e.t,170,1)}
-  if(f<.33&&(e.f3-=dt)<=0){e.f3=.1;e.sp+=.5;eShot(e.x,e.y+20,e.sp,200)}}
-  if(e.hp<e.mhp*.5&&R()<dt*8)fx.push({x:e.x+rr(-70,70),y:e.y+rr(-30,40),vx:0,vy:60,life:1,m:1,r:16,k:1});break}
+ case'boss':{// weiche Bewegung ohne Sprünge: Ziel gleitet, Boss folgt gedämpft
+  e.p2+=dt;const T=e.p2;let tx=240,ty=195;
+  if(d.move==='cruise'){tx=240+95*Math.sin(T*.22);ty=222+8*Math.sin(T*.5)}
+  else if(d.move==='rail'){ty=210+28*Math.sin(T*.3);e.tb=Math.max((e.tb||0)+70*dt,e.y+d.hy+34)}
+  else{const q=.35+.16*e.engLeft;tx=240+70*Math.sin(T*.18*q);ty=185+12*Math.sin(T*.7)}
+  e.x+=(tx-e.x)*Math.min(1,dt*.9);e.y+=(ty-e.y)*Math.min(1,dt*.75);
+  for(const p of e.parts)if(!p.dead){p.x=e.x+p.ox;p.y=e.y+p.oy}
+  if(!e.armored&&e.y>60){const f=e.hp/e.mhp,cx=e.x+e.cox,cy=e.y+e.coy,a=Math.atan2(P.y-cy,P.x-cx);
+   if((e.f1-=dt)<=0){e.f1=(f>.5?1.1:.8)*(d.m||1);for(let i=-2;i<=2;i++)eShot(cx,cy,a+i*.16,240)}
+   if((e.f2-=dt)<=0){e.f2=2.6*(d.m||1);for(let i=0;i<16;i++)eShot(cx,cy,i/16*TAU+T,170,1)}
+   if(f<.5&&(e.f3-=dt)<=0){e.f3=.1;e.sp+=.5;eShot(cx,cy,e.sp,200)}}
+  if(!e.armored&&e.hp<e.mhp*.5&&R()<dt*8)fx.push({x:e.x+rr(-d.hx,d.hx),y:e.y+rr(-d.hy,d.hy)*.7,vx:0,vy:60,life:1,m:1,r:16,k:1});break}
+ case'part':e.ta=ang(e);break}
  if(d.fire&&e.y>20&&e.y<H-120&&(e.fc-=dt)<=0){e.fc=d.rate*DIF[dif].fr;eFire(e,d.fire)}
  if(d.rot!==0&&dt>0)e.rot+=((Math.atan2(e.y-py,e.x-px)-Math.PI/2)-e.rot)*Math.min(1,dt*10);
  if(d.hp>8&&e.hp<e.mhp*.5&&R()<dt*10)fx.push({x:e.x,y:e.y,vx:0,vy:40,life:.9,m:.9,r:12,k:1});
@@ -1193,15 +1506,19 @@ function sim(dt){
   P.tx=cl2(P.tx,26,W-26);P.ty=cl2(P.ty,50,H-40);const ox=P.x,k=Math.min(1,dt*16);P.x+=(P.tx-P.x)*k;P.y+=(P.ty-P.y)*k;
   P.tilt+=(cl2((P.x-ox)/Math.max(dt,.001)/450,-1,1)-P.tilt)*Math.min(1,dt*10);P.inv-=dt;P.sht+=dt;if(P.sh<P.shm&&P.sht>=Math.max(1.5,3-.02*up('srech')))P.sh=Math.min(P.shm,P.sh+(6+.15*up('srech'))*dt);P.cd-=dt;P.bcd-=dt;
   if(P.cd<=0&&st=='play'){P.cd=WP[P.w].rate/((1+Math.min(1,.01*up('rate')))*od());fireW(P);if(WP[P.w].kind==='pattern'||WP[P.w].kind==='blade')tone(520,.04,'triangle',.012,260)}if(st=='play')weaponTick(dt)}else beam=null;
- upDr(dt);for(const b of pb){if(b.k==2){let t=null,m=1e9;for(const e of en)if(!e.dead&&e.y>0&&e.y<b.y){const q=(e.x-b.x)**2+(e.y-b.y)**2;if(q<m){m=q;t=e}}
+ upDr(dt);for(const b of pb){if(b.k==2){let t=null,m=1e9;for(const e of en)if(!e.dead&&!e.armored&&e.y>0&&e.y<b.y){const q=(e.x-b.x)**2+(e.y-b.y)**2;if(q<m){m=q;t=e}}
    let a=Math.atan2(b.vy,b.vx);if(t){let da=Math.atan2(t.y-b.y,t.x-b.x)-a;da=Math.atan2(Math.sin(da),Math.cos(da));a+=cl2(da,-6*dt,6*dt)}const v=Math.min(650,Math.hypot(b.vx,b.vy)+500*dt);b.vx=Math.cos(a)*v;b.vy=Math.sin(a)*v;
    if(R()<dt*40)fx.push({x:b.x,y:b.y+8,vx:0,vy:30,life:.4,m:.4,r:6,k:1})}
   b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.y<-40||b.y>H+40||b.x<-40||b.x>W+40)b.dead=1}
  for(const b of eb){b.x+=b.vx*dt*sl;b.y+=b.vy*dt*sl;if(b.y<-40||b.y>H+40||b.x<-40||b.x>W+40)b.dead=1;
   if(!b.dead&&P.dead<=0&&(b.x-P.x)**2+(b.y-P.y)**2<(5+(b.k?6:4))**2){b.dead=1;hitP(b.d)}}
  for(const e of en){upE(e,dt*sl);if(e.dead)continue;
-  for(const b of pb){const br=e.d.r+(b.r||6);if(!b.dead&&Math.abs(b.x-e.x)<br&&Math.abs(b.y-e.y)<br&&(b.x-e.x)**2+(b.y-e.y)**2<br*br){if(b.k==5){if(b.hit.includes(e))continue;b.hit.push(e);if(--b.p<0)b.dead=1}else if(b.k!=3)b.dead=1;hurt(e,b.d);if(b.k==4)chain(e,b.d);if(b.k==2&&b.bl){boom(b.x,b.y,.55);for(const o of en)if(o!==e&&!o.dead&&(o.x-b.x)**2+(o.y-b.y)**2<b.bl*b.bl)hurt(o,b.d*.5)}if(b.c&&R()<.5)tx.push({x:b.x,y:b.y-10,s:'CRIT!',c:'#ffd34d',life:.6});fx.push({x:b.x,y:b.y,vx:rr(-60,60),vy:rr(-60,0),life:.25,m:.25,r:2,k:2})}}
+  if(!e.d.boss)for(const b of pb){const br=e.d.r+(b.r||6);if(!b.dead&&Math.abs(b.x-e.x)<br&&Math.abs(b.y-e.y)<br&&(b.x-e.x)**2+(b.y-e.y)**2<br*br){if(b.k==5){if(b.hit.includes(e))continue;b.hit.push(e);if(--b.p<0)b.dead=1}else if(b.k!=3)b.dead=1;hurt(e,b.d);if(b.k==4)chain(e,b.d);if(b.k==2&&b.bl){boom(b.x,b.y,.55);for(const o of en)if(o!==e&&!o.dead&&(o.x-b.x)**2+(o.y-b.y)**2<b.bl*b.bl)hurt(o,b.d*.5)}if(b.c&&R()<.5)tx.push({x:b.x,y:b.y-10,s:'CRIT!',c:'#ffd34d',life:.6});fx.push({x:b.x,y:b.y,vx:rr(-60,60),vy:rr(-60,0),life:.25,m:.25,r:2,k:2})}}
   if(!e.dead&&!e.d.g&&P.dead<=0&&e.y>0&&(e.x-P.x)**2+(e.y-P.y)**2<(e.d.r*.8+7)**2){if(!e.d.boss)hurt(e,3);hitP(Math.round((e.d.ram||12)*(LEVELS[lvl].dm||1)*DIF[dif].dm))}}
+ for(const e of en)if(e.d.boss&&!e.dead)for(const b of pb){if(b.dead)continue;const qx=Math.abs(b.x-e.x)/e.d.hx,qy=Math.abs(b.y-e.y)/e.d.hy;if(qx**e.d.hull+qy**e.d.hull>1)continue;
+  if(b.k==5){if(b.hit.includes(e))continue;b.hit.push(e);if(--b.p<0)b.dead=1}else b.dead=1;
+  if(e.armored){fx.push({x:b.x,y:b.y,vx:rr(-90,90),vy:rr(-90,0),life:.18,m:.18,r:2,k:2});continue}
+  hurt(e,b.d);if(b.k==2&&b.bl)boom(b.x,b.y,.55);fx.push({x:b.x,y:b.y,vx:rr(-60,60),vy:rr(-60,0),life:.25,m:.25,r:2,k:2})}
  for(const p of pk){p.t+=dt;if(p.k=='G'&&P.dead<=0){const dx=P.x-p.x,dy=P.y-p.y;if(dx*dx+dy*dy<12100){p.x+=dx*5*dt;p.y+=dy*5*dt}}p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.x<20||p.x>W-20)p.vx*=-1;if(p.y>H+30)p.dead=1;
   if(!p.dead&&P.dead<=0&&(p.x-P.x)**2+(p.y-P.y)**2<32**2){p.dead=1;tone(660,.12,'triangle',.05,1320);let m;
    if(p.k=='G'){SAVE.gold+=p.v}else if(p.k=='C'){SAVE.gold+=50;m='+50 Gold'}else if(p.k=='B'){P.bombs=Math.min(5,P.bombs+1);m='BOMBE +1'}else{P.score+=1000;m='+1000'}
@@ -1216,16 +1533,48 @@ function bg(dt){seaY+=70*dt;foamY+=100*dt;
  isl=isl.filter(o=>o.y<H+220);cs=cs.filter(o=>o.y<H+140);cl=cl.filter(o=>o.y<H+140)}
 for(let i=0;i<500;i++)bg(.03);
 /* ===== RENDER ===== */
+/* Bild in logischer Größe zeichnen (3D-Bilder haben k Gerätepixel je logischem Pixel) */
+function dimg(s,x,y,al=1){const k=s.k||1,w=s.width/k,h=s.height/k;g.globalAlpha=al;g.drawImage(s,x-w/2,y-h/2,w,h);g.globalAlpha=1}
+/* Kielwasser: Bugwellen und aufgewühltes Heck (Bug zeigt nach oben) */
+function wake(x,y,hw,hl,k=1){g.save();g.strokeStyle='rgba(255,255,255,.32)';g.lineWidth=1.6*k;
+ for(const s of[-1,1]){g.beginPath();g.moveTo(x+s*hw*.25,y-hl*.95);g.quadraticCurveTo(x+s*hw*1.5,y-hl*.2,x+s*hw*2.4,y+hl*1.1);g.stroke()}
+ g.fillStyle='rgba(255,255,255,.2)';for(let i=0;i<5;i++){const yy=y+hl*(.92+i*.12)+(seaY*.5%10);g.beginPath();g.ellipse(x+Math.sin(i*1.7+seaY*.03)*hw*.25,yy,hw*(.6+i*.2),2+i*k,0,0,TAU);g.fill()}g.restore()}
+function drawGround(e){const d=e.d,s=S[d.s],k3=!!s.k;if(d.ship&&k3)wake(e.x,e.y,s.width/s.k/2,s.height/s.k/2);
+ g.save();g.translate(e.x,e.y);if(k3)dimg(s,0,0);else g.drawImage(s,-s.width/2,-s.height/2);
+ const ts=S[d.ts];for(const[a1,b1]of d.tu){if(ts&&ts.k)rot(ts,a1,b1,e.ta+Math.PI/2);else{g.fillStyle='#33414b';g.beginPath();g.arc(a1,b1,8,0,TAU);g.fill();g.strokeStyle='#222';g.lineWidth=4;g.beginPath();g.moveTo(a1,b1);g.lineTo(a1+Math.cos(e.ta)*20,b1+Math.sin(e.ta)*20);g.stroke()}}
+ if(e.hit>0){g.globalCompositeOperation='lighter';if(k3)dimg(s,0,0,.6);else{g.globalAlpha=.6;g.drawImage(s,-s.width/2,-s.height/2)}}g.restore();g.globalCompositeOperation='source-over';g.globalAlpha=1}
+/* Damm mit Gleis für den Panzerzug, scrollt mit dem Meer */
+const TRACK=spr(80,64,x=>{x.fillStyle='#4b4a46';x.fillRect(0,0,80,64);x.fillStyle='#6f6a5e';x.fillRect(8,0,64,64);for(let i=0;i<260;i++){x.fillStyle=`rgba(${R()<.5?30:200},${R()<.5?28:190},${R()<.5?25:170},.25)`;x.fillRect(8+R()*64,R()*64,2,2)}
+ for(let y=0;y<64;y+=16){x.fillStyle='#5a3f28';x.fillRect(18,y+3,44,7);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(18,y+9,44,2)}for(const r of[29,49]){x.fillStyle='#8c939c';x.fillRect(r,0,3,64);x.fillStyle='#d7dde3';x.fillRect(r,0,1,64)}
+ x.fillStyle='rgba(0,0,0,.3)';x.fillRect(0,0,8,64);x.fillRect(72,0,8,64)});
+function drawTrack(e){const x=e.x-40,tb=Math.min(H+64,e.tb||0);g.save();g.beginPath();g.rect(x-6,-10,92,tb+10);g.clip();g.fillStyle='rgba(255,255,255,.18)';g.fillRect(x-6,-10,92,tb+10);
+ for(let y=-64+(seaY%64);y<tb;y+=64)g.drawImage(TRACK,x,y);g.restore();if(tb<H){g.fillStyle='#a51f28';g.fillRect(e.x-16,tb-8,32,8);g.fillStyle='#fff';g.fillRect(e.x-12,tb-6,8,4);g.fillRect(e.x+4,tb-6,8,4)}}
+function drawBoss(e){const d=e.d,s=S[d.s],t=lt;
+ if(d.move==='rail')drawTrack(e);if(d.move==='cruise')wake(e.x,e.y,d.hx,d.hy,2);
+ if(s&&s.k){if(d.air)dimg(S[d.s+'s'],e.x+26,e.y+40,.28);dimg(s,e.x,e.y);if(e.hit>0&&!e.armored){g.globalCompositeOperation='lighter';dimg(s,e.x,e.y,.45);g.globalCompositeOperation='source-over'}}
+ else{g.fillStyle='#3b414a';g.beginPath();g.ellipse(e.x,e.y,d.hx,d.hy,0,0,TAU);g.fill()}
+ for(const w of e.wrecks){const x=e.x+w.ox,y=e.y+w.oy;g.fillStyle='rgba(22,16,12,.8)';g.beginPath();g.ellipse(x,y,w.r*.95,w.r*.8,0,0,TAU);g.fill();g.globalCompositeOperation='lighter';g.globalAlpha=.35+.3*R();g.drawImage(LT3.f,x-w.r*.6,y-w.r*.6,w.r*1.2,w.r*1.2);g.globalAlpha=1;g.globalCompositeOperation='source-over';if(R()<.12)fx.push({x:x+rr(-4,4),y,vx:rr(-10,10),vy:d.air?60:40,life:1,m:1,r:9,k:1})}
+ for(const p of e.parts)if(!p.dead){const ps=S[p.d.s],a=p.d.rot===0?0:p.ta+Math.PI/2;
+  if(ps&&ps.k){rot(ps,p.x,p.y,a);if(p.hit>0){g.globalCompositeOperation='lighter';rot(ps,p.x,p.y,a,.6);g.globalCompositeOperation='source-over'}}
+  else{g.fillStyle='#555d68';g.beginPath();g.arc(p.x,p.y,p.d.r,0,TAU);g.fill()}
+  if(p.d.prop)prop3(p.x,p.y+20,11,15,3,p.ox<0?-1:1,t);
+  if(p.d.glow){g.globalCompositeOperation='lighter';const r=10+5*Math.sin(t*9+p.ox)+3*R();g.globalAlpha=.8;g.drawImage(LT3.c,p.x-r,p.y-r,2*r,2*r);g.globalAlpha=1;g.globalCompositeOperation='source-over'}}
+ const cx=e.x+e.cox,cy=e.y+e.coy;g.globalCompositeOperation='lighter';
+ if(e.armored){g.globalAlpha=.22+.08*Math.sin(t*3);g.strokeStyle='#7fe8ff';g.lineWidth=2;g.beginPath();g.arc(cx,cy,20,0,TAU);g.stroke()}
+ else{const r=22+6*Math.sin(t*6);g.globalAlpha=.75;g.drawImage(LT3.r,cx-r,cy-r,2*r,2*r)}
+ g.globalAlpha=1;g.globalCompositeOperation='source-over';
+ for(const[ox,oy]of e.smk||[])if(R()<.5)fx.push({x:e.x+ox+rr(-3,3),y:e.y+oy,vx:rr(-12,12),vy:rr(30,60),life:rr(1,1.6),m:1.6,r:rr(7,11),k:1})}
 function T(s,x,y,sz=20,col='#fff',al='left'){g.font=`800 ${sz}px system-ui,sans-serif`;g.textAlign=al;g.lineWidth=4;g.lineJoin='round';g.strokeStyle='rgba(0,20,40,.85)';g.strokeText(s,x,y);g.fillStyle=col;g.fillText(s,x,y)}
 function tile(t,off){const y=off%512;g.drawImage(t,0,y-512);g.drawImage(t,0,y);g.drawImage(t,0,y+512)}
-const rot=(s,x,y,a,al=1,sc=1)=>{g.save();g.translate(x,y);g.rotate(a);g.scale(sc,sc);g.globalAlpha=al;g.drawImage(s,-s.width/2,-s.height/2);g.restore()};
+const rot=(s,x,y,a,al=1,sc=1)=>{const q=sc/(s.k||1);g.save();g.translate(x,y);g.rotate(a);g.scale(q,q);g.globalAlpha=al;g.drawImage(s,-s.width/2,-s.height/2);g.restore()};
 function render(){g.setTransform(DPR,0,0,DPR,0,0);g.imageSmoothingQuality='high';g.save();g.clearRect(0,0,W,H);if(shk>0)g.translate(rr(-shk,shk)/2,rr(-shk,shk)/2);
  tile(S.sea,seaY);tile(S.foam,foamY);isl.forEach(o=>g.drawImage(o.s,o.x-o.s.width/2,o.y-o.s.height/2));
  g.globalAlpha=.16;cs.forEach(o=>g.drawImage(S.cs[o.i],o.x,o.y));g.globalAlpha=1;const LV=LEVELS[lvl];if(LV.tint){g.fillStyle=LV.tint;g.fillRect(0,0,W,H)}
  if(P&&st!='title'){
-  for(const e of en)if(e.d.g){const s=S[e.d.s],hw=s.width/2,hh=s.height/2;g.save();g.translate(e.x,e.y);g.drawImage(s,-hw,-hh);for(const[a1,b1]of e.d.tu){g.fillStyle='#33414b';g.beginPath();g.arc(a1,b1,8,0,TAU);g.fill();g.strokeStyle='#222';g.lineWidth=4;g.beginPath();g.moveTo(a1,b1);g.lineTo(a1+Math.cos(e.ta)*20,b1+Math.sin(e.ta)*20);g.stroke()}if(e.hit>0){g.globalCompositeOperation='lighter';g.globalAlpha=.6;g.drawImage(s,-hw,-hh)}g.restore()}
+  for(const e of en)if(e.d.g&&!e.d.part){if(e.d.boss){if(!e.d.air)drawBoss(e)}else drawGround(e)}
   const fl=(o,x,y,a)=>{const s=S[o.d.s];if(o.drop){g.globalAlpha=.5+.3*Math.sin(o.t*8);g.fillStyle='#ff4040';g.beginPath();g.arc(x,y,o.d.r+8,0,TAU);g.fill();g.globalAlpha=1}
    rot(S[o.d.s+'s'],x+16,y+26,a,.25);rot(s,x,y,a);if(o.hit>0){g.globalCompositeOperation='lighter';rot(s,x,y,a,.7);g.globalCompositeOperation='source-over'}};
+  for(const e of en)if(e.d.boss&&e.d.air)drawBoss(e);
   for(const e of en)if(!e.d.g)fl(e,e.x,e.y,e.rot);
   for(const p of pk){const c={P:'#ff4b4b',W:'#4aa8ff',C:'#ffd34d',G:'#ffd34d',B:'#ffb020',M:'#ffd34d'}[p.k],s=1+.08*Math.sin(p.t*8);g.save();g.translate(p.x,p.y);g.scale(p.k=='M'?Math.abs(Math.cos(p.t*4)):s,s);g.fillStyle=c;g.beginPath();g.arc(0,0,p.k=='G'?8:15,0,TAU);g.fill();g.strokeStyle='#fff';g.lineWidth=3;g.stroke();g.restore();if(p.k!='M'&&p.k!='G')T(p.k=='C'?'$':p.k,p.x,p.y+6,17,'#fff','center')}
   if(P.dead<=0&&!(P.inv>0&&(P.inv*12|0)%2)&&st!='over'){const f3=F3[P.pl.s];if(f3&&f3.size)drawPlayer3(f3,P.tilt*40,P.x,P.y,lt);else{const s=S[P.pl.s],sx=1-.14*Math.abs(P.tilt);g.save();g.translate(P.x+16,P.y+26);g.globalAlpha=.25;g.scale(sx,1);g.drawImage(S[P.pl.s+'s'],-38,-38);g.restore();g.save();g.translate(P.x,P.y);g.scale(sx,1);g.drawImage(s,-38,-38);g.restore();}
@@ -1252,7 +1601,7 @@ function hud(){if(st=='talk'){talkR();return}if(st=='shop'){shopR();return}if(st
  T(WP[P.w].n+' '+'■'.repeat(1+up('main'))+'□'.repeat(5-up('main')),W-14,56,15,'#ffd34d','right');
  g.fillStyle='rgba(0,0,0,.5)';g.fillRect(14,H-62,170,14);g.fillStyle=P.hp/P.hpm>.35?'#4be08a':'#ff5a4a';g.fillRect(14,H-62,170*P.hp/P.hpm,14);g.fillStyle='rgba(0,0,0,.5)';g.fillRect(14,H-46,170,9);g.fillStyle='#38c6ff';g.fillRect(14,H-46,170*P.sh/P.shm,9);T('HP '+Math.ceil(P.hp)+'/'+P.hpm,18,H-51,12);T(curU()?curU().n:'keine Ultima',216,H-18,12,'#ffd34d');
  for(let i=0;i<P.bombs;i++){g.fillStyle='#ffb020';g.beginPath();g.arc(150+i*24,H-24,9,0,TAU);g.fill();g.strokeStyle='#fff';g.lineWidth=2;g.stroke()}
- if(boss===null)boss=false;const b=en.find(e=>e.d.boss);if(b){g.fillStyle='rgba(0,0,0,.5)';g.fillRect(60,70,360,10);g.fillStyle='#ff4a3a';g.fillRect(60,70,360*Math.max(0,b.hp/b.mhp),10);T(b.d.name,240,62,14,'#fff','center')}
+ if(boss===null)boss=false;const b=en.find(e=>e.d.boss);if(b){const ps=b.parts||[],ph=ps.reduce((a,p)=>a+(p.dead?0:Math.max(0,p.hp)),0),pm=ps.reduce((a,p)=>a+p.mhp,0),f=Math.max(0,(ph+b.hp)/(pm+b.mhp));g.fillStyle='rgba(0,0,0,.5)';g.fillRect(60,70,360,10);g.fillStyle=b.armored?'#ff8a3a':'#ff4a3a';g.fillRect(60,70,360*f,10);T(b.d.name,240,62,14,'#fff','center');T(b.armored?'Waffen '+ps.filter(p=>!p.dead).length+'/'+ps.length:'Kern freigelegt',240,96,12,b.armored?'#ffc48a':'#ffd34d','center')}
  if(banner>0){g.globalAlpha=Math.min(1,banner);T('STAGE '+(lvl+1),240,300,46,'#ffd34d','center');T(LEVELS[lvl].name+' · '+DNAME[dif],240,340,24,'#fff','center');g.globalAlpha=1}
  if(warn>0&&(warn*4|0)%2){T('WARNUNG',240,300,50,'#ff4a3a','center');T('Endgegner nähert sich',240,336,20,'#fff','center')}
  if(st=='pause'){g.fillStyle='rgba(0,0,0,.55)';g.fillRect(0,0,W,H);T('PAUSE',240,390,48,'#fff','center');T('Tippen oder P zum Fortsetzen',240,430,18,'#bfe3ff','center')}

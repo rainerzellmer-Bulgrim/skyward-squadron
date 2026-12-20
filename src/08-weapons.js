@@ -35,7 +35,7 @@ function beamTick(dt, L, rm) {
   if (!beam) beam = { t: null, f: 0, tick: 0, lanes: [] };
   beam.lanes = lanes.map(([dx, k, w]) => { // jeder Strahl endet am nächsten Gegner darüber
     const x = P.x + dx; let t = null, ty = -1e9;
-    for (const e of en) if (!e.dead && e.y < y0 && e.y > -40 && e.y > ty && Math.abs(e.x - x) < e.d.r * .8 + w / 2) { ty = e.y; t = e; }
+    for (const e of en) if (!e.dead && !e.armored && e.y < y0 && e.y > -40 && e.y > ty && Math.abs(e.x - x) < e.d.r * .8 + w / 2) { ty = e.y; t = e; }
     return { x, w, k, t, y1: t ? t.y + t.d.r * .4 : -20 };
   });
   const main = beam.lanes[0];
@@ -62,7 +62,7 @@ function mkBolt(x0, y0, x1, y1, w = 1) {
 }
 function zap(L) {
   const nx = P.x, ny = P.y - 32, R0 = chainRange();
-  const c = en.filter(e => !e.dead && e.y > -20 && e.y < P.y + 10 && (e.x - nx) ** 2 + (e.y - ny) ** 2 < R0 * R0)
+  const c = en.filter(e => !e.dead && !e.armored && e.y > -20 && e.y < P.y + 10 && (e.x - nx) ** 2 + (e.y - ny) ** 2 < R0 * R0)
     .sort((a, b) => ((a.x - nx) ** 2 + (a.y - ny) ** 2) - ((b.x - nx) ** 2 + (b.y - ny) ** 2)).slice(0, L.t);
   if (!c.length) { // kein Ziel: die Spulen an den Flügelspitzen knistern
     for (const s of [-1, 1]) if (R() < .6) bolts.push(mkBolt(P.x + s * 30, P.y + 2, P.x + s * rr(20, 46), P.y - rr(30, 70), .55));

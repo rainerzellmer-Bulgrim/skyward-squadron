@@ -29,15 +29,27 @@ const EN={
  raider:{bd:9,ram:12,hp:3,sc:250,s:'raider',r:23,vy:130,ai:'strafe',rate:1.7,fire:{n:1,sp:0,v:230,oy:10}},
  diver:{bd:0,ram:14,hp:1,sc:150,s:'diver',r:17,vy:90,ai:'dive'},
  bomber:{bd:11,ram:30,hp:18,sc:900,s:'bomber',r:48,vy:50,ai:'line',rot:0,rate:1.5,fire:{n:3,sp:.28,v:210,oy:30}},
- boat:{bd:12,ram:10,hp:6,sc:400,s:'boat',r:26,vy:0,ai:'boat',g:1,rot:0,tu:[[0,6]],rate:2.2,fire:{n:1,sp:0,v:200,oy:6,at:'ta'}},
+ boat:{bd:12,ram:10,hp:6,sc:400,s:'boat',r:26,vy:0,ai:'boat',g:1,rot:0,tu:[[0,6]],ts:'tur_aa',ship:1,rate:2.2,fire:{n:1,sp:0,v:200,oy:6,at:'ta'}},
  ace:{bd:7,ram:12,hp:4,sc:300,s:'ace',r:17,vy:200,ai:'sine',f:4,rate:1.4,fire:{n:3,sp:.12,v:260,oy:8}},
  gunship:{bd:12,ram:40,hp:40,sc:2500,s:'gunship',r:44,vy:45,ai:'line',rot:0,rate:1.1,fire:{n:5,sp:.2,v:200,oy:36},kr:[.5,2]},
- bunker:{bd:10,ram:10,hp:12,sc:700,s:'bunker',r:30,ai:'ground',g:1,rot:0,tu:[[0,0]],rate:2,fire:{n:5,sp:.22,v:170,oy:0,at:'ta'}},
- flak:{bd:8,ram:10,hp:3,sc:200,s:'flak',r:19,ai:'ground',g:1,rot:0,tu:[[0,0]],rate:.9,fire:{n:1,sp:0,v:250,oy:0,at:'ta'}},
- cruiser:{bd:14,ram:20,hp:45,sc:3000,s:'cruiser',r:55,gv:40,ai:'ground',g:1,rot:0,tu:[[0,-48],[0,10],[0,56]],rate:1.3,fire:{n:3,sp:.3,v:190,oy:0,at:'ta'},kr:[.6,3]},
- boss:{bd:14,ram:35,hp:300,sc:10000,s:'boss',r:78,vy:60,ai:'boss',rot:0,boss:1,name:'Eiserner Leviathan',m:1,kr:[1,6]},
- boss2:{bd:16,ram:40,hp:480,sc:15000,s:'boss2',r:78,vy:60,ai:'boss',rot:0,boss:1,name:'Sandschatten',m:.85,kr:[1,9]},
- boss3:{bd:18,ram:45,hp:700,sc:25000,s:'boss3',r:78,vy:60,ai:'boss',rot:0,boss:1,name:'Donnerfalke',m:.7,kr:[1,14]}};
+ bunker:{bd:10,ram:10,hp:12,sc:700,s:'bunker',r:30,ai:'ground',g:1,rot:0,tu:[[0,0]],ts:'tur_mid',rate:2,fire:{n:5,sp:.22,v:170,oy:0,at:'ta'}},
+ flak:{bd:8,ram:10,hp:3,sc:200,s:'flak',r:19,ai:'ground',g:1,rot:0,tu:[[0,0]],ts:'tur_aa',rate:.9,fire:{n:1,sp:0,v:250,oy:0,at:'ta'}},
+ cruiser:{bd:14,ram:20,hp:45,sc:3000,s:'cruiser',r:55,gv:40,ai:'ground',g:1,rot:0,tu:[[0,-48],[0,10],[0,56]],ts:'tur_mid',ship:1,rate:1.3,fire:{n:3,sp:.3,v:190,oy:0,at:'ta'},kr:[.6,3]},
+ /* Bosse: Waffenzonen (parts) zuerst zerstören, dann ist der Kern verwundbar.
+    m = Montagepunkt im Modell (Plane3D.MODELS[...].mounts), s = Bild des Teils, hull = Form der Panzerung (2 Ellipse, 4 kastig) */
+ boss:{bd:14,ram:0,hp:160,sc:12000,s:'battleship',r:26,ai:'boss',g:1,rot:0,boss:1,name:'Eiserner Leviathan',m:1,kr:[1,6],move:'cruise',hx:31,hy:172,hull:4,smoke:[8,9],
+  parts:[{m:0,s:'tur_heavy',hp:70,r:22,sc:900,rate:2.4,fire:{n:3,sp:.18,v:190,k:1}},{m:1,s:'tur_heavy',hp:70,r:22,sc:900,rate:2.7,fire:{n:3,sp:.18,v:190,k:1}},
+   {m:2,s:'tur_aa',hp:26,r:13,sc:300,rate:.9,fire:{n:1,sp:0,v:270}},{m:3,s:'tur_aa',hp:26,r:13,sc:300,rate:1,fire:{n:1,sp:0,v:270}},
+   {m:4,s:'tur_aa',hp:26,r:13,sc:300,rate:.95,fire:{n:1,sp:0,v:270}},{m:5,s:'tur_aa',hp:26,r:13,sc:300,rate:1.05,fire:{n:1,sp:0,v:270}},
+   {m:6,s:'tur_rocket',hp:45,r:15,sc:500,rate:3.2,fire:{ring:12,v:150},rot:0}],core:{m:7}},
+ boss2:{bd:16,ram:0,hp:220,sc:16000,s:'train',r:24,ai:'boss',g:1,rot:0,boss:1,name:'Glutexpress',m:.85,kr:[1,9],move:'rail',hx:17,hy:184,hull:4,smoke:[5],
+  parts:[{m:0,s:'tur_rocket',hp:80,r:18,sc:900,rate:2.6,fire:{n:7,sp:.14,v:200},rot:0},{m:1,s:'tur_cannon',hp:90,r:20,sc:1000,rate:2,fire:{n:3,sp:.12,v:230,k:1}},
+   {m:2,s:'tur_quad',hp:45,r:14,sc:500,rate:.7,fire:{n:2,sp:.1,v:260}},{m:3,s:'tur_quad',hp:45,r:14,sc:500,rate:.75,fire:{n:2,sp:.1,v:260}}],core:{m:4}},
+ boss3:{bd:18,ram:0,hp:300,sc:26000,s:'zeppelin',r:24,ai:'boss',g:1,air:1,rot:0,boss:1,name:'Donnerwal',m:.7,kr:[1,14],move:'float',hx:40,hy:124,hull:2,
+  parts:[{m:0,s:'zp_engine',hp:55,r:16,sc:700,rate:1.6,fire:{n:1,sp:0,v:240},rot:0,prop:1,eng:1},{m:1,s:'zp_engine',hp:55,r:16,sc:700,rate:1.7,fire:{n:1,sp:0,v:240},rot:0,prop:1,eng:1},
+   {m:2,s:'zp_engine',hp:55,r:16,sc:700,rate:1.65,fire:{n:1,sp:0,v:240},rot:0,prop:1,eng:1},{m:3,s:'zp_engine',hp:55,r:16,sc:700,rate:1.75,fire:{n:1,sp:0,v:240},rot:0,prop:1,eng:1},
+   {m:4,s:'tesla',hp:70,r:15,sc:900,rate:2.8,fire:{ring:10,v:160,k:1},rot:0,glow:1},{m:5,s:'tesla',hp:70,r:15,sc:900,rate:3.1,fire:{ring:10,v:160,k:1},rot:0,glow:1},
+   {m:6,s:'zp_hatch',hp:60,r:16,sc:800,rate:3.4,fire:{n:3,sp:.3,v:120,k:1},rot:0}],core:{m:7}}};
 /* Level als Daten. Welle: t=Zeit, ty=Gegner, n=Anzahl, x/dx=Startpunkt/Abstand, dt=Zeitabstand, o=Optionen, drop={Index:'P'|'W'|'B'}, sc=gestreut */
 const L1W=[
  {t:2,ty:'scout',n:5,x:100,dx:70,dt:.45,o:{amp:70},drop:{2:'P'}},
