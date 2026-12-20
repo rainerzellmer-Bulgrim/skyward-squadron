@@ -512,7 +512,7 @@ Object.assign(SPECS, {
 /* ---------- Schiffe, Stellungen, Türme und Bosse ---------- */
 // Materialien: Teile-Kennung → { c, metal, gloss, spec, pat, ... }; Muster siehe matLivery
 const MT = {
-  HULL: 20, STEEL: 21, SUPER: 22, DARK: 23, RED: 24, CANVAS: 25, GLOW: 26, CONCRETE: 27, BAG: 28, COPPER: 29, ARMOR: 30, GLASSW: 31, BRASS: 32, WOOD: 33, FUNNEL: 34, HAZARD: 35, TUBES: 36, FLOOR: 37, WHITE: 38, GUNM: 39,
+  HULL: 20, STEEL: 21, SUPER: 22, DARK: 23, RED: 24, CANVAS: 25, GLOW: 26, CONCRETE: 27, BAG: 28, COPPER: 29, ARMOR: 30, GLASSW: 31, BRASS: 32, WOOD: 33, FUNNEL: 34, HAZARD: 35, TUBES: 36, FLOOR: 37, WHITE: 38, GUNM: 39, FDECK: 40, RAFT: 41, LENS: 42,
 };
 const MATS = {
   [MT.HULL]: { c: '#3d434c', metal: 1, gloss: 40, spec: 0.5, pat: 'hull', deck: '#6b553e' },
@@ -535,6 +535,9 @@ const MATS = {
   [MT.TUBES]: { c: '#3a3f47', metal: 1, gloss: 45, spec: 0.5, pat: 'tubes' },
   [MT.FLOOR]: { c: '#4a4538', metal: 0, gloss: 10, spec: 0.05 },
   [MT.WHITE]: { c: '#dfe3e6', metal: 0, gloss: 60, spec: 0.3 },
+  [MT.FDECK]: { c: '#4a515b', metal: 1, gloss: 40, spec: 0.45, pat: 'fdeck', deck: '#4d463c' },
+  [MT.RAFT]: { c: '#d9772b', metal: 0, gloss: 40, spec: 0.25 },
+  [MT.LENS]: { c: '#e6eef5', metal: 0, gloss: 170, spec: 1.4, emit: 0.3 },
 };
 function matLivery(mdl, part, pa, pb, x, y, z) {
   const mt = mdl.mats[part] || MATS[part] || { c: '#888888' }, a = pb * TAU, sa = Math.sin(a);
@@ -547,12 +550,30 @@ function matLivery(mdl, part, pa, pb, x, y, z) {
       if (sa > 0.5) { // Deck: Holzplanken in Längsrichtung, Stahlrand
         const B = mdl.hullW ? mdl.hullW(y) : 9;
         if (Math.abs(x) > B - 0.28) { metal(C('#4a515b'), 45, 0.5); pl = line(Math.abs(x) - (B - 0.28), LW); }
+        else if (Math.abs(x) > B - 0.42) { metal(C('#8d959e'), 50, 0.5); if (((y + 50) % 0.55) < 0.09) mulC(0.55); pl = 0.5 * line(Math.abs(x) - (B - 0.42), LW); }
         else {
           const i = Math.floor((x + 50) / 0.22), j = Math.floor((y + 50 + hash3(i, 3, 9) * 2.4) / 2.4);
           paint(C(mt.deck), 18, 0.12); mulC(0.86 + 0.24 * hash3(i, j, 5)); mulC(0.94 + 0.1 * vnoise(x * 3, y * 0.6, 2));
           const off = (x + 50) % 0.22; pl = Math.max(0.5 * line(off, LW * 0.8), 0.5 * line(off - 0.22, LW * 0.8), 0.35 * line((y + 50 + hash3(i, 3, 9) * 2.4) % 2.4, LW));
         }
       } else if (z < 0.12) paint(C('#7a2a26'), 30, 0.2);
+      break;
+    }
+    case 'fdeck': { // Flugdeck: Holzplanken, weiße Randlinien, Mittellinie, Fanghaken-Seile, Aufzüge, Katapult, Heckstreifen, Emblem
+      if (sa < 0.5) break;
+      const B = mdl.deckW(y), ax = Math.abs(x);
+      const i = Math.floor((x + 50) / 0.24), j = Math.floor((y + 50 + hash3(i, 4, 9) * 3) / 3);
+      paint(C(mt.deck), 20, 0.12); mulC(0.84 + 0.22 * hash3(i, j, 6)); mulC(0.92 + 0.12 * vnoise(x * 2, y * 0.5, 3)); { const st = vnoise(x * 0.9 + 4, y * 0.35, 7); if (st > 0.62) mulC(1 - (st - 0.62) * 0.9); }
+      if (y > -11.6 && y < -6.4 && Math.abs(Math.abs(x + 0.35 * Math.sin(y * 0.7)) - 0.75) < 0.12 && vnoise(x * 3, y * 3, 8) > 0.45) mulC(0.72); // Reifenspuren
+      pl = Math.max(0.45 * line((x + 50) % 0.24, LW * 0.8), 0.3 * line((y + 50 + hash3(i, 4, 9) * 3) % 3, LW));
+      if (y < -13.1) { if (Math.floor((x - y + 50) / 0.42) % 2) paint(C('#a51f28'), 50, 0.25); else paint(C('#e8e4dc'), 50, 0.25); break; }
+      if (ax > B - 0.34 && ax < B - 0.22) paint(C('#e8e4dc'), 50, 0.25);
+      if (ax < 0.06 && ((y + 50) % 1.6) < 0.9 && y < 12.6) paint(C('#e8e4dc'), 50, 0.25);
+      for (const wy of [-10.9, -10.2, -9.5, -8.8]) if (Math.abs(y - wy) < 0.035 && ax < B - 0.4) { metal(C('#2a2e33'), 40, 0.5); }
+      for (const [ey0, ey1] of [[3.9, 6.1], [-6.6, -4.4]]) { if (ax < 1.15 && y > ey0 && y < ey1) { mulC(0.9); pl = Math.max(pl, line(ax - 1.15, LW * 1.5), line(y - ey0, LW * 1.5), line(y - ey1, LW * 1.5)); } }
+      if (Math.abs(x + 1.0) < 0.045 && y > 8.4 && y < 13.4) metal(C('#1e2126'), 30, 0.3);
+      if (Math.abs(x + 1.0) < 0.42 && y > 8.0 && y < 8.35 && Math.floor((x + y + 50) / 0.18) % 2) paint(C('#e8b830'), 40, 0.3);
+      { const dx = (x - 0.6) / 0.85, dy = (y - 11.6) / 0.85, rr = Math.hypot(dx, dy); if (rr < 1) { if (rr > 0.8) paint(C('#b3202a'), 40, 0.25); else { paint(C('#17191e'), 40, 0.25); if (dy < 0.48 && dy > -0.36 && Math.abs(dx) < (0.48 - dy) * 0.5) paint(C('#b3202a'), 40, 0.25); } } }
       break;
     }
     case 'plates': { const px = Math.floor((x + 50) / 1.1), py = Math.floor((y + 50) / 0.8); mulC(0.92 + 0.14 * hash3(px, py, part)); pl = Math.max(line(((x + 50) % 1.1), LW), line(((y + 50) % 0.8), LW)) * 0.6; break; }
@@ -599,6 +620,18 @@ function hull(m, y0, y1, W, H) {
   addBody(m, B, MT.HULL, 70, 36);
   return y => B.W(clamp((y - y0) / (y1 - y0), 0, 1));
 }
+/* Kleinteile für Schiffe: Lüfter, Luken, Rettungsflöße, Scheinwerfer, Mast, Ankerketten, Brückenfenster */
+function shipKit(m, o) {
+  for (const [x, y, z] of o.vents || []) { m.ellipsoid([x, y, z + 0.1], [0.12, 0.12, 0.13], MT.STEEL, 5, 10); kDisc(m, x, y + 0.04, z + 0.21, 0.13, 0.025, MT.DARK); }
+  for (const [x, y, z, w, l] of o.hatch || []) { kBox(m, x, y - l / 2, y + l / 2, w, 0.06, z, MT.STEEL, 6, 4, 12); kBox(m, x, y - l * 0.35, y + l * 0.35, w * 0.7, 0.03, z + 0.06, MT.DARK, 6, 4, 12); }
+  for (const [x, y, z] of o.rafts || []) m.ellipsoid([x, y, z + 0.1], [0.19, 0.4, 0.1], MT.RAFT, 5, 10);
+  for (const [x, y, z] of o.boats || []) { m.ellipsoid([x, y, z + 0.16], [0.24, 0.72, 0.16], MT.WHITE, 6, 12); kBox(m, x, y - 0.45, y + 0.45, 0.28, 0.02, z + 0.3, MT.WOOD, 6, 4, 8); }
+  for (const [x, y, z] of o.lights || []) { kDisc(m, x, y, z + 0.08, 0.16, 0.08, MT.STEEL); m.ellipsoid([x, y + 0.09, z + 0.15], [0.1, 0.05, 0.08], MT.LENS, 5, 10); }
+  for (const [x, y, z, h, yd] of o.masts || []) { m.ellipsoid([x, y, z + h / 2], [0.06, 0.06, h / 2], MT.DARK, 5, 10); kBox(m, x, y - 0.04, y + 0.04, yd, 0.05, z + h * 0.78, MT.DARK, 6, 4, 8); kDisc(m, x, y, z + h, 0.1, 0.06, MT.DARK); }
+  for (const [x, y0, y1, z] of o.chains || []) { kBox(m, x, y0, y1, 0.08, 0.04, z, MT.DARK, 6, 4, 10); kDisc(m, x, y0, z + 0.06, 0.15, 0.06, MT.STEEL); }
+  for (const [x, y, z, w, l] of o.glass || []) kBox(m, x, y - l / 2, y + l / 2, w, 0.14, z, MT.GLASSW, 6, 4, 12);
+  for (const [x, y, z] of o.bollards || []) kDisc(m, x, y, z + 0.08, 0.09, 0.08, MT.DARK);
+}
 const MODELS = {
   tur_aa: { build: () => turret({ base: 0.62, house: 0.45, hh: 0.22, dome: 1, barrels: 2, gap: 0.32, len: 1.15, br: 0.09 }) },
   tur_mid: { build: () => turret({ base: 0.85, house: 0.66, hh: 0.3, barrels: 2, gap: 0.46, len: 1.5, br: 0.13 }) },
@@ -609,7 +642,8 @@ const MODELS = {
   boat: { build: () => { // Kanonenboot (Bug nach oben)
     const m = new Mesh(), hw = hull(m, -3.0, 3.6, [[0, .85], [.1, 1.0], [.5, 1.05], [.8, .88], [.93, .5], [1, .07]], 0.4);
     kBox(m, 0, 0.4, 1.7, 1.1, 0.6, 0.4, MT.SUPER); kBox(m, 0, 0.9, 1.5, 0.8, 0.35, 1.0, MT.SUPER); kDisc(m, 0, -0.43, 0.42, 0.62, 0.1, MT.STEEL); m.ellipsoid([0, -2.3, 0.55], [0.3, 0.45, 0.25], MT.DARK, 6, 12);
-    m.ellipsoid([0.55, -1.6, 0.5], [0.18, 0.5, 0.15], MT.WHITE, 6, 12);
+    shipKit(m, { boats: [[0.56, -1.55, 0.42]], rafts: [[-0.58, -1.6, 0.42]], vents: [[0.38, -0.95, 0.44], [-0.38, -0.95, 0.44]], hatch: [[0, 2.25, 0.44, 0.5, 0.42]],
+      chains: [[0.2, 2.65, 3.25, 0.44], [-0.2, 2.65, 3.25, 0.44]], glass: [[0, 1.47, 1.06, 0.84, 0.08]], lights: [[0.32, 1.25, 1.35], [-0.32, 1.25, 1.35]], masts: [[0, 0.75, 1.35, 1.5, 1.0]], bollards: [[0.62, 0.0, 0.44], [-0.62, 0.0, 0.44], [0.5, -2.6, 0.44], [-0.5, -2.6, 0.44]] });
     return finishModel(m, { hullW: hw });
   } },
   cruiser: { build: () => { // Kreuzer mit drei Turmplätzen
@@ -617,7 +651,10 @@ const MODELS = {
     for (const y of [3.43, -0.71, -4.0]) kDisc(m, 0, y, 0.55, 0.95, 0.12, MT.STEEL);
     kBox(m, 0, 0.5, 2.5, 1.7, 0.9, 0.55, MT.SUPER); kBox(m, 0, 1.2, 2.3, 1.1, 0.6, 1.45, MT.SUPER); kBox(m, 0, 1.6, 2.2, 0.7, 0.35, 2.05, MT.SUPER);
     m.ellipsoid([0, -2.35, 1.4], [0.5, 0.62, 0.9], MT.FUNNEL, 8, 16);
-    for (const s of [1, -1]) m.ellipsoid([s * 1.15, 1.0, 0.75], [0.2, 0.6, 0.18], MT.WHITE, 6, 12);
+    shipKit(m, { boats: [[1.2, 0.9, 0.55], [-1.2, 0.9, 0.55]], rafts: [[1.28, -1.45, 0.55], [-1.28, -1.45, 0.55], [1.2, -3.1, 0.55], [-1.2, -3.1, 0.55]],
+      vents: [[0.72, -3.0, 0.55], [-0.72, -3.0, 0.55], [0.62, 4.65, 0.55], [-0.62, 4.65, 0.55]], hatch: [[0, 4.95, 0.55, 0.52, 0.42], [0, -5.15, 0.55, 0.62, 0.5], [0.75, -1.6, 0.55, 0.4, 0.4]],
+      chains: [[0.26, 4.95, 5.75, 0.55], [-0.26, 4.95, 5.75, 0.55]], glass: [[0, 2.18, 2.12, 0.74, 0.08], [0, 2.43, 1.55, 1.14, 0.08]], lights: [[0.48, 1.85, 2.4], [-0.48, 1.85, 2.4]],
+      masts: [[0, 1.1, 2.4, 2.0, 1.5], [0, -3.4, 0.55, 1.6, 0.8]], bollards: [[1.1, 2.9, 0.55], [-1.1, 2.9, 0.55], [1.0, -5.3, 0.55], [-1.0, -5.3, 0.55]] });
     return finishModel(m, { hullW: hw, funTop: 2.3 });
   } },
   bunker: { build: () => { // achteckiger Betonbunker
@@ -642,10 +679,39 @@ const MODELS = {
       for (const y of [-2.3, -3.8]) m.ellipsoid([0, y, 2.1], [0.6, 0.75, 1.1], MT.FUNNEL, 8, 16);
       for (const s of [1, -1]) { m.ellipsoid([s * 1.45, 0.2, 1.05], [0.22, 0.75, 0.2], MT.WHITE, 6, 12); m.ellipsoid([s * 1.45, -2.0, 1.05], [0.22, 0.75, 0.2], MT.WHITE, 6, 12); }
       for (const y of [11.0, 10.2]) for (const s of [1, -1]) kDisc(m, s * 0.5, y, 0.75, 0.18, 0.15, MT.DARK);
+      shipKit(m, { boats: [[1.95, -1.1, 0.72], [-1.95, -1.1, 0.72]], rafts: [[1.95, 5.9, 0.72], [-1.95, 5.9, 0.72], [1.9, -7.4, 0.72], [-1.9, -7.4, 0.72], [2.0, 1.6, 0.72], [-2.0, 1.6, 0.72]],
+        vents: [[1.0, 5.7, 0.72], [-1.0, 5.7, 0.72], [1.05, -11.0, 0.72], [-1.05, -11.0, 0.72], [0.9, -2.9, 2.0], [-0.9, -2.9, 2.0]], hatch: [[0, -11.2, 0.72, 0.62, 0.5], [1.2, 9.2, 0.72, 0.42, 0.42], [-1.2, 9.2, 0.72, 0.42, 0.42], [1.4, -6.4, 0.72, 0.4, 0.4], [-1.4, -6.4, 0.72, 0.4, 0.4]],
+        chains: [[0.5, 10.3, 12.7, 0.72], [-0.5, 10.3, 12.7, 0.72]], glass: [[0, 2.79, 3.25, 1.14, 0.08], [0, 3.05, 2.4, 1.74, 0.08]], lights: [[0.8, 2.3, 3.0], [-0.8, 2.3, 3.0], [0.62, -5.1, 0.72], [-0.62, -5.1, 0.72]],
+        masts: [[0, -0.7, 3.0, 2.0, 1.8]], bollards: [[1.9, 8.2, 0.72], [-1.9, 8.2, 0.72], [1.85, -10.0, 0.72], [-1.85, -10.0, 0.72], [1.7, 11.6, 0.72], [-1.7, 11.6, 0.72]] });
       return finishModel(m, { hullW: hw, funTop: 3.2, mats: { ...MATS, [MT.FUNNEL]: { ...MATS[MT.FUNNEL], band: '#a51f28' } } });
     },
   },
-  train: { // Boss 2: Panzerzug, Lok vorne (+y), dahinter drei Wagen
+  carrier: { // Boss 2: Flugzeugträger, Bug nach oben, Insel an Steuerbord (+x)
+    mounts: [[-2.95, 8.2], [2.95, 9.6], [-2.95, -6.8], [2.95, -9.8], [2.95, 5.0], [2.95, -4.1], [-1.0, 10.6], [3.0, 1.55], [3.15, -1.9]], // 4 Flak, 2 Mittelartillerie, Katapult, Brücke (Kern), Schornstein
+    build() {
+      const m = new Mesh(), hw = hull(m, -13.2, 14.2, [[0, 1.7], [.06, 2.05], [.2, 2.25], [.55, 2.3], [.8, 2.05], [.92, 1.4], [.97, .8], [1, .12]], 0.7);
+      const FD = bodyDef({ y0: -13.9, y1: 14.0, n: 7, W: [[0, 2.3], [.04, 2.6], [.86, 2.6], [.94, 2.1], [1, 1.05]], H: [[0, 0.09], [1, 0.09]], Z: 1.75 });
+      addBody(m, FD, MT.FDECK, 48, 44);
+      for (const s of [1, -1]) kBox(m, s * 2.05, -11.5, 10.5, 1.0, 0.9, 0.7, MT.SUPER, 4, 4, 14); // Hangar-Galerien unter dem Deck
+      for (const [x, y] of this.mounts.slice(0, 6)) { kDisc(m, x, y, 1.5, Math.abs(y) > 6 ? 0.72 : 0.86, 0.12, MT.STEEL); kBox(m, x * 0.86, y - 0.5, y + 0.5, 0.6, 0.12, 1.42, MT.SUPER, 4, 4, 10); }
+      // Insel: Sockel, Aufbauten, Brücke mit Fenstern, Schornstein, Mast mit Radar
+      addBody(m, bodyDef({ x: 3.0, y0: -3.1, y1: 3.7, n: 4, W: [[0, .52], [.12, .72], [.85, .72], [1, .48]], H: [[0, .66], [1, .66]], Z: 2.5 }), MT.SUPER, 20, 28);
+      kBox(m, 3.0, -0.9, 3.1, 1.08, 0.9, 3.16, MT.STEEL); kBox(m, 3.0, 0.7, 2.75, 1.22, 0.5, 4.06, MT.SUPER); kBox(m, 3.0, 0.9, 2.5, 0.9, 0.06, 4.56, MT.DARK, 6, 4, 10); kBox(m, 3.0, 2.55, 2.8, 1.3, 0.1, 4.3, MT.STEEL, 6, 4, 10);
+      m.ellipsoid([3.12, -1.9, 3.75], [0.62, 1.12, 1.05], MT.FUNNEL, 10, 18); kBox(m, 3.0, -2.9, -2.3, 1.05, 0.5, 2.9, MT.SUPER, 6, 4, 12);
+      shipKit(m, { glass: [[3.0, 2.68, 4.18, 1.2, 0.08], [3.0, 3.08, 3.45, 1.06, 0.08]], lights: [[3.45, 2.2, 4.56], [2.55, 2.2, 4.56], [3.35, -2.6, 3.4]], masts: [[3.0, 1.0, 4.56, 1.7, 1.6]],
+        vents: [[2.62, -0.5, 3.16], [3.38, 0.2, 3.16], [2.65, 3.3, 3.16]], rafts: [[2.62, -9.2, 0.72], [-2.62, -2.0, 0.72], [-2.62, 3.0, 0.72], [2.62, 7.2, 0.72], [-2.62, -9.6, 0.72], [2.62, 11.6, 0.72]] });
+      kBox(m, 3.0, 0.75, 0.9, 1.1, 0.32, 5.55, MT.DARK, 6, 4, 10); // Radarschirm
+      for (const [x, y] of [[2.6, -0.2], [3.4, -0.2], [3.0, 3.35]]) { kDisc(m, x, y, 3.17, 0.24, 0.07, MT.STEEL); for (const s of [1, -1]) m.cylY(x + s * 0.07, 3.32, y, y + 0.45, 0.03, MT.GUNM, 6); }
+      return finishModel(m, { hullW: hw, deckW: y => FD.W(clamp((y + 13.9) / 27.9, 0, 1)), funTop: 4.35, mats: { ...MATS, [MT.FUNNEL]: { ...MATS[MT.FUNNEL], band: '#17191e' } } });
+    },
+  },
+  catapult: { build: () => { // Startkatapult mit Abweiserschild
+    const m = new Mesh();
+    kBox(m, 0, -2.2, 2.6, 0.5, 0.06, 0, MT.STEEL, 6, 4, 12); kBox(m, 0, -2.0, 2.4, 0.12, 0.05, 0.06, MT.DARK, 6, 4, 10);
+    kBox(m, 0, -2.75, -2.45, 1.4, 0.28, 0, MT.HAZARD, 6, 4, 12); kBox(m, 0, 1.6, 1.9, 0.36, 0.14, 0.06, MT.RED, 6, 4, 10);
+    return finishModel(m);
+  } },
+  train: { // Panzerzug für einen späteren Landlevel: Lok vorne (+y), dahinter drei Wagen
     mounts: [[0, 2.2], [0, -5.0], [-0.55, -12.0], [0.55, -14.4], [0, 9.1], [0, 12.9]], // Raketenwerfer, Kanone, Flak, Flak, Kern (Führerstand), Schornstein
     build() {
       const m = new Mesh(), wag = (y) => { kBox(m, 0, y - 3.1, y + 3.1, 2.3, 0.5, 0.35, MT.ARMOR, 5); for (const s of [1, -1]) kBox(m, s * 1.05, y - 3.0, y + 3.0, 0.18, 0.55, 0.85, MT.RED, 5); };
@@ -682,6 +748,95 @@ const MODELS = {
   tesla: { build: () => { const m = new Mesh(); kDisc(m, 0, 0, 0.1, 0.85, 0.2, MT.ARMOR); for (let i = 0; i < 4; i++) kDisc(m, 0, 0, 0.35 + i * 0.32, 0.66 - i * 0.09, 0.1, i % 2 ? MT.DARK : MT.COPPER); m.ellipsoid([0, 0, 1.75], [0.42, 0.42, 0.42], MT.GLOW, 10, 18); return finishModel(m, { mats: { ...MATS, [MT.GLOW]: { c: '#8fe3ff', gloss: 160, spec: 1.3, emit: 1.0 } } }); } },
   zp_hatch: { build: () => { const m = new Mesh(); kBox(m, 0, -1.1, 1.1, 1.8, 0.4, 0, MT.ARMOR, 5); kBox(m, -0.45, -0.9, 0.9, 0.8, 0.1, 0.4, MT.HAZARD, 5); kBox(m, 0.45, -0.9, 0.9, 0.8, 0.1, 0.4, MT.HAZARD, 5); return finishModel(m); } },
 };
+
+/* ---------- Gelände: Höhenkarte je Level, gerendert in Streifen ---------- */
+// Koordinaten: x in logischen Pixeln (0..480), d = Kartenweg in Pixeln (wächst nach oben, Richtung Levelende).
+// Höhe h: < -0.45 Tiefwasser (durchsichtig, darunter liegt das animierte Meer), -0.45..0 Flachwasser, ab 0 Land.
+const TPAL = {
+  reef: { sh: [63, 208, 201], sh2: [24, 150, 170], sand: [241, 221, 155], wet: [214, 190, 128], veg: [84, 168, 74], veg2: [46, 128, 58], rock: [138, 143, 134], tree: [34, 110, 50], palm: 1 },
+  coast: { sh: [76, 195, 181], sh2: [30, 140, 150], sand: [233, 201, 138], wet: [205, 172, 112], veg: [176, 160, 92], veg2: [122, 128, 64], rock: [160, 104, 66], tree: [92, 108, 52] },
+  storm: { sh: [52, 116, 128], sh2: [24, 70, 86], sand: [154, 149, 131], wet: [118, 114, 100], veg: [70, 98, 64], veg2: [48, 70, 48], rock: [96, 100, 104], tree: [38, 62, 42] },
+};
+function coastX(L, d) { // Küstenlinie links (stückweise linear zwischen Stützpunkten)
+  const c = L.coast; if (!c || !c.length) return -1e9;
+  if (d <= c[0][0]) return c[0][1]; if (d >= c[c.length - 1][0]) return c[c.length - 1][1];
+  let i = 0; while (d > c[i + 1][0]) i++;
+  const t = (d - c[i][0]) / (c[i + 1][0] - c[i][0]), s = t * t * (3 - 2 * t); return mix(c[i][1], c[i + 1][1], s);
+}
+function terrainH(L, x, d) {
+  let h = -1;
+  if (L.reef) h = Math.max(h, -0.62 + 0.5 * sstep(0.56, 0.78, vnoise(x * 0.006 + L.seed, d * 0.006, 1) * 0.7 + vnoise(x * 0.02, d * 0.02, 2) * 0.3));
+  if (L.coast) { const cx = coastX(L, d) + 26 * (vnoise(d * 0.012 + L.seed, 3, 0) - 0.5) + 10 * (vnoise(x * 0.05, d * 0.05, 4) - 0.5); let hc = (cx - x) / 110; if (hc > 0.38) hc = 0.38 + (hc - 0.38) * 0.12; h = Math.max(h, hc); }
+  for (const I of L.islands || []) {
+    const rx = I.rx || I.r, ry = I.ry || I.r, dx = (x - I.x) / rx, dy = (d - I.d) / ry, r2 = dx * dx + dy * dy;
+    if (r2 > 2.4) continue;
+    const a = Math.atan2(dy, dx), n = (vnoise(Math.cos(a) * 1.7 + I.s, Math.sin(a) * 1.7, I.s) - 0.5) * 0.5 + (vnoise(x * 0.035, d * 0.035, I.s) - 0.5) * 0.25;
+    h = Math.max(h, (1 - Math.sqrt(r2) / (1 + n)) * (I.h || 1));
+  }
+  if (L.type === 'storm' && h > 0) h += Math.min(1, h * 4) * (0.3 * (vnoise(x * 0.045, d * 0.045, 19) - 0.5) + 0.12 * (vnoise(x * 0.14, d * 0.14, 20) - 0.5));
+  return h;
+}
+function inRect(S, x, d) { const c = Math.cos(S.a || 0), s = Math.sin(S.a || 0), lx = (x - S.x) * c + (d - S.d) * s, ld = -(x - S.x) * s + (d - S.d) * c; return [lx, ld, Math.abs(lx) < S.w / 2 && Math.abs(ld) < S.h / 2]; }
+function terrain(L, d1, w, hgt, k) {
+  const P = TPAL[L.type] || TPAL.reef, W = Math.round(w * k), Hh = Math.round(hgt * k), out = new Uint8ClampedArray(W * Hh * 4);
+  const G = new Float32Array((W + 2) * (Hh + 2));
+  for (let j = 0; j < Hh + 2; j++) for (let i = 0; i < W + 2; i++) G[j * (W + 2) + i] = terrainH(L, (i - 1) / k, d1 - (j - 1) / k);
+  const structs = (L.structs || []).filter(S => { const lo = S.t === 'road' ? Math.min(S.d1, S.d2) : S.d - (S.h || 12), hi = S.t === 'road' ? Math.max(S.d1, S.d2) : S.d + (S.h || 12); return lo < d1 + 30 && hi > d1 - hgt - 30; });
+  const LX = -0.52, LY = 0.42, LZ = 0.75; const TOK = new Map();
+  for (let j = 0; j < Hh; j++) for (let i = 0; i < W; i++) {
+    const gi = (j + 1) * (W + 2) + (i + 1), h = G[gi], x = i / k, d = d1 - j / k, o = (j * W + i) * 4;
+    let r = 0, g = 0, b = 0, a = 0;
+    const gx = (G[gi + 1] - G[gi - 1]) * k / 2, gy = (G[gi - (W + 2)] - G[gi + (W + 2)]) * k / 2; // Steigung (x nach rechts, d nach oben)
+    if (h < 0) {
+      if (h > -0.45) {
+        const t = (h + 0.45) / 0.45, n = vnoise(x * 0.08, d * 0.08, 5);
+        r = mix(P.sh2[0], P.sh[0], t); g = mix(P.sh2[1], P.sh[1], t); b = mix(P.sh2[2], P.sh[2], t); a = 0.12 + 0.72 * Math.pow(t, 1.4);
+        if (L.reef) { const c = vnoise(x * 0.11 + 7, d * 0.11, 6); if (c > 0.62 && t > 0.35) { const q = (c - 0.62) * 2.2; r = mix(r, 190, q * 0.5); g = mix(g, 120, q * 0.35); b = mix(b, 110, q * 0.4); } }
+        r *= 0.92 + 0.12 * n; g *= 0.92 + 0.12 * n; b *= 0.92 + 0.12 * n;
+        if (h > -0.05) { const f = sstep(-0.05, -0.008, h) * (0.65 + 0.35 * vnoise(x * 0.3, d * 0.3, 8)); r = mix(r, 250, f); g = mix(g, 253, f); b = mix(b, 255, f); a = Math.max(a, f * 0.95); }
+      }
+    } else {
+      a = 1; const slope = Math.hypot(gx, gy), n = vnoise(x * 0.05, d * 0.05, 9), n2 = vnoise(x * 0.2, d * 0.2, 10);
+      let c;
+      if (h < 0.035) c = P.wet; else if (h < 0.09) c = P.sand;
+      else { const v = sstep(0.35, 0.65, n); c = [mix(P.veg[0], P.veg2[0], v), mix(P.veg[1], P.veg2[1], v), mix(P.veg[2], P.veg2[2], v)]; }
+      const rock = L.type === 'storm' ? sstep(0.01, 0.03, slope) + 0.9 * sstep(0.5, 0.7, vnoise(x * 0.035, d * 0.035, 18)) * sstep(0.2, 0.5, h)
+        : sstep(0.012, 0.03, slope) * (L.type === 'reef' ? 0.4 : 1) + (L.type === 'reef' ? 0.6 * sstep(0.85, 1, h) : sstep(0.62, 0.8, h)) * (0.6 + 0.6 * vnoise(x * 0.07, d * 0.07, 16));
+      if (h >= 0.09 && rock > 0) { const cr = 0.78 + 0.4 * vnoise(x * 0.16, d * 0.16, 17); c = [c[0], c[1], c[2]]; for (let q = 0; q < 3; q++) c[q] = mix(c[q], P.rock[q] * cr, Math.min(1, rock)); }
+      r = c[0]; g = c[1]; b = c[2];
+      const s = 26, nx = -gx * s, ny = -gy * s, nl = Math.hypot(nx, ny, 1), sh = 0.62 + 0.55 * Math.max(0, (nx * LX + ny * LY + LZ) / nl);
+      const gr = 0.9 + 0.16 * n2; r *= sh * gr; g *= sh * gr; b *= sh * gr;
+      // Bäume (auf Wiese, nicht am Strand oder Fels)
+      if (h > 0.12 && rock < 0.5) {
+        const cs = 8, ci = Math.floor(x / cs), cj = Math.floor(d / cs); let tr = 0, shd = 0, tc = null;
+        for (let v = -1; v <= 1; v++) for (let u = -1; u <= 1; u++) {
+          const qi = ci + u, qj = cj + v; if (hash3(qi, qj, 11) > 0.62 * sstep(0.3, 0.6, vnoise(qi * cs * 0.012, qj * cs * 0.012, 12)) + 0.02) continue;
+          const tx = (qi + 0.2 + 0.6 * hash3(qi, qj, 13)) * cs, td = (qj + 0.2 + 0.6 * hash3(qi, qj, 14)) * cs, rad = 2.6 + 2 * hash3(qi, qj, 15);
+          const ck = qi * 7919 + qj; let ok = TOK.get(ck); if (ok === undefined) { ok = terrainH(L, tx, td) >= 0.14; TOK.set(ck, ok); } if (!ok) continue;
+          const dx = x - tx, dd = d - td, q = Math.hypot(dx, dd) / rad;
+          const ang = Math.atan2(dd, dx), shape = P.palm ? 0.55 + 0.45 * Math.abs(Math.cos(ang * 2.5)) : 1;
+          if (q < shape && (!tc || q < tc.q)) tc = { q, dx: dx / rad, dd: dd / rad };
+          if (Math.hypot(dx - 2.2, dd + 3) / rad < 1) shd = 1;
+        }
+        if (tc) { const l = 0.62 + 0.55 * Math.max(0, -tc.dx * 0.6 + tc.dd * 0.5 + 0.55 * Math.sqrt(Math.max(0, 1 - tc.q * tc.q))); r = P.tree[0] * l; g = P.tree[1] * l; b = P.tree[2] * l; }
+        else if (shd) { r *= 0.62; g *= 0.62; b *= 0.66; }
+      }
+    }
+    // Bauwerke: Straßen, Häuser, Stege, Mauern, Leuchtturm
+    for (const S of structs) {
+      if (S.t === 'road') { const dd = segDist(x, d, S.x1, S.d1, S.x2, S.d2); if (dd < S.w / 2) { a = 1; const e = dd > S.w / 2 - 1.2; r = e ? 150 : 92; g = e ? 145 : 88; b = e ? 135 : 84; const along = Math.hypot(x - S.x1, d - S.d1); if (dd < 0.6 && along % 14 < 7) { r = 235; g = 220; b = 160; } } continue; }
+      const [lx, ld, inside] = inRect(S, x, d);
+      if (S.t === 'house') {
+        if (inside) { a = 1; const side = lx < 0 ? 1.12 : 0.78, c = S.c || [181, 85, 58]; r = c[0] * side; g = c[1] * side; b = c[2] * side; if (Math.abs(lx) < 0.5) { r *= 0.8; g *= 0.8; b *= 0.8; } }
+        else if (Math.abs(lx - 2) < S.w / 2 && Math.abs(ld + 2.5) < S.h / 2 && a > 0.5) { r *= 0.6; g *= 0.6; b *= 0.64; }
+      } else if (S.t === 'pier') { if (inside) { a = 1; const pl = Math.floor((ld + 100) / 2.2) % 2; r = pl ? 132 : 112; g = pl ? 96 : 80; b = pl ? 62 : 52; } else if (Math.abs(lx - 2) < S.w / 2 && Math.abs(ld + 2.5) < S.h / 2) { r *= 0.7; g *= 0.7; b *= 0.75; a = Math.max(a, 0.35); } }
+      else if (S.t === 'wall') { if (inside) { a = 1; const th = Math.min(S.w, S.h), along = S.w > S.h ? lx : ld, across = S.w > S.h ? ld : lx, cr = Math.floor((along + 100) / 3.2) % 2 && across > th / 2 - 1.8, l = (cr ? 1.25 : 1.02) * (across > 0 ? 1.08 : 0.9); r = 150 * l; g = 144 * l; b = 132 * l; } else { const q = inRect({ ...S, x: S.x - 2.2, d: S.d + 2.6 }, x, d); if (q[2] && a > 0.5) { r *= 0.55; g *= 0.55; b *= 0.6; } } }
+      else if (S.t === 'light') { const q = Math.hypot(x - S.x, d - S.d); if (q < 6) { a = 1; const band = Math.floor(q / 2) % 2; r = band ? 210 : 240; g = band ? 50 : 240; b = band ? 50 : 240; if (q < 2) { r = 255; g = 230; b = 140; } } }
+    }
+    out[o] = r; out[o + 1] = g; out[o + 2] = b; out[o + 3] = 255 * a;
+  }
+  return { data: out, w: W, h: Hh };
+}
 
 /* ---------- Licht und Umgebung ---------- */
 const LD = norm3([-0.52, 0.42, 0.75]);            // Richtung zur Sonne (oben links)
@@ -902,7 +1057,7 @@ function outline(px, w, h, k) {
   }
 }
 
-const api = { build, buildHornet: () => build('hornet'), SPECS, MODELS, render, LOOK, PARTS: { FUSE, WTOP, GLASS } };
+const api = { build, buildHornet: () => build('hornet'), SPECS, MODELS, render, terrain, terrainH, LOOK, PARTS: { FUSE, WTOP, GLASS } };
 root.Plane3D = api;
 }
 plane3dModule(globalThis);

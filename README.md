@@ -41,7 +41,8 @@ Die Module in `src/` werden in Dateinamen-Reihenfolge verkettet und teilen sich 
 | `00-core.js` | Canvas, Skalierung, Hilfsfunktionen |
 | `01-plane3d.js` | Software-3D-Renderer: Flugzeugmodelle, Lackierung, Licht, Schatten |
 | `01-sprites.js` | prozedural gezeichnete Grafiken |
-| `01-sprites3d.js` | rendert die 3D-Flugzeuge im Hintergrund (Web Worker) und zeichnet sie mit Propeller und Lichtern |
+| `01-sprites3d.js` | rendert die 3D-Flugzeuge, Gegner und Bosse im Hintergrund (Web Worker) und zeichnet sie mit Propeller und Lichtern |
+| `01-terrain.js` | Gelände: Streifen im Worker rendern, mit dem Meer scrollen, Land und Wasser abfragen |
 | `02-data.js` | Waffen, Flugzeuge, Gegner, Werte, Level, Story |
 | `03-state.js` | Spielzustand, Spielstand (localStorage) |
 | `04-audio.js` | Soundeffekte (Web Audio) |
@@ -49,6 +50,7 @@ Die Module in `src/` werden in Dateinamen-Reihenfolge verkettet und teilen sich 
 | `06-cutscenes.js` | Zwischensequenzen und Porträts |
 | `07-missions.js` | Missionswahl und Schwierigkeitsgrade |
 | `08-hangar.js` | Hangar, Drohnen, Ultima-Waffen |
+| `08-uicons.js` | Symbole der 15 Ultima-Waffen und der Ultima-Knopf |
 | `08-weapons.js` | Verhalten und Grafik der Waffen (Windklinge, Schwarmraketen, Ionenstrahl, Kettenblitz) |
 | `09-logic.js` | Spiellogik, Kampf, Kollisionen |
 | `10-render.js` | Zeichnen, HUD, Spielschleife |

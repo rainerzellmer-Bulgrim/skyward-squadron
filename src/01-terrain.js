@@ -1,0 +1,61 @@
+/* ===== GELÄNDE: Streifen im Hintergrund rendern, mit dem Meer scrollen, Land und Wasser abfragen ===== */
+// Kartenweg D wächst mit der Scrollgeschwindigkeit V. Ein Kartenpunkt d steht auf dem Bildschirm bei y = H + D - d.
+// Jeder Streifen enthält Meer, Schaum und Tönung schon eingebacken: im Level ersetzt das Gelände den Meereshintergrund (gleiche Füllrate wie vorher).
+const TCH = 256, TERC = new Map(), TER = { lv: -1, L: null, D: 0, defs: [], di: 0, born: new Map() };
+const terK = () => Math.min(DPR, 1.25);
+function needTer(lv, i, front) {
+  const key = lv + ':' + i; if (!can3 || i < 0 || TERC.has(key) || PEND3.has('t:' + key)) return;
+  const q = Q3.findIndex(j => j.t === key); if (q >= 0) { if (!front) return; Q3.splice(q, 1); }
+  const job = { t: key, lv, i }; front ? Q3.unshift(job) : Q3.push(job); pump3();
+}
+function optTer(j) { return { L: LEVELS[j.lv].terrain, d1: (j.i + 1) * TCH, w: W, h: TCH, k: terK() }; }
+function seaBand(x, k, r0, h, tint) { // Meeresgrund ab Kachelzeile r0, h logische Pixel hoch
+  for (const s of [S.sea, S.foam]) for (let n = 0; n * 512 - r0 < h; n++) x.drawImage(s, 0, (n * 512 - r0) * k, W * k, 512 * k);
+  if (tint) { x.fillStyle = tint; x.fillRect(0, 0, W * k, h * k); }
+}
+function doneTer(key, res) {
+  PEND3.delete('t:' + key);
+  const t = document.createElement('canvas'); t.width = res.w; t.height = res.h;
+  t.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(res.data), res.w, res.h), 0, 0);
+  const [lv, i] = key.split(':').map(Number), c = document.createElement('canvas'); c.width = res.w; c.height = res.h;
+  const x = c.getContext('2d'); seaBand(x, res.w / W, ((H - (i + 1) * TCH) % 512 + 512) % 512, TCH, LEVELS[lv].tint); x.drawImage(t, 0, 0);
+  TERC.set(key, c); TER.born.set(key, performance.now());
+  const low = Math.floor(TER.D / TCH) - 1; // Speicher klein halten: andere Level und schon durchflogene Streifen verwerfen
+  for (const k of [...TERC.keys()]) { const [l, j] = k.split(':').map(Number); if (l !== lv || (lv === TER.lv && j < low)) { TERC.delete(k); TER.born.delete(k); } }
+  pump3();
+}
+/* Level beginnen: Gelände von vorn, Stellungen an Land nach Kartenweg sortiert */
+function terStart(lv) {
+  TER.lv = lv; TER.L = LEVELS[lv].terrain; TER.D = 0; TER.di = 0; seaY = 0; // Meer und Gelände laufen ab hier deckungsgleich
+  TER.defs = (TER.L.defs || []).slice().sort((a, b) => a[2] - b[2]);
+  for (let i = 4; i >= 0; i--) needTer(lv, i, true);
+}
+function terPrefetch(lv) { for (let i = 0; i < 4; i++) needTer(lv, i, false); }
+function terUpdate(dt, spawning) {
+  if (!TER.L) return;
+  TER.D += V * dt;
+  const top = Math.floor((TER.D + H) / TCH);
+  for (let i = top + 2; i >= top - 4; i--) needTer(TER.lv, i, i <= top + 1);
+  if (spawning) while (TER.di < TER.defs.length && TER.defs[TER.di][2] < TER.D + H + 90) { const [ty, x, d] = TER.defs[TER.di++]; spawn(ty, x, { y: H + TER.D - d }); }
+}
+function terDraw() {
+  const now = performance.now(), tint = LEVELS[TER.lv].tint;
+  for (let i = Math.floor(TER.D / TCH); i <= Math.floor((TER.D + H) / TCH); i++) {
+    const key = TER.lv + ':' + i, c = TERC.get(key), y = H + TER.D - (i + 1) * TCH; if (y >= H || y + TCH <= 0) continue;
+    const al = c ? Math.min(1, (now - TER.born.get(key)) / 300) : 0;
+    if (al < 1) { g.save(); g.beginPath(); g.rect(0, y, W, TCH); g.clip(); g.translate(0, y); seaBand(g, 1, ((H - (i + 1) * TCH) % 512 + 512) % 512, TCH, tint); g.restore(); }
+    if (c) { g.globalAlpha = al; g.drawImage(c, 0, y, W, TCH + 0.5); g.globalAlpha = 1; }
+  }
+}
+const landAt = (x, d) => TER.L ? Plane3D.terrainH(TER.L, x, d) : -1;
+/* freie Wasserbahn für ein Schiff suchen: Bildschirm-y beim Erscheinen, halbe Breite r, Kartenweg von lo bis hi um den Startpunkt */
+function waterX(x0, y, r, lo, hi) {
+  if (!TER.L) return x0;
+  const d0 = H + TER.D - y;
+  for (const off of [0, 30, -30, 60, -60, 90, -90, 130, -130, 170, -170, 220, -220]) {
+    const x = Math.max(r + 8, Math.min(W - r - 8, x0 + off)); let ok = true;
+    for (let dd = lo; dd <= hi + 20 && ok; dd += 20) for (const dx of [-r, 0, r]) if (landAt(x + dx, d0 + dd) > -0.12) { ok = false; break; }
+    if (ok) return x;
+  }
+  return null;
+}

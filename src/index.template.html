@@ -6,7 +6,7 @@
 html,body{height:100%;margin:0;background:#04121f;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 body{display:flex;align-items:center;justify-content:center}
 canvas{filter:contrast(1.08) saturate(1.15)}
-#bomb{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:68px;height:68px;border-radius:50%;border:3px solid #ffd34d;background:rgba(255,150,0,.4);color:#fff;font:800 14px system-ui,sans-serif}
-</style></head><body><canvas id="c" width="480" height="800"></canvas><button id="bomb">ULTIMA</button>
+#bomb{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:76px;height:76px;padding:0;border:0;border-radius:50%;background:none;touch-action:none;-webkit-tap-highlight-color:transparent;transition:opacity .2s,transform .08s;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55))}#bomb[hidden]{display:none}#bomb:active{transform:scale(.92)}#bomb canvas{width:100%;height:100%;pointer-events:none}#bomb b{position:absolute;right:-2px;top:-2px;min-width:24px;height:24px;padding:0 5px;box-sizing:border-box;border-radius:12px;background:#ffd34d;color:#2a1a00;font:900 15px/24px system-ui,sans-serif;text-align:center;pointer-events:none;box-shadow:0 0 0 2px #2a1a00}
+</style></head><body><canvas id="c" width="480" height="800"></canvas><button id="bomb" hidden aria-label="Ultima auslösen"><canvas id="bombIco"></canvas><b id="bombN"></b></button>
 <script>
 /*@@GAME@@*/</script></body></html>

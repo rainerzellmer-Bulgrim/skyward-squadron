@@ -26,7 +26,7 @@ function boot(save) {
   // Ein Funktionsrumpf, damit das Spiel und der Testcode denselben Gültigkeitsbereich teilen.
   const api = `return {
     get st(){return st}, get P(){return P}, get en(){return en}, get pb(){return pb}, get SAVE(){return SAVE},
-    get lvl(){return lvl}, set sel(v){sel=v}, set hv(v){hv=v}, set hs(v){hs=v}, set bmi(v){bmi=v}, set dif(v){dif=v},
+    get lvl(){return lvl}, get TER(){return TER}, get V(){return V}, UB, set sel(v){sel=v}, set hv(v){hv=v}, set hs(v){hs=v}, set bmi(v){bmi=v}, set dif(v){dif=v},
     WP, PL, ULT, ULC, SC, LEVELS, fireW, startMission, action, shopTap, shopGo, openShop, openSelect, bomb, curU,
     sim, bg, render, spawn, lvUnl, up, hurt, Plane3D: globalThis.Plane3D, F3, weaponTick, get bolts(){return bolts}, get beam(){return beam},
     talkAll(){let n=0;while(st==='talk'&&n++<400){tc+=999;render();if(st==='talk')adv()}},
@@ -154,7 +154,7 @@ test('Windklinge schneidet durch hintereinander stehende Gegner', () => {
 });
 
 test('Bosse: Waffenzonen zuerst, dann der Kern', () => {
-  for (const [lv, key] of [[0, 'boss'], [1, 'boss2'], [2, 'boss3']]) {
+  for (const [lv, key] of [[0, 'boss'], [1, 'boss2'], [2, 'boss3'], [1, 'train_boss']]) {
     const g = boot({ v: 1, own: { hornet: 1 }, upg: {}, intro: 1, prog: [1, 1, 1] });
     g.startMission(lv, 0); g.talkAll(); g.en.length = 0; g.P.inv = 999;
     g.spawn(key, 240); const b = g.en.find(e => e.d.boss);
@@ -170,4 +170,56 @@ test('Bosse: Waffenzonen zuerst, dann der Kern', () => {
     g.hurt(b, 99999); for (let k = 0; k < 60 * 6 && g.st !== 'clear'; k++) { g.P.inv = 999; g.sim(1 / 60); }
     assert.equal(g.st, 'clear', key + ': Stage geschafft');
   }
+});
+
+test('Gelände: Stellungen stehen an Land, Schiffe fahren auf Wasser', () => {
+  for (const lv of [0, 1, 2]) {
+    const g = boot({ v: 1, own: { hornet: 1 }, upg: {}, intro: 1, prog: [1, 1, 1] });
+    g.startMission(lv, 0); g.talkAll();
+    const L = g.LEVELS[lv].terrain, H3 = (x, d) => g.Plane3D.terrainH(L, x, d), seen = new Set();
+    let ground = 0, ships = 0;
+    for (let k = 0; k < 60 * 70 && g.st === 'play'; k++) {
+      g.P.inv = 999; g.P.tx = 240; g.P.ty = 700; g.sim(1 / 60);
+      for (const e of g.en) {
+        if (e.dead || !e.d.g || e.d.boss || e.d.part || e.y < -60 || e.y > 860) continue;
+        const d = 800 + g.TER.D - e.y;
+        if (e.d.ship) { if (!seen.has(e)) { seen.add(e); ships++; } assert.ok(H3(e.x, d) < -0.05, `Stage ${lv + 1}: ${e.ty} bei x ${e.x | 0}, d ${d | 0} fährt auf Wasser`); }
+        else { if (!seen.has(e)) { seen.add(e); ground++; } assert.ok(H3(e.x, d) > 0.04, `Stage ${lv + 1}: ${e.ty} bei x ${e.x | 0}, d ${d | 0} steht an Land`); }
+      }
+    }
+    assert.equal(ground, L.defs.length, `Stage ${lv + 1}: alle Stellungen aus dem Gelände erscheinen`);
+    assert.ok(ships >= 2, `Stage ${lv + 1}: Schiffe erscheinen (${ships})`);
+  }
+});
+
+test('Gelände scrollt mit dem Meer und wird beim Endgegner langsamer', () => {
+  const g = boot({ v: 1, own: { hornet: 1 }, upg: {}, intro: 1, prog: [1, 1, 1] });
+  g.startMission(1, 0); g.talkAll();
+  for (let k = 0; k < 60 * 10; k++) { g.bg(1 / 60); g.sim(1 / 60); }
+  assert.ok(Math.abs(g.TER.D - 700) < 5, 'nach 10 s etwa 700 px Kartenweg, ist ' + g.TER.D.toFixed(1));
+  g.spawn('boss2', 240); for (let k = 0; k < 60 * 8; k++) { g.P.inv = 999; g.bg(1 / 60); g.sim(1 / 60); }
+  assert.ok(g.V < 25, 'beim Endgegner langsam, V = ' + g.V.toFixed(1));
+});
+
+test('Träger startet Jäger vom Katapult', () => {
+  const g = boot({ v: 1, own: { hornet: 1 }, upg: {}, intro: 1, prog: [1, 1, 1] });
+  g.startMission(1, 0); g.talkAll(); g.en.length = 0;
+  g.spawn('boss2', 240); const b = g.en.find(e => e.d.boss), cat = b.parts.find(p => p.d.launch);
+  let launched = 0;
+  for (let k = 0; k < 60 * 12; k++) { g.P.inv = 999; g.sim(1 / 60); launched = Math.max(launched, g.en.filter(e => e.ty === 'scout').length); }
+  assert.ok(launched >= 1, 'mindestens ein Jäger gestartet');
+  const s = g.en.find(e => e.ty === 'scout'); if (s) assert.ok(!s.ai || s.ai === 'launch');
+  g.hurt(cat, 9999); const before = new Set(g.en.filter(e => e.ty === 'scout'));
+  for (let k = 0; k < 60 * 8; k++) { g.P.inv = 999; g.sim(1 / 60); }
+  assert.equal(g.en.filter(e => e.sd && !before.has(e)).length, 0, 'nach dem Katapult keine neuen Starts');
+});
+
+test('Ultima-Knopf nur mit ausgerüsteter Ultima sichtbar', () => {
+  const g = boot({ v: 1, own: { hornet: 1 }, upg: {}, intro: 1, prog: [1, 1, 1] });
+  g.startMission(0, 0); g.talkAll(); g.render();
+  assert.equal(g.UB.el.hidden, true, 'ohne Ultima versteckt');
+  const h = boot({ v: 1, own: { hornet: 1 }, upg: {}, intro: 1, prog: [1, 1, 1], uo: { hornet: [1, 0, 0] }, ue: { hornet: 0 } });
+  h.startMission(0, 0); h.talkAll(); h.render();
+  assert.equal(h.UB.el.hidden, false, 'mit Ultima sichtbar');
+  assert.equal(h.UB.t, 'nuke', 'Symbol der gewählten Ultima');
 });

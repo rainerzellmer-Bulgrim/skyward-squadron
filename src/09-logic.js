@@ -1,5 +1,5 @@
 /* ===== LOGIK ===== */
-function spawn(ty,x,o={}){const d=EN[ty],e={ty,d,x,x0:x,y:d.g?-100:-d.r-20,hp:d.hp*DIF[dif].hp|0,mhp:d.hp*DIF[dif].hp|0,t:0,fc:rr(.6,1.4),ph:rr(0,6),hit:0,rot:0,f1:1,f2:2,f3:0,sp:0,dir:x<240?1:-1,ta:Math.PI/2,...o};en.push(e);if(d.parts)bossParts(e);if(d.boss){warn=2.5;if(typeof needArt==='function')[d.s,...d.parts.map(p=>p.s)].forEach(k=>needArt(k))}}
+function spawn(ty,x,o={}){const d=EN[ty];if(d.ship&&!d.boss){const wx=waterX(x,o.y??-100,d.wr||20,-(d.wl||40),d.wu||400);if(wx==null)return;x=wx}const e={ty,d,x,x0:x,y:d.g?-100:-d.r-20,hp:d.hp*DIF[dif].hp|0,mhp:d.hp*DIF[dif].hp|0,t:0,fc:rr(.6,1.4),ph:rr(0,6),hit:0,rot:0,f1:1,f2:2,f3:0,sp:0,dir:x<240?1:-1,ta:Math.PI/2,...o};en.push(e);if(d.parts)bossParts(e);if(d.boss){warn=2.5;if(typeof needArt==='function')[d.s,...d.parts.map(p=>p.s)].forEach(k=>needArt(k))}}
 /* Waffenzonen eines Bosses als eigene Ziele anlegen (Position relativ zum Boss, aus den Montagepunkten des Modells) */
 function bossParts(e){const d=e.d,A=ARTS[d.s],M=Plane3D.MODELS[A.id],yaw=A.yaw||0,c=Math.cos(yaw),sn=Math.sin(yaw);
  const off=([mx,my])=>[(mx*c-my*sn)*A.s,-(mx*sn+my*c)*A.s];
@@ -8,6 +8,10 @@ function bossParts(e){const d=e.d,A=ARTS[d.s],M=Plane3D.MODELS[A.id],yaw=A.yaw||
  for(const p of d.parts){const[ox,oy]=off(M.mounts[p.m]),hp=Math.round(p.hp*DIF[dif].hp);
   const q={ty:'part',d:{part:1,g:1,ai:'part',bd:d.bd,ram:0,...p},par:e,ox,oy,x:e.x+ox,y:e.y+oy,hp,mhp:hp,t:0,fc:rr(1,2.2),ph:0,hit:0,rot:0,ta:Math.PI/2,f1:1,f2:2,f3:0,sp:0,dir:1};
   e.parts.push(q);en.push(q)}}
+/* Kielwasser: Schaumpunkte am Heck bleiben im Wasser liegen und laufen mit dem Meer nach unten */
+function trail(e,dt){const tr=e.tr||(e.tr=[]),v=V*(ua&&ua.t=='freeze'?.15:1)+22;for(const p of tr){p.y+=v*dt;p.a+=dt}
+ if((e.tt=(e.tt||0)-dt)<=0){e.tt=.06;tr.push({x:e.x+rr(-1.5,1.5),y:e.y+(e.d.wl||e.d.r),a:0,s:R()})}
+ while(tr.length&&tr[0].a>2.6)tr.shift()}
 function boom(x,y,n=1){for(let i=0;i<4+n*5;i++){const a=rr(0,TAU),v=rr(20,120)*n**.5;fx.push({x:x+rr(-8,8)*n,y:y+rr(-8,8)*n,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rr(.4,.9),m:.9,r:rr(14,26)*n**.6,k:0})}
  for(let i=0;i<3+n*2;i++)fx.push({x,y,vx:rr(-40,40),vy:rr(-40,40),life:rr(.8,1.4),m:1.4,r:rr(14,24)*n**.5,k:1});
  for(let i=0;i<6+n*3;i++){const a=rr(0,TAU),v=rr(120,300);fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rr(.2,.5),m:.5,r:2,k:2})}
@@ -38,17 +42,16 @@ function bomb(){if(st!='play'||!P||P.dead>0||P.bcd>0||P.bombs<=0)return;const u=
  else if(t=='cruise'){const g1=en.filter(e=>!e.dead&&e.y>0).sort((a,b)=>b.hp-a.hp)[0];if(g1){hurt(g1,(g1.d.boss?50:120)*m);boom(g1.x,g1.y,2);all(e=>{if(e!==g1&&(e.x-g1.x)**2+(e.y-g1.y)**2<22500)hurt(e,40*m)})}}
  else ua={t,tm:DUR[t]*m,m,w:80,k:0}}
 function eFire(e,f){if(f.ring){for(let i=0;i<f.ring;i++)eShot(e.x,e.y,i/f.ring*TAU+e.t,f.v,f.k|0);return}const a=f.at=='ta'?e.ta:ang(e);for(let i=0;i<f.n;i++)eShot(e.x,e.y+(f.oy||0),a+(i-(f.n-1)/2)*f.sp,f.v,f.k|0)}
-function upE(e,dt){e.t+=dt;e.hit-=dt;if(e.stun>0){e.stun-=dt;return}e.mk-=dt;if(e.burn>0&&!e.dead){e.burn-=dt;e.hp-=6*dt;if(e.hp<=0)kill(e)}const d=e.d,px=e.x,py=e.y;ED=d.bd||10;
- switch(d.ai){
+function upE(e,dt){e.t+=dt;e.hit-=dt;if(e.d.g&&!e.d.boss&&!e.d.part)e.y+=(V+(e.d.dv||0))*dt;if(e.d.ship)trail(e,dt);if(e.stun>0){e.stun-=dt;return}e.mk-=dt;if(e.burn>0&&!e.dead){e.burn-=dt;e.hp-=6*dt;if(e.hp<=0)kill(e)}const d=e.d,px=e.x,py=e.y;ED=d.bd||10;
+ switch(e.ai||d.ai){
  case'sine':e.y+=d.vy*dt;e.x=e.x0+Math.sin(e.t*(d.f||2.2)+e.ph)*(e.amp||70);break;
  case'strafe':if(e.y<220)e.y+=d.vy*dt;else{e.x+=e.dir*80*dt;e.y+=22*dt;if(e.x<40||e.x>440)e.dir*=-1}break;
  case'dive':if(!e.lock){e.y+=d.vy*dt;if(e.y>130){e.lock=1;e.a=ang(e);e.v=200}}else{e.v=Math.min(430,e.v+260*dt);e.x+=Math.cos(e.a)*e.v*dt;e.y+=Math.sin(e.a)*e.v*dt}break;
  case'line':e.y+=(e.y<130?d.vy:22)*dt;e.x=e.x0+Math.sin(e.t*.8)*40;break;
- case'boat':e.y+=(70+10)*dt;e.ta=ang(e);break;
- case'ground':e.y+=(d.gv||70)*dt;e.ta=ang(e);break;
+ case'boat':case'ground':e.ta=ang(e);break;
  case'boss':{// weiche Bewegung ohne Sprünge: Ziel gleitet, Boss folgt gedämpft
   e.p2+=dt;const T=e.p2;let tx=240,ty=195;
-  if(d.move==='cruise'){tx=240+95*Math.sin(T*.22);ty=222+8*Math.sin(T*.5)}
+  if(d.move==='cruise'){tx=(d.cx||240)+(d.ax||95)*Math.sin(T*.22);ty=222+8*Math.sin(T*.5)}
   else if(d.move==='rail'){ty=210+28*Math.sin(T*.3);e.tb=Math.max((e.tb||0)+70*dt,e.y+d.hy+34)}
   else{const q=.35+.16*e.engLeft;tx=240+70*Math.sin(T*.18*q);ty=185+12*Math.sin(T*.7)}
   e.x+=(tx-e.x)*Math.min(1,dt*.9);e.y+=(ty-e.y)*Math.min(1,dt*.75);
@@ -58,14 +61,18 @@ function upE(e,dt){e.t+=dt;e.hit-=dt;if(e.stun>0){e.stun-=dt;return}e.mk-=dt;if(
    if((e.f2-=dt)<=0){e.f2=2.6*(d.m||1);for(let i=0;i<16;i++)eShot(cx,cy,i/16*TAU+T,170,1)}
    if(f<.5&&(e.f3-=dt)<=0){e.f3=.1;e.sp+=.5;eShot(cx,cy,e.sp,200)}}
   if(!e.armored&&e.hp<e.mhp*.5&&R()<dt*8)fx.push({x:e.x+rr(-d.hx,d.hx),y:e.y+rr(-d.hy,d.hy)*.7,vx:0,vy:60,life:1,m:1,r:16,k:1});break}
- case'part':e.ta=ang(e);break}
- if(d.fire&&e.y>20&&e.y<H-120&&(e.fc-=dt)<=0){e.fc=d.rate*DIF[dif].fr;eFire(e,d.fire)}
- if(d.rot!==0&&dt>0)e.rot+=((Math.atan2(e.y-py,e.x-px)-Math.PI/2)-e.rot)*Math.min(1,dt*10);
+ case'part':e.ta=ang(e);if(d.launch&&e.par.y>60&&(e.lc=(e.lc??1.6)-dt)<=0){e.lc=d.rate*DIF[dif].fr;spawn(d.launch,e.x,{y:e.y,ai:'launch',sd:e.x<240?-1:1,amp:55,rot:-Math.PI,gs:.62})}break;
+ case'launch':{// Start vom Katapult: über das Deck beschleunigen, abheben, Kurve und dann normal angreifen
+  const k=e.t;e.gs=.62+.38*Math.min(1,k/1.3);if(k<.45){e.y-=(40+500*k)*dt;e.rot=-Math.PI}else if(k<1.35){const a=-Math.PI/2+(k-.45)/.9*Math.PI*e.sd;e.x+=Math.cos(a)*190*dt;e.y+=Math.sin(a)*190*dt;e.rot=a-Math.PI/2}
+  else{e.ai=0;e.gs=1;e.x0=e.x;e.ph=-e.t*(d.f||2.2);e.rot=Math.atan2(Math.sin(e.rot),Math.cos(e.rot))}break}}
+ if(d.fire&&!e.ai&&e.y>20&&e.y<H-120&&(e.fc-=dt)<=0){e.fc=d.rate*DIF[dif].fr;eFire(e,d.fire)}
+ if(d.rot!==0&&dt>0&&!e.ai)e.rot+=((Math.atan2(e.y-py,e.x-px)-Math.PI/2)-e.rot)*Math.min(1,dt*10);
  if(d.hp>8&&e.hp<e.mhp*.5&&R()<dt*10)fx.push({x:e.x,y:e.y,vx:0,vy:40,life:.9,m:.9,r:12,k:1});
  if(e.y>H+130||e.x<-150||e.x>W+150)e.dead=1}
 function sim(dt){
  if(st=='play')lt+=dt;const sl=ua&&ua.t=='freeze'?.15:1;uaTick(dt);
  while(st=='play'&&si<script.length&&script[si].t<=lt){const s=script[si++];spawn(s.ty,s.x,s.o)}
+ terUpdate(dt*sl,st=='play');
  ev.forEach(v=>{v.t-=dt;if(v.t<=0&&!v.d){v.d=1;v.f()}});ev=ev.filter(v=>!v.d);
  shk=Math.max(0,shk-dt*30);flash=Math.max(0,flash-dt*2);if(LEVELS[lvl].rain&&R()<dt*.2)flash=.45;warn=Math.max(0,warn-dt);banner=Math.max(0,banner-dt);
  if(P.dead>0){P.dead-=dt;if(P.dead<=0){st='over';saveHi()}}
@@ -94,9 +101,9 @@ function sim(dt){
  weaponsUpdate(dt);for(const f of fx){f.life-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.k==3)f.r+=700*dt}
  for(const t of tx){t.life-=dt;t.y-=40*dt}
  pb=pb.filter(b=>!b.dead);eb=eb.filter(b=>!b.dead);en=en.filter(e=>!e.dead);pk=pk.filter(p=>!p.dead);fx=fx.filter(f=>f.life>0);tx=tx.filter(t=>t.life>0)}
-function bg(dt){seaY+=70*dt;foamY+=100*dt;
- if((itm-=dt)<=0){itm=rr(3,7);isl.push({s:S.isl[R()*3|0],x:rr(60,420),y:-200})}
+/* Hintergrund: Meer, Wolken und Gelände ziehen mit der Fluggeschwindigkeit V vorbei; beim Endgegner wird es langsamer */
+function bg(dt){const bs=st=='play'&&en.some(e=>e.d.boss&&!e.dead);V+=((bs?18:70)-V)*Math.min(1,dt*.6);const v=V*(ua&&ua.t=='freeze'?.15:1);seaY+=v*dt;foamY+=(v+30)*dt;
  if((ctm-=dt)<=0){ctm=rr(1.2,3);const i=R()*4|0,x=rr(-40,W-100);cl.push({i,x,y:-140});cs.push({i,x:rr(-40,W-100),y:-140})}
- isl.forEach(o=>o.y+=70*dt);cs.forEach(o=>o.y+=105*dt);cl.forEach(o=>o.y+=215*dt);
- isl=isl.filter(o=>o.y<H+220);cs=cs.filter(o=>o.y<H+140);cl=cl.filter(o=>o.y<H+140)}
+ cs.forEach(o=>o.y+=(v+35)*dt);cl.forEach(o=>o.y+=(v+145)*dt);
+ cs=cs.filter(o=>o.y<H+140);cl=cl.filter(o=>o.y<H+140)}
 for(let i=0;i<500;i++)bg(.03);

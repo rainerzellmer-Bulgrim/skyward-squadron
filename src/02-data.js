@@ -29,20 +29,28 @@ const EN={
  raider:{bd:9,ram:12,hp:3,sc:250,s:'raider',r:23,vy:130,ai:'strafe',rate:1.7,fire:{n:1,sp:0,v:230,oy:10}},
  diver:{bd:0,ram:14,hp:1,sc:150,s:'diver',r:17,vy:90,ai:'dive'},
  bomber:{bd:11,ram:30,hp:18,sc:900,s:'bomber',r:48,vy:50,ai:'line',rot:0,rate:1.5,fire:{n:3,sp:.28,v:210,oy:30}},
- boat:{bd:12,ram:10,hp:6,sc:400,s:'boat',r:26,vy:0,ai:'boat',g:1,rot:0,tu:[[0,6]],ts:'tur_aa',ship:1,rate:2.2,fire:{n:1,sp:0,v:200,oy:6,at:'ta'}},
+ boat:{bd:12,ram:10,hp:6,sc:400,s:'boat',r:26,vy:0,ai:'boat',g:1,dv:-18,wr:16,wl:42,wu:340,rot:0,tu:[[0,6]],ts:'tur_aa',ship:1,rate:2.2,fire:{n:1,sp:0,v:200,oy:6,at:'ta'}},
  ace:{bd:7,ram:12,hp:4,sc:300,s:'ace',r:17,vy:200,ai:'sine',f:4,rate:1.4,fire:{n:3,sp:.12,v:260,oy:8}},
  gunship:{bd:12,ram:40,hp:40,sc:2500,s:'gunship',r:44,vy:45,ai:'line',rot:0,rate:1.1,fire:{n:5,sp:.2,v:200,oy:36},kr:[.5,2]},
  bunker:{bd:10,ram:10,hp:12,sc:700,s:'bunker',r:30,ai:'ground',g:1,rot:0,tu:[[0,0]],ts:'tur_mid',rate:2,fire:{n:5,sp:.22,v:170,oy:0,at:'ta'}},
  flak:{bd:8,ram:10,hp:3,sc:200,s:'flak',r:19,ai:'ground',g:1,rot:0,tu:[[0,0]],ts:'tur_aa',rate:.9,fire:{n:1,sp:0,v:250,oy:0,at:'ta'}},
- cruiser:{bd:14,ram:20,hp:45,sc:3000,s:'cruiser',r:55,gv:40,ai:'ground',g:1,rot:0,tu:[[0,-48],[0,10],[0,56]],ts:'tur_mid',ship:1,rate:1.3,fire:{n:3,sp:.3,v:190,oy:0,at:'ta'},kr:[.6,3]},
+ cruiser:{bd:14,ram:20,hp:45,sc:3000,s:'cruiser',r:55,dv:-30,wr:28,wl:84,wu:780,ai:'ground',g:1,rot:0,tu:[[0,-48],[0,10],[0,56]],ts:'tur_mid',ship:1,rate:1.3,fire:{n:3,sp:.3,v:190,oy:0,at:'ta'},kr:[.6,3]},
  /* Bosse: Waffenzonen (parts) zuerst zerstören, dann ist der Kern verwundbar.
     m = Montagepunkt im Modell (Plane3D.MODELS[...].mounts), s = Bild des Teils, hull = Form der Panzerung (2 Ellipse, 4 kastig) */
- boss:{bd:14,ram:0,hp:160,sc:12000,s:'battleship',r:26,ai:'boss',g:1,rot:0,boss:1,name:'Eiserner Leviathan',m:1,kr:[1,6],move:'cruise',hx:31,hy:172,hull:4,smoke:[8,9],
+ boss:{bd:14,ram:0,hp:160,sc:12000,s:'battleship',r:26,ai:'boss',g:1,rot:0,boss:1,ship:1,wl:160,name:'Eiserner Leviathan',m:1,kr:[1,6],move:'cruise',hx:31,hy:172,hull:4,smoke:[8,9],
   parts:[{m:0,s:'tur_heavy',hp:70,r:22,sc:900,rate:2.4,fire:{n:3,sp:.18,v:190,k:1}},{m:1,s:'tur_heavy',hp:70,r:22,sc:900,rate:2.7,fire:{n:3,sp:.18,v:190,k:1}},
    {m:2,s:'tur_aa',hp:26,r:13,sc:300,rate:.9,fire:{n:1,sp:0,v:270}},{m:3,s:'tur_aa',hp:26,r:13,sc:300,rate:1,fire:{n:1,sp:0,v:270}},
    {m:4,s:'tur_aa',hp:26,r:13,sc:300,rate:.95,fire:{n:1,sp:0,v:270}},{m:5,s:'tur_aa',hp:26,r:13,sc:300,rate:1.05,fire:{n:1,sp:0,v:270}},
    {m:6,s:'tur_rocket',hp:45,r:15,sc:500,rate:3.2,fire:{ring:12,v:150},rot:0}],core:{m:7}},
- boss2:{bd:16,ram:0,hp:220,sc:16000,s:'train',r:24,ai:'boss',g:1,rot:0,boss:1,name:'Glutexpress',m:.85,kr:[1,9],move:'rail',hx:17,hy:184,hull:4,smoke:[5],
+ /* Träger: Flak und Mittelartillerie an den Seiten, das Katapult schießt laufend Jäger ab (launch), Kern ist die Brücke auf der Insel */
+ boss2:{bd:16,ram:0,hp:220,sc:16000,s:'carrier',r:24,ai:'boss',g:1,rot:0,boss:1,ship:1,wl:158,name:'Flugträger Basilisk',m:.85,kr:[1,9],move:'cruise',cx:250,ax:72,hx:34,hy:170,hull:4,smoke:[8],
+  parked:[[-1.25,-7.9],[1.25,-7.9],[-1.25,-10.2],[1.25,-10.2],[-1.25,-12.3],[1.25,-12.3]],
+  parts:[{m:0,s:'tur_aa',hp:30,r:13,sc:300,rate:.9,fire:{n:2,sp:.12,v:260}},{m:1,s:'tur_aa',hp:30,r:13,sc:300,rate:.95,fire:{n:2,sp:.12,v:260}},
+   {m:2,s:'tur_aa',hp:30,r:13,sc:300,rate:1,fire:{n:2,sp:.12,v:260}},{m:3,s:'tur_aa',hp:30,r:13,sc:300,rate:1.05,fire:{n:2,sp:.12,v:260}},
+   {m:4,s:'tur_mid',hp:65,r:16,sc:700,rate:2.1,fire:{n:3,sp:.2,v:210,k:1}},{m:5,s:'tur_mid',hp:65,r:16,sc:700,rate:2.3,fire:{n:3,sp:.2,v:210,k:1}},
+   {m:6,s:'catapult',hp:90,r:20,sc:1200,rot:0,launch:'scout',rate:3.4}],core:{m:7}},
+ /* Panzerzug: fertige Assets für einen späteren reinen Landlevel (zurzeit in keinem Level eingesetzt) */
+ train_boss:{bd:16,ram:0,hp:220,sc:16000,s:'train',r:24,ai:'boss',g:1,rot:0,boss:1,name:'Glutexpress',m:.85,kr:[1,9],move:'rail',hx:17,hy:184,hull:4,smoke:[5],
   parts:[{m:0,s:'tur_rocket',hp:80,r:18,sc:900,rate:2.6,fire:{n:7,sp:.14,v:200},rot:0},{m:1,s:'tur_cannon',hp:90,r:20,sc:1000,rate:2,fire:{n:3,sp:.12,v:230,k:1}},
    {m:2,s:'tur_quad',hp:45,r:14,sc:500,rate:.7,fire:{n:2,sp:.1,v:260}},{m:3,s:'tur_quad',hp:45,r:14,sc:500,rate:.75,fire:{n:2,sp:.1,v:260}}],core:{m:4}},
  boss3:{bd:18,ram:0,hp:300,sc:26000,s:'zeppelin',r:24,ai:'boss',g:1,air:1,rot:0,boss:1,name:'Donnerwal',m:.7,kr:[1,14],move:'float',hx:40,hy:124,hull:2,
@@ -64,7 +72,7 @@ const L1W=[
  {t:40,ty:'diver',n:7,sc:1,dt:.35},
  {t:46,ty:'bomber',x:140},{t:47,ty:'bomber',x:340,drop:{0:'P'}},
  {t:52,ty:'scout',n:6,x:60,dx:70,dt:.4,o:{amp:80}},
- {t:9,ty:'flak',n:2,x:120,dx:240,dt:.5},{t:22,ty:'cruiser',x:240,drop:{0:'C'}},{t:26,ty:'bunker',x:90},{t:27.5,ty:'bunker',x:390},{t:30,ty:'ace',n:3,x:80,dx:160,dt:.5},{t:42,ty:'gunship',x:240,drop:{0:'C'}},{t:44,ty:'flak',n:3,x:80,dx:160,dt:.8},
+ {t:22,ty:'cruiser',x:240,drop:{0:'C'}},{t:30,ty:'ace',n:3,x:80,dx:160,dt:.5},{t:42,ty:'gunship',x:240,drop:{0:'C'}},
  {t:58,ty:'boss',x:240}];
 function expand(L){if(L.gen!=null)return buildL(L.gen).sort((a,b)=>a.t-b.t);const s=[];for(const w of L.waves)for(let i=0;i<(w.n||1);i++)s.push({t:w.t+i*(w.dt||0),ty:w.ty,x:w.sc?40+(i*173)%400:w.x+i*(w.dx||0),o:{...w.o,drop:(w.drop||{})[i]||0}});return s.sort((a,b)=>a.t-b.t)}
 const D=(w,t)=>({w,t});
@@ -76,14 +84,48 @@ function buildL(k){const s=[],a=(t,ty,x,o)=>s.push({t,ty,x,o});let t=2;
   else if(m==3){a(t,'boat',120+w*20%100);a(t+1,'boat',300+w*7%80,{drop:w%5==3?'W':0})}
   else if(m==4)a(t,'bomber',140+w*29%200,{drop:w%2?'B':'P'});
   else if(m==5)for(let i=0;i<n;i++)a(t+i*.35,'scout',430-i*(380/n),{amp:50});
-  else if(m==6){a(t,'bunker',100+w*31%80);a(t+.5,'bunker',380-w*23%80);a(t+1,'flak',240)}
+  else if(m==6){} // Stellungen an Land kommen aus dem Gelände (LEVELS[...].terrain.defs)
   else if(m==7)for(let i=0;i<3;i++)a(t+i*.5,'ace',80+i*160);
   else a(t,w%2?'gunship':'cruiser',240,{drop:'C'});
   t+=4.2-k*.3}
  a(t+3,'boss'+(k+1),240);return s}
 const STORY={intro:[D('','Aurora-Archipel, 1944. Eine Welt aus Inseln, Wind und Licht – bis die Obsidian-Armada kam.'),D('hale','Käpt’n Voss, die Armada hat den Aurora-Kern gestohlen. Die Kristallquelle, die jede Staffel dieser Meere antreibt.'),D('mara','Dann holen wir ihn uns zurück. Wo steht ihre Flotte?'),D('hale','Korallenmeer. Du fliegst allein, die anderen Staffeln sind am Boden.'),D('sparks','Ich hab deine Kiste aufgemotzt! Im Hangar rüstest du alles mit Gold und Kristallen auf. Und bring sie heil zurück!'),D('mara','Kein Versprechen, Sparks. Skyward Squadron, Start!')],
  end:[D('','Der Aurora-Kern leuchtet wieder über dem Archipel.'),D('','Doch am Horizont sammelt sich bereits eine neue Flotte …'),D('','ENDE von KAPITEL 1 – Fortsetzung folgt')]};
+/* Gelände je Stage. Kartenweg d in Pixeln (70 px je Sekunde, bis der Endgegner kommt); x 0..480.
+   islands: Inseln (r/ry Radius, s Formvariante, h Höhe), coast: Küste links als [d, x], structs: Straßen, Häuser, Stege, Mauern, Leuchtturm,
+   defs: Bodenstellungen [Gegner, x, d, Abwurf] – stehen immer auf Land. Schiffe suchen sich beim Erscheinen selbst freies Wasser. */
+const fortW=(x,d,s,a=0)=>[[0,s/2,s+5,5],[0,-s/2,s+5,5],[s/2,0,5,s],[-s/2,0,5,s]].map(([ox,od,w,h])=>({t:'wall',x:x+ox*Math.cos(a)-od*Math.sin(a),d:d+ox*Math.sin(a)+od*Math.cos(a),w,h,a}));
+const hz=(x,d,w,h,c,a)=>({t:'house',x,d,w,h,c,a}),WALL=[214,206,186],RED=[181,85,58],OCH=[200,150,90];
+const TER1={type:'reef',seed:3,reef:1,
+ islands:[{x:30,d:230,r:110,ry:150,s:1},{x:425,d:830,r:46,s:2},{x:255,d:1180,r:20,s:9},
+  {x:105,d:1500,r:70,s:3},{x:390,d:1580,r:60,s:4},{x:55,d:2060,r:32,s:10},
+  {x:85,d:2720,r:80,ry:94,s:5},{x:400,d:2820,r:74,s:6},{x:30,d:3330,r:58,s:11},{x:455,d:3420,r:40,s:12},
+  {x:90,d:3990,r:56,s:7},{x:245,d:4140,r:42,s:13},{x:400,d:4060,r:54,s:8},
+  {x:-5,d:5200,r:52,s:14},{x:485,d:5800,r:52,s:15},{x:-10,d:6600,r:62,s:16},{x:490,d:7400,r:48,s:17},{x:0,d:8300,r:56,s:18}],
+ structs:[{t:'pier',x:150,d:205,w:62,h:7,a:0},{t:'pier',x:138,d:300,w:44,h:6,a:.08},hz(40,215,16,12,WALL),hz(64,262,12,10,RED),hz(22,290,11,14,WALL),hz(78,180,10,9,RED,.3),hz(50,330,13,9,RED,-.2),
+  hz(395,1600,10,8,RED),hz(410,2835,12,9,WALL),{t:'pier',x:450,d:2820,w:34,h:6,a:-.1},hz(85,4005,9,8,WALL)],
+ defs:[['flak',105,1500],['flak',390,1580],['bunker',85,2720],['bunker',400,2820,'P'],['flak',90,3990],['flak',245,4140],['flak',400,4060]]};
+const TER2={type:'coast',seed:5,
+ coast:[[0,170],[500,150],[800,212],[1100,205],[1380,182],[1550,262],[1720,180],[2000,205],[2400,150],[2700,130],[3100,170],[3500,140],[3800,168],[4100,130],[4450,70],[5200,55],[6400,65],[9000,50]],
+ islands:[{x:395,d:2050,r:62,s:4,h:1.2},{x:440,d:3300,r:30,s:8},{x:470,d:5400,r:44,s:9}],
+ structs:[{t:'road',x1:70,d1:-20,x2:95,d2:700,w:9},{t:'road',x1:95,d1:700,x2:110,d2:1300,w:9},{t:'road',x1:110,d1:1300,x2:70,d2:2300,w:9},{t:'road',x1:70,d1:2300,x2:60,d2:3600,w:9},{t:'road',x1:60,d1:3600,x2:25,d2:4600,w:9},
+  {t:'road',x1:110,d1:1300,x2:190,d2:1520,w:6},
+  hz(40,230,14,11,RED),hz(118,260,12,10,WALL),hz(40,300,10,14,OCH),hz(120,330,13,9,RED,.15),hz(132,420,11,8,WALL),
+  hz(130,880,14,10,RED),hz(132,930,12,12,WALL),hz(150,1000,16,10,OCH),hz(60,960,13,11,RED),hz(62,1030,10,13,WALL),hz(140,1080,12,9,RED),
+  {t:'pier',x:240,d:950,w:74,h:8,a:0},{t:'pier',x:232,d:1045,w:58,h:7,a:0},{t:'pier',x:262,d:1000,w:6,h:40,a:0},
+  {t:'light',x:238,d:1560},hz(215,1530,10,8,WALL),
+  hz(30,2950,13,10,RED),hz(118,2980,11,9,WALL),hz(36,3030,10,13,OCH),hz(120,3060,12,10,RED,.2),
+  hz(30,4180,12,10,WALL),hz(80,4230,11,9,RED),{t:'pier',x:150,d:4210,w:40,h:6,a:0},...fortW(395,2050,56,.2)],
+ defs:[['flak',120,700],['flak',200,1500],['bunker',90,2010],['bunker',150,2085],['bunker',395,2050,'P'],['flak',62,2120],['flak',85,2960],['flak',95,3110],['bunker',85,3620,'W'],['flak',110,3740]]};
+const TER3={type:'storm',seed:7,
+ islands:[{x:425,d:300,r:50,s:1,h:1.7},{x:55,d:660,r:70,s:2,h:1.8},{x:430,d:1010,r:40,s:3,h:1.6},
+  {x:100,d:1480,r:72,s:4,h:1.7},{x:390,d:1530,r:66,s:5,h:1.7},{x:245,d:1600,r:30,s:6,h:1.6},
+  {x:35,d:2250,r:55,s:7,h:1.7},{x:455,d:2500,r:46,s:8,h:1.6},{x:60,d:3150,r:50,s:9,h:1.7},{x:435,d:3300,r:40,s:10,h:1.6},
+  {x:95,d:3760,r:72,s:11,h:1.8},{x:390,d:3800,r:70,s:12,h:1.8},{x:245,d:3890,r:36,s:13,h:1.6},
+  {x:115,d:4650,r:95,s:14,h:1.9},{x:405,d:5250,r:80,s:15,h:1.8},{x:160,d:5950,r:100,s:16,h:1.9},{x:420,d:6650,r:72,s:17,h:1.8},{x:95,d:7350,r:90,s:18,h:1.9},{x:380,d:8050,r:85,s:19,h:1.8}],
+ structs:[{t:'light',x:425,d:305},...fortW(55,660,64,.1),...fortW(100,1480,70,.15),...fortW(390,1530,64,-.1),...fortW(95,3760,70,-.12),...fortW(390,3800,68,.1),...fortW(115,4650,90,.05),...fortW(160,5950,96,-.1)],
+ defs:[['flak',55,660],['flak',430,1010],['bunker',100,1480],['bunker',390,1530],['flak',245,1600],['flak',455,2500],['flak',60,3150],['bunker',95,3760],['bunker',390,3800,'P'],['flak',245,3890]]};
 const LEVELS=[
-{name:'Korallenmeer',dm:1,waves:L1W,pre:[D('hale','Ihre Schiffe riegeln den Pass ab, und Bomber sichern den Himmel. Räum den Weg frei, Voss.')],post:[D('vex','Hübsch geflogen, kleine Möwe. Doch der Kern gehört jetzt mir. Komm zur Glutküste, wenn du ihn willst.'),D('hale','Er flieht nach Osten. Folge ihm!')]},
-{name:'Glutküste',dm:1.4,gen:1,tint:'rgba(235,170,60,.26)',pre:[D('sparks','Glutküste: Festungsboote, Sturzflieger, null Deckung. Sammle Kapseln, sonst wird es heiß!')],post:[D('sparks','Der Kern funkt! Vex bringt ihn in die Sturmfront, dort ist der Funk tot.'),D('vex','Kein Funk. Kein Ausweg. Nur ich und du, Voss.'),D('mara','Dann bleibt nur der Sturm.')]},
-{name:'Sturmfront',dm:1.9,gen:2,tint:'rgba(10,16,48,.5)',rain:1,pre:[D('','Die Sturmfront. Blitze zerreißen den Himmel.'),D('mara','Sparks, ich höre dich kaum … Alles auf eine Karte.')],post:[D('vex','Unmöglich … der Kern …'),D('mara','Er gehört niemandem, Vex. Er gehört dem Himmel.')]}];
+{name:'Korallenmeer',dm:1,waves:L1W,terrain:TER1,pre:[D('hale','Ihre Schiffe riegeln den Pass ab, und Bomber sichern den Himmel. Räum den Weg frei, Voss.')],post:[D('vex','Hübsch geflogen, kleine Möwe. Doch der Kern gehört jetzt mir. Komm zur Glutküste, wenn du ihn willst.'),D('hale','Er flieht nach Osten. Folge ihm!')]},
+{name:'Glutküste',dm:1.4,gen:1,terrain:TER2,tint:'rgba(235,150,60,.1)',pre:[D('sparks','Glutküste: Batterien an Land, Kanonenboote vor der Küste und irgendwo da draußen ein Träger der Armada. Sammle Kapseln, sonst wird es heiß!')],post:[D('sparks','Der Kern funkt! Vex bringt ihn in die Sturmfront, dort ist der Funk tot.'),D('vex','Kein Funk. Kein Ausweg. Nur ich und du, Voss.'),D('mara','Dann bleibt nur der Sturm.')]},
+{name:'Sturmfront',dm:1.9,gen:2,terrain:TER3,tint:'rgba(10,16,48,.3)',rain:1,pre:[D('','Die Sturmfront. Blitze zerreißen den Himmel.'),D('mara','Sparks, ich höre dich kaum … Alles auf eine Karte.')],post:[D('vex','Unmöglich … der Kern …'),D('mara','Er gehört niemandem, Vex. Er gehört dem Himmel.')]}];

@@ -8,7 +8,7 @@ const ARTS = {
   ace: { id: 'e_ace', fit: 54, yaw: Math.PI }, bomber: { id: 'e_bomber', fit: 116, yaw: Math.PI }, gunship: { id: 'e_gunship', fit: 124, yaw: Math.PI },
   boat: { s: 14 }, cruiser: { s: 14 }, bunker: { s: 14 }, flak: { s: 14 },
   tur_aa: { s: 14 }, tur_mid: { s: 14 }, tur_heavy: { s: 13 }, tur_quad: { s: 12 }, tur_cannon: { s: 12 }, tur_rocket: { s: 12 },
-  battleship: { s: 13, boss: 1 }, train: { s: 12, boss: 1 }, zeppelin: { s: 11, yaw: Math.PI, boss: 1 }, zp_engine: { s: 11, yaw: Math.PI }, tesla: { s: 11 }, zp_hatch: { s: 11, yaw: Math.PI },
+  battleship: { s: 13, boss: 1 }, carrier: { s: 12, boss: 1 }, catapult: { s: 12 }, train: { s: 12, boss: 1, later: 1 }, zeppelin: { s: 11, yaw: Math.PI, boss: 1 }, zp_engine: { s: 11, yaw: Math.PI }, tesla: { s: 11 }, zp_hatch: { s: 11, yaw: Math.PI },
 };
 for (const k in ARTS) ARTS[k].id = ARTS[k].id || k;
 let W3 = null, M3 = {};
@@ -52,21 +52,22 @@ function pump3() {
   if (!W3) {
     W3 = [];
     try {
-      const src = `(${plane3dModule})(self);const M={};onmessage=e=>{const d=e.data,m=M[d.id]||(M[d.id]=Plane3D.build(d.id)),r=Plane3D.render(m,d.o);postMessage({id:d.id,a:d.a,roll:d.roll,w:r.w,h:r.h,data:r.data.buffer,anchors:r.anchors},[r.data.buffer])};`;
+      const src = `(${plane3dModule})(self);const M={};onmessage=e=>{const d=e.data;if(d.t){const r=Plane3D.terrain(d.o.L,d.o.d1,d.o.w,d.o.h,d.o.k);postMessage({t:d.t,w:r.w,h:r.h,data:r.data.buffer},[r.data.buffer]);return}const m=M[d.id]||(M[d.id]=Plane3D.build(d.id)),r=Plane3D.render(m,d.o);postMessage({id:d.id,a:d.a,roll:d.roll,w:r.w,h:r.h,data:r.data.buffer,anchors:r.anchors},[r.data.buffer])};`;
       const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
       for (let i = 0; i < ((navigator.hardwareConcurrency || 2) >= 4 ? 2 : 1); i++) {
         const w = new Worker(url); w.job = null;
-        w.onmessage = e => { w.job = null; e.data.a ? doneArt(e.data.a, e.data) : done3(e.data.id, e.data.roll, e.data); };
-        w.onerror = e => { e.preventDefault(); if (w.job) { PEND3.delete(w.job.a ? 'a:' + w.job.a : w.job.id + ':' + w.job.r); Q3.unshift(w.job); } w.terminate(); W3 = W3.filter(x => x !== w); pump3(); };
+        w.onmessage = e => { w.job = null; e.data.t ? doneTer(e.data.t, e.data) : e.data.a ? doneArt(e.data.a, e.data) : done3(e.data.id, e.data.roll, e.data); };
+        w.onerror = e => { e.preventDefault(); if (w.job) { PEND3.delete(w.job.t ? 't:' + w.job.t : w.job.a ? 'a:' + w.job.a : w.job.id + ':' + w.job.r); Q3.unshift(w.job); } w.terminate(); W3 = W3.filter(x => x !== w); pump3(); };
         W3.push(w);
       }
     } catch (e) { W3 = []; }
   }
-  if (W3.length) { for (const w of W3) if (!w.job && Q3.length) { const j = Q3.shift(); w.job = j; if (j.a) { PEND3.add('a:' + j.a); w.postMessage({ id: ARTS[j.a].id, a: j.a, o: optArt(j.a) }); } else { PEND3.add(j.id + ':' + j.r); w.postMessage({ id: j.id, roll: j.r, o: opt3(j.id, j.r) }); } } return; }
+  if (W3.length) { for (const w of W3) if (!w.job && Q3.length) { const j = Q3.shift(); w.job = j; if (j.t) { PEND3.add('t:' + j.t); w.postMessage({ t: j.t, o: optTer(j) }); } else if (j.a) { PEND3.add('a:' + j.a); w.postMessage({ id: ARTS[j.a].id, a: j.a, o: optArt(j.a) }); } else { PEND3.add(j.id + ':' + j.r); w.postMessage({ id: j.id, roll: j.r, o: opt3(j.id, j.r) }); } } return; }
   if (pump3.busy || !Q3.length) return; // Ersatzweg ohne Worker: ein Bild pro Durchgang im Hauptthread
   pump3.busy = true;
   setTimeout(() => {
     const j = Q3.shift(); pump3.busy = false; if (!j) return;
+    if (j.t) { const o = optTer(j), r = Plane3D.terrain(o.L, o.d1, o.w, o.h, o.k); doneTer(j.t, { ...r, data: r.data.buffer }); return; }
     const id = j.a ? ARTS[j.a].id : j.id, m = M3[id] || (M3[id] = Plane3D.build(id)), res = Plane3D.render(m, j.a ? optArt(j.a) : opt3(j.id, j.r));
     j.a ? doneArt(j.a, { ...res, data: res.data.buffer }) : done3(j.id, j.r, { ...res, data: res.data.buffer });
   }, 0);
@@ -76,7 +77,7 @@ setTimeout(() => { // nach dem Laden aller Module
   need3(PL[sel].s, true); PL.forEach(p => need3(p.s, false));
   for (const k in ARTS) if (!ARTS[k].boss) needArt(k, false);
   PL.forEach(p => ROLLS3.forEach(r => queue3(p.s, r, false)));
-  for (const k in ARTS) if (ARTS[k].boss) needArt(k, false);
+  for (const k in ARTS) if (ARTS[k].boss && !ARTS[k].later) needArt(k, false); // later: Assets für spätere Level erst bei Bedarf
   pump3();
 }, 0);
 function frame3(set, deg) {
