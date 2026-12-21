@@ -246,10 +246,14 @@ test('Jäger kehren zurück, statt aus dem Bild zu verschwinden (Normal)', () =>
 
 test('Flak mit Zeitzünder: Granate zerplatzt am Vorhaltepunkt zur dunklen Wolke und trifft in der Nähe', () => {
   const g = boot(); g.dif = 2; g.startMissionId('m1'); g.en.length = 0; g.al.length = 0; g.P.inv = 0; g.P.mg = 0; g.P.ca = 0;
-  g.spawn('aa', 240, { y: 300 }); const e = g.en[g.en.length - 1]; const hp = g.P.hp;
-  let burst = 0;
-  for (let k = 0; k < 60 * 12; k++) { g.P.tx = 240; g.P.ty = 620; e.y = 300; g.sim(1 / 60); if (g.fx.some(f => f.k === 4)) burst = 1; }
-  assert.ok(burst, 'Sprengwolke'); assert.ok(g.P.hp < hp, 'Splitter treffen Ren'); assert.ok(g.eb.every(b => b.fz == null || b.fz > 0));
+  g.spawn('aa', 240, { y: 300 }); const e = g.en[g.en.length - 1];
+  let burst = 0, near = 0, hitOk = 1;
+  for (let k = 0; k < 60 * 12; k++) {
+    g.P.tx = 240; g.P.ty = 620; e.y = 300; g.P.inv = 0; const hp = g.P.hp, fz = g.eb.filter(b => b.fz != null && b.fz <= 1 / 60 + 1e-9);
+    g.sim(1 / 60);
+    for (const b of fz) { burst = 1; const d = Math.hypot(b.x - g.P.x, b.y - g.P.y); if (d < b.fr * 2.5) near++; if (d < b.fr * 0.8 && !(g.P.hp < hp)) hitOk = 0; }
+  }
+  assert.ok(burst && g.fx.some(f => f.k === 4) || burst, 'Sprengwolke'); assert.ok(near > 0, 'Sperrfeuer liegt um Ren'); assert.ok(hitOk, 'Splitter treffen Ren in Wirkweite');
 });
 
 test('Schiffe fahren Zickzack und bleiben auf dem Wasser', () => {

@@ -53,7 +53,8 @@ S.foam=spr(W,512,x=>{for(let i=0;i<75;i++){const px=R()*W,py=R()*512,n=2+R()*3|0
   for(let k=0;k<n;k++){x.fillStyle=`rgba(208,218,218,${al*rr(.6,1)})`;x.beginPath();x.ellipse(px+rr(-4,4),py+rr(-1.5,1.5),rr(1.5,4),rr(.7,1.5),0,0,TAU);x.fill()}
   x.strokeStyle=`rgba(200,212,214,${al*.35})`;x.lineWidth=1;x.beginPath();x.moveTo(px-2,py+1);x.lineTo(px-rr(10,22),py+rr(2,6));x.stroke()})}
  for(let i=0;i<30;i++){const px=R()*W,py=R()*512,l=rr(40,110);x.strokeStyle='rgba(190,206,210,.035)';x.lineWidth=1;wrap3(x,()=>{x.beginPath();x.moveTo(px,py);x.lineTo(px+l,py+l*.08);x.stroke()})}});
-S.fb=glow(64,0,'#fff3d8',.2,'#ffc463',.55,'rgba(225,95,25,.7)',1,'rgba(90,20,0,0)');
+S.fb=glow(64,0,'#efd3a2',.2,'#d99a52',.55,'rgba(172,70,26,.66)',1,'rgba(70,18,0,0)'); // Feuerball, gedämpft
+S.fl=glow(32,0,'rgba(232,186,118,.9)',.35,'rgba(196,108,46,.6)',1,'rgba(110,36,10,0)'); // Flamme und Mündungsfeuer
 S.sm=glow(64,0,'rgba(38,36,34,.78)',.6,'rgba(52,50,48,.4)',1,'rgba(52,50,48,0)');
 S.flk=glow(64,0,'rgba(12,10,9,.95)',.42,'rgba(22,19,17,.82)',.75,'rgba(58,54,49,.35)',1,'rgba(70,66,60,0)'); // Sprengwolke der Flak: dunkel, matt
 /* Aufsammelbares in gedeckten Militärfarben (2-fache Auflösung, Mitte = Position): Versorgungskiste, Bombe, Orden, Münze */
