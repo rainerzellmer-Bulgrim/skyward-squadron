@@ -26,7 +26,7 @@ function boot(save) {
   // Ein Funktionsrumpf, damit das Spiel und der Testcode denselben Gültigkeitsbereich teilen.
   const api = `return {
     get st(){return st}, get P(){return P}, get en(){return en}, get pb(){return pb}, get eb(){return eb}, get al(){return al}, get SAVE(){return SAVE}, get RES(){return RES},
-    get lvl(){return lvl}, get TER(){return TER}, get V(){return V}, get lt(){return lt}, get cy(){return cy}, set dif(v){dif=v}, get dif(){return dif}, get MG(){return MG}, get fx(){return fx}, DIF, GRPS,
+    get lvl(){return lvl}, get TER(){return TER}, get V(){return V}, get lt(){return lt}, get cy(){return cy}, set dif(v){dif=v}, get dif(){return dif}, get MG(){return MG}, get fx(){return fx}, DIF, GRPS, eraOf, datum, get ERA(){return ERA},
     PL, EN, AL, GUNS, LEVELS, SCENES, CH, BG, MPL, MPOSE, EXB, LAY, mComp, story, mTap, newCampaign, resume, startMissionId, afterMission, startLevel, action,
     openLog, campTap, campDown, campMove, campUp, titleTap, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3,
   };`;
@@ -215,6 +215,21 @@ test('Gelände: Flak steht an Land, Schiffe fahren auf Wasser, im Dschungel kein
 });
 
 /* ===== Gegner-KI ===== */
+test('Hoheitszeichen nach Datum: Stern, ab 28.6.1943 mit Balken und rotem Rand, ab Herbst 1943 blauer Rand; B-25 und Hellcat bauen', () => {
+  const g = boot(), L = d => ({ date: d });
+  assert.equal(g.datum(L('2. November 1943')), 19431102);
+  assert.deepEqual(['12. Juni 1943', '28. Juni 1943', '30. August 1943', '2. November 1943', '17. Februar 1944'].map(d => g.eraOf(L(d))), [0, 1, 1, 2, 2]);
+  for (const l of g.LEVELS.filter(l => l.script)) assert.equal(g.eraOf(l), 0, l.id + ' liegt vor dem 28. Juni 1943');
+  const S = g.Plane3D.SPECS;
+  for (const id of ['f4f', 'f4u', 'p38', 'b25', 'f6f']) {
+    assert.equal(S[id + '@0'].paint.wing.emblem.shape, 'star', id);
+    assert.equal(S[id + '@1'].paint.wing.emblem.edge, '#7a2a24', id + ' roter Rand');
+    assert.equal(S[id + '@2'].paint.wing.emblem.edge, S[id].paint.wing.emblem.disc, id + ' blauer Rand');
+  }
+  assert.ok(!S['a6m2@1'], 'japanische Maschinen behalten die Hinomaru');
+  for (const id of ['b25@2', 'f6f@2', 'p38@1']) { const m = g.Plane3D.build(id); assert.ok(m.radius > 4, id); }
+  g.dif = 1; g.startMissionId('m1'); assert.equal(g.ERA, 0);
+});
 test('Rotten: Gruppen fliegen mit Führer und Rottenflieger, Schwärme teilen sich die Aufgaben', () => {
   const g = boot(); g.dif = 1; g.startMissionId('m1'); fly(g, 12, { aim: false });
   const f = g.en.filter(e => e.ty === 'f4f'); assert.ok(f.length >= 2, 'Wildcats im Bild');

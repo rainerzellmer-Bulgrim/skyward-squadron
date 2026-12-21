@@ -19,9 +19,18 @@ Im Spiel: Die MGs feuern selbst, sobald ein Ziel vor der Nase liegt (Feuerdiszip
 | G4M1 Typ 1 | Bomber des Admirals, verbündet | Dunkelgrün, rotes Rund |
 | F4F-4 Wildcat | Gegner | Blaugrau über Hellgrau, Stern ohne Balken |
 | F4U-1 Corsair | Gegner | Blaugrau über Hellgrau, Stern ohne Balken |
-| P-38G Lightning | Gegner | Olivgrün über Neutralgrau, Stern ohne Balken |
+| P-38G Lightning | Gegner | Olivgrün über Neutralgrau, Hoheitszeichen nach Datum |
+| B-25D Mitchell (Strafer) | Gegner (Rabaul) | Olivgrün über Neutralgrau; Bugnase mit vier 12,7 mm, je zwei 12,7 mm in Seitenpaketen, Rückenturm hinter dem Flügel |
+| F6F-3 Hellcat | Gegner (Truk) | Dreifarbenanstrich der Navy, oben dunkles Seeblau |
 
-Der amerikanische Stern bekam erst am 28. Juni 1943 seitliche Balken; bis dahin steht er ohne Balken auf der linken Flügeloberseite. US-Schiffe tragen 1943 den Anstrich Measure 21 (Rumpf Navy Blue, Deck Deck Blue).
+Das US-Hoheitszeichen auf der linken Flügeloberseite richtet sich nach dem Missionsdatum (`eraOf` in `02-data.js`, Fassungen `id@0..2` in `01-plane3d.js`):
+
+| Zeitraum | Hoheitszeichen |
+|---|---|
+| bis 27. Juni 1943 | weißer Stern im blauen Kreis |
+| 28. Juni bis Mitte September 1943 | Stern mit weißen Balken, roter Rand |
+| ab Mitte September 1943 | Stern mit weißen Balken, blauer Rand |
+ US-Schiffe tragen 1943 den Anstrich Measure 21 (Rumpf Navy Blue, Deck Deck Blue).
 
 ## Taktik der Gegner (Werte in `EN`, Verhalten in `src/09-ai.js`)
 

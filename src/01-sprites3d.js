@@ -6,13 +6,17 @@ const ROLLS3 = [0, -10, 10, -20, 20, -30, 30, -40, 40], F3 = {}, Q3 = [], PEND3 
 const ARTS = {
   // Flugzeuge im selben Maßstab wie die Spielermaschine (5,95 px je Meter), Nase nach unten; das Spiel dreht sie in Flugrichtung
   zero: { id: 'a6m2w', s: 5.95, yaw: Math.PI }, val: { id: 'd3a2', s: 5.95, yaw: Math.PI }, betty: { id: 'g4m1', s: 5.95, yaw: Math.PI },
-  f4f: { s: 5.95, yaw: Math.PI }, f4u: { s: 5.95, yaw: Math.PI }, p38: { s: 5.95, yaw: Math.PI },
+  // us: Hoheitszeichen nach Missionsdatum (ERA), das Bild wird bei einem neuen Abschnitt neu gerendert
+  f4f: { s: 5.95, yaw: Math.PI, us: 1 }, f4u: { s: 5.95, yaw: Math.PI, us: 1 }, p38: { s: 5.95, yaw: Math.PI, us: 1 },
+  f6f: { s: 5.95, yaw: Math.PI, us: 1, later: 1 }, b25: { s: 5.95, yaw: Math.PI, us: 1, later: 1 },
   boat: { s: 14 }, cruiser: { s: 14 }, bunker: { s: 14 }, flak: { s: 14 },
   tur_aa: { s: 14 }, tur_mid: { s: 14 }, tur_heavy: { s: 13, later: 1 },
   battleship: { s: 13, boss: 1, later: 1 }, carrier: { s: 12, boss: 1, later: 1 }, // für spätere Missionen
 };
 for (const k in ARTS) ARTS[k].id = ARTS[k].id || k;
-let W3 = null, M3 = {};
+let W3 = null, M3 = {}, ERA = 0;
+const artId = k => ARTS[k].us ? ARTS[k].id + '@' + ERA : ARTS[k].id; // Modell für das aktuelle Datum
+function setEra(e) { if (e === ERA) return; ERA = e; for (const k in ARTS) if (ARTS[k].us && S[k] && S[k].k) needArt(k, false); }
 const can3 = typeof ImageData !== 'undefined';
 function optArt(key) { const A = ARTS[key], k = DPR; return A.fit ? { fitPx: A.fit * k, yaw: A.yaw || 0, ss: 3, shadowRes: 512 } : { scale: A.s * k, auto: true, yaw: A.yaw || 0, roll: A.roll || 0, ss: A.boss || A.ink ? 2 : 3, shadowRes: A.boss ? 1024 : 512 }; }
 /* 3D-Bild in Manga-Tusche umrechnen: Umriss, Schwarz, Rasterpunkte, Papier; rote Hoheitszeichen bleiben Krapprot */
@@ -41,12 +45,13 @@ function doneArt(key, res) {
   const c = document.createElement('canvas'); c.width = res.w; c.height = res.h; c.k = DPR;
   c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(res.data), res.w, res.h), 0, 0);
   if (ARTS[key] && ARTS[key].ink) { S[key] = inkify(c); pump3(); return; }
-  const sh = shade(c); sh.k = DPR; S[key] = c; S[key + 's'] = sh; S[key].an = res.anchors;
+  const sh = shade(c); sh.k = DPR; S[key] = c; S[key + 's'] = sh; S[key].an = res.anchors; c.id = res.id;
+  if (ARTS[key] && ARTS[key].us && res.id !== artId(key)) needArt(key); // inzwischen ein anderes Datum: neu rendern
   pump3();
 }
 /* Bild eines Gegners, Turms oder Bosses vorziehen (front) oder hinten anstellen */
 function needArt(key, front = true) {
-  if (!can3 || (S[key] && S[key].k) || PEND3.has('a:' + key)) return;
+  if (!can3 || (S[key] && S[key].k && (!ARTS[key].us || S[key].id === artId(key))) || PEND3.has('a:' + key)) return;
   const i = Q3.findIndex(q => q.a === key); if (i >= 0) { if (!front) return; Q3.splice(i, 1); }
   front ? Q3.unshift({ a: key }) : Q3.push({ a: key }); pump3();
 }
@@ -85,14 +90,14 @@ function pump3() {
       }
     } catch (e) { W3 = []; }
   }
-  if (W3.length) { for (const w of W3) if (!w.job && Q3.length) { const j = Q3.shift(); w.job = j; if (j.t) { PEND3.add('t:' + j.t); w.postMessage({ t: j.t, o: optTer(j) }); } else if (j.a) { PEND3.add('a:' + j.a); w.postMessage({ id: ARTS[j.a].id, a: j.a, o: optArt(j.a) }); } else { PEND3.add(j.id + ':' + j.r); w.postMessage({ id: j.id, roll: j.r, o: opt3(j.id, j.r) }); } } return; }
+  if (W3.length) { for (const w of W3) if (!w.job && Q3.length) { const j = Q3.shift(); w.job = j; if (j.t) { PEND3.add('t:' + j.t); w.postMessage({ t: j.t, o: optTer(j) }); } else if (j.a) { PEND3.add('a:' + j.a); w.postMessage({ id: artId(j.a), a: j.a, o: optArt(j.a) }); } else { PEND3.add(j.id + ':' + j.r); w.postMessage({ id: j.id, roll: j.r, o: opt3(j.id, j.r) }); } } return; }
   if (pump3.busy || !Q3.length) return; // Ersatzweg ohne Worker: ein Bild pro Durchgang im Hauptthread
   pump3.busy = true;
   setTimeout(() => {
     const j = Q3.shift(); pump3.busy = false; if (!j) return;
     if (j.t) { const o = optTer(j), r = o.cloud ? Plane3D.clouds(o.C, o.d1, o.w, o.h, o.k) : Plane3D.terrain(o.L, o.d1, o.w, o.h, o.k); doneTer(j.t, { ...r, data: r.data.buffer }); return; }
-    const id = j.a ? ARTS[j.a].id : j.id, m = M3[id] || (M3[id] = Plane3D.build(id)), res = Plane3D.render(m, j.a ? optArt(j.a) : opt3(j.id, j.r));
-    j.a ? doneArt(j.a, { ...res, data: res.data.buffer }) : done3(j.id, j.r, { ...res, data: res.data.buffer });
+    const id = j.a ? artId(j.a) : j.id, m = M3[id] || (M3[id] = Plane3D.build(id)), res = Plane3D.render(m, j.a ? optArt(j.a) : opt3(j.id, j.r));
+    j.a ? doneArt(j.a, { ...res, id, data: res.data.buffer }) : done3(j.id, j.r, { ...res, data: res.data.buffer });
   }, 0);
 }
 setTimeout(() => { // nach dem Laden aller Module

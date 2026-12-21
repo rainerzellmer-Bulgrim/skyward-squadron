@@ -192,6 +192,9 @@ function build(id) {
     m.ellipsoid([0, yh, zt + 0.15], [0.2, 0.23, 0.21], HELM, 10, 18);
   }
   const RG = D.rearGun; if (RG) { const z = F.top(RG.y0) + RG.z; m.cylY(0, z, RG.y1, RG.y0, 0.045, GUN, 8); }
+  // Waffenturm (Glaskuppel mit Zwillings-MG nach hinten)
+  const TU = D.turret; if (TU) { const zt = F.top(TU.y); m.ellipsoid([0, TU.y, zt - 0.05], [TU.r, TU.r, TU.r * 0.75], GLASS, 10, 18);
+    for (let i = 0; i < (TU.guns || 2); i++) m.cylY((i - 0.5) * 0.24, zt + TU.r * 0.3, TU.y - TU.r * 2.2, TU.y - TU.r * 0.4, 0.045, GUN, 8); }
   // feste Fahrwerksverkleidungen (Radschuhe), ragen vor die Flügelvorderkante
   const SP = D.spats; if (SP) for (const s of [1, -1]) m.ellipsoid([s * SP.x, SP.y, SP.z], SP.r, SPAT, 10, 18);
   if (D.antenna) m.ellipsoid([0, D.antenna.y, F.top(D.antenna.y) + 0.16], [0.026, 0.09, 0.2], DARK, 6, 10);
@@ -286,9 +289,11 @@ function livery(mdl, part, pa, pb, x, y, z) {
           const k = (Em.r || 0.62) / 0.62, dx = (X - Em.u * G.span) / k, dy = (y - midAt(G, Em.u)) / k, rr = Math.hypot(dx, dy);
           if (Em.shape === 'hinomaru') { if (rr < 0.62) coat(Em.ring && rr > 0.52 ? Em.ring : Em.disc); }
           else {
-            const bar = Em.shape === 'starbar' && Math.abs(dy) < 0.2 && Math.abs(dx) < 1.15;
-            if (bar && rr >= 0.5) coat(Math.abs(dy) > 0.15 || Math.abs(dx) > 1.1 ? Em.disc : Em.mark);
-            if (rr < 0.5) { coat(Em.disc); if (inStar(dx, dy, 0.44)) coat(Em.mark); }
+            // Stern mit Balken (ab 28. Juni 1943): Balken je ein Radius lang und einen halben Radius hoch, ringsum ein Rand (Em.edge: erst rot, ab Herbst 1943 blau)
+            const sb = Em.shape === 'starbar', ax = Math.abs(dx), ay = Math.abs(dy), e = sb ? 0.07 : 0;
+            if (sb && (rr < 0.5 + e || (ax < 1.0 + e && ay < 0.125 + e))) coat(Em.edge || Em.disc);
+            if (sb && rr >= 0.5 && ax < 1.0 && ay < 0.125) coat(Em.mark);
+            if (rr < 0.5) { coat(Em.disc); if (inStar(dx, dy, 0.475)) coat(Em.mark); }
           }
         }
         else if (Em) {
@@ -467,6 +472,16 @@ const SPECS = {
 /* ---------- Historische Flugzeuge 1943–1945 (Maße in Metern, Farben dunkel angesetzt, weil der Renderer aufhellt) ---------- */
 const HINO = { shape: 'hinomaru', u: 0.6, r: 0.62, disc: '#7c141b', ring: '#c8c4ba' }, IJN_LE = { u0: 0.06, u1: 0.42, w: 0.2, c: '#a2771f' };
 const STAR = { shape: 'star', u: 0.62, r: 0.6, disc: '#1d2a44', mark: '#c9ccd0', only: -1 }, STARBAR = { ...STAR, shape: 'starbar', r: 0.52 };
+/* Hoheitszeichen der USA nach Datum (Abschnitt ERA, siehe eraOf in 02-data.js): 0 = Stern im Kreis, 1 = mit Balken und rotem Rand (28. Juni bis Mitte September 1943),
+   2 = mit Balken und blauem Rand. Jedes US-Modell bekommt die Fassungen id@0, id@1, id@2 */
+const US_EDGE = ['', '#7a2a24', null];
+function usEras() {
+  for (const id of Object.keys(SPECS)) {
+    const P = SPECS[id].paint, E = P && P.wing && P.wing.emblem; if (!E || E.shape !== 'star' || id.includes('@')) continue;
+    SPECS[id + '@0'] = SPECS[id];
+    for (const e of [1, 2]) SPECS[id + '@' + e] = { ...SPECS[id], paint: { ...P, wing: { ...P.wing, emblem: { ...E, shape: 'starbar', r: E.r * 0.82, edge: US_EDGE[e] || E.disc } } } };
+  }
+}
 Object.assign(SPECS, {
   a6m2: { // Mitsubishi A6M2 Typ 0 Modell 21: Spannweite 12,0 m, Länge 9,06 m, Sternmotor Sakae 12, 2× 7,7 mm im Rumpf, 2× 20 mm in den Flügeln
     fit: 1,
@@ -548,8 +563,36 @@ Object.assign(SPECS, {
     paint: { fs: [-1.0, 0.0, 1.0, 2.2, 2.9], body: { c: '#2f2f22', gloss: 28, spec: 0.14 }, nac: { c: '#2f2f22', ring: '#2f2f22', pin: '#1a1a14' }, spin: { c: '#2a2a20' },
       wing: { gl: 28, sp: 0.1, c: '#2f2f22', under: '#7c7e80', emblem: { ...STAR, u: 0.66, r: 0.66 } } },
   },
+  b25: { // North American B-25D Mitchell als Tiefangreifer („Strafer“) der 5. US-Luftflotte: Spannweite 20,6 m, Länge 16,1 m, zwei Wright R-2600, doppeltes Seitenleitwerk,
+        // geschlossene Bugnase mit vier 12,7 mm, dazu je zwei 12,7 mm in Seitenpaketen am Rumpf; Rückenturm hinter dem Flügel mit zwei 12,7 mm
+    fit: 1,
+    fuse: { y0: -8.0, y1: 8.1, n: 2.1, W: [[0, .14], [.08, .3], [.25, .5], [.45, .62], [.65, .66], [.82, .64], [.93, .56], [1, .34]], H: [[0, .2], [.08, .34], [.25, .58], [.45, .74], [.65, .8], [.82, .78], [.93, .66], [1, .36]], Z: [[0, .35], [.3, .12], [.55, 0], [1, -.05]] },
+    nac: { x: 2.75, y0: -2.4, y1: 4.3, n: 2.1, Z: -0.1, W: [[0, .08], [.25, .42], [.55, .62], [.85, .66], [1, .6]], H: [[0, .1], [.25, .44], [.55, .64], [.85, .68], [1, .62]], spinner: { y0: 4.25, y1: 4.6, r: 0.22 }, prop: { R: 1.9, n: 3 }, exh: { y0: 3.0, dy: 0.25, n: 3, z: 0.1 } },
+    wing: { span: 10.3, cr: 4.2, ct: 1.6, le0: 2.6, le1: 1.2, u0: 0.9, t0: 0.16, t1: 0.1, z0: -0.15, dih: 4, camber: 0.02 },
+    stab: { span: 3.35, cr: 2.2, ct: 1.6, le0: -6.1, le1: -6.4, u0: 0.95, t0: 0.1, z0: 0.35 },
+    fins: [{ x: 3.3, cr: 1.9, ct: 1.2, le0: -6.0, le1: -6.6, u0: 0.5, t0: 0.11, z0: -0.5, z1: 1.5 }, { x: -3.3, cr: 1.9, ct: 1.2, le0: -6.0, le1: -6.6, u0: 0.5, t0: 0.11, z0: -0.5, z1: 1.5 }],
+    canopy: CAN([[0, .3], [.15, .45], [.45, .5], [.75, .46], [.92, .3], [1, .05]], [[0, .05], [.15, .4], [.45, .48], [.75, .44], [.92, .28], [1, .04]], 6.1, 4.5),
+    noseGuns: [{ x: -0.22, z: 0.05, y0: 7.6, y1: 8.5 }, { x: 0.22, z: 0.05, y0: 7.6, y1: 8.5 }, { x: -0.12, z: 0.3, y0: 7.6, y1: 8.4 }, { x: 0.12, z: 0.3, y0: 7.6, y1: 8.4 },
+      { x: -0.72, z: -0.15, y0: 4.6, y1: 6.1, r: 0.09 }, { x: -0.72, z: 0.1, y0: 4.6, y1: 6.1, r: 0.09 }, { x: 0.72, z: -0.15, y0: 4.6, y1: 6.1, r: 0.09 }, { x: 0.72, z: 0.1, y0: 4.6, y1: 6.1, r: 0.09 }],
+    turret: { y: -2.3, r: 0.55, guns: 2 }, pilot: { y: 5.4 }, tail: [0, -7.9, 0.8],
+    paint: { fs: [-6.5, -4.0, -1.5, 1.0, 3.5, 6.0], body: { c: '#3b3b29', gloss: 22, spec: 0.12 }, nac: { c: '#3b3b29', ring: '#34342a', pin: '#1d1d16' }, spin: { c: '#2a2a22' },
+      wing: { gl: 22, sp: 0.08, c: '#3b3b29', under: '#6c6e6e', emblem: { ...STAR, u: 0.72, r: 1.05 } } }, // Olivgrün über Neutralgrau
+  },
+  f6f: { // Grumman F6F-3 Hellcat: Spannweite 13,1 m, Länge 10,2 m, wuchtiger Rumpf, gerade Flügel mit stumpfen Enden, 6× 12,7 mm; Dreifarbenanstrich der Navy
+    fit: 1,
+    fuse: { y0: -5.0, y1: 5.2, n: 2.0, W: [[0, .08], [.1, .2], [.3, .44], [.5, .62], [.65, .7], [.8, .74], [.92, .74], [1, .68]], H: [[0, .12], [.1, .24], [.3, .48], [.5, .66], [.65, .76], [.8, .8], [.92, .78], [1, .7]], Z: [[0, .3], [.4, .06], [.6, 0], [1, 0]] },
+    wing: { span: 6.55, cr: 3.2, ct: 1.75, le0: 1.5, le1: 0.85, u0: 0.93, t0: 0.15, t1: 0.1, z0: -0.35, dih: 7, camber: 0.02 },
+    stab: { span: 2.55, cr: 1.45, ct: 0.85, le0: -3.75, le1: -4.05, u0: 0.75, t0: 0.1, z0: 0.15 },
+    fin: { cr: 1.9, ct: 0.9, le0: -3.4, le1: -4.6, u0: 0.65, t0: 0.1, z0: 0.2, z1: 1.75 },
+    canopy: CAN([[0, .3], [.12, .4], [.35, .43], [.65, .4], [.88, .24], [1, .04]], [[0, .05], [.12, .38], [.35, .46], [.65, .42], [.88, .24], [1, .03]], 0.7, -1.2),
+    spinner: { y0: 5.1, y1: 5.65, r: 0.42 }, prop: { R: 1.68, n: 3 }, exh: { y0: 3.4, dy: 0.2, n: 3, z: -0.25 },
+    guns: { u: [0.47, 0.53, 0.59], len: 0.3 }, pilot: { y: -0.3 }, tail: [0, -4.9, 1.7],
+    paint: { fs: [-3.9, -2.7, -1.6, 1.4, 2.6, 3.8], body: { c: '#1f2836', gloss: 24, spec: 0.12 }, spin: { c: '#1d2024' }, // dunkles Seeblau oben
+      wing: { gl: 24, sp: 0.08, c: '#1f2836', under: '#a9aaa6', emblem: STAR } },
+  },
 });
 
+usEras();
 // Zero der Begleitjäger und des Rottenfliegers: ohne Führungsband
 SPECS.a6m2w = { ...SPECS.a6m2, paint: { ...SPECS.a6m2.paint, stripes: [] } };
 

@@ -46,6 +46,11 @@ const AL={
  betty:{n:'G4M1',s:'betty',hp:80,r:52,gun:{rate:.9,rng:230,v:560}},      // Heckstand mit 20 mm, Rumpfstände mit 7,7 mm
 };
 
+/* Datum einer Mission als Zahl JJJJMMTT und der Abschnitt der US-Hoheitszeichen: 0 Stern im Kreis, 1 ab 28. Juni 1943 mit Balken und rotem Rand,
+   2 ab Mitte September 1943 mit blauem Rand (Modelle id@0..2 in 01-plane3d.js) */
+const MONATE=['januar','februar','märz','april','mai','juni','juli','august','september','oktober','november','dezember'];
+function datum(L){const m=/(\d+)\.\s*(\S+)\s+(\d{4})/.exec(L&&L.date||'');if(!m)return 0;return +m[3]*1e4+(MONATE.indexOf(m[2].toLowerCase())+1)*100+ +m[1]}
+function eraOf(L){const d=datum(L);return d>=19430917?2:d>=19430628?1:0}
 /* Wellen und Drehbuch: grp = Gegnergruppe, say = Funkspruch während des Flugs, evt = Ereignis (MEV in 08-guns.js) */
 let GID=0;const grp=(t,ty,n,x,dx=60,dt=.5,o)=>{const gid=++GID;return Array.from({length:n},(_,i)=>({t:t+i*dt,ty,x:x+i*dx,o:{...o,gid},dmin:o&&o.dmin}))}; // eine Gruppe fliegt als Rotte oder Schwarm
 const say=(t,w,s)=>({t,say:w,s}),evt=(t,fn,o={})=>({t,fn,...o});
