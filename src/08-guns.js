@@ -18,7 +18,7 @@ function allyDown(a){a.st='fall';a.lost=1;a.vx=rr(-40,40);a.vy=rr(30,60);a.spin=
  if(G&&G.t=='escort'&&a.k==G.ally){const left=al.filter(b=>b.k==G.ally&&!b.lost).length;if(left<G.need[dif])ev.push({t:2.2,f:()=>endMission(0,'Zu viele Bomber verloren')})}}
 function allyGun(a,dt){const G=a.d.gun;if(!G||(a.gc-=dt)>0)return;let t=null,m=G.rng*G.rng;for(const e of en){if(e.dead||e.d.g||e.y<0)continue;const dx=e.x-a.x,dy=e.y-a.y;if(G.fwd&&(dy>-20||Math.abs(dx)>60))continue;const q=dx*dx+dy*dy;if(q<m){m=q;t=e}}
  if(!t)return;a.gc=G.rate*rr(.8,1.3);muzzle(a.x,a.y,3);const k=Math.sqrt(m)/G.v,ta=Math.atan2(t.y+(t.vy||0)*k-a.y,t.x+(t.vx||0)*k-a.x)+rr(-.09,.09);pb.push({x:a.x,y:a.y,vx:Math.cos(ta)*G.v,vy:Math.sin(ta)*G.v,d:1,k:0,al:1})}
-function upAl(dt){for(const a of al){a.t+=dt;a.hit-=dt;const ox0=a.x,oy0=a.y;
+function upAl(dt){for(const a of al){if(a.own){upOwn(a,dt);continue}a.t+=dt;a.hit-=dt;const ox0=a.x,oy0=a.y;
  if((a.st=='fly'||a.st=='burn')&&isWm(a)&&P)upWing(a,dt); // Rottenflieger mit eigener KI (08-wing.js)
  else if(a.st=='fly'||a.st=='burn'){let tx2=a.fx+Math.sin(lt*.4+a.ph)*12,ty2=a.fy+Math.sin(lt*.7+a.ph*1.3)*7;
   if(a.wing&&P){const s=P.x>W-110?-1:1;tx2=P.x+62*s;ty2=Math.min(H-40,P.y+38)}
@@ -36,7 +36,7 @@ function upAl(dt){for(const a of al){a.t+=dt;a.hit-=dt;const ox0=a.x,oy0=a.y;
  else if(a.st=='pull'){a.y-=150*dt;a.pt=(a.pt||0)+dt;a.gs=Math.min(1,a.gs+dt*.4);a.rot+=(Math.PI-a.rot)*Math.min(1,dt*3);if(a.pt>1.4){a.st='fly';a.gs=1;a.t=0}}
  if(dt>0){a.mvx=(a.x-ox0)/dt;a.mvy=(a.y-oy0)/dt}}
 }
-function drawAl(){for(const a of al){if(a.st=='gone')continue;const s=S[a.d.s];if(!s)continue;const q=a.gs,hq=Math.max(0,(q-.3)/.7);
+function drawAl(){for(const a of al){if(a.st=='gone'||a.own)continue;const s=S[a.d.s];if(!s)continue;const q=a.gs,hq=Math.max(0,(q-.3)/.7);
  drawWingMark(a);rot(S[a.d.s+'s'],a.x+5+14*hq,a.y+8+22*hq,a.rot,.25*shK(a.x+5+14*hq,a.y+8+22*hq),q);rot(s,a.x,a.y,a.rot,1,q);rot(S[a.d.s+'s'],a.x,a.y,a.rot,.2,q); // etwas dunkler, damit die eigene Maschine heraussticht
  if(a.hit>0){g.globalCompositeOperation='lighter';rot(s,a.x,a.y,a.rot,.5,q);g.globalCompositeOperation='source-over'}
  if(!a.inv&&a.st=='fly'&&a.hp<a.mhp){const w=a.d.r*1.2;g.fillStyle='rgba(0,0,0,.45)';g.fillRect(a.x-w/2,a.y+a.d.r+4,w,3);g.fillStyle=a.hp/a.mhp>.4?'#8a9a6a':'#b04a3a';g.fillRect(a.x-w/2,a.y+a.d.r+4,w*a.hp/a.mhp,3)}}}
@@ -51,12 +51,12 @@ function rPort(w){if(!CH[w]||w==='funk')return null;if(RPC[w]!==undefined)return
 /* Nebenziele: kills (Abschüsse eines Typs), protect (der Nachzügler kommt durch); Folgen in der Geschichte über Werte m1_n1 usw. */
 function objSet(id,s){const o=OBS.find(o=>o.id===id);if(!o||o.st===s)return;if(o.st==='ok'||o.st==='fail')return;o.st=s;OBJB={s,t:o.t,life:3};if(s==='ok')tone(660,.2,'triangle',.03);else if(s==='fail')tone(140,.3,'sawtooth',.03,80)}
 function objKill(e){for(const o of OBS)if(o.kind==='kills'&&o.st==='aktiv'&&(!o.ty||o.ty===e.ty)&&++o.c>=o.n)objSet(o.id,'ok')}
-function objFinish(){for(const o of OBS)if(o.st==='aktiv'){if(o.kind==='protect'){const a=al.find(a=>a.strag);objSet(o.id,a&&!a.lost?'ok':'fail')}else objSet(o.id,'fail')}}
+function objFinish(){for(const o of OBS)if(o.st==='aktiv'){if(o.kind==='protect'){const a=al.find(a=>a.strag||a.pid===o.id);objSet(o.id,a&&!a.lost?'ok':'fail')}else objSet(o.id,'fail')}}
 /* Ereignisse aus dem Drehbuch (evt in 02-data.js) */
 const MEV={
  dive(){const ships=en.filter(e=>e.d.ship&&!e.dead&&e.y>-60&&e.y<H-60);let k=0;for(const a of al)if(a.k=='val'&&flying(a)){a.st='dive';a.q=0;a.sx=a.x;a.sy=a.y;a.tg=ships.length?ships[k++%ships.length]:null;a.ex=a.x+rr(-60,60);a.ey=a.y-260}},
  home(){home=.01},
- end(){const G=LEVELS[lvl].goal||{};if(G.t=='protect'){const k=al.find(a=>a.who==G.who);endMission(!k||!k.lost,'Kōji abgeschossen')}else if(G.t=='escort'){const n=al.filter(a=>a.k==G.ally&&!a.lost).length;endMission(n>=G.need[dif],n>=G.need[dif]?0:'Zu viele Bomber verloren')}else endMission(1)},
+ end(){const G=LEVELS[lvl].goal||{};if(G.t=='protect'){const k=al.find(a=>a.who==G.who);endMission(!k||!k.lost,'Kōji abgeschossen')}else if(G.t=='ships'){const s=ownShips();endMission(s.left>=G.need[dif],'Zu viele Schiffe verloren')}else if(G.t=='escort'){const n=al.filter(a=>a.k==G.ally&&!a.lost).length;endMission(n>=G.need[dif],n>=G.need[dif]?0:'Zu viele Bomber verloren')}else endMission(1)},
  ambush(){warn=2.4},
  alt(o){for(const a of al)if((!o.k||a.k==o.k)&&!isWm(a))a.ga=o.gs}, // Höhenwechsel laut Drehbuch: gs < 1 tiefer (kleiner, Schatten näher), > 1 höher
  obj(o){objSet(o.id,o.s||'aktiv')},objend(o){const b=OBS.find(b=>b.id===o.id);if(b&&b.st==='aktiv')objSet(o.id,'fail')},

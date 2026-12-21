@@ -4,7 +4,7 @@
    [bild optionen]          neues Panel. Figur (ren, koji, otaka, hirano, akane, shimura) mit Bild (nah, augen, halb, profil, rücken, cockpit),
                             Ausdruck (ruhig, ernst, zorn, trauer, schreck, lacht, lächelt, müde, kalt, weint), Seite (links, rechts),
                             Extras (schatten, haube, brille, fokus, linien, regen, silh) und Hintergrund (siehe BG in 06-manga.js).
-                            Flugzeuge: zero, val, betty, f4u, f4f, p38 mit Haltung (steigt, kurve, oben, front, nah) und formation, brennt, abend, nacht.
+                            Flugzeuge: zero, val, betty, f4u, f4f, p38, b25 mit Haltung (steigt, kurve, oben, front, nah) und formation, brennt, abend, nacht.
                             Brief: [brief #farbe] (Farbe des gemalten Himmels), Text mit > wird dann als Handschrift gesetzt.
    > Text                   Erzählkasten          ! LAUT / !! LAUT    Lautmalerei (rot mit !!)
    name: Text               Sprechblase           name (funk|denkt|ruft): Text
@@ -356,6 +356,90 @@ ren: Ich schulde dir was.
 [koji nah lächelt abend]
 koji: Wir sind quitt, wenn wir beide alt und grau sind. Vorher nicht.
 {koji+1}
+:ende
+@scene m4_vor
+`,
+m4_vor:`
+= s3
+[rabaul dämmerung]
+> November 1943. Seit Wochen kommen die Amerikaner jeden Tag. Über dem Hafen hängt die Asche des Tavurvur.
+[hirano halb müde]
+hirano: Die Asche frisst die Motoren. Ich kann putzen, so viel ich will.
+[ren nah müde]
+ren: Hält sie noch einen Tag?
+= 2
+{if kojiheim} [flugfeld]
+{if kojiheim} > Auf der Startliste steht neben Takigawa ein Name, den Ren nicht kennt. Der Mann ist neunzehn und seit vier Tagen in Rabaul.
+{if kojiheim} [ren profil ernst]
+{if kojiheim} ren (denkt): Kōji ist jetzt in Tokio. Vielleicht sieht er sie.
+{if !kojiheim} [koji halb lacht]
+{if !kojiheim} koji: Hirano-san, wenn meine Maschine heute zickt, schreibe ich Ihrer Tochter, Sie hätten gepfuscht.
+{if !kojiheim} [hirano nah lächelt]
+{if !kojiheim} hirano: Meine Tochter liest keine Briefe von Fliegern. Kluges Mädchen.
+= 2
+[büro]
+> 2. November 1943, kurz vor Mittag.
+[otaka nah ernst]
+otaka: Große Verbände aus Süden, sehr tief. Sie wollen an die Schiffe im Hafen. Alles, was fliegen kann, steigt auf.
+= 1
+[b25 front linien]
+! ウゥゥゥ
+> Die Sirenen auf Lakunai. Über der Blanche-Bucht kommen Mitchells, so tief, dass ihre Propeller das Wasser aufwirbeln.
+{if kojiheim} @mission m4b
+@mission m4
+`,
+m4_nach:`
+{if m4=win} -> sieg
+{if m4=down} = 2
+{if m4=down} [meer]
+{if m4=down} > Rens Zero stürzt brennend in den Simpson-Hafen. Er kommt frei, ein Fischerboot zieht ihn aus dem Öl.
+{if m4=down} [ren nah müde schatten]
+{if m4=down} {set renverwundet}
+= 3
+[rauch]
+> Der Hafen brennt bis in die Nacht. Frachter sinken am Kai, die Mannschaften springen ins brennende Öl.
+[baracke nacht]
+> Auch die Werkstatt am Flugfeld hat Feuer gefangen.
+[hirano nah trauer nacht]
+hirano: Zwanzig Jahre Werkzeug. Alles aus Yokohama mitgebracht.
+= 2
+[ren nah ernst nacht]
+ren: Wir holen, was noch geht.
+[hirano halb müde nacht]
+hirano: Lass. Die Hände habe ich noch. Und meine Tochter in Yokohama. Drei Jahre habe ich sie nicht gesehen.
+-> wahl
+:sieg
+= 3
+[rabaul nacht]
+> In der Nacht flickt Hirano Rens Maschine im Licht einer abgeschirmten Lampe.
+[hirano nah lächelt nacht]
+hirano: Elf Löcher. Eins davon eine Handbreit hinter deinem Kopf.
+{if m4_n1} hirano: Und der Tanker schwimmt noch. Die Matrosen haben heute Abend Sake an die Staffel geschickt.
+{if m4_n1} {ruf+1}
+[ren nah müde nacht]
+ren: Ich habe es gehört. Es hat sich wie ein Klopfen angefühlt.
+= 2
+[hirano halb ruhig nacht]
+hirano: Meine Tochter ist in Yokohama, Krankenschwester. Drei Jahre habe ich sie nicht gesehen.
+[hirano nah lächelt nacht]
+hirano: Sie schreibt, ich soll endlich nach Hause kommen. Als ob das die Marine entscheiden würde.
+:wahl
+= 2
+[hirano nah ernst nacht]
+hirano: Wenn ich es nicht schaffe, besuchst du sie? Sag ihr, ihr Vater hat gute Arbeit gemacht.
+[ren augen ruhig]
+? „Ich verspreche es.“ -> verspr {herz+1, set hiranoversprechen}
+? „Sie schaffen das selbst, Oyaji.“ -> selbst {pflicht+1}
+:verspr
+= 1
+[ren nah lacht nacht]
+ren: Versprochen. Aber Sie müssen mir die Adresse aufschreiben. Und deutlich.
+> Beide lachen darüber, eine Weile lang, über dem Lärm der Generatoren.
+-> ende
+:selbst
+= 1
+[hirano nah lacht nacht]
+hirano: Recht hast du. Wer soll euch sonst die Motoren putzen.
 :ende
 @ende akt1
 `,

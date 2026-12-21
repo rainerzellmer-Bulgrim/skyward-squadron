@@ -133,8 +133,9 @@ const BG={
   c.beginPath();c.arc(w*.62,h*.7,Math.min(w,h)*.16,0,TAU);fl(c,'#ecc49c');for(let i=0;i<5;i++){const y=h*(.2+r()*.42),x=r()*w;c.beginPath();c.ellipse(x,y,60+r()*90,3+r()*5,0,0,TAU);fl(c,AKA2)}},
  nacht(c,w,h,r){c.fillStyle=INK;c.fillRect(0,0,w,h);for(let i=0;i<w*h/900;i++){c.beginPath();c.arc(r()*w,r()*h*.7,r()*1.1+.2,0,TAU);fl(c,PAPER)}c.beginPath();c.arc(w*.78,h*.18,14,0,TAU);fl(c,PAPER)},
  meer(c,w,h,r){BG.himmel(c,w,h*.42,r);sea(c,w,h,h*.42,r,0)},
- rabaul(c,w,h,r){c.fillStyle=PAPER;c.fillRect(0,0,w,h);gt(c,w,h*.6,.55,.08);for(let i=0;i<9;i++){c.beginPath();c.arc(w*.74+i*7+r()*14,h*.26-i*h*.04,18+i*6,0,TAU);ft(c,.25+r()*.15)}
-  pl(c,[w*.48,h*.6,w*.68,h*.3,w*.8,h*.28,w*1.02,h*.6],1);fl(c,PAPER);ft(c,.55);c.stroke&&sk(c,2);sea(c,w,h,h*.6,r,0);palm(c,w*.12,h*1.02,h*.62,r);palm(c,w*.26,h*1.05,h*.5,r);zeroSil(c,w*.55,h*.7,14,-1)},
+ rabaul(c,w,h,r,o={}){c.fillStyle=PAPER;c.fillRect(0,0,w,h);if(o.nacht)BG.nacht(c,w,h*.6,r);else gt(c,w,h*.6,.55,.08); // [rabaul nacht]: Sternenhimmel über dem Vulkan
+for(let i=0;i<9;i++){c.beginPath();c.arc(w*.74+i*7+r()*14,h*.26-i*h*.04,18+i*6,0,TAU);ft(c,.25+r()*.15)}
+  pl(c,[w*.48,h*.6,w*.68,h*.3,w*.8,h*.28,w*1.02,h*.6],1);fl(c,PAPER);ft(c,.55);c.stroke&&sk(c,2);sea(c,w,h,h*.6,r,o.nacht?1:0);palm(c,w*.12,h*1.02,h*.62,r);palm(c,w*.26,h*1.05,h*.5,r);zeroSil(c,w*.55,h*.7,14,-1)},
  flugfeld(c,w,h,r){c.fillStyle=PAPER;c.fillRect(0,0,w,h);gt(c,w,h*.55,.45,.06);c.beginPath();c.rect(0,h*.55,w,h*.45);ft(c,.18);pl(c,[0,h*.55,w,h*.55],0);sk(c,2);for(let i=0;i<6;i++){pl(c,[w*.5,h*.55,w*(-.6+i*.44),h],0);sk(c,.8)}
   zeroSil(c,w*.3,h*.68,w*.13);zeroSil(c,w*.72,h*.64,w*.08);palm(c,w*.92,h*.92,h*.6,r);palm(c,w*.06,h*.8,h*.45,r)},
  dschungel(c,w,h,r){c.fillStyle=PAPER;c.fillRect(0,0,w,h);gt(c,w,h,.15,.5);for(let i=0;i<5;i++){const x=r()*w;br(c,[x,h,x+(r()-.5)*20,0],10+r()*10,6,INK,0)}
@@ -170,7 +171,7 @@ const BG={
 function fokus(c,w,h,r,x=w/2,y=h/2){const R=Math.hypot(w,h);for(let i=0;i<110;i++){const a=r()*TAU,d=.32+r()*.25,w2=.006+r()*.01;pl(c,[x+Math.cos(a-w2)*R,y+Math.sin(a-w2)*R,x+Math.cos(a)*R*d*.5,y+Math.sin(a)*R*d*.5,x+Math.cos(a+w2)*R,y+Math.sin(a+w2)*R],1);fl(c,INK)}}
 function linien(c,w,h,r,a=0){c.save();c.translate(w/2,h/2);c.rotate(a);const R=Math.hypot(w,h)/2;for(let i=0;i<60;i++){const y=(r()-.5)*2*R,x=(r()-.5)*R,l=R*(.4+r());pl(c,[x-l,y,x+l,y],0);sk(c,.6+r()*1.6)}c.restore()}
 /* ---------- Flugzeuge in Tusche: 3D-Modell des Spiels, im Worker gerendert und gerastert (inkify in 01-sprites3d.js) ---------- */
-const MPL={zero:'a6m2',val:'d3a2',betty:'g4m1',f4u:'f4u',f4f:'f4f',p38:'p38'},MPOSE={steigt:{yaw:-.55,roll:-1.05,s:15},kurve:{yaw:.9,roll:-.7,s:15},oben:{yaw:-.25,roll:-.25,s:15},front:{yaw:1.57,roll:-1.1,s:17},nah:{yaw:-.4,roll:-.9,s:28}};
+const MPL={zero:'a6m2',val:'d3a2',betty:'g4m1',f4u:'f4u',f4f:'f4f',p38:'p38',b25:'b25@2'},MPOSE={steigt:{yaw:-.55,roll:-1.05,s:15},kurve:{yaw:.9,roll:-.7,s:15},oben:{yaw:-.25,roll:-.25,s:15},front:{yaw:1.57,roll:-1.1,s:17},nah:{yaw:-.4,roll:-.9,s:28}};
 function mgKey(t,p){const k='mg_'+t+'_'+p;if(typeof ARTS!=='undefined'&&!ARTS[k]){const q=MPOSE[p]||MPOSE.steigt;ARTS[k]={id:MPL[t],s:q.s,yaw:q.yaw,roll:q.roll,ink:1,later:1}}return k}
 function planeShot(c,w,h,r,t,o,pn){const pose=o.toks.find(x=>MPOSE[x])||'steigt',k=mgKey(t,pose),img=S[k];
  if(o.toks.includes('abend'))BG.abend(c,w,h,r);else if(o.toks.includes('nacht'))BG.nacht(c,w,h,r);else BG.himmel(c,w,h,r);
@@ -257,7 +258,7 @@ function mDraw(p){const[x0,y0,w,h]=p.bb,q=document.createElement('canvas');q.wid
    if(fr==='cockpit'){for(const[a,b,d,e]of[[0,h*.12,w,h*.02],[w*.1,0,w*.02,h],[w*.9,0,w*.98,h]]){pl(c,[a,b,d,e],0);sk(c,7)}}
    p.free=nar?[x0,y0,w,h*.4]:side<0?[x0+w*.5,y0,w*.5,h]:[x0,y0,w*.5,h];p.head=[x0+hx,y0+hy+.5*s]}}
  else if(MPL[t[0]])planeShot(c,w,h,r,t[0],{toks:t},p);
- else{(BG[t[0]]||BG.weiss)(c,w,h,r,{col});p.free=t[0]==='schwarz'?[x0+w*.08,y0+h*.3,w*.84,h*.6]:[x0,y0,w,t[0]==='brief'?h:h*.62]}
+ else{(BG[t[0]]||BG.weiss)(c,w,h,r,{col,nacht:t.includes('nacht')});p.free=t[0]==='schwarz'?[x0+w*.08,y0+h*.3,w*.84,h*.6]:[x0,y0,w,t[0]==='brief'?h:h*.62]}
  if(!who&&!MPL[t[0]]&&t.includes('fokus'))fokus(c,w,h,r);
  if(t.includes('regen')){for(let i=0;i<90;i++){const x=r()*w,y=r()*h;pl(c,[x,y,x-5,y+20],0);sk(c,.7)}}
  if(MPL[t[0]])p.free=[x0,y0,w,h*.4];

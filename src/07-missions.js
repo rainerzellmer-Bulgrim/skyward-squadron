@@ -18,7 +18,7 @@ function campR(){g.fillStyle='rgba(8,8,9,.94)';g.fillRect(0,0,W,H);const q=g.cre
  for(let j=0;j<3;j++)btn(24+j*148,88,136,40,DNAME[j],1,j===dif?'#d0b070':'rgba(184,154,90,.35)');
  g.save();g.beginPath();g.rect(0,LY0,W,LY1-LY0);g.clip();const R=logRows();if(!R.r.length)T('Noch keine Einträge.',240,LY0+40,15,'#7a7870','center');
  for(const r of R.r){const y=LY0+r.y-cy;if(y<LY0-60||y>LY1)continue;
-  if(r.e.m){const n=LEVELS.indexOf(r.L)+1;g.fillStyle='rgba(255,255,255,.05)';g.fillRect(14,y+4,452,38);g.fillStyle=r.e.r==='win'?'#8a9a6a':'#b04a3a';g.fillRect(14,y+4,4,38);
+  if(r.e.m){const n=LEVELS.slice(0,LEVELS.indexOf(r.L)+1).filter(L=>!L.alt).length;g.fillStyle='rgba(255,255,255,.05)';g.fillRect(14,y+4,452,38);g.fillStyle=r.e.r==='win'?'#8a9a6a':'#b04a3a';g.fillRect(14,y+4,4,38);
    T(String(n).padStart(2,'0'),28,y+30,18,'#b89a5a');T(r.L.name||'',66,y+24,15,'#ece6da');T(r.L.date||'',66,y+38,11,'#8a8a82');T(RN[r.e.r]||'',454,y+30,13,r.e.r==='win'?'#9aa07a':'#c45a4c','right')}
   else{g.font='italic 13px Georgia,serif';g.fillStyle='#bdb4a2';g.textAlign='left';g.fillText('› '+r.e.c,66,y+18)}}
  g.restore();const m=cyMax();if(m>0){const h=(LY1-LY0)*(LY1-LY0)/(LY1-LY0+m);g.fillStyle='rgba(184,154,90,.35)';g.fillRect(470,LY0+(LY1-LY0-h)*cy/m,3,h)}
@@ -28,8 +28,8 @@ function titleTap(x,y){if(x<90||x>=390)return;if(y>=560&&y<616){if(SAVE.sto.at&&
 /* Gescheitert: neu versuchen oder die Niederlage annehmen (die Geschichte geht weiter) */
 function overTap(x,y){if(y>=500&&y<552){if(x<240)startLevel();else afterMission(RES&&RES.why==='Abgeschossen'?'down':'lose')}}
 /* Bilder einer Mission vorziehen: Flugzeuge, Schiffe und Verbündete aus dem Drehbuch */
-function prefM(i){if(typeof needArt!=='function')return;const L=LEVELS[i],ks=new Set();setEra(eraOf(L));for(const s of L.script||[])if(s.ty){ks.add(EN[s.ty].s);if(EN[s.ty].ts)ks.add(EN[s.ty].ts)}for(const a of L.allies||[])ks.add(AL[a.k].s);for(const d of(L.terrain.defs||[])){ks.add(EN[d[0]].s);ks.add(EN[d[0]].ts)}ks.forEach(k=>k&&ARTS[k]&&needArt(k,true))}
+function prefM(i){if(typeof needArt!=='function')return;const L=LEVELS[i],ks=new Set();setEra(eraOf(L));for(const s of L.script||[])if(s.ty){ks.add(EN[s.ty].s);if(EN[s.ty].ts)ks.add(EN[s.ty].ts)}for(const a of L.allies||[])ks.add(AL[a.k].s);for(const d of(L.terrain.defs||[])){ks.add(EN[d[0]].s);ks.add(EN[d[0]].ts)}for(const d of(L.terrain.own||[])){ks.add(AL[d[0]].s);ks.add(AL[d[0]].ts)}ks.forEach(k=>k&&ARTS[k]&&needArt(k,true))}
 /* Mission aus dem Drehbuch starten; nach dem Ende geht es in der Szene after weiter */
 function startMissionId(id){const i=LEVELS.findIndex(L=>L.id===id);if(i<0||!playable(i)){mEnd('akt1');return}lvl=i;store();startLevel()}
-function afterMission(r){const L=LEVELS[lvl],f=SAVE.sto.f;f[L.id]=r;f.ruf=(+f.ruf||0)+(r==='win'?1:-1);SAVE.sto.log.push({m:L.id,r});
- for(const o of(RES&&RES.obs)||[]){f[L.id+'_'+o.id]=o.st==='ok'?1:0;SAVE.sto.log.push({c:'Nebenziel '+(o.st==='ok'?'erfüllt':'verfehlt')+': '+o.t})} /* Nebenziele wirken in der Geschichte weiter */store();if(L.after)story(L.after);else openLog()}
+function afterMission(r){const L=LEVELS[lvl],f=SAVE.sto.f,id=L.base||L.id;f[id]=r;f.ruf=(+f.ruf||0)+(r==='win'?1:-1);SAVE.sto.log.push({m:L.id,r});
+ for(const o of(RES&&RES.obs)||[]){f[id+'_'+o.id]=o.st==='ok'?1:0;SAVE.sto.log.push({c:'Nebenziel '+(o.st==='ok'?'erfüllt':'verfehlt')+': '+o.t})} /* Nebenziele wirken in der Geschichte weiter */store();if(L.after)story(L.after);else openLog()}

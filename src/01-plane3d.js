@@ -699,6 +699,12 @@ const MATS = {
   [MT.RAFT]: { c: '#d9772b', metal: 0, gloss: 40, spec: 0.25 },
   [MT.LENS]: { c: '#e6eef5', metal: 0, gloss: 170, spec: 1.4, emit: 0.3 },
 };
+const JNAVY = { ...MATS, [MT.HULL]: { c: '#474b4f', metal: 0, gloss: 25, spec: 0.2, pat: 'hull', deck: '#4e3d30', rail: '#55595c' }, [MT.STEEL]: { c: '#4c5155', metal: 1, gloss: 40, spec: 0.45, pat: 'plates' },
+  [MT.SUPER]: { c: '#464a4e', metal: 0, gloss: 30, spec: 0.2, pat: 'plates' }, [MT.FUNNEL]: { c: '#53585c', metal: 0, gloss: 35, spec: 0.25, pat: 'funnel', band: '#1c1d1f' },
+  [MT.WHITE]: { c: '#7e807c', metal: 0, gloss: 30, spec: 0.15 }, [MT.RAFT]: { c: '#6b6553', metal: 0, gloss: 20, spec: 0.1 }, }; // Marinegrau, Linoleumdeck; Boote grau, Flöße aus Kork in Segeltuch
+const JMERC = { ...MATS, [MT.HULL]: { c: '#2c2e30', metal: 0, gloss: 22, spec: 0.18, pat: 'hull', deck: '#4f4232', rail: '#4a4c4c' }, [MT.STEEL]: { c: '#45484a', metal: 1, gloss: 35, spec: 0.4, pat: 'plates' },
+  [MT.SUPER]: { c: '#4f4d47', metal: 0, gloss: 25, spec: 0.15, pat: 'plates' }, [MT.FUNNEL]: { c: '#3a3836', metal: 0, gloss: 30, spec: 0.2, pat: 'funnel', band: '#1c1d1f' },
+  [MT.WHITE]: { c: '#7e807c', metal: 0, gloss: 30, spec: 0.15 }, [MT.RAFT]: { c: '#6b6553', metal: 0, gloss: 20, spec: 0.1 }, }; // Handelsschiff im Kriegsanstrich
 function matLivery(mdl, part, pa, pb, x, y, z) {
   const mt = mdl.mats[part] || MATS[part] || { c: '#888888' }, a = pb * TAU, sa = Math.sin(a);
   if (mt.metal) metal(C(mt.c), mt.gloss || 60, mt.spec ?? 0.6); else paint(C(mt.c), mt.gloss || 40, mt.spec ?? 0.25);
@@ -710,7 +716,7 @@ function matLivery(mdl, part, pa, pb, x, y, z) {
       if (sa > 0.5) { // Deck: Holzplanken in Längsrichtung, Stahlrand
         const B = mdl.hullW ? mdl.hullW(y) : 9;
         if (Math.abs(x) > B - 0.28) { metal(C('#4a515b'), 45, 0.5); pl = line(Math.abs(x) - (B - 0.28), LW); }
-        else if (Math.abs(x) > B - 0.42) { metal(C('#8d959e'), 50, 0.5); if (((y + 50) % 0.55) < 0.09) mulC(0.55); pl = 0.5 * line(Math.abs(x) - (B - 0.42), LW); }
+        else if (Math.abs(x) > B - 0.42) { metal(C(mt.rail || '#8d959e'), 50, 0.5); if (((y + 50) % 0.55) < 0.09) mulC(0.55); pl = 0.5 * line(Math.abs(x) - (B - 0.42), LW); }
         else {
           const i = Math.floor((x + 50) / 0.22), j = Math.floor((y + 50 + hash3(i, 3, 9) * 2.4) / 2.4);
           paint(C(mt.deck), 18, 0.12); mulC(0.86 + 0.24 * hash3(i, j, 5)); mulC(0.94 + 0.1 * vnoise(x * 3, y * 0.6, 2));
@@ -817,6 +823,28 @@ const MODELS = {
       masts: [[0, 1.1, 2.4, 2.0, 1.5], [0, -3.4, 0.55, 1.6, 0.8]], bollards: [[1.1, 2.9, 0.55], [-1.1, 2.9, 0.55], [1.0, -5.3, 0.55], [-1.0, -5.3, 0.55]] });
     return finishModel(m, { hullW: hw, funTop: 2.3 });
   } },
+  // Japanische Schiffe im Hafen von Rabaul (Bug nach oben). Handelsschiffe: dunkler Rumpf, helle Aufbauten, Holzdeck; Kriegsschiffe: Marinegrau, Deck mit braunem Linoleum
+  maru: { build: () => { // Frachter (Maru) mit Brücke mittschiffs, vier Ladeluken, Ladebäumen an zwei Masten
+    const m = new Mesh(), hw = hull(m, -6.4, 6.4, [[0, .9], [.08, 1.25], [.5, 1.4], [.8, 1.25], [.93, .7], [1, .08]], 0.5);
+    kBox(m, 0, -0.7, 1.3, 1.9, 0.9, 0.55, MT.SUPER); kBox(m, 0, -0.3, 1.1, 1.5, 0.55, 1.45, MT.SUPER); kBox(m, 0, -6.1, -4.7, 1.7, 0.45, 0.55, MT.SUPER); kBox(m, 0, 4.7, 5.6, 1.0, 0.3, 0.55, MT.SUPER);
+    m.ellipsoid([0, -1.0, 1.75], [0.38, 0.42, 0.85], MT.FUNNEL, 8, 16);
+    for (const [y, y2] of [[3.3, 4.3], [-3.6, -2.6]]) { m.cylY(0, 1.4, y2 - 2.1, y2 - 0.2, 0.06, MT.DARK, 6); }
+    shipKit(m, { hatch: [[0, 4.0, 0.55, 1.15, 1.2], [0, 2.35, 0.55, 1.15, 1.25], [0, -2.35, 0.55, 1.15, 1.25], [0, -4.0, 0.55, 1.1, 1.1]], boats: [[0.9, -0.2, 0.55], [-0.9, -0.2, 0.55]],
+      masts: [[0, 3.2, 0.55, 2.3, 1.2], [0, -3.2, 0.55, 2.3, 1.2]], glass: [[0, 1.0, 1.98, 1.3, 0.08]], vents: [[0.5, -1.8, 0.55], [-0.5, -1.8, 0.55]], bollards: [[0.9, 5.2, 0.55], [-0.9, 5.2, 0.55], [0.9, -5.6, 1.0], [-0.9, -5.6, 1.0]],
+      chains: [[0.22, 5.3, 6.0, 0.86], [-0.22, 5.3, 6.0, 0.86]] });
+    return finishModel(m, { hullW: hw, funTop: 2.5, mats: JMERC });
+  } },
+  tanker: { build: () => { // Tanker: Brücke mittschiffs, Maschine und Schornstein achtern, Laufsteg über den Tanks
+    const m = new Mesh(), hw = hull(m, -7.0, 7.0, [[0, .95], [.08, 1.2], [.5, 1.3], [.85, 1.2], [.95, .65], [1, .08]], 0.42);
+    kBox(m, 0, 0.6, 1.8, 1.7, 0.8, 0.47, MT.SUPER); kBox(m, 0, 0.9, 1.6, 1.3, 0.45, 1.27, MT.SUPER); kBox(m, 0, -6.7, -4.4, 2.0, 0.85, 0.47, MT.SUPER); kBox(m, 0, 5.4, 6.4, 1.1, 0.28, 0.47, MT.SUPER);
+    m.ellipsoid([0, -5.6, 1.7], [0.42, 0.48, 0.9], MT.FUNNEL, 8, 16);
+    kBox(m, 0, -4.4, 5.4, 0.22, 0.08, 0.95, MT.STEEL, 6, 4, 30); // Laufsteg
+    const hs = []; for (let y = -3.9; y < 5.2; y += 0.95) if (y < 0.4 || y > 2.0) for (const x of [-0.5, 0.5]) hs.push([x, y, 0.47, 0.36, 0.36]);
+    shipKit(m, { hatch: hs, masts: [[0, 4.9, 0.47, 2.0, 0.9], [0, -0.2, 0.47, 1.8, 0.8]], glass: [[0, 1.45, 1.74, 1.1, 0.08]], boats: [[0.95, -5.2, 1.32], [-0.95, -5.2, 1.32]],
+      vents: [[0.6, -4.2, 1.32], [-0.6, -4.2, 1.32]], bollards: [[0.85, 6.0, 0.75], [-0.85, 6.0, 0.75]], chains: [[0.2, 5.6, 6.5, 0.75], [-0.2, 5.6, 6.5, 0.75]] });
+    return finishModel(m, { hullW: hw, funTop: 2.6, mats: JMERC });
+  } },
+  jdd: { build: () => { const r = MODELS.cruiser.build(); return { ...r, mats: JNAVY }; } }, // Zerstörer der Kaiserlichen Marine: Rumpf des Kreuzermodells in Marinegrau
   bunker: { build: () => { // achteckiger Betonbunker
     const m = new Mesh();
     addBody(m, bodyDef({ y0: -2.3, y1: 2.3, n: 5, W: [[0, 1.3], [.27, 2.3], [.73, 2.3], [1, 1.3]], H: [[0, 0.55], [1, 0.55]], Z: 0.55 }), MT.CONCRETE, 30, 30);
@@ -920,6 +948,8 @@ const TPAL = {
   // Dschungel (Bougainville): dichter Regenwald, schlammige Flüsse
   jungle: { sh: [58, 80, 62], sh2: [34, 56, 44], water: [84, 74, 50], sand: [70, 66, 44], wet: [74, 66, 46], veg: [52, 76, 40], veg2: [30, 52, 30], rock: [88, 86, 74], tree: [32, 58, 30], tree2: [54, 70, 36], canopy: 1, hedge: [30, 52, 28], surf: [140, 146, 128],
     fields: [[56, 80, 42], [48, 72, 38], [62, 84, 46], [44, 66, 34]] },
+  // Rabaul: Caldera mit Simpson-Hafen, Aschehänge der Vulkane, Plantagen und Stadt
+  rabaul: { sh: [56, 112, 112], sh2: [24, 70, 84], lag: [88, 132, 124], coral: [90, 92, 76], sand: [120, 112, 96], wet: [92, 86, 74], veg: [86, 100, 60], veg2: [50, 72, 44], rock: [96, 92, 86], tree: [36, 62, 36], tree2: [58, 76, 42], palm: 1, surf: [190, 194, 190], ash: [92, 88, 82], ash2: [54, 51, 48] },
   storm: { sh: [46, 100, 108], sh2: [20, 62, 76], lag: [70, 112, 114], coral: [78, 84, 76], sand: [140, 136, 120], wet: [108, 104, 92], veg: [64, 88, 58], veg2: [44, 64, 44], rock: [92, 96, 100], tree: [34, 56, 38], surf: [196, 206, 210] },
 };
 function coastX(L, d) { // Küstenlinie links (stückweise linear zwischen Stützpunkten)
@@ -927,6 +957,14 @@ function coastX(L, d) { // Küstenlinie links (stückweise linear zwischen Stüt
   if (d <= c[0][0]) return c[0][1]; if (d >= c[c.length - 1][0]) return c[c.length - 1][1];
   let i = 0; while (d > c[i + 1][0]) i++;
   const t = (d - c[i][0]) / (c[i + 1][0] - c[i][0]), s = t * t * (3 - 2 * t); return mix(c[i][1], c[i + 1][1], s);
+}
+/* Vulkanasche: 0..1 an (x, d), im Krater 2 (Rabaul: Tavurvur und Vulcan, seit dem Ausbruch 1937 kahle Aschehänge) */
+const ASHC = { a: 0, q: 0 }; // Winkel und Abstand zum letzten Vulkan, für die Erosionsrinnen
+function ashAt(L, x, d) {
+  let a = 0;
+  for (const I of L.islands || []) { if (!I.volc) continue; const rx = I.rx || I.r, ry = I.ry || I.r, q = Math.hypot((x - I.x) / rx, (d - I.d) / ry) * (1 + 0.18 * (vnoise(x * 0.04, d * 0.04, 90) - 0.5));
+    const v = q < (I.volc.cr || 0.3) * 0.92 ? 2 : (1 - sstep(0.55, 1.25, q)) * (I.volc.ash ?? 1); if (v > a) { a = v; ASHC.a = Math.atan2(d - I.d, x - I.x); ASHC.q = q; } }
+  return a;
 }
 function terrainH(L, x, d) {
   if (L.type === 'land') return landH(L, x, d);
@@ -938,7 +976,10 @@ function terrainH(L, x, d) {
     const rx = I.rx || I.r, ry = I.ry || I.r, dx = (x - I.x) / rx, dy = (d - I.d) / ry, r2 = dx * dx + dy * dy;
     if (r2 > 2.4) continue;
     const a = Math.atan2(dy, dx), n = (vnoise(Math.cos(a) * 1.7 + I.s, Math.sin(a) * 1.7, I.s) - 0.5) * 0.5 + (vnoise(x * 0.035, d * 0.035, I.s) - 0.5) * 0.25;
-    h = Math.max(h, (1 - Math.sqrt(r2) / (1 + n)) * (I.h || 1));
+    let hi = (1 - Math.sqrt(r2) / (1 + n)) * (I.h || 1);
+    if (I.volc) { const q = Math.sqrt(r2) / (1 + n * 0.4), cr = I.volc.cr || 0.3, rim = (1 - cr) * (I.h || 1); // Vulkankegel mit Krater
+      hi = q < cr ? rim - (1 - q / cr) ** 1.5 * rim * 0.55 : (1 - q) * (I.h || 1); }
+    h = Math.max(h, hi);
   }
   if (L.type === 'storm' && h > 0) h += Math.min(1, h * 4) * (0.3 * (vnoise(x * 0.045, d * 0.045, 19) - 0.5) + 0.12 * (vnoise(x * 0.14, d * 0.14, 20) - 0.5));
   return h;
@@ -1017,9 +1058,13 @@ function terrain(L, d1, w, hgt, k) {
         if (Math.abs(h - 0.05 - 0.012 * vnoise(x * 0.07, d * 0.07, 75)) < 0.003 && vnoise(x * 0.12, d * 0.12, 76) > 0.62) c = [c[0] * 0.86, c[1] * 0.84, c[2] * 0.8]; // Spülsaum aus Treibgut, nur stellenweise
         const bu = sstep(0.075, 0.1, h + 0.02 * (vnoise(x * 0.1, d * 0.1, 77) - 0.5)); if (bu > 0) c = [mix(c[0], P.veg2[0], bu * 0.7), mix(c[1], P.veg2[1], bu * 0.7), mix(c[2], P.veg2[2], bu * 0.7)]; } // Buschrand
       else { const v = sstep(0.32, 0.68, n * 0.75 + n2 * 0.25); c = [mix(P.veg[0], P.veg2[0], v), mix(P.veg[1], P.veg2[1], v), mix(P.veg[2], P.veg2[2], v)]; }
-      const rock = L.type === 'land' ? 0 : L.type === 'storm' ? sstep(0.01, 0.03, slope) + 0.9 * sstep(0.5, 0.7, vnoise(x * 0.035, d * 0.035, 18)) * sstep(0.2, 0.5, h)
+      const ash = L.volc ? ashAt(L, x, d) : 0;
+      if (ash > 0) { const A0 = P.ash || [112, 108, 100], A1 = P.ash2 || [72, 68, 64];
+        if (ash >= 2) { const sf = sstep(0.62, 0.8, vnoise(x * 0.09, d * 0.09, 91)); c = [mix(A1[0] * 0.7, 104, sf * 0.3), mix(A1[1] * 0.7, 96, sf * 0.3), mix(A1[2] * 0.7, 64, sf * 0.3)]; } // Krater: dunkel, Schwefel stellenweise
+        else { const gu = vnoise(ASHC.a * 22, ASHC.q * 2.2, 92), rl = 0.62 + 0.5 * gu - 0.25 * sstep(0.72, 0.9, gu), q = sstep(0.05, 0.6, ash), t = clamp(1 - rl, 0, 1); c = [mix(c[0], mix(A0[0], A1[0], t), q), mix(c[1], mix(A0[1], A1[1], t), q), mix(c[2], mix(A0[2], A1[2], t), q)]; } } // Aschehänge mit Erosionsrinnen vom Gipfel abwärts
+      const rock = ash > 0.5 ? 1 : L.type === 'land' ? 0 : L.type === 'storm' ? sstep(0.01, 0.03, slope) + 0.9 * sstep(0.5, 0.7, vnoise(x * 0.035, d * 0.035, 18)) * sstep(0.2, 0.5, h)
         : sstep(0.012, 0.03, slope) * (L.type === 'reef' ? 0.4 : 1) + (L.type === 'reef' ? 0.2 * sstep(0.9, 1, h) : 0.75 * sstep(0.85, 1.25, h)) * (0.5 + 0.7 * vnoise(x * 0.07, d * 0.07, 16)); // Gipfel nur stellenweise kahl
-      if (h >= 0.09 && rock > 0) { const cr = 0.78 + 0.4 * vnoise(x * 0.16, d * 0.16, 17); c = [c[0], c[1], c[2]]; for (let q = 0; q < 3; q++) c[q] = mix(c[q], P.rock[q] * cr, Math.min(1, rock)); }
+      if (h >= 0.09 && rock > 0 && ash <= 0) { const cr = 0.78 + 0.4 * vnoise(x * 0.16, d * 0.16, 17); c = [c[0], c[1], c[2]]; for (let q = 0; q < 3; q++) c[q] = mix(c[q], P.rock[q] * cr, Math.min(1, rock)); }
       r = c[0]; g = c[1]; b = c[2];
       const s = 26, nx = -gx * s, ny = -gy * s, nl = Math.hypot(nx, ny, 1), sh = 0.62 + 0.55 * Math.max(0, (nx * LX + ny * LY + LZ) / nl);
       const gr = 0.9 + 0.16 * n2 + 0.06 * fine; r *= sh * gr; g *= sh * gr; b *= sh * gr;
@@ -1031,7 +1076,7 @@ function terrain(L, d1, w, hgt, k) {
           if (T === undefined) { // Baum dieser Zelle einmal je Streifen auswürfeln (Dichte, Lage, Größe, steht er an Land?)
             const dn = L.type === 'land' ? 0.9 * sstep(0.6, 0.68, vnoise(qi * cs * 0.006 + 3, qj * cs * 0.006, 23) + (L.forest || 0)) + 0.025 : 0.62 * sstep(0.3, 0.6, vnoise(qi * cs * 0.012, qj * cs * 0.012, 12)) + 0.02;
             T = 0; if (hash3(qi, qj, 11) <= dn) { const hs = hash3(qi, qj, 15), em = jg && hs > 0.93, tx = (qi + 0.2 + 0.6 * hash3(qi, qj, 13)) * cs, td = (qj + 0.2 + 0.6 * hash3(qi, qj, 14)) * cs;
-              if (terrainH(L, tx, td) >= (jg ? 0.07 : 0.14)) T = { hs, em, tx, td, rad: (jg ? 3.8 + 3 * hs : 2.6 + 2 * hs) * (em ? 1.5 : 1) }; }
+              if (terrainH(L, tx, td) >= (jg ? 0.07 : 0.14) && !(L.volc && ashAt(L, tx, td) > 0.35)) T = { hs, em, tx, td, rad: (jg ? 3.8 + 3 * hs : 2.6 + 2 * hs) * (em ? 1.5 : 1) }; }
             TOK.set(ck, T); }
           if (!T) continue; const { hs, em, tx, td, rad } = T;
           const dx = x - tx, dd = d - td, q = Math.hypot(dx, dd) / rad;
@@ -1052,7 +1097,9 @@ function terrain(L, d1, w, hgt, k) {
     for (const S of structs) {
       if (S.t === 'rail') { const dd = segDist(x, d, S.x1, S.d1, S.x2, S.d2); if (dd < 6.5) { a = 1; const along = Math.hypot(x - S.x1, d - S.d1), nb = 0.82 + 0.3 * hash3(Math.floor(x * 2), Math.floor(d * 2), 31);
           r = 92 * nb; g = 86 * nb; b = 78 * nb; if (dd < 5 && along % 3.6 < 1.4) { r = 66; g = 50; b = 38; } if (Math.abs(dd - 2.2) < 0.55) { r = 170; g = 174; b = 178; } if (dd > 5.6) { r *= 0.7; g *= 0.7; b *= 0.7; } } continue; }
-      if (S.t === 'road') { const dd = segDist(x, d, S.x1, S.d1, S.x2, S.d2); if (dd < S.w / 2) { a = 1; const e = dd > S.w / 2 - 1.2; r = e ? 150 : 92; g = e ? 145 : 88; b = e ? 135 : 84; const along = Math.hypot(x - S.x1, d - S.d1); if (dd < 0.6 && along % 14 < 7) { r = 235; g = 220; b = 160; } } continue; }
+      if (S.t === 'road') { const dd = segDist(x, d, S.x1, S.d1, S.x2, S.d2); if (dd < S.w / 2) { a = 1;
+        if (L.dirt) { const l = (0.9 + 0.14 * vnoise(x * 0.4, d * 0.4, 95)) * (dd > S.w / 2 - 1.2 ? 0.82 : 1); r = 124 * l; g = 112 * l; b = 90 * l; continue; } // Erdstraße mit Spurrillen
+        const e = dd > S.w / 2 - 1.2; r = e ? 150 : 92; g = e ? 145 : 88; b = e ? 135 : 84; const along = Math.hypot(x - S.x1, d - S.d1); if (dd < 0.6 && along % 14 < 7) { r = 235; g = 220; b = 160; } } continue; }
       const [lx, ld, inside] = inRect(S, x, d);
       if (S.t === 'house') {
         if (inside) { a = 1; const side = lx < 0 ? 1.12 : 0.78, c = S.c || [181, 85, 58]; r = c[0] * side; g = c[1] * side; b = c[2] * side; if (Math.abs(lx) < 0.5) { r *= 0.8; g *= 0.8; b *= 0.8; } }
@@ -1061,6 +1108,10 @@ function terrain(L, d1, w, hgt, k) {
       else if (S.t === 'bridge') { if (inside) { a = 1; const e = Math.abs(lx) > S.w / 2 - 2.2, dg = e && Math.floor((ld + 100) / 4) % 2 === 0; r = e ? (dg ? 58 : 82) : 72; g = e ? (dg ? 62 : 86) : 74; b = e ? (dg ? 66 : 90) : 76; }
         else { const q = inRect({ ...S, x: S.x + 3, d: S.d - 4 }, x, d); if (q[2]) { r *= 0.55; g *= 0.55; b *= 0.6; a = Math.max(a, 0.5); } } }
       else if (S.t === 'wall') { if (inside) { a = 1; const th = Math.min(S.w, S.h), along = S.w > S.h ? lx : ld, across = S.w > S.h ? ld : lx, cr = Math.floor((along + 100) / 3.2) % 2 && across > th / 2 - 1.8, l = (cr ? 1.25 : 1.02) * (across > 0 ? 1.08 : 0.9); r = 150 * l; g = 144 * l; b = 132 * l; } else { const q = inRect({ ...S, x: S.x - 2.2, d: S.d + 2.6 }, x, d); if (q[2] && a > 0.5) { r *= 0.55; g *= 0.55; b *= 0.6; } } }
+      else if (S.t === 'strip') { // Flugfeld aus festgewalzter Asche und Korallenkies, Reifenspuren, gerodeter Rand
+        if (inside) { a = 1; const tr = Math.abs(lx) < S.w * 0.18 ? 0.9 : 1, l = (0.92 + 0.12 * vnoise(lx * 0.3, ld * 0.05, 93)) * tr; r = 146 * l; g = 138 * l; b = 120 * l;
+          if (vnoise(lx * 0.5 + 3, ld * 0.5, 94) > 0.72) { r *= 0.86; g *= 0.86; b *= 0.86; } } // Flicken über Bombentrichtern
+        else if (Math.abs(lx) < S.w / 2 + 7 && Math.abs(ld) < S.h / 2 + 7) { r = mix(r, 108, 0.7); g = mix(g, 102, 0.7); b = mix(b, 86, 0.7); a = 1; } }
       else if (S.t === 'light') { const q = Math.hypot(x - S.x, d - S.d); if (q < 6) { a = 1; const band = Math.floor(q / 2) % 2; r = band ? 210 : 240; g = band ? 50 : 240; b = band ? 50 : 240; if (q < 2) { r = 255; g = 230; b = 140; } } }
     }
     out[o] = r; out[o + 1] = g; out[o + 2] = b; out[o + 3] = 255 * a;

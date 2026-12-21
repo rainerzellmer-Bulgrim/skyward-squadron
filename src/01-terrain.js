@@ -39,7 +39,7 @@ function doneTer(key, res) {
 /* Level beginnen: Gelände von vorn, Stellungen an Land nach Kartenweg sortiert */
 function terStart(lv) {
   TER.lv = lv; TER.L = LEVELS[lv].terrain; TER.C = LEVELS[lv].clouds || null; TER.D = 0; TER.di = 0; seaY = 0; // Meer und Gelände laufen ab hier deckungsgleich
-  TER.defs = (TER.L.defs || []).slice().sort((a, b) => a[2] - b[2]);
+  TER.defs = (TER.L.defs || []).slice().sort((a, b) => a[2] - b[2]); TER.own = (TER.L.own || []).slice().sort((a, b) => a[2] - b[2]); TER.oi = 0;
   for (let q = Q3.length - 1; q >= 0; q--) if (Q3[q].t && Q3[q].lv !== lv) Q3.splice(q, 1); // Geländeaufträge anderer Level verwerfen
   for (let i = 4; i >= 0; i--) { needTer(lv, i, true); if (TER.C) needTer(lv, i, true, 1); }
 }
@@ -50,6 +50,7 @@ function terUpdate(dt, spawning) {
   const top = Math.floor((gD() + H) / TCH);
   for (let i = top + 2; i >= top - 4; i--) needTer(TER.lv, i, i <= top + 1);
   if (TER.C) { const tc = Math.floor((TER.D + H) / TCH); for (let i = tc + 2; i >= tc - 4; i--) needTer(TER.lv, i, i <= tc + 1, 1); }
+  if (spawning) while (TER.oi < TER.own.length && TER.own[TER.oi][2] < TER.D + H + 120) { const [k, x, d, o] = TER.own[TER.oi++]; spawnOwn(k, x, d, o); } // eigene Schiffe und Flak
   if (spawning) while (TER.di < TER.defs.length && TER.defs[TER.di][2] < TER.D + H + 90) { const [ty, x, d, dr] = TER.defs[TER.di++]; spawn(ty, x, { y: H + TER.D - d, drop: dr || 0 }); }
 }
 function terDraw() {

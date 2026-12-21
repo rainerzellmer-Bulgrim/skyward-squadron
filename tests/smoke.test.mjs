@@ -28,7 +28,7 @@ function boot(save) {
     get st(){return st}, get P(){return P}, get en(){return en}, get pb(){return pb}, get eb(){return eb}, get al(){return al}, get SAVE(){return SAVE}, get RES(){return RES},
     get lvl(){return lvl}, get TER(){return TER}, get V(){return V}, get lt(){return lt}, get cy(){return cy}, set dif(v){dif=v}, get dif(){return dif}, get MG(){return MG}, get fx(){return fx}, DIF, GRPS, eraOf, datum, get ERA(){return ERA},
     PL, EN, AL, GUNS, LEVELS, SCENES, CH, BG, MPL, MPOSE, EXB, LAY, mComp, story, mTap, newCampaign, resume, startMissionId, afterMission, startLevel, action,
-    openLog, campTap, campDown, campMove, campUp, titleTap, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3,
+    openLog, campTap, campDown, campMove, campUp, titleTap, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3, ownShips, shipHit,
   };`;
   const fn = new Function(...Object.keys(env), bundleJs() + '\n' + api);
   return fn(...Object.values(env));
@@ -93,7 +93,8 @@ test('Wege durch Akt I: Siege, Niederlagen und Abschuss führen zu verschiedenen
   assert.equal(a.f.m3, 'win'); assert.ok(!a.f.kojiheim, 'Sieg: Kōji bleibt'); assert.ok(a.f.kojiliest && a.f.briefwahr && a.f.kojiversprechen);
   assert.equal(b.f.m1, 'lose'); assert.ok(b.f.kojiheim, 'Niederlage in Mission 3: Kōji wird nach Japan gebracht'); assert.ok(b.f.kojiluege); assert.ok(b.f.ruf < 0);
   assert.equal(c.f.m3, 'down'); assert.ok(c.f.renverwundet); assert.ok(c.f.code, 'mittlere Antwort: Code gebrochen');
-  assert.equal(a.log.filter(e => e.m).length, 3); assert.ok(a.log.some(e => e.c));
+  assert.equal(a.log.filter(e => e.m).length, 4); assert.ok(a.log.some(e => e.c));
+  assert.ok(a.log.some(e => e.m === 'm4'), 'mit Kōji: Mission 4'); assert.ok(b.log.some(e => e.m === 'm4b') && !b.log.some(e => e.m === 'm4'), 'ohne Kōji: Variante 4b');
   const g = out[0]; g.mTap(240, 400); assert.equal(g.st, 'log'); g.render();
 });
 
@@ -214,12 +215,41 @@ test('Gelände: Flak steht an Land, Schiffe fahren auf Wasser, im Dschungel kein
   }
 });
 
+test('Mission 4: Schiffe im Hafen auf dem Wasser, Flak an Land, Mitchells greifen die Schiffe an, eigene Flak trifft sie', () => {
+  const g = boot(); g.dif = 1; g.startMissionId('m4'); const L = g.LEVELS[g.lvl].terrain, H3 = (x, d) => g.Plane3D.terrainH(L, x, d);
+  for (const a of g.al) if (!a.own) { a.st = 'gone'; a.x = -999; } // ohne Begleitjäger: Schaden an den Gegnern kommt nur von der Flak
+  const seen = new Set(), hp0 = new Map(); let ships = 0, flak = 0, shipDmg = 0, enDmg = 0, strafers = 0;
+  for (let k = 0; k < 60 * 130 && g.st === 'play'; k++) {
+    g.P.inv = 999; g.P.tx = 240; g.P.ty = 760; g.P.cf = 0; g.sim(1 / 60);
+    for (const a of g.al) if (a.own && a.st === 'ship' && a.y > -40 && a.y < 840) {
+      const d = 800 + g.TER.D - a.y;
+      if (!seen.has(a)) { seen.add(a); if (a.d.ship) ships++; else flak++; }
+      if (a.d.ship) { assert.ok(H3(a.x, d) < -0.05, `${a.k} bei x ${a.x | 0}, d ${d | 0} liegt im Wasser`); if (a.hp < a.d.hp) shipDmg++; }
+      else assert.ok(H3(a.x, d) > 0.04, `Flak bei x ${a.x | 0}, d ${d | 0} steht an Land`);
+    }
+    for (const e of g.en) { if (!hp0.has(e)) { hp0.set(e, e.hp); if (e.d.ai === 'strafer') strafers++; } if (e.hp < hp0.get(e)) enDmg++; }
+  }
+  assert.ok(ships >= 5 && flak >= 3, `Hafen: ${ships} Schiffe, ${flak} Flakstellungen`);
+  assert.ok(strafers >= 10, 'Mitchells im Tiefangriff: ' + strafers);
+  assert.ok(shipDmg > 0, 'die Mitchells treffen die Schiffe'); assert.ok(enDmg > 0, 'die eigene Flak trifft Gegner');
+  assert.ok(['debrief', 'over'].includes(g.st), g.st); assert.ok(g.RES.ships < g.RES.sof, `ohne Ren gehen Schiffe verloren: ${g.RES.ships}/${g.RES.sof}`);
+});
+test('Mission 4: der Tanker ist ein verborgenes Nebenziel; sinkt er, ist es verfehlt und landet in der Geschichte', () => {
+  const g = boot(); g.dif = 1; g.startMissionId('m4'); let tk = null;
+  for (let k = 0; k < 60 * 60 && g.st === 'play' && !(tk && g.lt > 42); k++) { g.P.inv = 999; g.sim(1 / 60); tk = tk || g.al.find(a => a.pid === 'n1'); }
+  assert.ok(tk && tk.k === 'tanker' && tk.st === 'ship', 'Tanker im Hafen');
+  g.shipHit(tk, 9999); assert.ok(tk.lost);
+  g.endMission(1); assert.equal(g.st, 'debrief'); const o = g.RES.obs.find(o => o.id === 'n1'); assert.ok(o && o.st === 'fail', JSON.stringify(g.RES.obs));
+  assert.equal(g.RES.sof, 8); assert.ok(g.RES.ships <= 7, 'der Tanker zählt als verlorenes Schiff');
+});
+
 /* ===== Gegner-KI ===== */
 test('Hoheitszeichen nach Datum: Stern, ab 28.6.1943 mit Balken und rotem Rand, ab Herbst 1943 blauer Rand; B-25 und Hellcat bauen', () => {
   const g = boot(), L = d => ({ date: d });
   assert.equal(g.datum(L('2. November 1943')), 19431102);
   assert.deepEqual(['12. Juni 1943', '28. Juni 1943', '30. August 1943', '2. November 1943', '17. Februar 1944'].map(d => g.eraOf(L(d))), [0, 1, 1, 2, 2]);
-  for (const l of g.LEVELS.filter(l => l.script)) assert.equal(g.eraOf(l), 0, l.id + ' liegt vor dem 28. Juni 1943');
+  for (const id of ['m1', 'm2', 'm3']) assert.equal(g.eraOf(g.LEVELS.find(l => l.id === id)), 0, id + ' liegt vor dem 28. Juni 1943');
+  assert.equal(g.eraOf(g.LEVELS.find(l => l.id === 'm4')), 2, 'Rabaul im November 1943: blauer Rand');
   const S = g.Plane3D.SPECS;
   for (const id of ['f4f', 'f4u', 'p38', 'b25', 'f6f']) {
     assert.equal(S[id + '@0'].paint.wing.emblem.shape, 'star', id);

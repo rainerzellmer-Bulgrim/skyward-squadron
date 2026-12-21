@@ -24,6 +24,10 @@ const DNAME=['LEICHT','NORMAL','SCHWER'],DIF=[{hp:.85,fr:1.25,bv:.92,dm:.6,ad:.5
    rotte = Maschinen je Rotte, app = Anflüge (front, high = von vorn oben, side = seitlich hoch, rear = von hinten unten), ret = zusätzliche Anflüge,
    acc = Treffsicherheit beim Vorhalt (0..1, mal DIF.acc), nerve = wie lange der Gegner einen Verfolger im Nacken erträgt (s), ev = Ausweichmanöver (dive, roll, break) */
 const EN={
+ /* Tiefangreifer: ai 'strafer' (09-harbor.js). gs = Flughöhe (Masthöhe, unter Ren), nose = starre Bugwaffen gegen Schiffe (dps = Schaden je Sekunde im Ziel),
+    bomb = Bombe im Tiefwurf (rng = Abwurfabstand, dm = Schaden, acc = Trefferchance), tur = Rückenturm gegen Ren */
+ b25:{n:'B-25D Mitchell',s:'b25',r:44,hp:60,sc:1,ai:'strafer',rot:0,vy:150,tr:.55,gs:.8,bd:7,ram:0,
+  nose:{rng:250,dps:12,v:330},bomb:{rng:120,dm:40,acc:.6},tur:{rate:2.6,n:1,v:330,rng:200,acc:.35,arc:.3,sp:.16,min:70}}, // acht 12,7 mm nach vorn, Rückenturm mit zwei 12,7 mm
  f4f:{n:'F4F-4 Wildcat',s:'f4f',r:24,hp:22,sc:1,ai:'ftr',rot:0,vy:200,tr:1.25,bd:8,ram:10,rate:1.5,burst:{n:3,v:290},rng:340,tgt:.4,
   tac:'weave',rotte:2,app:['front','side','rear'],ret:1,acc:.6,nerve:.8,ev:['break','roll','dive']},  // sechs 12,7 mm, wendig, aber langsamer als die Zero im Steigen
  f4u:{n:'F4U-1 Corsair',s:'f4u',r:25,hp:26,sc:1,ai:'ftr',rot:0,vy:265,tr:.85,bd:8,ram:10,rate:1.3,burst:{n:3,v:310},rng:400,tgt:.4,
@@ -36,6 +40,13 @@ const EN={
  pc:{n:'Korvette',s:'boat',r:24,hp:16,sc:1,ai:'boat',g:1,ship:1,dv:-16,wr:16,wl:42,wu:340,rot:0,tu:[[0,6]],ts:'tur_aa',rate:1.6,fire:{n:1,sp:0,v:240,at:'ta',k:1},acc:.4,zz:{v:12,p:8},bd:8},
  aa:{n:'Flakstellung',s:'flak',r:19,hp:8,sc:1,ai:'ground',g:1,rot:0,tu:[[0,0]],ts:'tur_aa',rate:1.4,fire:{n:1,sp:0,v:250,at:'ta',k:1,fz:{r:28,sc:40}},acc:.5,bd:8},
 };
+/* Eigene Schiffe und Flak am Boden (09-harbor.js): ship = Schiff (wr/wl halbe Breite und Länge in px), aa = eigene Flak (rate, rng, r = Wirkradius, dm = Schaden, sc = Streuung, acc = Vorhalt) */
+const AL_OWN={
+ maru:{n:'Frachter',s:'maru',ship:1,g:1,hp:64,r:34,wr:20,wl:92,tu:[],aa:{rate:2.6,rng:300,r:22,dm:2,sc:46,acc:.3}},   // leichte Flak an Bord
+ tanker:{n:'Tanker',s:'tanker',ship:1,g:1,hp:70,r:34,wr:18,wl:98,tu:[],aa:{rate:3,rng:300,r:22,dm:2,sc:46,acc:.3}},
+ jdd:{n:'Zerstörer',s:'jdd',ship:1,g:1,hp:110,r:40,wr:24,wl:84,dv:-6,tu:[[0,-48],[0,10],[0,56]],ts:'tur_aa',aa:{rate:.85,rng:380,r:28,dm:3,sc:40,acc:.55}},
+ aaj:{n:'Flakstellung',s:'flak',g:1,hp:20,r:19,inv:1,tu:[[0,0]],ts:'tur_aa',aa:{rate:1.5,rng:400,r:28,dm:3,sc:40,acc:.5}}, // 25-mm-Zwillinge und 12,7-cm-Batterien rund um den Hafen
+};
 /* Verbündete im Verband: hp, r = Trefferradius, gun = Bordschütze (rng Reichweite, fwd = nur nach vorn), inv = kann nicht fallen (nur durch das Drehbuch) */
 const AL={
  val:{n:'D3A2',s:'val',hp:40,r:26,gun:{rate:1.1,rng:190,v:560}},          // ein Heckschütze mit 7,7 mm Typ 92
@@ -44,6 +55,7 @@ const AL={
      rng = Schussweite, can20 = Entfernung für die 20 mm, acc = Vorhalt, mg/can = Munition wie bei Ren */
   wm:{v:270,vmax:340,tr:2.6,leash:430,rng:330,can20:210,acc:.8,mg:1360,can:120}},
  betty:{n:'G4M1',s:'betty',hp:80,r:52,gun:{rate:.9,rng:230,v:560}},      // Heckstand mit 20 mm, Rumpfstände mit 7,7 mm
+ ...AL_OWN,
 };
 
 /* Datum einer Mission als Zahl JJJJMMTT und der Abschnitt der US-Hoheitszeichen: 0 Stern im Kreis, 1 ab 28. Juni 1943 mit Balken und rotem Rand,
@@ -73,6 +85,41 @@ const TER_M2={type:'land',pal:'jungle',seed:17,forest:.55,base:'rgb(30,48,26)',
 const TER_M3={type:'reef',seed:21,open:1100,
  islands:[{x:40,d:2600,r:40,s:3},{x:120,d:4700,r:110,ry:150,s:5,h:1.2},{x:430,d:5600,r:70,ry:90,s:7},{x:470,d:7600,r:90,ry:110,s:9,h:1.1},{x:60,d:8200,r:60,s:11}],
  structs:[],defs:[['aa',120,4700],['aa',100,4640],['aa',440,5600],['aa',455,7600]]};
+// Mission 4: Rabaul, 2. November 1943. Von Süden über die Blanche-Bucht in den Simpson-Hafen; links der Vulcan, rechts der rauchende Tavurvur und das Flugfeld Lakunai,
+// am Ende die Stadt. own = eigene Schiffe und Flakstellungen [Verbündeter, x, d, Zusatz], plume = Rauchsäule eines Vulkans [x, d, Stärke]
+const ROOF=[118,118,112],RUST=[112,76,56],hsh=(i,k,sd)=>{const v=Math.sin((i+1)*12.9898+k*78.233+sd*37.719)*43758.5453;return v-Math.floor(v)},
+ hroof=r=>r<.5?ROOF:r<.8?RUST:[164,156,140],
+ town=(x0,x1,d0,d1,n,sd)=>Array.from({length:n},(_,i)=>{const r=k=>hsh(i,k,sd);return hz(Math.round(x0+r(1)*(x1-x0)),Math.round(d0+r(2)*(d1-d0)),Math.round(10+r(3)*12),Math.round(8+r(4)*8),hroof(r(5)),r(6)<.5?0:Math.PI/2)}), // Häuser mit Wellblechdächern
+ street=(x1,d1,x2,d2,gap,sd)=>{const L=Math.hypot(x2-x1,d2-d1),n=Math.floor(L/gap),a=Math.atan2(x2-x1,d2-d1),o=[];for(let i=0;i<n;i++)for(const s of[-1,1]){const r=k=>hsh(i*2+(s>0),k,sd);if(r(7)<.18)continue;
+  const t=(i+.5)/n,w=Math.round(12+r(3)*10),h=Math.round(9+r(4)*6),off=s*(10+h/2+r(5)*4);o.push(hz(Math.round(x1+(x2-x1)*t+Math.cos(a)*off),Math.round(d1+(d2-d1)*t-Math.sin(a)*off),w,h,hroof(r(6)),-a))}return o}; // Häuser zu beiden Seiten einer Straße
+const TER_M4={type:'coast',pal:'rabaul',seed:31,open:500,volc:1,dirt:1,
+ coast:[[0,-240],[500,-240],[900,70],[1500,120],[2400,90],[3200,105],[4200,115],[4900,150],[5300,520],[9000,520]],
+ islands:[{x:20,d:1500,r:110,ry:125,s:4,h:3,volc:{cr:.3,ash:.9}},{x:470,d:1250,r:100,ry:110,s:6,h:3.4,volc:{cr:.28}},{x:392,d:2000,r:30,s:9,h:.7},{x:575,d:3600,rx:175,ry:1750,s:12,h:1.1}],
+ structs:[{t:'strip',x:458,d:3700,w:40,h:470,a:.03},{t:'road',x1:455,d1:3420,x2:430,d2:5300,w:6},{t:'road',x1:30,d1:2600,x2:70,d2:5300,w:6},
+  {t:'pier',x:138,d:3050,w:52,h:8,a:0},{t:'pier',x:146,d:3650,w:60,h:8,a:0},{t:'pier',x:150,d:4250,w:56,h:8,a:0},{t:'pier',x:170,d:4800,w:60,h:9,a:0},
+  ...street(70,2700,90,4900,30,1),...town(400,470,4500,5100,10,2),
+  {t:'road',x1:0,d1:5600,x2:480,d2:5640,w:8},{t:'road',x1:0,d1:6050,x2:480,d2:6020,w:8},{t:'road',x1:0,d1:6480,x2:480,d2:6500,w:8},{t:'road',x1:150,d1:5300,x2:160,d2:6800,w:8},{t:'road',x1:320,d1:5300,x2:330,d2:6800,w:8},
+  ...street(0,5600,480,5640,26,3),...street(0,6050,480,6020,26,4),...street(0,6480,480,6500,28,5),...street(150,5300,160,6800,26,6),...street(320,5300,330,6800,26,7)],
+ own:[['maru',250,900],['jdd',300,1500],['tanker',215,2100,{pid:'n1'}],['maru',300,2700],['jdd',230,3200],['maru',280,3700],['maru',215,4300],['jdd',290,4900],
+  ['aaj',60,1950],['aaj',462,2650],['aaj',440,3350],['aaj',78,3600],['aaj',445,4150],['aaj',64,4650]],
+ plume:[[470,1250,1]],defs:[]};
+/* Mission 4 in zwei Fassungen: mit Kōji (m4) und ohne ihn (m4b, wenn Kōji über den Russell-Inseln gefallen ist). Gleicher Angriff, andere Stimmen im Funk.
+   b25 kommen als Kette in Masthöhe und halten auf die Schiffe zu, p38 decken sie von oben */
+function M4(ohne){const K=ohne?'ren':'koji',v=(a,b)=>ohne?b:a;
+ return{id:ohne?'m4b':'m4',base:'m4',alt:ohne,after:'m4_nach',before:'m4_vor',name:'Die Stadt unter dem Vulkan',date:'2. November 1943',place:'Rabaul',act:0,layer:'Hafen und Vulkan',pl:'a6m2',terrain:TER_M4,v:45,ash:1,
+ obj:'Halte den Simpson-Hafen. Lass die Mitchells nicht an die Schiffe.',goal:{t:'ships',need:[4,5,6]},
+ allies:[{k:'zero',x:80,y:430,inv:1},{k:'zero',x:400,y:440,inv:1},...(ohne?[{k:'zero',x:150,y:470,inv:1}]:[{k:'zero',wing:1,inv:1,who:'koji'}])],
+ script:[say(2,'funk','Alarm! Großer Verband aus Süden, sehr tief über der Bucht!'),say(6,K,v('Mitchells, in Masthöhe. Die wollen an die Schiffe, Ren!','Mitchells in Masthöhe. Sie wollen an die Schiffe.')),
+  ...grp(7,'b25',3,170,95,.25),...grp(11,'p38',2,120,240,.4),
+  say(17,'funk','Die Flak schießt über den ganzen Hafen. Achtet auf die eigenen Sprengwolken!'),...grp(19,'b25',3,140,95,.25),...grp(24,'p38',2,90,300,.4,{from:'s'}),
+  ...grp(31,'b25',2,240,95,.3),...grp(32,'b25',1,120,0,0,{dmin:1}),...grp(36,'p38',2,100,280,.4),...grp(37,'p38',1,240,0,0,{dmin:2}),
+  say(41,K,v('Der Tanker! Sie haben es auf den Tanker abgesehen!','Der Tanker … Sie gehen auf den Tanker.')),evt(41,'obj',{id:'n1'}),...grp(43,'b25',3,150,95,.25),...grp(50,'p38',2,140,200,.4),
+  ...grp(56,'b25',3,180,95,.25),...grp(58,'p38',2,60,360,.4,{from:'s',dmin:1}),say(63,'funk','Sie werfen Phosphor auf die Flak! Die nächste Welle kommt über den Tavurvur!'),...grp(65,'p38',2,120,240,.3,{dmin:1}),
+  ...grp(70,'b25',3,140,95,.25),...grp(76,'p38',2,90,300,.4),...grp(82,'b25',2,200,100,.3),...grp(83,'b25',1,330,0,0,{dmin:2}),
+  ...grp(90,'p38',2,100,280,.4,{from:'s'}),...grp(94,'b25',3,160,95,.25),...grp(100,'p38',2,130,220,.4,{dmin:1}),
+  say(108,K,v('Sie drehen ab. Der Hafen brennt, aber er schwimmt noch.','Sie drehen ab. Der Hafen brennt, aber er schwimmt noch.')),evt(116,'end')],
+ objs:[{id:'n1',t:'Der Tanker bleibt über Wasser',kind:'protect',hidden:1}],
+ note:'Am 2. November 1943 griffen rund 75 B-25 und 80 P-38 der 5. US-Luftflotte die Schiffe im Simpson-Hafen und die Flakstellungen um Rabaul in Masthöhe an. Die Amerikaner verloren neun B-25 und neun P-38; bei ihnen ging der Tag als „Bloody Tuesday“ in die Geschichte ein. Rabaul blieb bis Kriegsende in japanischer Hand, wurde aber umgangen und von der Versorgung abgeschnitten.'}}
 /* ===== KAMPAGNE: 19 Missionen in vier Akten (siehe Story-Dokument). script fehlt = in Vorbereitung ===== */
 const ACTS=['Akt I · Weißer Reiher · 1943','Akt II · Akane · 1944','Akt III · Feuersturm · 1944/45','Akt IV · Kikusui · 1945'];
 const LEVELS=[
@@ -120,8 +167,9 @@ const LEVELS=[
   say(112,'koji','Sie lassen ab. Halt durch, Ren. Noch eine Stunde bis Buin.'),evt(118,'end')],
  objs:[{id:'n1',t:'Vier Corsairs vor dem Motortreffer',kind:'kills',ty:'f4u',n:4}],
  note:'Am 12. Juni 1943 fingen rund neunzig alliierte Jäger einen japanischen Jagdvorstoß nordwestlich und östlich der Russell-Inseln ab. 25 japanische Maschinen gingen verloren, die Alliierten verloren fünf amerikanische und eine neuseeländische. Schon am 7. Juni hatte ein ähnlicher Vorstoß über den Inseln schwere Verluste gebracht.'},
-...[['Die Stadt unter dem Vulkan','2. November 1943','Rabaul',0,'Land: Hafen und Vulkan'],['Hagel','17. Februar 1944','Truk',0,'Meer: Atoll'],
+M4(0),M4(1),
+...[['Hagel','17. Februar 1944','Truk',0,'Meer: Atoll'],
  ['Kirschblüten','April 1944','Kantō-Ebene',1,'Land'],['Über den Wolken','19. Juni 1944','Philippinensee',1,'Über den Wolken'],['Göttlicher Wind','25. Oktober 1944','Golf von Leyte',1,'Meer'],['Die Liste','Dezember 1944','vor Luzon',1,'Meer'],
  ['Silberne Riesen','Dezember 1944','über dem Fuji',2,'Über den Wolken'],['Der Kinderzug','16. Februar 1945','Kantō-Ebene',2,'Land: Bahnlinie'],['Die Nacht, in der der Himmel brannte','9./10. März 1945','Tokio',2,'Nacht über der Stadt'],['Klinge','19. März 1945','Kure',2,'Küste'],
  ['Das letzte Schiff','7. April 1945','Ostchinesisches Meer',3,'Meer'],['Kirschblütenzweige','April 1945','vor Okinawa',3,'Meer'],['Kentas Flug','Mai 1945','vor Okinawa',3,'Meer'],['Mustangs','Juli 1945','Kantō-Ebene',3,'Land: Bahnknoten'],
- ['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+4),name,date,place,act,layer,terrain:TER_M1}))];
+ ['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+5),name,date,place,act,layer,terrain:TER_M1}))];

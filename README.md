@@ -18,7 +18,7 @@ Die fertige Datei ist `docs/index.html`, einfach im Browser öffnen. Online übe
 
 ## Stand
 
-- Akt I spielbar: Missionen 1 bis 3 (April bis Juni 1943), Missionen 4 bis 19 in Vorbereitung
+- Akt I spielbar: Missionen 1 bis 4 (April bis November 1943) mit Variante 4b, Missionen 5 bis 19 in Vorbereitung
 - Historische Maschinen als 3D-Datenblätter: A6M2 Zero, D3A2, G4M1, F4F-4 Wildcat, F4U-1 Corsair, P-38G Lightning
 - Bewaffnung der A6M2: 2 × 7,7 mm mit je 680 Schuss, 2 × 20 mm mit je 60 Schuss; keine Panzerung, keine selbstdichtenden Tanks
 - Zwischensequenzen als Manga-Seiten im Stil japanischer Farbholzschnitte (Indigo, Ocker, Krapprot) mit Entscheidungen; die Geschichte verzweigt nach Sieg, Niederlage und Abschuss wie bei Wing Commander
@@ -59,6 +59,7 @@ Die Module in `src/` werden in Dateinamen-Reihenfolge verkettet und teilen sich 
 | `08-guns.js` | Bordwaffen mit Feuerdisziplin, Verband und Bordschützen, Drehbuch-Ereignisse, Funk |
 | `08-wing.js` | Rottenflieger Kōji mit eigener KI: deckt Ren, schützt Bomber und Nachzügler, jagt freie Gegner, zieht Verfolger vor Rens Nase, eigene Munition |
 | `09-ai.js` | Gegner-KI: Rotten und Schwärme, Anflüge mit Ankündigung, Vorhalt, Thach Weave, Ausweichen, Rückkehr, Abzug; Flak mit Zeitzünder, Schiffe im Zickzack |
+| `09-harbor.js` | Eigene Schiffe und Flak im Hafen, Mitchells im Tiefangriff, Vulkanrauch und Ascheregen (Mission 4) |
 | `09-logic.js` | Spiellogik, Erscheinen der Gegner, Bodenziele, Kollisionen |
 | `10-render.js` | Zeichnen, HUD, Nachbesprechung, Spielschleife |
 | `index.template.html` | HTML-Gerüst und Styles |

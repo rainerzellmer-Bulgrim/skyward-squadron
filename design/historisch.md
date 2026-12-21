@@ -39,6 +39,7 @@ Das US-Hoheitszeichen auf der linken Flügeloberseite richtet sich nach dem Miss
 | F4F-4 Wildcat | `weave`: fliegt in der Rotte; wird einer von hinten bedrängt, bricht er zum Kameraden aus, der eindreht und den Verfolger ins Visier nimmt | Thach Weave, von John Thach 1941 gegen die wendigere Zero entwickelt, ab Midway 1942 im Einsatz |
 | F4U-1 Corsair | `bz`: hohe Anflüge, durchziehen, abtauchen, mit Tempo wieder steigen; vor einem Verfolger Sturzflug | Die Corsair war schneller als die Zero und stürzte besser; Kurvenkampf mit der Zero war verboten |
 | P-38G Lightning | `bz`: wie die Corsair, noch schneller, kaum wendig | Hohe Anflüge aus der Überhöhung, keine Kurvenkämpfe unter 300 Meilen pro Stunde |
+| B-25D Mitchell | `strafer` (`src/09-harbor.js`): kommt in Masthöhe in lockerer Kette, höchstens zwei je Schiff; beschießt das Schiff mit den Bugwaffen, wirft eine Bombe, die über das Wasser springt, und zieht über die Masten. Der Rückenturm schießt nach hinten und zur Seite, nicht auf sehr nahe Ziele | Skip Bombing und Tiefangriff der 5. US-Luftflotte (Kenney, Gunn): umgebaute B-25 mit acht starren 12,7 mm im Bug, Angriffe in Masthöhe auf Schiffe im Hafen |
 
 - Jäger fliegen in Rotten; Schwärme teilen sich auf: eine Rotte bindet den Begleitschutz, die andere greift die Bomber an.
 - Ein Angriff wird kurz angekündigt (Klammer am Gegner, Winkel am Bildrand), dann schießt der Jäger mit Vorhalt. Wie genau, hängt von `acc` und der Schwierigkeit ab.
@@ -46,9 +47,23 @@ Das US-Hoheitszeichen auf der linken Flügeloberseite richtet sich nach dem Miss
 - Flak und Zerstörer schießen Sperrfeuer mit Zeitzünder: Die Granate zerplatzt am vorausberechneten Punkt zur dunklen Sprengwolke. Die schweren US-Flakgranaten von 1943 hinterließen schwarze bis dunkelgraue Wolken. (Annäherungszünder gab es ab Januar 1943 nur in kleiner Zahl auf Kreuzern; im Spiel deshalb nur Zeitzünder.)
 - Schiffe fahren unter Luftangriff Zickzack.
 
+## Japanische Schiffe und Flak (Rabaul, `terrain.own`)
+
+| Einheit | Darstellung | Hintergrund |
+| --- | --- | --- |
+| Frachter (Maru) | dunkler Rumpf, Aufbauten mittschiffs, Holzdeck, vier Ladeluken | Handelsschiffe im Kriegsanstrich, Boote grau, Rettungsflöße aus Kork in Segeltuch |
+| Tanker | Brücke mittschiffs, Maschine achtern, Laufsteg über den Tanks | Flottentanker versorgten Rabaul mit Treibstoff; Nebenziel in Mission 4 |
+| Zerstörer | Marinegrau, Deck aus braunem Linoleum, drei Flaklafetten | Am 2. November 1943 lagen Zerstörer, Frachter und Tanker im Simpson-Hafen; die Kreuzer der 2. Flotte trafen erst Tage später ein |
+| Flakstellung | an Land um den Hafen | Rabaul war einer der am stärksten durch Flak verteidigten Stützpunkte im Pazifik |
+
+Die eigene Flak schießt mit Zeitzünder auf die Angreifer; ihre Sprengwolken können auch Ren gefährden (Funkspruch in Mission 4).
+
 ## Missionen
 
 | Nr. | Datum | Ereignis | Quellen |
 | --- | --- | --- | --- |
 | 1 | 7. April 1943 | Operation I-Gō: 67 Sturzkampfbomber und 110 Zeros gegen die Schiffe vor Guadalcanal und Tulagi, 76 alliierte Jäger; versenkt: Aaron Ward, Moa, Kanawha; Verluste 21 zu 7 | Naval History and Heritage Command (H-Gram 018), Pacific Wrecks, Wikipedia „Operation I-Go“ |
 | 2 | 18. April 1943 | Abschuss der beiden G4M über Bougainville durch 16 P-38; Yamamoto tot, Ugaki überlebt; eine P-38 verloren; von sechs Begleitpiloten überlebte einer den Krieg | Naval History and Heritage Command (H-Gram 018) |
+| 3 | 12. Juni 1943 | Japanischer Jagdvorstoß über den Russell-Inseln; rund neunzig alliierte Jäger fangen ihn ab; 25 japanische Verluste gegen sechs | siehe Missionsnotiz |
+| 4 | 2. November 1943 | Angriff von rund 75 B-25 und 80 P-38 auf die Schiffe im Simpson-Hafen und die Flak um Rabaul in Masthöhe; neun B-25 und neun P-38 verloren („Bloody Tuesday“); Rabaul wird danach umgangen | Wikipedia „Bombing of Rabaul (November 1943)“, HistoryNet, Pacific Wrecks |
+| 4b | 2. November 1943 | wie 4, ohne Kōji (er wurde nach Mission 3 nach Japan gebracht); Ren fliegt mit einem jungen Ersatzmann | – |

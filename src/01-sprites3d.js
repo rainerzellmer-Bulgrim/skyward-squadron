@@ -9,7 +9,7 @@ const ARTS = {
   // us: Hoheitszeichen nach Missionsdatum (ERA), das Bild wird bei einem neuen Abschnitt neu gerendert
   f4f: { s: 5.95, yaw: Math.PI, us: 1 }, f4u: { s: 5.95, yaw: Math.PI, us: 1 }, p38: { s: 5.95, yaw: Math.PI, us: 1 },
   f6f: { s: 5.95, yaw: Math.PI, us: 1, later: 1 }, b25: { s: 5.95, yaw: Math.PI, us: 1, later: 1 },
-  boat: { s: 14 }, cruiser: { s: 14 }, bunker: { s: 14 }, flak: { s: 14 },
+  boat: { s: 14 }, cruiser: { s: 14 }, maru: { s: 14, later: 1, ex: .72 }, tanker: { s: 14, later: 1, ex: .72 }, jdd: { s: 14, later: 1, ex: .8 }, // japanische Schiffe dunkler belichtet: Kriegsanstrich, matt bunker: { s: 14 }, flak: { s: 14 },
   tur_aa: { s: 14 }, tur_mid: { s: 14 }, tur_heavy: { s: 13, later: 1 },
   battleship: { s: 13, boss: 1, later: 1 }, carrier: { s: 12, boss: 1, later: 1 }, // für spätere Missionen
 };
@@ -18,7 +18,7 @@ let W3 = null, M3 = {}, ERA = 0;
 const artId = k => ARTS[k].us ? ARTS[k].id + '@' + ERA : ARTS[k].id; // Modell für das aktuelle Datum
 function setEra(e) { if (e === ERA) return; ERA = e; for (const k in ARTS) if (ARTS[k].us && S[k] && S[k].k) needArt(k, false); }
 const can3 = typeof ImageData !== 'undefined';
-function optArt(key) { const A = ARTS[key], k = DPR; return A.fit ? { fitPx: A.fit * k, yaw: A.yaw || 0, ss: 3, shadowRes: 512 } : { scale: A.s * k, auto: true, yaw: A.yaw || 0, roll: A.roll || 0, ss: A.boss || A.ink ? 2 : 3, shadowRes: A.boss ? 1024 : 512 }; }
+function optArt(key) { const A = ARTS[key], k = DPR; return A.fit ? { fitPx: A.fit * k, yaw: A.yaw || 0, ss: 3, shadowRes: 512 } : { scale: A.s * k, auto: true, yaw: A.yaw || 0, roll: A.roll || 0, exposure: A.ex || 1, ss: A.boss || A.ink ? 2 : 3, shadowRes: A.boss ? 1024 : 512 }; }
 /* 3D-Bild in Manga-Tusche umrechnen: Umriss, Schwarz, Rasterpunkte, Papier; rote Hoheitszeichen bleiben Krapprot */
 function inkify(c) {
   const w = c.width, h = c.height, x = c.getContext('2d'), d = x.getImageData(0, 0, w, h), p = d.data, o = x.createImageData(w, h), q = o.data, z = Math.max(3, Math.round(2.6 * DPR));
