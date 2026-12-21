@@ -13,6 +13,7 @@ Die fertige Datei ist `docs/index.html`, einfach im Browser öffnen. Online übe
 | Fliegen | Finger ziehen | Pfeile oder WASD |
 | 7,7-mm-MGs | feuern selbst, sobald ein Ziel vor der Nase liegt | ebenso |
 | 20-mm-Kanonen | Knopf unten rechts gedrückt halten | Leertaste oder B halten |
+| Handzeichen an den Rottenflieger | Knopf 手 über dem Kanonenknopf, dann Befehl antippen (Spiel läuft solange langsamer) | 1 bis 4, Q öffnet den Fächer |
 | Zwischensequenz | tippen, Entscheidungen antippen | Leertaste |
 | Pause | – | P oder Esc |
 
@@ -57,7 +58,8 @@ Die Module in `src/` werden in Dateinamen-Reihenfolge verkettet und teilen sich 
 | `06-manga.js` | Manga-Seiten: Figuren, Hintergründe, Sprechblasen, Entscheidungen, Missionskarten |
 | `07-missions.js` | Titel, Logbuch, Missionsstart und -ende |
 | `08-guns.js` | Bordwaffen mit Feuerdisziplin, Verband und Bordschützen, Drehbuch-Ereignisse, Funk |
-| `08-wing.js` | Rottenflieger Kōji mit eigener KI: deckt Ren, schützt Bomber und Nachzügler, jagt freie Gegner, zieht Verfolger vor Rens Nase, eigene Munition |
+| `08-sig.js` | Handzeichen an den Rottenflieger: Deck mich, Greif mein Ziel an, Schütz die Bomber oder Schiffe, Freie Jagd; kommen nur in Sichtweite an |
+| `08-wing.js` | Rottenflieger (Kōji, in 4b und 5b der junge Ersatzmann) mit eigener KI, folgt den Handzeichen: deckt Ren, schützt Bomber und Nachzügler, jagt freie Gegner, zieht Verfolger vor Rens Nase, eigene Munition |
 | `09-ai.js` | Gegner-KI: Rotten und Schwärme, Anflüge mit Ankündigung, Vorhalt, Thach Weave, Ausweichen, Rückkehr, Abzug; Flak mit Zeitzünder, Schiffe im Zickzack |
 | `09-harbor.js` | Eigene Schiffe und Flak im Hafen, Mitchells im Tiefangriff, Vulkanrauch und Ascheregen (Mission 4); Splitterschutzwall, Tiefangriffe auf Bodenziele, Sturzbomber und das explodierende Munitionsschiff (Mission 5) |
 | `09-logic.js` | Spiellogik, Erscheinen der Gegner, Bodenziele, Kollisionen |

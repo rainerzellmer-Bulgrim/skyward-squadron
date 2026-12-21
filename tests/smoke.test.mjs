@@ -28,7 +28,7 @@ function boot(save) {
     get st(){return st}, get P(){return P}, get en(){return en}, get pb(){return pb}, get eb(){return eb}, get al(){return al}, get SAVE(){return SAVE}, get RES(){return RES},
     get lvl(){return lvl}, get TER(){return TER}, get V(){return V}, get lt(){return lt}, get cy(){return cy}, set dif(v){dif=v}, get dif(){return dif}, get MG(){return MG}, get fx(){return fx}, DIF, GRPS, eraOf, datum, get ERA(){return ERA},
     PL, EN, AL, GUNS, LEVELS, SCENES, CH, BG, MPL, MPOSE, EXB, LAY, mComp, story, mTap, newCampaign, resume, startMissionId, afterMission, startLevel, action,
-    openLog, campTap, campDown, campMove, campUp, titleTap, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3, ownShips, shipHit,
+    openLog, campTap, campDown, campMove, campUp, titleTap, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3, ownShips, shipHit, signal, sigOpen, sigTS, get SIGO(){return SIGO},
   };`;
   const fn = new Function(...Object.keys(env), bundleJs() + '\n' + api);
   return fn(...Object.values(env));
@@ -365,6 +365,32 @@ test('Kōji deckt Ren: setzt sich hinter einen Angreifer, schießt ihn ab und wi
   g.endMission(1); assert.equal(g.RES.wk, k.kills);
 });
 
+test('Handzeichen: nur in Sichtweite; Deck mich hält Kōji bei Ren, Greif mein Ziel an schickt ihn auf den Gegner vor Rens Nase', () => {
+  const g = boot(); g.dif = 1; g.startMissionId('m3'); g.en.length = 0; const k = koji(g);
+  for (let i = 0; i < 60 * 3; i++) { g.P.inv = 9; g.P.tx = 240; g.P.ty = 650; g.sim(1 / 60); }
+  k.x = g.P.x + 400; k.y = g.P.y - 300; assert.equal(g.signal('deck'), false, 'zu weit weg: das Zeichen kommt nicht an'); assert.equal(k.cmd, 'frei');
+  k.x = g.P.x + 60; k.y = g.P.y + 30; assert.equal(g.signal('deck'), true); assert.equal(k.cmd, 'deck');
+  for (let i = 0; i < 40; i++) { g.P.inv = 9; g.sim(1 / 60); } assert.ok(k.rock > 0, 'Kōji wackelt zur Bestätigung mit den Flügeln');
+  g.spawn('f4f', 120); const e = g.en[g.en.length - 1]; e.tg = { x: 0, y: 0 }; let hunt = 0;
+  for (let i = 0; i < 60 * 4; i++) { g.P.inv = 9; g.P.tx = 240; g.P.ty = 650; e.tg = null; e.role = 'escort'; g.sim(1 / 60); if (k.wst === 'hunt') hunt++; }
+  assert.equal(hunt, 0, 'auf Deck mich jagt er nicht auf eigene Faust');
+  g.en.length = 0; g.spawn('f4f', g.P.x); const z = g.en[g.en.length - 1]; z.y = g.P.y - 260; z.x = g.P.x;
+  k.x = g.P.x + 60; k.y = g.P.y + 30; assert.equal(g.signal('ziel'), true); assert.equal(k.ctg, z);
+  let on = 0; for (let i = 0; i < 60 * 2 && !z.dead; i++) { g.P.inv = 9; g.sim(1 / 60); if (k.wtk === z) on++; } assert.ok(on > 0, 'nimmt das befohlene Ziel');
+  z.dead = 1; for (let i = 0; i < 20; i++) g.sim(1 / 60); assert.equal(k.cmd, 'frei', 'nach dem Ziel wieder freie Jagd');
+  g.sigOpen(); assert.ok(g.SIGO > 0); assert.ok(Math.abs(g.sigTS(0.02) - 0.007) < 1e-9, 'offener Fächer: Zeitlupe');
+});
+test('Handzeichen in 4b: der junge Ersatzmann ist Rottenflieger; Schütz die Schiffe schickt ihn auf die Mitchells', () => {
+  const g = boot(); g.dif = 1; g.startMissionId('m4b'); const k = g.al.find(a => a.wing);
+  assert.ok(k && k.who === 'neu' && k.w.acc < g.AL.zero.wm.acc, 'Ersatzmann mit weniger Erfahrung');
+  assert.equal(g.signal('schutz'), false, 'vor dem Hafen gibt es noch nichts zu schützen');
+  let esc = 0, ok = false;
+  for (let i = 0; i < 60 * 60 && g.st === 'play'; i++) { g.P.inv = 9; g.P.tx = 240; g.P.ty = 650; g.bg(1 / 60); g.sim(1 / 60);
+    if (!ok && g.ownShips().all && g.al.some(a => a.own && a.d.ship && a.st === 'ship' && a.y > 0)) { k.x = g.P.x + 60; k.y = g.P.y + 30; ok = g.signal('schutz'); }
+    if (k.wst === 'escort' && k.wtk && k.wtk.d.ai === 'strafer') esc++; }
+  assert.ok(ok, 'Befehl angekommen'); assert.ok(esc > 0, 'greift Tiefangreifer an');
+  g.endMission(1); assert.equal(g.RES.wn, 'Rottenflieger');
+});
 test('Kōji schützt die Bomber vor einem Angreifer und folgt keinem Sturzflug', () => {
   const g = boot(); g.dif = 1; g.startMissionId('m1'); fly(g, 4, { aim: false }); g.en.length = 0; const k = koji(g);
   const v = g.al.find(a => a.k === 'val' && a.st === 'fly'); g.spawn('f4f', v.x, { ta: g.al.indexOf(v) }); const e = g.en[g.en.length - 1];

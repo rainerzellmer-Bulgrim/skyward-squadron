@@ -37,7 +37,7 @@ function upAl(dt){for(const a of al){if(a.own){upOwn(a,dt);continue}a.t+=dt;a.hi
  if(dt>0){a.mvx=(a.x-ox0)/dt;a.mvy=(a.y-oy0)/dt}}
 }
 function drawAl(){for(const a of al){if(a.st=='gone'||a.own)continue;const s=S[a.d.s];if(!s)continue;const q=a.gs,hq=Math.max(0,(q-.3)/.7);
- drawWingMark(a);rot(S[a.d.s+'s'],a.x+5+14*hq,a.y+8+22*hq,a.rot,.25*shK(a.x+5+14*hq,a.y+8+22*hq),q);rot(s,a.x,a.y,a.rot,1,q);rot(S[a.d.s+'s'],a.x,a.y,a.rot,.2,q); // etwas dunkler, damit die eigene Maschine heraussticht
+ drawWingMark(a);const rk=a.rock>0;if(rk){g.save();g.translate(a.x,a.y);g.scale(1-.3*Math.abs(Math.sin(a.rock*26)),1);g.translate(-a.x,-a.y)}rot(S[a.d.s+'s'],a.x+5+14*hq,a.y+8+22*hq,a.rot,.25*shK(a.x+5+14*hq,a.y+8+22*hq),q);rot(s,a.x,a.y,a.rot,1,q);rot(S[a.d.s+'s'],a.x,a.y,a.rot,.2,q);if(rk)g.restore(); // etwas dunkler, damit die eigene Maschine heraussticht
  if(a.hit>0){g.globalCompositeOperation='lighter';rot(s,a.x,a.y,a.rot,.5,q);g.globalCompositeOperation='source-over'}
  if(!a.inv&&a.st=='fly'&&a.hp<a.mhp){const w=a.d.r*1.2;g.fillStyle='rgba(0,0,0,.45)';g.fillRect(a.x-w/2,a.y+a.d.r+4,w,3);g.fillStyle=a.hp/a.mhp>.4?'#8a9a6a':'#b04a3a';g.fillRect(a.x-w/2,a.y+a.d.r+4,w*a.hp/a.mhp,3)}}}
 /* Ziel eines Jägers: ein Verbündeter (e.tg) oder der Spieler; Flak schießt auf das nächste Flugzeug */

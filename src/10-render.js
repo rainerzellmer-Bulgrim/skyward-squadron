@@ -49,7 +49,7 @@ function render(){g.setTransform(DPR,0,0,DPR,0,0);g.imageSmoothingQuality='high'
    rot(S[o.d.s+'s'],x+5+14*hq,y+8+22*hq,a,.25*shK(x+5+14*hq,y+8+22*hq),q,rl);rot(s,x,y,a,1,q,rl);if(o.hit>0){g.globalCompositeOperation='lighter';rot(s,x,y,a,.6,q,rl);g.globalCompositeOperation='source-over'}};
   for(const e of en)if(e.d.boss&&e.d.air)drawBoss(e);
   drawWrecks();drawAl();for(const e of en)if(!e.d.g)fl(e,e.x,e.y,e.rot);
-  if(P.dead<=0&&!(P.inv>0&&P.inv<.2&&(P.inv*30|0)%2)){const f3=F3[P.pl.s],tq0=P.to>0?1-P.to/P.to0:1,tq=.6+.4*tq0*tq0*(3-2*tq0);g.save();if(tq<1){g.translate(P.x,P.y);g.scale(tq,tq);g.translate(-P.x,-P.y)} /* beim Start klein: noch am Boden */if(f3&&f3.size)drawPlayer3(f3,P.tilt*40,P.x,P.y,lt);else if(S[P.pl.s]){const s=S[P.pl.s],sx=1-.14*Math.abs(P.tilt);g.save();g.translate(P.x+16,P.y+26);g.globalAlpha=.25;g.scale(sx,1);g.drawImage(S[P.pl.s+'s'],-38,-38);g.restore();g.save();g.translate(P.x,P.y);g.scale(sx,1);g.drawImage(s,-38,-38);g.restore()}g.restore()}
+  if(P.dead<=0&&!(P.inv>0&&P.inv<.2&&(P.inv*30|0)%2)){const f3=F3[P.pl.s],tq0=P.to>0?1-P.to/P.to0:1,tq=.6+.4*tq0*tq0*(3-2*tq0);g.save();if(tq<1){g.translate(P.x,P.y);g.scale(tq,tq);g.translate(-P.x,-P.y)} /* beim Start klein: noch am Boden */if(f3&&f3.size)drawPlayer3(f3,P.tilt*40+(P.rock>0?Math.sin(P.rock*26)*28:0),P.x,P.y,lt);else if(S[P.pl.s]){const s=S[P.pl.s],sx=1-.14*Math.abs(P.tilt);g.save();g.translate(P.x+16,P.y+26);g.globalAlpha=.25;g.scale(sx,1);g.drawImage(S[P.pl.s+'s'],-38,-38);g.restore();g.save();g.translate(P.x,P.y);g.scale(sx,1);g.drawImage(s,-38,-38);g.restore()}g.restore()}
   g.globalCompositeOperation='lighter';
   for(const b of pb){const s=b.k?S.b1:S.b0,a=Math.atan2(b.vy,b.vx)+Math.PI/2;rot(s,b.x,b.y,a,b.al?.6:1,b.k?.62:.5)}
   for(const b of eb){const s=S.eb[b.k?1:0],f=b.fz!=null?.62:1,w=s.width/2*f,h=s.height/2*f;g.save();g.translate(b.x,b.y);g.rotate(Math.atan2(b.vy,b.vx)+Math.PI/2);g.drawImage(s,-w/2,-h*.16,w,h);g.restore()}
@@ -69,7 +69,7 @@ function render(){g.setTransform(DPR,0,0,DPR,0,0);g.imageSmoothingQuality='high'
 function bar(x,y,w,h,f,c){g.fillStyle='rgba(0,0,0,.5)';g.fillRect(x,y,w,h);g.fillStyle=c;g.fillRect(x,y,w*cl2(f,0,1),h)}
 /* Abendroter Himmel für Titel und Kampagne (Leitmotiv Akane) */
 function akane(a=1){const q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,`rgba(10,8,8,${.92*a})`);q.addColorStop(.42,`rgba(70,24,18,${.72*a})`);q.addColorStop(.62,`rgba(124,42,32,${.5*a})`);q.addColorStop(1,`rgba(8,8,9,${.92*a})`);g.fillStyle=q;g.fillRect(0,0,W,H)}
-function hud(){canBtn();if(st=='log'){campR();return}
+function hud(){canBtn();sigBtn();if(st=='log'){campR();return}
  if(st=='title'){akane();g.font='300 18px Georgia,serif';T('茜空',240,150,40,'#c4523e','center');T('AKANEZORA',240,215,56,'#e8e2d4','center');T('Roter Himmel',240,252,20,'#b89a5a','center');
   T('Pazifik 1943 – 1945',240,300,15,'#9a9a90','center');
   if(S.a6m2){g.globalAlpha=.25;g.drawImage(S.a6m2s,240-76+22,420-76+34,152,152);g.globalAlpha=.95;g.drawImage(S.a6m2,240-76,420-76,152,152);g.globalAlpha=1}
@@ -96,12 +96,12 @@ function hud(){canBtn();if(st=='log'){campR();return}
   g.font='italic 15px Georgia,serif';g.textAlign='center';g.fillStyle='#bdb4a2';wrap('Die Geschichte geht auch nach einer Niederlage weiter. Wer will, fliegt die Mission noch einmal.',380).forEach((s,i)=>g.fillText(s,240,436+i*21));
   btn(30,500,200,52,'NEU VERSUCHEN');btn(250,500,200,52,'WEITER',1,'#b04a3a')}
  if(st=='debrief'&&RES){g.fillStyle='rgba(6,6,7,.8)';g.fillRect(0,0,W,H);T('AUFTRAG ERFÜLLT',240,120,32,'#b89a5a','center');T(L.name+' · '+L.date,240,152,15,'#9a9a90','center');
-  const rows=[['Abschüsse',RES.kills],...(RES.wk!=null?[['Abschüsse Kōji',RES.wk]]:[]),['Trefferquote',RES.shots?Math.round(RES.hits/RES.shots*100)+' %':'–'],['Munition übrig',RES.mg+' / '+RES.ca],['Zustand der Maschine',Math.round(RES.hp*100)+' %']];
+  const rows=[['Abschüsse',RES.kills],...(RES.wk!=null?[['Abschüsse '+(RES.wn||'Kōji'),RES.wk]]:[]),['Trefferquote',RES.shots?Math.round(RES.hits/RES.shots*100)+' %':'–'],['Munition übrig',RES.mg+' / '+RES.ca],['Zustand der Maschine',Math.round(RES.hp*100)+' %']];
   if(RES.sof)rows.splice(RES.wk!=null?2:1,0,['Schiffe gehalten',RES.ships+' von '+RES.sof]);
   if(RES.of)rows.splice(RES.wk!=null?2:1,0,['Bomber am Ziel',RES.allies+' von '+RES.of]);for(const o of RES.obs||[])rows.push([o.t,o.st==='ok'?'erfüllt':'verfehlt']);
   rows.forEach(([a,b],i)=>{g.font='800 16px system-ui';while(g.measureText(a).width>250&&a.length>8)a=a.slice(0,-2)+'…';T(a,70,210+i*34,16,'#cfc6b4');T(String(b),410,210+i*34,16,'#ece6da','right')});
   g.fillStyle='rgba(184,154,90,.4)';g.fillRect(70,232+rows.length*34-14,340,1);T('WAS WIRKLICH GESCHAH',240,268+rows.length*34,13,'#b89a5a','center');
   g.font='italic 16px Georgia,serif';g.textAlign='center';g.fillStyle='#d6cdb8';wrap(L.note||'',380).forEach((s,i)=>g.fillText(s,240,298+rows.length*34+i*23));T('Tippen ▸',W-24,H-30,14,'#9a9a90','right')}
  g.font='800 16px system-ui';for(const t of tx){g.globalAlpha=Math.min(1,t.life*2);T(t.s,t.x,t.y,14,t.c||'#ece6da','center')}g.globalAlpha=1}
-function frame(t){const dt=Math.min(.033,(t-last)/1000||0);last=t;FDT=dt;if(st!='pause'&&st!='manga')bg(dt);if(P&&(st=='play'||st=='debrief'||st=='over'))sim(dt);render();requestAnimationFrame(frame)}
+function frame(t){const dt0=Math.min(.033,(t-last)/1000||0),dt=st=='play'?sigTS(dt0):dt0;last=t;FDT=dt;if(st!='pause'&&st!='manga')bg(dt);if(P&&(st=='play'||st=='debrief'||st=='over'))sim(dt);render();requestAnimationFrame(frame)}
 mStyle(SAVE.mst);requestAnimationFrame(frame);

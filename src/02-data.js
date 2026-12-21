@@ -62,7 +62,8 @@ const AL={
  zero:{n:'A6M2',s:'zero',hp:40,r:22,gun:{rate:.24,rng:320,v:950,fwd:1},  // Rottenflieger und Begleitjäger
   /* als Rottenflieger (wing) mit eigener KI (08-wing.js): v/vmax = Tempo, tr = Wendigkeit (enger als jeder US-Jäger), leash = wie weit er sich von Ren löst,
      rng = Schussweite, can20 = Entfernung für die 20 mm, acc = Vorhalt, mg/can = Munition wie bei Ren */
-  wm:{v:270,vmax:340,tr:2.6,leash:430,rng:330,can20:210,acc:.8,mg:1360,can:120}},
+  wm:{v:270,vmax:340,tr:2.6,leash:430,rng:330,can20:210,acc:.8,mg:1360,can:120},
+  wmNeu:{tr:2.2,leash:340,rng:280,can20:180,acc:.55}}, // der junge Ersatzmann (4b, 5b): weniger Vorhalt, schießt erst näher, dreht weiter
  betty:{n:'G4M1',s:'betty',hp:80,r:52,gun:{rate:.9,rng:230,v:560}},      // Heckstand mit 20 mm, Rumpfstände mit 7,7 mm
  ...AL_OWN,
 };
@@ -129,7 +130,7 @@ const TER_M5={type:'reef',seed:41,open:0,
 function M5(ohne){const K=ohne?'ren':'koji',v=(a,b)=>ohne?b:a;
  return{id:ohne?'m5b':'m5',base:'m5',alt:ohne,after:'m5_nach',before:'m5_vor',name:'Hagel',date:'17. Februar 1944',place:'Truk',act:0,layer:'Meer: Atoll',pl:'a6m2',terrain:TER_M5,v:8,dawn:1,takeoff:{x:200},
  obj:'Starte zwischen den Trichtern. Halte die Lagune.',goal:{t:'ships',need:[4,6,6]},
- allies:[{k:'zero',x:90,y:470,inv:1},...(ohne?[{k:'zero',x:400,y:480,inv:1}]:[{k:'zero',wing:1,inv:1,who:'koji'}])],
+ allies:[{k:'zero',x:90,y:470,inv:1},...[{k:'zero',wing:1,inv:1,who:ohne?'neu':'koji'}]],
  script:[say(0,'funk','Fliegeralarm! Trägerflugzeuge über Eten, sie sind schon da!'),evt(0,'obj',{id:'n1'}),...grp(3,'f6fs',2,150,140,.6),
   say(4,K,v('Hellcats im Tiefflug über der Piste! Sie schießen auf alles, was am Boden steht.','Hellcats im Tiefflug. Sie schießen auf alles am Boden.')),...grp(5,'f6f',2,100,280,.4),
   ...grp(11,'f6fs',2,320,-130,.5),say(13,K,v('Ren, der Splitterschutzwall! Da unten ist Hirano!','Der Splitterschutzwall … Oyaji ist noch da unten.')),
@@ -149,7 +150,7 @@ function M5(ohne){const K=ohne?'ren':'koji',v=(a,b)=>ohne?b:a;
 function M4(ohne){const K=ohne?'ren':'koji',v=(a,b)=>ohne?b:a;
  return{id:ohne?'m4b':'m4',base:'m4',alt:ohne,after:'m4_nach',before:'m4_vor',name:'Die Stadt unter dem Vulkan',date:'2. November 1943',place:'Rabaul',act:0,layer:'Hafen und Vulkan',pl:'a6m2',terrain:TER_M4,v:55,ash:1,
  obj:'Halte den Simpson-Hafen. Lass die Mitchells nicht an die Schiffe.',goal:{t:'ships',need:[4,5,6]},
- allies:[{k:'zero',x:80,y:430,inv:1},{k:'zero',x:400,y:440,inv:1},...(ohne?[{k:'zero',x:150,y:470,inv:1}]:[{k:'zero',wing:1,inv:1,who:'koji'}])],
+ allies:[{k:'zero',x:80,y:430,inv:1},{k:'zero',x:400,y:440,inv:1},...[{k:'zero',wing:1,inv:1,who:ohne?'neu':'koji'}]],
  script:[say(2,'funk','Alarm! Großer Verband aus Süden, sehr tief über der Bucht!'),say(6,K,v('Mitchells, in Masthöhe. Die wollen an die Schiffe, Ren!','Mitchells in Masthöhe. Sie wollen an die Schiffe.')),
   ...grp(7,'b25',3,170,95,.25),...grp(11,'p38',2,120,240,.4),
   say(17,'funk','Die Flak schießt über den ganzen Hafen. Achtet auf die eigenen Sprengwolken!'),...grp(19,'b25',3,140,95,.25),...grp(24,'p38',2,90,300,.4,{from:'s'}),

@@ -34,6 +34,10 @@ Das US-Hoheitszeichen auf der linken Flügeloberseite richtet sich nach dem Miss
 | ab Mitte September 1943 | Stern mit weißen Balken, blauer Rand |
  US-Schiffe tragen 1943 den Anstrich Measure 21 (Rumpf Navy Blue, Deck Deck Blue).
 
+## Führung in der Rotte
+
+Das Funkgerät Typ 96 der A6M2 war 1943 kaum brauchbar: Rauschen durch die ungeschirmte Zündanlage, geringe Reichweite. Viele Piloten bauten es aus, um Gewicht zu sparen, und führten mit Handzeichen und Flügelwackeln. Im Spiel gibt Ren deshalb Handzeichen; der Rottenflieger muss nah genug sein, um sie zu sehen, und bestätigt mit Flügelwackeln.
+
 ## Taktik der Gegner (Werte in `EN`, Verhalten in `src/09-ai.js`)
 
 | Maschine | Taktik im Spiel | Historischer Hintergrund |
