@@ -145,7 +145,7 @@ function M5(ohne){const K=ohne?'ren':'koji',v=(a,b)=>ohne?b:a;
   say(119,K,v('Sie drehen ab. Unter uns brennt alles.','Sie drehen ab. Unter mir brennt alles.')),evt(125,'end')],
  objs:[{id:'n1',t:'Hiranos Splitterschutzwall hält',kind:'protect'}],
  note:'Am 17. Februar 1944 griff die amerikanische Trägerflotte Truk an. Kurz vor Sonnenaufgang kam ein Jägervorstoß von 72 Hellcats, danach Welle um Welle von Bombern. In zwei Tagen wurden über 40 Schiffe in der Lagune versenkt und rund 250 Flugzeuge zerstört; von etwa 365 Maschinen auf Truk blieben rund 100. Die Amerikaner verloren 25 Flugzeuge. Als Flottenstützpunkt war Truk danach verloren.'}}
-/* Mission 4 in zwei Fassungen: mit Kōji (m4) und ohne ihn (m4b, wenn Kōji über den Russell-Inseln gefallen ist). Gleicher Angriff, andere Stimmen im Funk.
+/* Mission 4 in zwei Fassungen: mit Kōji (m4) und ohne ihn (m4b, wenn Kōji über den Russell-Inseln verwundet und heimgeschickt wurde). Gleicher Angriff, andere Stimmen im Funk.
    b25 kommen als Kette in Masthöhe und halten auf die Schiffe zu, p38 decken sie von oben */
 function M4(ohne){const K=ohne?'ren':'koji',v=(a,b)=>ohne?b:a;
  return{id:ohne?'m4b':'m4',base:'m4',alt:ohne,after:'m4_nach',before:'m4_vor',name:'Die Stadt unter dem Vulkan',date:'2. November 1943',place:'Rabaul',act:0,layer:'Hafen und Vulkan',pl:'a6m2',terrain:TER_M4,v:55,ash:1,

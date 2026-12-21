@@ -23,7 +23,7 @@ function upWrecks(dt){for(const w of wr){w.t+=dt;w.x+=w.vx*dt;w.y+=(w.vy+V*.55)*
  if(R()<dt*30)fx.push({x:w.x+rr(-3,3),y:w.y+rr(-3,3),vx:rr(-5,5),vy:V*.92,life:1.6,m:1.6,r:rr(7,12)*w.gs,k:1,dk:1});
  if(w.fire&&R()<dt*24)fx.push({x:w.x+rr(-3,3),y:w.y,vx:rr(-6,6),vy:V*.7,life:.2,m:.2,r:rr(5,8)*w.gs,k:6});
  if(w.gs<=.36){w.dead=1;if(overLand(w.x,w.y))groundHit(w.x,w.y,w.r/26);else splash(w.x,w.y,w.r/26)}}
- wr=wr.filter(w=>!w.dead&&w.y<H+80)}
+ wr=wr.filter(w=>!w.dead&&w.y<H+XB+80)}
 function drawWrecks(){for(const w of wr){const s=S[w.s];if(!s)continue;const hq=Math.max(0,(w.gs-.3)/.7);
  rot(S[w.s+'s'],w.x+5+14*hq,w.y+8+22*hq,w.rot,.22*shK(w.x,w.y),w.gs);rot(s,w.x,w.y,w.rot,1,w.gs);rot(S[w.s+'s'],w.x,w.y,w.rot,.45,w.gs)}} // verrußt
 function capFx(){if(fx.length>FXMAX)fx.splice(0,fx.length-FXMAX)}

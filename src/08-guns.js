@@ -1,6 +1,6 @@
 /* ===== BORDWAFFEN, VERBAND UND DREHBUCH ===== */
 /* Feuerdisziplin: die Rumpf-MGs schießen nur, wenn ein Ziel vor der Nase liegt (Kegel nach vorn, in Reichweite) */
-function onTarget(x,y,rng=520){for(const e of en){if(e.dead||e.armored||e.d.part||e.y<-20||e.st==='out')continue;const dy=y-e.y;if(dy<10||dy>rng)continue;if(Math.abs(e.x-x)<e.d.r*.8+8+dy*.04)return e}return null}
+function onTarget(x,y,rng=520){for(const e of en){if(e.dead||e.armored||e.d.part||e.y<-XT-20||e.st==='out')continue;const dy=y-e.y;if(dy<10||dy>rng)continue;if(Math.abs(e.x-x)<e.d.r*.8+8+dy*.04)return e}return null}
 /* Eine Salve aus allen Rohren einer Waffengruppe; Flügelkanonen laufen auf den Treffpunkt (conv) zusammen */
 function salvo(G){const gn=GUNS[G.g];for(const x0 of G.x){const a=-Math.PI/2+Math.atan(-x0/G.conv)+rr(-gn.spr,gn.spr);pb.push({x:P.x+x0,y:P.y+G.y,vx:Math.cos(a)*gn.v,vy:Math.sin(a)*gn.v,d:gn.d,k:gn.k,pl:1});muzzle(P.x+x0,P.y+G.y,gn.k?6:3.5)}P.shots+=G.x.length}
 function guns(dt){if(st!='play'||P.dead>0)return;const pl=P.pl;P.mc-=dt;P.cc-=dt;
@@ -10,7 +10,7 @@ function guns(dt){if(st!='play'||P.dead>0)return;const pl=P.pl;P.mc-=dt;P.cc-=dt
 
 /* Verbündete: halten ihren Platz im Verband (fx, fy), der Rottenflieger (wing) folgt dem Spieler. Zustände:
    fly, burn (brennt, fliegt weiter), fall (stürzt), leave (fliegt aus dem Bild), dive (Sturzangriff), pull (abfangen und heim), gone */
-function makeAllies(L){return(L.allies||[]).map((a,i)=>{const d=AL[a.k];return{...a,d,i,hp:d.hp,mhp:d.hp,fx:a.x??300,fy:a.y??736,x:a.wing?P.x+62:a.x,y:H+90+(a.y||600)*.25,st:'fly',t:0,ph:R()*6,gc:rr(.4,1.4),gs:1,rot:Math.PI,hit:0}}).map(a=>(isWm(a)&&wmInit(a),a))}
+function makeAllies(L){return(L.allies||[]).map((a,i)=>{const d=AL[a.k];return{...a,d,i,hp:d.hp,mhp:d.hp,fx:a.x??300,fy:a.y??736,x:a.wing?P.x+62:a.x,y:H+XB+90+(a.y||600)*.25,st:'fly',t:0,ph:R()*6,gc:rr(.4,1.4),gs:1,rot:Math.PI,hit:0}}).map(a=>(isWm(a)&&wmInit(a),a))}
 const flying=a=>a.st=='fly'||a.st=='burn'||a.st=='dive';
 function allyHit(a,d){a.hit=.08;snd('hitE',{x:a.x,y:a.y,v:.6,rj:.2});if(R()<.3)hitFx(a.x+rr(-8,8),a.y+rr(-8,8),.7);if(a.inv)return;a.hp-=d*.5*DIF[dif].ad/DIF[dif].dm;if(a.hp<=0)allyDown(a)}
 function allyDown(a){a.st='fall';a.lost=1;a.vx=rr(-40,40);a.vy=rr(30,60);a.spin=rr(-1.2,1.2);boom(a.x,a.y,.8);tx.push({x:a.x,y:a.y-30,s:a.k=='val'?'Bomber verloren':'Maschine verloren',c:'#c45a4c',life:1.8});
@@ -30,7 +30,7 @@ function upAl(dt){for(const a of al){if(a.own){upOwn(a,dt);continue}a.t+=dt;a.hi
   if(P.dead<=0)allyGun(a,dt)}
  else if(a.st=='fall'){a.gs=Math.max(.3,a.gs-dt*.24);a.x+=a.vx*dt;a.y+=(a.vy+V*.3)*dt;a.rot+=a.spin*dt;if(R()<dt*24)fx.push({x:a.x,y:a.y,vx:0,vy:V,life:1.5,m:1.5,r:rr(8,13)*a.gs,k:1,dk:1});if(R()<dt*20)fx.push({x:a.x+rr(-4,4),y:a.y,vx:0,vy:V*.7,life:.2,m:.2,r:rr(6,9)*a.gs,k:6});
   if(a.gs<=.3){a.st='gone';if(overLand(a.x,a.y))groundHit(a.x,a.y,a.d.r/22);else splash(a.x,a.y,a.d.r/22)}}
- else if(a.st=='leave'){a.x+=a.vx*dt;a.y+=a.vy*dt;a.gs=Math.max(.55,a.gs-dt*.05);a.rot+=(Math.atan2(a.vy,a.vx)-Math.PI/2-a.rot)*Math.min(1,dt*2);if(R()<dt*16)fx.push({x:a.x,y:a.y,vx:0,vy:50,life:1.4,m:1.4,r:12,k:1});if(a.x<-120||a.x>W+120||a.y>H+120)a.st='gone'}
+ else if(a.st=='leave'){a.x+=a.vx*dt;a.y+=a.vy*dt;a.gs=Math.max(.55,a.gs-dt*.05);a.rot+=(Math.atan2(a.vy,a.vx)-Math.PI/2-a.rot)*Math.min(1,dt*2);if(R()<dt*16)fx.push({x:a.x,y:a.y,vx:0,vy:50,life:1.4,m:1.4,r:12,k:1});if(a.x<-120||a.x>W+120||a.y>H+XB+120)a.st='gone'}
  else if(a.st=='dive'){a.q+=dt/2.6;const s=a.tg,tx2=s&&!s.dead?s.x:a.ex,ty2=s&&!s.dead?s.y:a.ey;if(s&&!s.dead){a.ex=s.x;a.ey=s.y}const u=Math.min(1,a.q),e2=u*u*(3-2*u);
   a.x=a.sx+(tx2-a.sx)*e2;a.y=a.sy+(ty2-a.sy)*e2;a.gs=1-.5*u;a.rot=Math.atan2(ty2-a.sy,tx2-a.sx)-Math.PI/2;
   if(u>=1){a.st='pull';a.done=1;const t=a.tg;if(t&&!t.dead&&R()<.8){t.byP=0;const hx=t.x+rr(-10,10),hy=t.y+rr(-20,20);boom(hx,hy,1.4);debris(hx,hy,6,100);ev.push({t:.15,f:()=>splash(hx+rr(-20,20),hy+rr(-20,20),1)});t.hp-=45;t.hit=.1;if(t.hp<=0){kill(t);tx.push({x:t.x,y:t.y-40,s:'versenkt',c:'#b89a5a',life:2})}}else splash(a.x+rr(-15,15),a.y+rr(-15,15),1.6)}} // Bombe: Treffer oder Fontäne daneben
@@ -38,7 +38,7 @@ function upAl(dt){for(const a of al){if(a.own){upOwn(a,dt);continue}a.t+=dt;a.hi
  if(dt>0){a.mvx=(a.x-ox0)/dt;a.mvy=(a.y-oy0)/dt}}
 }
 function drawAl(){for(const a of al){if(a.st=='gone'||a.own)continue;const s=S[a.d.s];if(!s)continue;const q=a.gs,hq=Math.max(0,(q-.3)/.7);
- drawWingMark(a);const rk=a.rock>0;if(rk){g.save();g.translate(a.x,a.y);g.scale(1-.3*Math.abs(Math.sin(a.rock*26)),1);g.translate(-a.x,-a.y)}rot(S[a.d.s+'s'],a.x+5+14*hq,a.y+8+22*hq,a.rot,.25*shK(a.x+5+14*hq,a.y+8+22*hq),q);rot(s,a.x,a.y,a.rot,1,q);rot(S[a.d.s+'s'],a.x,a.y,a.rot,.2,q);if(rk)g.restore(); // etwas dunkler, damit die eigene Maschine heraussticht
+ drawWingMark(a);const rk=a.rock>0;if(rk){g.save();g.translate(a.x,a.y);g.scale(1-.3*Math.abs(Math.sin(a.rock*26)),1);g.translate(-a.x,-a.y)}rot(S[a.d.s+'s'],a.x+5+14*hq,a.y+8+22*hq,a.rot,.25*shK(a.x+5+14*hq,a.y+8+22*hq),q);rot(s,a.x,a.y,a.rot,1,q);rot(S[a.d.s+'s'],a.x,a.y,a.rot,.2,q);if(a.st!=='fall')props3(s,a.x,a.y,a.rot,q);if(rk)g.restore(); // etwas dunkler, damit die eigene Maschine heraussticht
  if(a.hit>0){g.globalCompositeOperation='lighter';rot(s,a.x,a.y,a.rot,.5,q);g.globalCompositeOperation='source-over'}
  if(!a.inv&&a.st=='fly'&&a.hp<a.mhp){const w=a.d.r*1.2;g.fillStyle='rgba(0,0,0,.45)';g.fillRect(a.x-w/2,a.y+a.d.r+4,w,3);g.fillStyle=a.hp/a.mhp>.4?'#8a9a6a':'#b04a3a';g.fillRect(a.x-w/2,a.y+a.d.r+4,w*a.hp/a.mhp,3)}}}
 /* Ziel eines Jägers: ein Verbündeter (e.tg) oder der Spieler; Flak schießt auf das nächste Flugzeug */

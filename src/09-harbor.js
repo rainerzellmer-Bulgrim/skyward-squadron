@@ -8,7 +8,7 @@ function ownShips(){const L=TER.L||{},all=(L.own||[]).filter(o=>AL[o[0]].ship).l
 function upOwn(a,dt){a.t+=dt;a.hit-=dt;const d=a.d;
  if(a.st==='past'||a.st==='gone')return;
  a.y+=(V+(d.dv||0))*dt;if(d.ship)trail(a,dt);
- if(a.y>H+(d.wl||60)+40){a.st=a.st==='sink'||a.st==='burnt'?'gone':'past';return}
+ if(a.y>H+XB+(d.wl||60)+40){a.st=a.st==='sink'||a.st==='burnt'?'gone':'past';return}
  if(a.st==='burnt'){if(R()<dt*7)fx.push({x:a.x+rr(-10,10),y:a.y+rr(-8,8),vx:rr(4,14),vy:V*.92,life:rr(2,3),m:3,r:rr(10,18),k:1,dk:1});if(R()<dt*8)fx.push({x:a.x+rr(-8,8),y:a.y+rr(-6,6),vx:0,vy:V,life:.35,m:.35,r:rr(5,9),k:6});return} // ausgebrannt: Feuer und Rauch
  if(a.st==='sink'){a.sk=(a.sk||0)+dt;if(R()<dt*14)fx.push({x:a.x+rr(-d.wr,d.wr)*.6,y:a.y+rr(-d.wl,d.wl)*.6,vx:rr(-6,6),vy:V*.9,life:1.8,m:1.8,r:rr(10,18),k:1,dk:1});
   if(R()<dt*6)fx.push({x:a.x+rr(-d.wr,d.wr)*.5,y:a.y+rr(-d.wl,d.wl)*.5,vx:0,vy:V,life:.3,m:.3,r:rr(6,10),k:6});if(a.sk>9)a.st='gone';return}
@@ -26,7 +26,7 @@ function shipDown(a){a.lost=1;if(!a.d.ship){a.st='burnt';boom(a.x,a.y,1.3);debri
  a.st='sink';boom(a.x,a.y,1.4);if(a.d.boom)blast(a);for(let i=0;i<4;i++)ev.push({t:.4+i*.5,f:()=>boom(a.x+rr(-a.d.wr,a.d.wr)*.5,a.y+rr(-a.d.wl,a.d.wl)*.6,.8)});
  tx.push({x:a.x,y:a.y-40,s:a.k==='tanker'?'Tanker verloren':'Schiff verloren',c:'#c45a4c',life:2});if(a.pid)objSet(a.pid,'fail');
  const G=LEVELS[lvl].goal;if(G&&G.t==='ships'&&ownShips().left<G.need[dif])ev.push({t:2.4,f:()=>endMission(0,'Zu viele Schiffe verloren')})}
-function drawOwn(){for(const a of al)if(a.own&&(a.st==='ship'||a.st==='sink'||a.st==='burnt')&&a.y>-120&&a.y<H+140){if(a.d.draw==='revet'){drawRevet(a);continue}if(!S[a.d.s]){if(typeof needArt==='function'&&ARTS[a.d.s])needArt(a.d.s);continue}
+function drawOwn(){for(const a of al)if(a.own&&(a.st==='ship'||a.st==='sink'||a.st==='burnt')&&a.y>-XT-120&&a.y<H+XB+140){if(a.d.draw==='revet'){drawRevet(a);continue}if(!S[a.d.s]){if(typeof needArt==='function'&&ARTS[a.d.s])needArt(a.d.s);continue}
  if(a.d.ship){const k=a.st==='sink'?Math.max(.25,1-a.sk/9):1;g.save();g.globalAlpha=k;drawGround(a);g.restore();if(a.st==='sink'){g.fillStyle=`rgba(12,14,16,${.35*(1-k)+.2})`;g.beginPath();g.ellipse(a.x,a.y,a.d.wr*1.2,a.d.wl*1.05,0,0,TAU);g.fill()}}
  else drawGround(a)}}
 
@@ -54,10 +54,10 @@ function upStrafer(e,dt){const d=e.d;if(e.hd==null)initStrafer(e);
   if(dist<d.tur.rng&&dist>d.tur.min&&beh>d.tur.arc){e.tc=d.tur.rate*DIF[dif].fr*rr(.8,1.2);const v=P.vx||0,w=P.vy||0,t2=dist/d.tur.v*d.tur.acc*DIF[dif].acc,a=Math.atan2(P.y+w*t2-e.y,P.x+v*t2-e.x);
    for(let i=0;i<d.tur.n;i++)eShot(e.x,e.y,a+(i-(d.tur.n-1)/2)*.05+rr(-d.tur.sp,d.tur.sp),d.tur.v,0);muzzle(e.x+Math.cos(a)*8,e.y+Math.sin(a)*8,3)}else e.tc=.2}}
 /* Vulkan: Rauchsäule über dem Krater (terrain.plume: [x, d, Stärke]) und feiner Ascheregen über dem ganzen Gefecht (Level ash) */
-function plumes(dt){for(const[x,d,k,f]of TER.L.plume){const y=H+TER.D-d;if(y<-140||y>H+60)continue; // f: Brand am Boden statt Vulkan (kleiner, mit Flammen)
+function plumes(dt){for(const[x,d,k,f]of TER.L.plume){const y=H+TER.D-d;if(y<-XT-140||y>H+XB+60)continue; // f: Brand am Boden statt Vulkan (kleiner, mit Flammen)
  if(f){if(R()<dt*7)fx.push({x:x+rr(-6,6),y:y+rr(-5,5),vx:rr(6,16),vy:V*.95,life:rr(2.2,3),m:3,r:rr(12,22)*k*2,k:1,dk:1});if(R()<dt*10)fx.push({x:x+rr(-7,7),y:y+rr(-5,5),vx:0,vy:V,life:.3,m:.3,r:rr(5,9),k:6});continue}
  if(R()<dt*9*k)fx.push({x:x+rr(-14,14),y:y+rr(-12,12),vx:rr(10,26),vy:V*.92,life:rr(3,4.2),m:4.2,r:rr(18,30)*k,k:1,dk:1})}}
-function ashFall(){g.fillStyle='rgba(146,142,134,.32)';for(let i=0;i<70;i++){const s=(i*0.618)%1,x=((i*97+lt*(10+s*12))%(W+20))-10,y=((i*173+lt*(34+s*26))%(H+20))-10;g.fillRect(x,y,1.6+s,1.6+s)}}
+function ashFall(){g.fillStyle='rgba(146,142,134,.32)';for(let i=0;i<70;i++){const s=(i*0.618)%1,x=((i*97+lt*(10+s*12))%(W+20))-10,y=((i*173+lt*(34+s*26))%(VH()+20))-10-XT;g.fillRect(x,y,1.6+s,1.6+s)}}
 /* Munitionsschiff: die Ladung geht hoch. Feuerball, Druckwelle und Trümmer; wer zu nah fliegt, wird getroffen, auch die Angreifer */
 function blast(a){const x=a.x,y=a.y;snd('blast',{x});shk=Math.max(shk,16);flash=Math.max(flash,.7);fx.push({x,y,vx:0,vy:V,life:.9,m:.9,r:150,k:3},{x,y,vx:0,vy:0,life:.3,m:.3,r:120,k:5});
  for(let i=0;i<7;i++)ev.push({t:i*.12,f:()=>boom(x+rr(-30,30),y+rr(-60,60),1.6)});debris(x,y,24,220);

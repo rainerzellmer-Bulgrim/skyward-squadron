@@ -6,6 +6,13 @@ const MUS = { st: null, mood: null, I: 0, It: 0, nx: 0, bt: 0, ph: [] };
 /* Koto-Stufen: [Variante, Tonhöhe] (Varianten D Es G A B D', darüber eine Oktave höher gespielt) */
 const KOTO = [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [1, 2], [2, 2], [3, 2], [4, 2]];
 function muKoto(i, dl, v = .8) { const [k, r] = KOTO[Math.max(0, Math.min(KOTO.length - 1, i))]; snd('koto', { var: k, r, dl, v: v * muG(), x: 240 + (i - 4.5) * 22 }); } // Saiten leicht über das Stereobild verteilt, wie vor dem Instrument sitzend
+/* Taiko-Figuren: je Achtel [Trommel, Stärke, ab Gefahr] */
+const TAIKO = [
+  [[0, .95, .3], 0, 0, 0, [1, .75, .5], 0, [2, .5, .62], 0],
+  [[0, .95, .3], 0, 0, [2, .45, .6], [1, .7, .5], 0, 0, [2, .4, .68]],
+  [[0, .95, .3], 0, [2, .45, .62], 0, 0, [1, .7, .5], 0, 0],
+  [[0, .9, .3], [0, .5, .66], 0, 0, [1, .8, .45], 0, [1, .55, .6], [2, .45, .7]],
+];
 const muG = () => MUS.st === 'titel' ? 1.55 : 1;
 /* Eine Koto-Phrase: Schritte im Tonvorrat, lang-kurz, endet auf D oder A */
 function muPhrase(T0, n, beat) {
@@ -53,9 +60,12 @@ function muFrame(dt) {
     else MUS.nx = T + 2;
   }
   else if (s === 'flug') {
-    const bpm = 64 + 34 * I, b = 60 / bpm, k = MUS.bt++ % 8; // Achtel; Taiko auf 1 (und 5 ab mittlerer Gefahr), Shime-Daiko darüber
-    if (I > .3) { if (k === 0) snd('taiko', { var: 0, dl: at, v: .45 + .5 * I }); if (k === 4 && I > .5) snd('taiko', { var: 1, dl: at, v: .3 + .5 * I }); if (k === 6 && I > .62) snd('taiko', { var: 2, dl: at, v: .5 * I });
-      if (I > .72 && k % 2 === 1) snd('shime', { var: k % 4 === 1 ? 0 : 1, dl: at, v: .25 + .4 * (I - .72) * 3.5 }); }
+    // Achtel in Takten zu acht; alle vier Takte wechselt die Taiko-Figur, der vierte Takt endet mit einem Auftakt
+    const bpm = 64 + 34 * I, b = 60 / bpm, n = MUS.bt++, k = n % 8, bar = n >> 3, F = TAIKO[(bar >> 2) % TAIKO.length], w = F[k], up = bar % 4 === 3 && k >= 5, hu = 1 + .12 * (Math.random() - .5);
+    if (I > .3) {
+      if (w && I > w[2]) snd('taiko', { var: w[0], dl: at, v: (w[1] * (.5 + .5 * I)) * hu }); else if (up && I > .5) snd('taiko', { var: 2, dl: at, v: (.2 + .12 * (k - 5)) * hu });
+      if (I > .72 && (k % 2 === 1 || up)) snd('shime', { var: k % 4 === 1 ? 0 : 1, dl: at, v: (.25 + 1.4 * (I - .72)) * hu });
+    } else if (I < .2 && T > (MUS.ru || 0)) { if (MUS.ru) muShaku(at, .42); MUS.ru = T + 18 + 16 * Math.random(); } // ruhige Strecke: selten ein Ton der Shakuhachi über dem Motor
     MUS.nx = T + at + b / 2;
   }
   else MUS.nx = T + 1;

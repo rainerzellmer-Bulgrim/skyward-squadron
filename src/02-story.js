@@ -102,8 +102,9 @@ m1_nach:`
 {if m1=win} -> sieg
 = 3
 [flugfeld dämmerung]
-{if m1=down} > Ren springt über dem Meer ab. Ein Zerstörer fischt ihn am Nachmittag auf, halb erfroren in der Sonne.
-> Rabaul, am Abend. Von achtzehn Bombern der Gruppe sind elf zurückgekommen.
+{if m1=down} > Ren springt über dem Meer ab. Ein Zerstörer fischt ihn am Nachmittag auf, die Lippen von Salz und Sonne aufgesprungen.
+{if m1=down} > Zwei Tage später ist er wieder in Rabaul. Von achtzehn Bombern der Gruppe sind elf zurückgekommen.
+{if m1!=down} > Rabaul, am Abend. Von achtzehn Bombern der Gruppe sind elf zurückgekommen.
 [otaka nah zorn fokus]
 otaka (ruft): Takigawa! Wie viele?
 [ren nah ernst schatten]
@@ -286,10 +287,15 @@ ren: Dir passiert nichts. Du bist zu eitel zum Sterben.
 [koji nah lacht nacht]
 koji: Da hast du recht.
 :start
+{if kojiluege} = 1
+{if kojiluege} [koji halb ernst nacht]
+{if kojiluege} koji: Was ich über die 204. gesagt habe … Ich habe gelogen, Ren. Für uns beide.
+{if kojiluege} ren (denkt): Ich habe danebengestanden. Das ist dasselbe.
 = 2
 [büro]
 > 12. Juni 1943. Jagdvorstoß gegen die Russell-Inseln.
 [otaka nah ernst]
+{if code} otaka: Ihr Bericht über den Funkschlüssel liegt in Tokio. Ungelesen, sagt man.
 otaka: Keine Bomber diesmal. Nur Jäger. Die Amerikaner sollen aufsteigen, und Sie holen sie herunter.
 @mission m3
 `,
@@ -311,6 +317,7 @@ ren (ruft): Kōji!
 [baracke]
 > Zwei Wochen später läuft ein Lazarettschiff nach Japan aus. Kōji ist an Bord.
 [koji nah trauer schatten]
+{if kojiversprechen} koji: Den Brief an meine Mutter kannst du dir sparen. Ich erzähle es ihr selbst.
 koji: Ich fahre nach Tokio, Ren. Soll ich Akane etwas ausrichten?
 {set kojiheim, koji+1}
 = 2
@@ -367,6 +374,7 @@ m4_vor:`
 [hirano halb müde]
 hirano: Die Asche frisst die Motoren. Ich kann putzen, so viel ich will.
 [ren nah müde]
+{if renverwundet} ren (denkt): Die Narbe an der Schulter zieht. Regen vor Mittag.
 ren: Hält sie noch einen Tag?
 = 2
 {if kojiheim} [flugfeld]
@@ -487,7 +495,8 @@ m5_nach:`
 {if m5_n1} -> lebt
 = 2
 [wall]
-> Als Ren zwischen den Trichtern aufsetzt, ist der Splitterschutzwall eingestürzt.
+{if m5=down} > Als Ren triefend das Flugfeld erreicht, ist der Splitterschutzwall eingestürzt.
+{if m5!=down} > Als Ren zwischen den Trichtern aufsetzt, ist der Splitterschutzwall eingestürzt.
 [ren nah trauer]
 > Hirano liegt daneben, den Schraubenschlüssel noch in der Hand.
 = 3

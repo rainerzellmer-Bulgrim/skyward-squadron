@@ -17,7 +17,7 @@ const TONP = {
 let tonOpen = 0, tonPS = null, tonPi = 0;
 const TNB = document.getElementById('ton'), TNP = document.getElementById('tonp');
 /* Knopf nur dort, wo nichts anderes oben rechts liegt */
-function tonBtn() { if (!TNB) return; const v = st === 'title' || st === 'log' || st === 'pause'; if (TNB.hidden === v) TNB.hidden = !v; if (!v && tonOpen) tonClose(); if (tonOpen && tonPend >= 0) tonProbe(tonPend); }
+function tonBtn() { if (!TNB) return; const v = st === 'title' || st === 'log' || st === 'pause'; if (TNB.hidden === v) TNB.hidden = !v; TNB.style.marginTop = st === 'pause' ? '44px' : '0'; if (!v && tonOpen) tonClose(); if (tonOpen && tonPend >= 0) tonProbe(tonPend); }
 function tonShow() { if (!TNP) return; au(); tonOpen = 1; TNP.hidden = false; snd('tok', { v: .5 }); }
 function tonClose() { tonOpen = 0; if (TNP) TNP.hidden = true; if (tonPS) { try { tonPS.stop(); } catch (e) {} tonPS = null; } store(); }
 /* Probe spielen; ist der Klang noch nicht gerechnet, vorziehen und spielen, sobald er da ist (tonBtn fragt jedes Bild nach) */
@@ -39,6 +39,7 @@ function tonProbe(i) {
     s.addEventListener('input', () => { SAVE.snd[k] = s.value / 100; sndVol(); }); s.addEventListener('change', () => { store(); if (k !== 'm' && k !== 'a') snd('klack'); });
     l.appendChild(s); TNP.appendChild(l);
   }
+  if (typeof navigator !== 'undefined' && navigator.vibrate) { const l = document.createElement('label'), c = document.createElement('input'); l.className = 'vb'; c.type = 'checkbox'; c.checked = SAVE.vib !== 0; l.textContent = 'Vibration bei Treffern'; c.addEventListener('change', () => { SAVE.vib = c.checked ? 1 : 0; store(); vib(30, 1); }); l.appendChild(c); TNP.appendChild(l); }
   const p = document.createElement('div'); p.className = 'pr'; const sel = document.createElement('select'), b = document.createElement('button');
   TONP.probe.forEach(([n], i) => { const o = document.createElement('option'); o.value = i; o.textContent = n; sel.appendChild(o); });
   sel.addEventListener('change', () => { tonPi = +sel.value; tonProbe(tonPi); }); b.textContent = '▶ Probe'; b.addEventListener('pointerdown', e => { stop(e); tonProbe(+sel.value); });

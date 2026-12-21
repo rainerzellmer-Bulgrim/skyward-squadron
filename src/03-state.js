@@ -6,7 +6,8 @@ let pb=[],eb=[],en=[],pk=[],fx=[],tx=[],ev=[],cs=[],al=[],seaY=0,foamY=0,ctm=0,V
    Geschichte (sto): at = nächster Schritt ('s:szene' oder 'm:mission'), f = Werte und Ausgänge, log = Weg durch die Geschichte, snap = Stand am Szenenanfang */
 let SAVE={v:1,hi:0,cp:[],kills:0,dif:1,ci:0,sto:{at:null,f:{},log:[]}};
 try{const r=JSON.parse(localStorage.getItem('sq_save')||'null');if(r&&r.v==1)SAVE={...SAVE,...r}}catch(e){}
-if(!Array.isArray(SAVE.cp))SAVE.cp=[];SAVE.mst='hanga'; // Holzschnitt ist der Stil des Spielsif(!SAVE.sto||typeof SAVE.sto!=='object')SAVE.sto={at:null,f:{},log:[]};SAVE.sto.f=SAVE.sto.f||{};SAVE.sto.log=SAVE.sto.log||[];dif=cl2(SAVE.dif|0,0,2);
+if(!Array.isArray(SAVE.cp))SAVE.cp=[];SAVE.mst='hanga'; // Holzschnitt ist der Stil des Spiels
+if(!SAVE.sto||typeof SAVE.sto!=='object')SAVE.sto={at:null,f:{},log:[]};SAVE.sto.f=SAVE.sto.f||{};SAVE.sto.log=SAVE.sto.log||[];dif=cl2(SAVE.dif|0,0,2);
 const store=()=>{SAVE.dif=dif;try{localStorage.setItem('sq_save',JSON.stringify(SAVE))}catch(e){}};
 const ang=e=>Math.atan2(P.y-e.y,P.x-e.x);
 /* Gegnerfeuer: ED = Schaden des Schützen (bd), wirkt auf Spieler und Verbündete */

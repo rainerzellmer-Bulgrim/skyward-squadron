@@ -74,7 +74,9 @@ const tracer=(w,h,hw,core,glowC,tail)=>spr(w,h,x=>{const cx=w/2;x.save();x.trans
  const l=x.createLinearGradient(0,h*.12,0,h*.95);l.addColorStop(0,core);l.addColorStop(.25,tail);l.addColorStop(1,'rgba(120,40,10,0)');x.strokeStyle=l;x.lineCap='round';x.lineWidth=hw;x.beginPath();x.moveTo(cx,h*.12);x.lineTo(cx,h*.95);x.stroke();
  x.fillStyle=core;x.beginPath();x.ellipse(cx,h*.14,hw*.62,hw*.9,0,0,TAU);x.fill()});
 S.eb=[tracer(18,50,4,'#fff4dc','rgba(255,150,60,.55)','rgba(255,175,95,.85)'),tracer(28,72,7,'#ffe6c0','rgba(225,85,30,.6)','rgba(215,95,45,.9)')];
-S.b1=spr(16,44,x=>{x.fillStyle=lg(x,0,0,0,44,0,'rgba(255,200,120,0)',.22,'#fff0d0',.7,'#e0782c',1,'rgba(200,70,20,0)');x.beginPath();x.ellipse(8,22,5,21,0,0,TAU);x.fill()}); // 20-mm-Leuchtspur
+const streak=(w,h,hw,core,mid,end)=>spr(w,h,x=>{const c=w/2;x.fillStyle=lg(x,0,0,0,h,0,core,.3,mid,1,end);x.beginPath();x.moveTo(c-hw,hw*1.4);x.quadraticCurveTo(c,-hw*.8,c+hw,hw*1.4);x.lineTo(c+hw*.25,h);x.lineTo(c-hw*.25,h);x.closePath();x.fill();
+ const q=x.createRadialGradient(c,hw*2,0,c,hw*2,c);q.addColorStop(0,mid);q.addColorStop(1,end);x.globalAlpha=.45;x.fillStyle=q;x.fillRect(0,0,w,w)}); // schmaler Strich mit hellem Kopf, der nach hinten ausläuft
+S.b1=streak(16,64,2.6,'#fff2d8','#e88a3c','rgba(200,70,20,0)'); // 20-mm-Leuchtspur
 S.b3=spr(10,60,x=>{x.fillStyle=lg(x,0,0,0,60,0,'rgba(120,240,255,0)',.3,'#e8ffff',.7,'#38d6ff',1,'rgba(40,160,255,0)');x.beginPath();x.roundRect(2,0,6,60,3);x.fill()});
-S.b0=spr(12,36,x=>{x.fillStyle=lg(x,0,0,0,36,0,'rgba(255,230,160,0)',.25,'#fff4d6',.8,'#d8a040',1,'rgba(200,120,30,0)');x.beginPath();x.ellipse(6,18,3,17,0,0,TAU);x.fill()}); // 7,7-mm-Leuchtspur
+S.b0=streak(10,54,1.7,'#fff6dc','#dcae58','rgba(200,120,30,0)'); // 7,7-mm-Leuchtspur
 S.b2=spr(14,34,x=>{x.fillStyle=lg(x,0,22,0,34,0,'#ffb040',1,'rgba(255,80,0,0)');x.beginPath();x.moveTo(4,22);x.lineTo(7,34);x.lineTo(10,22);x.fill();x.fillStyle='#e8ecef';x.fillRect(5,6,4,17);x.fillStyle='#d33';x.beginPath();x.moveTo(5,6);x.lineTo(7,0);x.lineTo(9,6);x.fill();x.fillRect(2,17,3,6);x.fillRect(9,17,3,6)});

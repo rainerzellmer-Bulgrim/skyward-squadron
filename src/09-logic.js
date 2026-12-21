@@ -1,13 +1,13 @@
 /* ===== LOGIK ===== */
 /* Gegner erscheinen: Jäger oben (oder unten mit from 's'), Schiffe suchen sich freies Wasser, Ziel eines Jägers: Verbündeter (ta = Index) oder Spieler */
-function spawn(ty,x,o={}){const d=EN[ty];if(d.ship&&!d.boss){const wx=waterX(x,o.y??-100,d.wr||20,-(d.wl||40),d.wu||400);if(wx==null)return;x=wx}
- const hp=Math.round(d.hp*DIF[dif].hp),e={ty,d,x,x0:x,y:d.g?-100:o.from=='s'?H+d.r+20:-d.r-20,hp,mhp:hp,t:0,fc:rr(.3,.9),ph:rr(0,6),hit:0,rot:0,f1:1,f2:2,f3:0,sp:0,dir:x<240?1:-1,ta:Math.PI/2,...o};
+function spawn(ty,x,o={}){const d=EN[ty];if(d.ship&&!d.boss){const wx=waterX(x,o.y??-XT-100,d.wr||20,-(d.wl||40),d.wu||400);if(wx==null)return;x=wx}
+ const hp=Math.round(d.hp*DIF[dif].hp),e={ty,d,x,x0:x,y:d.g?-XT-100:o.from=='s'?H+XB+d.r+20:-XT-d.r-20,hp,mhp:hp,t:0,fc:rr(.3,.9),ph:rr(0,6),hit:0,rot:0,f1:1,f2:2,f3:0,sp:0,dir:x<240?1:-1,ta:Math.PI/2,...o};
  if(d.ai=='ftr')initFtr(e,o); // Rotte, Aufgabe und Anflug (09-ai.js)
  en.push(e);if(d.parts)bossParts(e);if(d.boss){warn=2.5;if(typeof needArt==='function')[d.s,...d.parts.map(p=>p.s)].forEach(k=>needArt(k))}}
 /* Waffenzonen eines großen Ziels als eigene Ziele anlegen (Position relativ zum Ziel, aus den Montagepunkten des Modells) */
 function bossParts(e){const d=e.d,A=ARTS[d.s],M=d.mounts?{mounts:d.mounts}:Plane3D.MODELS[A.id],yaw=A.yaw||0,c=Math.cos(yaw),sn=Math.sin(yaw);
  const off=([mx,my])=>[(mx*c-my*sn)*A.s,-(mx*sn+my*c)*A.s];
- e.parts=[];e.wrecks=[];e.left=d.parts.length;e.armored=true;e.x=240;e.y=-d.hy-30;e.engLeft=d.parts.filter(p=>p.eng).length;e.p2=0;
+ e.parts=[];e.wrecks=[];e.left=d.parts.length;e.armored=true;e.x=240;e.y=-XT-d.hy-30;e.engLeft=d.parts.filter(p=>p.eng).length;e.p2=0;
  [e.cox,e.coy]=off(M.mounts[d.core.m]);e.smk=(d.smoke||[]).map(i=>off(M.mounts[i]));
  for(const p of d.parts){const[ox,oy]=off(M.mounts[p.m]),hp=Math.round(p.hp*DIF[dif].hp);
   const q={ty:'part',d:{part:1,g:1,ai:'part',bd:d.bd,ram:0,...p},par:e,ox,oy,x:e.x+ox,y:e.y+oy,hp,mhp:hp,t:0,fc:rr(1,2.2),ph:0,hit:0,rot:0,ta:Math.PI/2,f1:1,f2:2,f3:0,sp:0,dir:1};
@@ -20,7 +20,7 @@ function boom(x,y,n=1){for(let i=0;i<4+n*5;i++){const a=rr(0,TAU),v=rr(20,120)*n
  for(let i=0;i<3+n*2;i++)fx.push({x,y,vx:rr(-40,40),vy:rr(-40,40),life:rr(.8,1.4),m:1.4,r:rr(14,24)*n**.5,k:1});
  for(let i=0;i<6+n*3;i++){const a=rr(0,TAU),v=rr(120,300);fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rr(.2,.5),m:.5,r:2,k:2})}
  shk=Math.max(shk,n*3);tonBoom(x,y,n)}
-function hurt(e,d){if(e.dead||e.y<-10)return;if(e.armored){e.hit=.03;return}e.hp-=d;e.hit=.06;snd(e.d.ship?'hitShip':'hitE',{x:e.x,y:e.y,rj:.2});if(e.hp<=0)kill(e)}
+function hurt(e,d){if(e.dead||e.y<-XT-10)return;if(e.armored){e.hit=.03;return}e.hp-=d;e.hit=.06;snd(e.d.ship?'hitShip':'hitE',{x:e.x,y:e.y,rj:.2});if(e.hp<=0)kill(e)}
 /* Abschuss: zählt für den Spieler nur, wenn sein Geschoss den letzten Treffer gesetzt hat */
 function kill(e){e.dead=1;if(e.byP&&!e.d.part){P.kills++;objKill(e)}
  else if(e.byK){const k=al.find(isWm);if(k){k.kills++;if(R()<.5)wSay(k,'kill',R()<.5?'Der brennt.':'Einer weniger.')}} // Abschuss des Rottenfliegers
@@ -45,8 +45,8 @@ function upE(e,dt){e.t+=dt;e.hit-=dt;if(e.d.g&&!e.d.boss&&!e.d.part)e.y+=(V+(e.d
  case'part':e.ta=ang(e);break}
  if(d.fire&&!e.ai&&e.y>20&&e.y<H-60&&(e.fc-=dt)<=0){e.fc=d.rate*DIF[dif].fr;eFire(e,d.fire)}
  if(d.rot!==0&&dt>0&&!e.ai)e.rot+=((Math.atan2(e.y-py,e.x-px)-Math.PI/2)-e.rot)*Math.min(1,dt*10);
- if(!d.part&&e.st!=='out'&&e.y>-20)dmgSmoke(d.g?e.x:e.x-Math.cos(e.hd||0)*d.r*.35,d.g?e.y:e.y-Math.sin(e.hd||0)*d.r*.35,e.hp/e.mhp,dt,d.g?1.5:d.r/24); // Rauch nach Zustand
- if(d.ai==='ftr'?e.t>110:(e.y>H+140||e.x<-160||e.x>W+160||(e.y<-160&&e.t>1.5&&!e.d.g)))e.dead=1}
+ if(!d.part&&e.st!=='out'&&e.y>-XT-20)dmgSmoke(d.g?e.x:e.x-Math.cos(e.hd||0)*d.r*.35,d.g?e.y:e.y-Math.sin(e.hd||0)*d.r*.35,e.hp/e.mhp,dt,d.g?1.5:d.r/24); // Rauch nach Zustand
+ if(d.ai==='ftr'?e.t>110:(e.y>H+XB+140||e.x<-160||e.x>W+160||(e.y<-XT-160&&e.t>1.5&&!e.d.g)))e.dead=1}
 function sim(dt){
  if(st=='play')lt+=dt;if(home)home+=dt;
  while(st=='play'&&si<script.length&&script[si].t<=lt){const s=script[si++];if(s.say)radio(s.say,s.s);else if(s.fn)MEV[s.fn](s);else spawn(s.ty,s.x,s.o)}
@@ -63,10 +63,10 @@ function sim(dt){
   if(P.oil&&R()<dt*22)fx.push({x:P.x+rr(-3,3),y:P.y+18,vx:rr(-5,5),vy:80,life:1.2,m:1.2,r:rr(6,10),k:1}); // Ölfahne
   dmgSmoke(P.x,P.y+14,P.hp/P.hpm,dt,.9)} // beschädigt: erst dünne, dann schwarze Rauchfahne mit Flammen
  upAl(dt);
- for(const b of pb){b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.y<-40||b.y>H+40||b.x<-40||b.x>W+40)b.dead=1}
+ for(const b of pb){b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.y<-XT-40||b.y>H+XB+40||b.x<-40||b.x>W+40)b.dead=1}
  for(const b of eb){b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.nh!=null){if((b.nh-=dt)<=0)b.dead=1;continue} // Leuchtspur in Masthöhe: geht unter Ren hindurch ins Ziel
  if(b.fz!=null){if((b.fz-=dt)<=0){b.dead=1;flakBurst(b)}continue} // Zeitzünder: trifft nur durch die Sprengwolke
-  if(b.y<-40||b.y>H+40||b.x<-40||b.x>W+40){b.dead=1;continue}
+  if(b.y<-XT-40||b.y>H+XB+40||b.x<-40||b.x>W+40){b.dead=1;continue}
   if(P.dead<=0&&(b.x-P.x)**2+(b.y-P.y)**2<(5+(b.k?6:4))**2){b.dead=1;hitP(b.d);continue}
   for(const a of al)if((a.st=='fly'||a.st=='burn')&&(b.x-a.x)**2+(b.y-a.y)**2<(a.d.r*.62)**2){b.dead=1;allyHit(a,b.d);break}}
  for(const e of en){upE(e,dt);if(e.dead)continue;
@@ -77,7 +77,8 @@ function sim(dt){
  for(const t of tx){t.life-=dt;t.y-=40*dt}
  pb=pb.filter(b=>!b.dead);eb=eb.filter(b=>!b.dead);en=en.filter(e=>!e.dead);fx=fx.filter(f=>f.life>0);tx=tx.filter(t=>t.life>0)}
 /* Hintergrund: Meer, Wolkenschatten und Gelände ziehen mit der Fluggeschwindigkeit V vorbei */
-function bg(dt){const bs=st=='play'&&en.some(e=>e.d.boss&&!e.dead);V+=((bs?18:st=='play'?VT:70)-V)*Math.min(1,dt*(st=='play'?.45:.6)); // Bodentempo: Mission (L.v, Drehbuch MEV.v) oder MenüseaY+=V*dt;foamY+=(V+30)*dt;
- if((ctm-=dt)<=0){ctm=rr(2.2,4.5);const k=rr(.9,1.6);cs.push({i:R()*4|0,x:rr(-200,W-120),y:-260*k,k})}
- cs.forEach(o=>o.y+=(V+28)*dt);cs=cs.filter(o=>o.y<H+20)}
+function bg(dt){const bs=st=='play'&&en.some(e=>e.d.boss&&!e.dead);V+=((bs?18:st=='play'?VT:70)-V)*Math.min(1,dt*(st=='play'?.45:.6)); // Bodentempo: Mission (L.v, Drehbuch MEV.v) oder Menü
+ seaY+=V*dt;foamY+=(V+30)*dt;
+ if((ctm-=dt)<=0){ctm=rr(2.2,4.5);const k=rr(.9,1.6);cs.push({i:R()*4|0,x:rr(-200,W-120),y:-XT-260*k,k})}
+ cs.forEach(o=>o.y+=(V+28)*dt);cs=cs.filter(o=>o.y<H+XB+20)}
 for(let i=0;i<500;i++)bg(.03);

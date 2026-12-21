@@ -9,7 +9,8 @@ const ARTS = {
   // us: Hoheitszeichen nach Missionsdatum (ERA), das Bild wird bei einem neuen Abschnitt neu gerendert
   f4f: { s: 5.95, yaw: Math.PI, us: 1 }, f4u: { s: 5.95, yaw: Math.PI, us: 1 }, p38: { s: 5.95, yaw: Math.PI, us: 1 },
   f6f: { s: 5.95, yaw: Math.PI, us: 1, later: 1 }, b25: { s: 5.95, yaw: Math.PI, us: 1, later: 1 }, tbf: { s: 5.95, yaw: Math.PI, us: 1, later: 1 }, sb2c: { s: 5.95, yaw: Math.PI, us: 1, later: 1 },
-  boat: { s: 14 }, cruiser: { s: 14 }, maru: { s: 14, later: 1, ex: .72 }, tanker: { s: 14, later: 1, ex: .72 }, jdd: { s: 14, later: 1, ex: .8 }, // japanische Schiffe dunkler belichtet: Kriegsanstrich, matt bunker: { s: 14 }, flak: { s: 14 },
+  boat: { s: 14 }, cruiser: { s: 14 }, maru: { s: 14, later: 1, ex: .72 }, tanker: { s: 14, later: 1, ex: .72 }, jdd: { s: 14, later: 1, ex: .8 }, // japanische Schiffe dunkler belichtet: Kriegsanstrich, matt
+  bunker: { s: 14 }, flak: { s: 14 },
   tur_aa: { s: 14 }, tur_mid: { s: 14 }, tur_heavy: { s: 13, later: 1 },
   battleship: { s: 13, boss: 1, later: 1 }, carrier: { s: 12, boss: 1, later: 1 }, // für spätere Missionen
 };
@@ -127,6 +128,17 @@ function prop3(x, y, s, Rr, n, dir, t) {
   }
   g.restore();
 }
+/* Propellerkreise für alle anderen Maschinen: dünne Scheibe und ein wandernder Schimmer, billig genug für volle Verbände */
+function props3(s, x, y, a, q, rl = 1) {
+  const an = s && s.an; if (!an || !an.props || !an.props.length) return; const k = s.k || 1, hw = s.width / 2, hh = s.height / 2;
+  g.save(); g.translate(x, y); g.rotate(a); g.scale(q * rl / k, q / k);
+  for (const p of an.props) {
+    const px = p.p[0] - hw, py = p.p[1] - hh, w = Math.max(1.6, p.R * .1), u = Math.cos(lt * 61 + p.p[0] + x * .05);
+    g.fillStyle = 'rgba(20,22,26,.34)'; g.beginPath(); g.ellipse(px, py, p.R, w, 0, 0, TAU); g.fill();
+    g.fillStyle = 'rgba(196,190,170,.3)'; g.fillRect(px + Math.min(0, p.R * u), py - w * .35, Math.abs(p.R * u), w * .7);
+  }
+  g.restore();
+}
 /* Spielerflugzeug: zwei benachbarte Neigungsbilder überblendet, dazu Propeller, Düsen, Spulen, Lichter */
 function drawPlayer3(set, deg, x, y, t) {
   const [A, B, f] = frame3(set, deg), L = 76, k = A.img.width / L, hw = A.img.width / 2;
@@ -141,8 +153,5 @@ function drawPlayer3(set, deg, x, y, t) {
   A.an.jets.forEach((j, i) => { const p = P2(j.p, B.an.jets[i].p), r = j.r / k, q = .85 + .3 * R(); // Strahltriebwerk: blauweißer Schweif
     g.globalAlpha = .9; g.drawImage(LT3.b, p[0] - r * 1.6, p[1] - r * .6, r * 3.2, r * 7 * q); g.drawImage(LT3.w, p[0] - r * .8, p[1] - r * .4, r * 1.6, r * 3 * q); });
   A.an.coils.forEach((c0, i) => { const p = P2(c0, B.an.coils[i]), r = (2.4 + 1.6 * R()) * s / 6; g.globalAlpha = .55 + .4 * R(); g.drawImage(LT3.c, p[0] - r * 2, p[1] - r * 2, r * 4, r * 4); });
-  const nr = 3.4, nl = P2(A.an.navL, B.an.navL), nR = P2(A.an.navR, B.an.navR), tl = P2(A.an.tail, B.an.tail);
-  g.globalAlpha = .9; g.drawImage(LT3.r, nl[0] - nr, nl[1] - nr, 2 * nr, 2 * nr); g.drawImage(LT3.g, nR[0] - nr, nR[1] - nr, 2 * nr, 2 * nr);
-  if (t % 1.4 < .07) { g.globalAlpha = 1; g.drawImage(LT3.w, tl[0] - 6, tl[1] - 6, 12, 12); }
   g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
 }

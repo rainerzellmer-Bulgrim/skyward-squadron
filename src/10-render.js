@@ -4,9 +4,8 @@ function dimg(s,x,y,al=1){const k=s.k||1,w=s.width/k,h=s.height/k;g.globalAlpha=
 /* Kielwasser (Bug zeigt nach oben): Schaumspur aus den Heckpunkten, Bugwellen-Keil, Bugschaum */
 function wake(e,hw,hl,k=1){const tr=e.tr||[],bow=e.y-hl*1.04;g.save();
  for(const p of tr){const u=p.a/2.6,r=hw*(.32+u*1.25),j=(p.s-.5)*hw*.9*u;g.globalAlpha=.26*(1-u)*(1-u*.6);g.drawImage(S.fm,p.x-r+j+Math.sin(p.a*2+p.s*6)*hw*.3*u,p.y-r*.6,r*2,r*1.2)}
- const tail=tr.length?tr[0].y:e.y+hl,L=Math.max(hl*1.7,tail-bow),q=g.createLinearGradient(0,bow,0,bow+L);q.addColorStop(0,'rgba(255,255,255,.34)');q.addColorStop(1,'rgba(255,255,255,0)');
- g.globalAlpha=1;g.strokeStyle=q;g.lineWidth=1.7*k;
- for(const s of[-1,1])for(const o of[0,.12]){g.beginPath();g.moveTo(e.x+s*hw*(.12+o),bow+hl*o);g.quadraticCurveTo(e.x+s*hw*(1.1+o),bow+hl*(.5+o),e.x+s*(hw+L*(.34-o*.6)),bow+L);g.stroke()}
+ // Bugwelle: zwei gefiederte, geschwungene Schaumfahnen, die sich nach hinten auflösen
+ const L=hl*2.1;for(const s of[-1,1])for(let i=1;i<38;i++){const u=i/38,w=.5+.5*Math.sin(i*.83+lt*2.2+s)*Math.sin(i*.31+s*2),x=e.x+s*hw*(.5+.72*Math.sqrt(u)+u*u*1.25),y=bow+L*u,r=(1.6+5*u+1.4*w)*k;g.globalAlpha=(.13+.16*w)*(1-u)**1.1;g.drawImage(S.fm,x-r*1.1,y-r*1.5,r*2.2,r*3)}
  g.globalAlpha=.45;g.drawImage(S.fm,e.x-hw*.7,bow-hw*.35,hw*1.4,hw*.8);g.restore()}
 function drawGround(e){const d=e.d,s=S[d.s],k3=!!s.k;if(d.ship)wake(e,d.wr||20,d.wl||d.r);
  g.save();g.translate(e.x,e.y);const yw=e.yaw||0;if(yw)g.rotate(yw);if(k3)dimg(s,0,0);else g.drawImage(s,-s.width/2,-s.height/2); // Schiffe drehen im Zickzack leicht in den Kurs
@@ -36,17 +35,17 @@ function drawBoss(e){const d=e.d,s=S[d.s],t=lt;
  g.globalAlpha=1;g.globalCompositeOperation='source-over';
  for(const[ox,oy]of e.smk||[])if(R()<.5)fx.push({x:e.x+ox+rr(-3,3),y:e.y+oy,vx:rr(-12,12),vy:rr(30,60),life:rr(1,1.6),m:1.6,r:rr(7,11),k:1})}
 function T(s,x,y,sz=20,col='#fff',al='left'){g.font=`800 ${sz}px system-ui,sans-serif`;g.textAlign=al;g.lineWidth=4;g.lineJoin='round';g.strokeStyle='rgba(0,0,0,.82)';g.strokeText(s,x,y);g.fillStyle=col;g.fillText(s,x,y)}
-function tile(t,off){const y=off%512;g.drawImage(t,0,y-512);g.drawImage(t,0,y);g.drawImage(t,0,y+512)}
+function tile(t,off){const y=off%512;if(XT>0)g.drawImage(t,0,y-1024);g.drawImage(t,0,y-512);g.drawImage(t,0,y);g.drawImage(t,0,y+512)}
 const rot=(s,x,y,a,al=1,sc=1,sx=1)=>{const q=sc/(s.k||1);g.save();g.translate(x,y);g.rotate(a);g.scale(q*(Math.abs(sx)<.12?.12*Math.sign(sx||1):sx),q);g.globalAlpha=al;g.drawImage(s,-s.width/2,-s.height/2);g.restore()};
 let FDT=0;
-function render(){g.setTransform(DPR,0,0,DPR,0,0);g.imageSmoothingQuality='high';if(st=='manga'){canBtn();mangaR(FDT);return}g.save();g.clearRect(0,0,W,H);if(shk>0)g.translate(rr(-shk,shk)/2,rr(-shk,shk)/2);
- const LV=LEVELS[lvl],fly=P&&(st=='play'||st=='debrief'||st=='over'||st=='pause');if(TER.L&&fly)terDraw();else{tile(S.sea,seaY);tile(S.foam,foamY);if(LV.tint){g.fillStyle=LV.tint;g.fillRect(0,0,W,H)}}
+function render(){g.setTransform(DPR,0,0,DPR,0,XT*DPR);g.imageSmoothingQuality='high';if(st=='manga'){canBtn();mangaR(FDT);return}g.save();g.clearRect(0,-XT,W,VH());if(shk>0)g.translate(rr(-shk,shk)/2,rr(-shk,shk)/2);
+ const LV=LEVELS[lvl],fly=P&&(st=='play'||st=='debrief'||st=='over'||st=='pause');if(TER.L&&fly)terDraw();else{tile(S.sea,seaY);tile(S.foam,foamY);if(LV.tint){full(LV.tint)}}
  if(!(TER.C&&fly))cs.forEach(o=>g.drawImage(S.cs[o.i],o.x,o.y,380*o.k,250*o.k)); // über den Wolken keine Wolkenschatten von oben
  if(fly){
   for(const e of en)if(e.d.g&&!e.d.part){if(e.d.boss){if(!e.d.air)drawBoss(e)}else drawGround(e)}
   drawOwn(); // eigene Schiffe und Flak
   const fl=(o,x,y,a)=>{const s=S[o.d.s];if(!s||o.st==='out')return;const q=o.gs||1,hq=Math.max(0,(q-.6)/.4),rl=o.rl?Math.cos(o.rl):1; // Höhe: größer und mit weiterem Schatten; Rolle: schmaler
-   rot(S[o.d.s+'s'],x+5+14*hq,y+8+22*hq,a,.25*shK(x+5+14*hq,y+8+22*hq),q,rl);rot(s,x,y,a,1,q,rl);if(o.hit>0){g.globalCompositeOperation='lighter';rot(s,x,y,a,.6,q,rl);g.globalCompositeOperation='source-over'}};
+   rot(S[o.d.s+'s'],x+5+14*hq,y+8+22*hq,a,.25*shK(x+5+14*hq,y+8+22*hq),q,rl);rot(s,x,y,a,1,q,rl);props3(s,x,y,a,q,rl);if(o.hit>0){g.globalCompositeOperation='lighter';rot(s,x,y,a,.6,q,rl);g.globalCompositeOperation='source-over'}};
   for(const e of en)if(e.d.boss&&e.d.air)drawBoss(e);
   drawWrecks();drawAl();for(const e of en)if(!e.d.g)fl(e,e.x,e.y,e.rot);
   if(P.dead<=0&&!(P.inv>0&&P.inv<.2&&(P.inv*30|0)%2)){const f3=F3[P.pl.s],tq0=P.to>0?1-P.to/P.to0:1,tq=.6+.4*tq0*tq0*(3-2*tq0);g.save();if(tq<1){g.translate(P.x,P.y);g.scale(tq,tq);g.translate(-P.x,-P.y)} /* beim Start klein: noch am Boden */if(f3&&f3.size)drawPlayer3(f3,P.tilt*40+(P.rock>0?Math.sin(P.rock*26)*28:0),P.x,P.y,lt);else if(S[P.pl.s]){const s=S[P.pl.s],sx=1-.14*Math.abs(P.tilt);g.save();g.translate(P.x+16,P.y+26);g.globalAlpha=.25;g.scale(sx,1);g.drawImage(S[P.pl.s+'s'],-38,-38);g.restore();g.save();g.translate(P.x,P.y);g.scale(sx,1);g.drawImage(s,-38,-38);g.restore()}g.restore()}
@@ -59,16 +58,16 @@ function render(){g.setTransform(DPR,0,0,DPR,0,0);g.imageSmoothingQuality='high'
    else if(f.k==7||f.k==9)drawFxNorm(f,1-f.life/f.m)
    else if(f.k==4){const u=1-f.life/f.m,r=f.r*(.5+.7*Math.sqrt(u));g.globalAlpha=Math.min(1,(1-u)**1.2*1.15);g.drawImage(S.flk,f.x-r,f.y-r,r*2,r*2)} // Sprengwolke der Flak
   g.globalAlpha=1;drawWarn()}
- {const v=S.vig;g.drawImage(v[0],0,0,W,120);g.drawImage(v[1],0,H-140,W,140);g.drawImage(v[2],0,0,60,H);g.drawImage(v[3],W-60,0,60,H)}
+ {const v=S.vig;g.drawImage(v[0],0,-XT,W,120+XT*.4);g.drawImage(v[1],0,H-140+XB*.6,W,140+XB*.4);g.drawImage(v[2],0,-XT,60,VH());g.drawImage(v[3],W-60,-XT,60,VH())}
  if(LV.ash&&fly)ashFall();
- if(LV.dawn&&fly){const q=.44*(1-Math.min(1,lt/75));if(q>.005){g.fillStyle=`rgba(14,18,36,${q.toFixed(3)})`;g.fillRect(0,0,W,H)}} // Angriff vor Sonnenaufgang: es wird langsam hell
- if(LV.rain){g.strokeStyle='rgba(190,205,220,.3)';g.lineWidth=1.5;g.beginPath();for(let i=0;i<80;i++){const x=(i*67)%W,y=((i*131+foamY*7)%(H+60))-30;g.moveTo(x,y);g.lineTo(x-6,y+24)}g.stroke()}
- if(flash>0){g.fillStyle=`rgba(255,255,255,${flash*.8})`;g.fillRect(0,0,W,H)}
+ if(LV.dawn&&fly){const q=.44*(1-Math.min(1,lt/75));if(q>.005){full(`rgba(14,18,36,${q.toFixed(3)})`)}} // Angriff vor Sonnenaufgang: es wird langsam hell
+ if(LV.rain){g.strokeStyle='rgba(190,205,220,.3)';g.lineWidth=1.5;g.beginPath();for(let i=0;i<80;i++){const x=(i*67)%W,y=((i*131+foamY*7)%(VH()+60))-30-XT;g.moveTo(x,y);g.lineTo(x-6,y+24)}g.stroke()}
+ if(flash>0){full(`rgba(255,255,255,${flash*.8})`)}
  g.restore();hud()}
 /* Balken mit Beschriftung */
 function bar(x,y,w,h,f,c){g.fillStyle='rgba(0,0,0,.5)';g.fillRect(x,y,w,h);g.fillStyle=c;g.fillRect(x,y,w*cl2(f,0,1),h)}
 /* Abendroter Himmel für Titel und Kampagne (Leitmotiv Akane) */
-function akane(a=1){const q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,`rgba(10,8,8,${.92*a})`);q.addColorStop(.42,`rgba(70,24,18,${.72*a})`);q.addColorStop(.62,`rgba(124,42,32,${.5*a})`);q.addColorStop(1,`rgba(8,8,9,${.92*a})`);g.fillStyle=q;g.fillRect(0,0,W,H)}
+function akane(a=1){const q=g.createLinearGradient(0,-XT,0,H+XB);q.addColorStop(0,`rgba(10,8,8,${.92*a})`);q.addColorStop(.42,`rgba(70,24,18,${.72*a})`);q.addColorStop(.62,`rgba(124,42,32,${.5*a})`);q.addColorStop(1,`rgba(8,8,9,${.92*a})`);full(q)}
 function hud(){canBtn();sigBtn();if(st=='log'){campR();return}
  if(st=='title'){akane();g.font='300 18px Georgia,serif';T('茜空',240,150,40,'#c4523e','center');T('AKANEZORA',240,215,56,'#e8e2d4','center');T('Roter Himmel',240,252,20,'#b89a5a','center');
   T('Pazifik 1943 – 1945',240,300,15,'#9a9a90','center');
@@ -76,6 +75,7 @@ function hud(){canBtn();sigBtn();if(st=='log'){campR();return}
   const at=SAVE.sto.at;btn(90,560,300,56,at==='s:ende'?'ENDE VON AKT I':at?'FORTSETZEN':'KAMPAGNE BEGINNEN');btn(90,632,300,56,'LOGBUCH',1,'#7a7870');
   T('Ziehen oder Pfeiltasten · Kanonen: Knopf oder Leertaste',240,752,12,'#8a8a82','center');T('Die Ereignisse sind historisch, die Hauptfiguren erfunden.',240,772,12,'#6a6a64','center');return}
  const L=LEVELS[lvl];
+ g.save();g.translate(0,SAT-XT); // Anzeigen sitzen am echten Bildrand
  T(L.name,14,28,15,'#b89a5a');T('Abschüsse '+P.kills,W-14,28,15,'#ece6da','right');
  const G=L.goal||{};if(G.t=='ships'){const s=ownShips(),need=G.need[dif];T('Schiffe '+s.left+'/'+s.all+'  ·  nötig '+need,14,50,13,s.left>need?'#cfc6b4':s.left==need?'#d0a060':'#c45a4c')}else if(G.t=='escort'){const n=al.filter(a=>a.k==G.ally),ok=n.filter(a=>!a.lost).length,need=G.need[dif];T('Bomber '+ok+'/'+n.length+'  ·  nötig '+need,14,50,13,ok>need?'#cfc6b4':ok==need?'#d0a060':'#c45a4c')}
  else T('Ziel: überleben',14,50,13,'#cfc6b4');
@@ -83,19 +83,22 @@ function hud(){canBtn();sigBtn();if(st=='log'){campR();return}
  if(RAD){const c=CH[RAD.w]||{n:'Funk'},a=Math.min(1,RAD.life*2),pt=rPort(RAD.w),y0=oy+4,tx0=pt?76:24;g.globalAlpha=a;g.fillStyle='rgba(12,12,11,.76)';g.beginPath();g.roundRect(12,y0,456,60,6);g.fill();g.fillStyle='rgba(184,154,90,.7)';g.fillRect(12,y0,3,60);
   if(pt){g.drawImage(pt,18,y0+4,52,52);g.strokeStyle='rgba(184,154,90,.8)';g.lineWidth=1.5;g.strokeRect(18,y0+4,52,52)}
   T(c.n,tx0,y0+20,13,'#b89a5a');g.font='600 15px system-ui,sans-serif';g.fillStyle='#ece6da';g.textAlign='left';wrap(RAD.s,pt?384:430).slice(0,2).forEach((s,i)=>g.fillText(s,tx0,y0+40+i*18));g.globalAlpha=1}
+ g.restore();
  if(OBJB&&st=='play'&&(OBJB.life-=FDT)>0){g.globalAlpha=Math.min(1,OBJB.life*1.5);T(OBJB.s==='ok'?'NEBENZIEL ERFÜLLT':OBJB.s==='fail'?'NEBENZIEL VERFEHLT':'NEUES NEBENZIEL',240,236,15,OBJB.s==='fail'?'#b0705a':'#c9a56a','center');T(OBJB.t,240,260,18,'#ece6da','center');g.globalAlpha=1}
  // Zelle und Munition unten links
+ g.save();g.translate(0,XB-SAB);
  T(P.pl.n,14,H-86,12,'#9a9a90');bar(14,H-76,170,10,P.hp/P.hpm,P.hp/P.hpm>.35?'#8a9a6a':'#b04a3a');T('ZELLE',190,H-66,11,'#9a9a90');
  bar(14,H-58,170,6,P.mg/P.pl.mg.ammo,'#b89a5a');T('7,7 mm  '+P.mg,190,H-51,11,P.mg?'#cfc6b4':'#c45a4c');
  bar(14,H-44,170,6,P.ca/P.pl.can.ammo,'#c4823e');T('20 mm  '+P.ca,190,H-37,11,P.ca?'#cfc6b4':'#c45a4c');
- if(banner>0){g.globalAlpha=Math.min(1,banner);T(L.date,240,290,18,'#b89a5a','center');T(L.name,240,326,32,'#ece6da','center');T(L.place+' · '+DNAME[dif],240,356,16,'#9a9a90','center');g.globalAlpha=1}
+ g.restore();
+ if(banner>0&&st=='play'){g.globalAlpha=Math.min(1,banner);T(L.date,240,290,18,'#b89a5a','center');T(L.name,240,326,32,'#ece6da','center');T(L.place+' · '+DNAME[dif],240,356,16,'#9a9a90','center');g.globalAlpha=1}
  if(warn>0&&(warn*4|0)%2)T('HINTERHALT',240,300,40,'#b04a3a','center');
  if(home&&home<3){g.globalAlpha=Math.min(1,(3-home));T('RÜCKFLUG',240,320,30,'#b89a5a','center');g.globalAlpha=1}
- if(st=='pause'){g.fillStyle='rgba(0,0,0,.55)';g.fillRect(0,0,W,H);T('PAUSE',240,390,44,'#ece6da','center');T('Tippen oder P zum Fortsetzen',240,430,16,'#9a9a90','center')}
- if(st=='over'){g.fillStyle='rgba(6,6,7,.72)';g.fillRect(0,0,W,H);const sd=RES&&RES.why=='Abgeschossen';T(sd?'ABGESCHOSSEN':'AUFTRAG GESCHEITERT',240,350,sd?40:32,'#b04a3a','center');T(RES&&RES.why&&!sd?RES.why:L.name,240,396,17,'#cfc6b4','center');
-  g.font='italic 15px Georgia,serif';g.textAlign='center';g.fillStyle='#bdb4a2';wrap('Die Geschichte geht auch nach einer Niederlage weiter. Wer will, fliegt die Mission noch einmal.',380).forEach((s,i)=>g.fillText(s,240,436+i*21));
-  btn(30,500,200,52,'NEU VERSUCHEN');btn(250,500,200,52,'WEITER',1,'#b04a3a')}
- if(st=='debrief'&&RES){g.fillStyle='rgba(6,6,7,.8)';g.fillRect(0,0,W,H);T('AUFTRAG ERFÜLLT',240,120,32,'#b89a5a','center');T(L.name+' · '+L.date,240,152,15,'#9a9a90','center');
+ if(st=='pause'){full('rgba(0,0,0,.55)');T('PAUSE',240,300,44,'#ece6da','center');T(L.name+' · '+L.date,240,332,14,'#9a9a90','center');btn(90,380,300,56,'WEITERFLIEGEN');btn(90,452,300,56,'MISSION NEU STARTEN',1,'#7a7870');btn(90,524,300,56,RPL?'ZUM LOGBUCH':'ZUM TITEL',1,'#7a7870')}
+ if(st=='over'){full('rgba(6,6,7,.72)');const sd=RES&&RES.why=='Abgeschossen';T(sd?'ABGESCHOSSEN':'AUFTRAG GESCHEITERT',240,350,sd?40:32,'#b04a3a','center');T(RES&&RES.why&&!sd?RES.why:L.name,240,396,17,'#cfc6b4','center');
+  g.font='italic 15px Georgia,serif';g.textAlign='center';g.fillStyle='#bdb4a2';wrap(RPL?'Ein Flug aus dem Logbuch. Er ändert nichts an deiner Geschichte.':'Die Geschichte geht auch nach einer Niederlage weiter. Wer will, fliegt die Mission noch einmal.',380).forEach((s,i)=>g.fillText(s,240,436+i*21));
+  btn(30,500,200,52,'NEU VERSUCHEN');btn(250,500,200,52,RPL?'ZUM LOGBUCH':'WEITER',1,'#b04a3a')}
+ if(st=='debrief'&&RES){full('rgba(6,6,7,.8)');T('AUFTRAG ERFÜLLT',240,120,32,'#b89a5a','center');T(L.name+' · '+L.date,240,152,15,'#9a9a90','center');
   const rows=[['Abschüsse',RES.kills],...(RES.wk!=null?[['Abschüsse '+(RES.wn||'Kōji'),RES.wk]]:[]),['Trefferquote',RES.shots?Math.round(RES.hits/RES.shots*100)+' %':'–'],['Munition übrig',RES.mg+' / '+RES.ca],['Zustand der Maschine',Math.round(RES.hp*100)+' %']];
   if(RES.sof)rows.splice(RES.wk!=null?2:1,0,['Schiffe gehalten',RES.ships+' von '+RES.sof]);
   if(RES.of)rows.splice(RES.wk!=null?2:1,0,['Bomber am Ziel',RES.allies+' von '+RES.of]);for(const o of RES.obs||[])rows.push([o.t,o.st==='ok'?'erfüllt':'verfehlt']);

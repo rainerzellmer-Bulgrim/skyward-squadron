@@ -2,9 +2,10 @@
 // Prüft Kampagne, Bordwaffen mit Feuerdisziplin, Eskorte, Drehbuch, Gelände, 3D-Modelle und die Gegner-KI.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import { bundleJs } from '../scripts/build.mjs';
 
-function boot(save) {
+function boot(save, ih = 800) {
   const noop = () => {};
   const ctx = new Proxy({}, {
     get: (_, k) => k === 'createLinearGradient' || k === 'createRadialGradient'
@@ -17,7 +18,7 @@ function boot(save) {
   const el = () => ({ width: 480, height: 800, getContext: () => ctx, style: {}, addEventListener: noop,
     setPointerCapture: noop, getBoundingClientRect: () => ({ left: 0, top: 0, width: 480, height: 800 }) });
   const env = {
-    window: {}, devicePixelRatio: 2, innerWidth: 480, innerHeight: 800,
+    window: {}, devicePixelRatio: 2, innerWidth: 480, innerHeight: ih,
     addEventListener: noop, requestAnimationFrame: noop,
     localStorage: { getItem: k => ls.get(k) ?? null, setItem: (k, v) => ls.set(k, v) },
     document: { getElementById: el, createElement: () => ({ width: 0, height: 0, getContext: () => ctx }) },
@@ -28,7 +29,7 @@ function boot(save) {
     get st(){return st}, get P(){return P}, get en(){return en}, get pb(){return pb}, get eb(){return eb}, get al(){return al}, get SAVE(){return SAVE}, get RES(){return RES},
     get lvl(){return lvl}, get TER(){return TER}, get V(){return V}, get lt(){return lt}, get cy(){return cy}, set dif(v){dif=v}, get dif(){return dif}, get MG(){return MG}, get fx(){return fx}, DIF, GRPS, eraOf, datum, get ERA(){return ERA},
     PL, EN, AL, GUNS, LEVELS, SCENES, CH, BG, MPL, MPOSE, EXB, LAY, mComp, story, mTap, newCampaign, resume, startMissionId, afterMission, startLevel, action,
-    openLog, campTap, campDown, campMove, campUp, titleTap, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3, MX, ownShips, shipHit, signal, sigOpen, sigTS, KPRIO, TONP, tonFrame, tonBtn, get Klang(){return Klang}, appBack, appPause, appResume, get SIGO(){return SIGO},
+    openLog, campTap, campDown, campMove, campUp, titleTap, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3, MX, ownShips, shipHit, signal, sigOpen, sigTS, KPRIO, TONP, tonFrame, tonBtn, get Klang(){return Klang}, mCond, mEff, replayM, pauseTap, get XT(){return XT}, get XB(){return XB}, get RPL(){return RPL}, appBack, appPause, appResume, get SIGO(){return SIGO},
   };`;
   const fn = new Function(...Object.keys(env), bundleJs() + '\n' + api);
   return fn(...Object.values(env));
@@ -436,4 +437,53 @@ test('App: Zurück-Taste pausiert den Flug, setzt fort, führt von Manga und Log
   g.openLog(); assert.equal(g.appBack(), true); assert.equal(g.st, 'title');
   g.newCampaign(); assert.equal(g.st, 'manga'); assert.equal(g.appBack(), true); assert.equal(g.st, 'title');
   g.resume(); assert.equal(g.st, 'manga');
+});
+
+test('Langes Handy: Bild wird oben und unten verlängert, alle Missionen laufen darin', () => {
+  const g = boot(null, 1040); assert.equal(g.XT + g.XB, 240); assert.ok(g.XT > 0 && g.XB > 0);
+  for (const id of ['m1', 'm4', 'm5']) { g.startMissionId(id); assert.equal(fly(g, 60), 'play', id); }
+  assert.equal(boot(null, 2000).XT + boot(null, 2000).XB, 300); // sehr lange Schirme: Rand statt riesigem Feld
+});
+
+test('Pause: neu starten und zum Titel; Flug aus dem Logbuch ändert die Geschichte nicht', () => {
+  const g = boot(); g.newCampaign(); g.SAVE.sto.at = 'm:m2'; g.SAVE.sto.f.m1 = 'lose'; g.SAVE.sto.log.push({ m: 'm1', r: 'lose' });
+  const vor = JSON.stringify(g.SAVE.sto);
+  g.openLog(); g.campDown(100, 170, 1); g.campUp(100, 170, 1); assert.equal(g.st, 'play'); assert.equal(g.LEVELS[g.lvl].id, 'm1'); assert.equal(g.RPL, 1);
+  g.endMission(1); g.action(); assert.equal(g.st, 'log'); assert.equal(JSON.stringify(g.SAVE.sto), vor); assert.equal(g.RPL, 0);
+  g.startMissionId('m2'); fly(g, 5); g.appBack(); assert.equal(g.st, 'pause'); g.pauseTap(240, 480); assert.equal(g.st, 'play'); assert.ok(g.lt < 1);
+  g.appBack(); g.pauseTap(240, 550); assert.equal(g.st, 'title');
+});
+
+test('Gewählte Schwierigkeit wird aus dem Spielstand geladen', () => { assert.equal(boot({ v: 1, dif: 2 }).dif, 2); assert.equal(boot({ v: 1, dif: 0 }).dif, 0); });
+
+test('Kein Code versehentlich im Zeilenkommentar', () => {
+  for (const f of readdirSync(new URL('../src/', import.meta.url)).filter(f => f.endsWith('.js'))) readFileSync(new URL('../src/' + f, import.meta.url), 'utf8').split('\n').forEach((l, i) => {
+    const m = l.match(/(?:^|[\s;,{}])\/\/ (.*)$/); if (m) assert.ok(!/[\wäöüß)\]][+-]?=[^=>\s][^ ]*;|\w: ?\{.*\},\s*$/.test(m[1]), `${f}:${i + 1}: ${m[1].slice(0, 80)}`);
+  });
+});
+
+test('Geschichte: jeder Weg führt zum Aktende, jede Szene, Zeile und Antwort ist erreichbar', () => {
+  const g = boot(), ids = Object.keys(g.SCENES), hit = {}, memo = new Set(), S = g.SAVE.sto;
+  // nur Werte unterscheiden, die eine Szene auch abfragt: sonst wachsen die Zustände unnötig
+  const gelesen = new Set(['ruf']); for (const id of ids) for (const m of g.SCENES[id].matchAll(/\{if ([^}]*)\}/g)) m[1].split('&').forEach(t => gelesen.add(t.trim().match(/^!?([\wäöü]+)/)[1]));
+  let enden = 0;
+  const go = (id, pc, f) => {
+    const k = id + pc + JSON.stringify(Object.entries(f).filter(e => gelesen.has(e[0])).sort()); if (memo.has(k)) return; memo.add(k);
+    S.f = { ...f }; const M = g.mComp(id), h = hit[id] ??= new Set(); let n = 0;
+    while (pc < M.ops.length) {
+      assert.ok(++n < 5000, 'Endlosschleife in ' + id); const o = M.ops[pc++]; if (!g.mCond(o.c)) continue; h.add(String(pc - 1));
+      if (o.k === 'jump') pc = M.lab[o.to]; else if (o.k === 'eff') g.mEff(o.e);
+      else if (o.k === 'choice') {
+        const f0 = { ...S.f }, os = o.o.filter(q => g.mCond(q.c)); assert.ok(os.length, 'Wahl ohne Antwort in ' + id);
+        for (const q of os) { h.add(pc - 1 + ':' + o.o.indexOf(q)); S.f = { ...f0 }; g.mEff(q.e); go(id, q.to ? M.lab[q.to] : pc, { ...S.f }); } return;
+      } else if (o.k === 'scene') return go(o.id, 0, { ...S.f });
+      else if (o.k === 'mission') {
+        const L = g.LEVELS.find(l => l.id === o.id), f0 = { ...S.f }, ob = L.objs || [], b = L.base || L.id; assert.ok(L.script, 'Mission ohne Drehbuch: ' + o.id);
+        for (const r of ['win', 'lose', 'down']) for (let i = 0; i < 1 << ob.length; i++) { const x = { ...f0, [b]: r, ruf: (+f0.ruf || 0) + (r === 'win' ? 1 : -1) }; ob.forEach((q, j) => { x[b + '_' + q.id] = i >> j & 1; }); go(L.after, 0, x); } return;
+      } else if (o.k === 'ende') { enden++; return; }
+    }
+    assert.fail('Sackgasse in ' + id);
+  };
+  go('prolog', 0, {}); assert.ok(enden > 0);
+  for (const id of ids) { assert.ok(hit[id], 'nie erreicht: ' + id); g.mComp(id).ops.forEach((o, i) => { assert.ok(hit[id].has(String(i)), `nie erreicht: ${id} ${i}`); if (o.k === 'choice') o.o.forEach((q, j) => assert.ok(hit[id].has(i + ':' + j), `nie wählbar: ${id} ${q.t}`)); }); }
 });

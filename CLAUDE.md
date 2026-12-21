@@ -14,3 +14,4 @@
 - Stil: ernst und düster, für Erwachsene. Gedeckte Farben, keine knallbunten Gegnergeschosse oder Effekte; Gegner in dunklen, matten Lackierungen. Wir fliegen unter der Wolkendecke: nur Wolkenschatten, keine Wolken.
 - Spielstand in `localStorage` unter `sq_save` (Version `v:1`). Änderungen am Format müssen alte Spielstände übernehmen.
 - Ziel ist das Handy: Touch-Bedienung, 480×800-Spielfeld, Leistung auf älteren Geräten im Blick behalten.
+- Lange Handys zeigen mehr Himmel: sichtbar ist y von `-XT` bis `H+XB` (`src/00-core.js`). Erscheinen, Verschwinden und Flächen danach richten (`full(farbe)` füllt alles), Knöpfe und Texte bleiben in 0 bis 800.

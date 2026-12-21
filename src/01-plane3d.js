@@ -993,7 +993,7 @@ function ashAt(L, x, d) {
 }
 function terrainH(L, x, d) {
   if (L.type === 'land') return landH(L, x, d);
-  const op = L.open || 0; if (d < op) return -1; // offenes Meer am Levelanfang
+  const op = L.open || 0; if (op && d < op) return -1; // offenes Meer am Levelanfang (open 0: Land schon unter dem unteren Bildrand)
   let h = -1;
   if (L.reef) h = Math.max(h, -1 + (0.38 + 0.5 * sstep(0.56, 0.78, vnoise(x * 0.006 + L.seed, d * 0.006, 1) * 0.7 + vnoise(x * 0.02, d * 0.02, 2) * 0.3)) * sstep(op, op + 500, d));
   if (L.coast) { const cx = coastX(L, d) + 26 * (vnoise(d * 0.012 + L.seed, 3, 0) - 0.5) + 10 * (vnoise(x * 0.05, d * 0.05, 4) - 0.5); let hc = (cx - x) / 110; if (hc > 0.38) hc = 0.38 + (hc - 0.38) * 0.12; h = Math.max(h, hc); }
@@ -1004,6 +1004,7 @@ function terrainH(L, x, d) {
     let hi = (1 - Math.sqrt(r2) / (1 + n)) * (I.h || 1);
     if (I.volc) { const q = Math.sqrt(r2) / (1 + n * 0.4), cr = I.volc.cr || 0.3, rim = (1 - cr) * (I.h || 1); // Vulkankegel mit Krater
       hi = q < cr ? rim - (1 - q / cr) ** 1.5 * rim * 0.55 : (1 - q) * (I.h || 1); }
+    if (hi < 0 && (I.h || 1) < 0.8) hi *= 1 + 2.6 * sstep(1, 1.5, Math.sqrt(r2)); // flache Inseln: der Saum läuft weich ins Tiefe aus
     h = Math.max(h, hi);
   }
   if (L.type === 'storm' && h > 0) h += Math.min(1, h * 4) * (0.3 * (vnoise(x * 0.045, d * 0.045, 19) - 0.5) + 0.12 * (vnoise(x * 0.14, d * 0.14, 20) - 0.5));

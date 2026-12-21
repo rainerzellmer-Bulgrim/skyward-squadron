@@ -1,5 +1,8 @@
 /* ===== MANGA: Zwischensequenzen als gezeichnete Seiten. Tusche und Rasterfolie auf altem Papier, einzige Farbe Krapprot ===== */
-let PAPER='#ebe5d6',INK='#151311',AKA='#a3271f',AKA2='#6e1813';const PGX=8,PGY=58,PGW=464,PGH=736;
+let PAPER='#ebe5d6',INK='#151311',AKA='#a3271f',AKA2='#6e1813';const PGX=8,PGW=464;let PGY=58,PGH=736; // Seite füllt die Höhe des Schirms (pgFit)
+function pgFit(){PGY=58-XT+SAT;PGH=H+XB-SAB-6-PGY}
+const chY=n=>H+XB-SAB-48-n*66; // oberster Antwortknopf bei n Antworten
+
 /* Zeichenstile zur Auswahl: Papier, Tusche, Rot und die Art der Schattierung (tone) */
 const MSTYLES={
  gekiga:{n:'Gekiga',d:'Tusche, Rasterpunkte, Krapprot',paper:'#ebe5d6',ink:'#151311',aka:'#a3271f',aka2:'#6e1813',tone:'dots',bw:3},
@@ -236,12 +239,12 @@ function mRun(){const M=MG;
   if(o.k==='scene'){story(o.id);return}
   if(o.k==='ende'){mEnd(o.id);return}}
  openLog()}
-function mTap(x,y){const M=MG;if(!M)return;if(x>W-160&&y<52){M.ff=1;mRun();return}
- if(M.ch){const opts=M.ch.o,y0=H-48-opts.length*66;opts.forEach((q,i)=>{const by=y0+i*66;if(y>=by&&y<by+58&&M.ch){M.ch=null;snd('tok');mEff(q.e);SAVE.sto.log.push({c:q.t});if(q.to){if(!(q.to in M.lab))throw new Error(M.id+': Marke fehlt: '+q.to);M.pc=M.lab[q.to]}mRun()}});return}
+function mTap(x,y){const M=MG;if(!M)return;if(x>W-160&&y<52-XT+SAT){M.ff=1;mRun();return}
+ if(M.ch){const opts=M.ch.o,y0=chY(opts.length);opts.forEach((q,i)=>{const by=y0+i*66;if(y>=by&&y<by+58&&M.ch){M.ch=null;snd('tok');mEff(q.e);SAVE.sto.log.push({c:q.t});if(q.to){if(!(q.to in M.lab))throw new Error(M.id+': Marke fehlt: '+q.to);M.pc=M.lab[q.to]}mRun()}});return}
  if(M.card){const id=M.card;M.card=null;snd('klack');startMissionId(id);return}
  if(M.endp){openLog();return}
  mRun()}
-function mPage(o){const M=MG;if(M.page&&M.page.panels.length){M.prev={pg:M.page,t:0};snd('blatt',{rj:.1})}const polys=(LAY[o.lay]||LAY['1']).map(a=>inset(a.map((v,i)=>i%2?PGY+v*PGH:PGX+v*PGW),5));M.page={lay:o.lay,dark:o.dark,polys,panels:[],t:0}}
+function mPage(o){const M=MG;if(M.page&&M.page.panels.length){M.prev={pg:M.page,t:0};snd('blatt',{rj:.1})}pgFit();const polys=(LAY[o.lay]||LAY['1']).map(a=>inset(a.map((v,i)=>i%2?PGY+v*PGH:PGX+v*PGW),5));M.page={lay:o.lay,dark:o.dark,polys,panels:[],t:0}}
 function mPanel(o){const M=MG;if(!M.page||M.page.panels.length>=M.page.polys.length)mPage({lay:'1'});const pg=M.page,poly=pg.polys[pg.panels.length];
  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<poly.length;i+=2){x0=Math.min(x0,poly[i]);x1=Math.max(x1,poly[i]);y0=Math.min(y0,poly[i+1]);y1=Math.max(y1,poly[i+1])}
  const p={o,poly,bb:[x0,y0,x1-x0,y1-y0],bs:[],t:0,seed:7+M.pc*131+pg.panels.length*17};mDraw(p);pg.panels.push(p);if(typeof tonPanel==='function')tonPanel(o.toks)}
@@ -256,7 +259,7 @@ function mDraw(p){const[x0,y0,w,h]=p.bb,q=document.createElement('canvas');q.wid
   if(fr==='augen'){s=w*.62;hx=w/2;hy=h*.5;head(c,h0,{x:hx,y:hy,s,ex,sch,helm,brille:t.includes('brille'),fl:fl2});p.free=[x0,y0,w,h*.22];p.head=null}
   else if(fr==='profil'){s=Math.min(w*.2,h*.25);hx=w*(.5+side*.2);hy=h*.45;profile(c,h0,{x:hx,y:hy,s,fl:-side,silh:t.includes('silh')||bgk==='abend'||bgk==='sumida',helm});p.free=side<0?[x0+w*.52,y0,w*.48,h]:[x0,y0,w*.48,h];p.head=[x0+hx+side*-.6*s,y0+hy]}
   else if(fr==='rücken'){s=Math.min(w*.2,h*.22);hx=w*(.5+side*.2);hy=h*.5;back(c,h0,{x:hx,y:hy,s,helm});p.free=side<0?[x0+w*.5,y0,w*.5,h]:[x0,y0,w*.5,h];p.head=[x0+hx,y0+hy-s]}
-  else{const nar=w<280;s=fr==='halb'?Math.min(w*.11,h*.12):Math.min(w*(nar?.24:.2),h*(nar?.2:.24));hx=nar?w*.5:w*(.5+side*(fr==='halb'?.25:.22));hy=nar?h*.66:fr==='halb'?h*.32:h*.42;
+  else{const nar=w<280;s=fr==='halb'?nar?Math.min(w*.21,h*.135):Math.min(w*.12,h*.14):nar?Math.min(w*.3,h*.17):Math.min(w*.2,h*.24);hx=nar?w*.5:w*(.5+side*(fr==='halb'?.25:.22));hy=nar?h*.66:fr==='halb'?h*.32:h*.42;
    if(fr==='cockpit'){if(!bgk)BG.himmel(c,w,h,r)}
    head(c,h0,{x:hx,y:hy,s,ex,sch,helm,brille:t.includes('brille'),fl:fl2});
    if(fr==='cockpit'){for(const[a,b,d,e]of[[0,h*.12,w,h*.02],[w*.1,0,w*.02,h],[w*.9,0,w*.98,h]]){pl(c,[a,b,d,e],0);sk(c,7)}}
@@ -273,8 +276,8 @@ function mSay(o){if(o.ty==='sfx'&&typeof tonLaut==='function')tonLaut(o.t);const
  if(o.ty==='sfx'){p.bs.push({o,x:fx+fw*.55,y:fy+fh*.45,t:0});return}
  g.font=o.ty==='narr'?(p.letter||p.dark?LFONT:NFONT):MFONT;const maxw=p.dark?fw:p.letter?fw*.72:Math.min(fw-16,o.ty==='narr'?fw-16:236),lines=wrap(o.t,maxw-(o.ty==='narr'?16:26)),lh=p.letter||p.dark?27:19;
  const bw=Math.min(maxw,Math.max(...lines.map(l=>g.measureText(l).width))+(o.ty==='narr'?18:34)),bh=lines.length*lh+(o.ty==='narr'?14:22),tag=o.w&&p.o.toks[0]!==o.w;
- let bx,by;if(p.dark&&o.ty==='narr'){bx=fx;by=fy+p.by;p.by+=bh+12}else if(p.letter){bx=fx+fw*.12;by=fy+fh*.2+p.by;p.by+=bh+4}else{by=fy+8+p.by+(tag?14:0);bx=o.ty==='narr'?fx+8:fx+(fw-bw)/2+((p.bs.length%2)?10:-10);p.by+=bh+10+(tag?14:0)}
- bx=cl2(bx,p.bb[0]+6,p.bb[0]+p.bb[2]-bw-6);by=Math.min(by,p.bb[1]+p.bb[3]-bh-6);p.bs.push({o,x:bx,y:by,w:bw,h:bh,lines,lh,tag,t:0})}
+ let bx,by;if(p.dark&&o.ty==='narr'){bx=fx;by=fy+p.by;p.by+=bh+12}else if(p.letter){bx=fx+fw*.12;by=fy+fh*.2+p.by;p.by+=bh+4}else{by=fy+8+p.by+(tag?14:0);bx=o.ty==='narr'?fx+8:fx+(fw-bw)/2+((p.bs.length%2)?10:-10);p.by+=bh+10+(tag?14:0)+(o.ty==='narr'?0:bh*.16)}
+ {const ov=o.ty==='narr'?6:8+bw*.07;bx=cl2(bx,p.bb[0]+ov,Math.max(p.bb[0]+ov,p.bb[0]+p.bb[2]-bw-ov));if(o.ty!=='narr'&&!p.bs.length)by+=bh*.1}by=Math.min(by,p.bb[1]+p.bb[3]-bh-6);p.bs.push({o,x:bx,y:by,w:bw,h:bh,lines,lh,tag,t:0})}
 function bubble(b,p,a){const o=b.o;if(o.ty==='sfx'){g.save();g.globalAlpha*=a;g.translate(b.x,b.y);g.rotate(-.18);g.scale(.8+.2*a,.8+.2*a);g.font='900 54px system-ui,sans-serif';g.textAlign='center';g.lineWidth=8;g.strokeStyle=PAPER;g.strokeText(o.t,0,0);g.fillStyle=o.red?AKA:INK;g.fillText(o.t,0,0);g.restore();return}
  const{x,y,w,h}=b,cx=x+w/2,cy=y+h/2;g.save();g.globalAlpha*=a;const sc=.92+.08*a;g.translate(cx,cy);g.scale(sc,sc);g.translate(-cx,-cy);
  if(o.ty==='narr'&&p.dark){g.font=LFONT;g.fillStyle=PAPER;g.textAlign='center';b.lines.forEach((l,i)=>g.fillText(l,p.bb[0]+p.bb[2]/2,y+b.lh*(i+.78)));g.restore();return}
@@ -296,21 +299,21 @@ function paperBg(){if(MPAPER!==null)return MPAPER;const q=document.createElement
   if(S2.grain)for(let y=0;y<H;y+=3){x.fillStyle=`rgba(80,60,30,${.04+r0()*.05})`;x.fillRect(0,y+r0()*2,W,1)} // Holzmaserung
   if(S2.fib)for(let i=0;i<900;i++){x.strokeStyle=`rgba(90,70,40,${r0()*.12})`;x.lineWidth=.6;x.beginPath();const a=r0()*W,b=r0()*H;x.moveTo(a,b);x.lineTo(a+(r0()-.5)*30,b+(r0()-.5)*30);x.stroke()} // Papierfasern
  const r=SR(3);for(let i=0;i<5000;i++){x.fillStyle=`rgba(90,70,40,${r()*.06})`;x.fillRect(r()*W,r()*H,1+r()*2,1)}}return MPAPER=q}
-function drawPage(pg,al2,dx){g.save();g.globalAlpha=al2;g.translate(dx,0);if(pg.dark){g.fillStyle=INK;g.fillRect(0,PGY-6,W,H-PGY+6)}
+function drawPage(pg,al2,dx){g.save();g.globalAlpha=al2;g.translate(dx,0);if(pg.dark){g.fillStyle=INK;g.fillRect(0,PGY-6,W,H+XB-PGY+6)}
  for(const p of pg.panels){const a=Math.min(1,p.t/.28);if(p.need&&S[p.need]&&S[p.need].ink)mDraw(p);g.globalAlpha=al2*a;const[x,y,w,h]=p.bb;g.drawImage(p.cv,x,y+(1-a)*10,w,h);g.globalAlpha=al2;pl(g,p.poly,1);const S2=MSTYLES[MST];g.lineWidth=S2.bw;g.strokeStyle=pg.dark?PAPER:INK;g.stroke();if(S2.tone==='wash'){g.save();g.translate(1.5,1);g.globalAlpha=al2*.45;g.lineWidth=1.5;g.stroke();g.restore()}
   for(const b of p.bs)bubble(b,p,Math.min(1,b.t/.16))}g.restore()}
-function mangaR(dt){const M=MG;if(!M)return;M.t+=dt;g.drawImage(paperBg(),0,0,W,H);if(M.page)M.page.panels.forEach(p=>{p.t+=dt;p.bs.forEach(b=>b.t+=dt)});
+function mangaR(dt){const M=MG;if(!M)return;M.t+=dt;g.drawImage(paperBg(),0,-XT,W,VH());if(M.page)M.page.panels.forEach(p=>{p.t+=dt;p.bs.forEach(b=>b.t+=dt)});
  if(M.prev){M.prev.t+=dt;const k=Math.min(1,M.prev.t/.35);drawPage(M.prev.pg,1-k,-k*60);if(M.page)drawPage(M.page,k,(1-k)*60);if(k>=1)M.prev=null}else if(M.page)drawPage(M.page,1,0);
  if(M.card||M.endp)cardPage(M);
- g.fillStyle=INK;g.fillRect(0,0,W,52);T(M.card?'':(LEVELS.find(L=>L.after===M.id||L.before===M.id)||{}).name||'',16,33,14,'#9a8a6a');
- if(!M.card&&!M.endp){g.strokeStyle='rgba(235,229,214,.6)';g.lineWidth=1.2;g.beginPath();g.roundRect(W-150,10,136,32,6);g.stroke();T(M.ch?'Entscheidung':'Weiter ▸▸',W-82,31,13,'#ebe5d6','center')}
- if(M.ch){M.ch.t+=dt;const a=Math.min(1,M.ch.t/.25),opts=M.ch.o,y0=H-48-opts.length*66;const q=g.createLinearGradient(0,y0-140,0,H);q.addColorStop(0,'rgba(21,19,17,0)');q.addColorStop(.35,'rgba(21,19,17,.88)');q.addColorStop(1,'rgba(21,19,17,.96)');g.globalAlpha=a;g.fillStyle=q;g.fillRect(0,y0-140,W,H-y0+140);
+ g.save();g.translate(0,SAT-XT);g.fillStyle=INK;g.fillRect(0,-SAT-1,W,53+SAT);T(M.card?'':(LEVELS.find(L=>L.after===M.id||L.before===M.id)||{}).name||'',16,33,14,'#9a8a6a');
+ if(!M.card&&!M.endp){g.strokeStyle='rgba(235,229,214,.6)';g.lineWidth=1.2;g.beginPath();g.roundRect(W-150,10,136,32,6);g.stroke();T(M.ch?'Entscheidung':'Weiter ▸▸',W-82,31,13,'#ebe5d6','center')}g.restore();
+ if(M.ch){M.ch.t+=dt;const a=Math.min(1,M.ch.t/.25),opts=M.ch.o,y0=chY(opts.length);const q=g.createLinearGradient(0,y0-140,0,H+XB);q.addColorStop(0,'rgba(21,19,17,0)');q.addColorStop(.35,'rgba(21,19,17,.88)');q.addColorStop(1,'rgba(21,19,17,.96)');g.globalAlpha=a;g.fillStyle=q;g.fillRect(0,y0-140,W,H+XB-y0+140);
   T('WAS TUST DU?',W/2,y0-24,15,'#c9a56a','center');opts.forEach((o,i)=>{const by=y0+i*66+(1-a)*20;g.save();g.translate(W/2,by+29);g.rotate((i%2?.008:-.008));g.fillStyle=PAPER;g.strokeStyle=INK;g.lineWidth=3;g.fillRect(-214,-29,428,58);g.strokeRect(-214,-29,428,58);g.fillStyle=AKA;g.fillRect(-214,-29,8,58);g.font='600 16px system-ui,sans-serif';g.fillStyle=INK;g.textAlign='left';const l=wrap(o.t,380);l.slice(0,2).forEach((s,j)=>g.fillText(s,-196,(l.length>1?-6:6)+j*20));g.restore()});g.globalAlpha=1}
- else if(M.wait&&!M.card&&!M.endp&&((M.t*2|0)%2))T('▸',W-22,H-14,16,M.page&&M.page.dark?PAPER:INK,'right')}
+ else if(M.wait&&!M.card&&!M.endp&&((M.t*2|0)%2))T('▸',W-22,H+XB-SAB-14,16,M.page&&M.page.dark?PAPER:INK,'right')}
 /* Titelseite einer Mission (Kapitelanfang) und Ende eines Aktes */
 function mCard(id){const i=LEVELS.findIndex(L=>L.id===id);SAVE.sto.at='m:'+id;SAVE.sto.snap={f:{...SAVE.sto.f},n:SAVE.sto.log.length};store();if(!MG)MG={id:'',ops:[],lab:{},pc:0,page:null,t:0};MG.prev=MG.page?{pg:MG.page,t:0}:null;MG.page=null;MG.ch=null;MG.card=id;MG.cardT=0;st='manga';if(i>=0){lvl=i;terPrefetch(i);prefM(i);if(typeof need3==='function')need3(LEVELS[i].pl,true)}}
 function mEnd(id){const M=MG;if(typeof muStinger==='function')muStinger('ende');M.prev=M.page?{pg:M.page,t:0}:null;M.page=null;M.endp=id||'akt1';SAVE.sto.at='s:ende';SAVE.sto.done=M.endp;store()}
-function cardPage(M){const k=Math.min(1,(M.cardT=(M.cardT||0)+1/60)/.4);g.globalAlpha=k;g.fillStyle=INK;g.fillRect(0,0,W,H);g.beginPath();g.arc(W/2,250,120,0,TAU);g.fillStyle=AKA;g.fill();for(let i=0;i<12;i++){g.fillStyle=INK;g.fillRect(0,262+i*9,W,3.5)}
+function cardPage(M){const k=Math.min(1,(M.cardT=(M.cardT||0)+1/60)/.4);g.globalAlpha=k;full(INK);g.beginPath();g.arc(W/2,250,120,0,TAU);g.fillStyle=AKA;g.fill();for(let i=0;i<12;i++){g.fillStyle=INK;g.fillRect(0,262+i*9,W,3.5)}
  if(M.card){const L=LEVELS.find(L=>L.id===M.card)||{},n=LEVELS.slice(0,LEVELS.indexOf(L)+1).filter(L=>!L.alt).length;T(ACTS[L.act]||'',W/2,430,14,'#9a8a6a','center');T('MISSION '+n,W/2,470,20,'#c9a56a','center');T(L.name||'',W/2,516,32,PAPER,'center');g.fillStyle='rgba(201,165,106,.6)';g.fillRect(150,540,180,1);
   T(L.date||'',W/2,578,20,PAPER,'center');T((L.place||'')+' · '+(L.layer||''),W/2,606,15,'#9a9a90','center');g.font='600 17px Georgia,serif';g.textAlign='center';g.fillStyle='#d8cfbd';wrap(L.obj||'',380).forEach((s,i)=>g.fillText(s,W/2,660+i*26));T('Tippen zum Start ▸',W-24,H-24,14,'#9a9a90','right')}
  else{T('ENDE VON AKT I',W/2,440,30,PAPER,'center');T('Weißer Reiher',W/2,472,18,'#c9a56a','center');const f=SAVE.sto.f,ls=[f.kojiheim?'Kōji ist verwundet in Tokio, bei Akane.':'Kōji fährt mit dir nach Hause.',f.hiranolebt?'Hirano lebt. Er hinkt, und er flucht.':f.hiranotot?'Hiranos Notizbuch liegt in deiner Tasche.':'',f.code?'Der Stab hält dich für einen Lügner.':f.kojiluege?'Kōji hat für euch gelogen.':'Du hast die Schuld auf dich genommen.',f.briefwahr?'Akane weiß, wie es hier wirklich ist.':'Akane glaubt an den grünen Abendhimmel.',(f.ruf|0)>0?'Dein Ruf in der Gruppe ist gut.':(f.ruf|0)<0?'Man zählt dich zu den Glücklosen.':'Man spricht nicht über dich.'];

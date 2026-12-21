@@ -8,7 +8,7 @@ const terK = () => Math.min(DPR, 1.25);
 const tKey = (lv, i, cl) => (cl ? 'c:' : '') + lv + ':' + i;
 const gD = () => TER.D * ((TER.L && TER.L.par) || 1); // Kartenweg der Bodenebene
 function needTer(lv, i, front, cl) {
-  const key = tKey(lv, i, cl); if (!can3 || i < 0 || TERC.has(key) || PEND3.has('t:' + key)) return;
+  const key = tKey(lv, i, cl); if (!can3 || i < -1 || TERC.has(key) || PEND3.has('t:' + key)) return;
   const q = Q3.findIndex(j => j.t === key); if (q >= 0) { if (!front) return; Q3.splice(q, 1); }
   const job = { t: key, lv, i, cl }; front ? Q3.unshift(job) : Q3.push(job); pump3();
 }
@@ -41,22 +41,22 @@ function terStart(lv) {
   TER.lv = lv; TER.L = LEVELS[lv].terrain; TER.C = LEVELS[lv].clouds || null; TER.D = 0; TER.di = 0; seaY = 0; // Meer und Gelände laufen ab hier deckungsgleich
   TER.defs = (TER.L.defs || []).slice().sort((a, b) => a[2] - b[2]); TER.own = (TER.L.own || []).slice().sort((a, b) => a[2] - b[2]); TER.oi = 0;
   for (let q = Q3.length - 1; q >= 0; q--) if (Q3[q].t && Q3[q].lv !== lv) Q3.splice(q, 1); // Geländeaufträge anderer Level verwerfen
-  for (let i = 4; i >= 0; i--) { needTer(lv, i, true); if (TER.C) needTer(lv, i, true, 1); }
+  for (let i = 4; i >= -1; i--) { needTer(lv, i, true); if (TER.C) needTer(lv, i, true, 1); }
 }
 function terPrefetch(lv) { for (let i = 0; i < 4; i++) { needTer(lv, i, false); if (LEVELS[lv].clouds) needTer(lv, i, false, 1); } }
 function terUpdate(dt, spawning) {
   if (!TER.L) return;
   TER.D += V * dt;
-  const top = Math.floor((gD() + H) / TCH);
-  for (let i = top + 2; i >= top - 4; i--) needTer(TER.lv, i, i <= top + 1);
-  if (TER.C) { const tc = Math.floor((TER.D + H) / TCH); for (let i = tc + 2; i >= tc - 4; i--) needTer(TER.lv, i, i <= tc + 1, 1); }
-  if (spawning) while (TER.oi < TER.own.length && TER.own[TER.oi][2] < TER.D + H + 120) { const [k, x, d, o] = TER.own[TER.oi++]; spawnOwn(k, x, d, o); } // eigene Schiffe und Flak
-  if (spawning) while (TER.di < TER.defs.length && TER.defs[TER.di][2] < TER.D + H + 90) { const [ty, x, d, dr] = TER.defs[TER.di++]; spawn(ty, x, { y: H + TER.D - d, drop: dr || 0 }); }
+  const top = Math.floor((gD() + H + XT) / TCH);
+  for (let i = top + 2; i >= top - 5; i--) needTer(TER.lv, i, i <= top + 1);
+  if (TER.C) { const tc = Math.floor((TER.D + H + XT) / TCH); for (let i = tc + 2; i >= tc - 5; i--) needTer(TER.lv, i, i <= tc + 1, 1); }
+  if (spawning) while (TER.oi < TER.own.length && TER.own[TER.oi][2] < TER.D + H + XT + 120) { const [k, x, d, o] = TER.own[TER.oi++]; spawnOwn(k, x, d, o); } // eigene Schiffe und Flak
+  if (spawning) while (TER.di < TER.defs.length && TER.defs[TER.di][2] < TER.D + H + XT + 90) { const [ty, x, d, dr] = TER.defs[TER.di++]; spawn(ty, x, { y: H + TER.D - d, drop: dr || 0 }); }
 }
 function terDraw() {
   const now = performance.now(), LV = LEVELS[TER.lv], Dg = gD();
-  for (let i = Math.floor(Dg / TCH); i <= Math.floor((Dg + H) / TCH); i++) {
-    const key = TER.lv + ':' + i, c = TERC.get(key), y = H + Dg - (i + 1) * TCH; if (y >= H || y + TCH <= 0) continue;
+  for (let i = Math.floor((Dg - XB) / TCH); i <= Math.floor((Dg + H + XT) / TCH); i++) {
+    const key = TER.lv + ':' + i, c = TERC.get(key), y = H + Dg - (i + 1) * TCH; if (y >= H + XB || y + TCH <= -XT) continue;
     const al = c ? Math.min(1, (now - TER.born.get(key)) / 300) : 0;
     if (al < 1) { // Ersatz, bis der Streifen fertig ist: Meer oder Grundfarbe des Landes
       if (TER.L.base) { g.fillStyle = TER.L.base; g.fillRect(0, y, W, TCH + 0.5); }
@@ -65,8 +65,8 @@ function terDraw() {
     if (c) { g.globalAlpha = al; g.drawImage(c, 0, y, W, TCH + 0.5); g.globalAlpha = 1; }
   }
   if (!TER.C) return;
-  for (let i = Math.floor(TER.D / TCH); i <= Math.floor((TER.D + H) / TCH); i++) { // Wolkendecke
-    const key = 'c:' + TER.lv + ':' + i, c = TERC.get(key), y = H + TER.D - (i + 1) * TCH; if (!c || y >= H || y + TCH <= 0) continue;
+  for (let i = Math.floor((TER.D - XB) / TCH); i <= Math.floor((TER.D + H + XT) / TCH); i++) { // Wolkendecke
+    const key = 'c:' + TER.lv + ':' + i, c = TERC.get(key), y = H + TER.D - (i + 1) * TCH; if (!c || y >= H + XB || y + TCH <= -XT) continue;
     g.globalAlpha = Math.min(1, (now - TER.born.get(key)) / 300); g.drawImage(c, 0, y, W, TCH + 0.5); g.globalAlpha = 1;
   }
 }

@@ -31,7 +31,7 @@ function tonFlug(dt) {
   let r = 1 + .05 * cl1(-vy / 320, -1, 1) + .025 * Math.abs(P.tilt), v = .9 + .1 * hq;
   if (P.to > 0) { const q = 1 - P.to / P.to0; r = .58 + .46 * q; v *= .7 + .3 * q; lp('f:roll', 'roll', { v: (1 - cl1((q - .45) / .3, 0, 1)) * .9, r: .7 + .6 * q }); } else lpOff('f:roll', .6);
   if (P.slow) r *= .9;
-  if (P.dead > 0) { if (!TR.dead) { TR.dead = 1; snd('fall', { x: P.x }); muStinger('abschuss'); } const q = cl1(P.dead / 1.6, 0, 1); r *= .5 + .5 * q; v *= q; } else TR.dead = 0;
+  if (P.dead > 0) { if (!TR.dead) { TR.dead = 1; vib([60, 40, 140], 1); snd('fall', { x: P.x }); muStinger('abschuss'); } const q = cl1(P.dead / 1.6, 0, 1); r *= .5 + .5 * q; v *= q; } else TR.dead = 0;
   const L = lp('f:eng', 'eng', { v, r, lp: hq < .35 || P.slow ? 1600 : 6000, x: P.x, tc: .12 });
   if ((hq < .35 || P.slow) && P.dead <= 0 && st === 'play' && (TR.puff -= dt) <= 0) { // Fehlzündung: Motor setzt kurz aus und knallt
     TR.puff = (P.slow ? .4 : 1) * (.6 + 2.2 * Math.random()) * (.4 + hq); snd('puff', { x: P.x, rj: .2 });
@@ -64,8 +64,11 @@ function tonFlug(dt) {
   MUS.It = st === 'play' ? tonGefahr() : 0;
 }
 /* ---- Ereignisse aus der Spiellogik ---- */
-function tonBoom(x, y, n) { snd(n >= 2 ? 'boomL' : n >= 1.2 ? 'boomM' : 'boomS', { x, y, v: Math.min(1, .5 + .45 * n), rj: .12 }); }
-function tonHitP() { TR.hitT = lt; snd('hitP', { x: P.x, rj: .15 }); }
+function tonBoom(x, y, n) { snd(n >= 2 ? 'boomL' : n >= 1.2 ? 'boomM' : 'boomS', { x, y, v: Math.min(1, .5 + .45 * n), rj: .12 }); if (P && n >= 1.4 && sDist(x, y) > .55) vib(35); }
+/* Vibration (Handy): kurz bei Treffern am eigenen Rumpf und bei nahen großen Explosionen; abschaltbar im Ton-Menü (SAVE.vib) */
+let vibT = 0;
+function vib(ms, k = 0) { if (SAVE.vib === 0 || typeof navigator === 'undefined' || !navigator.vibrate) return; const n = performance.now(); if (!k && n - vibT < 90) return; vibT = n; try { navigator.vibrate(ms); } catch (e) {} }
+function tonHitP() { TR.hitT = lt; vib(22); snd('hitP', { x: P.x, rj: .15 }); }
 /* ---- Zwischensequenzen: Umgebung je Hintergrund, Lautmalerei, Klänge an Panels (~name) ---- */
 const AMB = { meer: ['wellen'], strand: ['wellen', 'dschungel'], torpedo: ['wellen'], nacht: ['nacht'], abend: ['grille'], sumida: ['grille'], dschungel: ['dschungel'], flugfeld: ['flugfeld'],
   rabaul: ['flugfeld', 'grollen'], wall: ['flugfeld', 'feuer'], baracke: ['raum'], büro: ['raum', 'uhr'], brief: ['raum'], explosion: ['feuer'], rauch: ['feuer'], himmel: ['wind'], reiher: ['wind'], dämmerung: ['wellen'], schwarz: [] };

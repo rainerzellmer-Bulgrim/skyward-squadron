@@ -21,7 +21,8 @@ In der App: Vollbild, hochkant, Bildschirm bleibt an, läuft offline. Die Zurüc
 | 20-mm-Kanonen | Knopf unten rechts gedrückt halten | Leertaste oder B halten |
 | Handzeichen an den Rottenflieger | Knopf 手 über dem Kanonenknopf, dann Befehl antippen (Spiel läuft solange langsamer) | 1 bis 4, Q öffnet den Fächer |
 | Zwischensequenz | tippen, Entscheidungen antippen | Leertaste |
-| Pause | – | P oder Esc |
+| Pause (weiter, neu starten, zum Titel) | Zurück-Taste | P oder Esc |
+| Mission noch einmal fliegen | Eintrag im Logbuch antippen (ändert die Geschichte nicht) | ebenso |
 | Ton und Lautstärke | Knopf 音 oben rechts (Titel, Logbuch, Pause) | ebenso |
 
 ## Stand

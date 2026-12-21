@@ -34,14 +34,15 @@ const velOf=T=>T===P?[P.vx||0,P.vy||0]:[T.mvx||0,T.mvy||0];
 function aimAt(e,T,v,acc){const[vx,vy]=velOf(T);let t=Math.hypot(T.x-e.x,T.y-e.y)/v;for(let i=0;i<2;i++)t=Math.hypot(T.x+vx*t*acc-e.x,T.y+vy*t*acc-e.y)/v;
  return[T.x+vx*t*acc+(e.ax||0)*(1-acc),T.y+vy*t*acc+(e.ay||0)*(1-acc)]}
 const angTo=(e,x,y)=>{let a=Math.atan2(y-e.y,x-e.x)-e.hd;return Math.atan2(Math.sin(a),Math.cos(a))};
-const onScr=(e,m=0)=>e.x>-m&&e.x<W+m&&e.y>-m&&e.y<H+m;
+const onScr=(e,m=0)=>e.x>-m&&e.x<W+m&&e.y>-XT-m&&e.y<H+XB+m;
 function setSt(e,s,t=0){e.st=s;e.sT=t}
 function warnSt(e,dur){setSt(e,'warn');e.wT=dur;e.ax=rr(-40,40);e.ay=rr(-40,40)} // Ankündigung mit Dauer und neuem Zielfehler
 /* Neuer Anflug aus dem Off: von vorn (oben), von vorn oben (high), seitlich hoch oder von hinten unten */
-function reEnter(e){const d=e.d;pickTarget(e);const T=ftrT(e)||{x:240,y:600};const sneak=d.app.filter(k=>k==='rear'||k==='side'),a=e.role!=='strike'&&sneak.length&&R()<.55?sneak[R()*sneak.length|0]:d.app[R()*d.app.length|0]; // wer Ren binden soll, kommt gern von hinten unten oder seitliche.app=a;e.tgO=null;e.np=0;e.prs=0;
+function reEnter(e){const d=e.d;pickTarget(e);const T=ftrT(e)||{x:240,y:600};const sneak=d.app.filter(k=>k==='rear'||k==='side'),a=e.role!=='strike'&&sneak.length&&R()<.55?sneak[R()*sneak.length|0]:d.app[R()*d.app.length|0]; // wer Ren binden soll, kommt gern von hinten unten oder seitlich
+ e.app=a;e.tgO=null;e.np=0;e.prs=0;
  if(a==='side'){const s=T.x<240?1:-1;e.x=s<0?-50:W+50;e.y=rr(60,Math.max(90,Math.min(T.y-120,380)));e.gs=1.12}
- else if(a==='rear'){e.x=cl2(T.x+rr(-130,130),30,W-30);e.y=H+50;e.gs=.9}
- else{e.x=cl2(T.x+rr(-150,150),30,W-30);e.y=-50;e.gs=a==='high'?1.2:1}
+ else if(a==='rear'){e.x=cl2(T.x+rr(-130,130),30,W-30);e.y=H+XB+50;e.gs=.9}
+ else{e.x=cl2(T.x+rr(-150,150),30,W-30);e.y=-XT-50;e.gs=a==='high'?1.2:1}
  e.hd=Math.atan2(T.y-e.y,T.x-e.x);e.rot=e.hd-Math.PI/2;e.sp=1;setSt(e,'in');
  const L=lead(e);if(L!==e&&L.st==='in'&&onScr(L,120)===false&&L.app){/* Rottenflieger kommt mit dem Führer */const s=e.wi%2?1:-1;e.app=L.app;e.gs=L.gs;e.hd=L.hd;
   e.x=L.x-Math.cos(L.hd)*42+Math.cos(L.hd+Math.PI/2)*52*s;e.y=L.y-Math.sin(L.hd)*42+Math.sin(L.hd+Math.PI/2)*52*s}}
@@ -119,4 +120,4 @@ function drawWarn(){for(const e of en){if(e.dead||e.st!=='warn')continue;const u
  g.strokeStyle=`rgba(176,72,52,${(.45+.4*pl)*(1-u*.3)})`;g.lineWidth=2;
  if(onScr(e,-6)){const r=e.d.r*(1.25-u*.25)*(e.gs||1);g.beginPath();for(const[sx,sy]of[[-1,-1],[1,-1],[1,1],[-1,1]]){g.moveTo(e.x+sx*r,e.y+sy*r*.55);g.lineTo(e.x+sx*r,e.y+sy*r);g.lineTo(e.x+sx*r*.55,e.y+sy*r)}g.stroke();
   if(e.sT<.18){g.globalCompositeOperation='lighter';g.globalAlpha=.6*(1-e.sT/.18);g.drawImage(S.fm,e.x-7+Math.cos(e.hd)*e.d.r*.3,e.y-7+Math.sin(e.hd)*e.d.r*.3,14,14);g.globalAlpha=1;g.globalCompositeOperation='source-over'}} // Sonnenblitz auf der Kanzel
- else{const x=cl2(e.x,16,W-16),y=cl2(e.y,16,H-16),a=Math.atan2(e.y-y,e.x-x);g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(8,0);g.lineTo(-6,-8);g.lineTo(-2,0);g.lineTo(-6,8);g.closePath();g.fillStyle=`rgba(176,72,52,${.5+.4*pl})`;g.fill();g.restore()}}}
+ else{const x=cl2(e.x,16,W-16),y=cl2(e.y,16-XT+SAT,H+XB-16),a=Math.atan2(e.y-y,e.x-x);g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(8,0);g.lineTo(-6,-8);g.lineTo(-2,0);g.lineTo(-6,8);g.closePath();g.fillStyle=`rgba(176,72,52,${.5+.4*pl})`;g.fill();g.restore()}}}
