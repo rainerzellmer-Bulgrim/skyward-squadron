@@ -4019,4 +4019,18 @@ function hud(){canBtn();sigBtn();if(st=='log'){campR();return}
  g.font='800 16px system-ui';for(const t of tx){g.globalAlpha=Math.min(1,t.life*2);T(t.s,t.x,t.y,14,t.c||'#ece6da','center')}g.globalAlpha=1}
 function frame(t){const dt0=Math.min(.033,(t-last)/1000||0),dt=st=='play'?sigTS(dt0):dt0;last=t;FDT=dt;if(st!='pause'&&st!='manga')bg(dt);if(P&&(st=='play'||st=='debrief'||st=='over'))sim(dt);render();if(typeof tonFrame==='function'){tonFrame(dt0);tonBtn()}requestAnimationFrame(frame)}
 mStyle(SAVE.mst);requestAnimationFrame(frame);
+/* ===== ANDROID-APP: Brücke zur nativen Hülle (Capacitor, android/…/MainActivity.java) =====
+   Zurück-Taste: erst Menüs schließen, im Flug pausieren, in der Pause weiterfliegen, auf Manga-Seiten und im Logbuch
+   zum Titel; nur im Titel gibt die Funktion false zurück, dann geht die App in den Hintergrund.
+   App-Wechsel: Flug pausiert, Ton schweigt; beim Zurückkommen läuft der Ton wieder (die Pause bleibt, bis man tippt). */
+function appBack() {
+  if (tonOpen) { tonClose(); return true; }
+  if (SIGO > 0) { sigClose(); return true; }
+  if (st === 'play' || st === 'pause') { pause(); snd('tok', { v: .5 }); return true; }
+  if (st === 'manga' || st === 'log') { snd('klack'); st = 'title'; return true; }
+  return st !== 'title';
+}
+function appPause() { if (st === 'play') pause(); if (ac && ac.state === 'running') ac.suspend(); store(); }
+function appResume() { if (ac) ac.resume(); } // in der Pause gedämpft (Tiefpass), damit man hört, dass das Spiel wartet
+if (typeof window !== 'undefined') Object.assign(window, { appBack, appPause, appResume });
 </script></body></html>

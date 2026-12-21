@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Akanezora</string>
+    <string name="title_activity_main">Akanezora</string>
+    <string name="package_name">io.github.rainerzellmerbulgrim.akanezora</string>
+    <string name="custom_url_scheme">io.github.rainerzellmerbulgrim.akanezora</string>
+</resources>

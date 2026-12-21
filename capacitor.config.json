@@ -1,0 +1,6 @@
+{
+  "appId": "io.github.rainerzellmerbulgrim.akanezora",
+  "appName": "Akanezora",
+  "webDir": "docs",
+  "android": { "backgroundColor": "#141311" }
+}

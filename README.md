@@ -8,6 +8,12 @@ Ren Takigawa, Jagdflieger der japanischen Marine, fliegt 19 Missionen von Guadal
 
 Die fertige Datei ist `docs/index.html`, einfach im Browser öffnen. Online über GitHub Pages: https://rainerzellmer-bulgrim.github.io/skyward-squadron/
 
+### Android-App (Testfassung)
+
+Bei jedem Push auf `main` baut GitHub die App (Workflow `Android-App`) und legt sie als Vorabversion **App (Testfassung)** unter Releases ab. Auf dem Handy öffnen: https://github.com/rainerzellmer-Bulgrim/skyward-squadron/releases/tag/app-test, `Akanezora.apk` laden und installieren (beim ersten Mal die Installation aus dem Browser erlauben). Neue Fassungen ersetzen die alte, der Spielstand bleibt. Der Spielstand der App ist vom Browser getrennt.
+
+In der App: Vollbild, hochkant, Bildschirm bleibt an, läuft offline. Die Zurück-Taste schließt Menüs, pausiert den Flug und führt von Manga-Seiten und Logbuch zum Titel; im Titel geht die App in den Hintergrund. Beim Wechsel in eine andere App pausiert der Flug und der Ton schweigt.
+
 | Aktion | Touch | Tastatur |
 | --- | --- | --- |
 | Fliegen | Finger ziehen | Pfeile oder WASD |
@@ -70,6 +76,9 @@ Die Module in `src/` werden in Dateinamen-Reihenfolge verkettet und teilen sich 
 | `09-tonp.js` | Ton-Menü: Lautstärkeregler und Tonprobe |
 | `09-logic.js` | Spiellogik, Erscheinen der Gegner, Bodenziele, Kollisionen |
 | `10-render.js` | Zeichnen, HUD, Nachbesprechung, Spielschleife |
+| `11-app.js` | Brücke zur Android-App: Zurück-Taste, App-Wechsel |
 | `index.template.html` | HTML-Gerüst und Styles |
 
 Nach jeder Änderung an `src/` den Build laufen lassen und `docs/index.html` mit committen.
+
+Die Android-App liegt in `android/` (Capacitor 9, Kennung `io.github.rainerzellmerbulgrim.akanezora`) und zeigt `docs/` an. `capacitor.config.json` beschreibt sie, `android/app/src/main/java/…/MainActivity.java` regelt Vollbild, Zurück-Taste und App-Wechsel. Selbst bauen (Node 24, JDK 21, Android SDK): `npx cap sync android && cd android && ./gradlew assembleDebug`. Symbol und Startbilder sind aus `design/play-symbol-512.png` abgeleitet.

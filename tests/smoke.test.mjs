@@ -28,7 +28,7 @@ function boot(save) {
     get st(){return st}, get P(){return P}, get en(){return en}, get pb(){return pb}, get eb(){return eb}, get al(){return al}, get SAVE(){return SAVE}, get RES(){return RES},
     get lvl(){return lvl}, get TER(){return TER}, get V(){return V}, get lt(){return lt}, get cy(){return cy}, set dif(v){dif=v}, get dif(){return dif}, get MG(){return MG}, get fx(){return fx}, DIF, GRPS, eraOf, datum, get ERA(){return ERA},
     PL, EN, AL, GUNS, LEVELS, SCENES, CH, BG, MPL, MPOSE, EXB, LAY, mComp, story, mTap, newCampaign, resume, startMissionId, afterMission, startLevel, action,
-    openLog, campTap, campDown, campMove, campUp, titleTap, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3, MX, ownShips, shipHit, signal, sigOpen, sigTS, KPRIO, TONP, tonFrame, tonBtn, get Klang(){return Klang}, get SIGO(){return SIGO},
+    openLog, campTap, campDown, campMove, campUp, titleTap, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3, MX, ownShips, shipHit, signal, sigOpen, sigTS, KPRIO, TONP, tonFrame, tonBtn, get Klang(){return Klang}, appBack, appPause, appResume, get SIGO(){return SIGO},
   };`;
   const fn = new Function(...Object.keys(env), bundleJs() + '\n' + api);
   return fn(...Object.values(env));
@@ -426,4 +426,14 @@ test('Ton: ohne Audio läuft das Spiel, Regler im Spielstand, alte Spielstände 
   assert.deepEqual(g.SAVE.snd, { g: .8, s: 1, m: .7, a: .8 });
   g.startMissionId('m4'); for (let i = 0; i < 120; i++) { g.tonFrame(1 / 60); g.tonBtn(); } assert.equal(fly(g, 20), 'play');
   const h = boot({ v: 1, done: [0], snd: { g: .5, s: .6, m: 0, a: .3 } }); assert.equal(h.SAVE.snd.m, 0);
+});
+
+test('App: Zurück-Taste pausiert den Flug, setzt fort, führt von Manga und Logbuch zum Titel; im Titel verlässt sie die App', () => {
+  const g = boot();
+  assert.equal(g.appBack(), false);
+  g.startMissionId('m1'); assert.equal(g.appBack(), true); assert.equal(g.st, 'pause'); assert.equal(g.appBack(), true); assert.equal(g.st, 'play');
+  g.appPause(); assert.equal(g.st, 'pause'); g.appResume(); assert.equal(g.st, 'pause');
+  g.openLog(); assert.equal(g.appBack(), true); assert.equal(g.st, 'title');
+  g.newCampaign(); assert.equal(g.st, 'manga'); assert.equal(g.appBack(), true); assert.equal(g.st, 'title');
+  g.resume(); assert.equal(g.st, 'manga');
 });

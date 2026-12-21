@@ -1,0 +1,49 @@
+# Baut bei jedem Push auf main die Android-App und stellt sie als Vorabversion „App (Testfassung)“ bereit:
+# auf dem Handy unter Releases die Datei Akanezora.apk laden und installieren.
+name: Android-App
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: android
+  cancel-in-progress: true
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - name: Spiel bauen und testen
+        run: |
+          npm ci
+          npm run build
+          npm test
+      - name: In die App kopieren
+        run: npx cap sync android
+      - name: APK bauen
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../Akanezora.apk
+      - name: Als Testfassung veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete app-test --yes --cleanup-tag || true
+          gh release create app-test Akanezora.apk --prerelease --target "$GITHUB_SHA" \
+            --title "App (Testfassung) 0.1.${{ github.run_number }}" \
+            --notes "Testfassung für Android, gebaut aus ${GITHUB_SHA::7}. Auf dem Handy Akanezora.apk laden und öffnen; beim ersten Mal die Installation aus dieser Quelle erlauben. Neue Fassungen ersetzen die installierte App, der Spielstand bleibt."
