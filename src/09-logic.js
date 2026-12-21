@@ -22,7 +22,8 @@ function boom(x,y,n=1){for(let i=0;i<4+n*5;i++){const a=rr(0,TAU),v=rr(20,120)*n
  shk=Math.max(shk,n*3);noise(.25+n*.1,.08+n*.03);tone(120,.2,'sawtooth',.05,40)}
 function hurt(e,d){if(e.dead||e.y<-10)return;if(e.armored){e.hit=.03;return}e.hp-=d;e.hit=.06;tone(300,.04,'square',.012);if(e.hp<=0)kill(e)}
 /* Abschuss: zählt für den Spieler nur, wenn sein Geschoss den letzten Treffer gesetzt hat */
-function kill(e){e.dead=1;if(e.byP&&!e.d.part){P.kills++;objKill(e)}boom(e.x,e.y,e.d.boss?2:e.d.r/22);
+function kill(e){e.dead=1;if(e.byP&&!e.d.part){P.kills++;objKill(e)}
+ else if(e.byK){const k=al.find(isWm);if(k){k.kills++;if(R()<.5)wSay(k,'kill',R()<.5?'Der brennt.':'Einer weniger.')}} // Abschuss des Rottenfliegersboom(e.x,e.y,e.d.boss?2:e.d.r/22);
  if(!e.d.g&&!e.d.part)for(let i=0;i<5;i++)fx.push({x:e.x+rr(-6,6),y:e.y+rr(-6,6),vx:rr(-20,20),vy:V*.6,life:rr(1,1.8),m:1.8,r:rr(8,14),k:1});
  if(e.d.part){const b=e.par;b.wrecks.push({ox:e.ox,oy:e.oy,r:e.d.r});if(e.d.eng)b.engLeft--;if(--b.left<=0){b.armored=false;flash=Math.max(flash,.35);shk=10}return}
  if(e.d.boss){eb=[];for(const p of e.parts||[])p.dead=1;for(let i=1;i<=16;i++)ev.push({t:i*.2,f:()=>boom(e.x+rr(-e.d.hx,e.d.hx),e.y+rr(-e.d.hy,e.d.hy),1.6)})}}
@@ -63,7 +64,7 @@ function sim(dt){
   if(P.dead<=0&&(b.x-P.x)**2+(b.y-P.y)**2<(5+(b.k?6:4))**2){b.dead=1;hitP(b.d);continue}
   for(const a of al)if((a.st=='fly'||a.st=='burn')&&(b.x-a.x)**2+(b.y-a.y)**2<(a.d.r*.62)**2){b.dead=1;allyHit(a,b.d);break}}
  for(const e of en){upE(e,dt);if(e.dead)continue;
-  if(!e.d.boss)for(const b of pb){const br=e.d.r*.85+4;if(!b.dead&&Math.abs(b.x-e.x)<br&&Math.abs(b.y-e.y)<br&&(b.x-e.x)**2+(b.y-e.y)**2<br*br){b.dead=1;e.byP=!!b.pl;if(b.pl){P.hits++;aiHit(e)}hurt(e,b.d);fx.push({x:b.x,y:b.y,vx:rr(-60,60),vy:rr(-60,0),life:.25,m:.25,r:2,k:2})}}
+  if(!e.d.boss)for(const b of pb){const br=e.d.r*.85+4;if(!b.dead&&Math.abs(b.x-e.x)<br&&Math.abs(b.y-e.y)<br&&(b.x-e.x)**2+(b.y-e.y)**2<br*br){b.dead=1;e.byP=!!b.pl;e.byK=!!b.wg;if(b.pl)P.hits++;if(b.pl||b.wg)aiHit(e,b);hurt(e,b.d);fx.push({x:b.x,y:b.y,vx:rr(-60,60),vy:rr(-60,0),life:.25,m:.25,r:2,k:2})}}
   if(!e.dead&&!e.d.g&&P.dead<=0&&e.y>0&&Math.abs((e.gs||1)-1)<.12&&e.st!=='out'&&(e.x-P.x)**2+(e.y-P.y)**2<(e.d.r*.7+7)**2){e.byP=1;hurt(e,6);hitP(e.d.ram*DIF[dif].dm)}}
  for(const f of fx){f.life-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.k==3)f.r+=700*dt}
  for(const t of tx){t.life-=dt;t.y-=40*dt}

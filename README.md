@@ -25,6 +25,7 @@ Die fertige Datei ist `docs/index.html`, einfach im Browser öffnen. Online übe
 - Nebenziele mit Folgen für die Geschichte, Funksprüche mit Porträt im Flug
 - Gegner fliegen in Rotten nach den Taktiken ihrer Zeit: Wildcats im Thach Weave, Corsairs und Lightnings mit hohen Anflügen und Sturz statt Kurvenkampf; jeder Angriff wird kurz angekündigt (rote Klammer, am Bildrand ein Winkel)
 - Flak mit Zeitzünder (dunkle Sprengwolken), Schiffe fahren Zickzack
+- Rottenflieger Kōji fliegt selbstständig: deckt Ren, geht an die Bomber, wenn Jäger sie angreifen, bleibt beim Nachzügler und meldet sich knapp per Funk (Ockerwinkel unter seiner Maschine)
 - Logbuch mit dem eigenen Weg, Eskorte mit eigenen Bordschützen, Funksprüche im Flug, Nachbesprechung mit historischer Notiz
 - Drei Schwierigkeitsgrade, Spielstand im Browser
 
@@ -56,6 +57,7 @@ Die Module in `src/` werden in Dateinamen-Reihenfolge verkettet und teilen sich 
 | `06-manga.js` | Manga-Seiten: Figuren, Hintergründe, Sprechblasen, Entscheidungen, Missionskarten |
 | `07-missions.js` | Titel, Logbuch, Missionsstart und -ende |
 | `08-guns.js` | Bordwaffen mit Feuerdisziplin, Verband und Bordschützen, Drehbuch-Ereignisse, Funk |
+| `08-wing.js` | Rottenflieger Kōji mit eigener KI: deckt Ren, schützt Bomber und Nachzügler, jagt freie Gegner, zieht Verfolger vor Rens Nase, eigene Munition |
 | `09-ai.js` | Gegner-KI: Rotten und Schwärme, Anflüge mit Ankündigung, Vorhalt, Thach Weave, Ausweichen, Rückkehr, Abzug; Flak mit Zeitzünder, Schiffe im Zickzack |
 | `09-logic.js` | Spiellogik, Erscheinen der Gegner, Bodenziele, Kollisionen |
 | `10-render.js` | Zeichnen, HUD, Nachbesprechung, Spielschleife |

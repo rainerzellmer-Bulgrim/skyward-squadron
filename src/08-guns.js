@@ -9,7 +9,7 @@ function guns(dt){if(st!='play'||P.dead>0)return;const pl=P.pl;P.mc-=dt;P.cc-=dt
 
 /* Verbündete: halten ihren Platz im Verband (fx, fy), der Rottenflieger (wing) folgt dem Spieler. Zustände:
    fly, burn (brennt, fliegt weiter), fall (stürzt), leave (fliegt aus dem Bild), dive (Sturzangriff), pull (abfangen und heim), gone */
-function makeAllies(L){return(L.allies||[]).map((a,i)=>{const d=AL[a.k];return{...a,d,i,hp:d.hp,mhp:d.hp,fx:a.x??300,fy:a.y??736,x:a.wing?P.x+62:a.x,y:H+90+(a.y||600)*.25,st:'fly',t:0,ph:R()*6,gc:rr(.4,1.4),gs:1,rot:Math.PI,hit:0}})}
+function makeAllies(L){return(L.allies||[]).map((a,i)=>{const d=AL[a.k];return{...a,d,i,hp:d.hp,mhp:d.hp,fx:a.x??300,fy:a.y??736,x:a.wing?P.x+62:a.x,y:H+90+(a.y||600)*.25,st:'fly',t:0,ph:R()*6,gc:rr(.4,1.4),gs:1,rot:Math.PI,hit:0}}).map(a=>(isWm(a)&&wmInit(a),a))}
 const flying=a=>a.st=='fly'||a.st=='burn'||a.st=='dive';
 function allyHit(a,d){a.hit=.08;if(a.inv)return;a.hp-=d*.5*DIF[dif].ad/DIF[dif].dm;if(a.hp<=0)allyDown(a)}
 function allyDown(a){a.st='fall';a.lost=1;a.vx=rr(-40,40);a.vy=rr(30,60);a.spin=rr(-1.2,1.2);boom(a.x,a.y,.8);tx.push({x:a.x,y:a.y-30,s:a.k=='val'?'Bomber verloren':'Maschine verloren',c:'#c45a4c',life:1.8});
@@ -19,7 +19,8 @@ function allyDown(a){a.st='fall';a.lost=1;a.vx=rr(-40,40);a.vy=rr(30,60);a.spin=
 function allyGun(a,dt){const G=a.d.gun;if(!G||(a.gc-=dt)>0)return;let t=null,m=G.rng*G.rng;for(const e of en){if(e.dead||e.d.g||e.y<0)continue;const dx=e.x-a.x,dy=e.y-a.y;if(G.fwd&&(dy>-20||Math.abs(dx)>60))continue;const q=dx*dx+dy*dy;if(q<m){m=q;t=e}}
  if(!t)return;a.gc=G.rate*rr(.8,1.3);const k=Math.sqrt(m)/G.v,ta=Math.atan2(t.y+(t.vy||0)*k-a.y,t.x+(t.vx||0)*k-a.x)+rr(-.09,.09);pb.push({x:a.x,y:a.y,vx:Math.cos(ta)*G.v,vy:Math.sin(ta)*G.v,d:1,k:0,al:1})}
 function upAl(dt){for(const a of al){a.t+=dt;a.hit-=dt;const ox0=a.x,oy0=a.y;
- if(a.st=='fly'||a.st=='burn'){let tx2=a.fx+Math.sin(lt*.4+a.ph)*12,ty2=a.fy+Math.sin(lt*.7+a.ph*1.3)*7;
+ if((a.st=='fly'||a.st=='burn')&&isWm(a)&&P)upWing(a,dt); // Rottenflieger mit eigener KI (08-wing.js)
+ else if(a.st=='fly'||a.st=='burn'){let tx2=a.fx+Math.sin(lt*.4+a.ph)*12,ty2=a.fy+Math.sin(lt*.7+a.ph*1.3)*7;
   if(a.wing&&P){const s=P.x>W-110?-1:1;tx2=P.x+62*s;ty2=Math.min(H-40,P.y+38)}
   if(home)ty2-=Math.min(260,home*60);const k=Math.min(1,dt*(a.wing?2.6:a.t<4?.8:1.1)),ox=a.x;a.x+=(tx2-a.x)*k;a.y+=(ty2-a.y)*k;
   a.rot=Math.PI+cl2((a.x-ox)/Math.max(dt,.001)*.004,-.35,.35);
@@ -35,7 +36,7 @@ function upAl(dt){for(const a of al){a.t+=dt;a.hit-=dt;const ox0=a.x,oy0=a.y;
  if(dt>0){a.mvx=(a.x-ox0)/dt;a.mvy=(a.y-oy0)/dt}}
 }
 function drawAl(){for(const a of al){if(a.st=='gone')continue;const s=S[a.d.s];if(!s)continue;const q=a.gs,hq=Math.max(0,(q-.3)/.7);
- rot(S[a.d.s+'s'],a.x+5+14*hq,a.y+8+22*hq,a.rot,.25*shK(a.x+5+14*hq,a.y+8+22*hq),q);rot(s,a.x,a.y,a.rot,1,q);rot(S[a.d.s+'s'],a.x,a.y,a.rot,.2,q); // etwas dunkler, damit die eigene Maschine heraussticht
+ drawWingMark(a);rot(S[a.d.s+'s'],a.x+5+14*hq,a.y+8+22*hq,a.rot,.25*shK(a.x+5+14*hq,a.y+8+22*hq),q);rot(s,a.x,a.y,a.rot,1,q);rot(S[a.d.s+'s'],a.x,a.y,a.rot,.2,q); // etwas dunkler, damit die eigene Maschine heraussticht
  if(a.hit>0){g.globalCompositeOperation='lighter';rot(s,a.x,a.y,a.rot,.5,q);g.globalCompositeOperation='source-over'}
  if(!a.inv&&a.st=='fly'&&a.hp<a.mhp){const w=a.d.r*1.2;g.fillStyle='rgba(0,0,0,.45)';g.fillRect(a.x-w/2,a.y+a.d.r+4,w,3);g.fillStyle=a.hp/a.mhp>.4?'#8a9a6a':'#b04a3a';g.fillRect(a.x-w/2,a.y+a.d.r+4,w*a.hp/a.mhp,3)}}}
 /* Ziel eines Jägers: ein Verbündeter (e.tg) oder der Spieler; Flak schießt auf das nächste Flugzeug */

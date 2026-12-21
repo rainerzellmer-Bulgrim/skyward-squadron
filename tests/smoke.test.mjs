@@ -220,7 +220,7 @@ test('Rotten: Gruppen fliegen mit Führer und Rottenflieger, Schwärme teilen si
 });
 
 test('Angriff mit Ankündigung: erst die Klammer, dann der Feuerstoß mit Vorhalt', () => {
-  const g = boot(); g.dif = 1; g.startMissionId('m3'); g.en.length = 0;
+  const g = boot(); g.dif = 1; g.startMissionId('m3'); g.en.length = 0; g.al.length = 0; g.P.mg = 0;
   g.spawn('f4f', g.P.x + 60); const e = g.en[g.en.length - 1]; e.tg = null; e.role = 'bind';
   let warnAt = -1, shotAt = -1;
   for (let k = 0; k < 60 * 6 && shotAt < 0; k++) { g.P.inv = 9; const n = g.eb.length; g.sim(1 / 60); if (e.st === 'warn' && warnAt < 0) warnAt = g.lt; if (g.eb.length > n && g.eb.some(b => b.fz == null)) shotAt = g.lt; }
@@ -261,4 +261,30 @@ test('Schiffe fahren Zickzack und bleiben auf dem Wasser', () => {
 
 test('Balance: Leicht ist ohne Unverwundbarkeit sicher zu schaffen', () => {
   for (const id of ['m1', 'm2', 'm3']) { const g = boot(); g.dif = 0; g.startMissionId(id); fly(g, 200, { inv: false }); assert.equal(g.st, 'debrief', id + ': ' + JSON.stringify(g.RES)); assert.ok(g.RES.hp > 0.3, id + ': Reserve ' + g.RES.hp.toFixed(2)); }
+});
+
+/* ===== Rottenflieger ===== */
+const koji = g => g.al.find(a => a.who === 'koji');
+test('Kōji deckt Ren: setzt sich hinter einen Angreifer, schießt ihn ab und wird in der Nachbesprechung gezählt', () => {
+  const g = boot(); g.dif = 1; g.startMissionId('m3'); g.en.length = 0; g.P.mg = 0; g.P.ca = 0; const k = koji(g);
+  let cov = 0;
+  for (let n = 0; n < 4 && !k.kills; n++) { g.spawn('f4f', 120 + n * 80); const e = g.en[g.en.length - 1]; e.role = 'bind'; e.tg = null;
+    for (let i = 0; i < 60 * 8 && !e.dead; i++) { g.P.inv = 9; g.P.tx = 240; g.P.ty = 650; g.sim(1 / 60); if (k.wst === 'cover' && k.wtk === e) cov = 1; } }
+  assert.ok(cov, 'deckt Ren'); assert.ok(k.kills > 0, 'Abschuss durch Kōji'); assert.ok(k.wmg < 1360 || k.wca < 120, 'Kōji verbraucht eigene Munition');
+  g.endMission(1); assert.equal(g.RES.wk, k.kills);
+});
+
+test('Kōji schützt die Bomber vor einem Angreifer und folgt keinem Sturzflug', () => {
+  const g = boot(); g.dif = 1; g.startMissionId('m1'); fly(g, 4, { aim: false }); g.en.length = 0; const k = koji(g);
+  const v = g.al.find(a => a.k === 'val' && a.st === 'fly'); g.spawn('f4f', v.x, { ta: g.al.indexOf(v) }); const e = g.en[g.en.length - 1];
+  let esc = 0; for (let i = 0; i < 60 * 3; i++) { g.P.inv = 9; g.sim(1 / 60); if (k.wst === 'escort' && k.wtk === e) esc = 1; }
+  assert.ok(esc, 'geht an die Bomber');
+  if (!e.dead) { e.st = 'evade'; e.mv = 'dive'; e.sT = 0; e.eT = 5; for (let i = 0; i < 30; i++) { g.P.inv = 9; g.sim(1 / 60); } assert.notEqual(k.wtk, e, 'lässt den Stürzenden ziehen'); }
+});
+
+test('Mission 3: nach dem Motortreffer fliegt Kōji vor Ren und bleibt dicht bei ihm', () => {
+  const g = boot(); g.dif = 0; g.startMissionId('m3'); fly(g, 64); const k = koji(g); assert.ok(g.P.slow);
+  let near = 0, n = 0; for (let i = 0; i < 60 * 20 && g.st === 'play'; i++) { fly(g, 1 / 60); if (k.st === 'fly') { n++; if (Math.hypot(k.x - g.P.x, k.y - g.P.y) < 330) near++; } }
+  assert.ok(near / n > 0.8, 'dicht bei Ren: ' + (near / n).toFixed(2));
+  g.en.length = 0; for (let i = 0; i < 60 * 3; i++) { g.P.inv = 9; g.sim(1 / 60); } assert.ok(k.y < g.P.y, 'fliegt vor Ren');
 });

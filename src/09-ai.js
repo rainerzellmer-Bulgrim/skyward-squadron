@@ -52,9 +52,9 @@ function initFtr(e,o){const d=e.d;joinGrp(e,o);e.role=roleOf(e,o);if(o.tg==='str
 const steer=(e,a,k=1,dt)=>{e.hd+=cl2(a,-e.d.tr*k*dt,e.d.tr*k*dt)};
 /* Druck durch den Verfolger: wächst, solange der Gegner vor Rens Nase liegt (von hinten stärker als von vorn) und wenn er getroffen wird */
 function pressure(e,dt){if(P.dead>0||e.st==='out'||e.st==='leave'){e.prs=0;return}const dy=P.y-e.y,dx=e.x-P.x;
- if(dy>15&&dy<330&&Math.abs(dx)<e.d.r+22+dy*.07&&Math.abs(e.gs-1)<.15){const six=-Math.sin(e.hd);e.prs+=dt*(six>.3?1.4:six<-.3?.45:1)}else e.prs=Math.max(0,e.prs-dt*.6)}
-/* Treffer durch Ren erhöhen den Druck: von hinten stark, seitlich mäßig; frontal hält der Angreifer durch */
-function aiHit(e){if(e.d.ai!=='ftr')return;const six=-Math.sin(e.hd);e.prs=(e.prs||0)+(six>.3?.25:six>-.3?.12:.02)}
+ if(dy>15&&dy<330&&Math.abs(dx)<e.d.r+22+dy*.07&&Math.abs(e.gs-1)<.15){const six=-Math.sin(e.hd);e.prs+=dt*(six>.3?1.4:six<-.3?.45:1)}else e.prs=Math.max(0,e.prs-dt*.6);wmPressure(e,dt)}
+/* Treffer durch Ren oder Kōji erhöhen den Druck: von hinten stark, seitlich mäßig; frontal hält der Angreifer durch */
+function aiHit(e,b){if(e.d.ai!=='ftr')return;const six=b?(Math.cos(e.hd)*b.vx+Math.sin(e.hd)*b.vy)/(Math.hypot(b.vx,b.vy)||1):-Math.sin(e.hd);e.prs=(e.prs||0)+(six>.3?.25:six>-.3?.12:.02)}
 /* Ausweichen: der Bedrängte bricht aus, der Rottenkamerad dreht ein und nimmt sich den Verfolger vor (Thach Weave) */
 function evade(e){const d=e.d,m=mate(e);e.np++;e.prs=0;e.cd=2.2;
  let k=d.ev[R()*d.ev.length|0];if(d.tac==='weave'&&m&&m.st!=='evade')k='break';
