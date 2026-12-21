@@ -857,14 +857,14 @@ const MODELS = {
 // Koordinaten: x in logischen Pixeln (0..480), d = Kartenweg in Pixeln (wächst nach oben, Richtung Levelende).
 // Höhe h: < -0.45 Tiefwasser (durchsichtig, darunter liegt das animierte Meer), -0.45..0 Flachwasser, ab 0 Land.
 const TPAL = {
-  reef: { sh: [52, 136, 134], sh2: [20, 88, 104], sand: [186, 172, 132], wet: [156, 142, 102], veg: [62, 106, 56], veg2: [36, 80, 44], rock: [108, 110, 104], tree: [24, 66, 36], palm: 1, surf: [214, 222, 222] },
-  coast: { sh: [60, 136, 132], sh2: [22, 90, 104], sand: [192, 168, 122], wet: [160, 140, 98], veg: [138, 128, 80], veg2: [94, 102, 58], rock: [126, 92, 68], tree: [66, 80, 42], surf: [212, 218, 214] },
-  land: { sh: [56, 84, 80], sh2: [28, 52, 56], sand: [138, 126, 96], wet: [98, 90, 70], veg: [88, 98, 58], veg2: [38, 56, 34], rock: [104, 100, 92], tree: [30, 50, 30], hedge: [46, 62, 38], surf: [150, 158, 150],
+  reef: { sh: [58, 128, 124], sh2: [22, 76, 92], lag: [96, 150, 138], coral: [92, 98, 76], sand: [182, 168, 130], wet: [140, 128, 96], veg: [74, 96, 58], veg2: [42, 70, 44], rock: [104, 104, 98], tree: [30, 62, 36], tree2: [52, 74, 40], palm: 1, surf: [206, 212, 210] },
+  coast: { sh: [62, 126, 122], sh2: [24, 78, 92], lag: [100, 148, 136], coral: [96, 98, 78], sand: [186, 164, 122], wet: [146, 128, 92], veg: [130, 122, 78], veg2: [88, 96, 56], rock: [120, 92, 70], tree: [60, 76, 42], tree2: [78, 84, 48], surf: [206, 210, 206] },
+  land: { sh: [56, 84, 80], sh2: [28, 52, 56], water: [56, 72, 72], sand: [138, 126, 96], wet: [98, 90, 70], veg: [88, 98, 58], veg2: [38, 56, 34], rock: [104, 100, 92], tree: [30, 50, 30], hedge: [46, 62, 38], surf: [150, 158, 150],
     fields: [[100, 108, 62], [118, 114, 70], [92, 100, 56], [132, 120, 80], [108, 92, 60], [84, 96, 54], [122, 122, 86], [96, 84, 56]] },
   // Dschungel (Bougainville): dichter Regenwald, schlammige Flüsse
-  jungle: { sh: [58, 80, 62], sh2: [34, 56, 44], sand: [112, 98, 70], wet: [84, 76, 56], veg: [52, 76, 40], veg2: [26, 50, 26], rock: [88, 86, 74], tree: [20, 46, 22], hedge: [30, 52, 28], surf: [140, 146, 128],
+  jungle: { sh: [58, 80, 62], sh2: [34, 56, 44], water: [84, 74, 50], sand: [70, 66, 44], wet: [74, 66, 46], veg: [52, 76, 40], veg2: [30, 52, 30], rock: [88, 86, 74], tree: [32, 58, 30], tree2: [54, 70, 36], canopy: 1, hedge: [30, 52, 28], surf: [140, 146, 128],
     fields: [[56, 80, 42], [48, 72, 38], [62, 84, 46], [44, 66, 34]] },
-  storm: { sh: [46, 100, 108], sh2: [20, 62, 76], sand: [140, 136, 120], wet: [108, 104, 92], veg: [64, 88, 58], veg2: [44, 64, 44], rock: [92, 96, 100], tree: [34, 56, 38], surf: [196, 206, 210] },
+  storm: { sh: [46, 100, 108], sh2: [20, 62, 76], lag: [70, 112, 114], coral: [78, 84, 76], sand: [140, 136, 120], wet: [108, 104, 92], veg: [64, 88, 58], veg2: [44, 64, 44], rock: [92, 96, 100], tree: [34, 56, 38], surf: [196, 206, 210] },
 };
 function coastX(L, d) { // Küstenlinie links (stückweise linear zwischen Stützpunkten)
   const c = L.coast; if (!c || !c.length) return -1e9;
@@ -914,14 +914,35 @@ function terrain(L, d1, w, hgt, k) {
     const gi = (j + 1) * (W + 2) + (i + 1), h = G[gi], x = i / k, d = d1 - j / k, o = (j * W + i) * 4;
     let r = 0, g = 0, b = 0, a = 0;
     const gx = (G[gi + 1] - G[gi - 1]) * k / 2, gy = (G[gi - (W + 2)] - G[gi + (W + 2)]) * k / 2; // Steigung (x nach rechts, d nach oben)
+    const fine = vnoise(x * 0.45, d * 0.45, 64) - 0.5; // feines Korn gegen glatte Flächen
     if (h < 0) {
-      if (h > -0.45) {
-        const t = (h + 0.45) / 0.45, n = vnoise(x * 0.08, d * 0.08, 5);
-        r = mix(P.sh2[0], P.sh[0], t); g = mix(P.sh2[1], P.sh[1], t); b = mix(P.sh2[2], P.sh[2], t); a = 0.12 + 0.72 * Math.pow(t, 1.4);
-        if (L.reef) { const c = vnoise(x * 0.11 + 7, d * 0.11, 6); if (c > 0.62 && t > 0.35) { const q = (c - 0.62) * 2.2; r = mix(r, 150, q * 0.4); g = mix(g, 110, q * 0.3); b = mix(b, 100, q * 0.35); } }
-        if (L.type === 'land') a = Math.max(a, 0.9);
-        r *= 0.92 + 0.12 * n; g *= 0.92 + 0.12 * n; b *= 0.92 + 0.12 * n;
-        if (h > -0.05) { const f = sstep(-0.05, -0.008, h) * (0.65 + 0.35 * vnoise(x * 0.3, d * 0.3, 8)); r = mix(r, P.surf[0], f); g = mix(g, P.surf[1], f); b = mix(b, P.surf[2], f); a = Math.max(a, f * 0.9); }
+      if (L.type === 'land') { // Flüsse und Seen: trübes Wasser, deckend; Strömungslinien parallel zu den Ufern, Sandbänke
+        const W0 = P.water || P.sh2, dep = clamp(-h / 0.55, 0, 1), fl = 0.5 + 0.5 * Math.sin(h * 70 + vnoise(x * 0.04, d * 0.04, 65) * 9);
+        const k2 = (1.08 - 0.34 * dep) * (0.95 + 0.06 * fl + 0.08 * fine);
+        r = W0[0] * k2; g = W0[1] * k2; b = W0[2] * k2; a = 1;
+        if (h > -0.14 && vnoise(x * 0.06 + 5, d * 0.06, 66) > 0.62) { const q = sstep(-0.14, -0.05, h); r = mix(r, P.wet[0], q); g = mix(g, P.wet[1], q); b = mix(b, P.wet[2], q); } // Sandbank
+        if (h > -0.04) { const q = sstep(-0.04, 0, h) * 0.55; r = mix(r, P.wet[0] * 0.8, q); g = mix(g, P.wet[1] * 0.8, q); b = mix(b, P.wet[2] * 0.8, q); } // schlammiger Uferrand
+        const sh0 = 0.94 + 0.12 * vnoise(x * 0.012, d * 0.012, 67); r *= sh0; g *= sh0; b *= sh0; // matter Himmelsschimmer
+      } else if (h > -0.45) { // Flachwasser über dem animierten Meer: Tiefenstufen, Grund, Korallen, Lagune, Riffkante, Brandung
+        const t = (h + 0.45) / 0.45, n = vnoise(x * 0.08, d * 0.08, 5), tt = Math.pow(t, 0.85);
+        r = mix(P.sh2[0], P.sh[0], tt); g = mix(P.sh2[1], P.sh[1], tt); b = mix(P.sh2[2], P.sh[2], tt);
+        const sb = sstep(0.62, 1, t) * 0.5; r = mix(r, P.sand[0] * 0.78, sb); g = mix(g, P.sand[1] * 0.84, sb); b = mix(b, P.sand[2] * 0.82, sb); // Sand schimmert durch
+        a = 0.1 + 0.78 * Math.pow(t, 1.35);
+        const reefy = L.type === 'reef' || L.reef || L.lagoon;
+        if (reefy) {
+          if (h > -0.27 && h < -0.03) { const q = sstep(-0.27, -0.2, h) * (1 - sstep(-0.06, -0.03, h)) * 0.55; r = mix(r, P.lag[0], q); g = mix(g, P.lag[1], q); b = mix(b, P.lag[2], q); a = Math.max(a, 0.5 + q * 0.4); } // Lagune
+          const c = vnoise(x * 0.11 + 7, d * 0.11, 6) * 0.7 + vnoise(x * 0.4, d * 0.4, 68) * 0.3; // Korallenköpfe auf dem Grund
+          if (c > 0.56 && t > 0.22 && t < 0.9) { const q = sstep(0.56, 0.68, c) * 0.55 * (1 - sstep(0.75, 0.9, t)); r = mix(r, P.coral[0], q); g = mix(g, P.coral[1], q); b = mix(b, P.coral[2], q); a = Math.max(a, 0.35 + q * 0.5); }
+          const rc = 1 - Math.abs(h + 0.3) / 0.03, br = vnoise(x * 0.06 + 2, d * 0.06, 69); // Riffkante mit gebrochener Brandung
+          if (rc > 0) { r = mix(r, P.coral[0] * 0.7, rc * 0.6); g = mix(g, P.coral[1] * 0.7, rc * 0.6); b = mix(b, P.coral[2] * 0.7, rc * 0.6); a = Math.max(a, 0.55 * rc + 0.3);
+            const fo = rc * sstep(0.42, 0.6, br) * (0.6 + 0.4 * vnoise(x * 0.5, d * 0.5, 70)); r = mix(r, P.surf[0], fo); g = mix(g, P.surf[1], fo); b = mix(b, P.surf[2], fo); a = Math.max(a, fo * 0.85); }
+        }
+        const rip = 0.5 + 0.5 * Math.sin(x * 0.55 + d * 0.22 + vnoise(x * 0.03, d * 0.03, 71) * 8); // Rippeln im Sand
+        const k2 = (0.93 + 0.1 * n + 0.05 * fine) * (1 + 0.06 * (rip - 0.5) * t); r *= k2; g *= k2; b *= k2;
+        const gl = sstep(0.6, 0.85, vnoise(x * 0.01 + d * 0.004, d * 0.016, 63)) * 0.1 * t; r = mix(r, 168, gl); g = mix(g, 182, gl); b = mix(b, 182, gl); // matter Lichtschimmer der Wolkendecke
+        const sw = 1 - Math.abs(h + 0.1 + 0.02 * vnoise(x * 0.05, d * 0.05, 72)) / 0.012; // zweite, schwache Spüllinie
+        if (sw > 0) { const f = sw * 0.35 * sstep(0.35, 0.6, vnoise(x * 0.09, d * 0.09, 73)); r = mix(r, P.surf[0], f); g = mix(g, P.surf[1], f); b = mix(b, P.surf[2], f); a = Math.max(a, f); }
+        if (h > -0.05) { const f = sstep(-0.05, -0.008, h) * (0.55 + 0.45 * vnoise(x * 0.3, d * 0.3, 8)); r = mix(r, P.surf[0], f); g = mix(g, P.surf[1], f); b = mix(b, P.surf[2], f); a = Math.max(a, f * 0.9); } // Brandung am Strand
       }
     } else {
       a = 1; const slope = Math.hypot(gx, gy), n = vnoise(x * 0.05, d * 0.05, 9), n2 = vnoise(x * 0.2, d * 0.2, 10);
@@ -935,28 +956,40 @@ function terrain(L, d1, w, hgt, k) {
           const fk = (0.92 + 0.08 * Math.sin((id > 0.5 ? lu : lv) * 1.7)) * (0.94 + 0.1 * vnoise(x * 0.04, d * 0.04, 29));
           c = [F[0] * fk, F[1] * fk, F[2] * fk]; if (Math.min(lu, fw - lu, lv, 44 - lv) < 1) { const hq = id > 0.3 ? 0.55 : 0.85; c = [mix(c[0], P.hedge[0], hq), mix(c[1], P.hedge[1], hq), mix(c[2], P.hedge[2], hq)]; }
         }
-      } else if (h < 0.035) c = P.wet; else if (h < 0.09) c = P.sand;
-      else { const v = sstep(0.35, 0.65, n); c = [mix(P.veg[0], P.veg2[0], v), mix(P.veg[1], P.veg2[1], v), mix(P.veg[2], P.veg2[2], v)]; }
+      } else if (h < 0.035) { const q = sstep(0, 0.035, h); c = [mix(P.wet[0] * 0.86, P.wet[0], q), mix(P.wet[1] * 0.86, P.wet[1], q), mix(P.wet[2] * 0.88, P.wet[2], q)]; } // nasser Sand, zum Wasser hin dunkler
+      else if (h < 0.1) { const sp = 1 + 0.08 * (hash3(Math.floor(x * 1.6), Math.floor(d * 1.6), 74) - 0.5); c = [P.sand[0] * sp, P.sand[1] * sp, P.sand[2] * sp];
+        if (Math.abs(h - 0.05 - 0.012 * vnoise(x * 0.07, d * 0.07, 75)) < 0.003 && vnoise(x * 0.12, d * 0.12, 76) > 0.62) c = [c[0] * 0.86, c[1] * 0.84, c[2] * 0.8]; // Spülsaum aus Treibgut, nur stellenweise
+        const bu = sstep(0.075, 0.1, h + 0.02 * (vnoise(x * 0.1, d * 0.1, 77) - 0.5)); if (bu > 0) c = [mix(c[0], P.veg2[0], bu * 0.7), mix(c[1], P.veg2[1], bu * 0.7), mix(c[2], P.veg2[2], bu * 0.7)]; } // Buschrand
+      else { const v = sstep(0.32, 0.68, n * 0.75 + n2 * 0.25); c = [mix(P.veg[0], P.veg2[0], v), mix(P.veg[1], P.veg2[1], v), mix(P.veg[2], P.veg2[2], v)]; }
       const rock = L.type === 'land' ? 0 : L.type === 'storm' ? sstep(0.01, 0.03, slope) + 0.9 * sstep(0.5, 0.7, vnoise(x * 0.035, d * 0.035, 18)) * sstep(0.2, 0.5, h)
-        : sstep(0.012, 0.03, slope) * (L.type === 'reef' ? 0.4 : 1) + (L.type === 'reef' ? 0.6 * sstep(0.85, 1, h) : sstep(0.62, 0.8, h)) * (0.6 + 0.6 * vnoise(x * 0.07, d * 0.07, 16));
+        : sstep(0.012, 0.03, slope) * (L.type === 'reef' ? 0.4 : 1) + (L.type === 'reef' ? 0.2 * sstep(0.9, 1, h) : 0.75 * sstep(0.85, 1.25, h)) * (0.5 + 0.7 * vnoise(x * 0.07, d * 0.07, 16)); // Gipfel nur stellenweise kahl
       if (h >= 0.09 && rock > 0) { const cr = 0.78 + 0.4 * vnoise(x * 0.16, d * 0.16, 17); c = [c[0], c[1], c[2]]; for (let q = 0; q < 3; q++) c[q] = mix(c[q], P.rock[q] * cr, Math.min(1, rock)); }
       r = c[0]; g = c[1]; b = c[2];
       const s = 26, nx = -gx * s, ny = -gy * s, nl = Math.hypot(nx, ny, 1), sh = 0.62 + 0.55 * Math.max(0, (nx * LX + ny * LY + LZ) / nl);
-      const gr = 0.9 + 0.16 * n2; r *= sh * gr; g *= sh * gr; b *= sh * gr;
-      // Bäume (auf Wiese, nicht am Strand oder Fels)
-      if (h > (L.type === 'land' ? 0.08 : 0.12) && rock < 0.5) {
-        const cs = 8, ci = Math.floor(x / cs), cj = Math.floor(d / cs); let tr = 0, shd = 0, tc = null;
+      const gr = 0.9 + 0.16 * n2 + 0.06 * fine; r *= sh * gr; g *= sh * gr; b *= sh * gr;
+      // Bäume: Kronen als Kuppeln, die höchste Krone gewinnt; Dschungel dicht mit großen, überlappenden Kronen und einzelnen Überständern
+      if (h > (P.canopy ? 0.01 : L.type === 'land' ? 0.08 : 0.12) && rock < 0.5) {
+        const jg = !!P.canopy, cs = jg ? 9 : 8, ci = Math.floor(x / cs), cj = Math.floor(d / cs); let best = -1, tc = null, shd = 0;
         for (let v = -1; v <= 1; v++) for (let u = -1; u <= 1; u++) {
-          const qi = ci + u, qj = cj + v, dn = L.type === 'land' ? 0.9 * sstep(0.6, 0.68, vnoise(qi * cs * 0.006 + 3, qj * cs * 0.006, 23) + (L.forest || 0)) + 0.025 : 0.62 * sstep(0.3, 0.6, vnoise(qi * cs * 0.012, qj * cs * 0.012, 12)) + 0.02; if (hash3(qi, qj, 11) > dn) continue;
-          const tx = (qi + 0.2 + 0.6 * hash3(qi, qj, 13)) * cs, td = (qj + 0.2 + 0.6 * hash3(qi, qj, 14)) * cs, rad = 2.6 + 2 * hash3(qi, qj, 15);
-          const ck = qi * 7919 + qj; let ok = TOK.get(ck); if (ok === undefined) { ok = terrainH(L, tx, td) >= 0.14; TOK.set(ck, ok); } if (!ok) continue;
+          const qi = ci + u, qj = cj + v, ck = qi * 7919 + qj; let T = TOK.get(ck);
+          if (T === undefined) { // Baum dieser Zelle einmal je Streifen auswürfeln (Dichte, Lage, Größe, steht er an Land?)
+            const dn = L.type === 'land' ? 0.9 * sstep(0.6, 0.68, vnoise(qi * cs * 0.006 + 3, qj * cs * 0.006, 23) + (L.forest || 0)) + 0.025 : 0.62 * sstep(0.3, 0.6, vnoise(qi * cs * 0.012, qj * cs * 0.012, 12)) + 0.02;
+            T = 0; if (hash3(qi, qj, 11) <= dn) { const hs = hash3(qi, qj, 15), em = jg && hs > 0.93, tx = (qi + 0.2 + 0.6 * hash3(qi, qj, 13)) * cs, td = (qj + 0.2 + 0.6 * hash3(qi, qj, 14)) * cs;
+              if (terrainH(L, tx, td) >= (jg ? 0.07 : 0.14)) T = { hs, em, tx, td, rad: (jg ? 3.8 + 3 * hs : 2.6 + 2 * hs) * (em ? 1.5 : 1) }; }
+            TOK.set(ck, T); }
+          if (!T) continue; const { hs, em, tx, td, rad } = T;
           const dx = x - tx, dd = d - td, q = Math.hypot(dx, dd) / rad;
-          const ang = Math.atan2(dd, dx), shape = P.palm ? 0.55 + 0.45 * Math.abs(Math.cos(ang * 2.5)) : 1;
-          if (q < shape && (!tc || q < tc.q)) tc = { q, dx: dx / rad, dd: dd / rad };
-          if (Math.hypot(dx - 2.2, dd + 3) / rad < 1) shd = 1;
+          if (Math.hypot(dx - 2.2 * (em ? 1.8 : 1), dd + 3 * (em ? 1.8 : 1)) / rad < 0.95) shd = 1;
+          if (q >= 1) continue; // außerhalb jeder möglichen Kronenform: Form gar nicht erst berechnen
+          const ang = Math.atan2(dd, dx), shape = P.palm ? 0.55 + 0.45 * Math.abs(Math.cos(ang * 2.5 + hs * 3)) : 0.86 + 0.14 * vnoise(ang * 1.6 + hs * 9, hs * 5, 78);
+          if (q < shape) { const ht = Math.sqrt(1 - Math.min(1, (q / shape) ** 2)) * rad + (em ? 6 : hs * 2); if (ht > best) { best = ht; tc = { q: q / shape, dx: dx / rad, dd: dd / rad, hs, em }; } }
         }
-        if (tc) { const l = 0.62 + 0.55 * Math.max(0, -tc.dx * 0.6 + tc.dd * 0.5 + 0.55 * Math.sqrt(Math.max(0, 1 - tc.q * tc.q))); r = P.tree[0] * l; g = P.tree[1] * l; b = P.tree[2] * l; }
-        else if (shd) { r *= 0.62; g *= 0.62; b *= 0.66; }
+        if (tc) { const lump = vnoise(x * 0.75 + tc.hs * 50, d * 0.75, 81), dome = Math.max(0, -tc.dx * 0.5 + tc.dd * 0.42 + 0.45 * Math.sqrt(Math.max(0, 1 - tc.q * tc.q))); // Krone aus Laubballen statt glatter Kugel
+          const l = (0.6 + 0.42 * dome) * (0.8 + 0.34 * lump), tv = 0.88 + 0.24 * tc.hs, edge = 1 - 0.38 * sstep(0.68, 1, tc.q);
+          const T0 = P.tree, T1 = P.tree2 || P.tree, m2 = hash3(Math.floor(tc.hs * 977), 3, 79); r = mix(T0[0], T1[0], m2) * l * tv * edge; g = mix(T0[1], T1[1], m2) * l * tv * edge; b = mix(T0[2], T1[2], m2) * l * tv * edge;
+          const lf = 1 + 0.12 * (vnoise(x * 0.9, d * 0.9, 80) - 0.5); r *= lf; g *= lf; b *= lf; } // Laubstruktur
+        else if (shd) { r *= 0.58; g *= 0.6; b *= 0.64; }
+        else if (jg) { r *= 0.62; g *= 0.64; b *= 0.66; } // Boden unter dem Kronendach liegt im Schatten
       }
     }
     // Bauwerke: Straßen, Häuser, Stege, Mauern, Leuchtturm

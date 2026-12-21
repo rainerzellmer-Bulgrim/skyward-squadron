@@ -39,9 +39,20 @@ const cshadow=(w,h)=>spr(w,h,x=>{for(let i=0;i<18;i++){const a=R()*TAU,k=Math.sq
 
 S.fm=spr(64,64,x=>{const q=x.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'rgba(255,255,255,1)');q.addColorStop(.45,'rgba(255,255,255,.55)');q.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=q;x.fillRect(0,0,64,64)}); // Schaum für Kielwasser
 S.cs=[0,1,2,3].map(()=>cshadow(380,250));
-S.sea=spr(W,512,x=>{x.fillStyle=lg(x,0,0,W,0,0,'#0c3d55',.5,'#114b65',1,'#0c3d55');x.fillRect(0,0,W,512);
- for(let i=0;i<40;i++){const px=R()*W,py=R()*512,r=rr(40,110);for(const o of[-512,0,512]){x.save();x.translate(0,o);const q=x.createRadialGradient(px,py,0,px,py,r);q.addColorStop(0,'rgba(3,24,36,.32)');q.addColorStop(1,'rgba(3,24,36,0)');x.fillStyle=q;x.fillRect(px-r,py-r,2*r,2*r);x.restore()}}});
-S.foam=spr(W,512,x=>{x.lineCap='round';for(let i=0;i<110;i++){const px=R()*W,py=R()*512,l=rr(14,40);x.strokeStyle=`rgba(215,228,232,${rr(.05,.2)})`;x.lineWidth=rr(1,2.2);for(const o of[-512,0,512]){x.beginPath();x.moveTo(px,py+o);x.quadraticCurveTo(px+l/2,py+o-5,px+l,py+o);x.stroke()}}});
+/* Offenes Meer unter der Wolkendecke (kachelt senkrecht alle 512 px): gedämpftes Blaugrün, Tiefenflecken, lange Dünung, matte Lichtschimmer */
+const wrap3=(x,f)=>{for(const o of[-512,0,512]){x.save();x.translate(0,o);f();x.restore()}};
+S.sea=spr(W,512,x=>{x.fillStyle=lg(x,0,0,W,0,0,'#0d3443',.5,'#113b4a',1,'#0d3443');x.fillRect(0,0,W,512);
+ for(let i=0;i<40;i++){const px=R()*W,py=R()*512,r=rr(40,120);wrap3(x,()=>{const q=x.createRadialGradient(px,py,0,px,py,r);q.addColorStop(0,'rgba(3,20,30,.34)');q.addColorStop(1,'rgba(3,20,30,0)');x.fillStyle=q;x.fillRect(px-r,py-r,2*r,2*r)})}
+ for(let i=0;i<14;i++){const px=R()*W,py=R()*512,rx=rr(90,200),ry=rr(18,40);wrap3(x,()=>{x.save();x.translate(px,py);x.scale(1,ry/rx);const q=x.createRadialGradient(0,0,0,0,0,rx);q.addColorStop(0,'rgba(140,168,174,.07)');q.addColorStop(1,'rgba(140,168,174,0)');x.fillStyle=q;x.fillRect(-rx,-rx,2*rx,2*rx);x.restore()})} // Lichtschimmer
+ x.lineCap='round';for(let i=0;i<420;i++){const px=rr(-30,W),py=R()*512,l=rr(16,58),an=rr(-.3,.3)+(R()<.25?rr(-.5,.5):0),lit=R()<.5,bend=rr(3,8)*(R()<.5?-1:1); // Dünung und Wellengang: kurze, gebogene Kämme in wechselnder Richtung
+  x.strokeStyle=lit?`rgba(96,136,146,${rr(.05,.11)})`:`rgba(2,14,22,${rr(.07,.15)})`;x.lineWidth=rr(1.2,3.2);
+  wrap3(x,()=>{x.save();x.translate(px,py);x.rotate(an);x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(l/2,bend,l,0);x.stroke();x.restore()})}
+ for(let i=0;i<700;i++){const px=R()*W,py=R()*512;x.fillStyle=R()<.5?'rgba(120,156,164,.06)':'rgba(0,10,16,.09)';x.beginPath();x.ellipse(px,py,rr(1.5,4),rr(.6,1.2),rr(-.4,.4),0,TAU);x.fill()}});
+/* Schaumkronen: kleine, unregelmäßige Flecken mit Schleppe, dazu feine Windstreifen */
+S.foam=spr(W,512,x=>{for(let i=0;i<75;i++){const px=R()*W,py=R()*512,n=2+R()*3|0,al=rr(.1,.26);wrap3(x,()=>{
+  for(let k=0;k<n;k++){x.fillStyle=`rgba(208,218,218,${al*rr(.6,1)})`;x.beginPath();x.ellipse(px+rr(-4,4),py+rr(-1.5,1.5),rr(1.5,4),rr(.7,1.5),0,0,TAU);x.fill()}
+  x.strokeStyle=`rgba(200,212,214,${al*.35})`;x.lineWidth=1;x.beginPath();x.moveTo(px-2,py+1);x.lineTo(px-rr(10,22),py+rr(2,6));x.stroke()})}
+ for(let i=0;i<30;i++){const px=R()*W,py=R()*512,l=rr(40,110);x.strokeStyle='rgba(190,206,210,.035)';x.lineWidth=1;wrap3(x,()=>{x.beginPath();x.moveTo(px,py);x.lineTo(px+l,py+l*.08);x.stroke()})}});
 S.fb=glow(64,0,'#fff3d8',.2,'#ffc463',.55,'rgba(225,95,25,.7)',1,'rgba(90,20,0,0)');
 S.sm=glow(64,0,'rgba(38,36,34,.78)',.6,'rgba(52,50,48,.4)',1,'rgba(52,50,48,0)');
 S.flk=glow(64,0,'rgba(12,10,9,.95)',.42,'rgba(22,19,17,.82)',.75,'rgba(58,54,49,.35)',1,'rgba(70,66,60,0)'); // Sprengwolke der Flak: dunkel, matt
