@@ -93,8 +93,10 @@ test('Wege durch Akt I: Siege, Niederlagen und Abschuss führen zu verschiedenen
   assert.equal(a.f.m3, 'win'); assert.ok(!a.f.kojiheim, 'Sieg: Kōji bleibt'); assert.ok(a.f.kojiliest && a.f.briefwahr && a.f.kojiversprechen);
   assert.equal(b.f.m1, 'lose'); assert.ok(b.f.kojiheim, 'Niederlage in Mission 3: Kōji wird nach Japan gebracht'); assert.ok(b.f.kojiluege); assert.ok(b.f.ruf < 0);
   assert.equal(c.f.m3, 'down'); assert.ok(c.f.renverwundet); assert.ok(c.f.code, 'mittlere Antwort: Code gebrochen');
-  assert.equal(a.log.filter(e => e.m).length, 4); assert.ok(a.log.some(e => e.c));
+  assert.equal(a.log.filter(e => e.m).length, 5); assert.ok(a.log.some(e => e.c));
   assert.ok(a.log.some(e => e.m === 'm4'), 'mit Kōji: Mission 4'); assert.ok(b.log.some(e => e.m === 'm4b') && !b.log.some(e => e.m === 'm4'), 'ohne Kōji: Variante 4b');
+  assert.ok(b.log.some(e => e.m === 'm5b') && a.log.some(e => e.m === 'm5'), 'Truk mit und ohne Kōji');
+  for (const x of [a, b, c]) assert.ok(x.f.hiranolebt || x.f.hiranotot, 'Hiranos Schicksal steht fest');
   const g = out[0]; g.mTap(240, 400); assert.equal(g.st, 'log'); g.render();
 });
 
@@ -236,11 +238,45 @@ test('Mission 4: Schiffe im Hafen auf dem Wasser, Flak an Land, Mitchells greife
 });
 test('Mission 4: der Tanker ist ein verborgenes Nebenziel; sinkt er, ist es verfehlt und landet in der Geschichte', () => {
   const g = boot(); g.dif = 1; g.startMissionId('m4'); let tk = null;
-  for (let k = 0; k < 60 * 60 && g.st === 'play' && !(tk && g.lt > 42); k++) { g.P.inv = 999; g.sim(1 / 60); tk = tk || g.al.find(a => a.pid === 'n1'); }
+  for (let k = 0; k < 60 * 60 && g.st === 'play' && !(tk && g.lt > 20); k++) { g.P.inv = 999; g.sim(1 / 60); tk = tk || g.al.find(a => a.pid === 'n1'); }
   assert.ok(tk && tk.k === 'tanker' && tk.st === 'ship', 'Tanker im Hafen');
   g.shipHit(tk, 9999); assert.ok(tk.lost);
   g.endMission(1); assert.equal(g.st, 'debrief'); const o = g.RES.obs.find(o => o.id === 'n1'); assert.ok(o && o.st === 'fail', JSON.stringify(g.RES.obs));
   assert.equal(g.RES.sof, 8); assert.ok(g.RES.ships <= 7, 'der Tanker zählt als verlorenes Schiff');
+});
+
+test('Mission 5: Start zwischen den Trichtern, erst langsam, dann über der Lagune schneller; beim Rollen schweigen die Kanonen', () => {
+  const g = boot(); g.dif = 1; g.startMissionId('m5');
+  assert.ok(g.P.to > 0, 'Ren steht beim Start auf der Piste'); assert.ok(g.V < 20, 'langsames Bild am Flugfeld: ' + g.V);
+  for (let k = 0; k < 60 * 2; k++) { g.P.inv = 999; g.P.cf = 1; g.bg(1 / 60); g.sim(1 / 60); }
+  assert.equal(g.pb.length, 0, 'beim Startlauf wird nicht geschossen');
+  for (let k = 0; k < 60 * 3; k++) { g.P.inv = 999; g.P.cf = 1; g.bg(1 / 60); g.sim(1 / 60); }
+  assert.ok(g.P.to <= 0 && g.pb.length > 0, 'nach dem Abheben feuern die Kanonen');
+  for (let k = 0; k < 60 * 60 && g.st === 'play'; k++) { g.P.inv = 999; g.bg(1 / 60); g.sim(1 / 60); }
+  assert.ok(g.V > 45, 'über der Lagune zieht das Bild an: ' + g.V);
+});
+test('Mission 5: Hellcats greifen den Splitterschutzwall an; fällt er, ist Hiranos Nebenziel verfehlt; Schiffe auf dem Wasser', () => {
+  const g = boot(); g.dif = 1; g.startMissionId('m5'); const L = g.LEVELS[g.lvl].terrain, H3 = (x, d) => g.Plane3D.terrainH(L, x, d);
+  let wall = null, atk = 0, muni = null;
+  for (let k = 0; k < 60 * 90 && g.st === 'play'; k++) {
+    g.P.inv = 999; g.P.tx = 240; g.P.ty = 760; g.P.cf = 0; g.bg(1 / 60); g.sim(1 / 60);
+    wall = wall || g.al.find(a => a.pid === 'n1'); muni = muni || g.al.find(a => a.tag === 'muni');
+    for (const e of g.en) if (e.d.ai === 'strafer' && e.tg === wall && wall) atk++;
+    for (const a of g.al) if (a.own && a.st === 'ship' && a.y > -40 && a.y < 840) {
+      const d = 800 + g.TER.D - a.y;
+      if (a.d.ship) assert.ok(H3(a.x, d) < -0.05, `${a.k} bei x ${a.x | 0} liegt im Wasser`); else assert.ok(H3(a.x, d) > 0.04, `${a.k} bei x ${a.x | 0} steht an Land`);
+    }
+  }
+  assert.ok(wall && wall.d.draw === 'revet', 'der Splitterschutzwall steht am Flugfeld'); assert.ok(atk > 0, 'Hellcats im Tiefangriff auf den Wall');
+  assert.ok(wall.lost, 'ohne Ren hält der Wall auf Normal nicht');
+  assert.ok(muni && muni.lost, 'das Munitionsschiff fliegt in die Luft');
+  g.endMission(1); const o = g.RES.obs.find(o => o.id === 'n1'); assert.ok(o && o.st === 'fail', JSON.stringify(g.RES.obs));
+});
+test('Mission 5: gerodete Flugfeldinsel ohne Bäume; Avenger und Helldiver bauen', () => {
+  const g = boot(), L = g.LEVELS.find(l => l.id === 'm5').terrain;
+  assert.ok(L.islands[0].clear && g.Plane3D.terrainH(L, 300, 600) > 0.05, 'Eten ist Land und gerodet');
+  for (const id of ['tbf', 'sb2c', 'tbf@2', 'sb2c@2']) assert.ok(g.Plane3D.build(id).radius > 4, id);
+  assert.ok(g.LEVELS.find(l => l.id === 'm5b').alt, '5b ist die Variante ohne Kōji');
 });
 
 /* ===== Gegner-KI ===== */

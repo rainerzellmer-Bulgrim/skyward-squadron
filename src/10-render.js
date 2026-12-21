@@ -49,7 +49,7 @@ function render(){g.setTransform(DPR,0,0,DPR,0,0);g.imageSmoothingQuality='high'
    rot(S[o.d.s+'s'],x+5+14*hq,y+8+22*hq,a,.25*shK(x+5+14*hq,y+8+22*hq),q,rl);rot(s,x,y,a,1,q,rl);if(o.hit>0){g.globalCompositeOperation='lighter';rot(s,x,y,a,.6,q,rl);g.globalCompositeOperation='source-over'}};
   for(const e of en)if(e.d.boss&&e.d.air)drawBoss(e);
   drawWrecks();drawAl();for(const e of en)if(!e.d.g)fl(e,e.x,e.y,e.rot);
-  if(P.dead<=0&&!(P.inv>0&&P.inv<.2&&(P.inv*30|0)%2)){const f3=F3[P.pl.s];if(f3&&f3.size)drawPlayer3(f3,P.tilt*40,P.x,P.y,lt);else if(S[P.pl.s]){const s=S[P.pl.s],sx=1-.14*Math.abs(P.tilt);g.save();g.translate(P.x+16,P.y+26);g.globalAlpha=.25;g.scale(sx,1);g.drawImage(S[P.pl.s+'s'],-38,-38);g.restore();g.save();g.translate(P.x,P.y);g.scale(sx,1);g.drawImage(s,-38,-38);g.restore()}}
+  if(P.dead<=0&&!(P.inv>0&&P.inv<.2&&(P.inv*30|0)%2)){const f3=F3[P.pl.s],tq0=P.to>0?1-P.to/P.to0:1,tq=.6+.4*tq0*tq0*(3-2*tq0);g.save();if(tq<1){g.translate(P.x,P.y);g.scale(tq,tq);g.translate(-P.x,-P.y)} /* beim Start klein: noch am Boden */if(f3&&f3.size)drawPlayer3(f3,P.tilt*40,P.x,P.y,lt);else if(S[P.pl.s]){const s=S[P.pl.s],sx=1-.14*Math.abs(P.tilt);g.save();g.translate(P.x+16,P.y+26);g.globalAlpha=.25;g.scale(sx,1);g.drawImage(S[P.pl.s+'s'],-38,-38);g.restore();g.save();g.translate(P.x,P.y);g.scale(sx,1);g.drawImage(s,-38,-38);g.restore()}g.restore()}
   g.globalCompositeOperation='lighter';
   for(const b of pb){const s=b.k?S.b1:S.b0,a=Math.atan2(b.vy,b.vx)+Math.PI/2;rot(s,b.x,b.y,a,b.al?.6:1,b.k?.62:.5)}
   for(const b of eb){const s=S.eb[b.k?1:0],f=b.fz!=null?.62:1,w=s.width/2*f,h=s.height/2*f;g.save();g.translate(b.x,b.y);g.rotate(Math.atan2(b.vy,b.vx)+Math.PI/2);g.drawImage(s,-w/2,-h*.16,w,h);g.restore()}
@@ -61,6 +61,7 @@ function render(){g.setTransform(DPR,0,0,DPR,0,0);g.imageSmoothingQuality='high'
   g.globalAlpha=1;drawWarn()}
  {const v=S.vig;g.drawImage(v[0],0,0,W,120);g.drawImage(v[1],0,H-140,W,140);g.drawImage(v[2],0,0,60,H);g.drawImage(v[3],W-60,0,60,H)}
  if(LV.ash&&fly)ashFall();
+ if(LV.dawn&&fly){const q=.44*(1-Math.min(1,lt/75));if(q>.005){g.fillStyle=`rgba(14,18,36,${q.toFixed(3)})`;g.fillRect(0,0,W,H)}} // Angriff vor Sonnenaufgang: es wird langsam hell
  if(LV.rain){g.strokeStyle='rgba(190,205,220,.3)';g.lineWidth=1.5;g.beginPath();for(let i=0;i<80;i++){const x=(i*67)%W,y=((i*131+foamY*7)%(H+60))-30;g.moveTo(x,y);g.lineTo(x-6,y+24)}g.stroke()}
  if(flash>0){g.fillStyle=`rgba(255,255,255,${flash*.8})`;g.fillRect(0,0,W,H)}
  g.restore();hud()}

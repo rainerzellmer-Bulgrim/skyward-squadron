@@ -4,7 +4,7 @@
    [bild optionen]          neues Panel. Figur (ren, koji, otaka, hirano, akane, shimura) mit Bild (nah, augen, halb, profil, rücken, cockpit),
                             Ausdruck (ruhig, ernst, zorn, trauer, schreck, lacht, lächelt, müde, kalt, weint), Seite (links, rechts),
                             Extras (schatten, haube, brille, fokus, linien, regen, silh) und Hintergrund (siehe BG in 06-manga.js).
-                            Flugzeuge: zero, val, betty, f4u, f4f, p38, b25 mit Haltung (steigt, kurve, oben, front, nah) und formation, brennt, abend, nacht.
+                            Flugzeuge: zero, val, betty, f4u, f4f, p38, b25, f6f, tbf, sb2c mit Haltung (steigt, kurve, oben, front, nah) und formation, brennt, abend, nacht.
                             Brief: [brief #farbe] (Farbe des gemalten Himmels), Text mit > wird dann als Handschrift gesetzt.
    > Text                   Erzählkasten          ! LAUT / !! LAUT    Lautmalerei (rot mit !!)
    name: Text               Sprechblase           name (funk|denkt|ruft): Text
@@ -441,6 +441,100 @@ ren: Versprochen. Aber Sie müssen mir die Adresse aufschreiben. Und deutlich.
 [hirano nah lacht nacht]
 hirano: Recht hast du. Wer soll euch sonst die Motoren putzen.
 :ende
+@scene m5_vor
+`,
+m5_vor:`
+= 3
+[flugfeld nacht]
+> Februar 1944. Die Gruppe liegt jetzt auf Truk, auf der Insel Eten. Ein einziges Flugfeld, ringsum die Lagune.
+[hirano halb müde nacht]
+hirano: Dein Motor klopft wie ein Herz mit Fieber. Bis morgen früh hab ich ihn.
+[ren nah ruhig nacht]
+ren: Schlafen Sie eigentlich noch, Oyaji?
+= 2
+{if hiranoversprechen} [hirano nah lächelt nacht]
+{if hiranoversprechen} hirano: Die Adresse steht hinten im Heft. Deutlich, wie bestellt.
+{if !hiranoversprechen} [hirano nah ruhig nacht]
+{if !hiranoversprechen} hirano: Wenn ich schlafe, wer hört dann, was die Motoren sagen?
+{if kojiheim} [ren profil ernst nacht]
+{if kojiheim} ren (denkt): Seit Kōji fort ist, schläft hier keiner mehr richtig.
+{if !kojiheim} [koji halb müde nacht]
+{if !kojiheim} koji: Weckt mich, wenn der Krieg vorbei ist. Oder wenn es Frühstück gibt.
+= 1
+[dämmerung]
+> 17. Februar 1944, kurz vor Sonnenaufgang. Ein Verband aus Osten, hundert Kilometer entfernt. Der Alarm kommt zu spät.
+= 2-1
+[flugfeld linien]
+! ドン
+> Die ersten Hellcats sind schon über der Piste. Die Maschinen in den Reihen brennen, bevor ein Pilot sie erreicht.
+[hirano halb schreck]
+hirano (ruft): Er läuft, Junge! Rein mit dir und weg!
+[ren cockpit haube ernst]
+ren (denkt): Zwischen den Trichtern ist gerade genug Platz.
+= 1
+[f6f front linien]
+!! ゴォォォ
+{if kojiheim} @mission m5b
+@mission m5
+`,
+m5_nach:`
+{if m5=down} = 2
+{if m5=down} [meer]
+{if m5=down} > Rens Zero schlägt in der Lagune auf. Zwischen brennendem Öl schwimmt er an den Strand von Eten.
+{if m5=down} [ren nah müde schatten]
+{if m5=down} {set renverwundet}
+{if m5_n1} -> lebt
+= 2
+[wall]
+> Als Ren zwischen den Trichtern aufsetzt, ist der Splitterschutzwall eingestürzt.
+[ren nah trauer]
+> Hirano liegt daneben, den Schraubenschlüssel noch in der Hand.
+= 3
+[ren augen trauer schatten]
+ren (denkt): Er hat die ganze Nacht an dem Motor gesessen. Damit ich wegkomme.
+{if !kojiheim} [koji halb trauer]
+{if !kojiheim} koji: Ren. Komm. Hier kannst du nichts mehr tun.
+[brief #5a4a3a]
+> In der Werkzeugkiste liegt sein Notizbuch, ölverschmiert. Auf der letzten Seite steht eine Adresse in Yokohama.
+{set hiranotot}
+-> heim
+:lebt
+= 3
+[wall]
+> Der Splitterschutzwall hat gehalten. Hirano liegt dahinter im Sand, einen Splitter im Bein, und flucht.
+[hirano halb lacht]
+hirano: Fünf Hellcats! Und keiner hat meine Zero gekriegt.
+[ren nah lächelt]
+ren: Sie bluten, Oyaji.
+= 1
+[hirano nah lächelt]
+hirano: Dann flickt mich eben einer. Ausnahmsweise.
+{set hiranolebt, herz+1}
+:heim
+= 2
+[büro]
+> Am Abend kommt der Befehl aus Yokosuka.
+[otaka nah ernst]
+{if m5=win} otaka: Truk ist verloren. Aber ihr habt die Lagune nicht kampflos hergegeben. Die Gruppe geht nach Japan.
+{if m5!=win} otaka: Truk ist verloren. Die Gruppe geht nach Japan, was von ihr übrig ist.
+{if m5=win} {ruf+1}
+= 3 dunkel
+[meer nacht]
+> Ende Februar 1944. Ein abgedunkelter Transporter auf dem Weg nach Yokosuka. Seit Tagen meldet der Funk U-Boote.
+{if hiranotot} [ren halb trauer nacht]
+{if hiranotot} > Ren liest die Adresse in Hiranos Heft, bis er sie auswendig kann.
+{if hiranolebt} [hirano halb müde nacht]
+{if hiranolebt} hirano: Yokohama. Drei Jahre. Sie wird schimpfen, weil ich so dünn geworden bin.
+{if !kojiheim} [koji halb ruhig nacht links]
+{if !kojiheim} koji: Auf dich wartet jemand, Ren. Auf mich nur meine Mutter.
+{if kojiheim} [ren profil ernst nacht]
+{if kojiheim} ren (denkt): Kōji ist seit Monaten in Tokio. Er hat nie zurückgeschrieben.
+= 1 dunkel
+[torpedo]
+> Um zwei Uhr nachts sieht der Ausguck eine helle Spur im Wasser. Sie kommt genau auf das Schiff zu.
+= 1 dunkel
+[schwarz]
+!! ドォン
 @ende akt1
 `,
 };

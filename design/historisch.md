@@ -21,7 +21,9 @@ Im Spiel: Die MGs feuern selbst, sobald ein Ziel vor der Nase liegt (Feuerdiszip
 | F4U-1 Corsair | Gegner | Blaugrau über Hellgrau, Stern ohne Balken |
 | P-38G Lightning | Gegner | Olivgrün über Neutralgrau, Hoheitszeichen nach Datum |
 | B-25D Mitchell (Strafer) | Gegner (Rabaul) | Olivgrün über Neutralgrau; Bugnase mit vier 12,7 mm, je zwei 12,7 mm in Seitenpaketen, Rückenturm hinter dem Flügel |
-| F6F-3 Hellcat | Gegner (Truk) | Dreifarbenanstrich der Navy, oben dunkles Seeblau |
+| F6F-3 Hellcat | Gegner (Truk) | Dreifarbenanstrich der Navy, oben dunkles Seeblau; sechs 12,7 mm |
+| TBF-1C Avenger | Gegner (Truk) | Dreifarbenanstrich, oben Seeblau; Rückenturm mit einem 12,7 mm, Torpedo oder Bomben im Rumpfschacht |
+| SB2C-1 Helldiver | Gegner (Truk) | Dreifarbenanstrich, oben Seeblau; zwei 20 mm in den Flügeln, Zwillings-MG des Bordschützen |
 
 Das US-Hoheitszeichen auf der linken Flügeloberseite richtet sich nach dem Missionsdatum (`eraOf` in `02-data.js`, Fassungen `id@0..2` in `01-plane3d.js`):
 
@@ -40,6 +42,10 @@ Das US-Hoheitszeichen auf der linken Flügeloberseite richtet sich nach dem Miss
 | F4U-1 Corsair | `bz`: hohe Anflüge, durchziehen, abtauchen, mit Tempo wieder steigen; vor einem Verfolger Sturzflug | Die Corsair war schneller als die Zero und stürzte besser; Kurvenkampf mit der Zero war verboten |
 | P-38G Lightning | `bz`: wie die Corsair, noch schneller, kaum wendig | Hohe Anflüge aus der Überhöhung, keine Kurvenkämpfe unter 300 Meilen pro Stunde |
 | B-25D Mitchell | `strafer` (`src/09-harbor.js`): kommt in Masthöhe in lockerer Kette, höchstens zwei je Schiff; beschießt das Schiff mit den Bugwaffen, wirft eine Bombe, die über das Wasser springt, und zieht über die Masten. Der Rückenturm schießt nach hinten und zur Seite, nicht auf sehr nahe Ziele | Skip Bombing und Tiefangriff der 5. US-Luftflotte (Kenney, Gunn): umgebaute B-25 mit acht starren 12,7 mm im Bug, Angriffe in Masthöhe auf Schiffe im Hafen |
+| F6F-3 Hellcat (Tiefangriff) | `strafer` mit Ziel `gnd`: beschießt Flak und den Splitterschutzwall am Flugfeld, ohne Bombe | Die ersten 72 Hellcats am 17. Februar 1944 sollten die Jäger über Truk ausschalten und die Flugfelder niederhalten; viele Zeros wurden am Boden zerstört |
+| F6F-3 Hellcat (Jäger) | `weave` wie die Wildcat, aber schneller | Mit der Hellcat war die Zero ab 1943 auch im Kurvenkampf nicht mehr sicher |
+| TBF Avenger | `strafer`, tief über dem Wasser auf die Schiffe in der Lagune; der Turm schießt zurück | Avenger griffen die Schiffe in der Lagune mit Bomben und Torpedos an |
+| SB2C Helldiver | `strafer` mit Sturzflug (`dive`): kommt hoch an, stürzt steil auf das Schiff | Helldiver der Bunker Hill griffen die Schiffe in der Lagune im Sturzflug an; ihren ersten Kampfeinsatz hatte die SB2C im November 1943 über Rabaul |
 
 - Jäger fliegen in Rotten; Schwärme teilen sich auf: eine Rotte bindet den Begleitschutz, die andere greift die Bomber an.
 - Ein Angriff wird kurz angekündigt (Klammer am Gegner, Winkel am Bildrand), dann schießt der Jäger mit Vorhalt. Wie genau, hängt von `acc` und der Schwierigkeit ab.
@@ -67,3 +73,5 @@ Die eigene Flak schießt mit Zeitzünder auf die Angreifer; ihre Sprengwolken k�
 | 3 | 12. Juni 1943 | Japanischer Jagdvorstoß über den Russell-Inseln; rund neunzig alliierte Jäger fangen ihn ab; 25 japanische Verluste gegen sechs | siehe Missionsnotiz |
 | 4 | 2. November 1943 | Angriff von rund 75 B-25 und 80 P-38 auf die Schiffe im Simpson-Hafen und die Flak um Rabaul in Masthöhe; neun B-25 und neun P-38 verloren („Bloody Tuesday“); Rabaul wird danach umgangen | Wikipedia „Bombing of Rabaul (November 1943)“, HistoryNet, Pacific Wrecks |
 | 4b | 2. November 1943 | wie 4, ohne Kōji (er wurde nach Mission 3 nach Japan gebracht); Ren fliegt mit einem jungen Ersatzmann | – |
+| 5 | 17. Februar 1944 | Operation Hailstone: 72 Hellcats im Morgengrauen über Truk, danach Wellen von Avengern und Helldivern gegen die Schiffe in der Lagune. Über 40 Schiffe versenkt, rund 250 japanische Flugzeuge zerstört, von 365 bleiben etwa 100; 25 US-Flugzeuge verloren. Das Munitionsschiff Aikoku Maru explodierte im Angriff | Wikipedia „Operation Hailstone“, NHHC H-Gram 026 |
+| 5b | 17. Februar 1944 | wie 5, ohne Kōji | – |

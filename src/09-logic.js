@@ -58,7 +58,8 @@ function sim(dt){
   const sp=P.pl.sp*(P.slow||1);if(K.ArrowLeft||K.KeyA)P.tx-=sp*dt;if(K.ArrowRight||K.KeyD)P.tx+=sp*dt;if(K.ArrowUp||K.KeyW)P.ty-=sp*dt;if(K.ArrowDown||K.KeyS)P.ty+=sp*dt;
   P.tx=cl2(P.tx,26,W-26);P.ty=cl2(P.ty,120,H-40);const ox=P.x,oy=P.y,k=Math.min(1,dt*14);P.x+=(P.tx-P.x)*k;P.y+=(P.ty-P.y)*k;
   if(dt>0){P.vx+=((P.x-ox)/dt-P.vx)*Math.min(1,dt*8);P.vy+=((P.y-oy)/dt-P.vy)*Math.min(1,dt*8)} // geglättete Bewegung für den Vorhalt der Gegner
-  P.tilt+=(cl2((P.x-ox)/Math.max(dt,.001)/450,-1,1)-P.tilt)*Math.min(1,dt*10);P.inv-=dt;guns(dt);
+  P.tilt+=(cl2((P.x-ox)/Math.max(dt,.001)/450,-1,1)-P.tilt)*Math.min(1,dt*10);P.inv-=dt;
+  if(P.to>0){P.to-=dt;const q=1-Math.max(0,P.to)/P.to0;if(q<.6){P.tx=P.x;P.ty=H-50-q*q*320}}else guns(dt); // beim Start: geradeaus über die Piste, erst in der Luft schießen
   if(P.oil&&R()<dt*22)fx.push({x:P.x+rr(-3,3),y:P.y+18,vx:rr(-5,5),vy:80,life:1.2,m:1.2,r:rr(6,10),k:1}); // Ölfahne
   dmgSmoke(P.x,P.y+14,P.hp/P.hpm,dt,.9)} // beschädigt: erst dünne, dann schwarze Rauchfahne mit Flammen
  upAl(dt);
@@ -76,7 +77,7 @@ function sim(dt){
  for(const t of tx){t.life-=dt;t.y-=40*dt}
  pb=pb.filter(b=>!b.dead);eb=eb.filter(b=>!b.dead);en=en.filter(e=>!e.dead);fx=fx.filter(f=>f.life>0);tx=tx.filter(t=>t.life>0)}
 /* Hintergrund: Meer, Wolkenschatten und Gelände ziehen mit der Fluggeschwindigkeit V vorbei */
-function bg(dt){const bs=st=='play'&&en.some(e=>e.d.boss&&!e.dead);V+=((bs?18:70)-V)*Math.min(1,dt*.6);seaY+=V*dt;foamY+=(V+30)*dt;
+function bg(dt){const bs=st=='play'&&en.some(e=>e.d.boss&&!e.dead);V+=((bs?18:st=='play'?VT:70)-V)*Math.min(1,dt*(st=='play'?.45:.6)); // Bodentempo: Mission (L.v, Drehbuch MEV.v) oder MenüseaY+=V*dt;foamY+=(V+30)*dt;
  if((ctm-=dt)<=0){ctm=rr(2.2,4.5);const k=rr(.9,1.6);cs.push({i:R()*4|0,x:rr(-200,W-120),y:-260*k,k})}
  cs.forEach(o=>o.y+=(V+28)*dt);cs=cs.filter(o=>o.y<H+20)}
 for(let i=0;i<500;i++)bg(.03);

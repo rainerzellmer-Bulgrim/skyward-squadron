@@ -590,6 +590,31 @@ Object.assign(SPECS, {
     paint: { fs: [-3.9, -2.7, -1.6, 1.4, 2.6, 3.8], body: { c: '#1f2836', gloss: 24, spec: 0.12 }, spin: { c: '#1d2024' }, // dunkles Seeblau oben
       wing: { gl: 24, sp: 0.08, c: '#1f2836', under: '#a9aaa6', emblem: STAR } },
   },
+  tbf: { // Grumman TBF-1C Avenger: Spannweite 16,5 m, Länge 12,5 m, tiefer Rumpf mit Bombenschacht, lange Kanzel mit Kugelturm (12,7 mm) am Ende, drei Mann; Dreifarbenanstrich der Navy
+    fit: 1,
+    fuse: { y0: -6.4, y1: 6.1, n: 2.0, W: [[0, .12], [.1, .28], [.3, .6], [.5, .84], [.65, .94], [.8, .96], [.92, .9], [1, .78]], H: [[0, .14], [.1, .3], [.3, .6], [.5, .84], [.65, .94], [.8, .96], [.92, .9], [1, .76]], Z: [[0, .35], [.4, .08], [.6, 0], [1, 0]] },
+    wing: { span: 8.25, cr: 3.7, ct: 1.5, le0: 1.9, le1: 0.6, u0: 0.92, t0: 0.15, t1: 0.09, z0: -0.15, dih: 5, camber: 0.02 },
+    stab: { span: 3.0, cr: 1.7, ct: 1.0, le0: -4.8, le1: -5.2, u0: 0.7, t0: 0.1, z0: 0.25 },
+    fin: { cr: 2.7, ct: 1.1, le0: -4.4, le1: -6.3, u0: 0.6, t0: 0.1, z0: 0.3, z1: 2.3 },
+    canopy: CAN([[0, .24], [.08, .34], [.25, .4], [.55, .42], [.8, .4], [.94, .3], [1, .06]], [[0, .05], [.08, .32], [.25, .42], [.55, .46], [.8, .44], [.94, .3], [1, .04]], 2.6, -1.6),
+    turret: { y: -1.9, r: 0.5, guns: 1 }, // Kugelturm am Kanzelende
+    spinner: { y0: 6.0, y1: 6.6, r: 0.45 }, prop: { R: 1.95, n: 3 }, exh: { y0: 4.6, dy: 0.22, n: 3, z: -0.25 },
+    guns: { u: [0.42], len: 0.3 }, pilot: { y: 1.8 }, crew2: { y: 0.2 }, tail: [0, -6.3, 2.2],
+    paint: { fs: [-5.2, -3.8, -2.4, 1.4, 3.0, 4.4], body: { c: '#212a36', gloss: 22, spec: 0.1 }, spin: { c: '#1d2024' },
+      wing: { gl: 22, sp: 0.08, c: '#212a36', under: '#a9aaa6', emblem: { ...STAR, u: 0.66, r: 0.82 } } },
+  },
+  sb2c: { // Curtiss SB2C-1 Helldiver: Spannweite 15,2 m, Länge 11,2 m, kurzer Rumpf mit großem Leitwerk, lange Kanzel, Heckschütze mit zwei 7,62 mm; Sturzflugbremsen in den Klappen
+    fit: 1,
+    fuse: { y0: -5.6, y1: 5.6, n: 2.1, W: [[0, .1], [.1, .22], [.3, .46], [.5, .62], [.65, .7], [.8, .72], [.92, .7], [1, .64]], H: [[0, .14], [.1, .28], [.3, .52], [.5, .7], [.65, .78], [.8, .8], [.92, .76], [1, .66]], Z: [[0, .3], [.4, .06], [.6, 0], [1, 0]] },
+    wing: { span: 7.6, cr: 3.4, ct: 1.3, le0: 1.7, le1: 0.4, u0: 0.9, t0: 0.15, t1: 0.09, z0: -0.3, dih: 6, camber: 0.02 },
+    stab: { span: 2.9, cr: 1.7, ct: 1.0, le0: -4.0, le1: -4.4, u0: 0.7, t0: 0.1, z0: 0.2 },
+    fin: { cr: 2.6, ct: 1.2, le0: -3.6, le1: -5.4, u0: 0.6, t0: 0.1, z0: 0.25, z1: 2.1 },
+    canopy: CAN([[0, .24], [.08, .34], [.25, .4], [.55, .41], [.8, .38], [.94, .28], [1, .05]], [[0, .05], [.08, .32], [.25, .42], [.55, .44], [.8, .4], [.94, .26], [1, .04]], 2.3, -2.0),
+    spinner: { y0: 5.5, y1: 6.1, r: 0.42 }, prop: { R: 1.85, n: 3 }, exh: { y0: 4.0, dy: 0.2, n: 3, z: -0.2 },
+    guns: { u: [0.4, 0.46], len: 0.3 }, pilot: { y: 1.4 }, crew2: { y: -1.3 }, rearGun: { y0: -1.7, y1: -2.8, z: 0.32 }, tail: [0, -5.5, 2.1],
+    paint: { fs: [-4.4, -3.2, -2.0, 1.2, 2.6, 4.0], body: { c: '#212a36', gloss: 22, spec: 0.1 }, spin: { c: '#1d2024' },
+      wing: { gl: 22, sp: 0.08, c: '#212a36', under: '#a9aaa6', emblem: { ...STAR, u: 0.62, r: 0.78 } } },
+  },
 });
 
 usEras();
@@ -984,6 +1009,11 @@ function terrainH(L, x, d) {
   if (L.type === 'storm' && h > 0) h += Math.min(1, h * 4) * (0.3 * (vnoise(x * 0.045, d * 0.045, 19) - 0.5) + 0.12 * (vnoise(x * 0.14, d * 0.14, 20) - 0.5));
   return h;
 }
+/* Gerodete Inseln (clear am Inseleintrag, z. B. Flugfeldinseln): keine Bäume, Boden aus Gras und gestampfter Erde; 0..1 */
+function clearAt(L, x, d) {
+  let c = 0; for (const I of L.islands || []) { if (!I.clear) continue; const dx = (x - I.x) / (I.rx || I.r), dy = (d - I.d) / (I.ry || I.r); c = Math.max(c, 1 - sstep(0.9, 1.3, dx * dx + dy * dy)); }
+  return c;
+}
 /* Landlevel: sanfte Hügel als Grundebene, Flüsse (Polylinien [x, d] mit Breite w) und Seen schneiden sich ein */
 function landH(L, x, d) {
   let h = 0.24 + 0.2 * vnoise(x * 0.0035 + L.seed, d * 0.0035, 21) + 0.06 * vnoise(x * 0.018, d * 0.018, 22);
@@ -1057,7 +1087,8 @@ function terrain(L, d1, w, hgt, k) {
       else if (h < 0.1) { const sp = 1 + 0.08 * (hash3(Math.floor(x * 1.6), Math.floor(d * 1.6), 74) - 0.5); c = [P.sand[0] * sp, P.sand[1] * sp, P.sand[2] * sp];
         if (Math.abs(h - 0.05 - 0.012 * vnoise(x * 0.07, d * 0.07, 75)) < 0.003 && vnoise(x * 0.12, d * 0.12, 76) > 0.62) c = [c[0] * 0.86, c[1] * 0.84, c[2] * 0.8]; // Spülsaum aus Treibgut, nur stellenweise
         const bu = sstep(0.075, 0.1, h + 0.02 * (vnoise(x * 0.1, d * 0.1, 77) - 0.5)); if (bu > 0) c = [mix(c[0], P.veg2[0], bu * 0.7), mix(c[1], P.veg2[1], bu * 0.7), mix(c[2], P.veg2[2], bu * 0.7)]; } // Buschrand
-      else { const v = sstep(0.32, 0.68, n * 0.75 + n2 * 0.25); c = [mix(P.veg[0], P.veg2[0], v), mix(P.veg[1], P.veg2[1], v), mix(P.veg[2], P.veg2[2], v)]; }
+      else { const v = sstep(0.32, 0.68, n * 0.75 + n2 * 0.25); c = [mix(P.veg[0], P.veg2[0], v), mix(P.veg[1], P.veg2[1], v), mix(P.veg[2], P.veg2[2], v)];
+        const cl = L.islands && clearAt(L, x, d); if (cl > 0) { const e = 0.35 + 0.4 * vnoise(x * 0.05, d * 0.05, 93); for (let q = 0; q < 3; q++) c[q] = mix(c[q], mix(P.veg[q] * 1.08, P.sand[q] * 0.78, e), cl); } } // gerodet: Gras mit Erdflecken
       const ash = L.volc ? ashAt(L, x, d) : 0;
       if (ash > 0) { const A0 = P.ash || [112, 108, 100], A1 = P.ash2 || [72, 68, 64];
         if (ash >= 2) { const sf = sstep(0.62, 0.8, vnoise(x * 0.09, d * 0.09, 91)); c = [mix(A1[0] * 0.7, 104, sf * 0.3), mix(A1[1] * 0.7, 96, sf * 0.3), mix(A1[2] * 0.7, 64, sf * 0.3)]; } // Krater: dunkel, Schwefel stellenweise
@@ -1076,7 +1107,7 @@ function terrain(L, d1, w, hgt, k) {
           if (T === undefined) { // Baum dieser Zelle einmal je Streifen auswürfeln (Dichte, Lage, Größe, steht er an Land?)
             const dn = L.type === 'land' ? 0.9 * sstep(0.6, 0.68, vnoise(qi * cs * 0.006 + 3, qj * cs * 0.006, 23) + (L.forest || 0)) + 0.025 : 0.62 * sstep(0.3, 0.6, vnoise(qi * cs * 0.012, qj * cs * 0.012, 12)) + 0.02;
             T = 0; if (hash3(qi, qj, 11) <= dn) { const hs = hash3(qi, qj, 15), em = jg && hs > 0.93, tx = (qi + 0.2 + 0.6 * hash3(qi, qj, 13)) * cs, td = (qj + 0.2 + 0.6 * hash3(qi, qj, 14)) * cs;
-              if (terrainH(L, tx, td) >= (jg ? 0.07 : 0.14) && !(L.volc && ashAt(L, tx, td) > 0.35)) T = { hs, em, tx, td, rad: (jg ? 3.8 + 3 * hs : 2.6 + 2 * hs) * (em ? 1.5 : 1) }; }
+              if (terrainH(L, tx, td) >= (jg ? 0.07 : 0.14) && !(L.volc && ashAt(L, tx, td) > 0.35) && !(L.islands && clearAt(L, tx, td) > 0.5)) T = { hs, em, tx, td, rad: (jg ? 3.8 + 3 * hs : 2.6 + 2 * hs) * (em ? 1.5 : 1) }; }
             TOK.set(ck, T); }
           if (!T) continue; const { hs, em, tx, td, rad } = T;
           const dx = x - tx, dd = d - td, q = Math.hypot(dx, dd) / rad;
@@ -1100,6 +1131,14 @@ function terrain(L, d1, w, hgt, k) {
       if (S.t === 'road') { const dd = segDist(x, d, S.x1, S.d1, S.x2, S.d2); if (dd < S.w / 2) { a = 1;
         if (L.dirt) { const l = (0.9 + 0.14 * vnoise(x * 0.4, d * 0.4, 95)) * (dd > S.w / 2 - 1.2 ? 0.82 : 1); r = 124 * l; g = 112 * l; b = 90 * l; continue; } // Erdstraße mit Spurrillen
         const e = dd > S.w / 2 - 1.2; r = e ? 150 : 92; g = e ? 145 : 88; b = e ? 135 : 84; const along = Math.hypot(x - S.x1, d - S.d1); if (dd < 0.6 && along % 14 < 7) { r = 235; g = 220; b = 160; } } continue; }
+      if (S.t === 'crater') { const q = Math.hypot(x - S.x, d - S.d) / S.r * (1 + 0.16 * (vnoise(x * 0.3, d * 0.3, 96) - 0.5)); if (q < 1.9) { // Bombentrichter: dunkler Grund, heller Rand, Auswurf
+          if (q < 0.72) { const l = 0.55 + 0.3 * q; r = 74 * l; g = 66 * l; b = 54 * l; a = 1; } else if (q < 1) { const l = 1.02 - 0.2 * (q - 0.72); r = 150 * l; g = 138 * l; b = 112 * l; a = 1; }
+          else { const k2 = 0.5 * (1 - sstep(1, 1.9, q)) * (0.6 + 0.8 * vnoise(x * 0.5, d * 0.5, 97)); r = mix(r, 122, k2); g = mix(g, 112, k2); b = mix(b, 92, k2); } } continue; }
+      if (S.t === 'wreck') { const c = Math.cos(S.a || 0), s = Math.sin(S.a || 0), lx = (x - S.x) * c + (d - S.d) * s, ld = -(x - S.x) * s + (d - S.d) * c, q = Math.hypot(lx, ld);
+        if (q < 19) { const sc = (1 - sstep(8, 19, q)) * (0.55 + 0.5 * vnoise(x * 0.25, d * 0.25, 98)); r *= 1 - 0.6 * sc; g *= 1 - 0.6 * sc; b *= 1 - 0.58 * sc; // Brandfleck
+          const body = Math.abs(lx) < 1.5 && Math.abs(ld) < 8.5, wing = Math.abs(ld - 2) < 2 && Math.abs(lx) < 11.5 * (1 - 0.25 * vnoise(lx * 0.4, 3, 99)), tail = Math.abs(ld + 7.5) < 1.2 && Math.abs(lx) < 4;
+          if (body || wing || tail) { const l = 0.8 + 0.4 * vnoise(lx * 0.6, ld * 0.6, 100); r = 40 * l; g = 37 * l; b = 34 * l; a = 1; if (vnoise(lx * 0.9 + 5, ld * 0.9, 101) > 0.7) { r = 92; g = 88; b = 80; } } } // ausgebranntes Gerippe, Aluminium blank
+        continue; }
       const [lx, ld, inside] = inRect(S, x, d);
       if (S.t === 'house') {
         if (inside) { a = 1; const side = lx < 0 ? 1.12 : 0.78, c = S.c || [181, 85, 58]; r = c[0] * side; g = c[1] * side; b = c[2] * side; if (Math.abs(lx) < 0.5) { r *= 0.8; g *= 0.8; b *= 0.8; } }

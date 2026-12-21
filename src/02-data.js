@@ -27,7 +27,14 @@ const EN={
  /* Tiefangreifer: ai 'strafer' (09-harbor.js). gs = Flughöhe (Masthöhe, unter Ren), nose = starre Bugwaffen gegen Schiffe (dps = Schaden je Sekunde im Ziel),
     bomb = Bombe im Tiefwurf (rng = Abwurfabstand, dm = Schaden, acc = Trefferchance), tur = Rückenturm gegen Ren */
  b25:{n:'B-25D Mitchell',s:'b25',r:44,hp:60,sc:1,ai:'strafer',rot:0,vy:150,tr:.55,gs:.8,bd:7,ram:0,
-  nose:{rng:250,dps:12,v:330},bomb:{rng:120,dm:40,acc:.6},tur:{rate:2.6,n:1,v:330,rng:200,acc:.35,arc:.3,sp:.16,min:70}}, // acht 12,7 mm nach vorn, Rückenturm mit zwei 12,7 mm
+  nose:{rng:250,dps:12,v:330},bomb:{rng:120,dm:55,acc:.6},tur:{rate:2.6,n:1,v:330,rng:200,acc:.35,arc:.3,sp:.16,min:70}}, // acht 12,7 mm nach vorn, Rückenturm mit zwei 12,7 mm
+ f6fs:{n:'F6F-3 Hellcat',s:'f6f',r:25,hp:28,sc:1,ai:'strafer',rot:0,vy:230,tr:1.0,gs:.86,bd:8,ram:0,tgt:'gnd',nose:{rng:220,dps:14,v:340}}, // Hellcat im Tiefflug über dem Flugfeld: sechs 12,7 mm gegen alles am Boden
+ tbf:{n:'TBF-1C Avenger',s:'tbf',r:34,hp:40,sc:1,ai:'strafer',rot:0,vy:170,tr:.6,gs:.84,bd:7,ram:0,
+  nose:{rng:200,dps:4,v:330},bomb:{rng:130,dm:55,acc:.6},tur:{rate:2.8,n:1,v:330,rng:200,acc:.35,arc:.3,sp:.16,min:70}}, // Bomben im Gleitflug, Kugelturm mit einem 12,7 mm
+ sb2c:{n:'SB2C-1 Helldiver',s:'sb2c',r:32,hp:36,sc:1,ai:'strafer',rot:0,vy:190,tr:.7,gs:.78,bd:7,ram:0,dive:{gs:1.12,at:250},
+  nose:{rng:220,dps:6,v:330},bomb:{rng:110,dm:60,acc:.65},tur:{rate:3,n:1,v:300,rng:180,acc:.3,arc:.4,sp:.18,min:70}}, // kommt hoch, kippt über dem Ziel ab; Heckschütze mit zwei 7,62 mm
+ f6f:{n:'F6F-3 Hellcat',s:'f6f',r:25,hp:28,sc:1,ai:'ftr',rot:0,vy:250,tr:.95,bd:8,ram:10,rate:1.3,burst:{n:3,v:310},rng:380,tgt:.35,
+  tac:'weave',rotte:2,app:['high','front','side','rear'],ret:1,acc:.68,nerve:1,ev:['dive','roll','break']}, // schneller und robuster als die Zero; Navy-Rotten fliegen den Thach Weave
  f4f:{n:'F4F-4 Wildcat',s:'f4f',r:24,hp:22,sc:1,ai:'ftr',rot:0,vy:200,tr:1.25,bd:8,ram:10,rate:1.5,burst:{n:3,v:290},rng:340,tgt:.4,
   tac:'weave',rotte:2,app:['front','side','rear'],ret:1,acc:.6,nerve:.8,ev:['break','roll','dive']},  // sechs 12,7 mm, wendig, aber langsamer als die Zero im Steigen
  f4u:{n:'F4U-1 Corsair',s:'f4u',r:25,hp:26,sc:1,ai:'ftr',rot:0,vy:265,tr:.85,bd:8,ram:10,rate:1.3,burst:{n:3,v:310},rng:400,tgt:.4,
@@ -45,6 +52,8 @@ const AL_OWN={
  maru:{n:'Frachter',s:'maru',ship:1,g:1,hp:64,r:34,wr:20,wl:92,tu:[],aa:{rate:2.6,rng:300,r:22,dm:2,sc:46,acc:.3}},   // leichte Flak an Bord
  tanker:{n:'Tanker',s:'tanker',ship:1,g:1,hp:70,r:34,wr:18,wl:98,tu:[],aa:{rate:3,rng:300,r:22,dm:2,sc:46,acc:.3}},
  jdd:{n:'Zerstörer',s:'jdd',ship:1,g:1,hp:110,r:40,wr:24,wl:84,dv:-6,tu:[[0,-48],[0,10],[0,56]],ts:'tur_aa',aa:{rate:.85,rng:380,r:28,dm:3,sc:40,acc:.55}},
+ muni:{n:'Munitionsschiff',s:'maru',ship:1,g:1,hp:46,r:34,wr:20,wl:92,tu:[],boom:1,aa:{rate:2.6,rng:300,r:22,dm:2,sc:46,acc:.3}}, // Frachter mit Munition: geht er unter, fliegt er in die Luft
+ revet:{n:'Splitterschutzwall',s:'zero',draw:'revet',g:1,hp:40,r:30,tgt:1,lost:'Der Splitterschutzwall ist getroffen'}, // Erdwall am Flugfeld mit einer Zero, daneben Hirano
  aaj:{n:'Flakstellung',s:'flak',g:1,hp:20,r:19,inv:1,tu:[[0,0]],ts:'tur_aa',aa:{rate:1.5,rng:400,r:28,dm:3,sc:40,acc:.5}}, // 25-mm-Zwillinge und 12,7-cm-Batterien rund um den Hafen
 };
 /* Verbündete im Verband: hp, r = Trefferradius, gun = Bordschütze (rng Reichweite, fwd = nur nach vorn), inv = kann nicht fallen (nur durch das Drehbuch) */
@@ -103,10 +112,42 @@ const TER_M4={type:'coast',pal:'rabaul',seed:31,open:500,volc:1,dirt:1,
  own:[['maru',250,900],['jdd',300,1500],['tanker',215,2100,{pid:'n1'}],['maru',300,2700],['jdd',230,3200],['maru',280,3700],['maru',215,4300],['jdd',290,4900],
   ['aaj',60,1950],['aaj',462,2650],['aaj',440,3350],['aaj',78,3600],['aaj',445,4150],['aaj',64,4650]],
  plume:[[470,1250,1]],defs:[]};
+// Mission 5: Truk, 17. Februar 1944. Erst kreist Ren über dem Flugfeld von Eten (Boden zieht langsam), dann geht es nach Norden über die Lagune:
+// links Dublon mit dem Seeflughafen, rechts Fefan, am Ende Moen. Bombentrichter und ausgebrannte Maschinen in Reihen am Flugfeld (crater, wreck)
+const crater=(x,d,r)=>({t:'crater',x,d,r}),burnt=(x,d,a)=>({t:'wreck',x,d,a});
+const TER_M5={type:'reef',seed:41,open:0,
+ islands:[{x:240,d:480,rx:215,ry:560,s:3,h:.32,clear:1},{x:40,d:2050,r:150,ry:190,s:5,h:1.4},{x:470,d:3150,r:150,ry:210,s:7,h:1.6},{x:30,d:4500,r:140,ry:200,s:9,h:1.5},{x:430,d:5200,r:90,s:11,h:1.1}],
+ structs:[{t:'strip',x:200,d:470,w:46,h:820,a:0},{t:'road',x1:240,d1:180,x2:330,d2:680,w:6},
+  crater(196,300,9),crater(212,520,11),crater(186,700,8),crater(260,420,10),crater(150,610,9),crater(300,820,8),crater(206,150,7),
+  burnt(270,240,.3),burnt(292,300,.2),burnt(268,360,.35),burnt(130,400,-.4),burnt(126,470,-.3),burnt(282,560,.25),burnt(128,760,-.2),
+  {t:'pier',x:150,d:2000,w:60,h:8,a:0},{t:'pier',x:150,d:2140,w:50,h:8,a:0},...town(20,110,1950,2200,10,8)],
+ own:[['revet',338,620,{pid:'n1'}],['aaj',112,300],['aaj',318,840],
+  ['maru',230,1500],['jdd',310,1900],['muni',215,2350,{tag:'muni'}],['tanker',300,2800],['maru',220,3300],['jdd',260,3800],['maru',300,4300],['maru',210,4850],
+  ['aaj',95,2100],['aaj',420,3150],['aaj',90,4500]],
+ plume:[[270,240,.45,1],[130,400,.4,1],[282,560,.45,1],[128,760,.35,1]],defs:[]};
+/* Mission 5 in zwei Fassungen wie Mission 4: mit Kōji (m5) und ohne ihn (m5b). Am Anfang Hellcats im Tiefflug über dem Flugfeld, dann Avenger und Helldiver über der Lagune */
+function M5(ohne){const K=ohne?'ren':'koji',v=(a,b)=>ohne?b:a;
+ return{id:ohne?'m5b':'m5',base:'m5',alt:ohne,after:'m5_nach',before:'m5_vor',name:'Hagel',date:'17. Februar 1944',place:'Truk',act:0,layer:'Meer: Atoll',pl:'a6m2',terrain:TER_M5,v:8,dawn:1,takeoff:{x:200},
+ obj:'Starte zwischen den Trichtern. Halte die Lagune.',goal:{t:'ships',need:[4,6,6]},
+ allies:[{k:'zero',x:90,y:470,inv:1},...(ohne?[{k:'zero',x:400,y:480,inv:1}]:[{k:'zero',wing:1,inv:1,who:'koji'}])],
+ script:[say(0,'funk','Fliegeralarm! Trägerflugzeuge über Eten, sie sind schon da!'),evt(0,'obj',{id:'n1'}),...grp(3,'f6fs',2,150,140,.6),
+  say(4,K,v('Hellcats im Tiefflug über der Piste! Sie schießen auf alles, was am Boden steht.','Hellcats im Tiefflug. Sie schießen auf alles am Boden.')),...grp(5,'f6f',2,100,280,.4),
+  ...grp(11,'f6fs',2,320,-130,.5),say(13,K,v('Ren, der Splitterschutzwall! Da unten ist Hirano!','Der Splitterschutzwall … Oyaji ist noch da unten.')),
+  ...grp(18,'f6f',2,120,240,.4,{from:'s'}),...grp(23,'f6fs',3,190,95,.4),say(27,'funk','Die Maschinen am Boden brennen in Reihen. Wer oben ist, bleibt oben!'),
+  ...grp(31,'f6f',2,90,300,.4),...grp(35,'f6fs',2,330,-120,.5,{dmin:1}),...grp(41,'f6f',2,140,200,.4,{dmin:2}),
+  say(47,'funk','Torpedoflugzeuge über dem Nordpass! Sie gehen auf die Schiffe in der Lagune!'),evt(48,'v',{v:55}),
+  ...grp(54,'f6f',2,120,240,.4),...grp(58,'tbf',3,170,95,.3),say(61,K,v('Avengers, tief über dem Wasser. Und darüber Helldiver!','Avengers tief über dem Wasser. Darüber Helldiver.')),
+  ...grp(64,'sb2c',2,150,180,.5),...grp(68,'f6f',2,100,280,.4,{from:'s'}),...grp(73,'tbf',3,150,95,.3),
+  say(77,'funk','Weg von dem Frachter! Der hat Munition geladen!'),evt(81,'blast',{tag:'muni'}),say(84,K,v('… Das war ein ganzes Schiff.','Das war ein ganzes Schiff.')),
+  ...grp(86,'sb2c',3,130,110,.4,{dmin:1}),...grp(90,'f6f',2,90,300,.4),say(95,'funk','Zweite Welle! Haltet die Lagune!'),...grp(96,'tbf',2,200,100,.3),
+  ...grp(101,'sb2c',2,160,160,.5),...grp(104,'f6f',2,140,200,.4,{dmin:1}),...grp(108,'tbf',3,160,95,.3,{dmin:2}),
+  say(119,K,v('Sie drehen ab. Unter uns brennt alles.','Sie drehen ab. Unter mir brennt alles.')),evt(125,'end')],
+ objs:[{id:'n1',t:'Hiranos Splitterschutzwall hält',kind:'protect'}],
+ note:'Am 17. Februar 1944 griff die amerikanische Trägerflotte Truk an. Kurz vor Sonnenaufgang kam ein Jägervorstoß von 72 Hellcats, danach Welle um Welle von Bombern. In zwei Tagen wurden über 40 Schiffe in der Lagune versenkt und rund 250 Flugzeuge zerstört; von etwa 365 Maschinen auf Truk blieben rund 100. Die Amerikaner verloren 25 Flugzeuge. Als Flottenstützpunkt war Truk danach verloren.'}}
 /* Mission 4 in zwei Fassungen: mit Kōji (m4) und ohne ihn (m4b, wenn Kōji über den Russell-Inseln gefallen ist). Gleicher Angriff, andere Stimmen im Funk.
    b25 kommen als Kette in Masthöhe und halten auf die Schiffe zu, p38 decken sie von oben */
 function M4(ohne){const K=ohne?'ren':'koji',v=(a,b)=>ohne?b:a;
- return{id:ohne?'m4b':'m4',base:'m4',alt:ohne,after:'m4_nach',before:'m4_vor',name:'Die Stadt unter dem Vulkan',date:'2. November 1943',place:'Rabaul',act:0,layer:'Hafen und Vulkan',pl:'a6m2',terrain:TER_M4,v:45,ash:1,
+ return{id:ohne?'m4b':'m4',base:'m4',alt:ohne,after:'m4_nach',before:'m4_vor',name:'Die Stadt unter dem Vulkan',date:'2. November 1943',place:'Rabaul',act:0,layer:'Hafen und Vulkan',pl:'a6m2',terrain:TER_M4,v:55,ash:1,
  obj:'Halte den Simpson-Hafen. Lass die Mitchells nicht an die Schiffe.',goal:{t:'ships',need:[4,5,6]},
  allies:[{k:'zero',x:80,y:430,inv:1},{k:'zero',x:400,y:440,inv:1},...(ohne?[{k:'zero',x:150,y:470,inv:1}]:[{k:'zero',wing:1,inv:1,who:'koji'}])],
  script:[say(2,'funk','Alarm! Großer Verband aus Süden, sehr tief über der Bucht!'),say(6,K,v('Mitchells, in Masthöhe. Die wollen an die Schiffe, Ren!','Mitchells in Masthöhe. Sie wollen an die Schiffe.')),
@@ -167,9 +208,8 @@ const LEVELS=[
   say(112,'koji','Sie lassen ab. Halt durch, Ren. Noch eine Stunde bis Buin.'),evt(118,'end')],
  objs:[{id:'n1',t:'Vier Corsairs vor dem Motortreffer',kind:'kills',ty:'f4u',n:4}],
  note:'Am 12. Juni 1943 fingen rund neunzig alliierte Jäger einen japanischen Jagdvorstoß nordwestlich und östlich der Russell-Inseln ab. 25 japanische Maschinen gingen verloren, die Alliierten verloren fünf amerikanische und eine neuseeländische. Schon am 7. Juni hatte ein ähnlicher Vorstoß über den Inseln schwere Verluste gebracht.'},
-M4(0),M4(1),
-...[['Hagel','17. Februar 1944','Truk',0,'Meer: Atoll'],
- ['Kirschblüten','April 1944','Kantō-Ebene',1,'Land'],['Über den Wolken','19. Juni 1944','Philippinensee',1,'Über den Wolken'],['Göttlicher Wind','25. Oktober 1944','Golf von Leyte',1,'Meer'],['Die Liste','Dezember 1944','vor Luzon',1,'Meer'],
+M4(0),M4(1),M5(0),M5(1),
+...[['Kirschblüten','April 1944','Kantō-Ebene',1,'Land'],['Über den Wolken','19. Juni 1944','Philippinensee',1,'Über den Wolken'],['Göttlicher Wind','25. Oktober 1944','Golf von Leyte',1,'Meer'],['Die Liste','Dezember 1944','vor Luzon',1,'Meer'],
  ['Silberne Riesen','Dezember 1944','über dem Fuji',2,'Über den Wolken'],['Der Kinderzug','16. Februar 1945','Kantō-Ebene',2,'Land: Bahnlinie'],['Die Nacht, in der der Himmel brannte','9./10. März 1945','Tokio',2,'Nacht über der Stadt'],['Klinge','19. März 1945','Kure',2,'Küste'],
  ['Das letzte Schiff','7. April 1945','Ostchinesisches Meer',3,'Meer'],['Kirschblütenzweige','April 1945','vor Okinawa',3,'Meer'],['Kentas Flug','Mai 1945','vor Okinawa',3,'Meer'],['Mustangs','Juli 1945','Kantō-Ebene',3,'Land: Bahnknoten'],
- ['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+5),name,date,place,act,layer,terrain:TER_M1}))];
+ ['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+6),name,date,place,act,layer,terrain:TER_M1}))];
