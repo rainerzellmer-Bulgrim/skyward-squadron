@@ -105,7 +105,7 @@ function finSurf(G, side) {
 }
 
 /* ---------- Teile-Kennungen ---------- */
-const FUSE = 1, WTOP = 2, WBOT = 3, STOP = 4, SBOT = 5, FIN = 6, GLASS = 7, SPIN = 8, EXH = 9, GUN = 10, HELM = 11, BODY = 12, DARK = 13, ARMOR = 14, NAC = 15, POD = 16, MSL = 17;
+const FUSE = 1, WTOP = 2, WBOT = 3, STOP = 4, SBOT = 5, FIN = 6, GLASS = 7, SPIN = 8, EXH = 9, GUN = 10, HELM = 11, BODY = 12, DARK = 13, ARMOR = 14, NAC = 15, POD = 16, MSL = 17, SPAT = 18;
 const rad = d => d * PI / 180;
 
 /* ---------- Baukasten: Bauteile aus Datenblättern ---------- */
@@ -185,6 +185,15 @@ function build(id) {
     m.ellipsoid([0, yh - 0.44, zt + 0.14], [0.22, 0.05, 0.20], ARMOR, 6, 12);
     m.ellipsoid([0, yh, zt + 0.15], [0.205, 0.235, 0.215], HELM, 10, 18);
   }
+  // zweiter Mann (Bordfunker und Heckschütze) mit beweglichem MG nach hinten
+  if (D.crew2) {
+    const yh = D.crew2.y, zt = F.top(yh);
+    m.ellipsoid([0, yh + 0.2, zt - 0.02], [0.38, 0.22, 0.17], BODY, 8, 16);
+    m.ellipsoid([0, yh, zt + 0.15], [0.2, 0.23, 0.21], HELM, 10, 18);
+  }
+  const RG = D.rearGun; if (RG) { const z = F.top(RG.y0) + RG.z; m.cylY(0, z, RG.y1, RG.y0, 0.045, GUN, 8); }
+  // feste Fahrwerksverkleidungen (Radschuhe), ragen vor die Flügelvorderkante
+  const SP = D.spats; if (SP) for (const s of [1, -1]) m.ellipsoid([s * SP.x, SP.y, SP.z], SP.r, SPAT, 10, 18);
   if (D.antenna) m.ellipsoid([0, D.antenna.y, F.top(D.antenna.y) + 0.16], [0.026, 0.09, 0.2], DARK, 6, 10);
   for (const j of D.jets || []) an.jets.push({ p: j.p, r: j.r });
 
@@ -320,6 +329,7 @@ function livery(mdl, part, pa, pb, x, y, z) {
       paint(C('#e9ece8'), 80, 0.4); if (f < 0.18) paint(C('#c8322d'), 80, 0.4); else if (f > 0.86) paint(C('#2b2e33'), 40, 0.3); else if (f > 0.42 && f < 0.47) paint(C('#2b2e33'), 40, 0.3);
       break;
     }
+    case SPAT: { paint(C(Pn.body.c), Pn.body.gloss || 40, Pn.body.spec || 0.2); mulC(0.9 + 0.1 * vnoise(x * 3, y * 3, z * 3)); if (z < mdl.D.spats.z - mdl.D.spats.r[2] * 0.55) paint(C(Pn.wing.under), 30, 0.2); break; }
     case EXH: { metal(COL.steel, 30, 0.45); mulC(0.6); break; }
     case GUN: metal(COL.gun, 70, 0.8); break;
     case HELM: { paint(COL.leather, 22, 0.25); const yh = mdl.D.pilot.y; if (y > yh + 0.08 && z > mdl.F.top(yh) + 0.13) paint(lin('#2a3540'), 140, 1.1); break; }
@@ -478,11 +488,14 @@ Object.assign(SPECS, {
     wing: { span: 7.2, cr: 2.8, ct: 1.2, le0: 1.5, le1: 0.35, u0: 0.55, t0: 0.15, t1: 0.09, z0: -0.42, dih: 6, camber: 0.02 },
     stab: { span: 2.6, cr: 1.3, ct: 0.75, le0: -4.1, le1: -4.4, u0: 0.55, t0: 0.1, z0: 0.15 },
     fin: { cr: 1.8, ct: 0.75, le0: -3.6, le1: -4.9, u0: 0.55, t0: 0.1, z0: 0.2, z1: 1.7 },
-    canopy: CAN([[0, .3], [.08, .38], [.3, .42], [.6, .42], [.85, .34], [1, .05]], [[0, .05], [.08, .34], [.3, .42], [.6, .42], [.85, .32], [1, .04]], 1.9, -2.3),
+    // lange Gewächshauskanzel über beide Sitze (rund 3,7 m), dahinter der Heckschütze mit einem beweglichen 7,7-mm-MG Typ 92
+    canopy: CAN([[0, .26], [.06, .36], [.2, .42], [.5, .43], [.8, .4], [.93, .3], [1, .06]], [[0, .05], [.06, .32], [.2, .42], [.5, .44], [.8, .4], [.93, .26], [1, .04]], 2.1, -1.75),
     spinner: { y0: 4.35, y1: 4.95, r: 0.36 }, prop: { R: 1.6, n: 3 }, exh: { y0: 3.3, dy: 0.2, n: 3, z: -0.1 },
-    pilot: { y: 1.0 }, tail: [0, -5.5, 1.6],
+    pilot: { y: 1.15 }, crew2: { y: -1.05 }, rearGun: { y0: -1.45, y1: -2.55, z: 0.32 },
+    spats: { x: 1.75, y: 1.65, z: -0.95, r: [0.24, 0.85, 0.5] }, // festes Fahrwerk mit Radverkleidung, Spurweite rund 3,5 m
+    tail: [0, -5.5, 1.6],
     paint: { fs: [-4.6, -3.4, -2.4, 2.0, 3.0, 3.7], body: { c: '#2c3226', gloss: 30, spec: 0.16 }, nose: { y: 3.2, c: '#141517' }, spin: { c: '#5a4c3c' },
-      stripes: [{ y0: -3.5, y1: -2.6, n: 3, cols: ['#5e1a18', '#2c3226'] }], // zwei rote Rumpfbänder wie bei den Bombern der Jun’yō (I-Gō, April 1943)
+      stripes: [{ y0: -3.6, y1: -2.7, n: 3, cols: ['#74261e', '#2c3226'] }], // zwei rote Rumpfbänder wie bei den Bombern der Jun’yō (I-Gō, April 1943)
       wing: { gl: 30, sp: 0.1, c: '#2c3226', under: '#7a7a66', emblem: { ...HINO, u: 0.55, r: 0.68 }, idLE: IJN_LE } },
   },
   g4m1: { // Mitsubishi G4M1 Typ 1 Landangriffsbomber: Spannweite 25 m, Länge 20 m, zwei Kasei-Sternmotoren, Heckstand mit 20 mm
