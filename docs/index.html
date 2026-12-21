@@ -9,7 +9,9 @@ canvas{filter:contrast(1.08) saturate(1.15)}
 #bomb{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:84px;height:84px;padding:0;border:0;border-radius:50%;background:none;touch-action:none;-webkit-tap-highlight-color:transparent;transition:opacity .2s,transform .08s;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55))}#bomb[hidden]{display:none}#bomb:active{transform:scale(.92)}#bomb canvas{width:100%;height:100%;pointer-events:none}#bomb b{position:absolute;right:-2px;top:-2px;min-width:24px;height:24px;padding:0 5px;box-sizing:border-box;border-radius:12px;background:#b89a5a;color:#1a1408;font:900 13px/24px system-ui,sans-serif;text-align:center;pointer-events:none;box-shadow:0 0 0 2px #1a1408}
 #sig{position:fixed;right:24px;bottom:calc(112px + env(safe-area-inset-bottom,0px));width:60px;height:60px;padding:0;border:2px solid #b89a5a;border-radius:50%;background:rgba(20,19,17,.82);color:#b89a5a;touch-action:none;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55))}#sig[hidden],#sigf[hidden]{display:none}#sig b{font:700 26px/1 serif;display:block}#sig span{position:absolute;right:66px;top:50%;transform:translateY(-50%);white-space:nowrap;font:600 11px system-ui,sans-serif;color:#9a9a90;text-shadow:0 1px 2px #000;pointer-events:none}
 #sigf{position:fixed;right:96px;bottom:calc(100px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;touch-action:none}#sigf button{min-width:176px;height:44px;padding:0 14px;border:1px solid #6a5a3a;border-radius:6px;background:rgba(14,13,12,.9);color:#ece6da;font:600 15px system-ui,sans-serif;text-align:left;touch-action:none;-webkit-tap-highlight-color:transparent}#sigf button.on{border-color:#b89a5a;color:#c9a56a}#sigf button:disabled{opacity:.4}
-</style></head><body><canvas id="c" width="480" height="800"></canvas><button id="sig" hidden aria-label="Handzeichen an den Rottenflieger"><b>手</b><span></span></button><div id="sigf" hidden></div><button id="bomb" hidden aria-label="20-mm-Kanonen feuern (gedrückt halten)"><canvas id="bombIco"></canvas><b id="bombN"></b></button>
+#ton{position:fixed;right:14px;top:calc(14px + env(safe-area-inset-top,0px));width:48px;height:48px;padding:0;border:1px solid #6a5a3a;border-radius:50%;background:rgba(20,19,17,.82);color:#b89a5a;font:700 22px/1 serif;-webkit-tap-highlight-color:transparent}#ton[hidden],#tonp[hidden]{display:none}
+#tonp{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,400px);box-sizing:border-box;padding:18px 20px;border:1px solid #6a5a3a;border-radius:8px;background:rgba(14,13,12,.96);color:#ece6da;font:600 14px system-ui,sans-serif;touch-action:manipulation;z-index:5}#tonp h2{margin:0 0 10px;font:700 20px serif;color:#c9a56a;letter-spacing:.1em}#tonp label{display:block;margin:10px 0 2px;color:#9a9a90}#tonp input{display:block;width:100%;height:32px;accent-color:#b89a5a}#tonp .pr{display:flex;gap:8px;margin-top:16px}#tonp select{flex:1;min-width:0;height:44px;background:#1c1a17;color:#ece6da;border:1px solid #6a5a3a;border-radius:6px;font:600 14px system-ui,sans-serif}#tonp button{height:44px;padding:0 14px;border:1px solid #6a5a3a;border-radius:6px;background:#1c1a17;color:#ece6da;font:600 14px system-ui,sans-serif}#tonp .zu{width:100%;margin-top:14px;border-color:#b89a5a;color:#c9a56a}
+</style></head><body><canvas id="c" width="480" height="800"></canvas><button id="sig" hidden aria-label="Handzeichen an den Rottenflieger"><b>手</b><span></span></button><div id="sigf" hidden></div><button id="ton" hidden aria-label="Ton und Lautstärke">音</button><div id="tonp" hidden role="dialog" aria-label="Ton"></div><button id="bomb" hidden aria-label="20-mm-Kanonen feuern (gedrückt halten)"><canvas id="bombIco"></canvas><b id="bombN"></b></button>
 <script>
 const W=480,H=800,cv=document.getElementById('c'),g=cv.getContext('2d'),R=Math.random,rr=(a,b)=>a+R()*(b-a),TAU=Math.PI*2,cl2=(v,a,b)=>Math.max(a,Math.min(b,v));
 const DPR=Math.min(2,window.devicePixelRatio||1);cv.width=W*DPR;cv.height=H*DPR;function rs(){const s=Math.min(innerWidth/W,innerHeight/H);cv.style.width=W*s+'px';cv.style.height=H*s+'px'}addEventListener('resize',rs);rs();
@@ -1866,7 +1868,7 @@ function M5(ohne){const K=ohne?'ren':'koji',v=(a,b)=>ohne?b:a;
  return{id:ohne?'m5b':'m5',base:'m5',alt:ohne,after:'m5_nach',before:'m5_vor',name:'Hagel',date:'17. Februar 1944',place:'Truk',act:0,layer:'Meer: Atoll',pl:'a6m2',terrain:TER_M5,v:8,dawn:1,takeoff:{x:200},
  obj:'Starte zwischen den Trichtern. Halte die Lagune.',goal:{t:'ships',need:[4,6,6]},
  allies:[{k:'zero',x:90,y:470,inv:1},...[{k:'zero',wing:1,inv:1,who:ohne?'neu':'koji'}]],
- script:[say(0,'funk','Fliegeralarm! Trägerflugzeuge über Eten, sie sind schon da!'),evt(0,'obj',{id:'n1'}),...grp(3,'f6fs',2,150,140,.6),
+ script:[say(0,'funk','Fliegeralarm! Trägerflugzeuge über Eten, sie sind schon da!'),evt(0,'snd',{k:'siren',far:.3}),evt(0,'obj',{id:'n1'}),...grp(3,'f6fs',2,150,140,.6),
   say(4,K,v('Hellcats im Tiefflug über der Piste! Sie schießen auf alles, was am Boden steht.','Hellcats im Tiefflug. Sie schießen auf alles am Boden.')),...grp(5,'f6f',2,100,280,.4),
   ...grp(11,'f6fs',2,320,-130,.5),say(13,K,v('Ren, der Splitterschutzwall! Da unten ist Hirano!','Der Splitterschutzwall … Oyaji ist noch da unten.')),
   ...grp(18,'f6f',2,120,240,.4,{from:'s'}),...grp(23,'f6fs',3,190,95,.4),say(27,'funk','Die Maschinen am Boden brennen in Reihen. Wer oben ist, bleibt oben!'),
@@ -1955,6 +1957,7 @@ M4(0),M4(1),M5(0),M5(1),
    [bild optionen]          neues Panel. Figur (ren, koji, otaka, hirano, akane, shimura) mit Bild (nah, augen, halb, profil, rücken, cockpit),
                             Ausdruck (ruhig, ernst, zorn, trauer, schreck, lacht, lächelt, müde, kalt, weint), Seite (links, rechts),
                             Extras (schatten, haube, brille, fokus, linien, regen, silh) und Hintergrund (siehe BG in 06-manga.js).
+                            ~klang spielt beim Erscheinen einen Klang aus MX (04-audio.js), z. B. ~siren; der Hintergrund bestimmt die Geräuschkulisse (AMB in 09-ton.js).
                             Flugzeuge: zero, val, betty, f4u, f4f, p38, b25, f6f, tbf, sb2c mit Haltung (steigt, kurve, oben, front, nah) und formation, brennt, abend, nacht.
                             Brief: [brief #farbe] (Farbe des gemalten Himmels), Text mit > wird dann als Handschrift gesetzt.
    > Text                   Erzählkasten          ! LAUT / !! LAUT    Lautmalerei (rot mit !!)
@@ -2412,7 +2415,7 @@ ren: Schlafen Sie eigentlich noch, Oyaji?
 {if !kojiheim} [koji halb müde nacht]
 {if !kojiheim} koji: Weckt mich, wenn der Krieg vorbei ist. Oder wenn es Frühstück gibt.
 = 1
-[dämmerung]
+[dämmerung ~siren]
 > 17. Februar 1944, kurz vor Sonnenaufgang. Ein Verband aus Osten, hundert Kilometer entfernt. Der Alarm kommt zu spät.
 = 2-1
 [flugfeld linien]
@@ -2501,7 +2504,7 @@ if(!Array.isArray(SAVE.cp))SAVE.cp=[];SAVE.mst='hanga'; // Holzschnitt ist der S
 const store=()=>{SAVE.dif=dif;try{localStorage.setItem('sq_save',JSON.stringify(SAVE))}catch(e){}};
 const ang=e=>Math.atan2(P.y-e.y,P.x-e.x);
 /* Gegnerfeuer: ED = Schaden des Schützen (bd), wirkt auf Spieler und Verbündete */
-let ED=8;const eShot=(x,y,a,v,k=0)=>eb.push({x,y,vx:Math.cos(a)*v*DIF[dif].bv,vy:Math.sin(a)*v*DIF[dif].bv,k,d:ED*DIF[dif].dm*rr(.9,1.1)});
+let ED=8;const eShot=(x,y,a,v,k=0)=>(snd('en50',{x,y,rj:.1}),eb.push({x,y,vx:Math.cos(a)*v*DIF[dif].bv,vy:Math.sin(a)*v*DIF[dif].bv,k,d:ED*DIF[dif].dm*rr(.9,1.1)}));
 function newP(pl){return{pl,x:240,y:700,tx:240,ty:700,hp:pl.hp,hpm:pl.hp,inv:2,mg:pl.mg.ammo,ca:pl.can.ammo,mc:0,cc:0,cf:0,dead:0,tilt:0,vx:0,vy:0,kills:0,shots:0,hits:0}}
 function startLevel(){const L=LEVELS[lvl];if(typeof prefM==='function')prefM(lvl);else if(typeof setEra==='function')setEra(eraOf(L));script=expand(L);if(typeof sigClose==='function')sigClose();V=VT=L.v||70;terStart(lvl);si=0;lt=0;pb=[];eb=[];en=[];pk=[];fx=[];tx=[];ev=[];boss=null;banner=3.5;RAD=null;RES=null;home=0;st='play';
  P=newP(PL.find(p=>p.id===L.pl)||PL[0]);al=makeAllies(L);GRPS.clear();THACH=0;wr=[];drag=null;OBJB=null;OBS=(L.objs||[]).map(o=>({...o,st:o.hidden?'verborgen':'aktiv',c:0}));
@@ -2511,12 +2514,405 @@ function endMission(ok,why){if(st!=='play')return;const L=LEVELS[lvl],n=L.goal&&
  objFinish();const wk=al.find(isWm);RES={ok,why,kills:P.kills,wk:wk?wk.kills:null,wn:wk&&wk.who==='koji'?'Kōji':'Rottenflieger',shots:P.shots,hits:P.hits,mg:P.mg,ca:P.ca,hp:Math.max(0,P.hp/P.hpm),allies:n.filter(a=>!a.lost).length,of:n.length,ships:sh&&sh.left,sof:sh&&sh.all,obs:OBS.filter(o=>o.st!=='verborgen').map(o=>({id:o.id,t:o.t,st:o.st}))};
  if(ok){SAVE.cp[lvl]=Math.max(SAVE.cp[lvl]|0,dif+1);SAVE.kills=(SAVE.kills|0)+P.kills;store();st='debrief'}
  else{eb=[];st='over'}}
-function action(){if(st=='title')titleTap(240,580);else if(st=='debrief')afterMission('win');else if(st=='manga')mTap(240,400)}
+function action(){if(st=='title')titleTap(240,580);else if(st=='debrief'){snd('klack');afterMission('win')}else if(st=='manga')mTap(240,400)}
 function pause(){if(st=='play')st='pause';else if(st=='pause')st='play'}
-/* ===== AUDIO ===== */
-let ac;const au=()=>{if(!ac)try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}};
-function tone(f,d,t='square',v=.04,f2){if(!ac)return;const o=ac.createOscillator(),n=ac.createGain(),T=ac.currentTime;o.type=t;o.frequency.setValueAtTime(f,T);if(f2)o.frequency.exponentialRampToValueAtTime(f2,T+d);n.gain.setValueAtTime(v,T);n.gain.exponentialRampToValueAtTime(.001,T+d);o.connect(n);n.connect(ac.destination);o.start();o.stop(T+d)}
-function noise(d,v=.15){if(!ac)return;const b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(R()*2-1)*(1-i/a.length);const s=ac.createBufferSource(),n=ac.createGain();s.buffer=b;n.gain.value=v;s.connect(n);n.connect(ac.destination);s.start()}
+/* ===== TON: Mischpult, Klangbank, Abspielen =====
+   Klänge kommen aus 04-klang.js und werden im Hintergrund (Worker) gerendert; ein Klang, der noch fehlt, bleibt still.
+   Busse: sfx (Effekte), eng (Motoren), amb (Umgebung), mus (Musik), ui (Bedienung) -> duck (Funk senkt ab) -> Gesamt -> Tiefpass (Pause) -> Kompressor.
+   Alle Busse schicken einen Anteil in einen gemeinsamen Hall. Lautstärken aus SAVE.snd (g gesamt, s Effekte, m Musik, a Umgebung).
+   MX: Grundpegel je Klang (g), Bus (b), Hallanteil (rv), höchstens n Stimmen, Mindestabstand gap (s), Vorrang p. */
+const MX = {
+  eng: { b: 'eng', g: .32 }, drone: { b: 'eng', g: .4 }, wind: { b: 'amb', g: .2 }, roll: { b: 'eng', g: .5 },
+  mg77: { b: 'sfx', g: .3, n: 4, gap: .045, rv: .08 }, can20: { b: 'sfx', g: .55, n: 3, gap: .07, rv: .15, p: 2 },
+  en50: { b: 'sfx', g: .32, n: 3, gap: .1, rv: .25 }, aa25: { b: 'sfx', g: .3, n: 3, gap: .12, rv: .35 }, aa5: { b: 'sfx', g: .38, n: 2, gap: .25, rv: .4 },
+  flak: { b: 'sfx', g: .55, n: 4, gap: .08, rv: .5, p: 2 }, hitP: { b: 'sfx', g: .75, n: 2, gap: .06, rv: .05, p: 3 }, hitE: { b: 'sfx', g: .32, n: 3, gap: .04, rv: .1 },
+  hitShip: { b: 'sfx', g: .4, n: 2, gap: .15, rv: .25 }, whiz: { b: 'sfx', g: .5, n: 2, gap: .12, rv: .05, p: 2 },
+  boomS: { b: 'sfx', g: .7, n: 4, gap: .06, rv: .45, p: 3 }, boomM: { b: 'sfx', g: .8, n: 3, gap: .1, rv: .5, p: 3 }, boomL: { b: 'sfx', g: .9, n: 2, gap: .2, rv: .55, p: 4 },
+  blast: { b: 'sfx', g: 1, n: 1, rv: .6, p: 5 }, splash: { b: 'sfx', g: .55, n: 3, gap: .1, rv: .3 }, geysir: { b: 'sfx', g: .7, n: 2, gap: .2, rv: .4 }, crunch: { b: 'sfx', g: .6, n: 2, gap: .15, rv: .3 },
+  passR: { b: 'sfx', g: .5, n: 2, gap: .5, rv: .2, p: 2 }, passI: { b: 'sfx', g: .5, n: 2, gap: .5, rv: .2, p: 2 }, passB: { b: 'sfx', g: .6, n: 1, gap: 1, rv: .25, p: 2 },
+  rOn: { b: 'ui', g: .45, n: 1 }, rOff: { b: 'ui', g: .4, n: 1 }, rBed: { b: 'ui', g: .14 },
+  siren: { b: 'amb', g: .6, n: 1, rv: .5 }, rin: { b: 'ui', g: .45, n: 1, rv: .4 }, bonsho: { b: 'mus', g: .7, n: 1, rv: .6 }, moku: { b: 'ui', g: .5, n: 1, rv: .3 },
+  klack: { b: 'ui', g: .45, n: 2, gap: .05, rv: .3 }, tok: { b: 'ui', g: .4, n: 2, gap: .05, rv: .2 }, blatt: { b: 'ui', g: .35, n: 1, gap: .15 }, wisch: { b: 'ui', g: .3, n: 1, gap: .2 },
+  puff: { b: 'eng', g: .5, n: 2, gap: .08 }, fall: { b: 'sfx', g: .55, n: 1, rv: .3 },
+  wellen: { b: 'amb', g: .5 }, nacht: { b: 'amb', g: .5 }, grille: { b: 'amb', g: .5 }, dschungel: { b: 'amb', g: .5 }, flugfeld: { b: 'amb', g: .45 }, raum: { b: 'amb', g: .6 },
+  uhr: { b: 'amb', g: .35 }, regen: { b: 'amb', g: .5 }, feuer: { b: 'amb', g: .5 }, grollen: { b: 'amb', g: .6 },
+  taiko: { b: 'mus', g: .8, n: 4, rv: .45 }, shime: { b: 'mus', g: .45, n: 4, rv: .3 }, koto: { b: 'mus', g: .55, n: 10, rv: .5 }, shaku: { b: 'mus', g: .42, n: 2, rv: .6 },
+  pad: { b: 'mus', g: .4 }, padT: { b: 'mus', g: .4 },
+};
+/* Was zuerst gerendert wird: Bedienung und Flug, dann Kampf, Musik, Umgebung */
+const KPRIO = ['klack', 'tok', 'blatt', 'hall', 'eng', 'wind', 'mg77', 'can20', 'hitP', 'hitE', 'boomS', 'en50', 'whiz', 'flak', 'splash', 'pad', 'taiko', 'rOn', 'rOff', 'rBed', 'rin', 'moku', 'shime', 'koto', 'shaku', 'padT',
+  'boomM', 'passR', 'passI', 'crunch', 'aa25', 'aa5', 'puff', 'fall', 'wisch', 'hitShip', 'boomL', 'geysir', 'drone', 'passB', 'grille', 'wellen', 'nacht', 'flugfeld', 'raum', 'bonsho', 'dschungel', 'feuer', 'uhr', 'regen', 'roll', 'grollen', 'siren', 'blast'];
+let ac = null, AB = null, KW = null; const KB = {}, KQ = [], KP = new Set(), VO = [], LP = {}, KT = {};
+const canSnd = typeof window !== 'undefined' && !!(window.AudioContext || window.webkitAudioContext);
+if (!SAVE.snd) SAVE.snd = { g: .8, s: 1, m: .7, a: .8 };
+/* Kontext beim ersten Antippen anlegen (Browser verlangen eine Geste) */
+const au = () => {
+  if (!canSnd) return;
+  if (!ac) try { ac = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }); mkBus(); for (const k in KB) KB[k] = KB[k].map(b => b && b.raw ? mkBuf(b.raw) : b); kPump(); } catch (e) { ac = null; return; }
+  if (ac.state === 'suspended') ac.resume();
+};
+function mkBus() {
+  const c = ac, G = (g = 1) => { const n = c.createGain(); n.gain.value = g; return n; };
+  const comp = c.createDynamicsCompressor(); comp.threshold.value = -14; comp.knee.value = 8; comp.ratio.value = 5; comp.attack.value = .004; comp.release.value = .22;
+  const lim = c.createDynamicsCompressor(); lim.threshold.value = -2; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = .001; lim.release.value = .1;
+  const muf = c.createBiquadFilter(); muf.type = 'lowpass'; muf.frequency.value = 20000; muf.Q.value = .5;
+  const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 42; hp.Q.value = .55; const hp2 = c.createBiquadFilter(); hp2.type = 'highpass'; hp2.frequency.value = 42; hp2.Q.value = 1.3; // Tiefstbass, den kein Handylautsprecher wiedergibt, kostet nur Aussteuerung
+  const out = G(), duck = G(), duckM = G(), rv = c.createConvolver(), rvG = G(.55);
+  out.connect(muf); muf.connect(hp); hp.connect(hp2); hp2.connect(comp); comp.connect(lim); lim.connect(c.destination); rv.connect(rvG); rvG.connect(out); duck.connect(out); duckM.connect(out);
+  AB = { out, muf, duck, duckM, rv, lim, rvIn: G(), b: {} }; AB.rvIn.connect(rv);
+  for (const k of ['sfx', 'eng', 'amb', 'ui']) { AB.b[k] = G(); AB.b[k].connect(duck); }
+  AB.b.mus = G(); AB.b.mus.connect(duckM); sndVol();
+  rvSet();
+}
+/* Hall: der Faltungshall verlangt die Abtastrate des Kontexts, also umrechnen */
+function rvSet() {
+  const h = KB.hall && KB.hall[0]; if (!AB || !h || AB.rvOk) return; const k = ac.sampleRate / h.sampleRate, n = Math.floor(h.length * k), b = ac.createBuffer(h.numberOfChannels, n, ac.sampleRate);
+  for (let c = 0; c < h.numberOfChannels; c++) { const s = h.getChannelData(c), d = b.getChannelData(c); for (let i = 0; i < n; i++) { const x = i / k, j = x | 0, q = x - j; d[i] = j + 1 < s.length ? s[j] * (1 - q) + s[j + 1] * q : 0; } }
+  AB.rv.buffer = b; AB.rvOk = 1;
+}
+/* Regler anwenden (0..1, quadratisch, damit leise Stellungen fein einstellbar sind) */
+function sndVol() { if (!AB) return; const s = SAVE.snd, q = v => v * v, T = ac.currentTime; AB.out.gain.setTargetAtTime(q(s.g), T, .05); for (const k of ['sfx', 'eng', 'ui']) AB.b[k].gain.setTargetAtTime(q(s.s), T, .05); AB.b.amb.gain.setTargetAtTime(q(s.a), T, .05); AB.b.mus.gain.setTargetAtTime(q(s.m), T, .05); }
+function mkBuf(o) { const n = o.ch[0].length, b = ac ? ac.createBuffer(o.ch.length, n, o.sr) : new AudioBuffer({ length: n, numberOfChannels: o.ch.length, sampleRate: o.sr }); o.ch.forEach((c, i) => b.copyToChannel(c, i)); return b; }
+/* ---- Klangbank: Rendern im Worker (sonst im Hauptthread, ein Klang pro Durchgang) ---- */
+function kNeed(k, front) { if (!canSnd || !MX[k] && k !== 'hall') return; const n = Klang.n(k); for (let v = 0; v < n; v++) { const id = k + ':' + v; if ((KB[k] && KB[k][v]) || KP.has(id) || KQ.includes(id)) continue; front ? KQ.unshift(id) : KQ.push(id); } kPump(); }
+function kDone(id, o) {
+  KP.delete(id); const [k, v] = id.split(':'); (KB[k] || (KB[k] = []))[+v] = ac || typeof AudioBuffer !== 'undefined' ? mkBuf(o) : { raw: o };
+  if (k === 'hall') rvSet(); kPump();
+}
+function kPump() {
+  if (!canSnd || !KQ.length) return;
+  if (KW === null) { KW = []; try { const url = URL.createObjectURL(new Blob([`(${klangModule})(self);onmessage=e=>{const[k,v]=e.data.split(':'),r=Klang.render(k,+v);postMessage({id:e.data,sr:r.sr,ch:r.ch},r.ch.map(c=>c.buffer))}`], { type: 'text/javascript' })); const w = new Worker(url); w.job = null; w.onmessage = e => { w.job = null; kDone(e.data.id, e.data); }; w.onerror = e => { e.preventDefault(); if (w.job) { KP.delete(w.job); KQ.unshift(w.job); } w.terminate(); KW = []; kPump(); }; KW.push(w); } catch (e) { KW = []; } }
+  for (const w of KW) if (!w.job && KQ.length) { const id = KQ.shift(); w.job = id; KP.add(id); w.postMessage(id); }
+  if (KW.length || kPump.busy) return;
+  kPump.busy = true; setTimeout(() => { kPump.busy = false; const id = KQ.shift(); if (!id) return; const [k, v] = id.split(':'), r = Klang.render(k, +v); KP.add(id); kDone(id, r); }, 16);
+}
+const kBuf = (k, v) => { const a = KB[k]; if (!a) { kNeed(k, true); return null; } const n = Klang.n(k); v = v ?? (Math.random() * n | 0); return a[v] || a.find(Boolean) || null; };
+/* ---- Abspielen ---- */
+const sPan = x => Math.max(-.85, Math.min(.85, (x - 240) / 260));
+/* Entfernung vom Spieler: leiser und dunkler, je weiter weg */
+function sDist(x, y) { if (x == null || !P) return 1; const d = Math.hypot(x - P.x, (y ?? P.y) - P.y); return 1 / (1 + d / 320); }
+/* snd(Klang, {x, y, v Pegel, r Tonhöhe, var Variante, dl Verzögerung, far: 0..1 Entfernung erzwungen}) */
+function snd(k, o = {}) {
+  if (!ac || !AB || ac.state !== 'running') return null; const m = MX[k] || { b: 'sfx', g: .5 }, T = ac.currentTime + (o.dl || 0);
+  if (m.gap && KT[k] > T - m.gap) return null; const b = kBuf(k, o.var); if (!b) return null;
+  const near = o.far != null ? 1 - o.far : o.y != null ? sDist(o.x, o.y) : 1, gain = m.g * (o.v ?? 1) * (.25 + .75 * near);
+  if (gain < .01) return null;
+  const act = VO.filter(v => v.k === k && v.end > ac.currentTime); if (m.n && act.length >= m.n) { const old = act.sort((a, c) => a.t0 - c.t0)[0]; if ((m.p || 1) < 3) { old.g.gain.setTargetAtTime(0, ac.currentTime, .02); old.end = 0; } }
+  const live = VO.filter(v => v.end > ac.currentTime); if (live.length >= 32) { const low = live.sort((a, c) => (a.p - c.p) || (a.t0 - c.t0))[0]; if (low.p > (m.p || 1)) return null; low.g.gain.setTargetAtTime(0, ac.currentTime, .02); low.end = 0; }
+  KT[k] = T; const s = ac.createBufferSource(); s.buffer = b; s.playbackRate.value = (o.r ?? 1) * (o.rj ? 1 + (Math.random() - .5) * o.rj : 1);
+  const g = ac.createGain(); g.gain.value = gain; let n = s;
+  if (near < .75 || o.lp) { const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = o.lp || 1200 + 14000 * near * near; n.connect(f); n = f; }
+  n.connect(g); let out = g;
+  if (o.x != null && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = sPan(o.x); if (o.px != null) p.pan.linearRampToValueAtTime(sPan(o.px), T + (o.pt || 1)); g.connect(p); out = p; }
+  out.connect(AB.b[o.bus || m.b]); const rv = (m.rv || 0) * (o.rv ?? 1) * (1.3 - near * .6); if (rv > .01) { const sg = ac.createGain(); sg.gain.value = rv; out.connect(sg); sg.connect(AB.rvIn); }
+  s.start(T); const end = T + b.duration / s.playbackRate.value; VO.push({ k, s, g, t0: T, end, p: m.p || 1 }); s.onended = () => { const i = VO.findIndex(v => v.s === s); if (i >= 0) VO.splice(i, 1); try { out.disconnect(); } catch (e) {} };
+  return s;
+}
+/* Schleifen: lp(id, Klang, {v, r, x, lp, bus}) startet oder führt nach; lpOff(id, Ausblendzeit) */
+function lp(id, k, o = {}) {
+  if (!ac || !AB || ac.state !== 'running') return; let L = LP[id]; const m = MX[k] || { b: 'amb', g: .5 }, T = ac.currentTime, tc = o.tc ?? .12;
+  if (L && L.k !== k) { lpOff(id, .8); L = null; }
+  if (!L) { const b = kBuf(k, 0); if (!b) return; const s = ac.createBufferSource(); s.buffer = b; s.loop = true; const g = ac.createGain(); g.gain.value = 0; const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = o.lp || 18000; let out = g;
+    s.connect(f); f.connect(g); if (ac.createStereoPanner) { const p = ac.createStereoPanner(); g.connect(p); out = p; L = { p }; } else L = {};
+    out.connect(AB.b[o.bus || m.b]); if (m.rv) { const sg = ac.createGain(); sg.gain.value = m.rv; out.connect(sg); sg.connect(AB.rvIn); }
+    Object.assign(L, { k, s, g, f, out }); s.start(T, Math.random() * b.duration * .9); LP[id] = L; }
+  L.g.gain.setTargetAtTime(Math.max(0, m.g * (o.v ?? 1)), T, o.fade ?? tc); if (o.r) L.s.playbackRate.setTargetAtTime(o.r, T, tc); if (o.lp) L.f.frequency.setTargetAtTime(o.lp, T, tc); if (L.p && o.x != null) L.p.pan.setTargetAtTime(sPan(o.x), T, tc);
+  return L;
+}
+function lpOff(id, f = .4) { const L = LP[id]; if (!L || !ac) return; delete LP[id]; const T = ac.currentTime; L.g.gain.cancelScheduledValues(T); L.g.gain.setTargetAtTime(0, T, f / 3); try { L.s.stop(T + f * 1.5 + .05); } catch (e) {} setTimeout(() => { try { L.out.disconnect(); } catch (e) {} }, (f * 1.5 + .2) * 1000); }
+function lpAllOff(pre, f = .6) { for (const id in LP) if (!pre || id.startsWith(pre)) lpOff(id, f); }
+/* Ältere Aufrufe (kurze Töne) bleiben als stille Platzhalter bestehen */
+function tone() {}
+function noise() {}
+/* Beim Laden: zuerst Bedienung und Flug rendern, der Rest folgt im Hintergrund */
+setTimeout(() => { if (!canSnd) return; for (const k of KPRIO) kNeed(k); }, 0);
+addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend(); else if (st !== 'pause') ac.resume(); });
+/* ===== KLANGREZEPTE: alle Geräusche und Instrumente werden synthetisiert, keine Aufnahmen =====
+   Reine Rechenfunktionen ohne Web Audio: laufen im Worker (04-audio.js), im Hauptthread oder in Node (Tests).
+   Jedes Rezept in REC: sr = Abtastrate, n = Anzahl Varianten, loop = nahtlose Schleife, f(r, v) liefert Float32Array (mono)
+   oder [links, rechts]. r ist ein Zufallsgenerator mit festem Startwert: dieselbe Variante klingt immer gleich.
+   Periodische Schleifen (Motoren, Bordun) haben Frequenzen mit ganzzahligen Perioden in der Schleifenlänge,
+   Rauschanteile werden am Ende in den Anfang überblendet. */
+function klangModule(G) {
+  const TAU = Math.PI * 2; let SR = 32000;
+  const rng = s => { let a = (s | 0) || 1; return () => { a ^= a << 13; a ^= a >>> 17; a ^= a << 5; return (a >>> 0) / 4294967296; }; };
+  const hsh = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
+  const N = s => Math.max(1, Math.round(s * SR)), buf = s => new Float32Array(N(s));
+  const ex = (t, tau) => t < 0 ? 0 : Math.exp(-t / tau), ar = (t, a, tau) => t < 0 ? 0 : t < a ? t / a : Math.exp(-(t - a) / tau);
+  /* Biquad nach RBJ: lp, hp, bp (Spitze 0 dB); set() erlaubt Filterfahrten */
+  function bq(type, f, q = .707) {
+    let b0, b1, b2, a1, a2, x1 = 0, x2 = 0, y1 = 0, y2 = 0; const o = {};
+    o.set = (fr, qq = q) => { fr = Math.min(Math.max(fr, 8), SR * .45); const w = TAU * fr / SR, cs = Math.cos(w), al = Math.sin(w) / (2 * qq); let n0, n1, n2;
+      if (type === 'lp') { n0 = (1 - cs) / 2; n1 = 1 - cs; n2 = n0; } else if (type === 'hp') { n0 = (1 + cs) / 2; n1 = -(1 + cs); n2 = n0; } else { n0 = al; n1 = 0; n2 = -al; }
+      const a0 = 1 + al; b0 = n0 / a0; b1 = n1 / a0; b2 = n2 / a0; a1 = -2 * cs / a0; a2 = (1 - al) / a0; return o; };
+    o.p = x => { const y = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = x; y2 = y1; y1 = y; return y; };
+    return o.set(f, q);
+  }
+  const op = f => { const k = 1 - Math.exp(-TAU * f / SR); let y = 0; return x => (y += k * (x - y)); }; // Tiefpass erster Ordnung
+  const wn = r => () => r() * 2 - 1;
+  function pn(r) { let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0; return () => { const w = r() * 2 - 1; b0 = .99886 * b0 + w * .0555179; b1 = .99332 * b1 + w * .0750759; b2 = .969 * b2 + w * .153852; b3 = .8665 * b3 + w * .3104856; b4 = .55 * b4 + w * .5329522; b5 = -.7616 * b5 - w * .016898; const o = b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * .5362; b6 = w * .115926; return o * .11; }; }
+  function brn(r) { let b = 0; const k = Math.min(.2, .02 * 44100 / SR); return () => { b = (b + k * (r() * 2 - 1)) / (1 + k); return b * 3.5; }; }
+  function sat(a, d) { const k = 1 / Math.tanh(d); for (let i = 0; i < a.length; i++) a[i] = Math.tanh(a[i] * d) * k; return a; }
+  function norm(a, p = .9) { let m = 0; for (let i = 0; i < a.length; i++) m = Math.max(m, Math.abs(a[i])); if (m > 0) { const k = p / m; for (let i = 0; i < a.length; i++) a[i] *= k; } return a; }
+  function filt(a, f) { for (let i = 0; i < a.length; i++) a[i] = f.p ? f.p(a[i]) : f(a[i]); return a; }
+  function fade(a, fi, fo) { const ni = N(fi), no = N(fo); for (let i = 0; i < ni && i < a.length; i++) a[i] *= i / ni; for (let i = 0; i < no && i < a.length; i++) a[a.length - 1 - i] *= i / no; return a; }
+  function mix(d, s, off = 0, g = 1) { const o = N(off) - (off <= 0 ? 1 : 0); for (let i = 0; i < s.length && o + i < d.length; i++) if (o + i >= 0) d[o + i] += s[i] * g; return d; }
+  /* Schleife: die letzten X Sekunden werden in den Anfang überblendet (lin: für kohärente Anteile) */
+  function loop(a, X, lin) { const n = N(X), L = a.length - n, o = a.slice(0, L); for (let i = 0; i < n; i++) { const t = i / n, gi = lin ? t : Math.sin(t * Math.PI / 2), go = lin ? 1 - t : Math.cos(t * Math.PI / 2); o[i] = a[i] * gi + a[L + i] * go; } return o; }
+  /* Gedämpfte Sinusschwingungen: Metall, Holz, Glocken. parts: [Frequenz, Amplitude, Abklingzeit] */
+  function modal(a, off, parts, g = 1, r) { const i0 = N(off); for (const [f, am, tau] of parts) { if (f >= SR * .45) continue; const ph = r ? r() * TAU : 0, w = TAU * f / SR, n = Math.min(a.length - i0, N(tau * 7)), d = Math.exp(-1 / (tau * SR)); let e = am * g; for (let i = 0; i < n; i++) { a[i0 + i] += e * Math.sin(ph + w * i); e *= d; } } return a; }
+  /* Rauschstoß (Knall, Klick), optional gefiltert */
+  function burst(a, off, len, g, r, f) { const i0 = N(off), n = N(len); for (let i = 0; i < n && i0 + i < a.length; i++) { const v = (r() * 2 - 1) * (1 - i / n) ** 2 * g; a[i0 + i] += f ? f.p(v) : v; } return a; }
+  /* Karplus-Strong-Saite mit Allpass für die Feinstimmung: Koto */
+  function ks(f, dur, br, t60, r) {
+    const a = buf(dur), p = SR / f, n0 = Math.max(2, Math.floor(p - .5)), fr = p - n0 - .5, C = (1 - fr) / (1 + fr), dl = new Float32Array(n0), rho = Math.pow(10, -3 / (t60 * f));
+    let y = 0; for (let i = 0; i < n0; i++) { y += ((r() * 2 - 1) - y) * br; dl[i] = y + (i < n0 * .12 ? (r() - .5) * .6 : 0); }
+    let pos = 0, prev = 0, ai = 0, ao = 0;
+    for (let i = 0; i < a.length; i++) { const s = dl[pos], l = .5 * (s + prev); prev = s; const v = C * l + ai - C * ao; ai = l; ao = v; dl[pos] = v * rho; pos = (pos + 1) % n0; a[i] = s; }
+    return a;
+  }
+  /* Doppler-Überflug: liest die Quelle mit wechselnder Geschwindigkeit; v = relative Geschwindigkeit (m/s), d0 = kleinster Abstand (m) */
+  function dopp(src, dur, v, d0) {
+    const a = buf(dur), tc = dur * .5, c = 343; let pos = 0, y = 0;
+    for (let i = 0; i < a.length; i++) {
+      const t = i / SR - tc, rr = Math.hypot(d0, v * t), vr = v * v * t / rr, fct = c / (c + vr), j = pos | 0, q = pos - j;
+      const s = j + 1 < src.length ? src[j] * (1 - q) + src[j + 1] * q : 0, nah = d0 / rr, k = 1 - Math.exp(-TAU * (900 + 9000 * nah * nah) / SR); // Luft dämpft die Höhen auf Entfernung
+      y += k * (s - y); a[i] = y * nah ** 1.15; pos += fct;
+    }
+    return a;
+  }
+  /* Kolbenmotor: Zündimpulse je Zylinder (feste Unterschiede und Zittern), Auspuffresonanzen, Ventiltrieb, Luftschraube.
+     cyl Zylinder, rpm Kurbelwelle, red Untersetzung, bl Blätter. Ein Arbeitsspiel = zwei Umdrehungen. */
+  function motor(r, dur, o) {
+    const a = buf(dur), n = a.length, cyc = 120 / o.rpm, fire = o.cyl, p = new Float32Array(n), m = new Float32Array(n);
+    const cg = [], cj = []; for (let j = 0; j < fire; j++) { cg.push(1 - o.var + 2 * o.var * r()); cj.push((r() - .5) * .0005 * (o.jit || 1)); }
+    const plen = N(.007), pt = .0016 * SR;
+    for (let c = 0; c * cyc < dur; c++) for (let j = 0; j < fire; j++) {
+      const t = c * cyc + j * cyc / fire + cj[j] + (r() - .5) * .00012, i0 = Math.round(t * SR); if (i0 < 0 || i0 >= n) continue;
+      const g = cg[j] * (.88 + .24 * r()); p[i0] += g;
+      for (let k = 0; k < plen && i0 + k < n; k++) m[i0 + k] += g * Math.exp(-k / pt); // Hüllkurve für das Auspuffrauschen
+    }
+    const e1 = bq('bp', o.ex[0], 1.6), e2 = bq('bp', o.ex[1], 2.4), e3 = op(1400), ra = bq('bp', o.rasp || 1300, .7), vt = bq('hp', 2600), W = wn(r);
+    const bp = o.rpm / 60 * o.red * o.bl, pr = o.rpm / 60 * o.red, ws = bq('bp', 620, .7), sw = o.sw ?? .4;
+    for (let i = 0; i < n; i++) {
+      const t = i / SR, x = p[i], nz = W(), ph = (t * bp) % 1, pulse = Math.exp(-((ph - .5) ** 2) / .014) * (1 + .14 * Math.sin(TAU * pr * t));
+      a[i] = e1.p(x) * 2.4 + e2.p(x) * 1.1 + e3(x) * .9 + ra.p(nz * m[i]) * (o.raspG ?? .9) + vt.p(nz * m[i]) * .05 + pulse * (o.prop ?? .5) + ws.p(nz) * sw * (.35 + .65 * pulse);
+    }
+    return filt(a, bq('hp', 26));
+  }
+  function stoss(a, f0, f1, tau, tauA, g, off = 0) { const i0 = N(off); let ph = 0; for (let i = i0; i < a.length; i++) { const t = (i - i0) / SR, f = f1 + (f0 - f1) * Math.exp(-t / tau); ph += TAU * f / SR; a[i] += Math.sin(ph) * ar(t, .0015, tauA) * g; if (t > tauA * 8) break; } return a; } // Druckstoß: Sinus mit fallender Tonhöhe
+  /* Explosion: Größe s (1 Jäger, 2 Bomber, 3 Schiff); Knall, Tiefpassfahrt, Druckstoß, Grollen, Prasseln, Nachexplosionen */
+  function boom(r, s, dur) {
+    const a = buf(dur), W = wn(r), B = brn(r), f = bq('lp', 6000), rl = bq('lp', 110 + 30 / s), cr = bq('bp', 2200, .9);
+    burst(a, 0, .004, 1.2, r, bq('hp', 600));
+    for (let i = 0; i < a.length; i++) {
+      const t = i / SR; f.set(130 + 7000 * Math.exp(-t / (.1 * s)), .8);
+      a[i] += f.p(W()) * ar(t, .003, .3 * s) * 1.1 + rl.p(B()) * (t < .12 ? t / .12 : Math.exp(-(t - .12) / (.55 * s))) * .85;
+      if (r() < 160 * Math.exp(-t / (.45 * s)) / SR) burst(a, t, .001 + .004 * r(), .25 + .35 * r(), r, cr); // Trümmer und Feuer
+    }
+    stoss(a, 130 / s ** .2, 62, .06, .16 + .1 * s, 1.2); stoss(a, 62, 36, .1, .25 + .15 * s, .45); // Druckstoß: tief für Kopfhörer, Körper für kleine Lautsprecher
+    { const bd = bq('bp', 170 / s ** .2, .9), W2 = wn(r); for (let i = 0; i < a.length; i++) { const t = i / SR; a[i] += bd.p(W2()) * ar(t, .004, .18 * s + .1) * 2.2; } }
+    if (s >= 2) for (let k = 0; k < s - 1; k++) { const o = .35 + .6 * r() + k * .5, b = boom(r, s - 1.2, dur * .6); mix(a, b, o, .45); }
+    return a;
+  }
+  function splashS(r, dur, big) {
+    const a = buf(dur), W = wn(r), b = bq('bp', 300, 1), w = bq('bp', 1400, .8);
+    for (let i = 0; i < a.length; i++) { const t = i / SR; w.set(700 + 900 * Math.exp(-t / .3), .8); a[i] = b.p(W()) * ex(t, .05 * (big ? 2 : 1)) + w.p(W()) * ar(t, .025, .3 * (big ? 2.2 : 1)) * 1.2; }
+    stoss(a, 90, 50, .04, .06 * (big ? 3 : 1), big ? 1.2 : .5);
+    const nd = big ? 150 : 70; for (let k = 0; k < nd; k++) { const t = .06 + r() ** 1.6 * (dur - .3), f0 = 1500 + 3000 * r(), g = (.06 + .14 * r()) * Math.exp(-t / (big ? 1.2 : .6)), i0 = N(t); let ph = 0; for (let i = 0; i < N(.016) && i0 + i < a.length; i++) { const tt = i / SR; ph += TAU * f0 * (1 + 2.5 * tt) / SR; a[i0 + i] += Math.sin(ph) * g * ex(tt, .004); } } // Tropfen
+    return a;
+  }
+  /* Schuss: Mündungsknall, Druckstoß, Gasstrahl, Verschluss */
+  function schuss(r, o) {
+    const a = buf(o.dur);
+    burst(a, 0, o.ck, 1, r, bq('hp', o.hp || 1400));
+    stoss(a, o.f0, o.f1, .012, o.tb, o.gb);
+    const W = wn(r), b = bq('bp', o.bf, o.bq || 1.2), l = bq('lp', o.lf || 1800); for (let i = 0; i < a.length; i++) { const t = i / SR; a[i] += b.p(W()) * ar(t, .0008, o.tn) * o.gn + l.p(W()) * ex(t, o.tl || .03) * (o.gl || 0); }
+    if (o.mech) modal(a, o.mt + .008 * r(), o.mech, .9 + .2 * r(), r);
+    if (o.lpOut) filt(a, bq('lp', o.lpOut));
+    return norm(sat(a, o.sat || 2), .92);
+  }
+  /* Schleife aus Hüllkurven-Ereignissen: Insekten, Vögel, Tropfen */
+  function chirp(a, t0, f, len, g, am, r, gl = 0) { const i0 = N(t0); let ph = r() * TAU; for (let i = 0; i < N(len) && i0 + i < a.length; i++) { const t = i / SR, e = Math.sin(Math.PI * t / len) ** 2; ph += TAU * f * (1 + gl * t / len) / SR; a[i0 + i] += Math.sin(ph) * e * g * (am ? .5 + .5 * Math.sin(TAU * am * t) : 1); } }
+  /* Instrumente der Musik */
+  function taiko(r, g, f0, dur) {
+    const a = buf(dur); let ph = 0, ph2 = 0, ph3 = 0; const sk = bq('lp', 1100), W = wn(r);
+    for (let i = 0; i < a.length; i++) { const t = i / SR, f = f0 + f0 * .28 * Math.exp(-t / .07); ph += TAU * f / SR; ph2 += TAU * f * 1.59 / SR; ph3 += TAU * f * 2.14 / SR;
+      a[i] = (Math.sin(ph) * ar(t, .004, .55) + Math.sin(ph2) * .7 * ar(t, .003, .3) + Math.sin(ph3) * .8 * ex(t, .18) + Math.sin(ph * 2.92) * .6 * ex(t, .11) + Math.sin(ph * 4.1) * .38 * ex(t, .06)) * g + sk.p(W()) * ex(t, .025) * 1.5 * g; }
+    burst(a, 0, .002, .25 * g, r, bq('hp', 1500)); return a;
+  }
+  function shaku(r, f, dur) {
+    const a = buf(dur), W = wn(r), b2 = bq('bp', f * 2, 3), bh = bq('hp', 2400), bl = bq('bp', f, 5); let ph = 0;
+    for (let i = 0; i < a.length; i++) {
+      const t = i / SR, sc = -.032 * Math.exp(-t / .13), vb = t > .9 ? .0065 * Math.min(1, (t - .9) / .7) * Math.sin(TAU * 5.1 * t) : 0, ff = f * (1 + sc + vb); ph += TAU * ff / SR;
+      const env = Math.min(1, t / .17) * (1 + .12 * Math.sin(Math.PI * Math.min(1, t / dur))) * Math.min(1, (dur - t) / .5), nz = W();
+      a[i] = env * ((Math.sin(ph) + .3 * Math.sin(2 * ph + .4) + .09 * Math.sin(3 * ph + 1.1)) * .62 + (b2.p(nz) * .55 + bl.p(nz) * .6 + bh.p(nz) * .1) * (.3 + 1.1 * Math.exp(-t / .22)));
+    }
+    return a;
+  }
+  /* Bordun: Sägezähne mit ganzzahligen Perioden in 8 s; eine Runde Vorlauf, damit das Filter eingeschwungen ist und die Naht nicht knackt */
+  function padL(r, fs, gs, f0, fc, fm, lc, q) {
+    const L = 8, n = N(L), a = new Float32Array(n), l = bq('lp', f0, q), ph = fs.map(() => r());
+    for (let i = 0; i < 2 * n; i++) { const t = i / SR; let s = 0; for (let k = 0; k < fs.length; k++) { const p = (ph[k] + fs[k] * t) % 1; s += (2 * p - 1) * gs[k]; } l.set(fc + fm * Math.sin(TAU * lc * t / L), q); const y = l.p(s); if (i >= n) a[i - n] = y; }
+    return norm(a, .7);
+  }
+  /* Raumhall: frühe Reflexionen und ein Nachhall, der mit der Zeit dunkler wird (Stereo) */
+  function hall(r, dur, rt) {
+    const L = buf(dur), R = buf(dur), tau = rt / 6.9;
+    for (const c of [L, R]) { const W = wn(r), l = bq('lp', 5000); for (let i = 0; i < c.length; i++) { const t = i / SR; l.set(5000 * Math.exp(-t / (rt * .45)) + 400); c[i] = l.p(W()) * Math.exp(-t / tau) * Math.min(1, t / .012); }
+      for (let k = 0; k < 7; k++) { const o = .007 + .05 * r(); c[N(o)] += (r() < .5 ? -1 : 1) * (.5 - k * .05); } }
+    return [norm(L, .5), norm(R, .5)];
+  }
+
+  /* ---------- Rezepte ---------- */
+  const REC = {
+    /* Sakae 12 der A6M2: 14 Zylinder, 2500 U/min, Untersetzung 0,6875, Dreiblatt: 292 Zündungen und 86 Blattdurchgänge pro Sekunde */
+    eng: { sr: 32000, loop: 1, f: r => norm(sat(loop(filt(motor(r, 2.22, { cyl: 14, rpm: 2500, red: .6875, bl: 3, var: .22, ex: [175, 520], prop: .55, raspG: .5, sw: .25 }), bq('lp', 3800)), .3, 1), 1.3), .9) },
+    /* Bomberverband (Kinsei, Kasei): drei Motoren mit leicht verschiedener Drehzahl, das Schweben der Schwebung */
+    drone: { sr: 22050, loop: 1, f: r => { const L = 3.84, a = buf(L + .4); for (const [k, rpm] of [[0, 2250], [1, 2281.25], [2, 2218.75]]) mix(a, motor(r, L + .4, { cyl: 14, rpm, red: .5, bl: 3, var: .25, ex: [150, 430], prop: .6, sw: .2 }), 0, k ? .8 : 1); return norm(loop(filt(filt(a, bq('lp', 900)), bq('hp', 70)), .4, 1), .8); } },
+    /* Fahrtwind: rosa Rauschen in Böen; die Böen haben ganzzahlige Perioden in der Schleife */
+    wind: { sr: 22050, loop: 1, f: r => { const L = 4, a = buf(L + .5), P = pn(r), B = brn(r), b = bq('bp', 700, .7), l = bq('lp', 180), ph = [r(), r(), r()].map(v => v * TAU); for (let i = 0; i < a.length; i++) { const t = i / SR, gu = .55 + .2 * Math.sin(TAU * t / L + ph[0]) + .15 * Math.sin(TAU * 3 * t / L + ph[1]) + .1 * Math.sin(TAU * 7 * t / L + ph[2]); b.set(450 + 700 * gu, .7); a[i] = b.p(P()) * gu * 1.4 + l.p(B()) * .7; } return norm(loop(filt(a, bq('hp', 90)), .5), .8); } },
+    /* Bordwaffen. Typ 97 (7,7 mm): scharfer, heller Knall; Typ 99 (20 mm): schwerer Schlag mit Verschluss */
+    mg77: { sr: 32000, n: 4, f: r => schuss(r, { dur: .14, ck: .003, hp: 1100, f0: 260, f1: 150, tb: .008, gb: .32, bf: 1500, bq: .7, tn: .016, gn: 1.7, lf: 4500, gl: .5, tl: .006, mech: [[2350, .12, .006], [3700, .08, .004]], mt: .028, sat: 2.2 }) },
+    can20: { sr: 32000, n: 3, f: r => { const a = schuss(r, { dur: .62, ck: .004, hp: 800, f0: 140, f1: 68, tb: .06, gb: .8, bf: 520, bq: .7, tn: .05, gn: 1.9, lf: 2600, gl: .9, tl: .02, mech: [[1150, .22, .03], [2730, .14, .02], [4100, .07, .01]], mt: .07, sat: 1.8 }); const B = brn(r), l = bq('lp', 260); for (let i = 0; i < a.length; i++) a[i] += l.p(B()) * ex(i / SR, .22) * .35; return norm(a, .95); } },
+    /* Amerikanische 12,7 mm auf Entfernung: ein Feuerstoß aus mehreren Waffen, dumpfer */
+    en50: { sr: 22050, n: 3, f: r => { const a = buf(.7); for (let k = 0; k < 6; k++) mix(a, schuss(r, { dur: .2, ck: .0012, f0: 160, f1: 110, tb: .015, gb: .6, bf: 1200, tn: .012, gn: 1, sat: 1.6, lpOut: 3000 }), k * .072 + .006 * r(), .8 + .2 * r()); return norm(a, .9); } },
+    /* Flak: 25 mm Typ 96 (dumpfes „Pomm“) und schwere 12,7-cm-Granate (Bellen) beim Abschuss */
+    aa25: { sr: 22050, n: 2, f: r => schuss(r, { dur: .45, ck: .002, hp: 700, f0: 110, f1: 60, tb: .06, gb: 1.2, bf: 600, bq: .8, tn: .04, gn: 1, lpOut: 2600, sat: 1.6 }) },
+    aa5: { sr: 22050, n: 2, f: r => { const a = schuss(r, { dur: .9, ck: .003, hp: 500, f0: 70, f1: 34, tb: .08, gb: 1.4, bf: 300, bq: .7, tn: .09, gn: 1.2, lf: 900, gl: .7, tl: .12, lpOut: 2200, sat: 1.5 }); return a; } },
+    /* Flakgranate zerplatzt: Knall, Druckstoß, kurzes Fauchen, Echo vom Gelände */
+    flak: { sr: 32000, n: 3, f: r => { const a = buf(1.9), W = wn(r), b = bq('bp', 520, .7), l = bq('lp', 1100); burst(a, 0, .004, 1.3, r, bq('hp', 700)); stoss(a, 115, 55, .03, .12, 1.1); stoss(a, 60, 36, .05, .14, .5); for (let i = 0; i < a.length; i++) { const t = i / SR; a[i] += b.p(W()) * ar(t, .001, .07) * 1.3 + l.p(W()) * ex(t, .22) * .45; } const e = filt(a.slice(0, N(.6)), bq('lp', 800)); mix(a, e, .3 + .08 * r(), .28); mix(a, e, .72 + .1 * r(), .12); return norm(sat(a, 1.6), .95); } },
+    /* Treffer in die eigene Maschine: dünnes Aluminium, gedämpfte Teiltöne, Klappern */
+    hitP: { sr: 32000, n: 4, f: r => { const a = buf(.42), k = .82 + .36 * r(); burst(a, 0, .0012, 1, r); stoss(a, 150, 90, .015, .028, .7); modal(a, 0, [[420 * k, .5, .025], [1130 * k * (1 + .05 * r()), .45, .018], [1890 * k, .35, .014], [2950 * k * (1 + .04 * r()), .3, .01], [4400 * k, .2, .007], [6100 * k, .12, .005]], 1, r); const W = wn(r), b = bq('bp', 3000, 1.2); for (let i = 0; i < a.length; i++) a[i] += b.p(W()) * ex(i / SR, .02) * .45; return norm(sat(a, 1.5), .9); } },
+    hitE: { sr: 22050, n: 3, f: r => { const a = buf(.16), W = wn(r), b = bq('bp', 1500 + 500 * r(), 1); burst(a, 0, .0008, .8, r); for (let i = 0; i < a.length; i++) { const t = i / SR; a[i] += b.p(W()) * ex(t, .012) * 1.2 + Math.sin(TAU * 230 * t) * ex(t, .014) * .45; } return norm(a, .85); } },
+    hitShip: { sr: 22050, n: 2, f: r => { const a = buf(.7); stoss(a, 120, 80, .02, .05, .8); modal(a, 0, [[260, .5, .16], [690 * (1 + .05 * r()), .4, .1], [1420, .3, .06], [2300, .2, .04]], 1, r); burst(a, 0, .002, .7, r); return norm(a, .85); } },
+    /* Geschoss knapp vorbei: Überschallknall und kurzes Pfeifen mit Dopplerfall */
+    whiz: { sr: 32000, n: 3, f: r => { const a = buf(.34), W = wn(r), b = bq('bp', 3400, 6), n1 = N(.00025); for (let i = 0; i < n1; i++) { a[i] = 1; a[i + n1] = -1; } for (let i = 0; i < a.length; i++) { const t = i / SR; b.set(1700 + 1800 * Math.exp(-t / .08), 6); a[i] += b.p(W()) * ar(t, .02, .09) * 1.6; } return norm(filt(a, bq('hp', 300)), .85); } },
+    /* Explosionen */
+    boomS: { sr: 32000, n: 3, f: r => norm(sat(boom(r, 1, 2.3), 1.5), .95) },
+    boomM: { sr: 32000, n: 2, f: r => norm(sat(boom(r, 2, 3.4), 1.5), .97) },
+    boomL: { sr: 24000, n: 2, f: r => norm(sat(boom(r, 3, 5), 1.4), .97) },
+    /* Munitionsschiff: Hauptknall, Kette von Nachexplosionen, langes Grollen, dann fallen Trümmer ins Wasser */
+    blast: { sr: 24000, f: r => { const a = boom(r, 4, 8.5); for (let k = 0; k < 9; k++) mix(a, boom(r, 1, 1.6), .15 + 2.4 * r() ** 1.3, .25 + .3 * r()); for (let k = 0; k < 60; k++) { const t = 2.6 + 4.8 * r(), s = splashS(r, .5, 0); mix(a, s, t, .05 + .08 * r()); } stoss(a, 58, 30, .16, 1.1, 1.1); return norm(sat(a, 1.4), .98); } },
+    splash: { sr: 22050, n: 2, f: r => norm(splashS(r, 1.6, 0), .85) },
+    geysir: { sr: 22050, f: r => { const a = splashS(r, 3, 1); mix(a, boom(r, 1, 1.5), 0, .5); return norm(a, .9); } },
+    /* Aufschlag an Land: Krachen und Reißen von Blech */
+    crunch: { sr: 22050, n: 2, f: r => { const a = buf(1); stoss(a, 80, 40, .03, .08, 1.1); for (let k = 0; k < 6; k++) { const t = k * .05 + .04 * r(); burst(a, t, .01 + .02 * r(), .6, r, bq('bp', 600 + 1400 * r(), 1)); modal(a, t, [[700 + 900 * r(), .15, .05], [1900 + 1500 * r(), .1, .03]], 1, r); } return norm(a, .9); } },
+    /* Überflüge mit Doppler: Sternmotor (Wildcat, Hellcat, Corsair, Avenger), Allison mit Turbolader (P-38), schwerer Zweimotoriger (B-25) */
+    passR: { sr: 24000, f: r => { const s = motor(r, 3.6, { cyl: 18, rpm: 2600, red: .5, bl: 3, var: .3, ex: [210, 640], prop: .5, raspG: 1.2, rasp: 1500 }), a = dopp(s, 2.6, 125, 22), W = wn(r), b = bq('bp', 1800, .8); for (let i = 0; i < a.length; i++) { const t = i / SR - 1.3; b.set(500 + 2000 / (1 + Math.exp(t * 6)), .8); a[i] += b.p(W()) * Math.exp(-t * t / .08) * .5; } return norm(sat(a, 1.4), .9); } },
+    passI: { sr: 24000, f: r => { const s = motor(r, 3.6, { cyl: 12, rpm: 3000, red: .5, bl: 3, var: .08, ex: [260, 720], prop: .45, rasp: 1800 }), s2 = motor(r, 3.6, { cyl: 12, rpm: 3020, red: .5, bl: 3, var: .08, ex: [260, 720], prop: .45, rasp: 1800 }); for (let i = 0; i < s.length; i++) { const t = i / SR; s[i] += s2[i] + Math.sin(TAU * (3800 * t + 6 * Math.sin(TAU * 3 * t))) * .12; } const a = dopp(s, 2.6, 140, 26); return norm(sat(a, 1.3), .9); } },
+    passB: { sr: 24000, f: r => { const s = motor(r, 4.6, { cyl: 14, rpm: 2400, red: .5625, bl: 3, var: .25, ex: [160, 470], prop: .7 }), s2 = motor(r, 4.6, { cyl: 14, rpm: 2425, red: .5625, bl: 3, var: .25, ex: [160, 470], prop: .7 }); for (let i = 0; i < s.length; i++) s[i] += s2[i]; return norm(sat(dopp(s, 3.4, 80, 30), 1.4), .9); } },
+    /* Funk: Rauschsperre, Prasseln, Schwund */
+    rOn: { sr: 22050, f: r => { const a = buf(.22), W = wn(r), b = bq('bp', 1800, .7); for (let i = 0; i < a.length; i++) { const t = i / SR; a[i] = (i < 40 ? 1 - i / 40 : 0) + b.p(W()) * ex(t, .06) * (r() < .3 ? 1.4 : .6); } return norm(filt(a, bq('hp', 200)), .7); } },
+    rOff: { sr: 22050, f: r => { const a = buf(.32), W = wn(r), b = bq('bp', 2200, .6); for (let i = 0; i < a.length; i++) { const t = i / SR; a[i] = (i < 30 ? -(1 - i / 30) : 0) + b.p(W()) * ar(t, .01, .1); } return norm(filt(a, bq('hp', 250)), .7); } },
+    rBed: { sr: 16000, loop: 1, f: r => { const a = buf(3.4), W = wn(r), b = bq('bp', 1500, .5), c = bq('bp', 2600, 2); for (let i = 0; i < a.length; i++) { const t = i / SR; a[i] = b.p(W()) * .3 * (.7 + .3 * Math.sin(TAU * .6 * t)); if (r() < 14 / SR) burst(a, t, .002 + .006 * r(), .5 + r(), r, c); } return norm(loop(a, .4), .6); } },
+    /* Luftschutzsirene mit Handkurbel, zwei Sirenen über der Insel, Echo */
+    siren: { sr: 22050, f: r => { const a = buf(8); for (const [d, k, g] of [[0, 1, 1], [.45, 1.012, .7]]) { let ph = 0; const b = bq('bp', 900, .5); for (let i = 0; i < a.length; i++) { const t = i / SR - d; if (t < 0) continue; const up = 1 - Math.exp(-t / 1.1), dn = t > 4.8 ? Math.exp(-(t - 4.8) / 1.2) : 1, f = (140 + 440 * up * dn) * k * (1 + .006 * Math.sin(TAU * 7 * t)); ph += f / SR; const s = ph % 1, sq = (s < .5 ? 1 : -1) * .6 + Math.sin(TAU * ph) * .6 + Math.sin(TAU * ph * 2) * .25; a[i] += b.p(sq) * g * Math.min(1, t / .4) * Math.min(1, dn * 1.4); } } const e = filt(a.slice(), bq('lp', 1200)); mix(a, e, .38, .3); mix(a, e, .9, .14); return norm(fade(filt(a, bq('lp', 2600)), .05, .6), .85); } },
+    /* Glocken: Rin (Nebenziel erfüllt), Tempelglocke (Ende, Tokio am Abend), Mokugyo (verfehlt) */
+    rin: { sr: 32000, f: r => { const a = buf(3.2), f = 1240; for (const d of [0, .7]) modal(a, 0, [[f + d, 1, 2], [f * 2.71 + d * 2, .5, 1], [f * 5.17, .25, .55], [f * 8.4, .12, .28]], .5, r); burst(a, 0, .002, .3, r, bq('hp', 3000)); return norm(a, .8); } },
+    bonsho: { sr: 22050, f: r => { const a = buf(9), f = 98; for (const d of [0, .3]) modal(a, 0, [[f * .5 + d, .7, 6], [f + d, 1, 5], [f * 1.18, .5, 3.6], [f * 1.5 + d, .6, 3], [f * 2, .4, 2.2], [f * 2.5, .25, 1.6], [f * 2.97, .2, 1.2], [f * 3.9, .1, .8]], .5, r); const W = wn(r), l = bq('lp', 300); for (let i = 0; i < N(.08); i++) a[i] += l.p(W()) * (1 - i / N(.08)) * .8; return norm(fade(a, 0, 1.5), .85); } },
+    moku: { sr: 22050, f: r => { const a = buf(.6); modal(a, 0, [[310, 1, .07], [720, .35, .035], [1350, .15, .02]], 1, r); burst(a, 0, .002, .3, r, bq('lp', 2000)); return norm(a, .8); } },
+    /* Bedienung: Hyōshigi (Holzklappern), leiser Tok, Papier, Wischen */
+    klack: { sr: 32000, f: r => { const a = buf(.36); modal(a, 0, [[1850, 1, .035], [2530, .6, .025], [4100, .3, .012], [960, .3, .05]], 1, r); modal(a, .012, [[1790, .6, .03], [2610, .4, .02]], 1, r); burst(a, 0, .001, .6, r); return norm(a, .85); } },
+    tok: { sr: 32000, f: r => { const a = buf(.16); modal(a, 0, [[1280, 1, .022], [2900, .4, .01], [700, .3, .03]], 1, r); burst(a, 0, .0008, .4, r); return norm(a, .8); } },
+    blatt: { sr: 32000, f: r => { const a = buf(.5), W = wn(r), b = bq('bp', 700, .8); for (let k = 0; k < 140; k++) { const t = .03 + .34 * r(), e = Math.sin(Math.PI * (t - .03) / .34); burst(a, t, .002 + .006 * r(), .25 * e, r, bq('bp', 2000 + 4000 * r(), 1.5)); } for (let i = 0; i < a.length; i++) { const t = i / SR; a[i] += b.p(W()) * Math.sin(Math.PI * Math.min(1, t / .4)) ** 2 * .5; } return norm(a, .7); } },
+    wisch: { sr: 22050, f: r => { const a = buf(.38), W = wn(r), b = bq('bp', 500, 1.2); for (let i = 0; i < a.length; i++) { const t = i / SR; b.set(400 + 1400 * t / .38, 1.2); a[i] = b.p(W()) * Math.sin(Math.PI * t / .38) ** 2; } return norm(a, .7); } },
+    /* Motor stottert (Fehlzündung) und Fallpfeifen beim Absturz */
+    puff: { sr: 22050, n: 2, f: r => { const a = buf(.3); burst(a, 0, .006, 1, r, bq('bp', 900, .8)); stoss(a, 110, 60, .02, .05, 1); return norm(a, .8); } },
+    fall: { sr: 22050, f: r => { const a = buf(3.2), W = wn(r), b = bq('bp', 1200, 4); let ph = 0; for (let i = 0; i < a.length; i++) { const t = i / SR, f = 1300 - 900 * t / 3.2; ph += TAU * f / SR; b.set(f, 4); a[i] = (Math.sin(ph) * .4 + b.p(W()) * .9) * Math.min(1, t / .5) * Math.min(1, (3.2 - t) / .4) * (1 - t / 6); } return norm(a, .75); } },
+    /* Rollen auf der Piste beim Start */
+    roll: { sr: 16000, loop: 1, f: r => { const a = buf(2.4), B = brn(r), l = bq('lp', 160); for (let i = 0; i < a.length; i++) { const t = i / SR; a[i] = l.p(B()) * 1.2; if (r() < 9 / SR) stoss(a, 70, 40, .01, .03, .5 + .5 * r(), t); } return norm(loop(a, .4), .8); } },
+    /* Umgebung für Zwischensequenzen und Missionen */
+    wellen: { sr: 22050, loop: 1, f: r => { const L = 8, a = buf(L + 1.2), B = brn(r), P = pn(r), l = bq('lp', 300), h = bq('hp', 2000); const ws = [0, 2.8 + r() * .6, 5.4 + r() * .6, 8.2]; for (let i = 0; i < a.length; i++) { const t = i / SR; let e = 0, fo = 0; for (const w of ws) { const q = t - w; if (q > 0 && q < 4) { e += Math.sin(Math.PI * Math.min(1, q / 1.4)) * Math.exp(-Math.max(0, q - 1.4) / .9); fo += q > .8 ? Math.min(1, (q - .8) / .35) ** 2 * Math.exp(-Math.max(0, q - 1.15) / .7) : 0; } } a[i] = l.p(B()) * (.4 + e) + h.p(P()) * fo * .5; } return norm(loop(a, 1.2), .75); } },
+    nacht: { sr: 22050, loop: 1, f: r => { const L = 6, a = buf(L + .6), B = brn(r), l = bq('lp', 220); for (let v = 0; v < 3; v++) { const f = 4300 + 900 * r(); let t = r() * .5; while (t < L + .3) { const np = 3 + (r() * 3 | 0); for (let k = 0; k < np; k++) chirp(a, t + k * .032, f, .018, .05 * (1 - v * .25), 0, r); t += .5 + .5 * r(); } } for (let i = 0; i < a.length; i++) a[i] += l.p(B()) * .25; return norm(loop(a, .6), .6); } },
+    /* Suzumushi, die Glockengrille des japanischen Herbstes */
+    grille: { sr: 22050, loop: 1, f: r => { const L = 6, a = buf(L + .6), B = brn(r), l = bq('lp', 200); for (let v = 0; v < 2; v++) { const f = 4500 + 300 * r(); let t = r(); while (t < L + .3) { chirp(a, t, f, .32 + .15 * r(), .07 * (v ? .6 : 1), 38, r); t += 1 + .6 * r(); } } for (let i = 0; i < a.length; i++) a[i] += l.p(B()) * .3; return norm(loop(a, .6), .55); } },
+    dschungel: { sr: 22050, loop: 1, f: r => { const L = 6, a = buf(L + .6), W = wn(r), c = bq('bp', 6000, 3), B = brn(r), l = bq('lp', 250); for (let i = 0; i < a.length; i++) { const t = i / SR; a[i] = c.p(W()) * (.5 + .5 * Math.sin(TAU * 118 * t)) * (.4 + .3 * Math.sin(TAU * t / L * 2)) * .5 + l.p(B()) * .3; } for (let k = 0; k < 7; k++) { const t = r() * L, f = 1700 + 1200 * r(); chirp(a, t, f, .12 + .1 * r(), .12, 0, r, .4 + .4 * r()); chirp(a, t + .2, f * 1.1, .1, .08, 0, r, -.3); } for (let v = 0; v < 2; v++) { const f = 4100 + 800 * r(); let t = r() * .6; while (t < L) { chirp(a, t, f, .018, .03, 0, r); t += .06 + .25 * r(); } } return norm(loop(a, .6), .6); } },
+    flugfeld: { sr: 22050, loop: 1, f: r => { const L = 6, a = buf(L + .8), m = motor(r, L + .8, { cyl: 14, rpm: 1500, red: .6875, bl: 3, var: .3, ex: [175, 520], prop: .5 }), l = bq('lp', 450), P = pn(r), b = bq('bp', 600, .6); for (let i = 0; i < a.length; i++) { const t = i / SR; a[i] = l.p(m[i]) * .35 * (.5 + .5 * Math.sin(TAU * t / (L + .8))) + b.p(P()) * .5; } for (let k = 0; k < 3; k++) modal(a, r() * L, [[2200 + 800 * r(), .12, .05], [3500, .06, .03]], 1, r); return norm(loop(a, .8), .6); } },
+    raum: { sr: 16000, loop: 1, f: r => { const a = buf(4.4), B = brn(r), l = bq('lp', 180); for (let i = 0; i < a.length; i++) { const t = i / SR; a[i] = l.p(B()) * .5 + Math.sin(TAU * 50 * t) * .015; } return norm(loop(a, .4), .25); } },
+    uhr: { sr: 22050, loop: 1, f: r => { const a = buf(2); for (let k = 0; k < 4; k++) modal(a, k * .5 + .02, [[k % 2 ? 2300 : 2650, .5, .012], [k % 2 ? 4100 : 4600, .2, .006], [900, .2, .02]], 1, r); return norm(a, .5); } },
+    regen: { sr: 22050, loop: 1, f: r => { const L = 4, a = buf(L + .5), P = pn(r), h = bq('hp', 1200), d = bq('bp', 3000, 1.5); for (let i = 0; i < a.length; i++) { const t = i / SR; a[i] = h.p(P()) * .35; if (r() < 300 / SR) burst(a, t, .001 + .002 * r(), .15 + .25 * r(), r, d); } for (let k = 0; k < 40; k++) chirp(a, r() * L, 900 + 900 * r(), .02, .08, 0, r, .5); return norm(loop(a, .5), .6); } },
+    feuer: { sr: 22050, loop: 1, f: r => { const L = 4, a = buf(L + .5), B = brn(r), l = bq('lp', 300), c = bq('bp', 2500, 1); for (let i = 0; i < a.length; i++) { const t = i / SR; a[i] = l.p(B()) * (.6 + .3 * Math.sin(TAU * 2 * t / L + 1) + .1 * Math.sin(TAU * 5 * t / L)); if (r() < 40 / SR) burst(a, t, .001 + .005 * r(), .3 + .7 * r(), r, c); } return norm(loop(a, .5), .7); } },
+    grollen: { sr: 16000, loop: 1, f: r => { const L = 8, a = buf(L + 1), B = brn(r), l = bq('lp', 70), m = bq('bp', 130, .8); for (let i = 0; i < a.length; i++) { const t = i / SR, s = .5 + .3 * Math.sin(TAU * t / L + 2) + .2 * Math.sin(TAU * 3 * t / L); const b = B(); a[i] = (l.p(b) * 1.4 + m.p(b) * .5) * s; } return norm(loop(a, 1), .8); } },
+    /* Musik: Taiko groß und klein, Koto (Saite), Shakuhachi (Bambusflöte), Bordun */
+    taiko: { sr: 22050, n: 3, f: (r, v) => norm(taiko(r, 1, [60, 54, 68][v], 2.2), [.95, .8, .65][v]) },
+    shime: { sr: 22050, n: 2, f: r => { const a = buf(.5); modal(a, 0, [[420, 1, .07], [690, .5, .045], [1180, .3, .025]], 1, r); burst(a, 0, .004, .6, r, bq('bp', 2200, 1)); return norm(a, .75); } },
+    /* Koto: Miyako-bushi auf D (D Es G A B); sechs Saiten, Zwischentöne per Tonhöhe */
+    koto: { sr: 32000, n: 6, f: (r, v) => { const f = [146.83, 155.56, 196, 220, 233.08, 293.66][v], a = ks(f, 3, .55, 2.4, r), b = bq('bp', 320, 1.5); for (let i = 0; i < a.length; i++) a[i] += b.p(a[i]) * .5; burst(a, 0, .002, .35, r, bq('hp', 2500)); return norm(fade(a, 0, .3), .8); } },
+    shaku: { sr: 24000, n: 4, f: (r, v) => norm(shaku(r, [293.66, 311.13, 392, 440][v], 3.4), .75) }, // D Es G A
+    /* Bordun auf D und A, 8 s; alle Frequenzen ganzzahlige Vielfache von 1/8 Hz */
+    pad: { sr: 16000, loop: 1, f: r => padL(r, [73.375, 73.25, 73.5, 110, 110.125, 146.75], [.45, .45, .45, .3, .3, .3], 380, 300, 160, 1, .9) },
+    /* Spannung: D gegen Es, dunkler */
+    padT: { sr: 16000, loop: 1, f: r => padL(r, [73.375, 73.5, 77.75, 155.5, 110], [.45, .45, .3, .18, .25], 300, 240, 120, 2, 1.1) },
+    /* Nachhall für alle Busse */
+    hall: { sr: 22050, f: r => hall(r, 2.2, 1.7) },
+  };
+  function render(name, v = 0) { const d = REC[name]; SR = d.sr || 32000; const r = rng(hsh(name) * 31 + v * 7919 + 13); for (let i = 0; i < 4; i++) r(); const a = d.f(r, v); return { sr: SR, ch: Array.isArray(a) ? a : [a] }; }
+  G.Klang = { REC, render, n: k => REC[k] ? REC[k].n || 1 : 0 };
+}
+klangModule(globalThis);
+/* ===== MUSIK: sparsam und adaptiv =====
+   Tonvorrat Miyako-bushi auf D (D Es G A B). Koto (Saite) und Shakuhachi (Bambusflöte) im Titel und in den Zwischensequenzen,
+   viel Stille dazwischen (Ma). Im Flug ein Bordun; je größer die Gefahr (MUS.I, 0..1), desto mehr Taiko und Spannung.
+   Ereignisse werden kurz im Voraus geplant (snd mit Verzögerung dl), damit der Takt auch bei schwankender Bildrate hält. */
+const MUS = { st: null, mood: null, I: 0, It: 0, nx: 0, bt: 0, ph: [] };
+/* Koto-Stufen: [Variante, Tonhöhe] (Varianten D Es G A B D', darüber eine Oktave höher gespielt) */
+const KOTO = [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [1, 2], [2, 2], [3, 2], [4, 2]];
+function muKoto(i, dl, v = .8) { const [k, r] = KOTO[Math.max(0, Math.min(KOTO.length - 1, i))]; snd('koto', { var: k, r, dl, v: v * muG(), x: 240 + (i - 4.5) * 22 }); } // Saiten leicht über das Stereobild verteilt, wie vor dem Instrument sitzend
+const muG = () => MUS.st === 'titel' ? 1.55 : 1;
+/* Eine Koto-Phrase: Schritte im Tonvorrat, lang-kurz, endet auf D oder A */
+function muPhrase(T0, n, beat) {
+  let i = 3 + (Math.random() * 4 | 0), t = 0;
+  for (let k = 0; k < n; k++) {
+    const last = k === n - 1; if (last) i = Math.random() < .6 ? 5 : 3;
+    muKoto(i, T0 + t, .55 + .35 * Math.random()); if (!last && Math.random() < .25) muKoto(i, T0 + t + beat * .18, .35); // Nachschlag wie mit dem Fingernagel
+    t += beat * [1, 1, 1.5, .5, 2][Math.random() * 5 | 0]; i += [-2, -1, -1, 1, 1, 2][Math.random() * 6 | 0]; i = Math.max(0, Math.min(9, i));
+  }
+  return t;
+}
+function muShaku(dl, v = .8) { snd('shaku', { var: Math.random() * 4 | 0, dl, v: v * muG(), x: 200 + 80 * Math.random() }); }
+/* Zustand: titel, manga, flug, still */
+function muSet(s) { if (s === MUS.st) return; MUS.st = s; MUS.nx = 0; if (s !== 'titel') lpOff('mu:wind', 2); if (s !== 'flug') { lpOff('mu:padT', 3); } if (s === 'still') lpOff('mu:pad', 2); }
+/* Stimmung einer Manga-Seite aus den Panel-Angaben */
+function muMood(toks) {
+  const h = k => toks.includes(k), m = h('trauer') || h('weint') ? 'trauer' : h('explosion') || h('rauch') || h('brennt') || h('schreck') || h('zorn') || h('torpedo') ? 'gefahr'
+    : h('abend') || h('sumida') || h('brief') || h('reiher') || h('lächelt') || h('lacht') ? 'sanft' : h('nacht') ? 'nacht' : h('schwarz') ? 'still' : null;
+  if (m && m !== MUS.mood) { MUS.mood = m; MUS.nx = 0; }
+}
+function muStinger(k) {
+  if (!ac || !AB) return; const d = .05;
+  if (k === 'start') { snd('taiko', { var: 0, dl: d, v: .9 }); muShaku(d + .7, .7); MUS.nx = ac.currentTime + 6; }
+  else if (k === 'hinterhalt') { for (let i = 0; i < 9; i++) snd('shime', { var: i % 2, dl: d + i * (.11 - i * .006), v: .4 + i * .06 }); snd('taiko', { var: 0, dl: d + .95, v: 1 }); snd('taiko', { var: 1, dl: d + 1.3, v: .9 }); MUS.It = Math.max(MUS.It, .8); }
+  else if (k === 'sieg') { lpOff('mu:padT', 2); [5, 3, 2, 1, 0].forEach((s, i) => muKoto(s, d + .4 + i * .62 + (i === 4 ? .4 : 0), .75)); MUS.nx = ac.currentTime + 8; }
+  else if (k === 'niederlage' || k === 'ende') { lpOff('mu:padT', 2); snd('bonsho', { dl: d + .3 }); MUS.nx = ac.currentTime + 10; }
+  else if (k === 'abschuss') { lpOff('mu:padT', 1); snd('taiko', { var: 1, dl: d + .2, v: .8 }); MUS.nx = ac.currentTime + 6; }
+}
+/* In jedem Bild: Bordun nachführen, das nächste Ereignis planen */
+function muFrame(dt) {
+  if (!ac || !AB) return; const T = ac.currentTime, s = MUS.st;
+  MUS.I += (MUS.It - MUS.I) * Math.min(1, dt / (MUS.It > MUS.I ? 1.2 : 6)); const I = MUS.I;
+  if (s === 'titel') { lp('mu:pad', 'pad', { v: .8, fade: 2 }); lp('mu:wind', 'wind', { v: .35, r: .8, bus: 'amb', fade: 3 }); }
+  else if (s === 'manga') lp('mu:pad', 'pad', { v: MUS.mood === 'still' ? 0 : MUS.mood === 'gefahr' ? .2 : .32, fade: 2.5 });
+  else if (s === 'flug') { lp('mu:pad', 'pad', { v: .14 + .3 * I, fade: 2 }); if (I > .5) lp('mu:padT', 'padT', { v: Math.min(.8, (I - .5) * 1.8), fade: 2 }); else lpOff('mu:padT', 3); }
+  if (MUS.nx > T + .25) return;
+  const at = Math.max(T + .05, MUS.nx) - T;
+  if (s === 'titel') { const beat = .7 + .3 * Math.random(); if (Math.random() < .3) { muShaku(at, .7); MUS.nx = T + at + 7 + 5 * Math.random(); } else MUS.nx = T + at + muPhrase(at, 3 + (Math.random() * 4 | 0), beat) + 4 + 6 * Math.random(); }
+  else if (s === 'manga') {
+    const m = MUS.mood;
+    if (m === 'trauer') { muShaku(at, .6); MUS.nx = T + at + 6 + 4 * Math.random(); }
+    else if (m === 'sanft') { MUS.nx = T + at + muPhrase(at, 2 + (Math.random() * 3 | 0), .8 + .3 * Math.random()) + 6 + 6 * Math.random(); }
+    else if (m === 'gefahr') { snd('taiko', { var: 1, dl: at, v: .55 }); snd('taiko', { var: 2, dl: at + .38, v: .35 }); MUS.nx = T + at + 3.2; }
+    else if (m === 'nacht') { muKoto(Math.random() < .5 ? 0 : 3, at, .4); MUS.nx = T + at + 9 + 6 * Math.random(); }
+    else MUS.nx = T + 2;
+  }
+  else if (s === 'flug') {
+    const bpm = 64 + 34 * I, b = 60 / bpm, k = MUS.bt++ % 8; // Achtel; Taiko auf 1 (und 5 ab mittlerer Gefahr), Shime-Daiko darüber
+    if (I > .3) { if (k === 0) snd('taiko', { var: 0, dl: at, v: .45 + .5 * I }); if (k === 4 && I > .5) snd('taiko', { var: 1, dl: at, v: .3 + .5 * I }); if (k === 6 && I > .62) snd('taiko', { var: 2, dl: at, v: .5 * I });
+      if (I > .72 && k % 2 === 1) snd('shime', { var: k % 4 === 1 ? 0 : 1, dl: at, v: .25 + .4 * (I - .72) * 3.5 }); }
+    MUS.nx = T + at + b / 2;
+  }
+  else MUS.nx = T + 1;
+}
 /* ===== EINGABE ===== */
 const K={};
 addEventListener('keydown',e=>{K[e.code]=1;au();if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
@@ -2524,7 +2920,7 @@ addEventListener('keydown',e=>{K[e.code]=1;au();if(['Space','ArrowUp','ArrowDown
  if(e.code=='KeyP'||e.code=='Escape')pause();if(e.code=='Enter'){if(st=='over')startLevel();else action()}});
 addEventListener('keyup',e=>{K[e.code]=0;if((e.code=='Space'||e.code=='KeyB')&&P)P.cf=0});addEventListener('blur',()=>{if(st=='play')st='pause';if(P)P.cf=0});
 const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
-cv.addEventListener('pointerdown',e=>{au();const[x,y]=pt(e);
+cv.addEventListener('pointerdown',e=>{au();if(typeof tonOpen!=='undefined'&&tonOpen){tonClose();return}const[x,y]=pt(e);
  if(st=='title')titleTap(x,y);
  else if(st=='manga')mTap(x,y);else if(st=='log')campDown(x,y,e.pointerId);else if(st=='debrief')action();else if(st=='over')overTap(x,y);else if(st=='pause')pause();
  else if(st=='play'&&P){drag={id:e.pointerId,sx:x,sy:y,px:P.tx,py:P.ty};cv.setPointerCapture(e.pointerId)}});
@@ -2772,14 +3168,14 @@ function mRun(){const M=MG;
   if(o.k==='ende'){mEnd(o.id);return}}
  openLog()}
 function mTap(x,y){const M=MG;if(!M)return;if(x>W-160&&y<52){M.ff=1;mRun();return}
- if(M.ch){const opts=M.ch.o,y0=H-48-opts.length*66;opts.forEach((q,i)=>{const by=y0+i*66;if(y>=by&&y<by+58&&M.ch){M.ch=null;mEff(q.e);SAVE.sto.log.push({c:q.t});if(q.to){if(!(q.to in M.lab))throw new Error(M.id+': Marke fehlt: '+q.to);M.pc=M.lab[q.to]}mRun()}});return}
- if(M.card){const id=M.card;M.card=null;startMissionId(id);return}
+ if(M.ch){const opts=M.ch.o,y0=H-48-opts.length*66;opts.forEach((q,i)=>{const by=y0+i*66;if(y>=by&&y<by+58&&M.ch){M.ch=null;snd('tok');mEff(q.e);SAVE.sto.log.push({c:q.t});if(q.to){if(!(q.to in M.lab))throw new Error(M.id+': Marke fehlt: '+q.to);M.pc=M.lab[q.to]}mRun()}});return}
+ if(M.card){const id=M.card;M.card=null;snd('klack');startMissionId(id);return}
  if(M.endp){openLog();return}
  mRun()}
-function mPage(o){const M=MG;if(M.page&&M.page.panels.length)M.prev={pg:M.page,t:0};const polys=(LAY[o.lay]||LAY['1']).map(a=>inset(a.map((v,i)=>i%2?PGY+v*PGH:PGX+v*PGW),5));M.page={lay:o.lay,dark:o.dark,polys,panels:[],t:0}}
+function mPage(o){const M=MG;if(M.page&&M.page.panels.length){M.prev={pg:M.page,t:0};snd('blatt',{rj:.1})}const polys=(LAY[o.lay]||LAY['1']).map(a=>inset(a.map((v,i)=>i%2?PGY+v*PGH:PGX+v*PGW),5));M.page={lay:o.lay,dark:o.dark,polys,panels:[],t:0}}
 function mPanel(o){const M=MG;if(!M.page||M.page.panels.length>=M.page.polys.length)mPage({lay:'1'});const pg=M.page,poly=pg.polys[pg.panels.length];
  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<poly.length;i+=2){x0=Math.min(x0,poly[i]);x1=Math.max(x1,poly[i]);y0=Math.min(y0,poly[i+1]);y1=Math.max(y1,poly[i+1])}
- const p={o,poly,bb:[x0,y0,x1-x0,y1-y0],bs:[],t:0,seed:7+M.pc*131+pg.panels.length*17};mDraw(p);pg.panels.push(p)}
+ const p={o,poly,bb:[x0,y0,x1-x0,y1-y0],bs:[],t:0,seed:7+M.pc*131+pg.panels.length*17};mDraw(p);pg.panels.push(p);if(typeof tonPanel==='function')tonPanel(o.toks)}
 /* Panelbild zeichnen und zwischenspeichern; Platz für Sprechblasen merken */
 function mDraw(p){const[x0,y0,w,h]=p.bb,q=document.createElement('canvas');q.width=Math.ceil(w*DPR);q.height=Math.ceil(h*DPR);const c=q.getContext('2d');p.cv=q;p.need=null;if(!c||!c.setTransform)return;c._b=[DPR];mB(c);
  const t=p.o.toks,r=SR(p.seed),who=CH[t[0]]&&t[0]!=='funk'?t[0]:null;c.save();pl(c,p.poly.map((v,i)=>i%2?v-y0:v-x0),1);c.clip();
@@ -2804,7 +3200,7 @@ function mDraw(p){const[x0,y0,w,h]=p.bb,q=document.createElement('canvas');q.wid
  c.restore();p.by=0;p.letter=t[0]==='brief';p.dark=t[0]==='schwarz'}
 /* ---------- Sprechblasen ---------- */
 const MFONT='600 15px system-ui,sans-serif',NFONT='italic 15px Georgia,serif',LFONT='italic 17px Georgia,serif';
-function mSay(o){const M=MG,pg=M.page;if(!pg||!pg.panels.length)mPanel({toks:['weiss']});const p=pg.panels[pg.panels.length-1],[fx,fy,fw,fh]=p.free||p.bb;
+function mSay(o){if(o.ty==='sfx'&&typeof tonLaut==='function')tonLaut(o.t);const M=MG,pg=M.page;if(!pg||!pg.panels.length)mPanel({toks:['weiss']});const p=pg.panels[pg.panels.length-1],[fx,fy,fw,fh]=p.free||p.bb;
  if(o.ty==='sfx'){p.bs.push({o,x:fx+fw*.55,y:fy+fh*.45,t:0});return}
  g.font=o.ty==='narr'?(p.letter||p.dark?LFONT:NFONT):MFONT;const maxw=p.dark?fw:p.letter?fw*.72:Math.min(fw-16,o.ty==='narr'?fw-16:236),lines=wrap(o.t,maxw-(o.ty==='narr'?16:26)),lh=p.letter||p.dark?27:19;
  const bw=Math.min(maxw,Math.max(...lines.map(l=>g.measureText(l).width))+(o.ty==='narr'?18:34)),bh=lines.length*lh+(o.ty==='narr'?14:22),tag=o.w&&p.o.toks[0]!==o.w;
@@ -2844,7 +3240,7 @@ function mangaR(dt){const M=MG;if(!M)return;M.t+=dt;g.drawImage(paperBg(),0,0,W,
  else if(M.wait&&!M.card&&!M.endp&&((M.t*2|0)%2))T('▸',W-22,H-14,16,M.page&&M.page.dark?PAPER:INK,'right')}
 /* Titelseite einer Mission (Kapitelanfang) und Ende eines Aktes */
 function mCard(id){const i=LEVELS.findIndex(L=>L.id===id);SAVE.sto.at='m:'+id;SAVE.sto.snap={f:{...SAVE.sto.f},n:SAVE.sto.log.length};store();if(!MG)MG={id:'',ops:[],lab:{},pc:0,page:null,t:0};MG.prev=MG.page?{pg:MG.page,t:0}:null;MG.page=null;MG.ch=null;MG.card=id;MG.cardT=0;st='manga';if(i>=0){lvl=i;terPrefetch(i);prefM(i);if(typeof need3==='function')need3(LEVELS[i].pl,true)}}
-function mEnd(id){const M=MG;M.prev=M.page?{pg:M.page,t:0}:null;M.page=null;M.endp=id||'akt1';SAVE.sto.at='s:ende';SAVE.sto.done=M.endp;store()}
+function mEnd(id){const M=MG;if(typeof muStinger==='function')muStinger('ende');M.prev=M.page?{pg:M.page,t:0}:null;M.page=null;M.endp=id||'akt1';SAVE.sto.at='s:ende';SAVE.sto.done=M.endp;store()}
 function cardPage(M){const k=Math.min(1,(M.cardT=(M.cardT||0)+1/60)/.4);g.globalAlpha=k;g.fillStyle=INK;g.fillRect(0,0,W,H);g.beginPath();g.arc(W/2,250,120,0,TAU);g.fillStyle=AKA;g.fill();for(let i=0;i<12;i++){g.fillStyle=INK;g.fillRect(0,262+i*9,W,3.5)}
  if(M.card){const L=LEVELS.find(L=>L.id===M.card)||{},n=LEVELS.slice(0,LEVELS.indexOf(L)+1).filter(L=>!L.alt).length;T(ACTS[L.act]||'',W/2,430,14,'#9a8a6a','center');T('MISSION '+n,W/2,470,20,'#c9a56a','center');T(L.name||'',W/2,516,32,PAPER,'center');g.fillStyle='rgba(201,165,106,.6)';g.fillRect(150,540,180,1);
   T(L.date||'',W/2,578,20,PAPER,'center');T((L.place||'')+' · '+(L.layer||''),W/2,606,15,'#9a9a90','center');g.font='600 17px Georgia,serif';g.textAlign='center';g.fillStyle='#d8cfbd';wrap(L.obj||'',380).forEach((s,i)=>g.fillText(s,W/2,660+i*26));T('Tippen zum Start ▸',W-24,H-24,14,'#9a9a90','right')}
@@ -2865,8 +3261,8 @@ function campDown(x,y,id){if(y>=LY0&&y<LY1)cdrag={id,y0:y,c0:cy,m:0};else campTa
 function campMove(x,y,id){if(!cdrag||cdrag.id!==id)return;if(Math.abs(y-cdrag.y0)>8)cdrag.m=1;if(cdrag.m)cy=cl2(cdrag.c0-(y-cdrag.y0),0,cyMax())}
 function campUp(x,y,id){cdrag=null}
 function campTap(x,y){
- if(y>=88&&y<132){for(let j=0;j<3;j++)if(x>=24+j*148&&x<160+j*148){dif=j;store()}return}
- if(y>=716&&y<772){if(x<160){st='title';return}if(x<320){if(newAsk){newCampaign()}else newAsk=1;return}if(SAVE.sto.done!==undefined&&SAVE.sto.at==='s:ende')return;resume()}}
+ if(y>=88&&y<132){for(let j=0;j<3;j++)if(x>=24+j*148&&x<160+j*148){dif=j;store();snd('tok')}return}
+ if(y>=716&&y<772){snd('klack');if(x<160){st='title';return}if(x<320){if(newAsk){newCampaign()}else newAsk=1;return}if(SAVE.sto.done!==undefined&&SAVE.sto.at==='s:ende')return;resume()}}
 function campR(){g.fillStyle='rgba(8,8,9,.94)';g.fillRect(0,0,W,H);const q=g.createLinearGradient(0,0,0,220);q.addColorStop(0,'rgba(124,42,32,.38)');q.addColorStop(1,'rgba(124,42,32,0)');g.fillStyle=q;g.fillRect(0,0,W,220);
  T('LOGBUCH',240,48,28,'#e8e2d4','center');T('Oberleutnant zur See Ren Takigawa · Jagdgruppe Shirasagi',240,74,12,'#9a9a90','center');
  for(let j=0;j<3;j++)btn(24+j*148,88,136,40,DNAME[j],1,j===dif?'#d0b070':'rgba(184,154,90,.35)');
@@ -2878,9 +3274,9 @@ function campR(){g.fillStyle='rgba(8,8,9,.94)';g.fillRect(0,0,W,H);const q=g.cre
  g.restore();const m=cyMax();if(m>0){const h=(LY1-LY0)*(LY1-LY0)/(LY1-LY0+m);g.fillStyle='rgba(184,154,90,.35)';g.fillRect(470,LY0+(LY1-LY0-h)*cy/m,3,h)}
  const end=SAVE.sto.at==='s:ende';btn(16,716,136,52,'TITEL',1,'#7a7870');btn(162,716,152,52,newAsk?'WIRKLICH NEU?':'NEUE KAMPAGNE',1,newAsk?'#b04a3a':'#7a7870');btn(324,716,140,52,end?'AKT II FOLGT':SAVE.sto.at?'WEITER':'BEGINNEN',!end)}
 /* Titel: Fortsetzen oder neu beginnen, Logbuch */
-function titleTap(x,y){if(x<90||x>=390)return;if(y>=560&&y<616){if(SAVE.sto.at&&SAVE.sto.at!=='s:ende')resume();else if(SAVE.sto.at==='s:ende')openLog();else newCampaign()}else if(y>=632&&y<688)openLog()}
+function titleTap(x,y){if(x<90||x>=390)return;if(y>=560&&y<616){snd('klack');if(SAVE.sto.at&&SAVE.sto.at!=='s:ende')resume();else if(SAVE.sto.at==='s:ende')openLog();else newCampaign()}else if(y>=632&&y<688){snd('klack');openLog()}}
 /* Gescheitert: neu versuchen oder die Niederlage annehmen (die Geschichte geht weiter) */
-function overTap(x,y){if(y>=500&&y<552){if(x<240)startLevel();else afterMission(RES&&RES.why==='Abgeschossen'?'down':'lose')}}
+function overTap(x,y){if(y>=500&&y<552){snd('klack');if(x<240)startLevel();else afterMission(RES&&RES.why==='Abgeschossen'?'down':'lose')}}
 /* Bilder einer Mission vorziehen: Flugzeuge, Schiffe und Verbündete aus dem Drehbuch */
 function prefM(i){if(typeof needArt!=='function')return;const L=LEVELS[i],ks=new Set();setEra(eraOf(L));for(const s of L.script||[])if(s.ty){ks.add(EN[s.ty].s);if(EN[s.ty].ts)ks.add(EN[s.ty].ts)}for(const a of L.allies||[])ks.add(AL[a.k].s);for(const d of(L.terrain.defs||[])){ks.add(EN[d[0]].s);ks.add(EN[d[0]].ts)}for(const d of(L.terrain.own||[])){ks.add(AL[d[0]].s);ks.add(AL[d[0]].ts)}ks.forEach(k=>k&&ARTS[k]&&needArt(k,true))}
 /* Mission aus dem Drehbuch starten; nach dem Ende geht es in der Szene after weiter */
@@ -2893,14 +3289,15 @@ function onTarget(x,y,rng=520){for(const e of en){if(e.dead||e.armored||e.d.part
 /* Eine Salve aus allen Rohren einer Waffengruppe; Flügelkanonen laufen auf den Treffpunkt (conv) zusammen */
 function salvo(G){const gn=GUNS[G.g];for(const x0 of G.x){const a=-Math.PI/2+Math.atan(-x0/G.conv)+rr(-gn.spr,gn.spr);pb.push({x:P.x+x0,y:P.y+G.y,vx:Math.cos(a)*gn.v,vy:Math.sin(a)*gn.v,d:gn.d,k:gn.k,pl:1});muzzle(P.x+x0,P.y+G.y,gn.k?6:3.5)}P.shots+=G.x.length}
 function guns(dt){if(st!='play'||P.dead>0)return;const pl=P.pl;P.mc-=dt;P.cc-=dt;
- if(P.mg>0&&P.mc<=0&&onTarget(P.x,P.y)){P.mc=GUNS[pl.mg.g].rate;salvo(pl.mg);P.mg=Math.max(0,P.mg-pl.mg.x.length);if(R()<.4)tone(200,.03,'square',.008);if(!P.mg)tx.push({x:P.x,y:P.y-44,s:'7,7 mm leer',c:'#b89a5a',life:1.6})}
- if(P.cf&&P.ca>0&&P.cc<=0){P.cc=GUNS[pl.can.g].rate;salvo(pl.can);P.ca=Math.max(0,P.ca-pl.can.x.length);tone(80,.08,'sawtooth',.03,45);shk=Math.max(shk,1.2);if(!P.ca)tx.push({x:P.x,y:P.y-44,s:'20 mm leer',c:'#b89a5a',life:1.6})}}
+ if(P.mg>0&&P.mc<=0&&onTarget(P.x,P.y)){P.mc=GUNS[pl.mg.g].rate;salvo(pl.mg);P.mg=Math.max(0,P.mg-pl.mg.x.length);snd('mg77',{x:P.x,rj:.06});if(!P.mg)tx.push({x:P.x,y:P.y-44,s:'7,7 mm leer',c:'#b89a5a',life:1.6})}
+ if(P.cf&&P.ca>0&&P.cc<=0){P.cc=GUNS[pl.can.g].rate;salvo(pl.can);P.ca=Math.max(0,P.ca-pl.can.x.length);snd('can20',{x:P.x,rj:.05});shk=Math.max(shk,1.2);if(!P.ca)tx.push({x:P.x,y:P.y-44,s:'20 mm leer',c:'#b89a5a',life:1.6})}
+ else if(P.cf&&!P.ca&&P.cc<=0){P.cc=.3;snd('tok',{v:.35,r:1.7})}} // leer: nur das Klicken des Abzugs
 
 /* Verbündete: halten ihren Platz im Verband (fx, fy), der Rottenflieger (wing) folgt dem Spieler. Zustände:
    fly, burn (brennt, fliegt weiter), fall (stürzt), leave (fliegt aus dem Bild), dive (Sturzangriff), pull (abfangen und heim), gone */
 function makeAllies(L){return(L.allies||[]).map((a,i)=>{const d=AL[a.k];return{...a,d,i,hp:d.hp,mhp:d.hp,fx:a.x??300,fy:a.y??736,x:a.wing?P.x+62:a.x,y:H+90+(a.y||600)*.25,st:'fly',t:0,ph:R()*6,gc:rr(.4,1.4),gs:1,rot:Math.PI,hit:0}}).map(a=>(isWm(a)&&wmInit(a),a))}
 const flying=a=>a.st=='fly'||a.st=='burn'||a.st=='dive';
-function allyHit(a,d){a.hit=.08;if(R()<.3)hitFx(a.x+rr(-8,8),a.y+rr(-8,8),.7);if(a.inv)return;a.hp-=d*.5*DIF[dif].ad/DIF[dif].dm;if(a.hp<=0)allyDown(a)}
+function allyHit(a,d){a.hit=.08;snd('hitE',{x:a.x,y:a.y,v:.6,rj:.2});if(R()<.3)hitFx(a.x+rr(-8,8),a.y+rr(-8,8),.7);if(a.inv)return;a.hp-=d*.5*DIF[dif].ad/DIF[dif].dm;if(a.hp<=0)allyDown(a)}
 function allyDown(a){a.st='fall';a.lost=1;a.vx=rr(-40,40);a.vy=rr(30,60);a.spin=rr(-1.2,1.2);boom(a.x,a.y,.8);tx.push({x:a.x,y:a.y-30,s:a.k=='val'?'Bomber verloren':'Maschine verloren',c:'#c45a4c',life:1.8});
  if(a.strag)for(const o of OBS)if(o.kind==='protect')objSet(o.id,'fail');
  const G=LEVELS[lvl].goal;if(G&&G.t=='protect'&&a.who==G.who){radio('funk','Sakaki ist getroffen!');ev.push({t:2.6,f:()=>endMission(0,'Kōji abgeschossen')})}
@@ -2938,7 +3335,7 @@ function radio(w,s){RAD={w,s,life:4.6}}
 const RPC={};
 function rPort(w){if(!CH[w]||w==='funk')return null;if(RPC[w]!==undefined)return RPC[w];const q=document.createElement('canvas');q.width=q.height=Math.round(56*DPR);const c=q.getContext('2d');if(!c||!c.setTransform)return RPC[w]=null;c._b=[DPR];mB(c);c.fillStyle=PAPER;c.fillRect(0,0,56,56);gt(c,56,56,.35,.05);head(c,CH[w],{x:28,y:27,s:12.5,ex:'ernst'});return RPC[w]=q}
 /* Nebenziele: kills (Abschüsse eines Typs), protect (der Nachzügler kommt durch); Folgen in der Geschichte über Werte m1_n1 usw. */
-function objSet(id,s){const o=OBS.find(o=>o.id===id);if(!o||o.st===s)return;if(o.st==='ok'||o.st==='fail')return;o.st=s;OBJB={s,t:o.t,life:3};if(s==='ok')tone(660,.2,'triangle',.03);else if(s==='fail')tone(140,.3,'sawtooth',.03,80)}
+function objSet(id,s){const o=OBS.find(o=>o.id===id);if(!o||o.st===s)return;if(o.st==='ok'||o.st==='fail')return;o.st=s;OBJB={s,t:o.t,life:3};if(s==='ok')snd('rin');else if(s==='fail')snd('moku')}
 function objKill(e){for(const o of OBS)if(o.kind==='kills'&&o.st==='aktiv'&&(!o.ty||o.ty===e.ty)&&++o.c>=o.n)objSet(o.id,'ok')}
 function objFinish(){for(const o of OBS)if(o.st==='aktiv'){if(o.kind==='protect'){const a=al.find(a=>a.strag||a.pid===o.id);objSet(o.id,a&&!a.lost?'ok':'fail')}else objSet(o.id,'fail')}}
 /* Ereignisse aus dem Drehbuch (evt in 02-data.js) */
@@ -2977,7 +3374,7 @@ const sigProt=()=>al.some(a=>!isWm(a)&&flying(a)&&!a.inv)||al.some(a=>a.own&&a.d
 /* Ziel vor Rens Nase: vorn, nah an seiner Flugbahn */
 function sigTarget(){let b=null,bs=1e9;for(const e of en){if(e.dead||e.d.g||e.y<20||e.y>P.y-20)continue;const s=Math.abs(e.x-P.x)*2.2+(P.y-e.y)*.4;if(Math.abs(e.x-P.x)<130&&s<bs){bs=s;b=e}}return b}
 /* Befehl geben; Rückgabe: angekommen ja oder nein */
-function signal(k){const a=sigWm();sigClose();if(!a||!P||P.dead>0||st!=='play')return false;P.rock=.7;
+function signal(k){const a=sigWm();sigClose();if(!a||!P||P.dead>0||st!=='play')return false;P.rock=.7;snd('wisch',{x:P.x,v:.7});
  const d=Math.hypot(a.x-P.x,a.y-P.y);if(d>SIG.rng||!onScr(a,-10)){tx.push({x:P.x,y:P.y-48,s:'Zu weit weg, er sieht das Zeichen nicht',c:'#8a8a82',life:1.8});return false}
  let tg=null;if(k==='ziel'){tg=sigTarget();if(!tg){tx.push({x:P.x,y:P.y-48,s:'Kein Gegner vor der Nase',c:'#8a8a82',life:1.6});return false}}
  if(k==='schutz'&&!sigProt()){tx.push({x:P.x,y:P.y-48,s:'Hier gibt es nichts zu schützen',c:'#8a8a82',life:1.6});return false}
@@ -2989,7 +3386,7 @@ const SGB=document.getElementById('sig'),SGF=document.getElementById('sigf');let
 function sigBtn(){const a=st=='play'&&P&&P.dead<=0?sigWm():null,s=a?(a.cmd||'frei')+(SIGO>0?'o':''):'';if(s===sgS)return;sgS=s;SGB.hidden=!a;SGF.hidden=!(a&&SIGO>0);if(!a)return;
  if(!SGF.children)return;SGB.lastChild.style.visibility=SIGO>0?'hidden':'';const c=SIG.cmds.find(c=>c.k===(a.cmd||'frei'));SGB.lastChild.textContent=c.k==='schutz'&&!al.some(b=>!isWm(b)&&flying(b)&&!b.inv)?SIG.cmds[2].ns:c.n;
  for(const b of SGF.children){const k=b.dataset.k;b.classList.toggle('on',k===(a.cmd||'frei'));if(k==='schutz'){const ships=!al.some(x=>!isWm(x)&&flying(x)&&!x.inv);b.textContent=ships?SIG.cmds[2].ns:SIG.cmds[2].n;b.disabled=!sigProt()}}}
-function sigOpen(){if(!sigWm())return;SIGO=SIG.auto;sgS=null}
+function sigOpen(){if(!sigWm())return;snd('tok',{v:.5});SIGO=SIG.auto;sgS=null}
 function sigClose(){SIGO=0;sgS=null}
 {if(SGB&&SGF&&SGF.appendChild){SGB.addEventListener('pointerdown',e=>{e.stopPropagation&&e.stopPropagation();au();SIGO>0?sigClose():sigOpen()});SGB.addEventListener('contextmenu',e=>e.preventDefault&&e.preventDefault());
   for(const c of SIG.cmds){const b=document.createElement('button');b.dataset.k=c.k;b.textContent=c.n;b.setAttribute('aria-label',c.n+' ('+c.z+')');
@@ -3041,8 +3438,8 @@ function wmGuns(a,e,dt){const w=a.w;a.wfc-=dt;a.wcc-=dt;if(!e||!onScr(a,-4))retu
  const t=d/gm.v,ax=e.x+(e.vx||0)*t*w.acc,ay=e.y+(e.vy||0)*t*w.acc;let da=Math.atan2(ay-a.y,ax-a.x)-a.hd;da=Math.atan2(Math.sin(da),Math.cos(da));if(Math.abs(da)>.09+e.d.r/Math.max(d,60)*.5)return;
  {const px=P.x-a.x,py=P.y-a.y,pd=Math.hypot(px,py);let pa=Math.atan2(py,px)-a.hd;pa=Math.atan2(Math.sin(pa),Math.cos(pa));if(pd<d&&Math.abs(pa)<.25)return}
  const shot=(g2,x0)=>{const an=a.hd+rr(-g2.spr,g2.spr),c=Math.cos(a.hd),sn=Math.sin(a.hd);pb.push({x:a.x-sn*x0+c*12,y:a.y+c*x0+sn*12,vx:Math.cos(an)*g2.v,vy:Math.sin(an)*g2.v,d:g2.d,k:g2.k,al:1,wg:1});muzzle(a.x-sn*x0+c*12,a.y+c*x0+sn*12,g2.k?5:3)};
- if(a.wmg>0&&a.wfc<=0){a.wfc=gm.rate*1.4;shot(gm,-3);shot(gm,3);a.wmg=Math.max(0,a.wmg-2)}
- if(a.wca>0&&a.wcc<=0&&d<w.can20){a.wcc=gc.rate*1.6;shot(gc,-12);shot(gc,12);a.wca=Math.max(0,a.wca-2)}
+ if(a.wmg>0&&a.wfc<=0){a.wfc=gm.rate*1.4;shot(gm,-3);shot(gm,3);snd('mg77',{x:a.x,y:a.y,v:.45,rj:.1});a.wmg=Math.max(0,a.wmg-2)}
+ if(a.wca>0&&a.wcc<=0&&d<w.can20){a.wcc=gc.rate*1.6;shot(gc,-12);shot(gc,12);snd('can20',{x:a.x,y:a.y,v:.5,rj:.1});a.wca=Math.max(0,a.wca-2)}
  if(a.wmg<w.mg*.15&&!a.wlow){a.wlow=1;wSay(a,'low','Meine Trommeln sind fast leer, Ren.')}
  if(!a.wmg&&!a.wca&&a.wlow<2){a.wlow=2;a.rcd=0;wSay(a,'dry','Ich bin leer. Ich bleib an dir dran.')}}
 /* Ein Schritt des Rottenfliegers */
@@ -3173,11 +3570,11 @@ function upFtr(e,dt){const d=e.d,bv=DIF[dif].bv;e.sT+=dt;e.cd=(e.cd||0)-dt;press
  if(!onScr(e,70)&&(e.st==='ext'||e.st==='evade'||e.st==='turn'||e.st==='leave'||e.st==='run'||e.st==='in'&&e.sT>6)){
   if(e.st!=='leave'&&e.left>0&&st==='play'&&!home&&e.t<70){setSt(e,'out');e.wt=rr(.8,2.2);e.x=-400;e.y=-400;e.tgO=null}else e.dead=1}}
 /* Flak mit Zeitzünder: Granate fliegt zum vorausberechneten Treffpunkt, Sperrfeuer streut darum, dort zerplatzt sie zur dunklen Wolke */
-function flakFire(e,f){const T=nearT(e);if(!T)return;const v=f.v*DIF[dif].bv,acc=cl2((e.d.acc||.5)*DIF[dif].acc,0,1),[vx,vy]=velOf(T);
+function flakFire(e,f){const T=nearT(e);if(!T)return;snd(f.fz.r>=30?'aa5':'aa25',{x:e.x,y:e.y,rj:.1});const v=f.v*DIF[dif].bv,acc=cl2((e.d.acc||.5)*DIF[dif].acc,0,1),[vx,vy]=velOf(T);
  let t=Math.hypot(T.x-e.x,T.y-e.y)/v;t=Math.hypot(T.x+vx*t*acc-e.x,T.y+vy*t*acc-e.y)/v;
  for(let i=0;i<f.n;i++){const sc=f.fz.sc*(1.25-acc*.5),bx=T.x+vx*t*acc+rr(-sc,sc),by=T.y+vy*t*acc+rr(-sc,sc),ft=Math.hypot(bx-e.x,by-e.y)/v,a=Math.atan2(by-e.y,bx-e.x);
   eb.push({x:e.x,y:e.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,k:1,fz:ft,fr:f.fz.r,d:ED*DIF[dif].dm*rr(.9,1.1)})}}
-function flakBurst(b){for(let i=0;i<3;i++)fx.push({x:b.x+rr(-7,7),y:b.y+rr(-6,6),vx:rr(-8,8),vy:V*.92,life:rr(2.2,3),m:3,r:b.fr*rr(.55,.8),k:4}); // drei Ballen: unregelmäßige Wolke
+function flakBurst(b){snd('flak',{x:b.x,y:b.y,rj:.12,v:b.fr>=30?1:.75});for(let i=0;i<3;i++)fx.push({x:b.x+rr(-7,7),y:b.y+rr(-6,6),vx:rr(-8,8),vy:V*.92,life:rr(2.2,3),m:3,r:b.fr*rr(.55,.8),k:4}); // drei Ballen: unregelmäßige Wolke
  fx.push({x:b.x,y:b.y,vx:0,vy:V,life:.09,m:.09,r:b.fr*.32,k:5});
  const dp=Math.hypot(b.x-P.x,b.y-P.y);if(P.dead<=0&&dp<b.fr){hitP(b.d*(1.1-dp/b.fr*.6))}else if(P.dead<=0&&dp<b.fr*2.2)shk=Math.max(shk,2);
  for(const a of al)if((a.st=='fly'||a.st=='burn')&&Math.hypot(b.x-a.x,b.y-a.y)<b.fr+a.d.r*.4)allyHit(a,b.d*.8)}
@@ -3207,9 +3604,9 @@ function hitFx(x,y,n=1){for(let i=0;i<3+2*n;i++){const a=rr(0,TAU),v=rr(80,220);
 /* Mündungsfeuer: kurzes, mattes Aufblitzen an der Waffe */
 function muzzle(x,y,r=4){fx.push({x,y,vx:0,vy:0,life:.05,m:.05,r,k:8})}
 /* Fontäne beim Aufschlag im Wasser: grauweißer Ring und Gischt, die zurückfällt */
-function splash(x,y,s=1){fx.push({x,y,vx:0,vy:V,life:1.8,m:1.8,r:11*s,k:9});for(let i=0;i<6*s;i++){const a=rr(0,TAU),v=rr(10,40)*s;fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v+V,life:rr(.6,1.1),m:1.1,r:rr(4,8)*s,k:1,wt:1})}}
+function splash(x,y,s=1){snd(s>=1.5?'geysir':'splash',{x,y,rj:.1});fx.push({x,y,vx:0,vy:V,life:1.8,m:1.8,r:11*s,k:9});for(let i=0;i<6*s;i++){const a=rr(0,TAU),v=rr(10,40)*s;fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v+V,life:rr(.6,1.1),m:1.1,r:rr(4,8)*s,k:1,wt:1})}}
 /* Aufschlag an Land: Feuerball, Trümmer, eine Rauchsäule, die eine Weile steht */
-function groundHit(x,y,s=1){boom(x,y,.7*s);debris(x,y,4,60);for(let i=0;i<8;i++)ev.push({t:i*.22,f:()=>fx.push({x:x+rr(-5,5),y:y-i*1.2,vx:rr(-6,6),vy:V,life:2.6,m:2.6,r:rr(10,16)*s,k:1,dk:1})})}
+function groundHit(x,y,s=1){snd('crunch',{x,y,rj:.1});boom(x,y,.7*s);debris(x,y,4,60);for(let i=0;i<8;i++)ev.push({t:i*.22,f:()=>fx.push({x:x+rr(-5,5),y:y-i*1.2,vx:rr(-6,6),vy:V,life:2.6,m:2.6,r:rr(10,16)*s,k:1,dk:1})})}
 /* Abschuss: die Maschine stürzt trudelnd, brennt und schlägt auf */
 function wreck(e){const s=e.d.s;wr.push({s,x:e.x,y:e.y,vx:(e.vx||0)*.45,vy:(e.vy||0)*.45,rot:e.rot,spin:rr(-2.4,2.4),gs:e.gs||1,r:e.d.r,t:0,fire:R()<.8});debris(e.x,e.y,6,120)}
 function upWrecks(dt){for(const w of wr){w.t+=dt;w.x+=w.vx*dt;w.y+=(w.vy+V*.55)*dt;w.vx*=1-dt*.6;w.vy*=1-dt*.6;w.rot+=w.spin*dt;w.gs-=dt*.24;
@@ -3243,12 +3640,12 @@ function upOwn(a,dt){a.t+=dt;a.hit-=dt;const d=a.d;
  ownFlak(a,dt)}
 /* Eigene Flak: Granate mit Zeitzünder auf den vorausberechneten Punkt eines Angreifers; trifft Gegner in der Nähe der Sprengwolke */
 function ownFlak(a,dt){const A=a.d.aa;if(!A||a.y<10||a.y>H-20||(a.gc-=dt)>0)return;a.gc=A.rate*rr(.8,1.25);
- let t=null,m=A.rng*A.rng;for(const e of en){if(e.dead||e.d.g||e.st==='out'||e.y<20||e.y>H-40)continue;const q=(e.x-a.x)**2+(e.y-a.y)**2;if(q<m){m=q;t=e}}if(!t)return;
+ let t=null,m=A.rng*A.rng;for(const e of en){if(e.dead||e.d.g||e.st==='out'||e.y<20||e.y>H-40)continue;const q=(e.x-a.x)**2+(e.y-a.y)**2;if(q<m){m=q;t=e}}if(!t)return;snd('aa25',{x:a.x,y:a.y,v:.8,rj:.1});
  const v=velOf(t),T=Math.sqrt(m)/320,sc=A.sc*(1-A.acc*.6),bx=t.x+v[0]*T+rr(-sc,sc),by=t.y+v[1]*T+rr(-sc,sc);a.ta=Math.atan2(by-a.y,bx-a.x);
  muzzle(a.x,a.y,2.5);ev.push({t:T,f:()=>{fx.push({x:bx,y:by,vx:rr(-8,8),vy:V*.6,life:1.5,m:1.5,r:A.r*.95,k:4},{x:bx,y:by,vx:0,vy:0,life:.16,m:.16,r:A.r*.8,k:5});
   for(const e of en)if(!e.dead&&!e.d.g&&(e.x-bx)**2+(e.y-by)**2<A.r*A.r)hurt(e,A.dm)}})}
 /* Treffer an einem eigenen Schiff: Funken, Rauch nach Zustand, bei hp 0 sinkt es */
-function shipHit(a,dm,q){if(a.lost||a.st!=='ship'||a.inv)return;if(!q)a.hit=.08;a.hp-=dm*DIF[dif].ad*1.5;if(R()<(q?.1:.5))hitFx(a.x+rr(-a.d.wr,a.d.wr)*.6,a.y+rr(-a.d.wl,a.d.wl)*.6,.8);if(a.hp<=0)shipDown(a)}
+function shipHit(a,dm,q){if(a.lost||a.st!=='ship'||a.inv)return;if(!q){a.hit=.08;snd('hitShip',{x:a.x,y:a.y,rj:.15})}a.hp-=dm*DIF[dif].ad*1.5;if(R()<(q?.1:.5))hitFx(a.x+rr(-a.d.wr,a.d.wr)*.6,a.y+rr(-a.d.wl,a.d.wl)*.6,.8);if(a.hp<=0)shipDown(a)}
 function shipDown(a){a.lost=1;if(!a.d.ship){a.st='burnt';boom(a.x,a.y,1.3);debris(a.x,a.y,8,110);tx.push({x:a.x,y:a.y-40,s:a.d.lost||'Zerstört',c:'#c45a4c',life:2.4});if(a.pid)objSet(a.pid,'fail');return}
  a.st='sink';boom(a.x,a.y,1.4);if(a.d.boom)blast(a);for(let i=0;i<4;i++)ev.push({t:.4+i*.5,f:()=>boom(a.x+rr(-a.d.wr,a.d.wr)*.5,a.y+rr(-a.d.wl,a.d.wl)*.6,.8)});
  tx.push({x:a.x,y:a.y-40,s:a.k==='tanker'?'Tanker verloren':'Schiff verloren',c:'#c45a4c',life:2});if(a.pid)objSet(a.pid,'fail');
@@ -3286,11 +3683,12 @@ function plumes(dt){for(const[x,d,k,f]of TER.L.plume){const y=H+TER.D-d;if(y<-14
  if(R()<dt*9*k)fx.push({x:x+rr(-14,14),y:y+rr(-12,12),vx:rr(10,26),vy:V*.92,life:rr(3,4.2),m:4.2,r:rr(18,30)*k,k:1,dk:1})}}
 function ashFall(){g.fillStyle='rgba(146,142,134,.32)';for(let i=0;i<70;i++){const s=(i*0.618)%1,x=((i*97+lt*(10+s*12))%(W+20))-10,y=((i*173+lt*(34+s*26))%(H+20))-10;g.fillRect(x,y,1.6+s,1.6+s)}}
 /* Munitionsschiff: die Ladung geht hoch. Feuerball, Druckwelle und Trümmer; wer zu nah fliegt, wird getroffen, auch die Angreifer */
-function blast(a){const x=a.x,y=a.y;shk=Math.max(shk,16);flash=Math.max(flash,.7);fx.push({x,y,vx:0,vy:V,life:.9,m:.9,r:150,k:3},{x,y,vx:0,vy:0,life:.3,m:.3,r:120,k:5});
+function blast(a){const x=a.x,y=a.y;snd('blast',{x});shk=Math.max(shk,16);flash=Math.max(flash,.7);fx.push({x,y,vx:0,vy:V,life:.9,m:.9,r:150,k:3},{x,y,vx:0,vy:0,life:.3,m:.3,r:120,k:5});
  for(let i=0;i<7;i++)ev.push({t:i*.12,f:()=>boom(x+rr(-30,30),y+rr(-60,60),1.6)});debris(x,y,24,220);
  for(let i=0;i<10;i++)fx.push({x:x+rr(-20,20),y:y+rr(-40,40),vx:rr(-30,30),vy:V*.9,life:rr(4,6),m:6,r:rr(26,44),k:1,dk:1});
  for(const e of en)if(!e.dead&&!e.d.boss){const q=Math.hypot(e.x-x,e.y-y);if(q<140)hurt(e,e.d.g?20:60*(1-q/180))}
  const q=Math.hypot(P.x-x,P.y-y);if(q<120)hitP(18*(1-q/160));for(const b of al)if(b.own&&b!==a&&b.st==='ship'&&Math.hypot(b.x-x,b.y-y)<110)shipHit(b,30)}
+MEV.snd=o=>snd(o.k,o); // Drehbuch: ein Klang, z. B. die Sirene
 MEV.blast=o=>{const a=al.find(a=>a.own&&a.tag===o.tag&&a.st==='ship');if(a){a.hp=0;shipDown(a)}}; // Drehbuch: das Munitionsschiff explodiert
 MEV.v=o=>{VT=o.v}; // Drehbuch: der Boden zieht schneller oder langsamer durch (Kreisen über dem Flugfeld, dann über die Lagune)
 /* Splitterschutzwall am Flugfeld: Erdwall in Hufeisenform, offen zur Rollbahn, darin eine Zero, daneben Hirano */
@@ -3323,8 +3721,8 @@ function trail(e,dt){const tr=e.tr||(e.tr=[]),v=V+22;for(const p of tr){p.y+=v*d
 function boom(x,y,n=1){for(let i=0;i<4+n*5;i++){const a=rr(0,TAU),v=rr(20,120)*n**.5;fx.push({x:x+rr(-8,8)*n,y:y+rr(-8,8)*n,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rr(.4,.9),m:.9,r:rr(14,26)*n**.6,k:0})}
  for(let i=0;i<3+n*2;i++)fx.push({x,y,vx:rr(-40,40),vy:rr(-40,40),life:rr(.8,1.4),m:1.4,r:rr(14,24)*n**.5,k:1});
  for(let i=0;i<6+n*3;i++){const a=rr(0,TAU),v=rr(120,300);fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rr(.2,.5),m:.5,r:2,k:2})}
- shk=Math.max(shk,n*3);noise(.25+n*.1,.08+n*.03);tone(120,.2,'sawtooth',.05,40)}
-function hurt(e,d){if(e.dead||e.y<-10)return;if(e.armored){e.hit=.03;return}e.hp-=d;e.hit=.06;tone(300,.04,'square',.012);if(e.hp<=0)kill(e)}
+ shk=Math.max(shk,n*3);tonBoom(x,y,n)}
+function hurt(e,d){if(e.dead||e.y<-10)return;if(e.armored){e.hit=.03;return}e.hp-=d;e.hit=.06;snd(e.d.ship?'hitShip':'hitE',{x:e.x,y:e.y,rj:.2});if(e.hp<=0)kill(e)}
 /* Abschuss: zählt für den Spieler nur, wenn sein Geschoss den letzten Treffer gesetzt hat */
 function kill(e){e.dead=1;if(e.byP&&!e.d.part){P.kills++;objKill(e)}
  else if(e.byK){const k=al.find(isWm);if(k){k.kills++;if(R()<.5)wSay(k,'kill',R()<.5?'Der brennt.':'Einer weniger.')}} // Abschuss des Rottenfliegers
@@ -3335,7 +3733,7 @@ function kill(e){e.dead=1;if(e.byP&&!e.d.part){P.kills++;objKill(e)}
  if(e.d.part){const b=e.par;b.wrecks.push({ox:e.ox,oy:e.oy,r:e.d.r});if(e.d.eng)b.engLeft--;if(--b.left<=0){b.armored=false;flash=Math.max(flash,.35);shk=10}return}
  if(e.d.boss){eb=[];for(const p of e.parts||[])p.dead=1;for(let i=1;i<=16;i++)ev.push({t:i*.2,f:()=>boom(e.x+rr(-e.d.hx,e.d.hx),e.y+rr(-e.d.hy,e.d.hy),1.6)})}}
 /* Treffer am Spieler: die Zero hat keine Panzerung und keine selbstdichtenden Tanks */
-function hitP(dm=8){if(P.inv>0||P.dead>0||st!='play')return;P.inv=.22;P.hp-=dm;shk=Math.max(shk,6);hitFx(P.x+rr(-8,8),P.y+rr(-8,8),1.2);tone(140,.12,'sawtooth',.05,70);
+function hitP(dm=8){if(P.inv>0||P.dead>0||st!='play')return;P.inv=.22;P.hp-=dm;shk=Math.max(shk,6);hitFx(P.x+rr(-8,8),P.y+rr(-8,8),1.2);tonHitP();
  if(P.hp<=0){P.hp=0;boom(P.x,P.y,1.6);P.dead=1.6;shk=16;drag=null;P.cf=0}}
 function eFire(e,f){if(f.fz){flakFire(e,f);return}if(f.ring){for(let i=0;i<f.ring;i++)eShot(e.x,e.y,i/f.ring*TAU+e.t,f.v,f.k|0);return}const a=f.at=='ta'?e.ta:ang(e);for(let i=0;i<f.n;i++)eShot(e.x,e.y+(f.oy||0),a+(i-(f.n-1)/2)*f.sp+rr(-.04,.04),f.v,f.k|0)}
 /* Feuerstoß eines Jägers: die Rohre sind starr, die Geschosse fliegen entlang der Flugrichtung */
@@ -3385,6 +3783,135 @@ function bg(dt){const bs=st=='play'&&en.some(e=>e.d.boss&&!e.dead);V+=((bs?18:st
  if((ctm-=dt)<=0){ctm=rr(2.2,4.5);const k=rr(.9,1.6);cs.push({i:R()*4|0,x:rr(-200,W-120),y:-260*k,k})}
  cs.forEach(o=>o.y+=(V+28)*dt);cs=cs.filter(o=>o.y<H+20)}
 for(let i=0;i<500;i++)bg(.03);
+/* ===== TONREGIE: was in jedem Bild klingt =====
+   Motor, Fahrtwind, Startlauf, Rottenflieger, Bomberverband, Gegner in der Nähe, Brände, Vulkan, Funk, Überflüge,
+   Geschosse knapp vorbei, Motorschaden, Absturz; dazu Gefahr für die Musik und Umgebung der Manga-Seiten.
+   Schleifen im Flug heißen f:…, in den Zwischensequenzen m:…, Musik mu:… */
+const TR = { st: null, rad: null, py: 0, dead: 0, warn: 0, banner: 0, puff: 1, amb: [], hitT: 0 };
+const cl1 = (v, a, b) => Math.max(a, Math.min(b, v));
+/* Gefahr für die Musik: Gegner im Bild, Angriffe auf Ren, Treffer, Flak in der Nähe, Hinterhalt */
+function tonGefahr() {
+  let n = 0, att = 0; for (const e of en) { if (e.dead || e.y < -20 || e.y > H + 20) continue; if (e.d.g) { n += .3; continue; } n += e.d.boss ? 3 : 1; if (e.tg === P || (!e.tg && (e.st === 'warn' || e.st === 'run'))) att++; else if (e.d.ai === 'strafer' || e.tg) att += .6; }
+  const hit = Math.max(0, 1 - (lt - TR.hitT) / 4);
+  return cl1(.1 * n + .22 * att + .35 * hit + (warn > 0 ? .6 : 0) + (boss ? .5 : 0), 0, 1);
+}
+function tonState(a, b) {
+  const fl = s => s === 'play' || s === 'pause' || s === 'debrief' || s === 'over';
+  if (fl(a) && !fl(b)) { lpAllOff('f:', 1.2); TR.rad = null; AB.duck.gain.setTargetAtTime(1, ac.currentTime, .2); AB.duckM.gain.setTargetAtTime(1, ac.currentTime, .2); }
+  if (!fl(a) && fl(b)) { tonAmb([]); }
+  if (a === 'play' && b === 'debrief') muStinger('sieg');
+  if (a === 'play' && b === 'over' && !(P && P.dead > 0)) muStinger('niederlage');
+  muSet(b === 'title' || b === 'log' ? 'titel' : b === 'manga' ? 'manga' : fl(b) ? 'flug' : 'still');
+}
+function tonFrame(dt) {
+  if (!ac || !AB) return; const T = ac.currentTime;
+  if (st !== TR.st) { tonState(TR.st, st); TR.st = st; }
+  AB.muf.frequency.setTargetAtTime(st === 'pause' ? 520 : 20000, T, .08); // Pause: alles klingt wie durch die Haube
+  if (P && (st === 'play' || st === 'debrief' || st === 'over')) tonFlug(dt);
+  muFrame(dt);
+}
+function tonFlug(dt) {
+  const T = ac.currentTime, LV = LEVELS[lvl], vy = (P.y - TR.py) / Math.max(dt, 1e-3), hq = P.hp / P.hpm; TR.py = P.y;
+  /* Motor: Gas beim Steigen nach vorn und in Kurven, beim Start vom Leerlauf hoch; Schaden macht ihn dumpf und stotternd */
+  let r = 1 + .05 * cl1(-vy / 320, -1, 1) + .025 * Math.abs(P.tilt), v = .9 + .1 * hq;
+  if (P.to > 0) { const q = 1 - P.to / P.to0; r = .58 + .46 * q; v *= .7 + .3 * q; lp('f:roll', 'roll', { v: (1 - cl1((q - .45) / .3, 0, 1)) * .9, r: .7 + .6 * q }); } else lpOff('f:roll', .6);
+  if (P.slow) r *= .9;
+  if (P.dead > 0) { if (!TR.dead) { TR.dead = 1; snd('fall', { x: P.x }); muStinger('abschuss'); } const q = cl1(P.dead / 1.6, 0, 1); r *= .5 + .5 * q; v *= q; } else TR.dead = 0;
+  const L = lp('f:eng', 'eng', { v, r, lp: hq < .35 || P.slow ? 1600 : 6000, x: P.x, tc: .12 });
+  if ((hq < .35 || P.slow) && P.dead <= 0 && st === 'play' && (TR.puff -= dt) <= 0) { // Fehlzündung: Motor setzt kurz aus und knallt
+    TR.puff = (P.slow ? .4 : 1) * (.6 + 2.2 * Math.random()) * (.4 + hq); snd('puff', { x: P.x, rj: .2 });
+    if (L) { L.g.gain.cancelScheduledValues(T); L.g.gain.setTargetAtTime(.08, T, .015); L.g.gain.setTargetAtTime(MX.eng.g * v, T + .07 + .08 * Math.random(), .06); }
+  }
+  lp('f:wind', 'wind', { v: .55 + .45 * cl1(Math.abs(P.tilt) + Math.max(0, -vy / 420), 0, 1), r: .92 + .16 * Math.abs(P.tilt), tc: .3 });
+  /* Rottenflieger: derselbe Motor, ein Hauch verstimmt, dort im Bild, wo er fliegt */
+  const w = al.find(a => isWm(a) && flying(a)); if (w) lp('f:wm', 'eng', { v: .38 * sDist(w.x, w.y), r: r * 1.013, x: w.x, lp: 2400 }); else lpOff('f:wm');
+  /* Bomberverband: Brummen der Kinsei- und Kasei-Motoren */
+  let nb = 0, bx = 0; for (const a of al) if (!a.own && !isWm(a) && flying(a) && (a.k === 'val' || a.k === 'betty')) { nb++; bx += a.x; }
+  if (nb) lp('f:drone', 'drone', { v: Math.min(1, nb / 4) * .9, x: bx / nb, lp: 1500 }); else lpOff('f:drone', 1.5);
+  /* Gegner in der Nähe: tieferes Dröhnen der amerikanischen Doppelsternmotoren */
+  let s = 0, sx = 0; for (const e of en) { if (e.dead || e.d.g || e.d.ship || e.y < -40 || e.y > H + 40) continue; const q = 1 / (1 + Math.hypot(e.x - P.x, e.y - P.y) / 200); s += q; sx += e.x * q;
+    const ox = e.tox ?? e.x, oy = e.toy ?? e.y; e.tox = e.x; e.toy = e.y;
+    if (!e.pz && st === 'play') { const vx = (e.x - ox) / Math.max(dt, 1e-3), vv = (e.y - oy) / Math.max(dt, 1e-3) - vy, d = Math.hypot(e.x - P.x, e.y - P.y); // Überflug mit Doppler
+      if (d < 120 && Math.hypot(vx, vv) > 140) { e.pz = 1; snd(e.ty === 'p38' ? 'passI' : e.ty === 'b25' ? 'passB' : 'passR', { x: e.x, px: cl1(e.x + vx * 1.3, -100, W + 100), pt: 1.3 }); } } }
+  if (s > .05) lp('f:en', 'eng', { v: Math.min(.7, s * .4), r: 1.37, lp: 1500, x: sx / s }); else lpOff('f:en', 1);
+  /* Brände: nächstes brennendes Schiff oder Wrack */
+  let fq = 0, fx0 = 240; for (const a of al) if (a.own && (a.st === 'sink' || a.st === 'burnt') && a.y > -80 && a.y < H + 80) { const q = sDist(a.x, a.y); if (q > fq) { fq = q; fx0 = a.x; } }
+  if (fq > .05) lp('f:fire', 'feuer', { v: fq * 1.2, x: fx0 }); else lpOff('f:fire', 1);
+  if (LV.terrain && LV.terrain.volc || LV.ash) lp('f:volc', 'grollen', { v: .3, r: 1.5 }); else lpOff('f:volc');
+  /* Geschosse knapp vorbei */
+  if (P.dead <= 0) for (const b of eb) { if (b.fz != null || b.wz) continue; const dx = b.x - P.x, dy = b.y - P.y; if (dx * dx + dy * dy < 1300) { b.wz = 1; snd('whiz', { x: b.x, rj: .15 }); } }
+  /* Funk: Rauschsperre an, Rauschen darunter, Musik und Effekte treten etwas zurück */
+  if (RAD !== TR.rad) { if (RAD) snd('rOn', { v: TR.rad ? .6 : 1 }); else snd('rOff'); TR.rad = RAD; }
+  if (RAD) lp('f:rad', 'rBed', { v: 1 }); else lpOff('f:rad', .2);
+  AB.duck.gain.setTargetAtTime(RAD ? .8 : 1, T, .15); AB.duckM.gain.setTargetAtTime(RAD ? .55 : 1, T, .3);
+  if (warn > TR.warn + .5) muStinger('hinterhalt'); TR.warn = warn;
+  if (banner > TR.banner + .5) muStinger('start'); TR.banner = banner;
+  MUS.It = st === 'play' ? tonGefahr() : 0;
+}
+/* ---- Ereignisse aus der Spiellogik ---- */
+function tonBoom(x, y, n) { snd(n >= 2 ? 'boomL' : n >= 1.2 ? 'boomM' : 'boomS', { x, y, v: Math.min(1, .5 + .45 * n), rj: .12 }); }
+function tonHitP() { TR.hitT = lt; snd('hitP', { x: P.x, rj: .15 }); }
+/* ---- Zwischensequenzen: Umgebung je Hintergrund, Lautmalerei, Klänge an Panels (~name) ---- */
+const AMB = { meer: ['wellen'], strand: ['wellen', 'dschungel'], torpedo: ['wellen'], nacht: ['nacht'], abend: ['grille'], sumida: ['grille'], dschungel: ['dschungel'], flugfeld: ['flugfeld'],
+  rabaul: ['flugfeld', 'grollen'], wall: ['flugfeld', 'feuer'], baracke: ['raum'], büro: ['raum', 'uhr'], brief: ['raum'], explosion: ['feuer'], rauch: ['feuer'], himmel: ['wind'], reiher: ['wind'], dämmerung: ['wellen'], schwarz: [] };
+function tonAmb(list) { for (const id in LP) if (id.startsWith('m:') && !list.includes(id.slice(2))) lpOff(id, 1.5); for (const k of list) lp('m:' + k, k, { v: k === 'grollen' ? .5 : k === 'feuer' && list.length > 1 ? .6 : 1, fade: 1.2 }); TR.amb = list; }
+function tonPanel(toks) {
+  if (!ac) return; let a = null; for (const t of toks) if (AMB[t]) { a = AMB[t].slice(); break; }
+  if (toks.includes('regen')) a = [...(a || TR.amb).filter(k => k !== 'grille' && k !== 'nacht'), 'regen'];
+  if (a) tonAmb(a); muMood(toks);
+  for (const t of toks) if (t[0] === '~' && MX[t.slice(1)]) snd(t.slice(1), { v: .8 });
+  if (MPL[toks[0]] && !toks.includes('ruhig')) snd(toks[0] === 'p38' ? 'passI' : toks[0] === 'b25' ? 'passB' : 'passR', { v: .35, x: 200, px: 300, pt: 1.6, far: .4 }); // Flugzeug im Bild zieht vorbei
+}
+/* Lautmalerei: ドン Knall, ドォン ferne große Explosion, ゴォォォ Motorendröhnen, ダダダ Feuerstoß */
+const LAUT = [[/ドォン/, 'blast', { far: .45 }], [/ドン|ズン/, 'boomM', {}], [/ゴォ|ブォ/, 'passR', { x: 140, px: 340, pt: 1.6 }], [/ダダ|バリ/, 'en50', {}], [/パン/, 'can20', {}]];
+function tonLaut(t) { if (!ac) return; for (const [re, k, o] of LAUT) if (re.test(t)) { snd(k, { v: .85, ...o }); return; } }
+/* ===== TON-MENÜ: Lautstärken und Tonprobe =====
+   Knopf 音 auf dem Titel, im Logbuch und in der Pause. Vier Regler (Gesamt, Effekte, Musik, Umgebung) in SAVE.snd,
+   dazu eine Liste aller Klänge zum Probehören. DOM wie der Kanonenknopf, damit es auf dem Handy gut zu treffen ist. */
+const TONP = {
+  regler: [['g', 'Gesamt'], ['s', 'Effekte und Motor'], ['m', 'Musik'], ['a', 'Umgebung']],
+  probe: [
+    ['Motor Sakae (Zero)', 'eng'], ['Fahrtwind', 'wind'], ['Bomberverband', 'drone'], ['Startlauf', 'roll'],
+    ['MG Typ 97, 7,7 mm', 'mg77'], ['Kanone Typ 99, 20 mm', 'can20'], ['Gegner: 12,7 mm', 'en50'], ['Leichte Flak 25 mm', 'aa25'], ['Schwere Flak', 'aa5'],
+    ['Flakexplosion', 'flak'], ['Treffer am eigenen Rumpf', 'hitP'], ['Treffer am Gegner', 'hitE'], ['Treffer am Schiff', 'hitShip'], ['Geschoss knapp vorbei', 'whiz'],
+    ['Explosion klein', 'boomS'], ['Explosion mittel', 'boomM'], ['Explosion groß', 'boomL'], ['Munitionsschiff', 'blast'], ['Wassersäule', 'geysir'], ['Aufschlag am Boden', 'crunch'],
+    ['Überflug Sternmotor', 'passR'], ['Überflug P-38', 'passI'], ['Überflug Bomber', 'passB'], ['Fehlzündung', 'puff'], ['Absturz', 'fall'],
+    ['Funk an', 'rOn'], ['Funk aus', 'rOff'], ['Luftalarm', 'siren'], ['Ziel erreicht', 'rin'], ['Ziel verfehlt', 'moku'], ['Tempelglocke', 'bonsho'],
+    ['Brandung', 'wellen'], ['Nacht', 'nacht'], ['Grillen', 'grille'], ['Dschungel', 'dschungel'], ['Flugfeld', 'flugfeld'], ['Regen', 'regen'], ['Feuer', 'feuer'], ['Vulkan', 'grollen'],
+    ['Taiko', 'taiko'], ['Shime-Daiko', 'shime'], ['Koto', 'koto'], ['Shakuhachi', 'shaku'], ['Bordun', 'pad'], ['Bordun, Gefahr', 'padT']
+  ]
+};
+let tonOpen = 0, tonPS = null, tonPi = 0;
+const TNB = document.getElementById('ton'), TNP = document.getElementById('tonp');
+/* Knopf nur dort, wo nichts anderes oben rechts liegt */
+function tonBtn() { if (!TNB) return; const v = st === 'title' || st === 'log' || st === 'pause'; if (TNB.hidden === v) TNB.hidden = !v; if (!v && tonOpen) tonClose(); if (tonOpen && tonPend >= 0) tonProbe(tonPend); }
+function tonShow() { if (!TNP) return; au(); tonOpen = 1; TNP.hidden = false; snd('tok', { v: .5 }); }
+function tonClose() { tonOpen = 0; if (TNP) TNP.hidden = true; if (tonPS) { try { tonPS.stop(); } catch (e) {} tonPS = null; } store(); }
+/* Probe spielen; ist der Klang noch nicht gerechnet, vorziehen und spielen, sobald er da ist (tonBtn fragt jedes Bild nach) */
+let tonPend = -1;
+function tonProbe(i) {
+  au(); if (tonPS) { try { tonPS.stop(); } catch (e) {} tonPS = null; }
+  const k = TONP.probe[i][1], n = Klang.n(k); tonPend = -1;
+  if (!ac || ac.state !== 'running' || !kBuf(k, 0)) { kNeed(k, 1); tonPend = i; return false; }
+  tonPS = snd(k, { var: n > 1 ? (Math.random() * n | 0) : 0, x: 240, v: 1 });
+  return !!tonPS;
+}
+{ if (TNB && TNP && TNP.appendChild) {
+  const stop = e => { e.stopPropagation && e.stopPropagation(); };
+  TNB.addEventListener('pointerdown', e => { stop(e); tonOpen ? tonClose() : tonShow(); });
+  for (const ev of ['pointerdown', 'pointerup', 'touchstart', 'click']) TNP.addEventListener(ev, stop);
+  const h = document.createElement('h2'); h.textContent = 'Ton'; TNP.appendChild(h);
+  for (const [k, n] of TONP.regler) {
+    const l = document.createElement('label'), s = document.createElement('input'); l.textContent = n; s.type = 'range'; s.min = 0; s.max = 100; s.value = Math.round(SAVE.snd[k] * 100); s.dataset.k = k;
+    s.addEventListener('input', () => { SAVE.snd[k] = s.value / 100; sndVol(); }); s.addEventListener('change', () => { store(); if (k !== 'm' && k !== 'a') snd('klack'); });
+    l.appendChild(s); TNP.appendChild(l);
+  }
+  const p = document.createElement('div'); p.className = 'pr'; const sel = document.createElement('select'), b = document.createElement('button');
+  TONP.probe.forEach(([n], i) => { const o = document.createElement('option'); o.value = i; o.textContent = n; sel.appendChild(o); });
+  sel.addEventListener('change', () => { tonPi = +sel.value; tonProbe(tonPi); }); b.textContent = '▶ Probe'; b.addEventListener('pointerdown', e => { stop(e); tonProbe(+sel.value); });
+  p.appendChild(sel); p.appendChild(b); TNP.appendChild(p);
+  const z = document.createElement('button'); z.className = 'zu'; z.textContent = 'Schließen'; z.addEventListener('pointerdown', e => { stop(e); tonClose(); }); TNP.appendChild(z);
+} }
 /* ===== RENDER ===== */
 /* Bild in logischer Größe zeichnen (3D-Bilder haben k Gerätepixel je logischem Pixel) */
 function dimg(s,x,y,al=1){const k=s.k||1,w=s.width/k,h=s.height/k;g.globalAlpha=al;g.drawImage(s,x-w/2,y-h/2,w,h);g.globalAlpha=1}
@@ -3490,6 +4017,6 @@ function hud(){canBtn();sigBtn();if(st=='log'){campR();return}
   g.fillStyle='rgba(184,154,90,.4)';g.fillRect(70,232+rows.length*34-14,340,1);T('WAS WIRKLICH GESCHAH',240,268+rows.length*34,13,'#b89a5a','center');
   g.font='italic 16px Georgia,serif';g.textAlign='center';g.fillStyle='#d6cdb8';wrap(L.note||'',380).forEach((s,i)=>g.fillText(s,240,298+rows.length*34+i*23));T('Tippen ▸',W-24,H-30,14,'#9a9a90','right')}
  g.font='800 16px system-ui';for(const t of tx){g.globalAlpha=Math.min(1,t.life*2);T(t.s,t.x,t.y,14,t.c||'#ece6da','center')}g.globalAlpha=1}
-function frame(t){const dt0=Math.min(.033,(t-last)/1000||0),dt=st=='play'?sigTS(dt0):dt0;last=t;FDT=dt;if(st!='pause'&&st!='manga')bg(dt);if(P&&(st=='play'||st=='debrief'||st=='over'))sim(dt);render();requestAnimationFrame(frame)}
+function frame(t){const dt0=Math.min(.033,(t-last)/1000||0),dt=st=='play'?sigTS(dt0):dt0;last=t;FDT=dt;if(st!='pause'&&st!='manga')bg(dt);if(P&&(st=='play'||st=='debrief'||st=='over'))sim(dt);render();if(typeof tonFrame==='function'){tonFrame(dt0);tonBtn()}requestAnimationFrame(frame)}
 mStyle(SAVE.mst);requestAnimationFrame(frame);
 </script></body></html>

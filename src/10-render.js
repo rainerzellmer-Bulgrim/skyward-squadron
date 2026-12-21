@@ -103,5 +103,5 @@ function hud(){canBtn();sigBtn();if(st=='log'){campR();return}
   g.fillStyle='rgba(184,154,90,.4)';g.fillRect(70,232+rows.length*34-14,340,1);T('WAS WIRKLICH GESCHAH',240,268+rows.length*34,13,'#b89a5a','center');
   g.font='italic 16px Georgia,serif';g.textAlign='center';g.fillStyle='#d6cdb8';wrap(L.note||'',380).forEach((s,i)=>g.fillText(s,240,298+rows.length*34+i*23));T('Tippen ▸',W-24,H-30,14,'#9a9a90','right')}
  g.font='800 16px system-ui';for(const t of tx){g.globalAlpha=Math.min(1,t.life*2);T(t.s,t.x,t.y,14,t.c||'#ece6da','center')}g.globalAlpha=1}
-function frame(t){const dt0=Math.min(.033,(t-last)/1000||0),dt=st=='play'?sigTS(dt0):dt0;last=t;FDT=dt;if(st!='pause'&&st!='manga')bg(dt);if(P&&(st=='play'||st=='debrief'||st=='over'))sim(dt);render();requestAnimationFrame(frame)}
+function frame(t){const dt0=Math.min(.033,(t-last)/1000||0),dt=st=='play'?sigTS(dt0):dt0;last=t;FDT=dt;if(st!='pause'&&st!='manga')bg(dt);if(P&&(st=='play'||st=='debrief'||st=='over'))sim(dt);render();if(typeof tonFrame==='function'){tonFrame(dt0);tonBtn()}requestAnimationFrame(frame)}
 mStyle(SAVE.mst);requestAnimationFrame(frame);

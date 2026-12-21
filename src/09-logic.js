@@ -19,8 +19,8 @@ function trail(e,dt){const tr=e.tr||(e.tr=[]),v=V+22;for(const p of tr){p.y+=v*d
 function boom(x,y,n=1){for(let i=0;i<4+n*5;i++){const a=rr(0,TAU),v=rr(20,120)*n**.5;fx.push({x:x+rr(-8,8)*n,y:y+rr(-8,8)*n,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rr(.4,.9),m:.9,r:rr(14,26)*n**.6,k:0})}
  for(let i=0;i<3+n*2;i++)fx.push({x,y,vx:rr(-40,40),vy:rr(-40,40),life:rr(.8,1.4),m:1.4,r:rr(14,24)*n**.5,k:1});
  for(let i=0;i<6+n*3;i++){const a=rr(0,TAU),v=rr(120,300);fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rr(.2,.5),m:.5,r:2,k:2})}
- shk=Math.max(shk,n*3);noise(.25+n*.1,.08+n*.03);tone(120,.2,'sawtooth',.05,40)}
-function hurt(e,d){if(e.dead||e.y<-10)return;if(e.armored){e.hit=.03;return}e.hp-=d;e.hit=.06;tone(300,.04,'square',.012);if(e.hp<=0)kill(e)}
+ shk=Math.max(shk,n*3);tonBoom(x,y,n)}
+function hurt(e,d){if(e.dead||e.y<-10)return;if(e.armored){e.hit=.03;return}e.hp-=d;e.hit=.06;snd(e.d.ship?'hitShip':'hitE',{x:e.x,y:e.y,rj:.2});if(e.hp<=0)kill(e)}
 /* Abschuss: zählt für den Spieler nur, wenn sein Geschoss den letzten Treffer gesetzt hat */
 function kill(e){e.dead=1;if(e.byP&&!e.d.part){P.kills++;objKill(e)}
  else if(e.byK){const k=al.find(isWm);if(k){k.kills++;if(R()<.5)wSay(k,'kill',R()<.5?'Der brennt.':'Einer weniger.')}} // Abschuss des Rottenfliegers
@@ -31,7 +31,7 @@ function kill(e){e.dead=1;if(e.byP&&!e.d.part){P.kills++;objKill(e)}
  if(e.d.part){const b=e.par;b.wrecks.push({ox:e.ox,oy:e.oy,r:e.d.r});if(e.d.eng)b.engLeft--;if(--b.left<=0){b.armored=false;flash=Math.max(flash,.35);shk=10}return}
  if(e.d.boss){eb=[];for(const p of e.parts||[])p.dead=1;for(let i=1;i<=16;i++)ev.push({t:i*.2,f:()=>boom(e.x+rr(-e.d.hx,e.d.hx),e.y+rr(-e.d.hy,e.d.hy),1.6)})}}
 /* Treffer am Spieler: die Zero hat keine Panzerung und keine selbstdichtenden Tanks */
-function hitP(dm=8){if(P.inv>0||P.dead>0||st!='play')return;P.inv=.22;P.hp-=dm;shk=Math.max(shk,6);hitFx(P.x+rr(-8,8),P.y+rr(-8,8),1.2);tone(140,.12,'sawtooth',.05,70);
+function hitP(dm=8){if(P.inv>0||P.dead>0||st!='play')return;P.inv=.22;P.hp-=dm;shk=Math.max(shk,6);hitFx(P.x+rr(-8,8),P.y+rr(-8,8),1.2);tonHitP();
  if(P.hp<=0){P.hp=0;boom(P.x,P.y,1.6);P.dead=1.6;shk=16;drag=null;P.cf=0}}
 function eFire(e,f){if(f.fz){flakFire(e,f);return}if(f.ring){for(let i=0;i<f.ring;i++)eShot(e.x,e.y,i/f.ring*TAU+e.t,f.v,f.k|0);return}const a=f.at=='ta'?e.ta:ang(e);for(let i=0;i<f.n;i++)eShot(e.x,e.y+(f.oy||0),a+(i-(f.n-1)/2)*f.sp+rr(-.04,.04),f.v,f.k|0)}
 /* Feuerstoß eines Jägers: die Rohre sind starr, die Geschosse fliegen entlang der Flugrichtung */

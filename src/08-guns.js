@@ -4,14 +4,15 @@ function onTarget(x,y,rng=520){for(const e of en){if(e.dead||e.armored||e.d.part
 /* Eine Salve aus allen Rohren einer Waffengruppe; Flügelkanonen laufen auf den Treffpunkt (conv) zusammen */
 function salvo(G){const gn=GUNS[G.g];for(const x0 of G.x){const a=-Math.PI/2+Math.atan(-x0/G.conv)+rr(-gn.spr,gn.spr);pb.push({x:P.x+x0,y:P.y+G.y,vx:Math.cos(a)*gn.v,vy:Math.sin(a)*gn.v,d:gn.d,k:gn.k,pl:1});muzzle(P.x+x0,P.y+G.y,gn.k?6:3.5)}P.shots+=G.x.length}
 function guns(dt){if(st!='play'||P.dead>0)return;const pl=P.pl;P.mc-=dt;P.cc-=dt;
- if(P.mg>0&&P.mc<=0&&onTarget(P.x,P.y)){P.mc=GUNS[pl.mg.g].rate;salvo(pl.mg);P.mg=Math.max(0,P.mg-pl.mg.x.length);if(R()<.4)tone(200,.03,'square',.008);if(!P.mg)tx.push({x:P.x,y:P.y-44,s:'7,7 mm leer',c:'#b89a5a',life:1.6})}
- if(P.cf&&P.ca>0&&P.cc<=0){P.cc=GUNS[pl.can.g].rate;salvo(pl.can);P.ca=Math.max(0,P.ca-pl.can.x.length);tone(80,.08,'sawtooth',.03,45);shk=Math.max(shk,1.2);if(!P.ca)tx.push({x:P.x,y:P.y-44,s:'20 mm leer',c:'#b89a5a',life:1.6})}}
+ if(P.mg>0&&P.mc<=0&&onTarget(P.x,P.y)){P.mc=GUNS[pl.mg.g].rate;salvo(pl.mg);P.mg=Math.max(0,P.mg-pl.mg.x.length);snd('mg77',{x:P.x,rj:.06});if(!P.mg)tx.push({x:P.x,y:P.y-44,s:'7,7 mm leer',c:'#b89a5a',life:1.6})}
+ if(P.cf&&P.ca>0&&P.cc<=0){P.cc=GUNS[pl.can.g].rate;salvo(pl.can);P.ca=Math.max(0,P.ca-pl.can.x.length);snd('can20',{x:P.x,rj:.05});shk=Math.max(shk,1.2);if(!P.ca)tx.push({x:P.x,y:P.y-44,s:'20 mm leer',c:'#b89a5a',life:1.6})}
+ else if(P.cf&&!P.ca&&P.cc<=0){P.cc=.3;snd('tok',{v:.35,r:1.7})}} // leer: nur das Klicken des Abzugs
 
 /* Verbündete: halten ihren Platz im Verband (fx, fy), der Rottenflieger (wing) folgt dem Spieler. Zustände:
    fly, burn (brennt, fliegt weiter), fall (stürzt), leave (fliegt aus dem Bild), dive (Sturzangriff), pull (abfangen und heim), gone */
 function makeAllies(L){return(L.allies||[]).map((a,i)=>{const d=AL[a.k];return{...a,d,i,hp:d.hp,mhp:d.hp,fx:a.x??300,fy:a.y??736,x:a.wing?P.x+62:a.x,y:H+90+(a.y||600)*.25,st:'fly',t:0,ph:R()*6,gc:rr(.4,1.4),gs:1,rot:Math.PI,hit:0}}).map(a=>(isWm(a)&&wmInit(a),a))}
 const flying=a=>a.st=='fly'||a.st=='burn'||a.st=='dive';
-function allyHit(a,d){a.hit=.08;if(R()<.3)hitFx(a.x+rr(-8,8),a.y+rr(-8,8),.7);if(a.inv)return;a.hp-=d*.5*DIF[dif].ad/DIF[dif].dm;if(a.hp<=0)allyDown(a)}
+function allyHit(a,d){a.hit=.08;snd('hitE',{x:a.x,y:a.y,v:.6,rj:.2});if(R()<.3)hitFx(a.x+rr(-8,8),a.y+rr(-8,8),.7);if(a.inv)return;a.hp-=d*.5*DIF[dif].ad/DIF[dif].dm;if(a.hp<=0)allyDown(a)}
 function allyDown(a){a.st='fall';a.lost=1;a.vx=rr(-40,40);a.vy=rr(30,60);a.spin=rr(-1.2,1.2);boom(a.x,a.y,.8);tx.push({x:a.x,y:a.y-30,s:a.k=='val'?'Bomber verloren':'Maschine verloren',c:'#c45a4c',life:1.8});
  if(a.strag)for(const o of OBS)if(o.kind==='protect')objSet(o.id,'fail');
  const G=LEVELS[lvl].goal;if(G&&G.t=='protect'&&a.who==G.who){radio('funk','Sakaki ist getroffen!');ev.push({t:2.6,f:()=>endMission(0,'Kōji abgeschossen')})}
@@ -49,7 +50,7 @@ function radio(w,s){RAD={w,s,life:4.6}}
 const RPC={};
 function rPort(w){if(!CH[w]||w==='funk')return null;if(RPC[w]!==undefined)return RPC[w];const q=document.createElement('canvas');q.width=q.height=Math.round(56*DPR);const c=q.getContext('2d');if(!c||!c.setTransform)return RPC[w]=null;c._b=[DPR];mB(c);c.fillStyle=PAPER;c.fillRect(0,0,56,56);gt(c,56,56,.35,.05);head(c,CH[w],{x:28,y:27,s:12.5,ex:'ernst'});return RPC[w]=q}
 /* Nebenziele: kills (Abschüsse eines Typs), protect (der Nachzügler kommt durch); Folgen in der Geschichte über Werte m1_n1 usw. */
-function objSet(id,s){const o=OBS.find(o=>o.id===id);if(!o||o.st===s)return;if(o.st==='ok'||o.st==='fail')return;o.st=s;OBJB={s,t:o.t,life:3};if(s==='ok')tone(660,.2,'triangle',.03);else if(s==='fail')tone(140,.3,'sawtooth',.03,80)}
+function objSet(id,s){const o=OBS.find(o=>o.id===id);if(!o||o.st===s)return;if(o.st==='ok'||o.st==='fail')return;o.st=s;OBJB={s,t:o.t,life:3};if(s==='ok')snd('rin');else if(s==='fail')snd('moku')}
 function objKill(e){for(const o of OBS)if(o.kind==='kills'&&o.st==='aktiv'&&(!o.ty||o.ty===e.ty)&&++o.c>=o.n)objSet(o.id,'ok')}
 function objFinish(){for(const o of OBS)if(o.st==='aktiv'){if(o.kind==='protect'){const a=al.find(a=>a.strag||a.pid===o.id);objSet(o.id,a&&!a.lost?'ok':'fail')}else objSet(o.id,'fail')}}
 /* Ereignisse aus dem Drehbuch (evt in 02-data.js) */

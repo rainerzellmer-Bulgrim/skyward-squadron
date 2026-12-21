@@ -28,7 +28,7 @@ function boot(save) {
     get st(){return st}, get P(){return P}, get en(){return en}, get pb(){return pb}, get eb(){return eb}, get al(){return al}, get SAVE(){return SAVE}, get RES(){return RES},
     get lvl(){return lvl}, get TER(){return TER}, get V(){return V}, get lt(){return lt}, get cy(){return cy}, set dif(v){dif=v}, get dif(){return dif}, get MG(){return MG}, get fx(){return fx}, DIF, GRPS, eraOf, datum, get ERA(){return ERA},
     PL, EN, AL, GUNS, LEVELS, SCENES, CH, BG, MPL, MPOSE, EXB, LAY, mComp, story, mTap, newCampaign, resume, startMissionId, afterMission, startLevel, action,
-    openLog, campTap, campDown, campMove, campUp, titleTap, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3, ownShips, shipHit, signal, sigOpen, sigTS, get SIGO(){return SIGO},
+    openLog, campTap, campDown, campMove, campUp, titleTap, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3, MX, ownShips, shipHit, signal, sigOpen, sigTS, KPRIO, TONP, tonFrame, tonBtn, get Klang(){return Klang}, get SIGO(){return SIGO},
   };`;
   const fn = new Function(...Object.keys(env), bundleJs() + '\n' + api);
   return fn(...Object.values(env));
@@ -69,7 +69,7 @@ test('Drehbuch: Szenen, Sprünge, Figuren, Bilder, Seiten und Missionen stimmen'
     for (const o of ops) {
       if (o.k === 'page') { page(); assert.ok(g.LAY[o.lay], `${id}: Layout ${o.lay}`); slots = g.LAY[o.lay].length; }
       if (o.k === 'pan') { const t = o.toks[0]; assert.ok(g.CH[t] || g.BG[t] || g.MPL[t], `${id}: Bild ${t}`); if (o.c) cond = 1; else used++;
-        for (const k of o.toks.slice(1)) assert.ok(g.BG[k] || g.EXB[k] || g.MPOSE[k] || k[0] === '#' || ['nah', 'augen', 'halb', 'profil', 'rücken', 'cockpit', 'links', 'rechts', 'schatten', 'haube', 'brille', 'fokus', 'linien', 'regen', 'silh', 'formation', 'brennt', 'dunkel', 'spiegel', 'ruhig'].includes(k), `${id}: Zusatz ${k}`); }
+        for (const k of o.toks.slice(1)) assert.ok(g.BG[k] || g.EXB[k] || g.MPOSE[k] || k[0] === '#' || (k[0] === '~' && g.MX[k.slice(1)]) || ['nah', 'augen', 'halb', 'profil', 'rücken', 'cockpit', 'links', 'rechts', 'schatten', 'haube', 'brille', 'fokus', 'linien', 'regen', 'silh', 'formation', 'brennt', 'dunkel', 'spiegel', 'ruhig'].includes(k), `${id}: Zusatz ${k}`); }
       if (o.k === 'say' && o.w) assert.ok(g.CH[o.w], `${id}: Figur ${o.w}`);
       if (o.k === 'jump') { assert.ok(o.to in lab, `${id}: Marke ${o.to}`); if (!o.c) [used, slots] = atCh; } // nächster Zweig beginnt beim Stand der Entscheidung
       if (o.k === 'choice') atCh = [used, slots];
@@ -404,4 +404,26 @@ test('Mission 3: nach dem Motortreffer fliegt Kōji vor Ren und bleibt dicht bei
   let near = 0, n = 0; for (let i = 0; i < 60 * 20 && g.st === 'play'; i++) { fly(g, 1 / 60); if (k.st === 'fly') { n++; if (Math.hypot(k.x - g.P.x, k.y - g.P.y) < 330) near++; } }
   assert.ok(near / n > 0.8, 'dicht bei Ren: ' + (near / n).toFixed(2));
   g.en.length = 0; for (let i = 0; i < 60 * 3; i++) { g.P.inv = 9; g.sim(1 / 60); } assert.ok(k.y < g.P.y, 'fliegt vor Ren');
+});
+
+test('Klangbank: jedes Rezept rendert endlich, nicht stumm, ohne Übersteuerung; Schleifen ohne Naht', () => {
+  const g = boot(), K = g.Klang, loops = Object.keys(g.MX).filter(k => !g.MX[k].n);
+  for (const k of [...new Set([...g.KPRIO, ...Object.keys(g.MX)])]) {
+    assert.ok(K.REC[k], 'Rezept fehlt: ' + k);
+    for (let v = 0; v < K.n(k); v++) {
+      const r = K.render(k, v); assert.ok(r.sr >= 8000 && r.ch.length >= 1, k);
+      let pk = 0, sq = 0; const a = r.ch[0];
+      for (const c of r.ch) for (let i = 0; i < c.length; i++) { const x = c[i]; assert.ok(Number.isFinite(x), k + ': NaN'); pk = Math.max(pk, Math.abs(x)); sq += x * x; }
+      assert.ok(pk <= 1.0001, `${k}:${v} übersteuert (${pk})`); assert.ok(Math.sqrt(sq / a.length / r.ch.length) > 1e-4, `${k}:${v} stumm`);
+      if (loops.includes(k)) for (const c of r.ch) { let md = 0; for (let i = 1; i < c.length; i++) md = Math.max(md, Math.abs(c[i] - c[i - 1])); assert.ok(Math.abs(c[0] - c[c.length - 1]) <= md * 1.01 + 1e-4, `${k}: Schleifennaht`); } // Der Sprung an der Naht nicht größer als irgendwo sonst
+    }
+  }
+  for (const [, k] of g.TONP.probe) assert.ok(g.MX[k], 'Tonprobe ohne Klang: ' + k);
+});
+
+test('Ton: ohne Audio läuft das Spiel, Regler im Spielstand, alte Spielstände bekommen Standardwerte', () => {
+  const g = boot({ v: 1, done: [0] });
+  assert.deepEqual(g.SAVE.snd, { g: .8, s: 1, m: .7, a: .8 });
+  g.startMissionId('m4'); for (let i = 0; i < 120; i++) { g.tonFrame(1 / 60); g.tonBtn(); } assert.equal(fly(g, 20), 'play');
+  const h = boot({ v: 1, done: [0], snd: { g: .5, s: .6, m: 0, a: .3 } }); assert.equal(h.SAVE.snd.m, 0);
 });

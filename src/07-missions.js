@@ -11,8 +11,8 @@ function campDown(x,y,id){if(y>=LY0&&y<LY1)cdrag={id,y0:y,c0:cy,m:0};else campTa
 function campMove(x,y,id){if(!cdrag||cdrag.id!==id)return;if(Math.abs(y-cdrag.y0)>8)cdrag.m=1;if(cdrag.m)cy=cl2(cdrag.c0-(y-cdrag.y0),0,cyMax())}
 function campUp(x,y,id){cdrag=null}
 function campTap(x,y){
- if(y>=88&&y<132){for(let j=0;j<3;j++)if(x>=24+j*148&&x<160+j*148){dif=j;store()}return}
- if(y>=716&&y<772){if(x<160){st='title';return}if(x<320){if(newAsk){newCampaign()}else newAsk=1;return}if(SAVE.sto.done!==undefined&&SAVE.sto.at==='s:ende')return;resume()}}
+ if(y>=88&&y<132){for(let j=0;j<3;j++)if(x>=24+j*148&&x<160+j*148){dif=j;store();snd('tok')}return}
+ if(y>=716&&y<772){snd('klack');if(x<160){st='title';return}if(x<320){if(newAsk){newCampaign()}else newAsk=1;return}if(SAVE.sto.done!==undefined&&SAVE.sto.at==='s:ende')return;resume()}}
 function campR(){g.fillStyle='rgba(8,8,9,.94)';g.fillRect(0,0,W,H);const q=g.createLinearGradient(0,0,0,220);q.addColorStop(0,'rgba(124,42,32,.38)');q.addColorStop(1,'rgba(124,42,32,0)');g.fillStyle=q;g.fillRect(0,0,W,220);
  T('LOGBUCH',240,48,28,'#e8e2d4','center');T('Oberleutnant zur See Ren Takigawa · Jagdgruppe Shirasagi',240,74,12,'#9a9a90','center');
  for(let j=0;j<3;j++)btn(24+j*148,88,136,40,DNAME[j],1,j===dif?'#d0b070':'rgba(184,154,90,.35)');
@@ -24,9 +24,9 @@ function campR(){g.fillStyle='rgba(8,8,9,.94)';g.fillRect(0,0,W,H);const q=g.cre
  g.restore();const m=cyMax();if(m>0){const h=(LY1-LY0)*(LY1-LY0)/(LY1-LY0+m);g.fillStyle='rgba(184,154,90,.35)';g.fillRect(470,LY0+(LY1-LY0-h)*cy/m,3,h)}
  const end=SAVE.sto.at==='s:ende';btn(16,716,136,52,'TITEL',1,'#7a7870');btn(162,716,152,52,newAsk?'WIRKLICH NEU?':'NEUE KAMPAGNE',1,newAsk?'#b04a3a':'#7a7870');btn(324,716,140,52,end?'AKT II FOLGT':SAVE.sto.at?'WEITER':'BEGINNEN',!end)}
 /* Titel: Fortsetzen oder neu beginnen, Logbuch */
-function titleTap(x,y){if(x<90||x>=390)return;if(y>=560&&y<616){if(SAVE.sto.at&&SAVE.sto.at!=='s:ende')resume();else if(SAVE.sto.at==='s:ende')openLog();else newCampaign()}else if(y>=632&&y<688)openLog()}
+function titleTap(x,y){if(x<90||x>=390)return;if(y>=560&&y<616){snd('klack');if(SAVE.sto.at&&SAVE.sto.at!=='s:ende')resume();else if(SAVE.sto.at==='s:ende')openLog();else newCampaign()}else if(y>=632&&y<688){snd('klack');openLog()}}
 /* Gescheitert: neu versuchen oder die Niederlage annehmen (die Geschichte geht weiter) */
-function overTap(x,y){if(y>=500&&y<552){if(x<240)startLevel();else afterMission(RES&&RES.why==='Abgeschossen'?'down':'lose')}}
+function overTap(x,y){if(y>=500&&y<552){snd('klack');if(x<240)startLevel();else afterMission(RES&&RES.why==='Abgeschossen'?'down':'lose')}}
 /* Bilder einer Mission vorziehen: Flugzeuge, Schiffe und Verbündete aus dem Drehbuch */
 function prefM(i){if(typeof needArt!=='function')return;const L=LEVELS[i],ks=new Set();setEra(eraOf(L));for(const s of L.script||[])if(s.ty){ks.add(EN[s.ty].s);if(EN[s.ty].ts)ks.add(EN[s.ty].ts)}for(const a of L.allies||[])ks.add(AL[a.k].s);for(const d of(L.terrain.defs||[])){ks.add(EN[d[0]].s);ks.add(EN[d[0]].ts)}for(const d of(L.terrain.own||[])){ks.add(AL[d[0]].s);ks.add(AL[d[0]].ts)}ks.forEach(k=>k&&ARTS[k]&&needArt(k,true))}
 /* Mission aus dem Drehbuch starten; nach dem Ende geht es in der Szene after weiter */

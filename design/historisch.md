@@ -79,3 +79,9 @@ Die eigene Flak schießt mit Zeitzünder auf die Angreifer; ihre Sprengwolken k�
 | 4b | 2. November 1943 | wie 4, ohne Kōji (er wurde nach Mission 3 nach Japan gebracht); Ren fliegt mit einem jungen Ersatzmann | – |
 | 5 | 17. Februar 1944 | Operation Hailstone: 72 Hellcats im Morgengrauen über Truk, danach Wellen von Avengern und Helldivern gegen die Schiffe in der Lagune. Über 40 Schiffe versenkt, rund 250 japanische Flugzeuge zerstört, von 365 bleiben etwa 100; 25 US-Flugzeuge verloren. Das Munitionsschiff Aikoku Maru explodierte im Angriff | Wikipedia „Operation Hailstone“, NHHC H-Gram 026 |
 | 5b | 17. Februar 1944 | wie 5, ohne Kōji | – |
+
+## Klang
+
+Der Nakajima Sakae 12 der A6M2 ist ein vierzehnzylindriger Doppelsternmotor mit rund 940 PS Startleistung; im Spiel klingt er bei etwa 2500 Umdrehungen in der Minute, mit Untersetzung auf die dreiblättrige Luftschraube. Seine Zündfolge ergibt das typische unruhige Brummen eines Sternmotors, das im Klang aus einzelnen Zylinderpulsen aufgebaut ist. Amerikanische Gegner klingen anders: Wildcat, Corsair, Hellcat und die Bomber mit großen Doppelsternmotoren tiefer und rauer, die P-38 mit ihren zwei Allison-Reihenmotoren und dem Pfeifen der Turbolader.
+
+Die beiden 7,7-mm-MGs Typ 97 feuern schnell und trocken, die 20-mm-Kanonen Typ 99-1 langsam (etwa 490 Schuss in der Minute) und dumpf; die 12,7-mm-Browning der Gegner liegt dazwischen. Das Funkgerät Typ 96 rauscht und knackt (siehe oben). In den Zwischensequenzen kommen Luftalarm mit Handsirenen, Tempelglocke und Holzklapper vor; die Musik verwendet Koto, Shakuhachi, Shime-Daiko und Taiko im Tonvorrat Miyako-bushi.

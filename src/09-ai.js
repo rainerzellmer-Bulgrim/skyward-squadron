@@ -102,11 +102,11 @@ function upFtr(e,dt){const d=e.d,bv=DIF[dif].bv;e.sT+=dt;e.cd=(e.cd||0)-dt;press
  if(!onScr(e,70)&&(e.st==='ext'||e.st==='evade'||e.st==='turn'||e.st==='leave'||e.st==='run'||e.st==='in'&&e.sT>6)){
   if(e.st!=='leave'&&e.left>0&&st==='play'&&!home&&e.t<70){setSt(e,'out');e.wt=rr(.8,2.2);e.x=-400;e.y=-400;e.tgO=null}else e.dead=1}}
 /* Flak mit Zeitzünder: Granate fliegt zum vorausberechneten Treffpunkt, Sperrfeuer streut darum, dort zerplatzt sie zur dunklen Wolke */
-function flakFire(e,f){const T=nearT(e);if(!T)return;const v=f.v*DIF[dif].bv,acc=cl2((e.d.acc||.5)*DIF[dif].acc,0,1),[vx,vy]=velOf(T);
+function flakFire(e,f){const T=nearT(e);if(!T)return;snd(f.fz.r>=30?'aa5':'aa25',{x:e.x,y:e.y,rj:.1});const v=f.v*DIF[dif].bv,acc=cl2((e.d.acc||.5)*DIF[dif].acc,0,1),[vx,vy]=velOf(T);
  let t=Math.hypot(T.x-e.x,T.y-e.y)/v;t=Math.hypot(T.x+vx*t*acc-e.x,T.y+vy*t*acc-e.y)/v;
  for(let i=0;i<f.n;i++){const sc=f.fz.sc*(1.25-acc*.5),bx=T.x+vx*t*acc+rr(-sc,sc),by=T.y+vy*t*acc+rr(-sc,sc),ft=Math.hypot(bx-e.x,by-e.y)/v,a=Math.atan2(by-e.y,bx-e.x);
   eb.push({x:e.x,y:e.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,k:1,fz:ft,fr:f.fz.r,d:ED*DIF[dif].dm*rr(.9,1.1)})}}
-function flakBurst(b){for(let i=0;i<3;i++)fx.push({x:b.x+rr(-7,7),y:b.y+rr(-6,6),vx:rr(-8,8),vy:V*.92,life:rr(2.2,3),m:3,r:b.fr*rr(.55,.8),k:4}); // drei Ballen: unregelmäßige Wolke
+function flakBurst(b){snd('flak',{x:b.x,y:b.y,rj:.12,v:b.fr>=30?1:.75});for(let i=0;i<3;i++)fx.push({x:b.x+rr(-7,7),y:b.y+rr(-6,6),vx:rr(-8,8),vy:V*.92,life:rr(2.2,3),m:3,r:b.fr*rr(.55,.8),k:4}); // drei Ballen: unregelmäßige Wolke
  fx.push({x:b.x,y:b.y,vx:0,vy:V,life:.09,m:.09,r:b.fr*.32,k:5});
  const dp=Math.hypot(b.x-P.x,b.y-P.y);if(P.dead<=0&&dp<b.fr){hitP(b.d*(1.1-dp/b.fr*.6))}else if(P.dead<=0&&dp<b.fr*2.2)shk=Math.max(shk,2);
  for(const a of al)if((a.st=='fly'||a.st=='burn')&&Math.hypot(b.x-a.x,b.y-a.y)<b.fr+a.d.r*.4)allyHit(a,b.d*.8)}

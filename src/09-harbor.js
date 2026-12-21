@@ -16,12 +16,12 @@ function upOwn(a,dt){a.t+=dt;a.hit-=dt;const d=a.d;
  ownFlak(a,dt)}
 /* Eigene Flak: Granate mit Zeitzünder auf den vorausberechneten Punkt eines Angreifers; trifft Gegner in der Nähe der Sprengwolke */
 function ownFlak(a,dt){const A=a.d.aa;if(!A||a.y<10||a.y>H-20||(a.gc-=dt)>0)return;a.gc=A.rate*rr(.8,1.25);
- let t=null,m=A.rng*A.rng;for(const e of en){if(e.dead||e.d.g||e.st==='out'||e.y<20||e.y>H-40)continue;const q=(e.x-a.x)**2+(e.y-a.y)**2;if(q<m){m=q;t=e}}if(!t)return;
+ let t=null,m=A.rng*A.rng;for(const e of en){if(e.dead||e.d.g||e.st==='out'||e.y<20||e.y>H-40)continue;const q=(e.x-a.x)**2+(e.y-a.y)**2;if(q<m){m=q;t=e}}if(!t)return;snd('aa25',{x:a.x,y:a.y,v:.8,rj:.1});
  const v=velOf(t),T=Math.sqrt(m)/320,sc=A.sc*(1-A.acc*.6),bx=t.x+v[0]*T+rr(-sc,sc),by=t.y+v[1]*T+rr(-sc,sc);a.ta=Math.atan2(by-a.y,bx-a.x);
  muzzle(a.x,a.y,2.5);ev.push({t:T,f:()=>{fx.push({x:bx,y:by,vx:rr(-8,8),vy:V*.6,life:1.5,m:1.5,r:A.r*.95,k:4},{x:bx,y:by,vx:0,vy:0,life:.16,m:.16,r:A.r*.8,k:5});
   for(const e of en)if(!e.dead&&!e.d.g&&(e.x-bx)**2+(e.y-by)**2<A.r*A.r)hurt(e,A.dm)}})}
 /* Treffer an einem eigenen Schiff: Funken, Rauch nach Zustand, bei hp 0 sinkt es */
-function shipHit(a,dm,q){if(a.lost||a.st!=='ship'||a.inv)return;if(!q)a.hit=.08;a.hp-=dm*DIF[dif].ad*1.5;if(R()<(q?.1:.5))hitFx(a.x+rr(-a.d.wr,a.d.wr)*.6,a.y+rr(-a.d.wl,a.d.wl)*.6,.8);if(a.hp<=0)shipDown(a)}
+function shipHit(a,dm,q){if(a.lost||a.st!=='ship'||a.inv)return;if(!q){a.hit=.08;snd('hitShip',{x:a.x,y:a.y,rj:.15})}a.hp-=dm*DIF[dif].ad*1.5;if(R()<(q?.1:.5))hitFx(a.x+rr(-a.d.wr,a.d.wr)*.6,a.y+rr(-a.d.wl,a.d.wl)*.6,.8);if(a.hp<=0)shipDown(a)}
 function shipDown(a){a.lost=1;if(!a.d.ship){a.st='burnt';boom(a.x,a.y,1.3);debris(a.x,a.y,8,110);tx.push({x:a.x,y:a.y-40,s:a.d.lost||'Zerstört',c:'#c45a4c',life:2.4});if(a.pid)objSet(a.pid,'fail');return}
  a.st='sink';boom(a.x,a.y,1.4);if(a.d.boom)blast(a);for(let i=0;i<4;i++)ev.push({t:.4+i*.5,f:()=>boom(a.x+rr(-a.d.wr,a.d.wr)*.5,a.y+rr(-a.d.wl,a.d.wl)*.6,.8)});
  tx.push({x:a.x,y:a.y-40,s:a.k==='tanker'?'Tanker verloren':'Schiff verloren',c:'#c45a4c',life:2});if(a.pid)objSet(a.pid,'fail');
@@ -59,11 +59,12 @@ function plumes(dt){for(const[x,d,k,f]of TER.L.plume){const y=H+TER.D-d;if(y<-14
  if(R()<dt*9*k)fx.push({x:x+rr(-14,14),y:y+rr(-12,12),vx:rr(10,26),vy:V*.92,life:rr(3,4.2),m:4.2,r:rr(18,30)*k,k:1,dk:1})}}
 function ashFall(){g.fillStyle='rgba(146,142,134,.32)';for(let i=0;i<70;i++){const s=(i*0.618)%1,x=((i*97+lt*(10+s*12))%(W+20))-10,y=((i*173+lt*(34+s*26))%(H+20))-10;g.fillRect(x,y,1.6+s,1.6+s)}}
 /* Munitionsschiff: die Ladung geht hoch. Feuerball, Druckwelle und Trümmer; wer zu nah fliegt, wird getroffen, auch die Angreifer */
-function blast(a){const x=a.x,y=a.y;shk=Math.max(shk,16);flash=Math.max(flash,.7);fx.push({x,y,vx:0,vy:V,life:.9,m:.9,r:150,k:3},{x,y,vx:0,vy:0,life:.3,m:.3,r:120,k:5});
+function blast(a){const x=a.x,y=a.y;snd('blast',{x});shk=Math.max(shk,16);flash=Math.max(flash,.7);fx.push({x,y,vx:0,vy:V,life:.9,m:.9,r:150,k:3},{x,y,vx:0,vy:0,life:.3,m:.3,r:120,k:5});
  for(let i=0;i<7;i++)ev.push({t:i*.12,f:()=>boom(x+rr(-30,30),y+rr(-60,60),1.6)});debris(x,y,24,220);
  for(let i=0;i<10;i++)fx.push({x:x+rr(-20,20),y:y+rr(-40,40),vx:rr(-30,30),vy:V*.9,life:rr(4,6),m:6,r:rr(26,44),k:1,dk:1});
  for(const e of en)if(!e.dead&&!e.d.boss){const q=Math.hypot(e.x-x,e.y-y);if(q<140)hurt(e,e.d.g?20:60*(1-q/180))}
  const q=Math.hypot(P.x-x,P.y-y);if(q<120)hitP(18*(1-q/160));for(const b of al)if(b.own&&b!==a&&b.st==='ship'&&Math.hypot(b.x-x,b.y-y)<110)shipHit(b,30)}
+MEV.snd=o=>snd(o.k,o); // Drehbuch: ein Klang, z. B. die Sirene
 MEV.blast=o=>{const a=al.find(a=>a.own&&a.tag===o.tag&&a.st==='ship');if(a){a.hp=0;shipDown(a)}}; // Drehbuch: das Munitionsschiff explodiert
 MEV.v=o=>{VT=o.v}; // Drehbuch: der Boden zieht schneller oder langsamer durch (Kreisen über dem Flugfeld, dann über die Lagune)
 /* Splitterschutzwall am Flugfeld: Erdwall in Hufeisenform, offen zur Rollbahn, darin eine Zero, daneben Hirano */

@@ -131,7 +131,7 @@ function M5(ohne){const K=ohne?'ren':'koji',v=(a,b)=>ohne?b:a;
  return{id:ohne?'m5b':'m5',base:'m5',alt:ohne,after:'m5_nach',before:'m5_vor',name:'Hagel',date:'17. Februar 1944',place:'Truk',act:0,layer:'Meer: Atoll',pl:'a6m2',terrain:TER_M5,v:8,dawn:1,takeoff:{x:200},
  obj:'Starte zwischen den Trichtern. Halte die Lagune.',goal:{t:'ships',need:[4,6,6]},
  allies:[{k:'zero',x:90,y:470,inv:1},...[{k:'zero',wing:1,inv:1,who:ohne?'neu':'koji'}]],
- script:[say(0,'funk','Fliegeralarm! Trägerflugzeuge über Eten, sie sind schon da!'),evt(0,'obj',{id:'n1'}),...grp(3,'f6fs',2,150,140,.6),
+ script:[say(0,'funk','Fliegeralarm! Trägerflugzeuge über Eten, sie sind schon da!'),evt(0,'snd',{k:'siren',far:.3}),evt(0,'obj',{id:'n1'}),...grp(3,'f6fs',2,150,140,.6),
   say(4,K,v('Hellcats im Tiefflug über der Piste! Sie schießen auf alles, was am Boden steht.','Hellcats im Tiefflug. Sie schießen auf alles am Boden.')),...grp(5,'f6f',2,100,280,.4),
   ...grp(11,'f6fs',2,320,-130,.5),say(13,K,v('Ren, der Splitterschutzwall! Da unten ist Hirano!','Der Splitterschutzwall … Oyaji ist noch da unten.')),
   ...grp(18,'f6f',2,120,240,.4,{from:'s'}),...grp(23,'f6fs',3,190,95,.4),say(27,'funk','Die Maschinen am Boden brennen in Reihen. Wer oben ist, bleibt oben!'),

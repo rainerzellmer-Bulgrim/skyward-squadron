@@ -4,6 +4,7 @@
    [bild optionen]          neues Panel. Figur (ren, koji, otaka, hirano, akane, shimura) mit Bild (nah, augen, halb, profil, rücken, cockpit),
                             Ausdruck (ruhig, ernst, zorn, trauer, schreck, lacht, lächelt, müde, kalt, weint), Seite (links, rechts),
                             Extras (schatten, haube, brille, fokus, linien, regen, silh) und Hintergrund (siehe BG in 06-manga.js).
+                            ~klang spielt beim Erscheinen einen Klang aus MX (04-audio.js), z. B. ~siren; der Hintergrund bestimmt die Geräuschkulisse (AMB in 09-ton.js).
                             Flugzeuge: zero, val, betty, f4u, f4f, p38, b25, f6f, tbf, sb2c mit Haltung (steigt, kurve, oben, front, nah) und formation, brennt, abend, nacht.
                             Brief: [brief #farbe] (Farbe des gemalten Himmels), Text mit > wird dann als Handschrift gesetzt.
    > Text                   Erzählkasten          ! LAUT / !! LAUT    Lautmalerei (rot mit !!)
@@ -461,7 +462,7 @@ ren: Schlafen Sie eigentlich noch, Oyaji?
 {if !kojiheim} [koji halb müde nacht]
 {if !kojiheim} koji: Weckt mich, wenn der Krieg vorbei ist. Oder wenn es Frühstück gibt.
 = 1
-[dämmerung]
+[dämmerung ~siren]
 > 17. Februar 1944, kurz vor Sonnenaufgang. Ein Verband aus Osten, hundert Kilometer entfernt. Der Alarm kommt zu spät.
 = 2-1
 [flugfeld linien]
