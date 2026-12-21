@@ -1284,6 +1284,7 @@ S.sea=spr(W,512,x=>{x.fillStyle=lg(x,0,0,W,0,0,'#0c3d55',.5,'#114b65',1,'#0c3d55
 S.foam=spr(W,512,x=>{x.lineCap='round';for(let i=0;i<110;i++){const px=R()*W,py=R()*512,l=rr(14,40);x.strokeStyle=`rgba(215,228,232,${rr(.05,.2)})`;x.lineWidth=rr(1,2.2);for(const o of[-512,0,512]){x.beginPath();x.moveTo(px,py+o);x.quadraticCurveTo(px+l/2,py+o-5,px+l,py+o);x.stroke()}}});
 S.fb=glow(64,0,'#fff3d8',.2,'#ffc463',.55,'rgba(225,95,25,.7)',1,'rgba(90,20,0,0)');
 S.sm=glow(64,0,'rgba(38,36,34,.78)',.6,'rgba(52,50,48,.4)',1,'rgba(52,50,48,0)');
+S.flk=glow(64,0,'rgba(12,10,9,.95)',.42,'rgba(22,19,17,.82)',.75,'rgba(58,54,49,.35)',1,'rgba(70,66,60,0)'); // Sprengwolke der Flak: dunkel, matt
 /* Aufsammelbares in gedeckten Militärfarben (2-fache Auflösung, Mitte = Position): Versorgungskiste, Bombe, Orden, Münze */
 const pk2=(n,f)=>spr(n*2,n*2,x=>{x.scale(2,2);x.translate(n/2,n/2);f(x)});
 S.pkC=pk2(36,x=>{x.fillStyle='rgba(0,0,0,.35)';x.fillRect(-11,-9,26,24);x.fillStyle='#6a5838';x.fillRect(-13,-13,26,26);x.fillStyle='#57472c';for(let i=0;i<4;i++)x.fillRect(-13,-13+i*6.5,26,.9);
@@ -1549,19 +1550,27 @@ const PL=[
   mg:{g:'t97',ammo:1360,x:[-3,3],y:-30,conv:9e9},  // 2 × 7,7 mm Typ 97 in der Motorhaube, je 680 Schuss
   can:{g:'t99',ammo:120,x:[-17,17],y:-10,conv:300}}, // 2 × 20 mm Typ 99-1 in den Flügeln, je 60 Schuss
 ];
-/* Schwierigkeit: hp = Gegnerzelle, fr = Feuerpause, bv = Geschosstempo, dm = Schaden am Spieler, ad = Schaden an den Verbündeten */
-const DNAME=['LEICHT','NORMAL','SCHWER'],DIF=[{hp:.85,fr:1.25,bv:.92,dm:.6,ad:.55},{hp:1,fr:1,bv:1,dm:1,ad:.75},{hp:1.15,fr:.8,bv:1.1,dm:1.4,ad:1}];
+/* Schwierigkeit: hp = Gegnerzelle, fr = Feuerpause, bv = Geschosstempo, dm = Schaden am Spieler, ad = Schaden an den Verbündeten,
+   acc = Faktor auf die Treffsicherheit (Vorhalt), tel = Ankündigung vor einem Angriff in Sekunden, ret = zusätzliche Anflüge je Jäger */
+const DNAME=['LEICHT','NORMAL','SCHWER'],DIF=[{hp:.85,fr:1.25,bv:.92,dm:.6,ad:.5,acc:.5,tel:1.05,ret:0},{hp:1,fr:1,bv:1,dm:1,ad:.62,acc:.8,tel:.75,ret:1},{hp:1.15,fr:.85,bv:1.08,dm:1.25,ad:.64,acc:.9,tel:.6,ret:1}];
 
-/* Gegner. hp in 7,7-mm-Treffern, r = Trefferradius, bd = Schaden eines Treffers am Spieler, ai 'ftr' = Jäger:
-   vy = Tempo, tr = Wendigkeit (rad/s), burst = Feuerstoß entlang der Flugrichtung, tgt = Anteil der Angriffe auf die Verbündeten */
+/* Gegner. hp in 7,7-mm-Treffern, r = Trefferradius, bd = Schaden eines Treffers am Spieler, ai 'ftr' = Jäger (Verhalten in 09-ai.js):
+   vy = Tempo, tr = Wendigkeit (rad/s), burst = Feuerstoß entlang der Flugrichtung, rng = Schussweite, tgt = Anteil der Rotten, die die Verbündeten angreifen.
+   tac = Taktik: 'weave' (Kurvenjäger in der Rotte, kreuzen sich nach Thach), 'bz' (Tempo statt Kurvenkampf: hoch anfliegen, durchziehen, Höhe zurückgewinnen).
+   rotte = Maschinen je Rotte, app = Anflüge (front, high = von vorn oben, side = seitlich hoch, rear = von hinten unten), ret = zusätzliche Anflüge,
+   acc = Treffsicherheit beim Vorhalt (0..1, mal DIF.acc), nerve = wie lange der Gegner einen Verfolger im Nacken erträgt (s), ev = Ausweichmanöver (dive, roll, break) */
 const EN={
- f4f:{n:'F4F-4 Wildcat',s:'f4f',r:24,hp:22,sc:1,ai:'ftr',rot:0,vy:200,tr:1.25,bd:8,ram:10,rate:1.5,burst:{n:3,v:290},tgt:.5},
- f4u:{n:'F4U-1 Corsair',s:'f4u',r:25,hp:26,sc:1,ai:'ftr',rot:0,vy:265,tr:.85,bd:8,ram:10,rate:1.3,burst:{n:3,v:310},tgt:.5},
- p38:{n:'P-38G Lightning',s:'p38',r:32,hp:30,sc:1,ai:'ftr',rot:0,vy:300,tr:.55,bd:9,ram:12,rate:1.1,burst:{n:3,v:320},tgt:.55},
- /* Schiffe und Flak: feuern Granaten (k 1) auf das nächste Flugzeug, Spieler oder Verbündete */
- dd:{n:'Zerstörer',s:'cruiser',r:48,hp:70,sc:1,ai:'ground',g:1,ship:1,dv:-26,wr:28,wl:84,wu:780,rot:0,tu:[[0,-48],[0,56]],ts:'tur_aa',rate:1.05,fire:{n:2,sp:.1,v:230,at:'ta',k:1},bd:9},
- pc:{n:'Korvette',s:'boat',r:24,hp:16,sc:1,ai:'boat',g:1,ship:1,dv:-16,wr:16,wl:42,wu:340,rot:0,tu:[[0,6]],ts:'tur_aa',rate:1.6,fire:{n:1,sp:0,v:240,at:'ta',k:1},bd:8},
- aa:{n:'Flakstellung',s:'flak',r:19,hp:8,sc:1,ai:'ground',g:1,rot:0,tu:[[0,0]],ts:'tur_aa',rate:1.4,fire:{n:1,sp:0,v:250,at:'ta',k:1},bd:8},
+ f4f:{n:'F4F-4 Wildcat',s:'f4f',r:24,hp:22,sc:1,ai:'ftr',rot:0,vy:200,tr:1.25,bd:8,ram:10,rate:1.5,burst:{n:3,v:290},rng:340,tgt:.4,
+  tac:'weave',rotte:2,app:['front','side','rear'],ret:1,acc:.6,nerve:.8,ev:['break','roll','dive']},  // sechs 12,7 mm, wendig, aber langsamer als die Zero im Steigen
+ f4u:{n:'F4U-1 Corsair',s:'f4u',r:25,hp:26,sc:1,ai:'ftr',rot:0,vy:265,tr:.85,bd:8,ram:10,rate:1.3,burst:{n:3,v:310},rng:400,tgt:.4,
+  tac:'bz',rotte:2,app:['high','side','rear','high'],ret:1,acc:.65,nerve:1.1,ev:['dive','dive','roll']}, // schnell im Sturz, taucht vor der Zero ab
+ p38:{n:'P-38G Lightning',s:'p38',r:32,hp:30,sc:1,ai:'ftr',rot:0,vy:300,tr:.55,bd:9,ram:12,rate:1.1,burst:{n:3,v:320},rng:420,tgt:.45,
+  tac:'bz',rotte:2,app:['high','rear','side','high'],ret:1,acc:.7,nerve:1,ev:['dive']},              // Bugbewaffnung ohne Konvergenz, hohe Anflüge, kein Kurvenkampf
+ /* Schiffe und Flak: feuern Granaten (k 1) auf das nächste Flugzeug, Spieler oder Verbündete. fz = Zeitzünder: die Granate zerplatzt am vorausberechneten Punkt
+    zur dunklen Sprengwolke (r = Wirkradius, sc = Streuung des Sperrfeuers), acc = Vorhalt; zz = Zickzack der Schiffe (v = Quertempo px/s, p = Periode s) */
+ dd:{n:'Zerstörer',s:'cruiser',r:48,hp:70,sc:1,ai:'ground',g:1,ship:1,dv:-26,wr:28,wl:84,wu:780,rot:0,tu:[[0,-48],[0,56]],ts:'tur_aa',rate:1.05,fire:{n:2,sp:.1,v:230,at:'ta',k:1,fz:{r:30,sc:46}},acc:.55,zz:{v:16,p:11},bd:9},
+ pc:{n:'Korvette',s:'boat',r:24,hp:16,sc:1,ai:'boat',g:1,ship:1,dv:-16,wr:16,wl:42,wu:340,rot:0,tu:[[0,6]],ts:'tur_aa',rate:1.6,fire:{n:1,sp:0,v:240,at:'ta',k:1},acc:.4,zz:{v:12,p:8},bd:8},
+ aa:{n:'Flakstellung',s:'flak',r:19,hp:8,sc:1,ai:'ground',g:1,rot:0,tu:[[0,0]],ts:'tur_aa',rate:1.4,fire:{n:1,sp:0,v:250,at:'ta',k:1,fz:{r:28,sc:40}},acc:.5,bd:8},
 };
 /* Verbündete im Verband: hp, r = Trefferradius, gun = Bordschütze (rng Reichweite, fwd = nur nach vorn), inv = kann nicht fallen (nur durch das Drehbuch) */
 const AL={
@@ -1571,7 +1580,7 @@ const AL={
 };
 
 /* Wellen und Drehbuch: grp = Gegnergruppe, say = Funkspruch während des Flugs, evt = Ereignis (MEV in 08-guns.js) */
-const grp=(t,ty,n,x,dx=60,dt=.5,o)=>Array.from({length:n},(_,i)=>({t:t+i*dt,ty,x:x+i*dx,o}));
+let GID=0;const grp=(t,ty,n,x,dx=60,dt=.5,o)=>{const gid=++GID;return Array.from({length:n},(_,i)=>({t:t+i*dt,ty,x:x+i*dx,o:{...o,gid},dmin:o&&o.dmin}))}; // eine Gruppe fliegt als Rotte oder Schwarm
 const say=(t,w,s)=>({t,say:w,s}),evt=(t,fn,o={})=>({t,fn,...o});
 function expand(L){return(L.script||[]).filter(s=>(s.dmin||0)<=dif).slice().sort((a,b)=>a.t-b.t)}
 
@@ -2019,9 +2028,9 @@ const store=()=>{SAVE.dif=dif;try{localStorage.setItem('sq_save',JSON.stringify(
 const ang=e=>Math.atan2(P.y-e.y,P.x-e.x);
 /* Gegnerfeuer: ED = Schaden des Schützen (bd), wirkt auf Spieler und Verbündete */
 let ED=8;const eShot=(x,y,a,v,k=0)=>eb.push({x,y,vx:Math.cos(a)*v*DIF[dif].bv,vy:Math.sin(a)*v*DIF[dif].bv,k,d:ED*DIF[dif].dm*rr(.9,1.1)});
-function newP(pl){return{pl,x:240,y:700,tx:240,ty:700,hp:pl.hp,hpm:pl.hp,inv:2,mg:pl.mg.ammo,ca:pl.can.ammo,mc:0,cc:0,cf:0,dead:0,tilt:0,kills:0,shots:0,hits:0}}
+function newP(pl){return{pl,x:240,y:700,tx:240,ty:700,hp:pl.hp,hpm:pl.hp,inv:2,mg:pl.mg.ammo,ca:pl.can.ammo,mc:0,cc:0,cf:0,dead:0,tilt:0,vx:0,vy:0,kills:0,shots:0,hits:0}}
 function startLevel(){const L=LEVELS[lvl];script=expand(L);V=70;terStart(lvl);si=0;lt=0;pb=[];eb=[];en=[];pk=[];fx=[];tx=[];ev=[];boss=null;banner=3.5;RAD=null;RES=null;home=0;st='play';
- P=newP(PL.find(p=>p.id===L.pl)||PL[0]);al=makeAllies(L);drag=null;OBJB=null;OBS=(L.objs||[]).map(o=>({...o,st:o.hidden?'verborgen':'aktiv',c:0}))}
+ P=newP(PL.find(p=>p.id===L.pl)||PL[0]);al=makeAllies(L);GRPS.clear();THACH=0;drag=null;OBJB=null;OBS=(L.objs||[]).map(o=>({...o,st:o.hidden?'verborgen':'aktiv',c:0}))}
 /* Mission beenden: ok = Auftrag erfüllt, why = Grund beim Scheitern */
 function endMission(ok,why){if(st!=='play')return;const L=LEVELS[lvl],n=L.goal&&L.goal.ally?al.filter(a=>a.k===L.goal.ally):[];
  objFinish();RES={ok,why,kills:P.kills,shots:P.shots,hits:P.hits,mg:P.mg,ca:P.ca,hp:Math.max(0,P.hp/P.hpm),allies:n.filter(a=>!a.lost).length,of:n.length,obs:OBS.filter(o=>o.st!=='verborgen').map(o=>({id:o.id,t:o.t,st:o.st}))};
@@ -2400,7 +2409,7 @@ function afterMission(r){const L=LEVELS[lvl],f=SAVE.sto.f;f[L.id]=r;f.ruf=(+f.ru
  for(const o of(RES&&RES.obs)||[]){f[L.id+'_'+o.id]=o.st==='ok'?1:0;SAVE.sto.log.push({c:'Nebenziel '+(o.st==='ok'?'erfüllt':'verfehlt')+': '+o.t})} /* Nebenziele wirken in der Geschichte weiter */store();if(L.after)story(L.after);else openLog()}
 /* ===== BORDWAFFEN, VERBAND UND DREHBUCH ===== */
 /* Feuerdisziplin: die Rumpf-MGs schießen nur, wenn ein Ziel vor der Nase liegt (Kegel nach vorn, in Reichweite) */
-function onTarget(x,y,rng=520){for(const e of en){if(e.dead||e.armored||e.d.part||e.y<-20)continue;const dy=y-e.y;if(dy<10||dy>rng)continue;if(Math.abs(e.x-x)<e.d.r*.8+8+dy*.04)return e}return null}
+function onTarget(x,y,rng=520){for(const e of en){if(e.dead||e.armored||e.d.part||e.y<-20||e.st==='out')continue;const dy=y-e.y;if(dy<10||dy>rng)continue;if(Math.abs(e.x-x)<e.d.r*.8+8+dy*.04)return e}return null}
 /* Eine Salve aus allen Rohren einer Waffengruppe; Flügelkanonen laufen auf den Treffpunkt (conv) zusammen */
 function salvo(G){const gn=GUNS[G.g];for(const x0 of G.x){const a=-Math.PI/2+Math.atan(-x0/G.conv)+rr(-gn.spr,gn.spr);pb.push({x:P.x+x0,y:P.y+G.y,vx:Math.cos(a)*gn.v,vy:Math.sin(a)*gn.v,d:gn.d,k:gn.k,pl:1})}P.shots+=G.x.length}
 function guns(dt){if(st!='play'||P.dead>0)return;const pl=P.pl;P.mc-=dt;P.cc-=dt;
@@ -2418,7 +2427,7 @@ function allyDown(a){a.st='fall';a.lost=1;a.vx=rr(-40,40);a.vy=rr(30,60);a.spin=
  if(G&&G.t=='escort'&&a.k==G.ally){const left=al.filter(b=>b.k==G.ally&&!b.lost).length;if(left<G.need[dif])ev.push({t:2.2,f:()=>endMission(0,'Zu viele Bomber verloren')})}}
 function allyGun(a,dt){const G=a.d.gun;if(!G||(a.gc-=dt)>0)return;let t=null,m=G.rng*G.rng;for(const e of en){if(e.dead||e.d.g||e.y<0)continue;const dx=e.x-a.x,dy=e.y-a.y;if(G.fwd&&(dy>-20||Math.abs(dx)>60))continue;const q=dx*dx+dy*dy;if(q<m){m=q;t=e}}
  if(!t)return;a.gc=G.rate*rr(.8,1.3);const k=Math.sqrt(m)/G.v,ta=Math.atan2(t.y+(t.vy||0)*k-a.y,t.x+(t.vx||0)*k-a.x)+rr(-.09,.09);pb.push({x:a.x,y:a.y,vx:Math.cos(ta)*G.v,vy:Math.sin(ta)*G.v,d:1,k:0,al:1})}
-function upAl(dt){for(const a of al){a.t+=dt;a.hit-=dt;
+function upAl(dt){for(const a of al){a.t+=dt;a.hit-=dt;const ox0=a.x,oy0=a.y;
  if(a.st=='fly'||a.st=='burn'){let tx2=a.fx+Math.sin(lt*.4+a.ph)*12,ty2=a.fy+Math.sin(lt*.7+a.ph*1.3)*7;
   if(a.wing&&P){const s=P.x>W-110?-1:1;tx2=P.x+62*s;ty2=Math.min(H-40,P.y+38)}
   if(home)ty2-=Math.min(260,home*60);const k=Math.min(1,dt*(a.wing?2.6:a.t<4?.8:1.1)),ox=a.x;a.x+=(tx2-a.x)*k;a.y+=(ty2-a.y)*k;
@@ -2431,7 +2440,8 @@ function upAl(dt){for(const a of al){a.t+=dt;a.hit-=dt;
  else if(a.st=='dive'){a.q+=dt/2.6;const s=a.tg,tx2=s&&!s.dead?s.x:a.ex,ty2=s&&!s.dead?s.y:a.ey;if(s&&!s.dead){a.ex=s.x;a.ey=s.y}const u=Math.min(1,a.q),e2=u*u*(3-2*u);
   a.x=a.sx+(tx2-a.sx)*e2;a.y=a.sy+(ty2-a.sy)*e2;a.gs=1-.5*u;a.rot=Math.atan2(ty2-a.sy,tx2-a.sx)-Math.PI/2;
   if(u>=1){a.st='pull';a.done=1;const t=a.tg;if(t&&!t.dead&&R()<.8){t.byP=0;boom(t.x+rr(-10,10),t.y+rr(-20,20),1.4);t.hp-=45;t.hit=.1;if(t.hp<=0){kill(t);tx.push({x:t.x,y:t.y-40,s:'versenkt',c:'#b89a5a',life:2})}}else fx.push({x:a.x,y:a.y,vx:0,vy:V,life:1,m:1,r:22,k:1})}}
- else if(a.st=='pull'){a.y-=150*dt;a.pt=(a.pt||0)+dt;a.gs=Math.min(1,a.gs+dt*.4);a.rot+=(Math.PI-a.rot)*Math.min(1,dt*3);if(a.pt>1.4){a.st='fly';a.gs=1;a.t=0}}}
+ else if(a.st=='pull'){a.y-=150*dt;a.pt=(a.pt||0)+dt;a.gs=Math.min(1,a.gs+dt*.4);a.rot+=(Math.PI-a.rot)*Math.min(1,dt*3);if(a.pt>1.4){a.st='fly';a.gs=1;a.t=0}}
+ if(dt>0){a.mvx=(a.x-ox0)/dt;a.mvy=(a.y-oy0)/dt}}
 }
 function drawAl(){for(const a of al){if(a.st=='gone')continue;const s=S[a.d.s];if(!s)continue;const q=a.gs,hq=Math.max(0,(q-.3)/.7);
  rot(S[a.d.s+'s'],a.x+5+14*hq,a.y+8+22*hq,a.rot,.25*shK(a.x+5+14*hq,a.y+8+22*hq),q);rot(s,a.x,a.y,a.rot,1,q);rot(S[a.d.s+'s'],a.x,a.y,a.rot,.2,q); // etwas dunkler, damit die eigene Maschine heraussticht
@@ -2469,12 +2479,133 @@ function canBtn(){const on=st=='play'&&!!P&&P.dead<=0,s=on?String(P.ca):'';if(s=
  const n=168,c=CBI;if(c.width!==n){c.width=c.height=n;const x=c.getContext('2d');x.clearRect(0,0,n,n);x.fillStyle='rgba(20,19,17,.82)';x.beginPath();x.arc(n/2,n/2,n/2-4,0,TAU);x.fill();x.strokeStyle='#b89a5a';x.lineWidth=5;x.stroke();
   x.fillStyle='#b89a5a';for(const s2 of[-1,1]){x.fillRect(n/2+s2*26-5,n/2-30,10,46);x.beginPath();x.arc(n/2+s2*26,n/2-30,5,Math.PI,TAU);x.fill()}x.font='800 28px system-ui,sans-serif';x.textAlign='center';x.fillText('20 mm',n/2,n/2+48)}
  CB.style.opacity=P.ca>0?1:.45}
+/* ===== GEGNER-KI: Jäger in Rotten, Anflüge mit Ankündigung, Vorhalt, Ausweichen, Rückkehr; Flak mit Zeitzünder, Schiffe im Zickzack ===== */
+/* Die Werte stehen in EN (tac, rotte, app, ret, acc, nerve, ev) und DIF (acc, tel, ret). Zustände eines Jägers (e.st):
+   in    Anflug auf das Ziel (der Rottenflieger hält seinen Platz neben dem Führer)
+   warn  Ankündigung: hält auf das Ziel zu, feuert noch nicht (Klammer am Gegner, am Bildrand ein Winkel)
+   run   Angriff: zielt mit Vorhalt, feuert Stöße, sobald das Ziel vor der Nase liegt
+   ext   Durchziehen nach dem Angriff ('bz': abtauchen und mit Tempo wieder steigen; 'weave': weiter Bogen zurück)
+   turn  weiter Bogen zurück zum Ziel (nur Kurvenjäger)
+   evade Ausweichen vor dem Verfolger: Sturzflug, Rolle oder harte Kurve
+   out   außerhalb des Bildes, sucht sich einen neuen Anflug
+   leave zieht ab und verschwindet */
+const GRPS=new Map();let THACH=0;
+const aliveFtr=e=>e&&!e.dead&&e.st!=='out'&&e.st!=='leave';
+/* Rotte bilden: Gruppen aus dem Drehbuch (gid), sonst zwei gleiche Jäger mit demselben Ziel, die kurz nacheinander erscheinen */
+function joinGrp(e,o){const d=e.d;let G=o.gid!=null?GRPS.get('g'+o.gid):null;
+ if(!G&&o.gid==null)for(const q of GRPS.values())if(q.ty===e.ty&&!q.gid&&lt-q.t0<1.05&&q.m.length<(d.rotte||2)&&q.key===(o.tg||'')+'|'+(o.ta??'')){G=q;break}
+ if(!G){G={ty:e.ty,gid:o.gid,t0:lt,m:[],key:(o.tg||'')+'|'+(o.ta??''),role:null};GRPS.set(o.gid!=null?'g'+o.gid:'a'+lt+R(),G)}
+ G.m.push(e);e.grp=G;e.wi=G.m.length-1}
+const lead=e=>{const G=e.grp;if(!G)return e;for(const m of G.m)if(aliveFtr(m))return m;return e};
+const mate=e=>{const G=e.grp;if(!G)return null;let b=null,m=1e12;for(const q of G.m)if(q!==e&&aliveFtr(q)){const k=(q.x-e.x)**2+(q.y-e.y)**2;if(k<m){m=k;b=q}}return b};
+/* Ziele für den Begleitschutz: alle fliegenden, verwundbaren Verbündeten */
+const escortees=()=>al.filter(a=>flying(a)&&!a.inv&&a.st!=='dive'); // Maschinen, die das Drehbuch schützt, sind kein Ziel der Angreifer
+/* Aufgabe einer Rotte: binden (den Spieler beschäftigen) oder angreifen (die Verbündeten). In Schwärmen teilt sich das: die erste Rotte so, die zweite anders */
+function roleOf(e,o){const G=e.grp,d=e.d;if(o.tg||o.ta!=null)return'strike';
+ if(!G.role)G.role=escortees().length&&R()<d.tgt?'strike':'bind';
+ return e.wi>=2?(G.role==='strike'?'bind':(escortees().length?'strike':'bind')):G.role}
+function pickTarget(e){if(e.role!=='strike'){e.tg=null;return}
+ const L=lead(e);if(L!==e&&L.tg&&flying(L.tg)){e.tg=L.tg;return} // der Rottenflieger greift dasselbe Ziel an wie sein Führer
+ if(e.tg&&flying(e.tg))return;const c=escortees();e.tg=c.length?c[R()*c.length|0]:null}
+/* Ziel des Jägers: der Spieler, wenn er einen Rottenkameraden bedrängt (tgO), sonst sein Auftrag */
+function ftrT(e){if(e.tgO&&P.dead<=0)return P;return tgtOf(e)}
+/* Geschwindigkeit eines Ziels auf dem Bildschirm (Spieler und Verbündete merken sich ihre Bewegung im letzten Schritt) */
+const velOf=T=>T===P?[P.vx||0,P.vy||0]:[T.mvx||0,T.mvy||0];
+/* Vorhalt: Treffpunkt aus Entfernung, Geschosstempo und Bewegung des Ziels, abgeschwächt nach Treffsicherheit, dazu ein Zielfehler je Anflug */
+function aimAt(e,T,v,acc){const[vx,vy]=velOf(T);let t=Math.hypot(T.x-e.x,T.y-e.y)/v;for(let i=0;i<2;i++)t=Math.hypot(T.x+vx*t*acc-e.x,T.y+vy*t*acc-e.y)/v;
+ return[T.x+vx*t*acc+(e.ax||0)*(1-acc),T.y+vy*t*acc+(e.ay||0)*(1-acc)]}
+const angTo=(e,x,y)=>{let a=Math.atan2(y-e.y,x-e.x)-e.hd;return Math.atan2(Math.sin(a),Math.cos(a))};
+const onScr=(e,m=0)=>e.x>-m&&e.x<W+m&&e.y>-m&&e.y<H+m;
+function setSt(e,s,t=0){e.st=s;e.sT=t}
+function warnSt(e,dur){setSt(e,'warn');e.wT=dur;e.ax=rr(-40,40);e.ay=rr(-40,40)} // Ankündigung mit Dauer und neuem Zielfehler
+/* Neuer Anflug aus dem Off: von vorn (oben), von vorn oben (high), seitlich hoch oder von hinten unten */
+function reEnter(e){const d=e.d;pickTarget(e);const T=ftrT(e)||{x:240,y:600};const sneak=d.app.filter(k=>k==='rear'||k==='side'),a=e.role!=='strike'&&sneak.length&&R()<.55?sneak[R()*sneak.length|0]:d.app[R()*d.app.length|0]; // wer Ren binden soll, kommt gern von hinten unten oder seitliche.app=a;e.tgO=null;e.np=0;e.prs=0;
+ if(a==='side'){const s=T.x<240?1:-1;e.x=s<0?-50:W+50;e.y=rr(60,Math.max(90,Math.min(T.y-120,380)));e.gs=1.12}
+ else if(a==='rear'){e.x=cl2(T.x+rr(-130,130),30,W-30);e.y=H+50;e.gs=.9}
+ else{e.x=cl2(T.x+rr(-150,150),30,W-30);e.y=-50;e.gs=a==='high'?1.2:1}
+ e.hd=Math.atan2(T.y-e.y,T.x-e.x);e.rot=e.hd-Math.PI/2;e.sp=1;setSt(e,'in');
+ const L=lead(e);if(L!==e&&L.st==='in'&&onScr(L,120)===false&&L.app){/* Rottenflieger kommt mit dem Führer */const s=e.wi%2?1:-1;e.app=L.app;e.gs=L.gs;e.hd=L.hd;
+  e.x=L.x-Math.cos(L.hd)*42+Math.cos(L.hd+Math.PI/2)*52*s;e.y=L.y-Math.sin(L.hd)*42+Math.sin(L.hd+Math.PI/2)*52*s}}
+function initFtr(e,o){const d=e.d;joinGrp(e,o);e.role=roleOf(e,o);if(o.tg==='strag')e.tg=al.find(a=>a.strag&&flying(a));else if(o.ta!=null)e.tg=al[o.ta];else pickTarget(e);
+ e.app=o.from=='s'?'rear':'front';e.gs=o.from=='s'?.9:1;e.sp=1;e.prs=0;e.np=0;e.left=(d.ret??1)+(DIF[dif].ret|0)-1;setSt(e,'in');
+ const T=ftrT(e);e.hd=T?Math.atan2(T.y-e.y,T.x-e.x):(o.from=='s'?-Math.PI/2:Math.PI/2);e.hd=o.from=='s'?cl2(e.hd,-Math.PI*.8,-Math.PI*.2):cl2(e.hd,Math.PI*.2,Math.PI*.8);e.rot=e.hd-Math.PI/2}
+/* Drehen mit begrenzter Wendigkeit */
+const steer=(e,a,k=1,dt)=>{e.hd+=cl2(a,-e.d.tr*k*dt,e.d.tr*k*dt)};
+/* Druck durch den Verfolger: wächst, solange der Gegner vor Rens Nase liegt (von hinten stärker als von vorn) und wenn er getroffen wird */
+function pressure(e,dt){if(P.dead>0||e.st==='out'||e.st==='leave'){e.prs=0;return}const dy=P.y-e.y,dx=e.x-P.x;
+ if(dy>15&&dy<330&&Math.abs(dx)<e.d.r+22+dy*.07&&Math.abs(e.gs-1)<.15){const six=-Math.sin(e.hd);e.prs+=dt*(six>.3?1.4:six<-.3?.45:1)}else e.prs=Math.max(0,e.prs-dt*.6)}
+/* Treffer durch Ren erhöhen den Druck: von hinten stark, seitlich mäßig; frontal hält der Angreifer durch */
+function aiHit(e){if(e.d.ai!=='ftr')return;const six=-Math.sin(e.hd);e.prs=(e.prs||0)+(six>.3?.25:six>-.3?.12:.02)}
+/* Ausweichen: der Bedrängte bricht aus, der Rottenkamerad dreht ein und nimmt sich den Verfolger vor (Thach Weave) */
+function evade(e){const d=e.d,m=mate(e);e.np++;e.prs=0;e.cd=2.2;
+ let k=d.ev[R()*d.ev.length|0];if(d.tac==='weave'&&m&&m.st!=='evade')k='break';
+ e.mv=k;e.eside=k==='dive'?Math.sign(e.x-P.x)||1:k==='break'&&m?Math.sign(angTo(e,m.x,m.y))||1:R()<.5?1:-1;setSt(e,'evade');e.eT=k==='roll'?.75:k==='dive'?1.4:1;
+ if(m&&(m.st==='in'||m.st==='ext'||m.st==='turn'||m.st==='run'&&m.tgO==null)){m.tgO=1;warnSt(m,Math.max(.4,DIF[dif].tel*.7));
+  if(d.tac==='weave'&&!THACH&&al.some(a=>a.who==='koji'&&flying(a))){THACH=1;radio('koji','Sie scheren über Kreuz! Der Zweite kommt auf dich zu, Ren.')}}}
+/* Abzug: wer als Angreifer der Bomber bedrängt wird oder schwer getroffen ist, gibt auf */
+function quits(e){return e.hp<e.mhp*.35||(e.role==='strike'&&(e.np>=2||e.hp<e.mhp*.55))}
+function leave(e){setSt(e,'leave');e.tgO=null;e.lv=e.y<H*.55?-1:1}
+function upFtr(e,dt){const d=e.d,bv=DIF[dif].bv;e.sT+=dt;e.cd=(e.cd||0)-dt;pressure(e,dt);
+ if(e.tg&&!flying(e.tg)){e.tg=null;if(e.role==='strike')pickTarget(e)}
+ let T=ftrT(e),spd=d.vy,gsT=1;
+ switch(e.st){
+ case'in':{if(!T){leave(e);break}const L=lead(e);
+  if(L!==e&&(L.st==='in'||L.st==='warn')&&Math.hypot(L.x-e.x,L.y-e.y)<260){const s=e.wi%2?1:-1,b=42+(e.wi>>1)*40,sx=L.x-Math.cos(L.hd)*b+Math.cos(L.hd+Math.PI/2)*52*s,sy=L.y-Math.sin(L.hd)*b+Math.sin(L.hd+Math.PI/2)*52*s;
+   steer(e,angTo(e,sx,sy),1.3,dt);spd*=Math.hypot(sx-e.x,sy-e.y)>30?1.12:.98;if(L.st==='warn'&&e.sT>.2)warnSt(e,Math.max(.35,L.wT-L.sT))}
+  else{const da=angTo(e,T.x,T.y);steer(e,da,1,dt);const dist=Math.hypot(T.x-e.x,T.y-e.y);
+   if(dist<(d.tac==='bz'?470:420)&&Math.abs(da)<1&&(onScr(e,60)||e.sT>1.2))warnSt(e,DIF[dif].tel)}
+  if(e.app==='high')gsT=1.2;else if(e.app==='side')gsT=1.1;else if(e.app==='rear')gsT=.9;break}
+ case'warn':{if(!T){leave(e);break}const[ax,ay]=aimAt(e,T,d.burst.v*bv,cl2(d.acc*DIF[dif].acc,0,1));steer(e,angTo(e,ax,ay),1,dt);
+  if(!onScr(e,8))spd*=.35; // außerhalb des Bildes wartet der Angreifer, bis die Ankündigung zu sehen war
+  gsT=e.app==='high'?1.12:e.app==='rear'?.94:1;if(e.sT>=e.wT){setSt(e,'run');e.fc=Math.min(e.fc,.15)}break}
+ case'run':{if(!T){setSt(e,'ext');break}const acc=cl2(d.acc*DIF[dif].acc,0,1),[ax,ay]=aimAt(e,T,d.burst.v*bv,acc),da=angTo(e,ax,ay),dist=Math.hypot(T.x-e.x,T.y-e.y);
+  if(Math.abs(da)>1.5||dist<60||e.sT>3.4){setSt(e,'ext');e.tgO=null;break}steer(e,da,1,dt);
+  if(dist<d.rng&&Math.abs(da)<.1+(1-acc)*.06&&onScr(e,-4)&&(e.fc-=dt)<=0){e.fc=d.rate*DIF[dif].fr;burst(e)}
+  if(d.tac==='bz')spd*=1.12;break}
+ case'ext':{if(d.tac==='bz'){gsT=e.sT<.9?.84:1.16;spd*=e.sT<.9?1.3:1.1}else if(e.sT>.8&&onScr(e,-40)&&T&&e.left>0){setSt(e,'turn');e.ts=Math.sign(angTo(e,T.x,T.y))||1}
+  break}
+ case'turn':{if(!T){setSt(e,'ext');break}e.hd+=d.tr*.85*e.ts*dt;spd*=.94;const da=angTo(e,T.x,T.y);
+  if(Math.abs(da)<.35){e.left--;warnSt(e,DIF[dif].tel)}else if(e.sT>3.2)setSt(e,'ext',1);break}
+ case'evade':{const k=e.mv;
+  if(k==='dive'){gsT=.74;spd*=1.5;const away=Math.atan2(Math.abs(Math.sin(e.hd))<.2?-1:Math.sin(e.hd)>0?1:-1,e.eside*.8);steer(e,Math.atan2(Math.sin(away-e.hd),Math.cos(away-e.hd)),1.6,dt)}
+  else if(k==='roll'){const u=e.sT/.75;e.rl=u*TAU;const nx=Math.cos(e.hd+Math.PI/2)*e.eside;e.x+=nx*Math.sin(u*Math.PI)*150*dt;e.y+=Math.sin(e.hd+Math.PI/2)*e.eside*Math.sin(u*Math.PI)*150*dt}
+  else{e.hd+=d.tr*2.1*e.eside*dt;spd*=.92}
+  if(e.sT>e.eT){e.rl=0;if(quits(e))leave(e);else setSt(e,'ext',k==='dive'?.5:0)}break}
+ case'leave':{const a=e.lv<0?-Math.PI/2:Math.PI/2;steer(e,Math.atan2(Math.sin(a-e.hd),Math.cos(a-e.hd)),1.2,dt);gsT=.9;spd*=1.15;break}
+ case'out':{if((e.wt-=dt)<=0){e.left--;reEnter(e)}return}}
+ if(e.st!=='evade'&&e.st!=='leave'&&e.st!=='out'&&e.cd<=0&&e.prs>d.nerve&&(e.st!=='run'||-Math.sin(e.hd)>.3))evade(e); // im Angriff weicht nur aus, wer Ren im Nacken hat
+ /* Zusammenstoß vermeiden: kurz vor Ren über oder unter ihm wegtauchen (gerammt wird nicht) */
+ if(P.dead<=0&&e.st!=='out'){const rx=P.x-e.x,ry=P.y-e.y,dp=Math.hypot(rx,ry);if(dp<105&&(e.vx-(P.vx||0))*rx+(e.vy-(P.vy||0))*ry>0&&!(e.av>0)){e.av=.7;e.avs=e.gs>=1?1.2:.8}}
+ if(e.av>0){e.av-=dt;gsT=e.avs;e.gs+=(gsT-e.gs)*Math.min(1,dt*7)}
+ e.gs+=(gsT-e.gs)*Math.min(1,dt*1.6);e.sp+=(spd/d.vy-e.sp)*Math.min(1,dt*3);
+ e.vx=Math.cos(e.hd)*d.vy*e.sp;e.vy=Math.sin(e.hd)*d.vy*e.sp;e.x+=e.vx*dt;e.y+=e.vy*dt;e.rot=e.hd-Math.PI/2;
+ /* außerhalb des Bildes: neuer Anflug, solange Anflüge übrig sind, sonst fort */
+ if(!onScr(e,70)&&(e.st==='ext'||e.st==='evade'||e.st==='turn'||e.st==='leave'||e.st==='run'||e.st==='in'&&e.sT>6)){
+  if(e.st!=='leave'&&e.left>0&&st==='play'&&!home&&e.t<70){setSt(e,'out');e.wt=rr(.8,2.2);e.x=-400;e.y=-400;e.tgO=null}else e.dead=1}}
+/* Flak mit Zeitzünder: Granate fliegt zum vorausberechneten Treffpunkt, Sperrfeuer streut darum, dort zerplatzt sie zur dunklen Wolke */
+function flakFire(e,f){const T=nearT(e);if(!T)return;const v=f.v*DIF[dif].bv,acc=cl2((e.d.acc||.5)*DIF[dif].acc,0,1),[vx,vy]=velOf(T);
+ let t=Math.hypot(T.x-e.x,T.y-e.y)/v;t=Math.hypot(T.x+vx*t*acc-e.x,T.y+vy*t*acc-e.y)/v;
+ for(let i=0;i<f.n;i++){const sc=f.fz.sc*(1.25-acc*.5),bx=T.x+vx*t*acc+rr(-sc,sc),by=T.y+vy*t*acc+rr(-sc,sc),ft=Math.hypot(bx-e.x,by-e.y)/v,a=Math.atan2(by-e.y,bx-e.x);
+  eb.push({x:e.x,y:e.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,k:1,fz:ft,fr:f.fz.r,d:ED*DIF[dif].dm*rr(.9,1.1)})}}
+function flakBurst(b){for(let i=0;i<3;i++)fx.push({x:b.x+rr(-7,7),y:b.y+rr(-6,6),vx:rr(-8,8),vy:V*.92,life:rr(2.2,3),m:3,r:b.fr*rr(.55,.8),k:4}); // drei Ballen: unregelmäßige Wolke
+ fx.push({x:b.x,y:b.y,vx:0,vy:V,life:.09,m:.09,r:b.fr*.32,k:5});
+ const dp=Math.hypot(b.x-P.x,b.y-P.y);if(P.dead<=0&&dp<b.fr){hitP(b.d*(1.1-dp/b.fr*.6))}else if(P.dead<=0&&dp<b.fr*2.2)shk=Math.max(shk,2);
+ for(const a of al)if((a.st=='fly'||a.st=='burn')&&Math.hypot(b.x-a.x,b.y-a.y)<b.fr+a.d.r*.4)allyHit(a,b.d*.8)}
+/* Zickzack der Schiffe: Querfahrt im Wechsel, kehrt vor Land um; der Rumpf dreht leicht in den Kurs */
+function zigzag(e,dt){const z=e.d.zz;e.zs=e.zs||(R()<.5?1:-1);e.zp=(e.zp??rr(0,6.28))+dt*TAU/z.p;const lat=Math.sin(e.zp)*z.v*e.zs,nx=e.x+lat*dt,r=(e.d.wr||20)+10;
+ if(nx<r||nx>W-r||(e.zc=(e.zc||0)-dt)<=0&&(e.zc=.25,landAt(nx+Math.sign(lat)*r,H+TER.D-e.y+(e.d.wl||40))>-0.14||landAt(nx+Math.sign(lat)*r,H+TER.D-e.y-(e.d.wl||40))>-0.14)){e.zs*=-1;return}
+ e.x=nx;e.yaw=Math.atan2(lat,Math.max(12,-(e.d.dv||-20)))*.8}
+/* Ankündigung zeichnen: matte Klammer am Gegner, am Bildrand ein Winkel, solange er noch draußen ist */
+function drawWarn(){for(const e of en){if(e.dead||e.st!=='warn')continue;const u=cl2(e.sT/(e.wT||1),0,1),pl=.55+.45*Math.sin(e.sT*22);
+ g.strokeStyle=`rgba(176,72,52,${(.45+.4*pl)*(1-u*.3)})`;g.lineWidth=2;
+ if(onScr(e,-6)){const r=e.d.r*(1.25-u*.25)*(e.gs||1);g.beginPath();for(const[sx,sy]of[[-1,-1],[1,-1],[1,1],[-1,1]]){g.moveTo(e.x+sx*r,e.y+sy*r*.55);g.lineTo(e.x+sx*r,e.y+sy*r);g.lineTo(e.x+sx*r*.55,e.y+sy*r)}g.stroke();
+  if(e.sT<.18){g.globalCompositeOperation='lighter';g.globalAlpha=.6*(1-e.sT/.18);g.drawImage(S.fm,e.x-7+Math.cos(e.hd)*e.d.r*.3,e.y-7+Math.sin(e.hd)*e.d.r*.3,14,14);g.globalAlpha=1;g.globalCompositeOperation='source-over'}} // Sonnenblitz auf der Kanzel
+ else{const x=cl2(e.x,16,W-16),y=cl2(e.y,16,H-16),a=Math.atan2(e.y-y,e.x-x);g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(8,0);g.lineTo(-6,-8);g.lineTo(-2,0);g.lineTo(-6,8);g.closePath();g.fillStyle=`rgba(176,72,52,${.5+.4*pl})`;g.fill();g.restore()}}}
 /* ===== LOGIK ===== */
 /* Gegner erscheinen: Jäger oben (oder unten mit from 's'), Schiffe suchen sich freies Wasser, Ziel eines Jägers: Verbündeter (ta = Index) oder Spieler */
 function spawn(ty,x,o={}){const d=EN[ty];if(d.ship&&!d.boss){const wx=waterX(x,o.y??-100,d.wr||20,-(d.wl||40),d.wu||400);if(wx==null)return;x=wx}
  const hp=Math.round(d.hp*DIF[dif].hp),e={ty,d,x,x0:x,y:d.g?-100:o.from=='s'?H+d.r+20:-d.r-20,hp,mhp:hp,t:0,fc:rr(.3,.9),ph:rr(0,6),hit:0,rot:0,f1:1,f2:2,f3:0,sp:0,dir:x<240?1:-1,ta:Math.PI/2,...o};
- if(d.ai=='ftr'){if(o.tg==='strag')e.tg=al.find(a=>a.strag&&flying(a));else if(o.ta!=null)e.tg=al[o.ta];else{const c=al.filter(a=>flying(a)&&(!a.wing||!a.inv));if(c.length&&R()<d.tgt)e.tg=c[R()*c.length|0]}
-  const T=tgtOf(e);e.hd=T?Math.atan2(T.y-e.y,T.x-e.x):(o.from=='s'?-Math.PI/2:Math.PI/2);if(o.from=='s')e.hd=cl2(e.hd,-Math.PI*.8,-Math.PI*.2);else e.hd=cl2(e.hd,Math.PI*.2,Math.PI*.8);e.rot=e.hd-Math.PI/2}
+ if(d.ai=='ftr')initFtr(e,o); // Rotte, Aufgabe und Anflug (09-ai.js)
  en.push(e);if(d.parts)bossParts(e);if(d.boss){warn=2.5;if(typeof needArt==='function')[d.s,...d.parts.map(p=>p.s)].forEach(k=>needArt(k))}}
 /* Waffenzonen eines großen Ziels als eigene Ziele anlegen (Position relativ zum Ziel, aus den Montagepunkten des Modells) */
 function bossParts(e){const d=e.d,A=ARTS[d.s],M=d.mounts?{mounts:d.mounts}:Plane3D.MODELS[A.id],yaw=A.yaw||0,c=Math.cos(yaw),sn=Math.sin(yaw);
@@ -2501,22 +2632,19 @@ function kill(e){e.dead=1;if(e.byP&&!e.d.part){P.kills++;objKill(e)}boom(e.x,e.y
 /* Treffer am Spieler: die Zero hat keine Panzerung und keine selbstdichtenden Tanks */
 function hitP(dm=8){if(P.inv>0||P.dead>0||st!='play')return;P.inv=.22;P.hp-=dm;shk=Math.max(shk,6);boom(P.x+rr(-8,8),P.y+rr(-8,8),.35);tone(140,.12,'sawtooth',.05,70);
  if(P.hp<=0){P.hp=0;boom(P.x,P.y,1.6);P.dead=1.6;shk=16;drag=null;P.cf=0}}
-function eFire(e,f){if(f.ring){for(let i=0;i<f.ring;i++)eShot(e.x,e.y,i/f.ring*TAU+e.t,f.v,f.k|0);return}const a=f.at=='ta'?e.ta:ang(e);for(let i=0;i<f.n;i++)eShot(e.x,e.y+(f.oy||0),a+(i-(f.n-1)/2)*f.sp+rr(-.04,.04),f.v,f.k|0)}
+function eFire(e,f){if(f.fz){flakFire(e,f);return}if(f.ring){for(let i=0;i<f.ring;i++)eShot(e.x,e.y,i/f.ring*TAU+e.t,f.v,f.k|0);return}const a=f.at=='ta'?e.ta:ang(e);for(let i=0;i<f.n;i++)eShot(e.x,e.y+(f.oy||0),a+(i-(f.n-1)/2)*f.sp+rr(-.04,.04),f.v,f.k|0)}
 /* Feuerstoß eines Jägers: die Rohre sind starr, die Geschosse fliegen entlang der Flugrichtung */
 function burst(e){const b=e.d.burst,r=e.d.r*.6;for(let i=0;i<b.n;i++)eShot(e.x+Math.cos(e.hd)*r,e.y+Math.sin(e.hd)*r,e.hd+(i-(b.n-1)/2)*.035+rr(-.025,.025),b.v,0)}
-function upE(e,dt){e.t+=dt;e.hit-=dt;if(e.d.g&&!e.d.boss&&!e.d.part)e.y+=(V+(e.d.dv||0))*dt;if(e.d.ship)trail(e,dt);const d=e.d,px=e.x,py=e.y;ED=d.bd||8;
+function upE(e,dt){e.t+=dt;e.hit-=dt;if(e.d.g&&!e.d.boss&&!e.d.part)e.y+=(V+(e.d.dv||0))*dt;if(e.d.zz)zigzag(e,dt);if(e.d.ship)trail(e,dt);const d=e.d,px=e.x,py=e.y;ED=d.bd||8;
  switch(e.ai||d.ai){
- case'ftr':{// Jäger: dreht mit begrenzter Wendigkeit auf sein Ziel, feuert, wenn es vor der Nase liegt, und zieht dann durch
-  const T=tgtOf(e);if(T&&!e.pass){let da=Math.atan2(T.y-e.y,T.x-e.x)-e.hd;da=Math.atan2(Math.sin(da),Math.cos(da));const dist=Math.hypot(T.x-e.x,T.y-e.y);
-   if(Math.abs(da)>1.6||dist<55)e.pass=1;else e.hd+=cl2(da,-d.tr*dt,d.tr*dt);
-   if(dist<380&&Math.abs(da)<.2&&e.y>0&&e.y<H&&(e.fc-=dt)<=0){e.fc=d.rate*DIF[dif].fr;burst(e)}}
-  e.vx=Math.cos(e.hd)*d.vy;e.vy=Math.sin(e.hd)*d.vy;e.x+=e.vx*dt;e.y+=e.vy*dt;e.rot=e.hd-Math.PI/2;break}
+ case'ftr':{// Jäger: Rotte, Anflug mit Ankündigung, Angriff mit Vorhalt, Ausweichen, Rückkehr
+  upFtr(e,dt);break} // Zustände in 09-ai.js
  case'boat':case'ground':{const T=nearT(e);if(T)e.ta=Math.atan2(T.y-e.y,T.x-e.x);break}
  case'part':e.ta=ang(e);break}
  if(d.fire&&!e.ai&&e.y>20&&e.y<H-60&&(e.fc-=dt)<=0){e.fc=d.rate*DIF[dif].fr;eFire(e,d.fire)}
  if(d.rot!==0&&dt>0&&!e.ai)e.rot+=((Math.atan2(e.y-py,e.x-px)-Math.PI/2)-e.rot)*Math.min(1,dt*10);
  if(d.hp>8&&e.hp<e.mhp*.5&&R()<dt*10)fx.push({x:e.x,y:e.y,vx:0,vy:40,life:.9,m:.9,r:12,k:1});
- if(e.y>H+140||e.x<-160||e.x>W+160||(e.y<-160&&e.t>1.5&&!e.d.g))e.dead=1}
+ if(d.ai==='ftr'?e.t>110:(e.y>H+140||e.x<-160||e.x>W+160||(e.y<-160&&e.t>1.5&&!e.d.g)))e.dead=1}
 function sim(dt){
  if(st=='play')lt+=dt;if(home)home+=dt;
  while(st=='play'&&si<script.length&&script[si].t<=lt){const s=script[si++];if(s.say)radio(s.say,s.s);else if(s.fn)MEV[s.fn](s);else spawn(s.ty,s.x,s.o)}
@@ -2526,18 +2654,20 @@ function sim(dt){
  if(P.dead>0){P.dead-=dt;if(R()<dt*30)fx.push({x:P.x,y:P.y,vx:0,vy:V,life:1.4,m:1.4,r:12,k:1});if(P.dead<=0)endMission(0,'Abgeschossen')}
  else if(st=='play'){
   const sp=P.pl.sp*(P.slow||1);if(K.ArrowLeft||K.KeyA)P.tx-=sp*dt;if(K.ArrowRight||K.KeyD)P.tx+=sp*dt;if(K.ArrowUp||K.KeyW)P.ty-=sp*dt;if(K.ArrowDown||K.KeyS)P.ty+=sp*dt;
-  P.tx=cl2(P.tx,26,W-26);P.ty=cl2(P.ty,120,H-40);const ox=P.x,k=Math.min(1,dt*14);P.x+=(P.tx-P.x)*k;P.y+=(P.ty-P.y)*k;
+  P.tx=cl2(P.tx,26,W-26);P.ty=cl2(P.ty,120,H-40);const ox=P.x,oy=P.y,k=Math.min(1,dt*14);P.x+=(P.tx-P.x)*k;P.y+=(P.ty-P.y)*k;
+  if(dt>0){P.vx+=((P.x-ox)/dt-P.vx)*Math.min(1,dt*8);P.vy+=((P.y-oy)/dt-P.vy)*Math.min(1,dt*8)} // geglättete Bewegung für den Vorhalt der Gegner
   P.tilt+=(cl2((P.x-ox)/Math.max(dt,.001)/450,-1,1)-P.tilt)*Math.min(1,dt*10);P.inv-=dt;guns(dt);
   if(P.oil&&R()<dt*22)fx.push({x:P.x+rr(-3,3),y:P.y+18,vx:rr(-5,5),vy:80,life:1.2,m:1.2,r:rr(6,10),k:1}); // Ölfahne
   if(P.hp<P.hpm*.35&&R()<dt*(P.hp<P.hpm*.15?26:12))fx.push({x:P.x+rr(-4,4),y:P.y+14,vx:rr(-6,6),vy:70,life:1,m:1,r:rr(7,11),k:1})} // beschädigt: Rauchfahne
  upAl(dt);
  for(const b of pb){b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.y<-40||b.y>H+40||b.x<-40||b.x>W+40)b.dead=1}
- for(const b of eb){b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.y<-40||b.y>H+40||b.x<-40||b.x>W+40){b.dead=1;continue}
+ for(const b of eb){b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.fz!=null){if((b.fz-=dt)<=0){b.dead=1;flakBurst(b)}continue} // Zeitzünder: trifft nur durch die Sprengwolke
+  if(b.y<-40||b.y>H+40||b.x<-40||b.x>W+40){b.dead=1;continue}
   if(P.dead<=0&&(b.x-P.x)**2+(b.y-P.y)**2<(5+(b.k?6:4))**2){b.dead=1;hitP(b.d);continue}
   for(const a of al)if((a.st=='fly'||a.st=='burn')&&(b.x-a.x)**2+(b.y-a.y)**2<(a.d.r*.62)**2){b.dead=1;allyHit(a,b.d);break}}
  for(const e of en){upE(e,dt);if(e.dead)continue;
-  if(!e.d.boss)for(const b of pb){const br=e.d.r*.85+4;if(!b.dead&&Math.abs(b.x-e.x)<br&&Math.abs(b.y-e.y)<br&&(b.x-e.x)**2+(b.y-e.y)**2<br*br){b.dead=1;e.byP=!!b.pl;if(b.pl)P.hits++;hurt(e,b.d);fx.push({x:b.x,y:b.y,vx:rr(-60,60),vy:rr(-60,0),life:.25,m:.25,r:2,k:2})}}
-  if(!e.dead&&!e.d.g&&P.dead<=0&&e.y>0&&!(e.from=='s'&&e.t<1.4)&&(e.x-P.x)**2+(e.y-P.y)**2<(e.d.r*.7+7)**2){e.byP=1;hurt(e,6);hitP(e.d.ram*DIF[dif].dm)}}
+  if(!e.d.boss)for(const b of pb){const br=e.d.r*.85+4;if(!b.dead&&Math.abs(b.x-e.x)<br&&Math.abs(b.y-e.y)<br&&(b.x-e.x)**2+(b.y-e.y)**2<br*br){b.dead=1;e.byP=!!b.pl;if(b.pl){P.hits++;aiHit(e)}hurt(e,b.d);fx.push({x:b.x,y:b.y,vx:rr(-60,60),vy:rr(-60,0),life:.25,m:.25,r:2,k:2})}}
+  if(!e.dead&&!e.d.g&&P.dead<=0&&e.y>0&&Math.abs((e.gs||1)-1)<.12&&e.st!=='out'&&(e.x-P.x)**2+(e.y-P.y)**2<(e.d.r*.7+7)**2){e.byP=1;hurt(e,6);hitP(e.d.ram*DIF[dif].dm)}}
  for(const f of fx){f.life-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.k==3)f.r+=700*dt}
  for(const t of tx){t.life-=dt;t.y-=40*dt}
  pb=pb.filter(b=>!b.dead);eb=eb.filter(b=>!b.dead);en=en.filter(e=>!e.dead);fx=fx.filter(f=>f.life>0);tx=tx.filter(t=>t.life>0)}
@@ -2557,8 +2687,8 @@ function wake(e,hw,hl,k=1){const tr=e.tr||[],bow=e.y-hl*1.04;g.save();
  for(const s of[-1,1])for(const o of[0,.12]){g.beginPath();g.moveTo(e.x+s*hw*(.12+o),bow+hl*o);g.quadraticCurveTo(e.x+s*hw*(1.1+o),bow+hl*(.5+o),e.x+s*(hw+L*(.34-o*.6)),bow+L);g.stroke()}
  g.globalAlpha=.45;g.drawImage(S.fm,e.x-hw*.7,bow-hw*.35,hw*1.4,hw*.8);g.restore()}
 function drawGround(e){const d=e.d,s=S[d.s],k3=!!s.k;if(d.ship)wake(e,d.wr||20,d.wl||d.r);
- g.save();g.translate(e.x,e.y);if(k3)dimg(s,0,0);else g.drawImage(s,-s.width/2,-s.height/2);
- const ts=S[d.ts];for(const[a1,b1]of d.tu){if(ts&&ts.k)rot(ts,a1,b1,e.ta+Math.PI/2);else{g.fillStyle='#33414b';g.beginPath();g.arc(a1,b1,8,0,TAU);g.fill();g.strokeStyle='#222';g.lineWidth=4;g.beginPath();g.moveTo(a1,b1);g.lineTo(a1+Math.cos(e.ta)*20,b1+Math.sin(e.ta)*20);g.stroke()}}
+ g.save();g.translate(e.x,e.y);const yw=e.yaw||0;if(yw)g.rotate(yw);if(k3)dimg(s,0,0);else g.drawImage(s,-s.width/2,-s.height/2); // Schiffe drehen im Zickzack leicht in den Kurs
+ const ts=S[d.ts];for(const[a1,b1]of d.tu){if(ts&&ts.k)rot(ts,a1,b1,e.ta+Math.PI/2-yw);else{g.fillStyle='#33414b';g.beginPath();g.arc(a1,b1,8,0,TAU);g.fill();g.strokeStyle='#222';g.lineWidth=4;g.beginPath();g.moveTo(a1,b1);g.lineTo(a1+Math.cos(e.ta)*20,b1+Math.sin(e.ta)*20);g.stroke()}}
  if(e.hit>0){g.globalCompositeOperation='lighter';if(k3)dimg(s,0,0,.6);else{g.globalAlpha=.6;g.drawImage(s,-s.width/2,-s.height/2)}}g.restore();g.globalCompositeOperation='source-over';g.globalAlpha=1}
 /* Damm mit Gleis für den Panzerzug, scrollt mit dem Meer */
 const TRACK=spr(80,64,x=>{x.fillStyle='#4b4a46';x.fillRect(0,0,80,64);x.fillStyle='#6f6a5e';x.fillRect(8,0,64,64);for(let i=0;i<260;i++){x.fillStyle=`rgba(${R()<.5?30:200},${R()<.5?28:190},${R()<.5?25:170},.25)`;x.fillRect(8+R()*64,R()*64,2,2)}
@@ -2585,24 +2715,26 @@ function drawBoss(e){const d=e.d,s=S[d.s],t=lt;
  for(const[ox,oy]of e.smk||[])if(R()<.5)fx.push({x:e.x+ox+rr(-3,3),y:e.y+oy,vx:rr(-12,12),vy:rr(30,60),life:rr(1,1.6),m:1.6,r:rr(7,11),k:1})}
 function T(s,x,y,sz=20,col='#fff',al='left'){g.font=`800 ${sz}px system-ui,sans-serif`;g.textAlign=al;g.lineWidth=4;g.lineJoin='round';g.strokeStyle='rgba(0,0,0,.82)';g.strokeText(s,x,y);g.fillStyle=col;g.fillText(s,x,y)}
 function tile(t,off){const y=off%512;g.drawImage(t,0,y-512);g.drawImage(t,0,y);g.drawImage(t,0,y+512)}
-const rot=(s,x,y,a,al=1,sc=1)=>{const q=sc/(s.k||1);g.save();g.translate(x,y);g.rotate(a);g.scale(q,q);g.globalAlpha=al;g.drawImage(s,-s.width/2,-s.height/2);g.restore()};
+const rot=(s,x,y,a,al=1,sc=1,sx=1)=>{const q=sc/(s.k||1);g.save();g.translate(x,y);g.rotate(a);g.scale(q*(Math.abs(sx)<.12?.12*Math.sign(sx||1):sx),q);g.globalAlpha=al;g.drawImage(s,-s.width/2,-s.height/2);g.restore()};
 let FDT=0;
 function render(){g.setTransform(DPR,0,0,DPR,0,0);g.imageSmoothingQuality='high';if(st=='manga'){canBtn();mangaR(FDT);return}g.save();g.clearRect(0,0,W,H);if(shk>0)g.translate(rr(-shk,shk)/2,rr(-shk,shk)/2);
  const LV=LEVELS[lvl],fly=P&&(st=='play'||st=='debrief'||st=='over'||st=='pause');if(TER.L&&fly)terDraw();else{tile(S.sea,seaY);tile(S.foam,foamY);if(LV.tint){g.fillStyle=LV.tint;g.fillRect(0,0,W,H)}}
  if(!(TER.C&&fly))cs.forEach(o=>g.drawImage(S.cs[o.i],o.x,o.y,380*o.k,250*o.k)); // über den Wolken keine Wolkenschatten von oben
  if(fly){
   for(const e of en)if(e.d.g&&!e.d.part){if(e.d.boss){if(!e.d.air)drawBoss(e)}else drawGround(e)}
-  const fl=(o,x,y,a)=>{const s=S[o.d.s];if(!s)return;const q=o.gs||1,hq=Math.max(0,(q-.6)/.4);rot(S[o.d.s+'s'],x+5+14*hq,y+8+22*hq,a,.25*shK(x+5+14*hq,y+8+22*hq),q);rot(s,x,y,a,1,q);if(o.hit>0){g.globalCompositeOperation='lighter';rot(s,x,y,a,.6,q);g.globalCompositeOperation='source-over'}};
+  const fl=(o,x,y,a)=>{const s=S[o.d.s];if(!s||o.st==='out')return;const q=o.gs||1,hq=Math.max(0,(q-.6)/.4),rl=o.rl?Math.cos(o.rl):1; // Höhe: größer und mit weiterem Schatten; Rolle: schmaler
+   rot(S[o.d.s+'s'],x+5+14*hq,y+8+22*hq,a,.25*shK(x+5+14*hq,y+8+22*hq),q,rl);rot(s,x,y,a,1,q,rl);if(o.hit>0){g.globalCompositeOperation='lighter';rot(s,x,y,a,.6,q,rl);g.globalCompositeOperation='source-over'}};
   for(const e of en)if(e.d.boss&&e.d.air)drawBoss(e);
   drawAl();for(const e of en)if(!e.d.g)fl(e,e.x,e.y,e.rot);
   if(P.dead<=0&&!(P.inv>0&&P.inv<.2&&(P.inv*30|0)%2)){const f3=F3[P.pl.s];if(f3&&f3.size)drawPlayer3(f3,P.tilt*40,P.x,P.y,lt);else if(S[P.pl.s]){const s=S[P.pl.s],sx=1-.14*Math.abs(P.tilt);g.save();g.translate(P.x+16,P.y+26);g.globalAlpha=.25;g.scale(sx,1);g.drawImage(S[P.pl.s+'s'],-38,-38);g.restore();g.save();g.translate(P.x,P.y);g.scale(sx,1);g.drawImage(s,-38,-38);g.restore()}}
   g.globalCompositeOperation='lighter';
   for(const b of pb){const s=b.k?S.b1:S.b0,a=Math.atan2(b.vy,b.vx)+Math.PI/2;rot(s,b.x,b.y,a,b.al?.6:1,b.k?.62:.5)}
-  for(const b of eb){const s=S.eb[b.k?1:0],w=s.width/2,h=s.height/2;g.save();g.translate(b.x,b.y);g.rotate(Math.atan2(b.vy,b.vx)+Math.PI/2);g.drawImage(s,-w/2,-h*.16,w,h);g.restore()}
-  for(const f of fx){const u=1-f.life/f.m;if(f.k==0){g.globalAlpha=1-u;const r=f.r*(1+u);g.drawImage(S.fb,f.x-r,f.y-r,r*2,r*2)}else if(f.k==2){g.globalAlpha=1-u;g.fillStyle='#ffe2a0';g.fillRect(f.x,f.y,2,2)}else if(f.k==3){g.globalAlpha=1-u;g.strokeStyle='#fff';g.lineWidth=8;g.beginPath();g.arc(f.x,f.y,f.r,0,TAU);g.stroke()}}
+  for(const b of eb){const s=S.eb[b.k?1:0],f=b.fz!=null?.62:1,w=s.width/2*f,h=s.height/2*f;g.save();g.translate(b.x,b.y);g.rotate(Math.atan2(b.vy,b.vx)+Math.PI/2);g.drawImage(s,-w/2,-h*.16,w,h);g.restore()}
+  for(const f of fx){const u=1-f.life/f.m;if(f.k==0){g.globalAlpha=1-u;const r=f.r*(1+u);g.drawImage(S.fb,f.x-r,f.y-r,r*2,r*2)}else if(f.k==2){g.globalAlpha=1-u;g.fillStyle='#ffe2a0';g.fillRect(f.x,f.y,2,2)}else if(f.k==5){g.globalAlpha=.55*(f.life/f.m);const r=f.r;g.drawImage(S.fb,f.x-r,f.y-r,r*2,r*2)}else if(f.k==3){g.globalAlpha=1-u;g.strokeStyle='#fff';g.lineWidth=8;g.beginPath();g.arc(f.x,f.y,f.r,0,TAU);g.stroke()}}
   g.globalAlpha=1;g.globalCompositeOperation='source-over';
   for(const f of fx)if(f.k==1){g.globalAlpha=(1-(1-f.life/f.m))*.6;const r=f.r*(1+(1-f.life/f.m));g.drawImage(S.sm,f.x-r,f.y-r,r*2,r*2)}
-  g.globalAlpha=1}
+   else if(f.k==4){const u=1-f.life/f.m,r=f.r*(.5+.7*Math.sqrt(u));g.globalAlpha=Math.min(1,(1-u)**1.2*1.15);g.drawImage(S.flk,f.x-r,f.y-r,r*2,r*2)} // Sprengwolke der Flak
+  g.globalAlpha=1;drawWarn()}
  {const v=S.vig;g.drawImage(v[0],0,0,W,120);g.drawImage(v[1],0,H-140,W,140);g.drawImage(v[2],0,0,60,H);g.drawImage(v[3],W-60,0,60,H)}
  if(LV.rain){g.strokeStyle='rgba(190,205,220,.3)';g.lineWidth=1.5;g.beginPath();for(let i=0;i<80;i++){const x=(i*67)%W,y=((i*131+foamY*7)%(H+60))-30;g.moveTo(x,y);g.lineTo(x-6,y+24)}g.stroke()}
  if(flash>0){g.fillStyle=`rgba(255,255,255,${flash*.8})`;g.fillRect(0,0,W,H)}

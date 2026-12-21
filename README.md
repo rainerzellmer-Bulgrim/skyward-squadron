@@ -23,6 +23,8 @@ Die fertige Datei ist `docs/index.html`, einfach im Browser öffnen. Online übe
 - Bewaffnung der A6M2: 2 × 7,7 mm mit je 680 Schuss, 2 × 20 mm mit je 60 Schuss; keine Panzerung, keine selbstdichtenden Tanks
 - Zwischensequenzen als Manga-Seiten im Stil japanischer Farbholzschnitte (Indigo, Ocker, Krapprot) mit Entscheidungen; die Geschichte verzweigt nach Sieg, Niederlage und Abschuss wie bei Wing Commander
 - Nebenziele mit Folgen für die Geschichte, Funksprüche mit Porträt im Flug
+- Gegner fliegen in Rotten nach den Taktiken ihrer Zeit: Wildcats im Thach Weave, Corsairs und Lightnings mit hohen Anflügen und Sturz statt Kurvenkampf; jeder Angriff wird kurz angekündigt (rote Klammer, am Bildrand ein Winkel)
+- Flak mit Zeitzünder (dunkle Sprengwolken), Schiffe fahren Zickzack
 - Logbuch mit dem eigenen Weg, Eskorte mit eigenen Bordschützen, Funksprüche im Flug, Nachbesprechung mit historischer Notiz
 - Drei Schwierigkeitsgrade, Spielstand im Browser
 
@@ -54,7 +56,8 @@ Die Module in `src/` werden in Dateinamen-Reihenfolge verkettet und teilen sich 
 | `06-manga.js` | Manga-Seiten: Figuren, Hintergründe, Sprechblasen, Entscheidungen, Missionskarten |
 | `07-missions.js` | Titel, Logbuch, Missionsstart und -ende |
 | `08-guns.js` | Bordwaffen mit Feuerdisziplin, Verband und Bordschützen, Drehbuch-Ereignisse, Funk |
-| `09-logic.js` | Spiellogik, Gegnerverhalten, Kollisionen |
+| `09-ai.js` | Gegner-KI: Rotten und Schwärme, Anflüge mit Ankündigung, Vorhalt, Thach Weave, Ausweichen, Rückkehr, Abzug; Flak mit Zeitzünder, Schiffe im Zickzack |
+| `09-logic.js` | Spiellogik, Erscheinen der Gegner, Bodenziele, Kollisionen |
 | `10-render.js` | Zeichnen, HUD, Nachbesprechung, Spielschleife |
 | `index.template.html` | HTML-Gerüst und Styles |
 

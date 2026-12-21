@@ -23,6 +23,20 @@ Im Spiel: Die MGs feuern selbst, sobald ein Ziel vor der Nase liegt (Feuerdiszip
 
 Der amerikanische Stern bekam erst am 28. Juni 1943 seitliche Balken; bis dahin steht er ohne Balken auf der linken Flügeloberseite. US-Schiffe tragen 1943 den Anstrich Measure 21 (Rumpf Navy Blue, Deck Deck Blue).
 
+## Taktik der Gegner (Werte in `EN`, Verhalten in `src/09-ai.js`)
+
+| Maschine | Taktik im Spiel | Historischer Hintergrund |
+| --- | --- | --- |
+| F4F-4 Wildcat | `weave`: fliegt in der Rotte; wird einer von hinten bedrängt, bricht er zum Kameraden aus, der eindreht und den Verfolger ins Visier nimmt | Thach Weave, von John Thach 1941 gegen die wendigere Zero entwickelt, ab Midway 1942 im Einsatz |
+| F4U-1 Corsair | `bz`: hohe Anflüge, durchziehen, abtauchen, mit Tempo wieder steigen; vor einem Verfolger Sturzflug | Die Corsair war schneller als die Zero und stürzte besser; Kurvenkampf mit der Zero war verboten |
+| P-38G Lightning | `bz`: wie die Corsair, noch schneller, kaum wendig | Hohe Anflüge aus der Überhöhung, keine Kurvenkämpfe unter 300 Meilen pro Stunde |
+
+- Jäger fliegen in Rotten; Schwärme teilen sich auf: eine Rotte bindet den Begleitschutz, die andere greift die Bomber an.
+- Ein Angriff wird kurz angekündigt (Klammer am Gegner, Winkel am Bildrand), dann schießt der Jäger mit Vorhalt. Wie genau, hängt von `acc` und der Schwierigkeit ab.
+- Wer von hinten bedrängt wird, weicht aus. Angreifer der Bomber ziehen nach zweimaligem Ausweichen oder schweren Treffern ab.
+- Flak und Zerstörer schießen Sperrfeuer mit Zeitzünder: Die Granate zerplatzt am vorausberechneten Punkt zur dunklen Sprengwolke. Die schweren US-Flakgranaten von 1943 hinterließen schwarze bis dunkelgraue Wolken. (Annäherungszünder gab es ab Januar 1943 nur in kleiner Zahl auf Kreuzern; im Spiel deshalb nur Zeitzünder.)
+- Schiffe fahren unter Luftangriff Zickzack.
+
 ## Missionen
 
 | Nr. | Datum | Ereignis | Quellen |

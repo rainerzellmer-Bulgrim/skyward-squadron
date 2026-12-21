@@ -1,5 +1,5 @@
 // Rauchtest ohne Browser: Canvas, DOM und Speicher werden durch Attrappen ersetzt.
-// Prüft Kampagne, Bordwaffen mit Feuerdisziplin, Eskorte, Drehbuch, Gelände und 3D-Modelle.
+// Prüft Kampagne, Bordwaffen mit Feuerdisziplin, Eskorte, Drehbuch, Gelände, 3D-Modelle und die Gegner-KI.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { bundleJs } from '../scripts/build.mjs';
@@ -26,7 +26,7 @@ function boot(save) {
   // Ein Funktionsrumpf, damit das Spiel und der Testcode denselben Gültigkeitsbereich teilen.
   const api = `return {
     get st(){return st}, get P(){return P}, get en(){return en}, get pb(){return pb}, get eb(){return eb}, get al(){return al}, get SAVE(){return SAVE}, get RES(){return RES},
-    get lvl(){return lvl}, get TER(){return TER}, get V(){return V}, get lt(){return lt}, get cy(){return cy}, set dif(v){dif=v}, get dif(){return dif}, get MG(){return MG},
+    get lvl(){return lvl}, get TER(){return TER}, get V(){return V}, get lt(){return lt}, get cy(){return cy}, set dif(v){dif=v}, get dif(){return dif}, get MG(){return MG}, get fx(){return fx}, DIF, GRPS,
     PL, EN, AL, GUNS, LEVELS, SCENES, CH, BG, MPL, MPOSE, EXB, LAY, mComp, story, mTap, newCampaign, resume, startMissionId, afterMission, startLevel, action,
     openLog, campTap, campDown, campMove, campUp, titleTap, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3,
   };`;
@@ -206,4 +206,59 @@ test('Gelände: Flak steht an Land, Schiffe fahren auf Wasser, im Dschungel kein
     assert.equal(ground, L.defs.length, `${id}: alle Stellungen erscheinen`);
     if (g.LEVELS[lv].noSea) assert.equal(ships, 0); else if (id === 'm1') assert.ok(ships >= 3, 'Schiffe vor Guadalcanal: ' + ships);
   }
+});
+
+/* ===== Gegner-KI ===== */
+test('Rotten: Gruppen fliegen mit Führer und Rottenflieger, Schwärme teilen sich die Aufgaben', () => {
+  const g = boot(); g.dif = 1; g.startMissionId('m1'); fly(g, 12, { aim: false });
+  const f = g.en.filter(e => e.ty === 'f4f'); assert.ok(f.length >= 2, 'Wildcats im Bild');
+  assert.equal(f[0].grp, f[1].grp, 'eine Gruppe aus dem Drehbuch ist eine Rotte'); assert.equal(f[1].wi, 1);
+  const h = boot(); h.dif = 1; h.startMissionId('m1'); fly(h, 5, { aim: false });
+  for (let i = 0; i < 4; i++) h.spawn('f4f', 100 + i * 80, { gid: 999 });
+  const s = h.en.filter(e => e.grp && e.grp.gid === 999); assert.equal(s.length, 4);
+  assert.notEqual(s[0].role, s[2].role, 'Schwarm: eine Rotte bindet Ren, die andere greift die Bomber an');
+});
+
+test('Angriff mit Ankündigung: erst die Klammer, dann der Feuerstoß mit Vorhalt', () => {
+  const g = boot(); g.dif = 1; g.startMissionId('m3'); g.en.length = 0;
+  g.spawn('f4f', g.P.x + 60); const e = g.en[g.en.length - 1]; e.tg = null; e.role = 'bind';
+  let warnAt = -1, shotAt = -1;
+  for (let k = 0; k < 60 * 6 && shotAt < 0; k++) { g.P.inv = 9; const n = g.eb.length; g.sim(1 / 60); if (e.st === 'warn' && warnAt < 0) warnAt = g.lt; if (g.eb.length > n && g.eb.some(b => b.fz == null)) shotAt = g.lt; }
+  assert.ok(warnAt > 0 && shotAt > 0, `angekündigt ${warnAt}, geschossen ${shotAt}`);
+  assert.ok(shotAt - warnAt >= g.DIF[1].tel - 0.02, 'zwischen Ankündigung und Schuss liegt die Warnzeit');
+});
+
+test('Thach Weave: der bedrängte Wildcat bricht aus, sein Rottenkamerad dreht auf Ren ein', () => {
+  const g = boot(); g.dif = 1; g.startMissionId('m3'); g.en.length = 0;
+  g.spawn('f4f', 200, { gid: 777 }); g.spawn('f4f', 300, { gid: 777 });
+  const [a, b] = g.en.slice(-2); for (const e of [a, b]) { e.role = 'bind'; e.tg = null; }
+  a.x = g.P.x; a.y = g.P.y - 160; a.hd = -Math.PI / 2; a.st = 'ext'; a.sT = 0; b.x = 420; b.y = 260; b.st = 'ext'; b.sT = 0; b.hd = Math.PI / 2;
+  let ev = 0, cover = 0;
+  for (let k = 0; k < 60 * 2.5; k++) { g.P.inv = 9; g.P.tx = a.x; g.sim(1 / 60); if (a.st === 'evade') ev = 1; if (b.tgO) cover = 1; }
+  assert.ok(ev, 'Ausweichen vor dem Verfolger'); assert.ok(cover, 'Rottenkamerad nimmt sich den Verfolger vor');
+});
+
+test('Jäger kehren zurück, statt aus dem Bild zu verschwinden (Normal)', () => {
+  const g = boot(); g.dif = 1; g.startMissionId('m3'); let back = 0; const seen = new Set();
+  for (let k = 0; k < 60 * 50 && g.st === 'play'; k++) { fly(g, 1 / 60, { aim: false }); for (const e of g.en) { if (e.st === 'out') seen.add(e); else if (seen.has(e)) back = 1; } }
+  assert.ok(back, 'ein Jäger kommt mit neuem Anflug zurück');
+});
+
+test('Flak mit Zeitzünder: Granate zerplatzt am Vorhaltepunkt zur dunklen Wolke und trifft in der Nähe', () => {
+  const g = boot(); g.dif = 2; g.startMissionId('m1'); g.en.length = 0; g.al.length = 0; g.P.inv = 0; g.P.mg = 0; g.P.ca = 0;
+  g.spawn('aa', 240, { y: 300 }); const e = g.en[g.en.length - 1]; const hp = g.P.hp;
+  let burst = 0;
+  for (let k = 0; k < 60 * 12; k++) { g.P.tx = 240; g.P.ty = 620; e.y = 300; g.sim(1 / 60); if (g.fx.some(f => f.k === 4)) burst = 1; }
+  assert.ok(burst, 'Sprengwolke'); assert.ok(g.P.hp < hp, 'Splitter treffen Ren'); assert.ok(g.eb.every(b => b.fz == null || b.fz > 0));
+});
+
+test('Schiffe fahren Zickzack und bleiben auf dem Wasser', () => {
+  const g = boot(); g.dif = 1; g.startMissionId('m1'); g.en.length = 0;
+  g.P.mg = 0; g.P.ca = 0; g.spawn('dd', 240, { y: 100 }); const e = g.en[g.en.length - 1]; const x0 = e.x; let dx = 0, yaw = 0;
+  for (let k = 0; k < 60 * 8; k++) { g.P.inv = 9; g.sim(1 / 60); e.y = 300; dx = Math.max(dx, Math.abs(e.x - x0)); yaw = Math.max(yaw, Math.abs(e.yaw || 0)); }
+  assert.ok(dx > 10 && yaw > 0.05, `Querversatz ${dx | 0}, Kursdrehung ${yaw.toFixed(2)}`);
+});
+
+test('Balance: Leicht ist ohne Unverwundbarkeit sicher zu schaffen', () => {
+  for (const id of ['m1', 'm2', 'm3']) { const g = boot(); g.dif = 0; g.startMissionId(id); fly(g, 200, { inv: false }); assert.equal(g.st, 'debrief', id + ': ' + JSON.stringify(g.RES)); assert.ok(g.RES.hp > 0.3, id + ': Reserve ' + g.RES.hp.toFixed(2)); }
 });

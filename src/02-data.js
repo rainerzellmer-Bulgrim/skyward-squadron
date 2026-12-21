@@ -14,19 +14,27 @@ const PL=[
   mg:{g:'t97',ammo:1360,x:[-3,3],y:-30,conv:9e9},  // 2 × 7,7 mm Typ 97 in der Motorhaube, je 680 Schuss
   can:{g:'t99',ammo:120,x:[-17,17],y:-10,conv:300}}, // 2 × 20 mm Typ 99-1 in den Flügeln, je 60 Schuss
 ];
-/* Schwierigkeit: hp = Gegnerzelle, fr = Feuerpause, bv = Geschosstempo, dm = Schaden am Spieler, ad = Schaden an den Verbündeten */
-const DNAME=['LEICHT','NORMAL','SCHWER'],DIF=[{hp:.85,fr:1.25,bv:.92,dm:.6,ad:.55},{hp:1,fr:1,bv:1,dm:1,ad:.75},{hp:1.15,fr:.8,bv:1.1,dm:1.4,ad:1}];
+/* Schwierigkeit: hp = Gegnerzelle, fr = Feuerpause, bv = Geschosstempo, dm = Schaden am Spieler, ad = Schaden an den Verbündeten,
+   acc = Faktor auf die Treffsicherheit (Vorhalt), tel = Ankündigung vor einem Angriff in Sekunden, ret = zusätzliche Anflüge je Jäger */
+const DNAME=['LEICHT','NORMAL','SCHWER'],DIF=[{hp:.85,fr:1.25,bv:.92,dm:.6,ad:.5,acc:.5,tel:1.05,ret:0},{hp:1,fr:1,bv:1,dm:1,ad:.62,acc:.8,tel:.75,ret:1},{hp:1.15,fr:.85,bv:1.08,dm:1.25,ad:.64,acc:.9,tel:.6,ret:1}];
 
-/* Gegner. hp in 7,7-mm-Treffern, r = Trefferradius, bd = Schaden eines Treffers am Spieler, ai 'ftr' = Jäger:
-   vy = Tempo, tr = Wendigkeit (rad/s), burst = Feuerstoß entlang der Flugrichtung, tgt = Anteil der Angriffe auf die Verbündeten */
+/* Gegner. hp in 7,7-mm-Treffern, r = Trefferradius, bd = Schaden eines Treffers am Spieler, ai 'ftr' = Jäger (Verhalten in 09-ai.js):
+   vy = Tempo, tr = Wendigkeit (rad/s), burst = Feuerstoß entlang der Flugrichtung, rng = Schussweite, tgt = Anteil der Rotten, die die Verbündeten angreifen.
+   tac = Taktik: 'weave' (Kurvenjäger in der Rotte, kreuzen sich nach Thach), 'bz' (Tempo statt Kurvenkampf: hoch anfliegen, durchziehen, Höhe zurückgewinnen).
+   rotte = Maschinen je Rotte, app = Anflüge (front, high = von vorn oben, side = seitlich hoch, rear = von hinten unten), ret = zusätzliche Anflüge,
+   acc = Treffsicherheit beim Vorhalt (0..1, mal DIF.acc), nerve = wie lange der Gegner einen Verfolger im Nacken erträgt (s), ev = Ausweichmanöver (dive, roll, break) */
 const EN={
- f4f:{n:'F4F-4 Wildcat',s:'f4f',r:24,hp:22,sc:1,ai:'ftr',rot:0,vy:200,tr:1.25,bd:8,ram:10,rate:1.5,burst:{n:3,v:290},tgt:.5},
- f4u:{n:'F4U-1 Corsair',s:'f4u',r:25,hp:26,sc:1,ai:'ftr',rot:0,vy:265,tr:.85,bd:8,ram:10,rate:1.3,burst:{n:3,v:310},tgt:.5},
- p38:{n:'P-38G Lightning',s:'p38',r:32,hp:30,sc:1,ai:'ftr',rot:0,vy:300,tr:.55,bd:9,ram:12,rate:1.1,burst:{n:3,v:320},tgt:.55},
- /* Schiffe und Flak: feuern Granaten (k 1) auf das nächste Flugzeug, Spieler oder Verbündete */
- dd:{n:'Zerstörer',s:'cruiser',r:48,hp:70,sc:1,ai:'ground',g:1,ship:1,dv:-26,wr:28,wl:84,wu:780,rot:0,tu:[[0,-48],[0,56]],ts:'tur_aa',rate:1.05,fire:{n:2,sp:.1,v:230,at:'ta',k:1},bd:9},
- pc:{n:'Korvette',s:'boat',r:24,hp:16,sc:1,ai:'boat',g:1,ship:1,dv:-16,wr:16,wl:42,wu:340,rot:0,tu:[[0,6]],ts:'tur_aa',rate:1.6,fire:{n:1,sp:0,v:240,at:'ta',k:1},bd:8},
- aa:{n:'Flakstellung',s:'flak',r:19,hp:8,sc:1,ai:'ground',g:1,rot:0,tu:[[0,0]],ts:'tur_aa',rate:1.4,fire:{n:1,sp:0,v:250,at:'ta',k:1},bd:8},
+ f4f:{n:'F4F-4 Wildcat',s:'f4f',r:24,hp:22,sc:1,ai:'ftr',rot:0,vy:200,tr:1.25,bd:8,ram:10,rate:1.5,burst:{n:3,v:290},rng:340,tgt:.4,
+  tac:'weave',rotte:2,app:['front','side','rear'],ret:1,acc:.6,nerve:.8,ev:['break','roll','dive']},  // sechs 12,7 mm, wendig, aber langsamer als die Zero im Steigen
+ f4u:{n:'F4U-1 Corsair',s:'f4u',r:25,hp:26,sc:1,ai:'ftr',rot:0,vy:265,tr:.85,bd:8,ram:10,rate:1.3,burst:{n:3,v:310},rng:400,tgt:.4,
+  tac:'bz',rotte:2,app:['high','side','rear','high'],ret:1,acc:.65,nerve:1.1,ev:['dive','dive','roll']}, // schnell im Sturz, taucht vor der Zero ab
+ p38:{n:'P-38G Lightning',s:'p38',r:32,hp:30,sc:1,ai:'ftr',rot:0,vy:300,tr:.55,bd:9,ram:12,rate:1.1,burst:{n:3,v:320},rng:420,tgt:.45,
+  tac:'bz',rotte:2,app:['high','rear','side','high'],ret:1,acc:.7,nerve:1,ev:['dive']},              // Bugbewaffnung ohne Konvergenz, hohe Anflüge, kein Kurvenkampf
+ /* Schiffe und Flak: feuern Granaten (k 1) auf das nächste Flugzeug, Spieler oder Verbündete. fz = Zeitzünder: die Granate zerplatzt am vorausberechneten Punkt
+    zur dunklen Sprengwolke (r = Wirkradius, sc = Streuung des Sperrfeuers), acc = Vorhalt; zz = Zickzack der Schiffe (v = Quertempo px/s, p = Periode s) */
+ dd:{n:'Zerstörer',s:'cruiser',r:48,hp:70,sc:1,ai:'ground',g:1,ship:1,dv:-26,wr:28,wl:84,wu:780,rot:0,tu:[[0,-48],[0,56]],ts:'tur_aa',rate:1.05,fire:{n:2,sp:.1,v:230,at:'ta',k:1,fz:{r:30,sc:46}},acc:.55,zz:{v:16,p:11},bd:9},
+ pc:{n:'Korvette',s:'boat',r:24,hp:16,sc:1,ai:'boat',g:1,ship:1,dv:-16,wr:16,wl:42,wu:340,rot:0,tu:[[0,6]],ts:'tur_aa',rate:1.6,fire:{n:1,sp:0,v:240,at:'ta',k:1},acc:.4,zz:{v:12,p:8},bd:8},
+ aa:{n:'Flakstellung',s:'flak',r:19,hp:8,sc:1,ai:'ground',g:1,rot:0,tu:[[0,0]],ts:'tur_aa',rate:1.4,fire:{n:1,sp:0,v:250,at:'ta',k:1,fz:{r:28,sc:40}},acc:.5,bd:8},
 };
 /* Verbündete im Verband: hp, r = Trefferradius, gun = Bordschütze (rng Reichweite, fwd = nur nach vorn), inv = kann nicht fallen (nur durch das Drehbuch) */
 const AL={
@@ -36,7 +44,7 @@ const AL={
 };
 
 /* Wellen und Drehbuch: grp = Gegnergruppe, say = Funkspruch während des Flugs, evt = Ereignis (MEV in 08-guns.js) */
-const grp=(t,ty,n,x,dx=60,dt=.5,o)=>Array.from({length:n},(_,i)=>({t:t+i*dt,ty,x:x+i*dx,o}));
+let GID=0;const grp=(t,ty,n,x,dx=60,dt=.5,o)=>{const gid=++GID;return Array.from({length:n},(_,i)=>({t:t+i*dt,ty,x:x+i*dx,o:{...o,gid},dmin:o&&o.dmin}))}; // eine Gruppe fliegt als Rotte oder Schwarm
 const say=(t,w,s)=>({t,say:w,s}),evt=(t,fn,o={})=>({t,fn,...o});
 function expand(L){return(L.script||[]).filter(s=>(s.dmin||0)<=dif).slice().sort((a,b)=>a.t-b.t)}
 

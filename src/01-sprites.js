@@ -44,6 +44,7 @@ S.sea=spr(W,512,x=>{x.fillStyle=lg(x,0,0,W,0,0,'#0c3d55',.5,'#114b65',1,'#0c3d55
 S.foam=spr(W,512,x=>{x.lineCap='round';for(let i=0;i<110;i++){const px=R()*W,py=R()*512,l=rr(14,40);x.strokeStyle=`rgba(215,228,232,${rr(.05,.2)})`;x.lineWidth=rr(1,2.2);for(const o of[-512,0,512]){x.beginPath();x.moveTo(px,py+o);x.quadraticCurveTo(px+l/2,py+o-5,px+l,py+o);x.stroke()}}});
 S.fb=glow(64,0,'#fff3d8',.2,'#ffc463',.55,'rgba(225,95,25,.7)',1,'rgba(90,20,0,0)');
 S.sm=glow(64,0,'rgba(38,36,34,.78)',.6,'rgba(52,50,48,.4)',1,'rgba(52,50,48,0)');
+S.flk=glow(64,0,'rgba(12,10,9,.95)',.42,'rgba(22,19,17,.82)',.75,'rgba(58,54,49,.35)',1,'rgba(70,66,60,0)'); // Sprengwolke der Flak: dunkel, matt
 /* Aufsammelbares in gedeckten Militärfarben (2-fache Auflösung, Mitte = Position): Versorgungskiste, Bombe, Orden, Münze */
 const pk2=(n,f)=>spr(n*2,n*2,x=>{x.scale(2,2);x.translate(n/2,n/2);f(x)});
 S.pkC=pk2(36,x=>{x.fillStyle='rgba(0,0,0,.35)';x.fillRect(-11,-9,26,24);x.fillStyle='#6a5838';x.fillRect(-13,-13,26,26);x.fillStyle='#57472c';for(let i=0;i<4;i++)x.fillRect(-13,-13+i*6.5,26,.9);
