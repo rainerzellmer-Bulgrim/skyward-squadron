@@ -92,7 +92,7 @@ const LEVELS=[
  obj:'Hohe Deckung für die Maschinen des Oberbefehlshabers. Komm zurück.',goal:{t:'survive'},
  allies:[{k:'betty',x:200,y:500,inv:1},{k:'betty',x:310,y:575,inv:1},{k:'zero',x:120,y:400,inv:1},{k:'zero',x:165,y:430,inv:1},{k:'zero',x:75,y:430,inv:1},
   {k:'zero',x:360,y:440,inv:1},{k:'zero',x:405,y:470,inv:1},{k:'zero',x:315,y:470,inv:1},{k:'zero',wing:1,inv:1,who:'koji'}],
- script:[say(4,'koji','Dschungel, so weit man sieht. Da unten will keiner runter.'),say(10,'funk','Buin in Sicht. Die Bomber gehen tiefer.'),
+ script:[say(4,'koji','Dschungel, so weit man sieht. Da unten will keiner runter.'),say(10,'funk','Buin in Sicht. Die Bomber gehen tiefer.'),evt(10,'alt',{k:'betty',gs:.76}),
   evt(16,'ambush'),say(16,'koji','Lightnings! Von hinten unten!'),
   {t:17,ty:'p38',x:170,o:{from:'s',ta:0}},{t:17.5,ty:'p38',x:230,o:{from:'s',ta:0}},{t:18,ty:'p38',x:290,o:{from:'s',ta:1}},{t:18.5,ty:'p38',x:350,o:{from:'s',ta:1}},
   evt(17,'obj',{id:'n1'}),...grp(20,'p38',2,70,340,.6),evt(22,'doom',{a:0}),say(23,'koji','Die Maschine des Admirals brennt!'),evt(30,'crash',{a:0}),evt(31,'doom',{a:1}),

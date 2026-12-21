@@ -1686,7 +1686,7 @@ const LEVELS=[
  obj:'Hohe Deckung für die Maschinen des Oberbefehlshabers. Komm zurück.',goal:{t:'survive'},
  allies:[{k:'betty',x:200,y:500,inv:1},{k:'betty',x:310,y:575,inv:1},{k:'zero',x:120,y:400,inv:1},{k:'zero',x:165,y:430,inv:1},{k:'zero',x:75,y:430,inv:1},
   {k:'zero',x:360,y:440,inv:1},{k:'zero',x:405,y:470,inv:1},{k:'zero',x:315,y:470,inv:1},{k:'zero',wing:1,inv:1,who:'koji'}],
- script:[say(4,'koji','Dschungel, so weit man sieht. Da unten will keiner runter.'),say(10,'funk','Buin in Sicht. Die Bomber gehen tiefer.'),
+ script:[say(4,'koji','Dschungel, so weit man sieht. Da unten will keiner runter.'),say(10,'funk','Buin in Sicht. Die Bomber gehen tiefer.'),evt(10,'alt',{k:'betty',gs:.76}),
   evt(16,'ambush'),say(16,'koji','Lightnings! Von hinten unten!'),
   {t:17,ty:'p38',x:170,o:{from:'s',ta:0}},{t:17.5,ty:'p38',x:230,o:{from:'s',ta:0}},{t:18,ty:'p38',x:290,o:{from:'s',ta:1}},{t:18.5,ty:'p38',x:350,o:{from:'s',ta:1}},
   evt(17,'obj',{id:'n1'}),...grp(20,'p38',2,70,340,.6),evt(22,'doom',{a:0}),say(23,'koji','Die Maschine des Admirals brennt!'),evt(30,'crash',{a:0}),evt(31,'doom',{a:1}),
@@ -2494,6 +2494,7 @@ function upAl(dt){for(const a of al){a.t+=dt;a.hit-=dt;const ox0=a.x,oy0=a.y;
   if(a.wing&&P){const s=P.x>W-110?-1:1;tx2=P.x+62*s;ty2=Math.min(H-40,P.y+38)}
   if(home)ty2-=Math.min(260,home*60);const k=Math.min(1,dt*(a.wing?2.6:a.t<4?.8:1.1)),ox=a.x;a.x+=(tx2-a.x)*k;a.y+=(ty2-a.y)*k;
   a.rot=Math.PI+cl2((a.x-ox)/Math.max(dt,.001)*.004,-.35,.35);
+  if(a.ga!=null){const d=a.ga-a.gs;a.gs+=d*Math.min(1,dt*.4);a.rot+=cl2(d*.6,-.08,.08)*Math.sin(a.t*1.3+a.ph)} // sinkt oder steigt langsam, leicht pendelnd
   if(a.st=='burn'){a.fy+=5*dt;dmgSmoke(a.x+rr(-6,6),a.y+a.d.r*.3,.1,dt,a.d.r/24)}else if(!a.inv)dmgSmoke(a.x,a.y+a.d.r*.3,a.hp/a.mhp,dt,a.d.r/26)
   if(P.dead<=0)allyGun(a,dt)}
  else if(a.st=='fall'){a.gs=Math.max(.3,a.gs-dt*.24);a.x+=a.vx*dt;a.y+=(a.vy+V*.3)*dt;a.rot+=a.spin*dt;if(R()<dt*24)fx.push({x:a.x,y:a.y,vx:0,vy:V,life:1.5,m:1.5,r:rr(8,13)*a.gs,k:1,dk:1});if(R()<dt*20)fx.push({x:a.x+rr(-4,4),y:a.y,vx:0,vy:V*.7,life:.2,m:.2,r:rr(6,9)*a.gs,k:6});
@@ -2527,6 +2528,7 @@ const MEV={
  home(){home=.01},
  end(){const G=LEVELS[lvl].goal||{};if(G.t=='protect'){const k=al.find(a=>a.who==G.who);endMission(!k||!k.lost,'Kōji abgeschossen')}else if(G.t=='escort'){const n=al.filter(a=>a.k==G.ally&&!a.lost).length;endMission(n>=G.need[dif],n>=G.need[dif]?0:'Zu viele Bomber verloren')}else endMission(1)},
  ambush(){warn=2.4},
+ alt(o){for(const a of al)if((!o.k||a.k==o.k)&&!isWm(a))a.ga=o.gs}, // Höhenwechsel laut Drehbuch: gs < 1 tiefer (kleiner, Schatten näher), > 1 höher
  obj(o){objSet(o.id,o.s||'aktiv')},objend(o){const b=OBS.find(b=>b.id===o.id);if(b&&b.st==='aktiv')objSet(o.id,'fail')},
  straggler(){const c=al.filter(a=>a.k=='val'&&!a.lost&&(a.st=='fly'||a.st=='burn')).sort((a,b)=>a.hp-b.hp)[0];if(!c)return;c.strag=1;c.st='burn';c.hp=Math.max(c.hp,c.mhp*.7);c.fy=Math.min(H-70,c.fy+120);c.fx=240;objSet('n1','aktiv')}, // ein angeschossener Bomber fällt zurück
  engine(){P.slow=.62;P.oil=1;shk=8;boom(P.x,P.y+10,.4)}, // Motortreffer: weniger Tempo, Ölfahne

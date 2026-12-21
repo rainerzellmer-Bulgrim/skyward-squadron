@@ -155,6 +155,12 @@ test('Mission 2: der Admiral ist nicht zu retten, Überleben genügt', () => {
   fly(g, 90); assert.equal(g.st, 'debrief', JSON.stringify(g.RES));
 });
 
+test('Mission 2: auf den Funkspruch hin gehen die Bomber sichtbar tiefer, die Jäger bleiben oben', () => {
+  const g = boot(); g.dif = 1; g.startMissionId('m2');
+  const [a, b] = g.al, z = g.al.find(x => x.k === 'zero' && !x.wing);
+  fly(g, 9); assert.ok(a.gs > .97 && b.gs > .97, 'vor dem Funkspruch in Reisehöhe: ' + a.gs);
+  fly(g, 6); assert.ok(a.gs < .84 && b.gs < .84, 'nach dem Funkspruch tiefer: ' + a.gs.toFixed(2) + ' ' + b.gs.toFixed(2)); assert.ok(z.gs > .97, 'Begleitjäger bleiben hoch');
+});
 test('Mission 3: Motortreffer, Kōji muss überleben', () => {
   const g = boot(); g.dif = 0; g.startMissionId('m3');
   const k = g.al.find(a => a.who === 'koji'); assert.ok(k.inv);
