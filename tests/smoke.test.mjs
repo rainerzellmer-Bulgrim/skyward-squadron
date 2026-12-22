@@ -29,7 +29,7 @@ function boot(save, ih = 800) {
     get st(){return st}, get P(){return P}, get en(){return en}, get pb(){return pb}, get eb(){return eb}, get al(){return al}, get SAVE(){return SAVE}, get RES(){return RES},
     get lvl(){return lvl}, get TER(){return TER}, get V(){return V}, get lt(){return lt}, get cy(){return cy}, set dif(v){dif=v}, get dif(){return dif}, get MG(){return MG}, get fx(){return fx}, DIF, GRPS, eraOf, datum, get ERA(){return ERA},
     PL, EN, AL, GUNS, LEVELS, SCENES, CH, BG, MPL, MPOSE, EXB, LAY, mComp, story, mTap, newCampaign, resume, startMissionId, afterMission, startLevel, action,
-    openLog, campTap, campDown, campMove, campUp, titleTap, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3, MX, ownShips, shipHit, signal, sigOpen, sigTS, KPRIO, TONP, tonFrame, tonBtn, get Klang(){return Klang}, mCond, mEff, replayM, pauseTap, get XT(){return XT}, get XB(){return XB}, get RPL(){return RPL}, appBack, appPause, appResume, get SIGO(){return SIGO}, ENDEN, film, get UEB(){return UEB}, get ZW(){return ZW}, set st(v){st=v},
+    openLog, campTap, campDown, campMove, campUp, titleTap, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3, MX, ownShips, shipHit, signal, sigOpen, sigTS, KPRIO, TONP, tonFrame, tonBtn, get Klang(){return Klang}, mCond, mEff, replayM, pauseTap, get XT(){return XT}, get XB(){return XB}, get RPL(){return RPL}, appBack, appPause, appResume, get SIGO(){return SIGO}, ENDEN, film, get UEB(){return UEB}, get ZW(){return ZW}, get ZG(){return ZG}, objSet, lastAll, zgText, set st(v){st=v},
   };`;
   const fn = new Function(...Object.keys(env), bundleJs() + '\n' + api);
   return fn(...Object.values(env));
@@ -108,6 +108,7 @@ test('Akt II: alte Spielstände am Ende von Akt I gehen mit Mission 6 weiter, be
     assert.equal(play(g, () => 0, () => heim ? 'lose' : 'win'), 'ende'); assert.equal(g.MG.endp, 'm6');
     g.mTap(240, 400); assert.equal(g.MG.id, 'm7_vor', 'nach Mission 6 kommt Mission 7'); assert.equal(play(g, o => heim ? o.length - 1 : 0, () => heim ? 'down' : 'win'), 'ende'); assert.equal(g.MG.endp, 'm7'); assert.ok(g.SAVE.sto.log.some(e => e.m === 'm7'));
     const f = g.SAVE.sto.f; assert.ok(f.verlobt && f.amulett && f.notizbuch); assert.ok(g.SAVE.sto.log.some(e => e.m === (heim ? 'm6b' : 'm6')));
+    g.mTap(240, 400); assert.equal(g.MG.id, 'm8_vor', 'nach Mission 7 kommt Mission 8'); assert.equal(play(g, o => heim ? o.length - 1 : 0, () => heim ? 'down' : 'win'), 'ende'); assert.equal(g.MG.endp, 'm8'); assert.ok(f.berichtwahr || f.berichtschoen);
     g.mTap(240, 400); assert.equal(g.st, 'log'); g.render(); g.st = 'title'; g.render(); g.titleTap(240, 580); assert.equal(g.st, 'log', 'hier endet die Geschichte bisher');
   }
 });
@@ -515,7 +516,7 @@ test('Geschichte: jeder Weg führt zum Aktende, jede Szene, Zeile und Antwort is
       } else if (o.k === 'scene') return go(o.id, 0, { ...S.f });
       else if (o.k === 'mission') {
         const L = g.LEVELS.find(l => l.id === o.id), f0 = { ...S.f }, ob = L.objs || [], b = L.base || L.id; assert.ok(L.script, 'Mission ohne Drehbuch: ' + o.id);
-        for (const r of ['win', 'lose', 'down']) for (let i = 0; i < 1 << ob.length; i++) { const x = { ...f0, [b]: r, ruf: (+f0.ruf || 0) + (r === 'win' ? 1 : -1) }; ob.forEach((q, j) => { x[b + '_' + q.id] = i >> j & 1; }); for (const a of L.zwei && r === 'win' ? ['ren', 'er', 'leer'] : [0]) go(L.after, 0, a ? { ...x, [L.zwei.wert]: a } : x); } return;
+        for (const r of ['win', 'lose', 'down']) for (let i = 0; i < 1 << ob.length; i++) { const x = { ...f0, [b]: r, ruf: (+f0.ruf || 0) + (r === 'win' ? 1 : -1) }; ob.forEach((q, j) => { x[b + '_' + q.id] = i >> j & 1; }); for (const a of L.zwei && r === 'win' ? ['ren', 'er', 'leer'] : [0]) go(L.after, 0, a ? { ...x, [L.zwei.wert]: a } : x); if (L.zeuge && r === 'win') for (const n of [0, 3]) go(L.after, 0, { ...x, [b + '_an']: n }); } return;
       } else if (o.k === 'ende') { const E = g.ENDEN[o.id]; assert.ok(E, 'Schlussseite fehlt: ' + o.id); assert.ok(E.ls({ ...S.f }).filter(Boolean).every(t => typeof t === 'string')); if (E.next) return go(E.next, 0, { ...S.f }); enden++; return; }
     }
     assert.fail('Sackgasse in ' + id);
@@ -582,4 +583,25 @@ test('Mission 7: im Duell am Ende heißt verschont, nicht abgeschossen; leere Tr
     assert.equal(g.RES.f.m7_17, 'ren');
   }
   const g = boot(); g.startMissionId('m1'); assert.equal(g.ZW, null);
+});
+
+test('Alter Spielstand am Ende von Mission 7 geht mit Mission 8 weiter; ob Arai lebt, entscheidet über die Fassung', () => {
+  for (const [n1, id] of [[1, 'm8'], [0, 'm8b']]) {
+    const g = boot({ v: 1, sto: { at: 's:ende', done: 'm7', f: { m7: 'win', m7_n1: n1 }, log: [{ m: 'm7', r: 'win' }] } });
+    g.render(); g.titleTap(240, 580); assert.equal(g.MG.id, 'm8_vor'); play(g, () => 0, () => { g.objSet('n1', 'aktiv'); g.al.find(a => a.pid === 'n1').lost = n1 ? 0 : 1; return 'win'; }); assert.ok(g.SAVE.sto.log.some(e => (n1 ? /umgekehrt\. Er lebt/ : /umgekehrt\. Er kam nicht an/).test(e.c || ''))); assert.ok(g.SAVE.sto.log.some(e => e.m === id), id); for (const e of g.SAVE.sto.log) assert.ok(e.m || typeof e.c === 'string' && !/undefined/.test(e.c), 'Logbuchzeile ohne Text'); assert.equal(+g.SAVE.sto.f.ruf || 0, 0, 'Mission 8 bringt keinen Ruhm');
+  }
+});
+
+test('Mission 8: fünf Bombenträger, einer kehrt um, Rens Waffen schweigen am Ziel, das Bild wird vor dem Einschlag schwarz', () => {
+  for (const id of ['m8', 'm8b']) for (const dif of [0, 2]) {
+    const g = boot(); g.dif = dif; g.startMissionId(id); const L = g.LEVELS.find(l => l.id === id);
+    assert.equal(g.lastAll().length, 5); assert.equal(L.allies.filter(a => !/^zerob/.test(a.k)).length + 1, 4, 'vier Begleiter mit Ren'); assert.ok(L.script.filter(s => s.ty === 'fm2').length < 30, 'keine großen Wellen');
+    let mg = null, dunkel = 0;
+    for (let k = 0; k < 60 * 150 && g.st === 'play'; k++) { fly(g, 1 / 60); if (g.ZG.ph && mg === null) mg = g.P.mg; if (g.ZG.sw >= 1) dunkel++; }
+    assert.equal(g.st, 'debrief', id); assert.equal(g.P.mg, mg, 'nach dem Abdrehen kein Schuss'); assert.ok(dunkel > 300); assert.ok(g.RES.f.m8_an >= 0 && g.RES.f.m8_an <= 4); assert.equal(g.RES.zg[0], 5); g.render();
+  }
+  // auch wenn alle Bombenträger fallen, geht die Mission zu Ende: Ren muss berichten
+  const g = boot(); g.startMissionId('m8'); for (const a of g.lastAll()) a.inv = 0;
+  for (let k = 0; k < 60 * 150 && g.st === 'play'; k++) { if (Math.abs(g.lt - 20) < .01) for (const a of g.lastAll()) g.allyDown(a); fly(g, 1 / 60); }
+  assert.equal(g.st, 'debrief'); assert.equal(g.RES.f.m8_an, 0); assert.deepEqual(g.zgText(), ['Fünf gestartet.', 'Keiner zurück.']);
 });

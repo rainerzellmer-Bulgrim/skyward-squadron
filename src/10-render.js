@@ -7,7 +7,7 @@ function wake(e,hw,hl,k=1){const tr=e.tr||[],bow=e.y-hl*1.04;g.save();
  // Bugwelle: zwei gefiederte, geschwungene Schaumfahnen, die sich nach hinten auflösen
  const L=hl*2.1;for(const s of[-1,1])for(let i=1;i<38;i++){const u=i/38,w=.5+.5*Math.sin(i*.83+lt*2.2+s)*Math.sin(i*.31+s*2),x=e.x+s*hw*(.5+.72*Math.sqrt(u)+u*u*1.25),y=bow+L*u,r=(1.6+5*u+1.4*w)*k;g.globalAlpha=(.13+.16*w)*(1-u)**1.1;g.drawImage(S.fm,x-r*1.1,y-r*1.5,r*2.2,r*3)}
  g.globalAlpha=.45;g.drawImage(S.fm,e.x-hw*.7,bow-hw*.35,hw*1.4,hw*.8);g.restore()}
-function drawGround(e){const d=e.d,s=S[d.s],k3=!!s.k;if(d.ship)wake(e,d.wr||20,d.wl||d.r);
+function drawGround(e){const d=e.d,s=S[d.s];if(!s)return;const k3=!!s.k;if(d.ship)wake(e,d.wr||20,d.wl||d.r);
  g.save();g.translate(e.x,e.y);const yw=e.yaw||0;if(yw)g.rotate(yw);if(k3)dimg(s,0,0);else g.drawImage(s,-s.width/2,-s.height/2); // Schiffe drehen im Zickzack leicht in den Kurs
  const ts=S[d.ts];for(const[a1,b1]of d.tu){if(ts&&ts.k)rot(ts,a1,b1,e.ta+Math.PI/2-yw);else{g.fillStyle='#33414b';g.beginPath();g.arc(a1,b1,8,0,TAU);g.fill();g.strokeStyle='#222';g.lineWidth=4;g.beginPath();g.moveTo(a1,b1);g.lineTo(a1+Math.cos(e.ta)*20,b1+Math.sin(e.ta)*20);g.stroke()}}
  if(e.hit>0){g.globalCompositeOperation='lighter';if(k3)dimg(s,0,0,.6);else{g.globalAlpha=.6;g.drawImage(s,-s.width/2,-s.height/2)}}g.restore();g.globalCompositeOperation='source-over';g.globalAlpha=1}
@@ -43,7 +43,7 @@ function render(){g.setTransform(DPR,0,0,DPR,0,XT*DPR);g.imageSmoothingQuality='
  if(!(TER.C&&fly))cs.forEach(o=>g.drawImage(S.cs[o.i],o.x,o.y,380*o.k,250*o.k)); // über den Wolken keine Wolkenschatten von oben
  if(fly){
   for(const e of en)if(e.d.g&&!e.d.part){if(e.d.boss){if(!e.d.air)drawBoss(e)}else drawGround(e)}
-  drawDeko();drawOwn(); // eigene Schiffe und Flak
+  zgDeck();drawDeko();drawOwn(); // eigene Schiffe und Flak
   const fl=(o,x,y,a)=>{const s=S[o.d.s];if(!s||o.st==='out')return;const q=o.gs||1,hq=Math.max(0,(q-.6)/.4),rl=o.rl?Math.cos(o.rl):1; // Höhe: größer und mit weiterem Schatten; Rolle: schmaler
    rot(S[o.d.s+'s'],x+5+14*hq,y+8+22*hq,a,.25*shK(x+5+14*hq,y+8+22*hq),q,rl);rot(s,x,y,a,1,q,rl);props3(s,x,y,a,q,rl);if(o.hit>0){g.globalCompositeOperation='lighter';rot(s,x,y,a,.6,q,rl);g.globalCompositeOperation='source-over'}};
   for(const e of en)if(e.d.boss&&e.d.air)drawBoss(e);
@@ -63,7 +63,7 @@ function render(){g.setTransform(DPR,0,0,DPR,0,XT*DPR);g.imageSmoothingQuality='
  if(LV.dawn&&fly){const q=.44*(1-Math.min(1,lt/75));if(q>.005){full(`rgba(14,18,36,${q.toFixed(3)})`)}} // Angriff vor Sonnenaufgang: es wird langsam hell
  if(LV.rain){g.strokeStyle='rgba(190,205,220,.3)';g.lineWidth=1.5;g.beginPath();for(let i=0;i<80;i++){const x=(i*67)%W,y=((i*131+foamY*7)%(VH()+60))-30-XT;g.moveTo(x,y);g.lineTo(x-6,y+24)}g.stroke()}
  if(flash>0){full(`rgba(255,255,255,${flash*.8})`)}
- g.restore();hud()}
+ g.restore();if(zgDunkel()){canBtn();sigBtn();return}hud()}
 /* Balken mit Beschriftung */
 function bar(x,y,w,h,f,c){g.fillStyle='rgba(0,0,0,.5)';g.fillRect(x,y,w,h);g.fillStyle=c;g.fillRect(x,y,w*cl2(f,0,1),h)}
 /* Abendroter Himmel für Titel und Kampagne (Leitmotiv Akane) */
@@ -76,11 +76,11 @@ function hud(){canBtn();sigBtn();if(st=='log'){campR();return}
   T('Ziehen oder Pfeiltasten · Kanonen: Knopf oder Leertaste',240,752,12,'#8a8a82','center');T('Die Ereignisse sind historisch, die Hauptfiguren erfunden.',240,772,12,'#6a6a64','center');return}
  const L=LEVELS[lvl];
  g.save();g.translate(0,SAT-XT); // Anzeigen sitzen am echten Bildrand
- T(L.name,14,28,15,'#b89a5a');if(!UEB)T('Abschüsse '+P.kills,W-14,28,15,'#ece6da','right');
+ T(L.name,14,28,15,'#b89a5a');if(!UEB&&!L.still)T('Abschüsse '+P.kills,W-14,28,15,'#ece6da','right');
  if(al.some(a=>a.jagd)){const n=jgLeft();T('Eigene Jäger '+n,W-14,50,13,n?'#cfc6b4':'#c45a4c','right')}
- const G=L.goal||{};if(UEB)uebHud();else if(G.t=='ships'){const s=ownShips(),need=G.need[dif];T('Schiffe '+s.left+'/'+s.all+'  ·  nötig '+need,14,50,13,s.left>need?'#cfc6b4':s.left==need?'#d0a060':'#c45a4c')}else if(G.t=='escort'){const n=al.filter(a=>gAl(a,G)),ok=n.filter(a=>!a.lost).length,need=G.need[dif];T('Bomber '+ok+'/'+n.length+'  ·  nötig '+need,14,50,13,ok>need?'#cfc6b4':ok==need?'#d0a060':'#c45a4c')}
+ const G=L.goal||{};if(UEB)uebHud();else if(G.t=='zeuge'){const n=lastFl().length+al.filter(a=>a.st==='letzt').length;T('Bombenträger im Verband: '+n,14,50,13,'#cfc6b4')}else if(G.t=='ships'){const s=ownShips(),need=G.need[dif];T('Schiffe '+s.left+'/'+s.all+'  ·  nötig '+need,14,50,13,s.left>need?'#cfc6b4':s.left==need?'#d0a060':'#c45a4c')}else if(G.t=='escort'){const n=al.filter(a=>gAl(a,G)),ok=n.filter(a=>!a.lost).length,need=G.need[dif];T('Bomber '+ok+'/'+n.length+'  ·  nötig '+need,14,50,13,ok>need?'#cfc6b4':ok==need?'#d0a060':'#c45a4c')}
  else T('Ziel: überleben',14,50,13,'#cfc6b4');
- let oy=68;for(const o of OBS)if(o.st!=='verborgen'){T((o.st==='ok'?'✓ ':o.st==='fail'?'✗ ':'◇ ')+'Nebenziel: '+o.t,14,oy,12,o.st==='ok'?'#9aa07a':o.st==='fail'?'#8a6a60':'#cfc6b4');oy+=17}
+ let oy=68;if(!L.still)for(const o of OBS)if(o.st!=='verborgen'){T((o.st==='ok'?'✓ ':o.st==='fail'?'✗ ':'◇ ')+'Nebenziel: '+o.t,14,oy,12,o.st==='ok'?'#9aa07a':o.st==='fail'?'#8a6a60':'#cfc6b4');oy+=17}
  if(RAD){const c=CH[RAD.w]||{n:'Funk'},a=Math.min(1,RAD.life*2),pt=rPort(RAD.w),y0=oy+4,tx0=pt?76:24;g.globalAlpha=a;g.fillStyle='rgba(12,12,11,.76)';g.beginPath();g.roundRect(12,y0,456,60,6);g.fill();g.fillStyle='rgba(184,154,90,.7)';g.fillRect(12,y0,3,60);
   if(pt){g.drawImage(pt,18,y0+4,52,52);g.strokeStyle='rgba(184,154,90,.8)';g.lineWidth=1.5;g.strokeRect(18,y0+4,52,52)}
   T(c.n,tx0,y0+20,13,'#b89a5a');g.font='600 15px system-ui,sans-serif';g.fillStyle='#ece6da';g.textAlign='left';wrap(RAD.s,pt?384:430).slice(0,2).forEach((s,i)=>g.fillText(s,tx0,y0+40+i*18));g.globalAlpha=1}
@@ -99,10 +99,10 @@ function hud(){canBtn();sigBtn();if(st=='log'){campR();return}
  if(st=='over'){full('rgba(6,6,7,.72)');const sd=RES&&RES.why=='Abgeschossen';T(sd?'ABGESCHOSSEN':UEB?'ÜBUNG VERLOREN':'AUFTRAG GESCHEITERT',240,350,sd?40:32,'#b04a3a','center');T(RES&&RES.why&&!sd?RES.why:L.name,240,396,17,'#cfc6b4','center');
   g.font='italic 15px Georgia,serif';g.textAlign='center';g.fillStyle='#bdb4a2';wrap(RPL?'Ein Flug aus dem Logbuch. Er ändert nichts an deiner Geschichte.':'Die Geschichte geht auch nach einer Niederlage weiter. Wer will, fliegt die Mission noch einmal.',380).forEach((s,i)=>g.fillText(s,240,436+i*21));
   btn(30,500,200,52,'NEU VERSUCHEN');btn(250,500,200,52,RPL?'ZUM LOGBUCH':'WEITER',1,'#b04a3a')}
- if(st=='debrief'&&RES){full('rgba(6,6,7,.8)');T(UEB?'ÜBUNG GEWONNEN':'AUFTRAG ERFÜLLT',240,120,32,'#b89a5a','center');T(L.name+' · '+L.date,240,152,15,'#9a9a90','center');
-  const rows=RES.ueb?[['Ren : '+RES.wer,RES.ueb.join(' : ')],['Schüler auf Film',RES.kills+' von 4'],['Treffer im Schleppsack',RES.sack]]:[['Abschüsse',RES.kills],...(RES.wk!=null?[['Abschüsse '+(RES.wn||'Kōji'),RES.wk]]:[]),...(RES.jg!=null?[['Jagdgruppe / Flak',RES.jg+' / '+RES.fl],['Eigene Verluste',RES.jl]]:[]),['Trefferquote',RES.shots?Math.round(RES.hits/RES.shots*100)+' %':'–'],['Munition übrig',RES.mg+' / '+RES.ca],['Zustand der Maschine',Math.round(RES.hp*100)+' %']];
+ if(st=='debrief'&&RES){full('rgba(6,6,7,.8)');T(UEB?'ÜBUNG GEWONNEN':L.still?'DER BERICHT':'AUFTRAG ERFÜLLT',240,120,32,L.still?'#cfc6b4':'#b89a5a','center');T(L.name+' · '+L.date,240,152,15,'#9a9a90','center');
+  const rows=RES.zg?[['Gestartet',RES.zg[0]],['Heimgekehrt',RES.zg[1]],['Zurück zum Berichten','Ren, Kōji']]:RES.ueb?[['Ren : '+RES.wer,RES.ueb.join(' : ')],['Schüler auf Film',RES.kills+' von 4'],['Treffer im Schleppsack',RES.sack]]:[['Abschüsse',RES.kills],...(RES.wk!=null?[['Abschüsse '+(RES.wn||'Kōji'),RES.wk]]:[]),...(RES.jg!=null?[['Jagdgruppe / Flak',RES.jg+' / '+RES.fl],['Eigene Verluste',RES.jl]]:[]),['Trefferquote',RES.shots?Math.round(RES.hits/RES.shots*100)+' %':'–'],['Munition übrig',RES.mg+' / '+RES.ca],['Zustand der Maschine',Math.round(RES.hp*100)+' %']];
   if(RES.sof)rows.splice(RES.wk!=null?2:1,0,['Schiffe gehalten',RES.ships+' von '+RES.sof]);
-  if(RES.of)rows.splice(RES.wk!=null?2:1,0,['Bomber am Ziel',RES.allies+' von '+RES.of]);for(const o of RES.obs||[])rows.push([o.t,o.st==='ok'?'erfüllt':'verfehlt']);
+  if(RES.of)rows.splice(RES.wk!=null?2:1,0,['Bomber am Ziel',RES.allies+' von '+RES.of]);if(!RES.zg)for(const o of RES.obs||[])rows.push([o.t,o.st==='ok'?'erfüllt':'verfehlt']);
   const rh=rows.length>8?30:34;
   rows.forEach(([a,b],i)=>{g.font='800 16px system-ui';while(g.measureText(a).width>250&&a.length>8)a=a.slice(0,-2)+'…';T(a,70,210+i*rh,16,'#cfc6b4');T(String(b),410,210+i*rh,16,'#ece6da','right')});
   g.fillStyle='rgba(184,154,90,.4)';g.fillRect(70,232+rows.length*rh-14,340,1);T('WAS WIRKLICH GESCHAH',240,268+rows.length*rh,13,'#b89a5a','center');

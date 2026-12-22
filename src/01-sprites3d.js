@@ -11,6 +11,7 @@ const ARTS = {
   f6f: { s: 5.95, yaw: Math.PI, us: 1, later: 1 }, b25: { s: 5.95, yaw: Math.PI, us: 1, later: 1 }, tbf: { s: 5.95, yaw: Math.PI, us: 1, later: 1 }, sb2c: { s: 5.95, yaw: Math.PI, us: 1, later: 1 },
   a6m2k: { s: 5.95, yaw: Math.PI, later: 1 }, k5y: { s: 5.95, yaw: Math.PI, later: 1 }, // Schulmaschinen (Mission 6)
   zero52: { id: 'a6m5w', s: 5.95, yaw: Math.PI, later: 1 }, tenzan: { id: 'b6n2', s: 5.95, yaw: Math.PI, later: 1 }, tenzanb: { id: 'b6n2b', s: 5.95, yaw: Math.PI, later: 1 }, suisei: { id: 'd4y1', s: 5.95, yaw: Math.PI, later: 1 }, f6n: { id: 'f6f17', s: 5.95, yaw: Math.PI, later: 1 }, // Mission 7
+  zerob: { id: 'a6m5t', s: 5.95, yaw: Math.PI, later: 1 }, zerobb: { id: 'a6m5tb', s: 5.95, yaw: Math.PI, later: 1 }, fm2: { s: 5.95, yaw: Math.PI, later: 1 }, cve: { s: 14, later: 1, ex: .85 }, usde: { s: 14, later: 1, ex: .85 }, usdd: { s: 14, later: 1, ex: .85 }, // Mission 8
   boat: { s: 14 }, cruiser: { s: 14 }, maru: { s: 14, later: 1, ex: .72 }, tanker: { s: 14, later: 1, ex: .72 }, jdd: { s: 14, later: 1, ex: .8 }, jca: { s: 14, later: 1, ex: .8 }, // japanische Schiffe dunkler belichtet: Kriegsanstrich, matt
   bunker: { s: 14 }, flak: { s: 14 },
   tur_aa: { s: 14 }, tur_mid: { s: 14 }, tur_heavy: { s: 13, later: 1 },

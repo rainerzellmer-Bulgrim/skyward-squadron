@@ -678,6 +678,11 @@ SPECS.d4y1 = { fit: 1, // Yokosuka D4Y1 Suisei: Spannweite 11,5 m, Länge 10,2 m
   pilot: { y: 0.95 }, crew2: { y: -1.1 }, rearGun: { y0: -1.45, y1: -2.45, z: 0.3 }, tail: [0, -5.05, 1.5],
   paint: { fs: [-4.2, -3.0, -2.0, 1.9, 2.7, 3.6], body: { c: '#27301f', gloss: 26, spec: 0.14 }, spin: { c: '#5a4c3c' }, wing: { gl: 26, sp: 0.09, c: '#27301f', under: '#7a7a66', emblem: { ...HINO44, u: 0.58, r: 0.6 }, idLE: IJN_LE } } };
 SPECS.f6f17 = { ...SPECS['f6f@2'], paint: { ...SPECS['f6f@2'].paint, num: 1 } }; // die Hellcat mit der Nummer 17
+/* Mission 8 (Oktober 1944): Zero mit 250-kg-Bombe am Rumpf statt des Zusatztanks; Arais Maschine trägt weiter das weiße Band. FM-2: höheres Seitenleitwerk, vier statt sechs MG, dunkelblauer Anstrich */
+const BOMBE250 = { x: 0.01, y: 0.35, z: -0.92, r: [0.19, 0.85, 0.19] };
+SPECS.a6m5t = { ...SPECS.a6m5w, strake: BOMBE250 };
+SPECS.a6m5tb = { ...SPECS.a6m5, strake: BOMBE250 };
+SPECS.fm2 = { ...SPECS['f4f@2'], fin: { ...SPECS.f4f.fin, cr: 1.6, z1: 1.9 }, guns: { u: [0.5, 0.58], len: 0.3 }, paint: { ...SPECS['f4f@2'].paint, body: { c: '#1f2a3a', gloss: 36, spec: 0.18 }, wing: { ...SPECS['f4f@2'].paint.wing, c: '#1f2a3a', under: '#1f2a3a', gl: 36 } } };
 SPECS.a6m2w = { ...SPECS.a6m2, paint: { ...SPECS.a6m2.paint, stripes: [] } };
 
 /* ---------- Gegnerflugzeuge der Obsidian-Armada ---------- */
@@ -882,6 +887,7 @@ function shipKit(m, o) {
   for (const [x, y, z, w, l] of o.glass || []) kBox(m, x, y - l / 2, y + l / 2, w, 0.14, z, MT.GLASSW, 6, 4, 12);
   for (const [x, y, z] of o.bollards || []) kDisc(m, x, y, z + 0.08, 0.09, 0.08, MT.DARK);
 }
+const USN44 = { ...MATS, [MT.FUNNEL]: { ...MATS[MT.FUNNEL], band: '#17191e' }, [MT.RAFT]: { c: '#6b6553', metal: 0, gloss: 20, spec: 0.1 } }; // US-Marine 1944: keine roten Schornsteinkappen, matte Flöße
 const MODELS = {
   tur_aa: { build: () => turret({ base: 0.62, house: 0.45, hh: 0.22, dome: 1, barrels: 2, gap: 0.32, len: 1.15, br: 0.09 }) },
   tur_mid: { build: () => turret({ base: 0.85, house: 0.66, hh: 0.3, barrels: 2, gap: 0.46, len: 1.5, br: 0.13 }) },
@@ -927,6 +933,27 @@ const MODELS = {
     shipKit(m, { hatch: hs, masts: [[0, 4.9, 0.47, 2.0, 0.9], [0, -0.2, 0.47, 1.8, 0.8]], glass: [[0, 1.45, 1.74, 1.1, 0.08]], boats: [[0.95, -5.2, 1.32], [-0.95, -5.2, 1.32]],
       vents: [[0.6, -4.2, 1.32], [-0.6, -4.2, 1.32]], bollards: [[0.85, 6.0, 0.75], [-0.85, 6.0, 0.75]], chains: [[0.2, 5.6, 6.5, 0.75], [-0.2, 5.6, 6.5, 0.75]] });
     return finishModel(m, { hullW: hw, funTop: 2.6, mats: JMERC });
+  } },
+  // Amerikanische Schiffe vor Samar (Mission 8): Geleitträger der Casablanca-Klasse mit kurzem Flugdeck, kleiner Insel vorn an Steuerbord und Geschützgalerien; Geleitzerstörer
+  cve: { build: () => {
+    const m = new Mesh(), hw = hull(m, -10.6, 10.8, [[0, 1.1], [.06, 1.45], [.3, 1.6], [.7, 1.6], [.88, 1.15], [.96, .6], [1, .08]], 0.7);
+    const FD = bodyDef({ y0: -10.7, y1: 10.2, n: 9, W: [[0, 1.75], [.03, 2.0], [.95, 2.0], [1, 1.7]], H: [[0, 0.09], [1, 0.09]], Z: 1.65 });
+    addBody(m, FD, MT.FDECK, 40, 48);
+    for (const s of [1, -1]) { kBox(m, s * 1.55, -8.6, 8.4, 0.9, 0.8, 0.7, MT.SUPER, 4, 4, 14); for (const y of [-8.2, -5.6, -2.8, 0.4, 7.2]) { kDisc(m, s * 2.12, y, 1.35, 0.36, 0.1, MT.STEEL); m.cylY(s * 2.2, 1.6, y, y + 0.55, 0.04, MT.GUNM, 6); } }
+    addBody(m, bodyDef({ x: 2.1, y0: 3.2, y1: 5.4, n: 4, W: [[0, .3], [.15, .42], [.85, .42], [1, .3]], H: [[0, .5], [1, .5]], Z: 2.2 }), MT.SUPER, 14, 20);
+    kBox(m, 2.1, 4.2, 5.2, 0.7, 0.4, 2.7, MT.SUPER); kBox(m, 2.1, 3.8, 3.95, 0.7, 0.25, 3.7, MT.DARK, 6, 4, 10);
+    for (const s of [1, -1]) for (const y of [-1.2, -2.0]) m.ellipsoid([s * 2.12, y, 1.75], [0.16, 0.26, 0.3], MT.FUNNEL, 6, 10);
+    shipKit(m, { masts: [[2.1, 4.0, 3.1, 1.6, 1.1]], rafts: [[2.2, 1.7, 1.5], [-2.2, 2.2, 1.5], [-2.2, 4.6, 1.5]] });
+    return finishModel(m, { hullW: hw, deckW: y => FD.W(clamp((y + 10.7) / 20.9, 0, 1)), funTop: 2.2, mats: USN44 });
+  } },
+  usdd: { build: () => { const r = MODELS.cruiser.build(); return { ...r, mats: USN44 }; } }, // Zerstörer der US-Marine 1944
+  usde: { build: () => {
+    const m = new Mesh(), hw = hull(m, -5.6, 5.6, [[0, .75], [.08, .95], [.5, 1.02], [.8, .8], [.93, .42], [1, .06]], 0.42);
+    kBox(m, 0, 0.5, 2.3, 1.05, 0.6, 0.47, MT.SUPER); kBox(m, 0, 0.9, 2.0, 0.75, 0.5, 1.05, MT.SUPER); kBox(m, 0, -3.0, -1.6, 0.9, 0.4, 0.47, MT.SUPER);
+    m.ellipsoid([0, -0.5, 1.1], [0.3, 0.45, 0.75], MT.FUNNEL, 8, 14);
+    for (const y of [3.2, -3.9]) kDisc(m, 0, y, 0.47, 0.5, 0.1, MT.STEEL);
+    shipKit(m, { masts: [[0, 0.7, 1.5, 1.9, 1.0]], rafts: [[0.8, -1.2, 0.47], [-0.8, -1.2, 0.47]], glass: [[0, 2.02, 1.35, 0.7, 0.08]], chains: [[0.16, 4.3, 5.2, 0.47], [-0.16, 4.3, 5.2, 0.47]] });
+    return finishModel(m, { hullW: hw, funTop: 1.7, mats: USN44 });
   } },
   jdd: { build: () => { const r = MODELS.cruiser.build(); return { ...r, mats: JNAVY }; } }, // Zerstörer der Kaiserlichen Marine: Rumpf des Kreuzermodells in Marinegrau
   jca: { build: () => { // Schwerer Kreuzer der Myōkō-Klasse: langer schlanker Rumpf, fünf Doppeltürme (drei vorn, zwei achtern), Pagodenbrücke, zwei Schornsteine

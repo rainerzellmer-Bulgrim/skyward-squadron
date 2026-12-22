@@ -1,7 +1,7 @@
 /* ===== DREHBUCH: Manga-Szenen mit Entscheidungen =====
    Schreibweise (eine Anweisung pro Zeile):
    = LAYOUT [dunkel]        neue Seite. Layouts: 1, 2, 3, 2v, 1-2, 2-1, 4, s2, s3, w3, 1-3
-   [bild optionen]          neues Panel. Figur (ren, koji, otaka, hirano, akane, shimura, sho, fumi, mitsu, arai) mit Bild (nah, augen, halb, profil, rücken, cockpit),
+   [bild optionen]          neues Panel. Figur (ren, koji, otaka, hirano, akane, shimura, sho, fumi, mitsu, arai, hayase) mit Bild (nah, augen, halb, profil, rücken, cockpit),
                             Ausdruck (ruhig, ernst, zorn, trauer, schreck, lacht, lächelt, müde, kalt, weint), Seite (links, rechts),
                             Extras (schatten, haube, brille, fokus, linien, regen, silh) und Hintergrund (siehe BG in 06-manga.js).
                             ~klang spielt beim Erscheinen einen Klang aus MX (04-audio.js), z. B. ~siren; der Hintergrund bestimmt die Geräuschkulisse (AMB in 09-ton.js).
@@ -887,5 +887,172 @@ otaka: Mit dem, was wir heute hatten, wollten wir den Krieg wenden. Morgen haben
 > Zu Hause ist von versenkten feindlichen Trägern die Rede.
 > Es war kein einziger. Die Trägerflugzeuge sind verloren. Die Träger, die noch schwimmen, haben fast keine Piloten mehr.
 @ende m7
+`,
+m8_vor:`
+= 1
+[mabalacat]
+> Mabalacat, Luzon. Oktober 1944. Die Amerikaner landen auf den Philippinen. Die Flotte hat kaum noch Flugzeuge. Also fliegt die Staffel von einem Grasplatz am Fuß der Berge.
+= 2 dunkel
+[admiral]
+> Ein Vizeadmiral ist aus Manila gekommen. Er redet leise, und nur mit den Offizieren. Danach ist es im Lager still.
+[otaka halb kalt nacht]
+otaka: Eine Zero. Eine Bombe, 250 Kilogramm. Ein Flugzeug für einen Träger. Rückkehr ist nicht vorgesehen.
+otaka: Es wird keiner gezwungen. Wer sich freiwillig meldet, hebt die Hand.
+= 1 dunkel
+[meldung]
+> Eine Hand. Dann drei. Dann alle.
+> Einer in der zweiten Reihe sieht erst nach links, dann nach rechts.
+? Die Hand heben. -> hoch {pflicht+1, set gemeldet}
+? Die Hand unten lassen. -> unten {herz+1, set handunten}
+:hoch
+= 2-1
+[otaka nah kalt]
+otaka: Sie nicht, Takigawa. Sie fliegen Begleitung. Jemand muss hinterher berichten, wie es war.
+[koji halb ernst nacht]
+koji: Warum hast du sie gehoben?
+[ren nah müde links nacht]
+ren: Weil alle sie gehoben haben.
+-> ball
+:unten
+= 2-1
+[otaka nah kalt]
+otaka: Ich sehe Ihre Hand nicht, Takigawa. Das trifft sich. Sie fliegen Begleitung. Sie sehen zu, und Sie berichten.
+[koji halb müde nacht]
+koji: Ich habe meine gehoben. Halb. Glaubst du, das zählt halb?
+[ren nah trauer links nacht]
+ren: Nein.
+-> ball
+:ball
+= 1
+[fangen]
+> Am Abend spielen die fünf, die er ausgewählt hat, hinter den Splitterwällen Fangen. Der Ball ist so abgewetzt, dass er pfeift.
+= 1-2
+[hayase halb lacht abend]
+hayase: Flieger Hayase, Herr Oberleutnant! Werfer, Schulturnier 1942, Halbfinale. „Strike“ darf man ja nicht mehr sagen. Es heißt jetzt „gut“.
+{if m7_n1} [arai halb müde abend]
+{if m7_n1} arai: Ich habe keine Tenzan mehr. Also lerne ich eben die Zero. Landen muss ich ja nicht mehr.
+{if !m7_n1} [koji halb trauer abend]
+{if !m7_n1} koji: Arai hätte mitgespielt. Er hätte jeden Ball fallen lassen.
+[ren nah trauer links abend]
+ren: Wie alt sind Sie, Hayase?
+hayase: Zwanzig. Seit letzter Woche.
+= 2
+[ball]
+hayase: Würden Sie ihn nehmen, Herr Oberleutnant? Bis morgen. In der Kanzel ist kein Platz.
+> Der Ball ist noch warm.
+[koji profil müde abend]
+koji: Göttlicher Wind nennen sie das. Nach dem Sturm, der vor fast siebenhundert Jahren die Mongolen versenkt hat.
+koji: Ein Sturm, Ren. Der war nicht erst letzte Woche zwanzig.
+= 1-2 dunkel
+[bombe]
+> 25. Oktober, früher Morgen. Der Wart putzt die Kanzel, bis kein Fleck mehr darauf ist. Dann putzt er sie noch einmal.
+[hayase augen ernst haube]
+> Niemand sagt „bis nachher“.
+[ren augen ernst haube]
+ren (denkt): Ich soll sie hinbringen. Sicher hinbringen. Was für ein Wort.
+= 1
+[zero52 formation ruhig oben]
+> Neun Zeros. Fünf davon fliegen tiefer, langsamer, schwerer.
+{if m7_n1} @mission m8
+@mission m8b
+`,
+m8_nach:`
+= 1
+[mabalacat abend]
+{if m8!=down} > Mabalacat, am Nachmittag. Das Gras auf den Stellplätzen der Schweren ist noch niedergedrückt.
+{if m8=down} > Der Motor stirbt über der Küste. Ren setzt die Zero in ein Reisfeld und geht den Rest zu Fuß. Als er den Platz erreicht, steht Kōji am Rand und hat gewartet.
+= 2 dunkel
+[deckleute]
+{if m8!=down} > Er sieht es wieder, sobald er die Augen schließt. Männer, klein wie Reiskörner. Sie laufen nach allen Seiten, und es gibt keine Seite.
+{if m8=down} koji: Da waren Männer auf dem Deck. Klein wie Reiskörner. Sie sind gelaufen, Ren. Wohin läuft man auf einem Schiff?
+{if m8=win&m8_an=0} > Die Schweren sind nicht einmal so weit gekommen.
+[ren augen trauer]
+ren (denkt): Das waren keine Dämonen. Das waren Leute, die gerade Kaffee getrunken haben.
+{if !m8_n1} -> fehlt
+= 1
+[motorlauf]
+> Einer ist zurückgekommen. Der Wart lässt den Motor laufen, eine Viertelstunde lang. Er läuft wie eine Nähmaschine.
+= 2-1
+{if m7_n1} [arai nah trauer]
+{if m7_n1} arai: Er hat ausgesetzt. Ich schwöre … Er hat ausgesetzt, Herr Oberleutnant. In mir drin hat er ausgesetzt.
+{if !m7_n1} [hayase nah trauer]
+{if !m7_n1} hayase: Er hat ausgesetzt. Bestimmt. Ich … meine Hand hat den Griff gezogen, bevor ich etwas gedacht habe.
+[otaka halb kalt]
+otaka: Sie waren neben ihm, Takigawa. Was haben Sie gehört?
+[ren nah ernst links]
+? „Der Motor hat ausgesetzt. Mehrmals.“ -> luege {herz+1, otaka-1, set motorluege}
+? „Ich habe auf die Wildcats geachtet.“ -> weg {pflicht+1, set motorschweigen}
+:luege
+= 2
+[otaka nah ernst]
+otaka: Mehrmals. So.
+> Ōtaka schreibt es auf. Er schreibt lange für ein einziges Wort.
+[ren profil müde links]
+ren (denkt): Es ist die erste Lüge heute, für die ich mich nicht schäme.
+-> bericht
+:weg
+= 2
+[otaka nah kalt]
+otaka: Dann war es der Motor. Bis morgen ist er repariert.
+> Bis morgen. Der Junge hat es auch gehört.
+[ren profil trauer links]
+ren (denkt): Ich habe nichts Falsches gesagt. Ich habe gar nichts gesagt.
+-> bericht
+:fehlt
+= 2
+[koji nah trauer]
+{if m7_n1} koji: Arai ist nicht hier. Er wollte nach Hause, Ren. Sag das keinem.
+{if !m7_n1} koji: Hayase ist nicht hier. Er wollte nach Hause, Ren. Sag das keinem.
+[ren profil trauer links]
+ren (denkt): Fünf Teller stehen auf dem Tisch. Jemand hat sie schon hingestellt, bevor wir gestartet sind.
+-> bericht
+:bericht
+= 1-2 dunkel
+[büro]
+> Am Abend legt Ōtaka ein Formular auf den Tisch.
+[otaka halb kalt]
+otaka: Schreiben Sie, sie haben gelächelt. Schreiben Sie, sie sind gefallen wie Blüten.
+[ren nah ernst links]
+ren: So war es nicht.
+otaka: Ich frage nicht, wie es war.
+? Schreiben, was er gesehen hat. -> wahr {herz+1, otaka-1, set berichtwahr}
+? Schreiben, was Ōtaka verlangt. -> schoen {pflicht+1, otaka+1, set berichtschoen}
+:wahr
+= 2
+[otaka augen zorn]
+> „Sie waren um die zwanzig. Es war laut. Dann konnte ich nichts mehr sehen.“
+> Ōtaka liest es zweimal.
+[otaka nah müde]
+otaka: Das hier bekommt niemand zu lesen. Auch nicht die Mütter. Besonders nicht die Mütter.
+-> nacht
+:schoen
+= 2
+[ren augen trauer]
+> „Sie haben gelächelt.“ Die Feder kratzt. Es sind schöne Sätze. Morgen wird man sie jemandem vorlesen.
+[otaka nah müde]
+otaka: Gut. Ihre Mütter werden Ihnen dankbar sein.
+-> nacht
+:nacht
+= 2 dunkel
+[ball nacht]
+{if m7_n1} > Der Ball liegt auf Rens Decke. Hayase hat gesagt: bis morgen.
+{if !m7_n1&m8_n1} > Hayase will den Ball nicht zurück. „Behalten Sie ihn“, sagt er. „Es ist ja keiner mehr da, der fängt.“
+{if !m7_n1&!m8_n1} > Der Ball liegt auf Rens Decke. Bis morgen, hat er gesagt.
+[funkraum]
+> Im Funkraum heißt es, eine andere Gruppe habe einen Träger versenkt. Jemand klatscht. Von nun an wird es jeden Tag Listen geben.
+= 1 dunkel
+[brief #3a3f4c]
+> Liebe Akane. Ich weiß heute keine Farbe.
+> Wir schicken Jungen los, die gestern noch Baseball gespielt haben, und ich soll aufschreiben, wie schön sie gestorben sind. Ich will nicht mehr zusehen.
+= 2 dunkel
+[ren halb müde links baracke]
+> Er faltet den Brief und schreibt keine Adresse darauf. Der Zensor würde ihn finden. Er legt ihn in den Spind, den er mit Kōji teilt, ganz nach unten.
+[koji profil müde nacht]
+> Kōji liegt mit dem Gesicht zur Wand. Er atmet zu ruhig für einen, der schläft.
+= 1 dunkel
+[schwarz]
+{if gemeldet} > Am Morgen hängt ein leeres Blatt am Brett. Oben steht: Freiwillige. Ren weiß noch, wie leicht seine Hand war.
+{if handunten} > Am Morgen hängt ein leeres Blatt am Brett. Oben steht: Freiwillige. Es wird nicht leer bleiben.
+@ende m8
 `,
 };

@@ -43,6 +43,8 @@ const EN={
   tac:'bz',rotte:2,app:['high','high','side'],ret:2,acc:.85,nerve:1.3,ev:['dive','roll','break']}, // vom Radar geführt: wartet hoch über den Wolken, stürzt durch den Verband und zieht wieder hoch
  f6n:{n:'F6F-3 Hellcat',s:'f6n',r:25,hp:400,sc:1,ai:'ftr',rot:0,vy:265,tr:1.5,bd:7,ram:0,slip:140,rate:.95,burst:{n:3,v:330},rng:380,tgt:0,
   tac:'weave',rotte:1,app:['high','side','front'],ret:99,acc:.72,nerve:.6,ev:['roll','break','dive']}, // Nummer 17: der beste Flieger, dem Ren begegnet (Mission 7)
+ fm2:{n:'FM-2 Wildcat',s:'fm2',r:24,hp:24,sc:1,ai:'ftr',rot:0,vy:215,tr:1.35,bd:7,ram:10,rate:1.3,burst:{n:2,v:310},rng:350,tgt:.7,
+  tac:'weave',rotte:2,app:['high','side','front'],ret:1,acc:.6,nerve:1,ev:['roll','break','dive']}, // leichter und stärker als die F4F-4, vier MG: der Jäger der kleinen Träger (Mission 8)
  f4f:{n:'F4F-4 Wildcat',s:'f4f',r:24,hp:22,sc:1,ai:'ftr',rot:0,vy:200,tr:1.25,bd:8,ram:10,rate:1.5,burst:{n:3,v:290},rng:340,tgt:.4,
   tac:'weave',rotte:2,app:['front','side','rear'],ret:1,acc:.6,nerve:.8,ev:['break','roll','dive']},  // sechs 12,7 mm, wendig, aber langsamer als die Zero im Steigen
  f4u:{n:'F4U-1 Corsair',s:'f4u',r:25,hp:26,sc:1,ai:'ftr',rot:0,vy:265,tr:.85,bd:8,ram:10,rate:1.3,burst:{n:3,v:310},rng:400,tgt:.4,
@@ -59,6 +61,9 @@ const EN={
  sack:{n:'Schleppsack',s:null,r:17,hp:1,sc:1,ai:'sack',rot:0,ram:0,bd:0},
  /* Schiffe und Flak: feuern Granaten (k 1) auf das nächste Flugzeug, Spieler oder Verbündete. fz = Zeitzünder: die Granate zerplatzt am vorausberechneten Punkt
     zur dunklen Sprengwolke (r = Wirkradius, sc = Streuung des Sperrfeuers), acc = Vorhalt; zz = Zickzack der Schiffe (v = Quertempo px/s, p = Periode s) */
+ cve:{n:'Geleitträger',s:'cve',r:60,hp:999,sc:1,ai:'ground',g:1,ship:1,deck:1,wr:26,wl:150,rot:0,tu:[],rate:.8,fire:{n:2,sp:.1,v:250,at:'ta',k:1,fz:{r:26,sc:52}},acc:.45,bd:7},
+ usdd:{n:'Zerstörer',s:'usdd',r:48,hp:999,sc:1,ai:'ground',g:1,ship:1,wr:28,wl:84,rot:0,tu:[[0,-48],[0,56]],ts:'tur_aa',rate:.95,fire:{n:2,sp:.1,v:250,at:'ta',k:1,fz:{r:28,sc:46}},acc:.55,bd:8},
+ usde:{n:'Geleitzerstörer',s:'usde',r:40,hp:999,sc:1,ai:'ground',g:1,ship:1,wr:16,wl:78,rot:0,tu:[[0,-45],[0,54]],ts:'tur_aa',rate:1.1,fire:{n:1,sp:0,v:250,at:'ta',k:1,fz:{r:26,sc:46}},acc:.55,bd:7},
  dd:{n:'Zerstörer',s:'cruiser',r:48,hp:70,sc:1,ai:'ground',g:1,ship:1,dv:-26,wr:28,wl:84,wu:780,rot:0,tu:[[0,-48],[0,56]],ts:'tur_aa',rate:1.05,fire:{n:2,sp:.1,v:230,at:'ta',k:1,fz:{r:30,sc:46}},acc:.55,zz:{v:16,p:11},bd:9},
  pc:{n:'Korvette',s:'boat',r:24,hp:16,sc:1,ai:'boat',g:1,ship:1,dv:-16,wr:16,wl:42,wu:340,rot:0,tu:[[0,6]],ts:'tur_aa',rate:1.6,fire:{n:1,sp:0,v:240,at:'ta',k:1},acc:.4,zz:{v:12,p:8},bd:8},
  aa:{n:'Flakstellung',s:'flak',r:19,hp:8,sc:1,ai:'ground',g:1,rot:0,tu:[[0,0]],ts:'tur_aa',rate:1.4,fire:{n:1,sp:0,v:250,at:'ta',k:1,fz:{r:28,sc:40}},acc:.5,bd:8},
@@ -88,6 +93,8 @@ const AL={
  tenzan:{n:'B6N2 Tenzan',s:'tenzan',hp:15,r:32,bom:1,gun:{rate:1.1,rng:190,v:560}},   // Torpedobomber, drei Mann, Heckschütze mit 7,7 mm
  tenzanb:{n:'B6N2 Tenzan',s:'tenzanb',hp:20,r:32,bom:1,gun:{rate:1,rng:200,v:560}},    // Arais Maschine mit dem weißen Rumpfband
  suisei:{n:'D4Y1 Suisei',s:'suisei',hp:12,r:25,bom:1,gun:{rate:1.2,rng:180,v:560}},    // Sturzkampfbomber, schnell, aber ohne Schutz für Tanks und Besatzung
+ zerob:{n:'A6M5 mit Bombe',s:'zerob',hp:15,r:22,last:1},  // 250 kg unter dem Rumpf: träge, unbewaffnet im Verband, Ziel des Begleitschutzes (Mission 8)
+ zerobb:{n:'A6M5 mit Bombe',s:'zerobb',hp:15,r:22,last:1}, // mit dem weißen Rumpfband von Arai
  schul:{n:'A6M2-K',s:'a6m2k',hp:40,r:22}, // Flugschüler in Formation (Mission 6)
  betty:{n:'G4M1',s:'betty',hp:80,r:52,gun:{rate:.9,rng:230,v:560}},      // Heckstand mit 20 mm, Rumpfstände mit 7,7 mm
  ...AL_OWN,
@@ -258,6 +265,26 @@ const M7={id:'m7',after:'m7_nach',before:'m7_vor',name:'Über den Wolken',date:'
   ende:{ren:'Er schießt nicht mehr. Ich habe ihn vor der Nase, und ich habe noch Patronen. … Nein.',er:'Ich habe nichts mehr. Er sitzt hinter mir, er müsste nur abdrücken. Er kommt längsseits.',leer:'Leer. Und er auch. Er kommt längsseits.'},gruss:'Er hebt die Hand. Einfach so. Als hätten wir uns auf der Straße getroffen.'},
  objs:[{id:'n1',t:'Arais Tenzan kommt durch',kind:'protect',hidden:1}],
  note:'Am 19. Juni 1944 schickte die Erste Trägerdivision rund 128 Flugzeuge gegen die amerikanische Flotte. Das Radar sah sie früh kommen, Hellcats fingen sie 60 Meilen vor den Trägern ab. 97 kehrten nicht zurück. Am selben Tag versenkten zwei U-Boote die Träger Taihō und Shōkaku. Insgesamt verlor Japan an diesem Tag rund 300 Flugzeuge, die Amerikaner nicht einmal dreißig.'};
+/* Mission 8: offenes Meer östlich von Samar, unter der Wolkendecke */
+const TER_M8={type:'reef',seed:88,open:1e9,islands:[],structs:[],defs:[]};
+/* Kräfteverhältnis nach der Geschichte: Am 25. Oktober 1944 starteten von Mabalacat nach einer Quelle 23 Zeros in vier Gruppen. Die bekannteste griff gegen 10:50 Uhr mit fünf Bombenträgern
+   und vier Begleitern (Zahl der meisten Quellen) die Geleitträger der Task Unit 77.4.3 an, die Stunden zuvor vor Kuritas Schlachtschiffen geflohen waren. St. Lo sank. Etwa zwanzig Minuten später
+   folgte ein zweiter Angriff, der weitere Träger beschädigte, aber keinen versenkte. Rens Gruppe ist erfunden, in gleicher Größe: fünf Bombenträger, vier Begleiter; ihr Ziel brennt, sinkt aber nicht.
+   Wie viele amerikanische Jäger in der Luft waren, fand sich nicht belegt. Viele Decks waren nach dem Gefecht vom Morgen durcheinander: im Spiel kommen kleine Gruppen von zwei und drei FM-2, keine großen Wellen.
+   Um die Träger standen nach dem Morgen noch wenige Zerstörer und Geleitzerstörer, ihre Flak ist dicht. b = Fassung ohne Arai (gefallen in Mission 7): Hayase kehrt um */
+function M8(b){const U=b?'hayase':'arai';return{id:b?'m8b':'m8',base:'m8',alt:b,after:'m8_nach',before:'m8_vor',name:'Göttlicher Wind',date:'25. Oktober 1944',place:'Golf von Leyte',act:1,layer:'Meer',pl:'a6m5',terrain:TER_M8,v:92,still:1,
+ art:['fm2'],jgk:'zero52',jg:{hp:7,acc:.35,ret:.3},obj:'Begleite fünf Zeros mit Bomben zu den Trägern. Kehr zurück und berichte.',goal:{t:'zeuge'},
+ zeuge:{dreh:'Begleitung abdrehen. Ich wiederhole: abdrehen.',deck:'Da laufen Männer auf dem Deck. Einer hält sich die Mütze fest.',leer:'Es ist keiner mehr da. Nur wir.'},
+ allies:[{k:'zerob',x:240,y:380},{k:'zerob',x:170,y:430},{k:'zerob',x:310,y:430},{k:'zerob',x:100,y:480},{k:b?'zerob':'zerobb',x:380,y:480,pid:'n1',inv:1},{k:'zero52',x:50,y:350,jagd:1},{k:'zero52',x:430,y:350,jagd:1},{k:'zero52',wing:1,inv:1,who:'koji'}],
+ script:[say(3,'koji','Fünf Zeros mit Bombe, vier ohne. Mir gefällt die Rechnung nicht.'),say(9,U,'Sie fliegt sich schwer, Herr Oberleutnant. Wie in nassen Stiefeln.'),
+  ...grp(15,'fm2',2,140,200,.5),say(17,'koji','Wildcats! Sie wollen an die Schweren. Die können nicht ausweichen.'),...grp(23,'fm2',3,100,140,.4),...grp(30,'fm2',2,90,300,.4,{dmin:1}),
+  evt(36,'umkehr',{id:'n1',hp:9,sag:[[.2,U,'Mein Motor … er setzt aus. Ich verliere Höhe, ich … ich muss umkehren!'],[5.6,'koji','Sein Motor läuft wie ein Uhrwerk, Ren.'],[10.6,'koji','Sie gehen auf ihn los. Ich bleibe vorn bei den anderen. Und du?']]}),
+  ...grp(40,'fm2',2,120,240,.4,{from:'s',tg:'strag'}),...grp(42,'fm2',3,110,130,.4),...grp(49,'fm2',2,140,200,.4,{from:'s',tg:'strag'}),...grp(52,'fm2',2,90,300,.4),
+  evt(60,'umkheim',{id:'n1',sag:'Er dreht ab. Flieg, Junge. Flieg einfach.'}),...grp(64,'fm2',3,100,140,.4),say(70,'koji','Von denen da vorn sagt keiner ein Wort. Hörst du das?'),
+  ...grp(74,'fm2',2,120,240,.4),...grp(80,'fm2',3,90,150,.4),...grp(86,'fm2',2,140,200,.4,{dmin:1}),
+  evt(92,'flotte',{s:[['cve',250,120],['usde',72,250],['usdd',418,215]]}),say(93,'funk','Kielwasser voraus. Kleine Träger, Zerstörer darum. Sie haben uns gesehen.'),evt(104,'abdrehen')],
+ objs:[{id:'n1',t:'Einer ist umgekehrt. Er lebt.',nein:'Einer ist umgekehrt. Er kam nicht an.',kind:'protect',hidden:1}],
+ note:'Am 25. Oktober 1944 griffen zum ersten Mal planmäßig aufgestellte Einheiten mit Flugzeugen an, deren Piloten nicht zurückkehren sollten. Der Geleitträger St. Lo sank, weitere Schiffe wurden beschädigt. Eine Quelle nennt 114 Tote auf der St. Lo. Offiziell waren die Piloten Freiwillige; wie frei die Wahl war, ist bis heute umstritten. Rens Gruppe ist erfunden.'}}
 /* ===== KAMPAGNE: 19 Missionen in vier Akten (siehe Story-Dokument). script fehlt = in Vorbereitung ===== */
 const ACTS=['Akt I · Weißer Reiher · 1943','Akt II · Akane · 1944','Akt III · Feuersturm · 1944/45','Akt IV · Kikusui · 1945'];
 const LEVELS=[
@@ -305,8 +332,8 @@ const LEVELS=[
   say(112,'koji','Sie lassen ab. Halt durch, Ren. Noch eine Stunde bis Buin.'),evt(118,'end')],
  objs:[{id:'n1',t:'Vier Corsairs vor dem Motortreffer',kind:'kills',ty:'f4u',n:4}],
  note:'Am 12. Juni 1943 fingen rund neunzig alliierte Jäger einen japanischen Jagdvorstoß nordwestlich und östlich der Russell-Inseln ab. 25 japanische Maschinen gingen verloren, die Alliierten verloren fünf amerikanische und eine neuseeländische. Schon am 7. Juni hatte ein ähnlicher Vorstoß über den Inseln schwere Verluste gebracht.'},
-M4(0),M4(1),M5(0),M5(1),M6(0),M6(1),M7,
-...[['Göttlicher Wind','25. Oktober 1944','Golf von Leyte',1,'Meer'],['Die Liste','Dezember 1944','vor Luzon',1,'Meer'],
+M4(0),M4(1),M5(0),M5(1),M6(0),M6(1),M7,M8(0),M8(1),
+...[['Die Liste','Dezember 1944','vor Luzon',1,'Meer'],
  ['Silberne Riesen','Dezember 1944','über dem Fuji',2,'Über den Wolken'],['Der Kinderzug','16. Februar 1945','Kantō-Ebene',2,'Land: Bahnlinie'],['Die Nacht, in der der Himmel brannte','9./10. März 1945','Tokio',2,'Nacht über der Stadt'],['Klinge','19. März 1945','Kure',2,'Küste'],
  ['Das letzte Schiff','7. April 1945','Ostchinesisches Meer',3,'Meer'],['Kirschblütenzweige','April 1945','vor Okinawa',3,'Meer'],['Kentas Flug','Mai 1945','vor Okinawa',3,'Meer'],['Mustangs','Juli 1945','Kantō-Ebene',3,'Land: Bahnknoten'],
- ['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+8),name,date,place,act,layer,terrain:TER_M1}))];
+ ['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+9),name,date,place,act,layer,terrain:TER_M1}))];

@@ -24,6 +24,7 @@ function wmPick(a){const w=a.w,cmd=a.cmd||'frei',guard=wGuard(a),dry=!a.wmg&&!a.
   const T=ftrT(e),dK=Math.hypot(e.x-a.x,e.y-a.y),dP=Math.hypot(e.x-P.x,e.y-P.y),att=e.st==='warn'||e.st==='run';let s=-dK*.008,m='hunt';
   if(T===a&&att){s+=10;m='shake'}
   else if(T===P&&(att||dP<200)){s+=8-dP*.008;m='cover'}
+  else if(T&&T!==P&&T.um&&a.cmd!=='schutz')s-=8; // den Umkehrer (Mission 8) überlässt er Ren, außer der befiehlt Schutz
   else if(T&&T!==P&&T!==a&&!T.inv){s+=(att?6:3.5)+(T.strag?2.5:0);m='escort'}
   else if(dP>w.leash)continue;
   if(guard&&m!=='cover'&&m!=='shake')continue;
