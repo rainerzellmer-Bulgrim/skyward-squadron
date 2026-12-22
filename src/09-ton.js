@@ -83,7 +83,8 @@ const AMB = { meer: ['wellen'], strand: ['wellen', 'dschungel'], torpedo: ['well
   mabalacat: ['flugfeld'], admiral: ['raum', 'uhr'], meldung: ['nacht'], fangen: ['grille'], ball: ['grille'], bombe: ['flugfeld'], motorlauf: ['flugfeld'], deckleute: ['wellen', 'wind'],
   brett: ['raum'], spind: ['raum', 'nacht'], tuer: ['nacht'], schalen: ['nacht'], kiste: ['raum', 'uhr'],
   fuji: ['flugfeld', 'wind'], riesen: ['wind'], mundharmonika: ['nacht'], nagano: ['wind'], schirm: ['wind'],
-  bahnhof: ['lok'], kinderzug: ['lok', 'wind'], graben: ['wind'], theater: ['raum'], haende: ['raum'], ballone: ['wind', 'wellen'], pflaume: ['wellen'], brandnacht: ['sturm'], lkw: ['wind'], asche: ['wind'], ascheboden: ['wind'], kanal: ['wind'], helling: ['wind'], pflaumeasche: ['wind'], schulruine: ['wind'], tuecher: ['wind'], kototoi: ['wind'], amulettasche: ['wind'], kalender: ['raum', 'uhr'] };
+  bahnhof: ['lok'], kinderzug: ['lok', 'wind'], graben: ['wind'], theater: ['raum'], haende: ['raum'], ballone: ['wind', 'wellen'], pflaume: ['wellen'], brandnacht: ['sturm'], lkw: ['wind'], asche: ['wind'], ascheboden: ['wind'], kanal: ['wind'], helling: ['wind'], pflaumeasche: ['wind'], schulruine: ['wind'], tuecher: ['wind'], kototoi: ['wind'], amulettasche: ['wind'], kalender: ['raum', 'uhr'],
+  matsuyama: ['flugfeld', 'wind'], kure: ['wellen', 'feuer'], schwarmtafel: ['raum'], vierstuhl: ['raum', 'uhr'], leererbrief: ['raum', 'uhr'], leeretasche: ['nacht'], umschlag: ['raum'] };
 function tonAmb(list) { for (const id in LP) if (id.startsWith('m:') && !list.includes(id.slice(2))) lpOff(id, 1.5); for (const k of list) lp('m:' + k, k, { v: k === 'grollen' ? .5 : k === 'feuer' && list.length > 1 ? .6 : 1, fade: 1.2 }); TR.amb = list; }
 function tonPanel(toks) {
   if (!ac) return; let a = null; for (const t of toks) if (AMB[t]) { a = AMB[t].slice(); break; }

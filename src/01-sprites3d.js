@@ -13,6 +13,7 @@ const ARTS = {
   zero52: { id: 'a6m5w', s: 5.95, yaw: Math.PI, later: 1 }, tenzan: { id: 'b6n2', s: 5.95, yaw: Math.PI, later: 1 }, tenzanb: { id: 'b6n2b', s: 5.95, yaw: Math.PI, later: 1 }, suisei: { id: 'd4y1', s: 5.95, yaw: Math.PI, later: 1 }, f6n: { id: 'f6f17', s: 5.95, yaw: Math.PI, later: 1 }, // Mission 7
   zerob: { id: 'a6m5t', s: 5.95, yaw: Math.PI, later: 1 }, zerobb: { id: 'a6m5tb', s: 5.95, yaw: Math.PI, later: 1 }, fm2: { s: 5.95, yaw: Math.PI, later: 1 }, cve: { s: 14, later: 1, ex: .85 }, usde: { s: 14, later: 1, ex: .85 }, usdd: { s: 14, later: 1, ex: .85 }, // Mission 8
   f4ud: { s: 5.95, yaw: Math.PI, later: 1 }, f6f5: { s: 5.95, yaw: Math.PI, later: 1 }, // Mission 11
+  n1k2: { s: 5.95, yaw: Math.PI, later: 1 }, shiden: { id: 'n1k2w', s: 5.95, yaw: Math.PI, later: 1 }, sb2c4: { s: 5.95, yaw: Math.PI, later: 1 }, tbm3: { s: 5.95, yaw: Math.PI, later: 1 }, jbb: { s: 13, later: 1, ex: .8 }, jcv: { s: 12.6, later: 1, ex: .8 }, // Mission 13
   b29: { s: 5.95, yaw: Math.PI, later: 1 }, raiden: { id: 'j2m3', s: 5.95, yaw: Math.PI, later: 1 }, // Mission 10
   b29n: { id: 'b29', s: 5.95, yaw: Math.PI, later: 1, ex: .17 }, // Mission 12: dieselbe Maschine bei Nacht
   boat: { s: 14 }, cruiser: { s: 14 }, maru: { s: 14, later: 1, ex: .72 }, tanker: { s: 14, later: 1, ex: .72 }, jdd: { s: 14, later: 1, ex: .8 }, jca: { s: 14, later: 1, ex: .8 }, // japanische Schiffe dunkler belichtet: Kriegsanstrich, matt

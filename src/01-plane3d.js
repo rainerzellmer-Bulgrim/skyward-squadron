@@ -714,6 +714,18 @@ SPECS.j1n1sa = { fit: 1, box: 116, ex: .55, // Nakajima J1N1-Sa Gekkō Modell 11
   canopy: CAN([[0, .24], [.08, .36], [.25, .43], [.6, .43], [.85, .36], [1, .06]], [[0, .05], [.08, .32], [.25, .46], [.6, .46], [.85, .32], [1, .03]], 3.1, -.9),
   pilot: { y: 1.9 }, crew2: { y: -.2 }, noseGuns: [{ x: -.17, z: .86, y0: -2.2, y1: -1.25, r: .06 }, { x: 0, z: .9, y0: -2.35, y1: -1.4, r: .06 }, { x: .17, z: .86, y0: -2.2, y1: -1.25, r: .06 }], antenna: { y: -1.05 }, tail: [0, -7, 2.0],
   paint: { fs: [-5.9, -4.3, -2.9, -1.2, 3.2, 4.2], body: { c: '#232b1f', gloss: 24, spec: .13 }, nac: { c: '#232b1f', ring: '#17191a', pin: '#17191a' }, spin: { c: '#4a3c2e' }, wing: { gl: 24, sp: .08, c: '#232b1f', under: '#232b1f', emblem: { ...HINO44, u: .66, r: .8 }, idLE: IJN_LE } } };
+/* Mission 13 (März 1945) */
+SPECS.n1k2 = { fit: 1, // Kawanishi N1K2-J Shiden-Kai Modell 21: Spannweite 12,0 m, Länge 9,35 m, Tiefdecker mit dem schlanken Homare-Doppelsternmotor, Vierblattschraube (3,3 m), vier 20 mm Typ 99-2 in den Flügeln, Tropfenhaube
+  fuse: { y0: -4.6, y1: 4.05, n: 2.0, W: [[0, .1], [.1, .2], [.3, .38], [.5, .53], [.65, .6], [.8, .63], [.92, .62], [1, .55]], H: [[0, .15], [.1, .27], [.3, .46], [.5, .62], [.65, .7], [.8, .68], [.92, .65], [1, .56]], Z: [[0, .28], [.4, .06], [.6, 0], [1, 0]] },
+  wing: { span: 5.99, cr: 2.85, ct: 1.25, le0: 1.55, le1: .75, u0: .88, t0: .15, t1: .09, z0: -.38, dih: 6, camber: .02 },
+  stab: { span: 2.35, cr: 1.3, ct: .75, le0: -3.4, le1: -3.7, u0: .75, t0: .1, z0: .2 },
+  fin: { cr: 1.9, ct: .85, le0: -2.9, le1: -4.1, u0: .6, t0: .1, z0: .2, z1: 1.85 },
+  canopy: CAN([[0, .26], [.1, .37], [.3, .42], [.6, .4], [.85, .27], [1, .05]], [[0, .05], [.1, .36], [.3, .47], [.6, .45], [.85, .28], [1, .03]], .95, -1.15),
+  spinner: { y0: 3.95, y1: 4.8, r: .4 }, prop: { R: 1.65, n: 4 }, exh: { y0: 2.75, dy: .17, n: 4, z: -.05 }, guns: { u: [.33, .42], len: .5 }, pilot: { y: -.05 }, antenna: { y: -.9 }, tail: [0, -4.5, 1.7],
+  paint: { fs: [-3.6, -2.5, -1.5, 1.35, 2.2, 3.1], body: { c: '#29341f', gloss: 26, spec: .14 }, nose: { y: 3.2, c: '#252f1d', pin: '#1c2317' }, spin: { c: '#5a4030' }, stripes: [{ y0: -2.75, y1: -2.35, n: 1, cols: ['#b4ae9e'] }],
+    wing: { gl: 26, sp: .09, c: '#29341f', under: '#8a8c86', emblem: { ...HINO44, u: .6, r: .66 }, idLE: IJN_LE } } };
+SPECS.n1k2w = { ...SPECS.n1k2, paint: { ...SPECS.n1k2.paint, stripes: [] } }; // Rottenflieger und die übrigen Maschinen: ohne das weiße Band des Schwarmführers
+for (const [n, o] of [['sb2c4', 'sb2c'], ['tbm3', 'tbf']]) { const P = SPECS[o + '@2'].paint; SPECS[n] = { ...SPECS[o + '@2'], prop: { ...SPECS[o].prop, n: n === 'sb2c4' ? 4 : 3 }, paint: { ...P, body: { c: '#18222f', gloss: 46, spec: 0.24 }, wing: { ...P.wing, c: '#18222f', under: '#18222f', gl: 46, sp: 0.16 } } }; } // Glossy Sea Blue; SB2C-4 mit Vierblattschraube
 SPECS.a6m2w = { ...SPECS.a6m2, paint: { ...SPECS.a6m2.paint, stripes: [] } };
 
 /* ---------- Gegnerflugzeuge der Obsidian-Armada ---------- */
@@ -997,6 +1009,29 @@ const MODELS = {
       masts: [[0, 1.3, 2.4, 2.0, 1.4], [0, -2.6, 0.55, 2.2, 1.1]], bollards: [[0.9, -7.2, 0.55], [-0.9, -7.2, 0.55]] });
     return finishModel(m, { hullW: hw, funTop: 2.5, mats: JNAVY });
   } },
+  jbb: { build: () => { // Schlachtschiff der Kongō-Klasse (Haruna, Umbau): vier Doppeltürme 35,6 cm, hoher Pagodenmast, zwei Schornsteine, dicht besetzte Flakgalerien
+    const m = new Mesh(), hw = hull(m, -10.4, 10.4, [[0, 1.1], [.06, 1.5], [.3, 1.95], [.6, 1.95], [.8, 1.5], [.92, .85], [1, .07]], 0.6);
+    for (const y of [7.0, 5.15, -3.65, -6.6]) kDisc(m, 0, y, 0.62, 1.05, 0.14, MT.STEEL);
+    kBox(m, 0, -2.7, 4.2, 2.3, 0.75, 0.62, MT.SUPER); kBox(m, 0, 2.2, 4.0, 1.7, 0.7, 1.35, MT.SUPER); kBox(m, 0, 2.45, 3.75, 1.35, 0.8, 2.05, MT.SUPER); kBox(m, 0, 2.7, 3.55, 1.0, 0.7, 2.85, MT.SUPER); kBox(m, 0, 2.85, 3.4, 1.3, 0.25, 3.5, MT.STEEL);
+    kBox(m, 0, -2.6, -1.5, 1.3, 0.8, 1.35, MT.SUPER);
+    m.ellipsoid([0, 1.35, 1.9], [0.55, 0.7, 1.15], MT.FUNNEL, 8, 16); m.ellipsoid([0, -0.5, 1.8], [0.6, 0.75, 1.15], MT.FUNNEL, 8, 16);
+    for (const s of [1, -1]) for (const y of [3.1, 1.6, 0.2, -1.2, -2.3]) { kDisc(m, s * 1.5, y, 0.95, 0.3, 0.12, MT.STEEL); for (const q of [-.1, .1]) m.cylY(s * 1.5 + q, 1.2, y, y + 0.55, 0.035, MT.GUNM, 6); }
+    shipKit(m, { boats: [[1.25, -3.0, 0.62], [-1.25, -3.0, 0.62]], rafts: [[1.55, 4.6, 0.62], [-1.55, 4.6, 0.62], [1.4, -5.2, 0.62], [-1.4, -5.2, 0.62]], vents: [[0.8, 0.5, 1.35], [-0.8, 0.5, 1.35]],
+      hatch: [[0, 8.4, 0.62, 0.45, 0.4], [0, -8.6, 0.62, 0.6, 0.6]], chains: [[0.25, 8.3, 9.7, 0.62], [-0.25, 8.3, 9.7, 0.62]], glass: [[0, 3.77, 2.45, 1.2, 0.08], [0, 3.57, 3.2, 0.9, 0.08]],
+      masts: [[0, 2.7, 3.7, 2.2, 1.6], [0, -1.9, 2.1, 2.4, 1.4]], bollards: [[1.2, 7.9, 0.62], [-1.2, 7.9, 0.62], [1.2, -8.2, 0.62], [-1.2, -8.2, 0.62]] });
+    return finishModel(m, { hullW: hw, funTop: 3, mats: JNAVY });
+  } },
+  jcv: { build: () => { // Flugzeugträger der Unryū-Klasse (Amagi, Katsuragi): langes Flugdeck, kleine Insel vorn an Steuerbord, zwei schräg nach unten geführte Schornsteine; das Deck ohne Flugzeuge
+    const m = new Mesh(), hw = hull(m, -11.0, 11.2, [[0, 1.0], [.06, 1.35], [.3, 1.55], [.7, 1.5], [.88, 1.0], [.96, .5], [1, .07]], 0.7);
+    const FD = bodyDef({ y0: -11.0, y1: 10.1, n: 9, W: [[0, 1.55], [.03, 1.85], [.8, 1.85], [.95, 1.45], [1, 1.2]], H: [[0, 0.09], [1, 0.09]], Z: 1.7 });
+    addBody(m, FD, MT.FDECK, 40, 48);
+    for (const s of [1, -1]) { kBox(m, s * 1.4, -8.8, 8.2, 0.9, 0.85, 0.7, MT.SUPER, 4, 4, 14); for (const y of [-8.4, -6.6, -4.4, -2.2, 0.6, 6.9, 8.4]) { kDisc(m, s * 2.0, y, 1.35, 0.33, 0.1, MT.STEEL); m.cylY(s * 2.05, 1.6, y, y + 0.55, 0.04, MT.GUNM, 6); } }
+    addBody(m, bodyDef({ x: 1.95, y0: 2.9, y1: 5.2, n: 4, W: [[0, .28], [.15, .38], [.85, .38], [1, .28]], H: [[0, .5], [1, .5]], Z: 2.25 }), MT.SUPER, 14, 20);
+    kBox(m, 1.95, 3.9, 4.9, 0.62, 0.4, 2.75, MT.SUPER);
+    for (const y of [1.7, 0.7]) m.ellipsoid([2.2, y, 1.35], [0.34, 0.42, 0.3], MT.FUNNEL, 6, 12);
+    shipKit(m, { masts: [[1.95, 3.6, 3.1, 1.6, 1.1]], rafts: [[-2.05, 2.6, 1.5], [-2.05, 4.8, 1.5]] });
+    return finishModel(m, { hullW: hw, deckW: y => FD.W(clamp((y + 11.0) / 21.1, 0, 1)), funTop: 1.6, mats: { ...JNAVY, [MT.FDECK]: { c: '#3f4a3a', metal: 1, gloss: 24, spec: 0.2, pat: 'fdeck', deck: '#454a37' } } });
+  } },
   bunker: { build: () => { // achteckiger Betonbunker
     const m = new Mesh();
     addBody(m, bodyDef({ y0: -2.3, y1: 2.3, n: 5, W: [[0, 1.3], [.27, 2.3], [.73, 2.3], [1, 1.3]], H: [[0, 0.55], [1, 0.55]], Z: 0.55 }), MT.CONCRETE, 30, 30);
@@ -1100,6 +1135,8 @@ const TPAL = {
   // Dschungel (Bougainville): dichter Regenwald, schlammige Flüsse
   jungle: { sh: [58, 80, 62], sh2: [34, 56, 44], water: [84, 74, 50], sand: [70, 66, 44], wet: [74, 66, 46], veg: [52, 76, 40], veg2: [30, 52, 30], rock: [88, 86, 74], tree: [32, 58, 30], tree2: [54, 70, 36], canopy: 1, hedge: [30, 52, 28], surf: [140, 146, 128],
     fields: [[56, 80, 42], [48, 72, 38], [62, 84, 46], [44, 66, 34]] },
+  // Seto-Inlandsee im März: graugrünes Wasser, heller Granitsand, Kiefern, Mandarinenterrassen an den Hängen (stufe = Höhenstufen)
+  seto: { sh: [66, 100, 100], sh2: [30, 62, 72], lag: [84, 112, 106], coral: [84, 88, 76], sand: [150, 138, 114], wet: [116, 106, 86], veg: [92, 92, 62], veg2: [58, 70, 46], rock: [118, 110, 98], tree: [34, 54, 38], tree2: [54, 70, 42], surf: [176, 182, 178], stufe: 13 },
   // Rabaul: Caldera mit Simpson-Hafen, Aschehänge der Vulkane, Plantagen und Stadt
   rabaul: { sh: [56, 112, 112], sh2: [24, 70, 84], lag: [88, 132, 124], coral: [90, 92, 76], sand: [120, 112, 96], wet: [92, 86, 74], veg: [86, 100, 60], veg2: [50, 72, 44], rock: [96, 92, 86], tree: [36, 62, 36], tree2: [58, 76, 42], palm: 1, surf: [190, 194, 190], ash: [92, 88, 82], ash2: [54, 51, 48] },
   // Kantō-Ebene im April: Winterweizen und Gerste, umgebrochene Reisfelder, geflutete Saatbeete, etwas Raps, Zedernwäldchen, Kirschbäume am Ufer
@@ -1249,7 +1286,10 @@ function terrain(L, d1, w, hgt, k) {
   const ln = S => S.t === 'road' || S.t === 'rail';
   const structs = (L.structs || []).filter(S => { const lo = ln(S) ? Math.min(S.d1, S.d2) : S.d - (S.h || 12), hi = ln(S) ? Math.max(S.d1, S.d2) : S.d + (S.h || 12); return lo < d1 + 30 && hi > d1 - hgt - 30; });
   const LX = -0.52, LY = 0.42, LZ = 0.75; const TOK = new Map(), NS = [0, 0, 0];
+  const reach = S => Math.hypot(S.w || 0, S.h || 0) / 2 + 2 * (S.r || 0) + 40; // so weit wirkt ein Bau samt Schatten: je Bildzeile bleiben nur die übrig, die sie berühren
+  let rowS = structs, rowJ = -1;
   for (let j = 0; j < Hh; j++) for (let i = 0; i < W; i++) {
+    if (rowJ !== j) { rowJ = j; const d = d1 - j / k; rowS = structs.filter(S => ln(S) ? d > Math.min(S.d1, S.d2) - (S.w || 0) - 12 && d < Math.max(S.d1, S.d2) + (S.w || 0) + 12 : Math.abs(S.d - d) < reach(S)); }
     const gi = (j + 1) * (W + 2) + (i + 1), h = G[gi], x = i / k, d = d1 - j / k, o = (j * W + i) * 4;
     let r = 0, g = 0, b = 0, a = 0;
     const gx = (G[gi + 1] - G[gi - 1]) * k / 2, gy = (G[gi - (W + 2)] - G[gi + (W + 2)]) * k / 2; // Steigung (x nach rechts, d nach oben)
@@ -1340,8 +1380,9 @@ function terrain(L, d1, w, hgt, k) {
         else if (jg) { r *= 0.62; g *= 0.64; b *= 0.66; } // Boden unter dem Kronendach liegt im Schatten
       }
     }
+    if (P.stufe && h > 0.16 && h < 0.75 && L.type !== 'land') { const f = (h * P.stufe + 0.5 * vnoise(x * 0.02, d * 0.02, 131)) % 1, tq = sstep(0.42, 0.56, vnoise(x * 0.013 + 4, d * 0.013, 132)); if (tq > 0) { const l = f < 0.2 ? 1 - 0.34 * tq : 1 + 0.1 * tq; r *= l; g *= l; b *= l; } } // Terrassen: dunkle Mauerkanten
     // Bauwerke: Straßen, Häuser, Stege, Mauern, Leuchtturm
-    for (const S of structs) {
+    for (const S of rowS) {
       if (S.t === 'rail') { const dd = segDist(x, d, S.x1, S.d1, S.x2, S.d2); if (dd < 6.5) { a = 1; const along = Math.hypot(x - S.x1, d - S.d1), nb = 0.82 + 0.3 * hash3(Math.floor(x * 2), Math.floor(d * 2), 31);
           r = 92 * nb; g = 86 * nb; b = 78 * nb; if (dd < 5 && along % 3.6 < 1.4) { r = 66; g = 50; b = 38; } const rl = Math.hypot(S.x2 - S.x1, S.d2 - S.d1), u0 = ((x - S.x1) * (S.x2 - S.x1) + (d - S.d1) * (S.d2 - S.d1)) / rl; if (Math.abs(dd - 2.2) < 0.55 && u0 > 0 && u0 < rl) { r = 170; g = 174; b = 178; } if (dd > 5.6) { r *= 0.7; g *= 0.7; b *= 0.7; } } continue; }
       if (S.t === 'road') { const dd = segDist(x, d, S.x1, S.d1, S.x2, S.d2); if (dd < S.w / 2) { a = 1;
@@ -1359,6 +1400,12 @@ function terrain(L, d1, w, hgt, k) {
           if (body || wing || tail) { const l = 0.8 + 0.4 * vnoise(lx * 0.6, ld * 0.6, 100); r = 40 * l; g = 37 * l; b = 34 * l; a = 1; if (vnoise(lx * 0.9 + 5, ld * 0.9, 101) > 0.7) { r = 92; g = 88; b = 80; } } } // ausgebranntes Gerippe, Aluminium blank
         continue; }
       const [lx, ld, inside] = inRect(S, x, d);
+      if (S.t === 'hof') { if (inside && h > -0.3) { a = 1; const l = 0.9 + 0.14 * vnoise(x * 0.25, d * 0.25, 133) - 0.1 * (vnoise(x * 0.05, d * 0.05, 134) > 0.6), e = Math.min(S.w / 2 - Math.abs(lx), S.h / 2 - Math.abs(ld)); r = 104 * l; g = 101 * l; b = 94 * l; if (e < 2) { r = 134; g = 130; b = 120; } } continue; } // Werftgelände: Beton mit Kaikante
+      if (S.t === 'dock') { if (inside) { a = 1; const e = Math.min(S.w / 2 - Math.abs(lx), S.h / 2 - Math.abs(ld)), offen = lx < -S.w / 2 + 5; // Trockendock: Steinstufen, dunkler Boden, Kielpallen in der Mitte; links das Docktor
+            if (offen) { r = 70; g = 74; b = 78; } else if (e < 5) { const l = 1.06 - 0.12 * Math.floor(e / 1.25); r = 136 * l; g = 131 * l; b = 120 * l; } else { const l = 0.92 + 0.16 * vnoise(x * 0.3, d * 0.3, 135); r = 56 * l; g = 57 * l; b = 56 * l; if (Math.abs(ld) < 1.4 && Math.floor((lx + 100) / 3) % 2) { r = 92; g = 80; b = 62; } if (ld > S.h / 2 - 11) { r *= 0.66; g *= 0.66; b *= 0.68; } } } continue; }
+      if (S.t === 'kran') { const arm = Math.abs(lx) < 1.7 && ld > -12 && ld < 36, fuss = Math.max(Math.abs(lx), Math.abs(ld)) < 5.5; // Hammerkran: Ausleger mit Gitterwerk, davor der Schatten
+        if (arm || fuss) { a = 1; const gt = arm && !fuss && Math.floor((ld + 40) / 2.4) % 2, l = gt ? 0.62 : 1; r = 74 * l; g = 72 * l; b = 68 * l; if (fuss && Math.max(Math.abs(lx), Math.abs(ld)) > 4.2) { r = 48; g = 47; b = 46; } }
+        else { const q = inRect({ x: S.x + 7, d: S.d - 9, w: 1, h: 1, a: S.a }, x, d); if (Math.abs(q[0]) < 1.8 && q[1] > -12 && q[1] < 36) { r *= 0.62; g *= 0.62; b *= 0.66; } } continue; }
       if (S.t === 'house') {
         if (inside) { a = 1; const side = lx < 0 ? 1.12 : 0.78, c = S.c || [181, 85, 58]; r = c[0] * side; g = c[1] * side; b = c[2] * side; if (Math.abs(lx) < 0.5) { r *= 0.8; g *= 0.8; b *= 0.8; } }
         else if (Math.abs(lx - 2) < S.w / 2 && Math.abs(ld + 2.5) < S.h / 2 && a > 0.5) { r *= 0.6; g *= 0.6; b *= 0.64; }

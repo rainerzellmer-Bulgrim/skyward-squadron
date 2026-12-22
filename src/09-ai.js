@@ -25,7 +25,8 @@ function roleOf(e,o){const G=e.grp,d=e.d;if(o.tg||o.ta!=null)return'strike';
  return e.wi>=2?(G.role==='strike'?'bind':(escortees().length?'strike':'bind')):G.role}
 function pickTarget(e){if(e.role!=='strike'){e.tg=null;return}
  const L=lead(e);if(L!==e&&L.tg&&flying(L.tg)){e.tg=L.tg;return} // der Rottenflieger greift dasselbe Ziel an wie sein Führer
- if(e.tg&&flying(e.tg))return;const c=escortees();e.tg=c.length?c[R()*c.length|0]:null}
+ if(e.tg&&flying(e.tg))return;let c=escortees();if(SW){const m=c.filter(a=>a.sw),los=m.filter(a=>a.fern>=.6);if(los.length&&R()<.8)c=los;else if(m.length&&R()<.45)c=m} // der Schwarm: wer nachhängt, wird zuerst angegriffen
+ e.tg=c.length?c[R()*c.length|0]:null}
 /* Ziel des Jägers: der Spieler, wenn er einen Rottenkameraden bedrängt (tgO), sonst sein Auftrag */
 function ftrT(e){if(e.tgO&&P.dead<=0)return P;return tgtOf(e)}
 /* Geschwindigkeit eines Ziels auf dem Bildschirm (Spieler und Verbündete merken sich ihre Bewegung im letzten Schritt) */

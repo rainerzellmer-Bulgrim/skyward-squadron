@@ -23,6 +23,8 @@ const PL=[
   mg:{g:'t97',ammo:1360,x:[-3,3],y:-30,conv:9e9},can:{g:'t99b',ammo:200,x:[-16,16],y:-14,conv:340}},
  {id:'gekko',n:'J1N1-Sa Gekkō Modell 11',s:'j1n1sa',hp:78,sp:255,folg:7.5,schraeg:1, // Mission 12: Nachtjäger der 302. Gruppe, zwei Motoren, zwei Mann, schwerfälliger als die Zero
   mg:{g:'t97',ammo:0,x:[],y:0,conv:9e9},can:{g:'t99',ammo:300,x:[-3,0,3],y:6,conv:9e9}}, // 3 × 20 mm Typ 99-1 hinter der Kanzel, 30° nach oben, je 100 Schuss
+ {id:'n1k2',n:'N1K2-J Shiden-Kai',s:'n1k2',hp:88,sp:335,folg:8.5,klapp:17, // Mission 13: 1.990 PS, Panzerplatte und geschützte Tanks; schwerer als die Zero, dafür Kampfklappen (klapp), die sich in der Kurve selbst ausfahren
+  mg:{g:'t97',ammo:0,x:[],y:0,conv:9e9},can:{g:'t99b',ammo:900,x:[-16,-12,12,16],y:-12,conv:360}}, // 4 × 20 mm Typ 99-2, zusammen 900 Schuss
 ];
 /* Schwierigkeit: hp = Gegnerzelle, fr = Feuerpause, bv = Geschosstempo, dm = Schaden am Spieler, ad = Schaden an den Verbündeten,
    acc = Faktor auf die Treffsicherheit (Vorhalt), tel = Ankündigung vor einem Angriff in Sekunden, ret = zusätzliche Anflüge je Jäger */
@@ -46,6 +48,11 @@ const EN={
  /* Mission 11: F4U-1D der Marineinfanterie vom Träger Essex und F6F-5. f4us beschießt den Zug mit sechs 12,7 mm, f4ub wirft Bomben auf die Brücke (fall: über Land und Wasser ohne Abpraller) */
  f4us:{n:'F4U-1D Corsair',s:'f4ud',r:25,hp:24,sc:1,ai:'strafer',rot:0,vy:205,tr:1.05,gs:.86,bd:8,ram:0,tgt:'zug',nose:{rng:235,dps:12,v:340}},
  f4ub:{n:'F4U-1D Corsair',s:'f4ud',r:25,hp:24,sc:1,ai:'strafer',rot:0,vy:180,tr:1,gs:.9,bd:8,ram:0,tgt:'bruecke',fall:1,dive:{gs:1.1,at:260},nose:{rng:200,dps:0,v:340},bomb:{rng:120,dm:30,acc:.55}},
+ /* Mission 13: die Trägerbomber vom März 1945 im einheitlichen dunklen Seeblau */
+ sb2c4:{n:'SB2C-4 Helldiver',s:'sb2c4',r:32,hp:38,sc:1,ai:'strafer',rot:0,vy:190,tr:.7,gs:.78,bd:7,ram:0,dive:{gs:1.12,at:250},
+  nose:{rng:220,dps:6,v:330},bomb:{rng:110,dm:60,acc:.6},tur:{rate:3,n:1,v:300,rng:180,acc:.3,arc:.4,sp:.18,min:70}}, // zwei 20 mm in den Flügeln, Heckschütze mit zwei 7,62 mm
+ tbm3:{n:'TBM-3 Avenger',s:'tbm3',r:34,hp:42,sc:1,ai:'strafer',rot:0,vy:172,tr:.6,gs:.84,bd:7,ram:0,
+  nose:{rng:200,dps:5,v:330},bomb:{rng:130,dm:55,acc:.55},tur:{rate:2.8,n:1,v:330,rng:200,acc:.35,arc:.3,sp:.16,min:70}},
  f4ud:{n:'F4U-1D Corsair',s:'f4ud',r:25,hp:27,sc:1,ai:'ftr',rot:0,vy:270,tr:.9,bd:8,ram:10,rate:1.25,burst:{n:3,v:315},rng:400,tgt:.3,
   tac:'bz',rotte:2,app:['high','side','rear','high'],ret:1,acc:.68,nerve:1.1,ev:['dive','dive','roll']},
  f6f5:{n:'F6F-5 Hellcat',s:'f6f5',r:25,hp:28,sc:1,ai:'ftr',rot:0,vy:255,tr:.97,bd:8,ram:10,rate:1.25,burst:{n:3,v:315},rng:380,tgt:.3,
@@ -91,6 +98,8 @@ const AL_OWN={
  tanker:{n:'Tanker',s:'tanker',ship:1,g:1,hp:70,r:34,wr:18,wl:98,tu:[],aa:{rate:3,rng:300,r:22,dm:2,sc:46,acc:.3,mg:{rate:1.9,n:4,rng:240}}},
  jdd:{n:'Zerstörer',s:'jdd',ship:1,g:1,hp:110,r:40,wr:24,wl:84,dv:-6,tu:[[0,-48],[0,10],[0,56]],ts:'tur_aa',aa:{rate:.85,rng:380,r:28,dm:3,sc:40,acc:.55,mg:{rate:1.1,n:5,rng:280}}},
  jca:{n:'Schwerer Kreuzer',s:'jca',ship:1,g:1,hp:210,r:50,wr:22,wl:128,dv:-4,tu:[[0,-88],[0,-70],[0,-52],[0,70],[0,90]],ts:'tur_aa',aa:{rate:.7,n:2,rng:440,r:32,dm:6,sc:46,acc:.55,mg:{rate:.8,n:6,rng:300}}}, // Myōkō-Klasse: 12,7-cm-Flak und viele 25-mm-Rohre
+ jbb:{n:'Schlachtschiff',s:'jbb',ship:1,g:1,hp:300,r:60,wr:27,wl:136,tu:[[0,-91],[0,-67],[0,47],[0,86]],ts:'tur_mid',aa:{rate:.6,n:2,rng:450,r:32,dm:6,sc:46,acc:.55,mg:{rate:.6,n:7,rng:310}}}, // Kongō-Klasse (Haruna): liegt fest, dicht mit 12,7-cm-Flak und 25-mm-Drillingen besetzt
+ jcv:{n:'Flugzeugträger',s:'jcv',ship:1,g:1,hp:180,r:60,wr:24,wl:140,tu:[],aa:{rate:.9,n:2,rng:420,r:30,dm:5,sc:46,acc:.5,mg:{rate:.8,n:6,rng:300}}}, // Unryū-Klasse (Amagi, Katsuragi): fertig gebaut, aber ohne Flugzeuge
  muni:{n:'Munitionsschiff',s:'maru',ship:1,g:1,hp:46,r:34,wr:20,wl:92,tu:[],boom:1,aa:{rate:2.6,rng:300,r:22,dm:2,sc:46,acc:.3,mg:{rate:1.9,n:4,rng:240}}}, // Frachter mit Munition: geht er unter, fliegt er in die Luft
  revet:{n:'Splitterschutzwall',s:'zero',draw:'revet',g:1,hp:52,r:30,tgt:1,lost:'Der Splitterschutzwall ist getroffen'}, // Erdwall am Flugfeld mit einer Zero, daneben Hirano
  aaj:{n:'Flakstellung',s:'flak',g:1,hp:20,r:19,inv:1,tu:[[0,0]],ts:'tur_aa',aa:{rate:1.35,rng:420,r:30,dm:6,sc:38,acc:.5,mg:{rate:1.3,n:5,rng:300}}}, // 25-mm-Zwillinge und 12,7-cm-Batterien rund um den Hafen
@@ -109,6 +118,8 @@ const AL={
  lok:{n:'Lokomotive',g:1,hp:1,r:12,tu:[],tgt:0},wagen:{n:'Personenwagen',g:1,hp:1,r:12,tu:[],tgt:0},bruecke:{n:'Brücke',g:1,hp:1,r:30,tu:[],draw:'none',tgt:0}, // Mission 11 (08-zug.js)
  zero52:{n:'A6M5',s:'zero52',hp:40,r:22,wm:{v:275,vmax:350,tr:2.5,leash:430,rng:330,can20:220,acc:.8,mg:1360,can:200},jg:{v:270,vmax:345,tr:2.2,rng:260,can20:160,acc:.4,mg:1360,can:200,hp:6,dm:.3,ret:.4}},
  raiden:{n:'J2M3 Raiden',s:'raiden',hp:40,r:21,jg:{v:285,vmax:370,tr:1.7,rng:280,can20:230,acc:.45,mg:0,can:400,hp:7,dm:.3,ret:.4}}, // Abfangjäger der 302. Marinefliegergruppe in Atsugi: vier 20 mm, steigt schnell, kurvt schlecht, ohne Turbolader in großer Höhe schwach
+ shiden:{n:'N1K2-J',s:'shiden',hp:36,r:22,sw:{v:285,vmax:300,tr:2.4,rng:330,can20:300,acc:.6,mg:0,can:900,dm:.2}, // Mission 13: im Schwarm neben Ren (08-schwarm.js) und als Jäger der 343. Gruppe
+  jg:{v:285,vmax:375,tr:2.3,rng:270,can20:210,acc:.42,mg:0,can:900,hp:7,dm:.2,ret:.4}},
  zramm:{n:'A6M5 ohne Waffen',s:'zero52',hp:40,r:22}, // Rammrotte: Waffen und Panzerung ausgebaut, um die Höhe zu erreichen
  tenzan:{n:'B6N2 Tenzan',s:'tenzan',hp:15,r:32,bom:1,gun:{rate:1.1,rng:190,v:560}},   // Torpedobomber, drei Mann, Heckschütze mit 7,7 mm
  tenzanb:{n:'B6N2 Tenzan',s:'tenzanb',hp:20,r:32,bom:1,gun:{rate:1,rng:200,v:560}},    // Arais Maschine mit dem weißen Rumpfband
@@ -418,6 +429,49 @@ const M12={id:'m12',after:'m12_nach',before:'m12_vor',name:'Die Nacht, in der de
   evt(138,'tief'),say(138.5,'ren','Ich gehe runter. Auf den Fluss. Auf dem Fluss müssen sie sein.'),say(146,'koji','Auf den Brücken … Ren. Sie sind von beiden Seiten auf die Brücken.'),say(152.5,'ren','Ich sehe es.'),
   say(158,'koji','Dreh um, Ren. … Bitte.'),evt(165,'end')],
  note:'In der Nacht zum 10. März 1945 warfen 279 B-29 rund 1.665 Tonnen Brandbomben auf die Holzhäuser im Osten Tokios. Der Alarm kam erst nach den ersten Einschlägen. Etwa 41 Quadratkilometer verbrannten, die Zahl der Toten wird meist mit 100.000 angegeben, über eine Million Menschen verloren ihr Zuhause. Es war einer der verheerendsten Luftangriffe der Geschichte. 14 B-29 gingen verloren. Rens Flug und sein Abschuss sind erfunden.'};
+// Mission 13: von Matsuyama über die Seto-Inlandsee nach Norden zum Marinehafen Kure. Rechts unten das Flugfeld, dann Inseln mit Mandarinenterrassen und Fischerdörfern;
+// links Etajima, rechts das Marinearsenal mit Trockendocks und Kränen, dahinter die Stadt, am Ende wieder offenes Wasser. Kartenbild frei nach der Lage der Orte
+const TER_M13={type:'coast',pal:'seto',seed:63,open:0,dirt:1,
+ coast:[[0,-240],[3250,-240],[3650,30],[4100,74],[4700,58],[5300,84],[5900,70],[6350,40],[6800,-240],[9800,-240]],
+ islands:[{x:470,d:120,rx:190,ry:470,s:3,h:.8,clear:1},{x:60,d:980,rx:92,ry:120,s:5,h:1.3},{x:418,d:1330,rx:88,ry:110,s:8,h:1.2},{x:205,d:1720,r:44,s:2,h:.9},{x:40,d:2180,rx:120,ry:170,s:12,h:1.4},{x:430,d:2480,rx:100,ry:150,s:9,h:1.3},{x:258,d:2800,r:36,s:4,h:.8},{x:470,d:3300,rx:130,ry:190,s:6,h:1.2},
+  {x:610,d:5150,rx:225,ry:1420,s:14,h:1.5,clear:1},{x:70,d:7250,rx:84,ry:110,s:7,h:1.2},{x:410,d:7700,rx:92,ry:130,s:11,h:1.3},{x:200,d:8200,r:46,s:3,h:.9}],
+ structs:[{t:'strip',x:418,d:190,w:38,h:430,a:.04},...town(356,392,40,420,5,31),
+  ...dorf(70,1060,8,32,46),{t:'pier',x:150,d:1010,w:34,h:5,a:0},...dorf(400,1260,8,33,46),{t:'pier',x:330,d:1290,w:32,h:5,a:0},...dorf(70,2250,9,34,50),{t:'pier',x:150,d:2140,w:30,h:5,a:.1},...dorf(400,2400,9,35,48),{t:'pier',x:330,d:2440,w:32,h:5,a:0},...dorf(420,3220,8,36,46),
+  {t:'hof',x:452,d:4760,w:124,h:860,a:0},{t:'dock',x:436,d:4420,w:96,h:30,a:0},{t:'dock',x:436,d:4520,w:96,h:34,a:0},{t:'dock',x:440,d:4960,w:88,h:28,a:0},
+  ...[[446,4640],[452,4690],[446,4740],[456,4800],[450,4850],[446,4900],[452,5050],[446,5110]].map(([x,d],i)=>hz(x,d,64,i%3?24:30,i%2?ROOF:[96,94,90],0)),
+  {t:'kran',x:402,d:4470,a:1.3},{t:'kran',x:402,d:4590,a:1.75},{t:'kran',x:404,d:4915,a:1.5},{t:'kran',x:406,d:5010,a:1.2},{t:'pier',x:374,d:4640,w:52,h:9,a:0},{t:'pier',x:374,d:4820,w:52,h:9,a:0},{t:'pier',x:376,d:5080,w:52,h:9,a:0},
+  {t:'road',x1:424,d1:5210,x2:440,d2:6300,w:6},{t:'road',x1:462,d1:5210,x2:474,d2:6300,w:6},...street(424,5230,440,6280,20,37),...street(462,5230,474,6280,20,38),...town(404,476,5300,6200,26,39),
+  {t:'road',x1:24,d1:3800,x2:22,d2:6200,w:5},...street(24,3900,23,4900,38,40),...street(23,5150,22,5750,44,41),{t:'pier',x:92,d:4300,w:34,h:6,a:0},{t:'hof',x:36,d:4980,w:60,h:120,a:0},hz(28,4960,40,22,[150,92,70],0),hz(28,5010,40,22,[150,92,70],0),{t:'pier',x:100,d:5480,w:36,h:6,a:0}],
+ own:[['jdd',265,3560],['maru',165,3830],['jbb',290,4080],['jdd',175,4330],['jcv',310,4560],['jca',180,4720],['jcv',300,5010],['jdd',190,5130],['jbb',285,5480],['tanker',180,5640],['jdd',300,5900],
+  ['aaj',36,3900],['aaj',456,4390],['aaj',40,4180],['aaj',454,4590],['aaj',34,4620],['aaj',420,4960],['aaj',40,5120],['aaj',420,5240],['aaj',36,5560],['aaj',430,5620],['aaj',34,5880],['aaj',440,5980]],
+ defs:[]};
+/* Kräfteverhältnis nach der Geschichte (Wikipedia „343rd Air Group“ und „Attack on Kure (March 1945)“, Pacific Wrecks, H-Gram 53 der US Navy, armedconflicts.com): Am 19. März 1945 flogen
+   die Träger der Task Force 58 rund 1.100 Einsätze gegen Westjapan, 321 Maschinen gingen gegen die Schiffe um Kure (andere Quellen: gut 240). Die 343. Marinefliegergruppe in Matsuyama, eben erst aufgestellt, brachte
+   dagegen 54 Shiden-Kai (nach anderen Angaben 63 bis 72 Shiden und Shiden-Kai) in die Luft, geführt über Funk, im Verband zu vier. Japanische Meldung: 52 Abschüsse; amerikanische Meldung: 63.
+   Tatsächlich verlor die Gruppe 15 Jäger und 13 Piloten, dazu ein Aufklärungsflugzeug mit drei Mann; die US Navy verlor in den Luftkämpfen 14 Jäger und sieben Piloten und etwa elf andere Maschinen.
+   In Kure lagen fast alle großen Schiffe der Flotte fest, ohne Treibstoff, dazu dichte Flak. 17 Kriegsschiffe wurden beschädigt, keines sank.
+   Im Spiel: vier im Schwarm und höchstens sieben weitere Shiden-Kai gegen rund hundert, die in Wellen kommen (etwa 1:5 wie über Westjapan). Schiffe fallen aus, sinken aber nicht (fest).
+   Die Gruppe kämpfte vor allem über Matsuyama und der Inlandsee; dass Ren über dem Hafen selbst kämpft, der Schwarm und das Ende sind erfunden. */
+const M13={id:'m13',after:'m13_nach',before:'m13_vor',name:'Klinge',date:'19. März 1945',place:'Kure',act:2,layer:'Inlandsee und Kriegshafen',pl:'n1k2',terrain:TER_M13,v:54,fest:1,zelle:2.2,jgk:'shiden', // zelle: Die Hellcats und Helldiver stecken auch 20-mm-Treffer weg (Panzerung, geschützte Tanks)
+ obj:'Vier Maschinen, ein Verband. Bleib bei deinem Schwarm, haltet Kure. Geschlossen schießen alle vier.',goal:{t:'ships',need:[4,5,6]},
+ allies:[{k:'shiden',sw:1,who:'kuri',slot:[-56,34],y:734,inv:1},{k:'shiden',sw:1,who:'natsume',slot:[56,34],y:734},{k:'shiden',sw:1,who:'iwase',slot:[108,66],y:766},{k:'shiden',x:80,y:440,jagd:1},{k:'shiden',x:130,y:480,jagd:1},{k:'shiden',x:350,y:480,jagd:1},{k:'shiden',x:400,y:440,jagd:1}],
+ schwarm:{zeit:13,sag:{befehl:'Matsuyama an alle Shiden: Kampf abbrechen. Sammeln und zurück. Ich wiederhole: alle zurück.',leer:'Sie sind leer? Dann zeigen Sie nur hin, Oberleutnant. Wir schießen.',lock:'Da vorn. Einer allein. Er raucht schon.',
+  fern:[['natsume','Zu weit, Oberleutnant! Wir hängen hinter Ihnen in der Luft!'],['kuri','Ich komme nicht nach! Herr Oberleutnant!'],['iwase','Der Schwarm reißt! Warten Sie auf uns!']],
+  deck:[['natsume','Einer hinter Ihnen. Ich hab ihn.'],['iwase','Weiterfliegen, den nehm ich!'],['kuri','Hinter Ihnen frei, Herr Oberleutnant!']],
+  verlust:[['kuri','Er brennt! Er kommt nicht raus … Er kommt nicht raus!'],['natsume','Lücke schließen. … Lücke schließen!']],
+  heim:[['natsume','Verstanden. Der Schwarm dreht mit. Gut, Oberleutnant.'],['kuri','Wir sind noch da. Wir sind alle noch … Wir sind noch da.']],heim2:['ren','Er hat nicht einmal zurückgesehen. Ich hätte ihn gehabt.'],
+  umkehr:[['natsume','Takigawa! Umkehren! Da oben sind noch welche!'],['iwase','Oberleutnant, umkehren!'],['kuri','Herr Oberleutnant … Der Befehl …']],bleib:['kuri','Ich bleibe an Ihrem Flügel. Niemand fliegt allein, haben Sie … Hinter uns!'],allein:['ren','Kuri? … Kuriyama. Antworten.']}},
+ script:[say(2.5,'natsume','Schwarm steht. Und das Funkgerät geht. Man versteht jedes Wort, ich bin gerührt.'),say(7.5,'funk','Matsuyama an alle Shiden: Feind von Süden, über sechzig, in mehreren Gruppen. Sie wollen nach Kure.'),...grp(9.5,'f6f5',4,90,100,.3),
+  say(13,'ren','Zusammenbleiben. Wir gehen gemeinsam hinein und gemeinsam hinaus.'),...grp(14,'f6f5',2,130,220,.4,{from:'s'}),say(17,'kuri','Zwei von hinten! Herr Oberleutnant, zwei von hinten!'),...grp(18,'f4ud',4,80,105,.35),...grp(22.5,'f6f5',4,70,110,.3),
+  evt(26,'jagd',{n:3}),say(27,'funk','Zweite Staffel ist über den Inseln. Sie greift von oben an.'),...grp(27,'f4ud',2,100,280,.4,{from:'s'}),...grp(30,'f6f5',4,80,105,.3),...grp(34,'f4ud',4,90,100,.3),
+  say(37,'iwase','Die Klappen machen das von allein! Ich ziehe, und die Maschine denkt mit!'),...grp(38,'f6f5',2,110,260,.4,{from:'s'}),...grp(41,'f6f5',4,90,100,.3),...grp(45,'f4ud',2,150,180,.4,{dmin:1}),
+  say(48,'funk','Sturzbomber über Etajima! Sie gehen auf die Schiffe! Alle Schwärme nach Norden!'),...grp(50,'sb2c4',5,60,90,.2),...grp(53,'f6f5',4,80,105,.35),say(55,'natsume','Da liegt sie. Die ganze Flotte. Im Hafen angebunden wie Vieh.'),evt(57,'sperr',{dur:9}),...grp(57,'sb2c4',4,95,95,.25),
+  ...grp(61,'tbm3',5,60,90,.2),...grp(63,'f4ud',2,90,300,.4,{from:'s'}),evt(65,'jagd',{n:3}),...grp(66,'sb2c4',5,60,90,.2),say(69,'ren','Sie haben keinen Tropfen Öl mehr. Sie können nicht einmal weglaufen.'),...grp(70,'f6f5',4,90,100,.35),
+  ...grp(74,'tbm3',5,60,90,.2),...grp(77,'sb2c4',4,100,95,.25),evt(79,'sperr',{dur:14,n:1.4}),say(80,'funk','Kure schießt mit allen Rohren. Bleibt aus dem Sperrfeuer!'),...grp(81,'f4ud',4,80,105,.35),...grp(84,'sb2c4',5,60,90,.2),
+  evt(87,'jagd',{n:3}),...grp(88,'tbm3',4,100,95,.25),say(90,'kuri','Die Träger haben gar keine Flugzeuge drauf. Die Decks sind leer.'),...grp(91,'f6f5',4,90,100,.3,{from:'s'}),...grp(94,'sb2c4',5,60,90,.2),evt(97,'sperr',{dur:9,n:1.2}),
+  ...grp(98,'tbm3',4,110,90,.25),...grp(101,'f6f5',2,160,160,.4),...grp(103,'sb2c4',4,130,80,.3),...grp(105,'f4ud',2,120,240,.4,{dmin:1}),say(110,'iwase','Sie drehen ab! Nach Süden, hinaus aufs Meer!'),evt(117,'kehr')],
+ objs:[{id:'n1',t:'Alle vier kommen heim',kind:'schwarm'}],
+ note:'Am 19. März 1945 stellte sich die neue 343. Marinefliegergruppe aus Matsuyama den Trägerflugzeugen entgegen, die Kure angriffen: 54 Shiden-Kai (andere Quellen: bis zu 72 Jäger) gegen mehr als 300. Sie meldete 52 Abschüsse, die Amerikaner 63. Wirklich verloren gingen 15 Jäger mit 13 Piloten auf der einen, 14 Jäger mit sieben Piloten und etwa elf andere Maschinen auf der anderen Seite. Ren, sein Schwarm und ihr Kampf über dem Hafen sind erfunden.'};
 /* ===== KAMPAGNE: 19 Missionen in vier Akten (siehe Story-Dokument). script fehlt = in Vorbereitung ===== */
 const ACTS=['Akt I · Weißer Reiher · 1943','Akt II · Akane · 1944','Akt III · Feuersturm · 1944/45','Akt IV · Kikusui · 1945'];
 const LEVELS=[
@@ -465,7 +519,6 @@ const LEVELS=[
   say(112,'koji','Sie lassen ab. Halt durch, Ren. Noch eine Stunde bis Buin.'),evt(118,'end')],
  objs:[{id:'n1',t:'Vier Corsairs vor dem Motortreffer',kind:'kills',ty:'f4u',n:4}],
  note:'Am 12. Juni 1943 fingen rund neunzig alliierte Jäger einen japanischen Jagdvorstoß nordwestlich und östlich der Russell-Inseln ab. 25 japanische Maschinen gingen verloren, die Alliierten verloren fünf amerikanische und eine neuseeländische. Schon am 7. Juni hatte ein ähnlicher Vorstoß über den Inseln schwere Verluste gebracht.'},
-M4(0),M4(1),M5(0),M5(1),M6(0),M6(1),M7,M8(0),M8(1),M9,M10,M11,M12,
-...[['Klinge','19. März 1945','Kure',2,'Küste'],
- ['Das letzte Schiff','7. April 1945','Ostchinesisches Meer',3,'Meer'],['Kirschblütenzweige','April 1945','vor Okinawa',3,'Meer'],['Kentas Flug','Mai 1945','vor Okinawa',3,'Meer'],['Mustangs','Juli 1945','Kantō-Ebene',3,'Land: Bahnknoten'],
- ['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+13),name,date,place,act,layer,terrain:TER_M1}))];
+M4(0),M4(1),M5(0),M5(1),M6(0),M6(1),M7,M8(0),M8(1),M9,M10,M11,M12,M13,
+...[['Das letzte Schiff','7. April 1945','Ostchinesisches Meer',3,'Meer'],['Kirschblütenzweige','April 1945','vor Okinawa',3,'Meer'],['Kentas Flug','Mai 1945','vor Okinawa',3,'Meer'],['Mustangs','Juli 1945','Kantō-Ebene',3,'Land: Bahnknoten'],
+ ['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+14),name,date,place,act,layer,terrain:TER_M1}))];

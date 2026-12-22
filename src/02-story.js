@@ -1,11 +1,11 @@
 /* ===== DREHBUCH: Manga-Szenen mit Entscheidungen =====
    Schreibweise (eine Anweisung pro Zeile):
    = LAYOUT [dunkel]        neue Seite. Layouts: 1, 2, 3, 2v, 1-2, 2-1, 4, s2, s3, w3, 1-3
-   [bild optionen]          neues Panel. Figur (ren, koji, otaka, hirano, akane, shimura, sho, fumi, mitsu, arai, hayase, morita, tom) mit Bild (nah, augen, halb, profil, rücken, cockpit),
+   [bild optionen]          neues Panel. Figur (ren, koji, otaka, hirano, akane, shimura, sho, fumi, mitsu, arai, hayase, morita, tom, natsume, iwase, kuri) mit Bild (nah, augen, halb, profil, rücken, cockpit),
                             Ausdruck (ruhig, ernst, zorn, trauer, schreck, lacht, lächelt, müde, kalt, weint), Seite (links, rechts),
                             Extras (schatten, haube, brille, fokus, linien, regen, silh) und Hintergrund (siehe BG in 06-manga.js).
                             ~klang spielt beim Erscheinen einen Klang aus MX (04-audio.js), z. B. ~siren; der Hintergrund bestimmt die Geräuschkulisse (AMB in 09-ton.js).
-                            Flugzeuge: zero, val, betty, f4u, f4f, p38, b25, f6f, tbf, sb2c, zero52, tenzan, suisei, f6n, b29, raiden, f4ud, gekko mit Haltung (steigt, kurve, oben, front, nah) und formation, brennt, abend, nacht.
+                            Flugzeuge: zero, val, betty, f4u, f4f, p38, b25, f6f, tbf, sb2c, zero52, tenzan, suisei, f6n, b29, raiden, f4ud, gekko, shidenkai mit Haltung (steigt, kurve, oben, front, nah) und formation, brennt, abend, nacht.
                             Brief: [brief #farbe] (Farbe des gemalten Himmels), Text mit > wird dann als Handschrift gesetzt.
    > Text                   Erzählkasten          ! LAUT / !! LAUT    Lautmalerei (rot mit !!)
    name: Text               Sprechblase           name (funk|denkt|ruft): Text
@@ -1777,5 +1777,199 @@ ren: Weil heute Nacht genug Menschen gestorben sind.
 > Auf der Brücke wird es dunkel. Die Leute sind fort. Der Wind schiebt Asche über das Pflaster.
 > Er merkt es erst Tage später.
 @ende m12
+`,
+m13_vor:`
+= 1 dunkel
+[asche]
+> Seit dem Zehnten sind drei Tage vergangen. Er hat keinen davon gemerkt.
+= 2-1
+[leeretasche]
+> In der Nacht greift er in die Tasche, wie jede Nacht. Dort ist ein roter Faden. Sonst nichts.
+[ren augen schreck links]
+ren (denkt): Die Brücke. Es liegt auf der Brücke.
+[ren halb trauer links nacht]
+ren (denkt): Ich habe nicht einmal das behalten.
+= 1
+[büro]
+> Am Morgen legt er Ōtaka ein Gesuch auf den Tisch. Die Marine sammelt ihre erfahrenen Piloten für eine neue Gruppe im Westen. Er hat den Grund frei gelassen.
+= 2
+[otaka nah kalt]
+otaka: Sie bitten nicht um einen besseren Jäger, Takigawa. Sie bitten um einen Ort, an dem Sie niemand kennt.
+[ren nah kalt links büro]
+ren: Ist das ein Hinderungsgrund?
+= 1
+[otaka profil müde büro]
+> Ōtaka unterschreibt. Es dauert länger als sonst.
+= 2-1
+[flugheim]
+> Kōji bleibt in Atsugi. Ein Adjutant sortiert Post, füllt Listen aus und darf nicht fort.
+[koji nah trauer flugheim]
+koji: Schreibst du? Ich bin der, der hier die Post bekommt. Es wäre sehr peinlich, wenn nichts käme.
+[ren profil kalt links flugheim]
+ren: Pass auf dich auf.
+= 1 dunkel
+[schwarz]
+> Früher hätte er gelacht.
+= 1
+[matsuyama]
+> Matsuyama auf Shikoku, 14. März 1945. Hier ist Frühling. Unter der Burg blüht der Raps, und niemand hat die Stadt angerührt.
+= 1-2
+[shidenkai nah]
+> Die Shiden-Kai. Vier Kanonen, fast zweitausend PS, Panzerglas. Und Klappen, die in der Kurve von selbst ausfahren.
+[natsume nah ernst matsuyama]
+natsume: Oberfeldwebel Natsume. Seit China dabei. Ich habe elf Rottenführer überlebt. Nehmen Sie es nicht persönlich.
+[iwase nah lacht matsuyama]
+iwase: Iwase, aus Osaka! Das Funkgerät geht, Herr Oberleutnant. Es geht wirklich! Ich habe gestern den Wetterbericht gehört!
+= 2
+[kuri nah schreck matsuyama]
+kuri: Kuriyama. Alle sagen Kuri. Ich bin achtzehn. … Stimmt es, dass Sie in Rabaul waren?
+[ren nah kalt links matsuyama]
+ren: Es stimmt. Fliegen Sie dicht bei Natsume.
+= 1
+[schwarmtafel]
+> Der Kommandeur duldet keine Einzelkämpfer mehr. Vier Maschinen, zwei Rotten, ein Schwarm. Keiner greift allein an, keiner fliegt allein heim.
+= 2-1
+[iwase halb lächelt baracke]
+iwase: Jeder von uns schreibt am Sonntag einen Brief. Haben Sie jemanden, Herr Oberleutnant?
+[kuri halb lächelt baracke]
+kuri: Meine Mutter schreibt zurück, ich soll warme Socken tragen. Im Flugzeug.
+[ren augen müde links]
+ren (denkt): Sie sehen mich an wie Shō. Alle drei.
+? „Nein.“ -> nein {set niemand}
+? „Ich hatte.“ -> hatte {herz+1, set hatte}
+:nein
+= 2
+[ren nah kalt links baracke]
+ren: Nein.
+[natsume nah ernst baracke]
+natsume: Iwase. Hol Tee.
+-> morgen
+:hatte
+= 2
+[ren nah trauer links baracke]
+ren: Ich hatte. Bis zum Zehnten.
+[natsume nah müde baracke]
+natsume: … Dann fliegen wir an Ihrer Seite etwas dichter, Oberleutnant. Mehr weiß ich nicht.
+:morgen
+= 1 dunkel
+[dämmerung]
+> Montag, 19. März 1945. Vor Sonnenaufgang starten die Aufklärer. Um zehn vor sieben meldet einer von ihnen die Trägerflugzeuge, südlich von Shikoku, auf Nordkurs.
+> Man hört ihn noch einmal. Dann nicht mehr.
+= 2-1
+[matsuyama ~siren]
+> Vierundfünfzig Maschinen stehen bereit, mit laufenden Motoren.
+[kuri nah schreck haube cockpit]
+kuri (funk): Herr Oberleutnant? Ich bleibe an Ihrem Flügel. Egal wohin.
+[ren profil kalt haube links cockpit]
+ren (denkt): Sag das nicht. Nicht zu mir.
+= 1
+[shidenkai steigt formation]
+> Sie steigen gegen die Sonne. Unter ihnen tausend Inseln, dahinter Kure, der Hafen, in dem alles liegt, was von der Flotte noch übrig ist.
+@mission m13
+`,
+m13_nach:`
+{if m13=down} -> schirm
+{if m13_weg=weiter} -> weiter
+= 1
+[kure]
+> Kure brennt an vielen Stellen. Aber die Schiffe liegen noch, wo sie lagen.
+{if m13=win} > Getroffen sind fast alle, gesunken ist keines. Fahren kann auch keines. Es ist kein Öl da.
+{if m13=lose} > Zu viele sind getroffen. Gesunken ist keines, das Wasser ist zu flach. Man wird sie im Hafen stehen lassen, als Flakstellungen.
+= 2-1
+[matsuyama]
+> Matsuyama. Er hat umgedreht. Er weiß selbst nicht genau, wer da den Knüppel gezogen hat.
+[kuri nah lacht matsuyama]
+kuri: Sie haben auf uns gehört! Ich meine … Herr Oberleutnant. Danke, Herr Oberleutnant.
+[natsume nah müde matsuyama]
+natsume: Der Helldiver war ein Köder für einen, der ihn haben wollte. Da oben saßen noch zwei. Sie haben sie nicht gesehen, oder?
+= 1
+[ren nah kalt links matsuyama]
+ren (denkt): Doch. Ich habe sie gesehen.
+-> leer
+:weiter
+= 1 dunkel
+[meer]
+> Vor einer kleinen Insel in der Inlandsee treibt ein Ölfleck. Ein Fischer hat eine Fliegerhaube gefunden. Er bringt sie bis ans Tor.
+= 2-1
+[matsuyama]
+> Ren landet als Letzter. Er rollt zu dem Platz, an dem vier Maschinen stehen sollen.
+[ren augen schreck links]
+ren (denkt): Er hat gesagt: egal wohin.
+[iwase halb trauer matsuyama]
+{if m13_iwase} iwase: Er hat Sie noch gewarnt. Haben Sie es gehört? … Hinter uns, hat er gesagt.
+{if !m13_iwase} > Der Mechaniker wartet mit dem Bremsklotz in der Hand. Er weiß nicht, wohin damit.
+{if !m13_natsume} -> brief
+= 1
+[natsume nah zorn matsuyama]
+natsume: Der Befehl hieß: zurück. Wenn Sie sterben wollen, Takigawa, dann tun Sie es allein. Der Junge wollte nicht.
+:brief
+= 1
+[leererbrief]
+> Jemand muss an die Mutter schreiben. Auf Kuris Bett liegen zwei Paar warme Socken, noch zusammengerollt.
+? Er schreibt, wie es war. -> wahr {herz+1, set kuriwahr}
+? Er schreibt, es sei schnell gegangen. -> mild {pflicht+1, set kurimild}
+:wahr
+= 1
+[ren halb trauer links baracke]
+> „Ihr Sohn hat mich gewarnt. Ich habe nicht auf ihn gehört. Er war bis zuletzt an meinem Flügel.“
+-> leer
+:mild
+= 1
+[ren halb müde links baracke]
+> „Es ging schnell. Er hat nichts gemerkt.“ Ren hat den Satz schon oft gelesen. Er weiß jetzt, wer so etwas schreibt.
+-> leer
+:schirm
+= 1
+[kure]
+> Ein Kutter der Werft zieht ihn aus dem Hafenbecken von Kure, zwischen Schiffen, die nicht mehr fahren.
+= 2
+[ren nah kalt links meer]
+ren (denkt): Wieder nicht.
+[kuri nah weint matsuyama]
+kuri: Wir haben Ihren Schirm gesehen! Ich habe es gleich gesagt. Ich habe gesagt, er kommt wieder.
+:leer
+= 1
+{if m13_natsume&m13_iwase&m13_kuri} [vierstuhl voll]
+{if !m13_natsume} [vierstuhl]
+{if m13_natsume&!m13_iwase} [vierstuhl]
+{if m13_natsume&m13_iwase&!m13_kuri} [vierstuhl]
+{if m13_natsume&m13_iwase&m13_kuri} > Am Abend stehen vier Schalen auf dem Tisch. In der ganzen Gruppe fehlen dreizehn Mann. Dieser Tisch ist voll.
+{if m13_natsume&m13_iwase&!m13_kuri} > Am Abend stehen vier Schalen auf dem Tisch. Niemand nimmt die vierte weg.
+{if !m13_natsume&m13_iwase} > Am Abend stehen vier Schalen auf dem Tisch. Natsume hatte immer am Fenster gesessen. Niemand setzt sich dorthin.
+{if !m13_iwase&m13_natsume} > Am Abend stehen vier Schalen auf dem Tisch. Es ist sehr ruhig ohne Iwase. Das hätte ihn gekränkt.
+{if !m13_natsume&!m13_iwase} > Am Abend stehen vier Schalen auf dem Tisch. Natsume. Iwase. Der Koch hat noch keine neue Liste.
+= 2-1
+[tuer]
+> Hinter der Tür wird gelacht. Als Ren sie öffnet, reden sie leiser. Das tun sie jetzt immer.
+[ren nah kalt links baracke]
+ren (denkt): Sie haben Angst. Nicht vor den Amerikanern.
+[nacht]
+> Draußen wird seine Maschine neu munitioniert. Neunhundert Schuss.
+? Sich an den Tisch setzen. -> tisch {herz+1, set amtisch}
+? Zur Maschine gehen. -> maschine {pflicht+1, set zurmaschine}
+:tisch
+= 1
+[ren halb müde links baracke]
+> Er setzt sich. Niemand weiß, was man sagt. Jemand schiebt ihm eine Schale hin. Der Tee ist kalt, und er trinkt ihn aus.
+-> atsugi
+:maschine
+= 1 dunkel
+[shidenkai nah nacht]
+> Er schläft unter der Tragfläche. Dort muss niemand leiser sprechen.
+:atsugi
+= 1
+[flugheim]
+> Atsugi, Anfang April. Der Adjutant sortiert die Post.
+= 1-2
+[umschlag]
+> Ein Umschlag aus Nagano, gestempelt im März. An Herrn Oberleutnant Takigawa Ren. Die Schrift ist schief, als hätte jemand den Pinsel mit der falschen Hand gehalten.
+[koji augen schreck]
+> Er dreht ihn um und liest den Absender.
+[koji nah schreck baracke]
+> Er liest ihn noch einmal.
+= 1
+[umschlag jacke]
+> Kōji steckt den Brief in seine Jacke. Er sagt niemandem etwas.
+@ende m13
 `,
 };

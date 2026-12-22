@@ -35,7 +35,8 @@ In der App: Vollbild, hochkant, Bildschirm bleibt an, läuft offline. Die Zurüc
 - Mission 10 „Silberne Riesen“ (über dem Fuji, 27. Dezember 1944) eröffnet Akt III: B-29 in neuntausend Metern Höhe, vier einzeln treffbare Motoren, Höhenwind, Frost, und Rens Flugschüler in der Rammrotte
 - Mission 11 „Der Kinderzug“ (Kantō-Ebene, 16. Februar 1945): ein Evakuierungszug mit Dampflok und fünf Wagen unter Corsairs im Tiefflug, Warnpfiffe, Zedernwald als Deckung, eine Brücke unter Bomben
 - Mission 12 „Die Nacht, in der der Himmel brannte“ (Tokio, 10. März 1945): Nachtjagd mit der Gekkō unter dem Bomberstrom, schräg nach oben feuernde Kanonen, ein Feuer, das sich mit dem Nordwind Zelle für Zelle durch Shitamachi frisst und von keinem Abschuss kleiner wird
-- Historische Maschinen als 3D-Datenblätter: A6M2 und A6M5 Zero, B6N2 Tenzan, D4Y1 Suisei, D3A2, G4M1, F4F-4 Wildcat, F4U-1 Corsair, P-38G Lightning, B-25D Mitchell, F6F-3 Hellcat, TBF Avenger, SB2C Helldiver, Schulmaschinen A6M2-K und K5Y „Akatombo“, B-29 Superfortress, J2M3 Raiden, J1N1-Sa Gekkō, F4U-1D Corsair, F6F-5 Hellcat
+- Mission 13 „Klinge“ (Inlandsee und Kure, 19. März 1945) schließt Akt III ab: Shiden-Kai mit vier 20-mm-Kanonen und selbsttätigen Kampfklappen, ein Schwarm aus vier Maschinen, der geschlossen stark und zerrissen verwundbar ist, der Kriegshafen Kure mit festliegender Flotte, am Ende ein Befehl zur Umkehr, dem man folgen kann oder nicht
+- Historische Maschinen als 3D-Datenblätter: A6M2 und A6M5 Zero, B6N2 Tenzan, D4Y1 Suisei, D3A2, G4M1, F4F-4 Wildcat, F4U-1 Corsair, P-38G Lightning, B-25D Mitchell, F6F-3 Hellcat, TBF Avenger, SB2C Helldiver, Schulmaschinen A6M2-K und K5Y „Akatombo“, B-29 Superfortress, J2M3 Raiden, J1N1-Sa Gekkō, N1K2-J Shiden-Kai, SB2C-4 Helldiver, TBM-3 Avenger, F4U-1D Corsair, F6F-5 Hellcat
 - Bewaffnung der A6M2: 2 × 7,7 mm mit je 680 Schuss, 2 × 20 mm mit je 60 Schuss; keine Panzerung, keine selbstdichtenden Tanks
 - Zwischensequenzen als Manga-Seiten im Stil japanischer Farbholzschnitte (Indigo, Ocker, Krapprot) mit Entscheidungen; die Geschichte verzweigt nach Sieg, Niederlage und Abschuss wie bei Wing Commander
 - Nebenziele mit Folgen für die Geschichte, Funksprüche mit Porträt im Flug
@@ -82,6 +83,7 @@ Die Module in `src/` werden in Dateinamen-Reihenfolge verkettet und teilen sich 
 | `08-riesen.js` | Silberne Riesen (Mission 10): B-29 im Verband mit Türmen und vier Motoren, Höhenwind, Berg Fuji, Reif, Rammstoß |
 | `08-zug.js` | Der Kinderzug (Mission 11): Lok und Wagen auf dem Gleis, Rauch und Pfeife, Deckung im Wald, Brücke, brennende Wagen, Halt auf der Strecke |
 | `08-nacht.js` | Die Brandnacht (Mission 12): Feuerraster mit Wind und Funkenflug, Bomberstrom über dem Spieler, Brandbomben, schräge Kanonen, Scheinwerfer, Hitze, Rauch |
+| `08-schwarm.js` | Der Schwarm (Mission 13): drei Kameraden am Platz neben dem Spieler, gemeinsames Feuer, Rückendeckung, Folgen des Alleingangs, Kampfklappen, Befehl zur Umkehr |
 | `08-uebung.js` | Übungsflug (`drill: 1`): Schleppsack, Filmkamera, Übungskampf in Runden, Eisenbahn und Schulflugzeuge als Kulisse |
 | `08-wing.js` | Rottenflieger (Kōji, in 4b und 5b der junge Ersatzmann) mit eigener KI, folgt den Handzeichen: deckt Ren, schützt Bomber und Nachzügler, jagt freie Gegner, zieht Verfolger vor Rens Nase, eigene Munition |
 | `09-ai.js` | Gegner-KI: Rotten und Schwärme, Anflüge mit Ankündigung, Vorhalt, Thach Weave, Ausweichen, Rückkehr, Abzug; Flak mit Zeitzünder, Schiffe im Zickzack |
