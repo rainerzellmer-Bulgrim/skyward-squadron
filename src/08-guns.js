@@ -60,7 +60,7 @@ function objFinish(){for(const o of OBS)if(o.st==='aktiv'){if(o.kind==='protect'
 const MEV={
  dive(){const ships=en.filter(e=>e.d.ship&&!e.dead&&e.y>-60&&e.y<H-60);let k=0;for(const a of al)if(a.k=='val'&&flying(a)){a.st='dive';a.q=0;a.sx=a.x;a.sy=a.y;a.tg=ships.length?ships[k++%ships.length]:null;a.ex=a.x+rr(-60,60);a.ey=a.y-260}},
  home(){home=.01},
- end(){const G=LEVELS[lvl].goal||{};if(G.t=='protect'){const k=al.find(a=>a.who==G.who);endMission(!k||!k.lost,'Kōji abgeschossen')}else if(G.t=='ships'){const s=ownShips();endMission(s.left>=G.need[dif],'Zu viele Schiffe verloren')}else if(G.t=='escort'){const n=al.filter(a=>gAl(a,G)&&!a.lost).length;endMission(n>=G.need[dif],n>=G.need[dif]?0:'Zu viele Bomber verloren')}else endMission(1)},
+ end(){const G=LEVELS[lvl].goal||{};if(G.t=='zug'){if(!BZ.aus){objSet('n1','ok');endMission(1)}}else if(G.t=='protect'){const k=al.find(a=>a.who==G.who);endMission(!k||!k.lost,'Kōji abgeschossen')}else if(G.t=='ships'){const s=ownShips();endMission(s.left>=G.need[dif],'Zu viele Schiffe verloren')}else if(G.t=='escort'){const n=al.filter(a=>gAl(a,G)&&!a.lost).length;endMission(n>=G.need[dif],n>=G.need[dif]?0:'Zu viele Bomber verloren')}else endMission(1)},
  ambush(){warn=2.4},
  alt(o){for(const a of al)if((!o.k||a.k==o.k)&&!isWm(a))a.ga=o.gs}, // Höhenwechsel laut Drehbuch: gs < 1 tiefer (kleiner, Schatten näher), > 1 höher
  obj(o){objSet(o.id,o.s||'aktiv')},objend(o){const b=OBS.find(b=>b.id===o.id);if(b&&b.st==='aktiv')objSet(o.id,'fail')},

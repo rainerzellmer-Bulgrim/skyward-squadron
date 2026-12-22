@@ -677,6 +677,8 @@ SPECS.d4y1 = { fit: 1, // Yokosuka D4Y1 Suisei: Spannweite 11,5 m, Länge 10,2 m
   spinner: { y0: 4.4, y1: 5.1, r: 0.33 }, prop: { R: 1.6, n: 3 }, exh: { y0: 2.7, dy: 0.18, n: 6, z: 0.12 },
   pilot: { y: 0.95 }, crew2: { y: -1.1 }, rearGun: { y0: -1.45, y1: -2.45, z: 0.3 }, tail: [0, -5.05, 1.5],
   paint: { fs: [-4.2, -3.0, -2.0, 1.9, 2.7, 3.6], body: { c: '#27301f', gloss: 26, spec: 0.14 }, spin: { c: '#5a4c3c' }, wing: { gl: 26, sp: 0.09, c: '#27301f', under: '#7a7a66', emblem: { ...HINO44, u: 0.58, r: 0.6 }, idLE: IJN_LE } } };
+/* Mission 11 (Februar 1945): Einheitsanstrich Glossy Sea Blue der Navy seit 1944; F4U-1D des Marine Corps vom Träger, F6F-5 */
+for (const [n, o] of [['f4ud', 'f4u'], ['f6f5', 'f6f']]) { const P = SPECS[o + '@2'].paint; SPECS[n] = { ...SPECS[o + '@2'], paint: { ...P, body: { c: '#18222f', gloss: 46, spec: 0.24 }, wing: { ...P.wing, c: '#18222f', under: '#18222f', gl: 46, sp: 0.16 } } }; }
 SPECS.f6f17 = { ...SPECS['f6f@2'], paint: { ...SPECS['f6f@2'].paint, num: 1 } }; // die Hellcat mit der Nummer 17
 /* Mission 8 (Oktober 1944): Zero mit 250-kg-Bombe am Rumpf statt des Zusatztanks; Arais Maschine trägt weiter das weiße Band. FM-2: höheres Seitenleitwerk, vier statt sechs MG, dunkelblauer Anstrich */
 const BOMBE250 = { x: 0.01, y: 0.35, z: -0.92, r: [0.19, 0.85, 0.19] };
@@ -1093,6 +1095,9 @@ const TPAL = {
   // Kantō-Ebene im April: Winterweizen und Gerste, umgebrochene Reisfelder, geflutete Saatbeete, etwas Raps, Zedernwäldchen, Kirschbäume am Ufer
   kanto: { sh: [56, 84, 80], sh2: [28, 52, 56], water: [66, 78, 74], sand: [128, 120, 96], wet: [96, 90, 70], veg: [80, 90, 58], veg2: [46, 60, 42], rock: [104, 100, 92], tree: [32, 52, 34], tree2: [60, 76, 42], bl: [184, 152, 154], bl2: [204, 184, 180], hedge: [74, 80, 54], surf: [150, 158, 150],
     fields: [[90, 102, 62], [84, 96, 60], [110, 98, 74], [102, 90, 68], [94, 105, 66], [116, 105, 80], [102, 109, 103], [96, 86, 66], [88, 99, 64], [106, 95, 72], [98, 88, 68], [86, 98, 60], [124, 115, 72], [80, 92, 58]] },
+  // Kantō-Ebene im Februar: Stoppeln, umgebrochene Reisfelder, kahle Maulbeerfelder, junger Winterweizen in Reihen, dunkle Zedern, kahles Laubholz, Reif und alter Schnee (schnee)
+  winter: { sh: [70, 84, 86], sh2: [36, 50, 56], water: [58, 70, 74], sand: [132, 126, 112], wet: [112, 106, 94], veg: [104, 98, 78], veg2: [62, 64, 50], rock: [110, 106, 98], tree: [30, 44, 34], tree2: [84, 74, 60], hedge: [78, 72, 56], surf: [160, 166, 160], schnee: 0.5,
+    fields: [[118, 106, 80], [104, 92, 72], [96, 84, 68], [126, 114, 88], [88, 92, 66], [110, 98, 76], [100, 88, 70], [92, 80, 66], [82, 90, 62], [122, 112, 90], [106, 96, 78], [94, 86, 70]] },
   storm: { sh: [46, 100, 108], sh2: [20, 62, 76], lag: [70, 112, 114], coral: [78, 84, 76], sand: [140, 136, 120], wet: [108, 104, 92], veg: [64, 88, 58], veg2: [44, 64, 44], rock: [92, 96, 100], tree: [34, 56, 38], surf: [196, 206, 210] },
 };
 function coastX(L, d) { // Küstenlinie links (stückweise linear zwischen Stützpunkten)
@@ -1140,6 +1145,12 @@ function cherryAt(L, x, d) {
     if (dm > R.w * 1.55 && dm < R.w * 1.55 + 17) return true; }
   return false;
 }
+/* Bewaldung: forest gilt überall, haine: [x, d, halbe Breite, halbe Länge] sind feste Waldstücke mit unregelmäßigem Rand */
+function waldAt(L, x, d) {
+  let f = L.forest || 0;
+  for (const K of L.haine || []) { if (Math.abs(d - K[1]) > K[3] * 1.4) continue; const q = Math.hypot((x - K[0]) / K[2], ((d - K[1]) / K[3]) ** 3) + 0.7 * (vnoise(x * 0.012, d * 0.012, 124) - 0.5) + 0.25 * (vnoise(x * 0.05, d * 0.05, 125) - 0.5); f += 0.8 * (1 - sstep(0.8, 1.05, q)); }
+  return f;
+}
 /* Landlevel: sanfte Hügel als Grundebene, Flüsse (Polylinien [x, d] mit Breite w) und Seen schneiden sich ein */
 function landH(L, x, d) {
   let h = 0.24 + 0.2 * vnoise(x * 0.0035 + L.seed, d * 0.0035, 21) + 0.06 * vnoise(x * 0.018, d * 0.018, 22);
@@ -1176,6 +1187,8 @@ function terrain(L, d1, w, hgt, k) {
         const k2 = (1.08 - 0.34 * dep) * (0.95 + 0.06 * fl + 0.08 * fine);
         r = W0[0] * k2; g = W0[1] * k2; b = W0[2] * k2; a = 1;
         if (h > -0.14 && vnoise(x * 0.06 + 5, d * 0.06, 66) > 0.62) { const q = sstep(-0.14, -0.05, h); r = mix(r, P.wet[0], q); g = mix(g, P.wet[1], q); b = mix(b, P.wet[2], q); } // Sandbank
+        if (L.kies) { const kn = vnoise(x * 0.007 + 3, d * 0.024, 126) * 0.72 + vnoise(x * 0.03, d * 0.06, 127) * 0.28, q = sstep(0.47, 0.53, kn), l = 0.86 + 0.3 * vnoise(x * 0.7, d * 0.7, 128); // Winter: wenig Wasser, breite Kiesbänke
+          r = mix(r, 138 * l, q); g = mix(g, 134 * l, q); b = mix(b, 124 * l, q); }
         if (h > -0.04) { const q = sstep(-0.04, 0, h) * 0.55; r = mix(r, P.wet[0] * 0.8, q); g = mix(g, P.wet[1] * 0.8, q); b = mix(b, P.wet[2] * 0.8, q); } // schlammiger Uferrand
         const sh0 = 0.94 + 0.12 * vnoise(x * 0.012, d * 0.012, 67); r *= sh0; g *= sh0; b *= sh0; // matter Himmelsschimmer
       } else if (h > -0.45) { // Flachwasser über dem animierten Meer: Tiefenstufen, Grund, Korallen, Lagune, Riffkante, Brandung
@@ -1204,12 +1217,13 @@ function terrain(L, d1, w, hgt, k) {
       let c;
       if (L.type === 'land') { // Felder mit Furchen und Hecken, dazwischen Wald
         if (h < 0.03) c = P.wet; else if (h < 0.06) c = P.sand;
-        else if (vnoise(x * 0.006 + 3, d * 0.006, 23) + (L.forest || 0) > 0.62) c = P.veg2;
+        else if (vnoise(x * 0.006 + 3, d * 0.006, 23) + waldAt(L, x, d) > 0.62) c = P.veg2;
         else {
           const an = (vnoise(x * 0.0016, d * 0.0016, 24) - 0.5) * 0.9, ca = Math.cos(an), sn = Math.sin(an), u = x * ca + d * sn + 500, v = d * ca - x * sn + 500;
           const fz = L.fs || 1, FH = 44 * fz, fw = fz * (62 + 30 * hash3(Math.floor(v / FH), 7, 30)), fi = Math.floor(u / fw), fj = Math.floor(v / FH), id = hash3(fi, fj, 25), lu = u - fi * fw, lv = v - fj * FH, F = P.fields[Math.floor(id * P.fields.length) % P.fields.length];
           const fk = (0.92 + 0.08 * Math.sin((id > 0.5 ? lu : lv) * 1.7)) * (0.94 + 0.1 * vnoise(x * 0.04, d * 0.04, 29));
           c = [F[0] * fk, F[1] * fk, F[2] * fk]; if (Math.min(lu, fw - lu, lv, FH - lv) < 1) { const hq = id > 0.3 ? 0.55 : 0.85; c = [mix(c[0], P.hedge[0], hq), mix(c[1], P.hedge[1], hq), mix(c[2], P.hedge[2], hq)]; }
+          if (P.schnee) { const s0 = sstep(0.52, 0.64, vnoise(x * 0.011 + 9, d * 0.011, 121) * 0.5 + vnoise(x * 0.09, d * 0.09, 122) * 0.35 + vnoise(x * 0.35, d * 0.35, 129) * 0.15) * (0.5 + 0.5 * Math.max(0, 1 - lv / 12)) * P.schnee * (0.7 + 0.5 * vnoise(x * 0.5, d * 0.5, 123)); c = [mix(c[0], 186, s0), mix(c[1], 192, s0), mix(c[2], 196, s0)]; } // Schneereste, am dichtesten im Schatten der Raine
         }
       } else if (h < 0.035) { const q = sstep(0, 0.035, h); c = [mix(P.wet[0] * 0.86, P.wet[0], q), mix(P.wet[1] * 0.86, P.wet[1], q), mix(P.wet[2] * 0.88, P.wet[2], q)]; } // nasser Sand, zum Wasser hin dunkler
       else if (h < 0.1) { const sp = 1 + 0.08 * (hash3(Math.floor(x * 1.6), Math.floor(d * 1.6), 74) - 0.5); c = [P.sand[0] * sp, P.sand[1] * sp, P.sand[2] * sp];
@@ -1233,7 +1247,7 @@ function terrain(L, d1, w, hgt, k) {
         for (let v = -1; v <= 1; v++) for (let u = -1; u <= 1; u++) {
           const qi = ci + u, qj = cj + v, ck = qi * 7919 + qj; let T = TOK.get(ck);
           if (T === undefined) { // Baum dieser Zelle einmal je Streifen auswürfeln (Dichte, Lage, Größe, steht er an Land?)
-            const dn = L.type === 'land' ? 0.9 * sstep(0.6, 0.68, vnoise(qi * cs * 0.006 + 3, qj * cs * 0.006, 23) + (L.forest || 0)) + 0.025 : 0.62 * sstep(0.3, 0.6, vnoise(qi * cs * 0.012, qj * cs * 0.012, 12)) + 0.02;
+            const dn = L.type === 'land' ? 0.9 * sstep(0.6, 0.68, vnoise(qi * cs * 0.006 + 3, qj * cs * 0.006, 23) + waldAt(L, (qi + 0.5) * cs, (qj + 0.5) * cs)) + 0.025 : 0.62 * sstep(0.3, 0.6, vnoise(qi * cs * 0.012, qj * cs * 0.012, 12)) + 0.02;
             const ch = L.ch && cherryAt(L, (qi + 0.5) * cs, (qj + 0.5) * cs); T = 0; if (hash3(qi, qj, 11) <= (ch ? 0.85 : dn)) { const hs = hash3(qi, qj, 15), em = jg && hs > 0.93, tx = (qi + 0.2 + 0.6 * hash3(qi, qj, 13)) * cs, td = (qj + 0.2 + 0.6 * hash3(qi, qj, 14)) * cs;
               if (terrainH(L, tx, td) >= (jg ? 0.07 : ch ? 0.05 : 0.14) && !(L.volc && ashAt(L, tx, td) > 0.35) && !(L.islands && clearAt(L, tx, td) > 0.5)) T = { hs, em, tx, td, ch, rad: ch ? 4 + 2 * hs : (jg ? 3.8 + 3 * hs : 2.6 + 2 * hs) * (em ? 1.5 : 1) }; }
             TOK.set(ck, T); }

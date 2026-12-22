@@ -1,11 +1,11 @@
 /* ===== DREHBUCH: Manga-Szenen mit Entscheidungen =====
    Schreibweise (eine Anweisung pro Zeile):
    = LAYOUT [dunkel]        neue Seite. Layouts: 1, 2, 3, 2v, 1-2, 2-1, 4, s2, s3, w3, 1-3
-   [bild optionen]          neues Panel. Figur (ren, koji, otaka, hirano, akane, shimura, sho, fumi, mitsu, arai, hayase) mit Bild (nah, augen, halb, profil, rücken, cockpit),
+   [bild optionen]          neues Panel. Figur (ren, koji, otaka, hirano, akane, shimura, sho, fumi, mitsu, arai, hayase, morita) mit Bild (nah, augen, halb, profil, rücken, cockpit),
                             Ausdruck (ruhig, ernst, zorn, trauer, schreck, lacht, lächelt, müde, kalt, weint), Seite (links, rechts),
                             Extras (schatten, haube, brille, fokus, linien, regen, silh) und Hintergrund (siehe BG in 06-manga.js).
                             ~klang spielt beim Erscheinen einen Klang aus MX (04-audio.js), z. B. ~siren; der Hintergrund bestimmt die Geräuschkulisse (AMB in 09-ton.js).
-                            Flugzeuge: zero, val, betty, f4u, f4f, p38, b25, f6f, tbf, sb2c, zero52, tenzan, suisei, f6n, b29, raiden mit Haltung (steigt, kurve, oben, front, nah) und formation, brennt, abend, nacht.
+                            Flugzeuge: zero, val, betty, f4u, f4f, p38, b25, f6f, tbf, sb2c, zero52, tenzan, suisei, f6n, b29, raiden, f4ud mit Haltung (steigt, kurve, oben, front, nah) und formation, brennt, abend, nacht.
                             Brief: [brief #farbe] (Farbe des gemalten Himmels), Text mit > wird dann als Handschrift gesetzt.
    > Text                   Erzählkasten          ! LAUT / !! LAUT    Lautmalerei (rot mit !!)
    name: Text               Sprechblase           name (funk|denkt|ruft): Text
@@ -1379,5 +1379,206 @@ koji: Vielleicht wollen sie es so. Vielleicht muss man es irgendwem glauben dür
 [schwarz]
 > Im Februar kommen andere Motoren. Sie kommen nicht von oben. Sie kommen tief, vom Meer her, und es sind Hunderte.
 @ende m10
+`,
+m11_vor:`
+= 1
+[flugheim]
+> Atsugi, 16. Februar 1945, sechs Uhr. Es ist so kalt, dass das Öl in den Kannen steht. Der Fuji ist noch da, dann schließen sich die Wolken, und es schneit ein wenig.
+= 1 dunkel
+[schwarz ~siren]
+> Der Alarm kommt um sieben. Diesmal zählt niemand, wie hoch sie fliegen.
+= 2-1
+[koji halb schreck funkraum]
+koji: Keine Bomber. Kleine. Einmotorige! Über Tateyama, über Mobara, über Yokosuka …
+[otaka nah kalt]
+otaka: Einmotorige fliegen nicht von den Marianen hierher.
+[ren nah ernst links]
+ren: Träger. Ihre Träger stehen vor Tokio.
+= 1
+[f4ud front formation]
+!! ゴォォォ
+> Seit fast drei Jahren war kein Trägerflugzeug über Tokio. Jetzt fallen sie zu Hunderten aus den Wolken, auf Flugplätze, auf Werke, auf alles, was sich bewegt.
+= 2
+[morita halb ernst flugheim]
+> Obermaat Morita fliegt seit Januar links neben Ren. Er redet wenig. In seiner Mütze steckt ein Foto von zwei Mädchen.
+[morita nah ruhig]
+morita: Die Große ist acht. Sie ist mit der Schule auf dem Land. Die Kleine hat die Mütze bestickt. Das soll ein Kranich sein.
+= 1
+[bahnhof]
+> Ueno, zur selben Zeit. Zweihundertzehn Kinder aus Fukagawa fahren aufs Land. Jedes trägt eine wattierte Haube gegen Splitter und ein Schild mit Namen und Blutgruppe.
+> Man hat ihnen gesagt, es sei ein Ausflug. Die Kleinen glauben es.
+= 1-2
+[funkraum]
+> Kōji hält einen Zettel von der Eisenbahn in der Hand. Er liest ihn zweimal.
+[koji nah ernst]
+koji: Ein Zug nach Norden, ab Ueno sechs Uhr vierzig. Kinder. Er ist schon hinter Ōmiya, und dort oben fliegen Corsairs die Gleise ab.
+[otaka nah kalt]
+otaka: Wir decken Flugplätze. Züge stehen nicht auf der Liste.
+= 1
+[ren augen ernst]
+? „Dann verfliege ich mich. Nach Norden.“ -> irren {herz+1, set verflogen}
+? „Kōji. Schreib ihn auf die Liste.“ -> liste {koji+1, set zugliste}
+:irren
+= 2
+[otaka profil kalt]
+otaka: Bei diesem Wetter kann das vorkommen, Oberleutnant.
+[ren nah ernst links]
+> Es ist das erste Mal, dass Ōtaka wegsieht. Ren wird nie erfahren, ob mit Absicht.
+-> los
+:liste
+= 2
+[koji augen ernst]
+> Kōji nimmt den Bleistift. Unter die Flugplätze schreibt er eine Zeile, sauber wie alle anderen: Zug 311.
+[koji nah müde]
+koji: Ich habe in diesem Winter viele Namen auf Listen geschrieben. Das hier ist der erste, bei dem ich es gern tue.
+:los
+= 2v
+[morita halb ernst haube flugheim]
+morita: Herr Oberleutnant? Falls wir ihn finden: Ich gehe runter bis auf die Schornsteine, wenn es sein muss.
+[zero52 steigt]
+> Vier Zeros steigen in die Wolken. Eine davon hat einen bestickten Kranich an Bord.
+@mission m11
+`,
+m11_nach:`
+{if m11=down} -> feld
+{if m11=lose} -> graben
+= 1
+[kinderzug]
+> Hinter dem Fluss wird das Land hügelig. Die Lok pfeift noch einmal, lang, wie zum Gruß.
+{if m11_n1} > Zweihundertzehn sind eingestiegen. Am Nachmittag steigen zweihundertzehn aus.
+{if !m11_n1} > Ein Wagen ist ausgebrannt. Die Kinder daraus sitzen jetzt zu dritt auf einem Platz. Eine Lehrerin hat verbundene Hände.
+= 2
+[morita nah weint haube]
+morita: Verzeihung, Herr Oberleutnant. Die Brille ist beschlagen.
+[ren nah lächelt links haube]
+ren: Meine auch.
+-> urlaub
+:graben
+= 1 dunkel
+[graben]
+> Der Zug steht. Der Kessel zischt, bis er leer ist. Die Kinder liegen im Graben neben dem Gleis, die Hauben über den Ohren, wie sie es geübt haben.
+> Die Lehrerin zählt. Dann zählt sie noch einmal.
+= 2
+[morita nah trauer haube]
+morita: Wir waren da. Wir waren doch da.
+[ren augen müde links]
+ren (denkt): Zweihundertzehn stand auf dem Zettel. Niemand sagt mir die andere Zahl. Ich frage auch nicht.
+-> urlaub
+:feld
+= 1
+[kinderzug]
+> Ren hat die Zero in ein Stoppelfeld gesetzt. Er sitzt auf der Tragfläche und hört den Zug, bevor er ihn sieht.
+> Morita ist oben geblieben, allein, bis die Wolken wieder zu waren. Der Zug fährt langsam. Er fährt.
+= 2
+[ren nah müde links]
+> Aus dem zweiten Wagen hängt ein rotes Tuch. Ren hebt die Hand. Niemand sieht den Mann im Feld.
+[morita nah ernst flugheim]
+morita: Ich habe Sie fallen sehen und bin beim Zug geblieben. Ich bitte um Strafe, Herr Oberleutnant.
+> Ren schreibt in den Bericht: Auf Befehl.
+:urlaub
+= 1-2
+[flugheim]
+> Vier Tage später. Kōji legt Ren einen Schein auf den Tisch. Sechs Stunden Ausgang, gestempelt.
+[koji nah ruhig]
+koji: Sie ist nicht in der Schule. Frag im großen Theater nach ihr, hinten, am Bühneneingang. Mehr darf ich nicht sagen.
+[ren nah ernst links]
+{if kojifrage} ren: Woher weißt du, wo sie ist?
+{if !kojifrage} ren (denkt): Er weiß, wo sie ist. Ich frage nicht, woher.
+= 1
+[theater]
+> Die Sitze sind herausgerissen. Wo früher getanzt wurde, wächst eine Kugel aus Papier unter die Decke, zehn Meter hoch. Schülerinnen kriechen darauf herum wie auf einem Mond.
+= 2-1
+[haende]
+> Maulbeerpapier, fünf Lagen, geklebt mit Brei aus Konjakwurzel. Zwölf Stunden am Tag. Die Lauge frisst die Haut von den Fingern.
+[akane nah müde theater]
+akane: Sieh nicht auf meine Hände.
+[ren nah trauer links]
+> Er sieht nur noch auf ihre Hände.
+= 2
+[mitsu halb lächelt theater]
+mitsu: Das ist er! Der mit dem Himmel! Fräulein Seto, ich habe nur ein bisschen vom Kleister gegessen.
+[akane nah lächelt]
+akane: Mitsu ist neun, sie darf hier gar nicht arbeiten. Sie hält mir die Pinsel. Alle essen vom Kleister. Er macht satt, bis man aufsteht.
+= 1-2
+[bahnhof]
+{if m11!=lose} akane: Mitsu sollte am Freitag mit dem Zug fort. Sie saß schon drin. Dann ist sie wieder ausgestiegen und die ganze Strecke zu mir gelaufen.
+{if m11=lose} akane: Mitsu sollte am Freitag mit dem Zug fort. Sie ist wieder ausgestiegen. Der Zug … Man sagt uns nicht, was mit dem Zug ist.
+[mitsu nah ernst]
+mitsu: Mein Tuch ist mitgefahren. Das rote. Yoshiko winkt für mich, falls Sie vorbeifliegen.
+[ren augen weint links]
+{if m11!=lose} ren: Sie hat gewinkt.
+{if m11=lose} ren (denkt): Ich habe kein Tuch gesehen. Nur den Dampf.
+= 1
+[akane nah ernst theater]
+akane: Sie sagen uns nicht, wofür das ist. Etwas mit dem Wetter. Du kennst den Himmel, Ren. Wohin fliegt so etwas?
+? „Nach Amerika. Mit Bomben daran. Der Wind da oben hört nicht auf.“ -> wahr {herz+1, akane+1, set ballonwahr}
+? „Nach Osten. Weit hinaus. Mehr weiß ich nicht.“ -> halb {pflicht+1, set ballonhalb}
+:wahr
+= 2
+[akane augen schreck]
+akane: Dann kleben wir hier … Meine Mädchen kleben … Wer steht dort unten, wenn er ankommt?
+[ren nah müde links]
+ren: Ich weiß es nicht. Wer gerade da ist.
+-> ballon
+:halb
+= 2
+[akane augen ernst]
+akane: Du siehst weg, wenn du lügst. Schon als Junge.
+[ren nah müde links]
+ren: Dann frag mich nicht noch einmal. Bitte.
+:ballon
+= 1 dunkel
+[ballone]
+> Derselbe Wind, der Shō von den Bombern weggeschoben hat, trägt sie über den Ozean. Neuntausend werden es am Ende sein.
+> Im Mai liegt einer davon in einem Wald in Oregon. Eine Frau und fünf Kinder auf einem Ausflug werden ihn finden. Hier im Theater wird es niemand erfahren.
+= 2-1
+[pflaume]
+> Draußen am Kanal. Es bleiben ihnen vierzig Minuten. Am kahlen Ast sitzen Knospen, hart wie Reiskörner.
+{if verlobt} [akane halb ruhig]
+{if verlobt} akane: Du sollst mich noch einmal fragen, habe ich gesagt. Im Frieden.
+{if gewartet} [akane halb ruhig]
+{if gewartet} akane: Du wolltest mich etwas fragen. Nach dem Krieg, hast du gesagt.
+[ren nah ernst links]
+ren: Ich glaube nicht mehr, dass er rechtzeitig kommt.
+= 1
+[akane nah weint]
+akane: Dann frag jetzt.
+!! 茜
+= 2-1
+[ren nah lächelt links]
+ren: Heirate mich. Solange noch etwas steht.
+[akane nah lächelt]
+akane: Am zehnten März. Dann blühen die Pflaumen am Kanal.
+[akane halb lacht]
+akane: Es ist ein Samstag. Und die Großen aus der Sechsten kommen bis dahin vom Land zurück, zur Abschlussfeier. Sie werden schrecklich singen.
+= 1
+[kalender]
+> Ein roter Kreis um eine Zehn.
+? „Lasst die Kinder auf dem Land. Und geh zu ihnen.“ -> fort {herz+1, set gewarnt}
+? Nichts sagen. Sie sieht so glücklich aus. -> nichts {akane+1, set nichtgewarnt}
+:fort
+= 2
+[akane nah ernst]
+akane: Die Kleinsten sind noch hier, Ren. Wer soll bei ihnen bleiben, wenn die Sirenen gehen?
+[akane halb lächelt]
+akane: Nach dem Zehnten. Dann gehe ich, wohin du willst.
+-> koji
+:nichts
+= 2
+[ren augen trauer links]
+ren (denkt): Holz. Papier. Von hier bis zum Fluss ist alles Holz und Papier.
+[akane halb lacht]
+akane: Du schaust, als hättest du Zahnweh. So siehst du also aus, wenn du heiraten willst.
+:koji
+= 2
+[koji nah schreck flugheim]
+koji: Am zehnten. … Das ist schön. Das ist gut, Ren. Dann brauche ich ein sauberes Hemd.
+[ren nah lächelt links]
+ren: Ich habe mit Morita getauscht. Er bekommt den Zehnten für mich, ich die Nacht davor.
+= 1 dunkel
+[nacht]
+> Achtzehn Tage. In der ersten Märzwoche fahren Züge nach Süden, voll mit Kindern, die nach Hause dürfen.
+> Der Wind dreht auf Nord.
+@ende m11
 `,
 };

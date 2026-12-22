@@ -41,6 +41,13 @@ const EN={
   nose:{rng:200,dps:4,v:330},bomb:{rng:130,dm:55,acc:.6},tur:{rate:2.8,n:1,v:330,rng:200,acc:.35,arc:.3,sp:.16,min:70}}, // Bomben im Gleitflug, Kugelturm mit einem 12,7 mm
  sb2c:{n:'SB2C-1 Helldiver',s:'sb2c',r:32,hp:36,sc:1,ai:'strafer',rot:0,vy:190,tr:.7,gs:.78,bd:7,ram:0,dive:{gs:1.12,at:250},
   nose:{rng:220,dps:6,v:330},bomb:{rng:110,dm:60,acc:.65},tur:{rate:3,n:1,v:300,rng:180,acc:.3,arc:.4,sp:.18,min:70}}, // kommt hoch, kippt über dem Ziel ab; Heckschütze mit zwei 7,62 mm
+ /* Mission 11: F4U-1D der Marineinfanterie vom Träger Essex und F6F-5. f4us beschießt den Zug mit sechs 12,7 mm, f4ub wirft Bomben auf die Brücke (fall: über Land und Wasser ohne Abpraller) */
+ f4us:{n:'F4U-1D Corsair',s:'f4ud',r:25,hp:24,sc:1,ai:'strafer',rot:0,vy:205,tr:1.05,gs:.86,bd:8,ram:0,tgt:'zug',nose:{rng:235,dps:12,v:340}},
+ f4ub:{n:'F4U-1D Corsair',s:'f4ud',r:25,hp:24,sc:1,ai:'strafer',rot:0,vy:180,tr:1,gs:.9,bd:8,ram:0,tgt:'bruecke',fall:1,dive:{gs:1.1,at:260},nose:{rng:200,dps:0,v:340},bomb:{rng:120,dm:30,acc:.55}},
+ f4ud:{n:'F4U-1D Corsair',s:'f4ud',r:25,hp:27,sc:1,ai:'ftr',rot:0,vy:270,tr:.9,bd:8,ram:10,rate:1.25,burst:{n:3,v:315},rng:400,tgt:.3,
+  tac:'bz',rotte:2,app:['high','side','rear','high'],ret:1,acc:.68,nerve:1.1,ev:['dive','dive','roll']},
+ f6f5:{n:'F6F-5 Hellcat',s:'f6f5',r:25,hp:28,sc:1,ai:'ftr',rot:0,vy:255,tr:.97,bd:8,ram:10,rate:1.25,burst:{n:3,v:315},rng:380,tgt:.3,
+  tac:'weave',rotte:2,app:['high','front','side','rear'],ret:1,acc:.68,nerve:1,ev:['dive','roll','break']},
  f6f:{n:'F6F-3 Hellcat',s:'f6f',r:25,hp:28,sc:1,ai:'ftr',rot:0,vy:250,tr:.95,bd:8,ram:10,rate:1.3,burst:{n:3,v:310},rng:380,tgt:.35,
   tac:'weave',rotte:2,app:['high','front','side','rear'],ret:1,acc:.68,nerve:1,ev:['dive','roll','break']}, // schneller und robuster als die Zero; Navy-Rotten fliegen den Thach Weave
  f6h:{n:'F6F-3 Hellcat',s:'f6f',r:25,hp:52,flieht:.45,sc:1,ai:'ftr',rot:0,vy:275,tr:.95,bd:9,ram:10,rate:.8,burst:{n:4,v:330},rng:420,tgt:.85,
@@ -96,6 +103,7 @@ const AL={
   /* als Jäger der eigenen Ketten (jagd, 08-jagd.js): jagt selbstständig, greift auch die Bomber an, kann fallen; hp = Zelle, dm = Anteil am vollen Schaden, ret = Zelle, ab der mancher heimfliegt */
   jg:{v:265,vmax:335,tr:2.3,rng:260,can20:150,acc:.5,mg:1360,can:120,hp:7,dm:.3,ret:.5},
   wmNeu:{tr:2.2,leash:340,rng:280,can20:180,acc:.55}}, // der junge Ersatzmann (4b, 5b): weniger Vorhalt, schießt erst näher, dreht weiter
+ lok:{n:'Lokomotive',g:1,hp:1,r:12,tu:[],tgt:0},wagen:{n:'Personenwagen',g:1,hp:1,r:12,tu:[],tgt:0},bruecke:{n:'Brücke',g:1,hp:1,r:30,tu:[],draw:'none',tgt:0}, // Mission 11 (08-zug.js)
  zero52:{n:'A6M5',s:'zero52',hp:40,r:22,wm:{v:275,vmax:350,tr:2.5,leash:430,rng:330,can20:220,acc:.8,mg:1360,can:200},jg:{v:270,vmax:345,tr:2.2,rng:260,can20:160,acc:.4,mg:1360,can:200,hp:6,dm:.3,ret:.4}},
  raiden:{n:'J2M3 Raiden',s:'raiden',hp:40,r:21,jg:{v:285,vmax:370,tr:1.7,rng:280,can20:230,acc:.45,mg:0,can:400,hp:7,dm:.3,ret:.4}}, // Abfangjäger der 302. Marinefliegergruppe in Atsugi: vier 20 mm, steigt schnell, kurvt schlecht, ohne Turbolader in großer Höhe schwach
  zramm:{n:'A6M5 ohne Waffen',s:'zero52',hp:40,r:22}, // Rammrotte: Waffen und Panzerung ausgebaut, um die Höhe zu erreichen
@@ -338,6 +346,41 @@ const M10={id:'m10',after:'m10_nach',before:'m10_vor',name:'Silberne Riesen',dat
   evt(125.5,'jenach',{ja:['sho','Die da fliegen aber weiter, Herr Leutnant. Sie fliegen einfach weiter.'],nein:['sho','Verstanden. … Herr Oberleutnant? Ihre Handschuhe sind warm. Danke.']}),
   evt(129.5,'ramm'),say(130,'ren','Kusaka! Nein. Nein! Dreh ab!')],
  note:'Im Winter 1944 flogen B-29 von den Marianen in rund neuntausend Metern Höhe nach Tokio. Der Höhenwind trieb ihre Bomben weit am Ziel vorbei. Am 27. Dezember waren es 72 Maschinen. Das Heer stellte Rammeinheiten auf und baute ihren Jägern dafür Waffen aus. Einige Piloten überlebten mit dem Fallschirm, viele nicht. Shō und die Rammrotte in Atsugi sind erfunden.'};
+/* Mission 11: Kantō-Ebene im Februar 1945, entlang der Bahnlinie nach Nordwesten (nach dem Vorbild der Takasaki-Linie). Stoppelfelder, Maulbeerfelder, Dörfer hinter Windschutzhecken, ein Landbahnhof,
+   ein Bach, Zedernwald über dem Gleis (dort ist der Zug aus der Luft kaum zu sehen), am Ende das breite Kiesbett eines Flusses mit der Eisenbahnbrücke, gegenüber die ersten Hügel. zug = Gleis */
+const ZUG11=[...lauf([[250,-1500],[250,-700],[236,0],[200,900],[176,1700],[206,2500],[262,3300],[286,4100],[262,4900],[214,5700],[206,6400],[240,7050]],5),[240,7200],[240,7700],...lauf([[240,7800],[262,8500],[230,9300],[190,10200],[200,11200]],4)];
+const TER_M11={type:'land',pal:'winter',seed:87,forest:-.13,kies:1,haine:[[276,4900,120,560]],base:'rgb(100,92,74)',fs:.72,dirt:1,zug:ZUG11,
+ rivers:[{pts:lauf([[-30,3180],[140,3260],[300,3290],[520,3380]]),w:13},{pts:[[-60,7440],[240,7450],[540,7462]],w:104}],lakes:[],
+ structs:[{t:'road',x1:330,d1:-40,x2:318,d2:1000,w:6},{t:'road',x1:318,d1:1000,x2:300,d2:2300,w:6},{t:'road',x1:300,d1:2300,x2:372,d2:3300,w:6},{t:'road',x1:372,d1:3300,x2:392,d2:5000,w:6},{t:'road',x1:392,d1:5000,x2:340,d2:7000,w:6},{t:'road',x1:-10,d1:1180,x2:490,d2:1140,w:5},{t:'road',x1:-10,d1:2700,x2:490,d2:2660,w:5},{t:'road',x1:-10,d1:6100,x2:490,d2:6160,w:5},{t:'road',x1:140,d1:7800,x2:120,d2:9900,w:6},{t:'road',x1:-10,d1:8800,x2:490,d2:8840,w:5},
+  {t:'bridge',x:258,d:3278,w:15,h:52,a:0},{t:'bridge',x:366,d:3318,w:10,h:52,a:0},{t:'bridge',x:240,d:7450,w:24,h:352,a:0},
+  ...gleis(ZUG11),hz(188,2200,11,132,[126,122,112],-.09),hz(170,2212,17,40,KAWARA[0],-.09),hz(160,2160,12,18,KAWARA[1],-.09), // Landbahnhof mit Bahnsteig
+  ...dorf(380,420,16,31),...dorf(80,1350,16,32),...dorf(360,1560,12,33),...dorf(90,2250,18,34),...dorf(320,2420,10,35,46),...dorf(100,3560,14,36),...dorf(420,4050,12,37),...dorf(90,5800,16,38),...dorf(390,6350,16,39),...dorf(110,6800,10,40,50),...dorf(380,8150,14,41),...dorf(90,8500,12,42),...dorf(350,9200,16,43),...dorf(80,9800,12,44)],
+ own:[['aat',150,7225],['bruecke',240,7450],['aat',330,7680]],defs:[]};
+/* Kräfteverhältnis nach der Geschichte: Am 16. Februar 1945 griff die Trägerflotte (Task Force 58, elf große und fünf leichte Träger) zum ersten Mal seit dem Doolittle-Angriff den Raum Tokio an.
+   Von früh bis spät gingen Welle auf Welle Jäger über die Flugplätze und Werke der Kantō-Ebene, zusammen mehrere hundert Maschinen am Tag; dazu niedrige Wolken, Kälte, Schneeschauer. Heer und Marine
+   brachten rund hundert Jäger zugleich in die Luft, verteilt über die ganze Ebene. Wer eine Bahnlinie weit im Norden deckte, war mit zwei, drei Maschinen allein. Flak gab es an wenigen Brücken, leicht und ohne Feuerleitung.
+   Im Spiel: Ren, Morita und zuerst zwei, später noch einmal zwei Zeros gegen gut vierzig Corsairs und Hellcats in kleinen Wellen; zwei leichte Flakstellungen an der Brücke.
+   Ein Angriff auf einen Kinderzug an diesem Tag ist nicht belegt, das steht in der Notiz. */
+const M11={id:'m11',after:'m11_nach',before:'m11_vor',name:'Der Kinderzug',date:'16. Februar 1945',place:'Kantō-Ebene',act:2,layer:'Land: Bahnlinie und Brücke',pl:'a6m5',terrain:TER_M11,noSea:1,v:62,
+ obj:'Zweihundertzehn Kinder. Eine Lok, fünf Wagen, keine Deckung. Bring den Zug über den Fluss.',goal:{t:'zug'},art:['f4ud','f6f5'],jgk:'zero52',jg:{hp:6,acc:.4,ret:.35},
+ bahn:{wag:5,hp:[150,118,112],feuer:12,bhp:[110,84,84],wald:[[4400,5420]],bruecke:7530,bx:240,
+  sag:{leck:['ren','Dampf aus dem Kessel. Er fährt noch. Er fährt noch!'],feuer:['morita','Der Wagen brennt! Sie schlagen mit Mänteln auf die Flammen!'],halt:['ren','Er steht. Der Zug steht. Lauft. Lauft in den Graben!']}},
+ wsag:{cover:'Hinter Ihnen, Herr Oberleutnant! Ich nehme ihn.',escort:'Ich gehe an die, die unten sind.',shake:'Einer sitzt mir im Nacken!',low:'Meine Trommeln sind fast leer.',dry:'Leer. Ich fliege ihnen trotzdem vor die Nase.'},
+ allies:[{k:'zero52',wing:1,inv:1,who:'morita'},{k:'zero52',x:90,y:470,jagd:1},{k:'zero52',x:390,y:490,jagd:1}],
+ script:[say(3,'koji','Atsugi an Takigawa. Kleine Maschinen über Ōta, über Tachikawa, über allem. Ich kann sie nicht mehr zählen.'),...grp(9,'f6f5',2,140,200,.5),evt(12,'zugy',{y:330}),
+  say(15,'morita','Da unten fährt einer. Fünf Wagen. Als wäre heute ein Tag wie jeder andere.'),evt(21,'pfeif',{n:1}),say(21.5,'koji','Das ist er. Ab Ueno sechs Uhr vierzig. Zweihundertzehn Kinder.'),
+  ...grp(27,'f4us',2,150,180,.7),say(28,'morita','Corsairs, ganz tief, von vorn! Sie haben die Rauchfahne gesehen.'),...grp(33,'f6f5',2,90,300,.4),...grp(37,'f4us',2,110,250,.8),say(41,'ren','Die Lok pfeift, bevor sie kommen. Der Lokführer sieht sie früher als wir.'),
+  ...grp(43,'f4ud',2,120,240,.4),...grp(48,'f4us',3,90,150,.7),...grp(56,'f4us',2,170,140,.6),
+  say(63,'ren','Zedern über dem Gleis. Und er macht keinen Rauch mehr. Kluger Mann.'),...grp(66,'f6f5',2,80,320,.4),...grp(69,'f4us',2,130,220,.6),
+  say(71,'morita','Meine Große ist im August mit so einem gefahren. Sie hat nicht geweint. Sie hat gesagt, ich soll nicht weinen.'),...grp(74,'f6f5',2,140,200,.4,{from:'s',dmin:1}),
+  say(80,'ren','Er kommt wieder heraus. Jetzt sehen sie ihn alle.'),...grp(82,'f4us',3,100,140,.6),evt(86,'jagd',{n:2}),...grp(88,'f4ud',2,120,240,.4),...grp(92,'f4us',3,90,150,.7),
+  say(98,'koji','Vor euch liegt der Fluss. Dahinter beginnen die Hügel. Er muss nur hinüber.'),...grp(100,'f4us',2,140,200,.6),evt(104,'v',{v:36}),say(105,'ren','Er fährt Schritt. Auf der Brücke darf er nicht schneller.'),
+  evt(107,'brueckeda'),...grp(108,'f4ub',2,170,140,.8),say(110,'morita','Die da tragen Bomben! Sie wollen die Brücke!'),evt(112,'zugy',{y:170}),...grp(113,'f4ub',2,130,220,.8),...grp(114,'f6f5',2,90,300,.4,{from:'s'}),
+  ...grp(118,'f4ub',2,180,120,.8),...grp(120,'f4us',1,240,0,0),...grp(123,'f4ub',2,150,180,.7,{dmin:1}),
+  evt(129.6,'sturz'),evt(131,'v',{v:62}),say(131,'morita','Die Brücke! … Er ist drüben. Der letzte Wagen ist drüben!'),
+  evt(136,'gruss'),say(138,'ren','Sie machen die Fenster auf. Bei dieser Kälte.'),say(143.5,'ren','Im zweiten Wagen. Ein rotes Tuch. … Das kenne ich.'),evt(151,'end')],
+ objs:[{id:'n1',t:'Kein Wagen fängt Feuer',kind:'zug'}],
+ note:'Am 16. Februar 1945 griffen erstmals Flugzeuge der amerikanischen Trägerflotte den Raum Tokio an, darunter Corsairs der Marineinfanterie. Beide Seiten meldeten weit mehr Abschüsse, als sie erzielten. Der Angriff auf einen Kinderzug an diesem Tag ist erfunden. Züge wurden in den Monaten danach oft beschossen. Am 5. August starben in einem Zug am Yunohana-Tunnel bei Hachiōji mehr als fünfzig Menschen.'};
 /* ===== KAMPAGNE: 19 Missionen in vier Akten (siehe Story-Dokument). script fehlt = in Vorbereitung ===== */
 const ACTS=['Akt I · Weißer Reiher · 1943','Akt II · Akane · 1944','Akt III · Feuersturm · 1944/45','Akt IV · Kikusui · 1945'];
 const LEVELS=[
@@ -385,7 +428,7 @@ const LEVELS=[
   say(112,'koji','Sie lassen ab. Halt durch, Ren. Noch eine Stunde bis Buin.'),evt(118,'end')],
  objs:[{id:'n1',t:'Vier Corsairs vor dem Motortreffer',kind:'kills',ty:'f4u',n:4}],
  note:'Am 12. Juni 1943 fingen rund neunzig alliierte Jäger einen japanischen Jagdvorstoß nordwestlich und östlich der Russell-Inseln ab. 25 japanische Maschinen gingen verloren, die Alliierten verloren fünf amerikanische und eine neuseeländische. Schon am 7. Juni hatte ein ähnlicher Vorstoß über den Inseln schwere Verluste gebracht.'},
-M4(0),M4(1),M5(0),M5(1),M6(0),M6(1),M7,M8(0),M8(1),M9,M10,
-...[['Der Kinderzug','16. Februar 1945','Kantō-Ebene',2,'Land: Bahnlinie'],['Die Nacht, in der der Himmel brannte','9./10. März 1945','Tokio',2,'Nacht über der Stadt'],['Klinge','19. März 1945','Kure',2,'Küste'],
+M4(0),M4(1),M5(0),M5(1),M6(0),M6(1),M7,M8(0),M8(1),M9,M10,M11,
+...[['Die Nacht, in der der Himmel brannte','9./10. März 1945','Tokio',2,'Nacht über der Stadt'],['Klinge','19. März 1945','Kure',2,'Küste'],
  ['Das letzte Schiff','7. April 1945','Ostchinesisches Meer',3,'Meer'],['Kirschblütenzweige','April 1945','vor Okinawa',3,'Meer'],['Kentas Flug','Mai 1945','vor Okinawa',3,'Meer'],['Mustangs','Juli 1945','Kantō-Ebene',3,'Land: Bahnknoten'],
- ['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+11),name,date,place,act,layer,terrain:TER_M1}))];
+ ['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+12),name,date,place,act,layer,terrain:TER_M1}))];

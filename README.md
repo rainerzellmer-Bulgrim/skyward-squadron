@@ -27,13 +27,14 @@ In der App: Vollbild, hochkant, Bildschirm bleibt an, läuft offline. Die Zurüc
 
 ## Stand
 
-- Akt I vollständig spielbar: Missionen 1 bis 5 (April 1943 bis Februar 1944) mit den Varianten 4b und 5b; Akt II begonnen: Mission 6 „Kirschblüten“ (April 1944, mit Variante 6b) und Mission 7 „Über den Wolken“ (Philippinensee, 19. Juni 1944), Spielstände vom Ende von Akt I gehen dort weiter und Mission 8 „Göttlicher Wind“ (Golf von Leyte, 25. Oktober 1944, Varianten m8 mit und m8b ohne Arai); Akt III begonnen mit Mission 10; Missionen 11 bis 19 in Vorbereitung
+- Akt I vollständig spielbar: Missionen 1 bis 5 (April 1943 bis Februar 1944) mit den Varianten 4b und 5b; Akt II begonnen: Mission 6 „Kirschblüten“ (April 1944, mit Variante 6b) und Mission 7 „Über den Wolken“ (Philippinensee, 19. Juni 1944), Spielstände vom Ende von Akt I gehen dort weiter und Mission 8 „Göttlicher Wind“ (Golf von Leyte, 25. Oktober 1944, Varianten m8 mit und m8b ohne Arai); Akt III begonnen mit den Missionen 10 und 11; Missionen 12 bis 19 in Vorbereitung
 - Mission 6 ist ein Übungsflug ohne Gegner: Schießen auf den Schleppsack, danach Luftkampf mit der Filmkamera Typ 89 gegen vier Flugschüler und in Runden gegen Kōji
 - Mission 7 ist eine Schlacht über der Wolkendecke: Suisei und Tenzan gegen immer neue Hellcats, Kondensstreifen, am Ende ein Duell, das keiner gewinnt
 - Mission 8 kennt keinen Sieg: Begleitschutz für fünf Bomben-Zeros, einer kehrt um, am Ziel schweigen die eigenen Waffen, das Bild wird vor dem Einschlag schwarz
 - Mission 9 „Die Liste“ (vor Luzon, 15. Dezember 1944) schließt Akt II ab: Ren fliegt selbst mit der Bombe, träge und ohne Flügelmann; am Deck zieht der Spieler hoch, oder Rens Hände tun es
 - Mission 10 „Silberne Riesen“ (über dem Fuji, 27. Dezember 1944) eröffnet Akt III: B-29 in neuntausend Metern Höhe, vier einzeln treffbare Motoren, Höhenwind, Frost, und Rens Flugschüler in der Rammrotte
-- Historische Maschinen als 3D-Datenblätter: A6M2 und A6M5 Zero, B6N2 Tenzan, D4Y1 Suisei, D3A2, G4M1, F4F-4 Wildcat, F4U-1 Corsair, P-38G Lightning, B-25D Mitchell, F6F-3 Hellcat, TBF Avenger, SB2C Helldiver, Schulmaschinen A6M2-K und K5Y „Akatombo“, B-29 Superfortress, J2M3 Raiden
+- Mission 11 „Der Kinderzug“ (Kantō-Ebene, 16. Februar 1945): ein Evakuierungszug mit Dampflok und fünf Wagen unter Corsairs im Tiefflug, Warnpfiffe, Zedernwald als Deckung, eine Brücke unter Bomben
+- Historische Maschinen als 3D-Datenblätter: A6M2 und A6M5 Zero, B6N2 Tenzan, D4Y1 Suisei, D3A2, G4M1, F4F-4 Wildcat, F4U-1 Corsair, P-38G Lightning, B-25D Mitchell, F6F-3 Hellcat, TBF Avenger, SB2C Helldiver, Schulmaschinen A6M2-K und K5Y „Akatombo“, B-29 Superfortress, J2M3 Raiden, F4U-1D Corsair, F6F-5 Hellcat
 - Bewaffnung der A6M2: 2 × 7,7 mm mit je 680 Schuss, 2 × 20 mm mit je 60 Schuss; keine Panzerung, keine selbstdichtenden Tanks
 - Zwischensequenzen als Manga-Seiten im Stil japanischer Farbholzschnitte (Indigo, Ocker, Krapprot) mit Entscheidungen; die Geschichte verzweigt nach Sieg, Niederlage und Abschuss wie bei Wing Commander
 - Nebenziele mit Folgen für die Geschichte, Funksprüche mit Porträt im Flug
@@ -78,6 +79,7 @@ Die Module in `src/` werden in Dateinamen-Reihenfolge verkettet und teilen sich 
 | `08-sig.js` | Handzeichen an den Rottenflieger: Deck mich, Greif mein Ziel an, Schütz die Bomber oder Schiffe, Freie Jagd; kommen nur in Sichtweite an |
 | `08-last.js` | Die Last (Mission 9): Anflug mit schweigenden Waffen, Hochziehen, Bombenabwurf ins Meer, dunkles Ende |
 | `08-riesen.js` | Silberne Riesen (Mission 10): B-29 im Verband mit Türmen und vier Motoren, Höhenwind, Berg Fuji, Reif, Rammstoß |
+| `08-zug.js` | Der Kinderzug (Mission 11): Lok und Wagen auf dem Gleis, Rauch und Pfeife, Deckung im Wald, Brücke, brennende Wagen, Halt auf der Strecke |
 | `08-uebung.js` | Übungsflug (`drill: 1`): Schleppsack, Filmkamera, Übungskampf in Runden, Eisenbahn und Schulflugzeuge als Kulisse |
 | `08-wing.js` | Rottenflieger (Kōji, in 4b und 5b der junge Ersatzmann) mit eigener KI, folgt den Handzeichen: deckt Ren, schützt Bomber und Nachzügler, jagt freie Gegner, zieht Verfolger vor Rens Nase, eigene Munition |
 | `09-ai.js` | Gegner-KI: Rotten und Schwärme, Anflüge mit Ankündigung, Vorhalt, Thach Weave, Ausweichen, Rückkehr, Abzug; Flak mit Zeitzünder, Schiffe im Zickzack |

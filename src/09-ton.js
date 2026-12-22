@@ -50,6 +50,8 @@ function tonFlug(dt) {
     if (!e.pz && st === 'play') { const vx = (e.x - ox) / Math.max(dt, 1e-3), vv = (e.y - oy) / Math.max(dt, 1e-3) - vy, d = Math.hypot(e.x - P.x, e.y - P.y); // Überflug mit Doppler
       if (d < 120 && Math.hypot(vx, vv) > 140) { e.pz = 1; snd(e.ty === 'p38' ? 'passI' : e.ty === 'b25' ? 'passB' : 'passR', { x: e.x, px: cl1(e.x + vx * 1.3, -100, W + 100), pt: 1.3 }); } } }
   if (s > .05) lp('f:en', 'eng', { v: Math.min(.7, s * .4), r: 1.37, lp: 1500, x: sx / s }); else lpOff('f:en', 1);
+  /* Kinderzug: Auspuffschläge, im Wald und bei stehendem Zug nichts */
+  { const l = BZ && !BZ.aus && !BZ.deck && al.find(a => a.zug === 0); if (l && l.y < H + 160 && l.y > -120) lp('f:lok', 'lok', { v: .3 + .7 * sDist(l.x, l.y), x: l.x, r: cl1(V / 62, .62, 1.05) }); else lpOff('f:lok', .8); }
   /* Brände: nächstes brennendes Schiff oder Wrack */
   let fq = 0, fx0 = 240; for (const a of al) if (a.own && (a.st === 'sink' || a.st === 'burnt') && a.y > -80 && a.y < H + 80) { const q = sDist(a.x, a.y); if (q > fq) { fq = q; fx0 = a.x; } }
   if (fq > .05) lp('f:fire', 'feuer', { v: fq * 1.2, x: fx0 }); else lpOff('f:fire', 1);
@@ -77,7 +79,8 @@ const AMB = { meer: ['wellen'], strand: ['wellen', 'dschungel'], torpedo: ['well
   träger: ['wellen', 'wind'], trägerdeck: ['flugfeld', 'wind'], wolkenmeer: ['wind'], sinkend: ['wellen', 'feuer'], zdeck: ['wellen'], funkraum: ['raum'], sechs: ['wellen'], netz: ['wellen'], siebzehn: ['wind'],
   mabalacat: ['flugfeld'], admiral: ['raum', 'uhr'], meldung: ['nacht'], fangen: ['grille'], ball: ['grille'], bombe: ['flugfeld'], motorlauf: ['flugfeld'], deckleute: ['wellen', 'wind'],
   brett: ['raum'], spind: ['raum', 'nacht'], tuer: ['nacht'], schalen: ['nacht'], kiste: ['raum', 'uhr'],
-  fuji: ['flugfeld', 'wind'], riesen: ['wind'], mundharmonika: ['nacht'], nagano: ['wind'], schirm: ['wind'] };
+  fuji: ['flugfeld', 'wind'], riesen: ['wind'], mundharmonika: ['nacht'], nagano: ['wind'], schirm: ['wind'],
+  bahnhof: ['lok'], kinderzug: ['lok', 'wind'], graben: ['wind'], theater: ['raum'], haende: ['raum'], ballone: ['wind', 'wellen'], pflaume: ['wellen'], kalender: ['raum', 'uhr'] };
 function tonAmb(list) { for (const id in LP) if (id.startsWith('m:') && !list.includes(id.slice(2))) lpOff(id, 1.5); for (const k of list) lp('m:' + k, k, { v: k === 'grollen' ? .5 : k === 'feuer' && list.length > 1 ? .6 : 1, fade: 1.2 }); TR.amb = list; }
 function tonPanel(toks) {
   if (!ac) return; let a = null; for (const t of toks) if (AMB[t]) { a = AMB[t].slice(); break; }

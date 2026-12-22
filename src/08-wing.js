@@ -10,7 +10,7 @@
 function wmInit(a){a.w={...a.d.wm,...(a.who!=='koji'&&a.d.wmNeu||{})};const w=a.w;a.cmd='frei';a.ctg=null;a.rock=0;a.hd=-Math.PI/2;a.sp=w.v;a.wst='form';a.wmg=w.mg;a.wca=w.can;a.wfc=0;a.wcc=0;a.wtc=0;a.wtk=null;a.rcd=5;a.wsay={};a.kills=0;a.wlow=0}
 const isWm=a=>a&&a.wing&&a.d.wm;
 /* Funkspruch des Rottenfliegers: nur wenn gerade niemand funkt, mit Pause und ohne Wiederholung */
-function wSay(a,key,s){if(a.who!=='koji'||RAD||a.rcd>0||(a.wsay[key]||0)>lt)return;radio('koji',s);a.rcd=8;a.wsay[key]=lt+35}
+function wSay(a,key,s){if(a.who!=='koji')s=(LEVELS[lvl].wsag||{})[key];if(!s||RAD||BZ&&BZ.aus||a.rcd>0||(a.wsay[key]||0)>lt)return;radio(a.who,s);a.rcd=8;a.wsay[key]=lt+35}
 /* Kōji schützt sich selbst, wenn er fallen kann und Ren angeschlagen ist (Mission 3 nach dem Motortreffer) */
 const wGuard=a=>!!P.slow||(!a.inv&&LEVELS[lvl].goal&&LEVELS[lvl].goal.who===a.who);
 /* Lage beurteilen: welcher Gegner ist der dringendste? */

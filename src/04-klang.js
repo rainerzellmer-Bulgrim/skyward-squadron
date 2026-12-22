@@ -135,6 +135,9 @@ function klangModule(G) {
     return [norm(L, .5), norm(R, .5)];
   }
 
+  /* Dampfpfeife: fünf Glocken, die Tonhöhe steigt mit dem Dampfdruck an und sackt am Ende ab; Rauschen des Dampfs darunter */
+  function pfeife(r, halt, aus) { const a = buf(halt + aus), F = [370, 466, 554, 622, 740], ph = F.map(() => 0), W = wn(r), b = bq('bp', 1900, .6); for (let i = 0; i < a.length; i++) { const t = i / SR, e = Math.min(1, t / .06) * (t > halt ? Math.exp(-(t - halt) / (aus * .22)) : 1), k = 1 - .05 * Math.exp(-t / .05) - (t > halt ? .035 * (1 - Math.exp(-(t - halt) / .15)) : 0); let s = 0; F.forEach((f, j) => { ph[j] += TAU * f * k * (1 + .0016 * Math.sin(TAU * (4.3 + j * .37) * t + j)) / SR; s += Math.sin(ph[j]) + .3 * Math.sin(2 * ph[j]) + .12 * Math.sin(3 * ph[j]); }); a[i] = (s * .16 + b.p(W()) * .35) * e; } return norm(a, .85); }
+
   /* ---------- Rezepte ---------- */
   const REC = {
     /* Sakae 12 der A6M2: 14 Zylinder, 2500 U/min, Untersetzung 0,6875, Dreiblatt: 292 Zündungen und 86 Blattdurchgänge pro Sekunde */
@@ -209,6 +212,12 @@ function klangModule(G) {
     regen: { sr: 22050, loop: 1, f: r => { const L = 4, a = buf(L + .5), P = pn(r), h = bq('hp', 1200), d = bq('bp', 3000, 1.5); for (let i = 0; i < a.length; i++) { const t = i / SR; a[i] = h.p(P()) * .35; if (r() < 300 / SR) burst(a, t, .001 + .002 * r(), .15 + .25 * r(), r, d); } for (let k = 0; k < 40; k++) chirp(a, r() * L, 900 + 900 * r(), .02, .08, 0, r, .5); return norm(loop(a, .5), .6); } },
     feuer: { sr: 22050, loop: 1, f: r => { const L = 4, a = buf(L + .5), B = brn(r), l = bq('lp', 300), c = bq('bp', 2500, 1); for (let i = 0; i < a.length; i++) { const t = i / SR; a[i] = l.p(B()) * (.6 + .3 * Math.sin(TAU * 2 * t / L + 1) + .1 * Math.sin(TAU * 5 * t / L)); if (r() < 40 / SR) burst(a, t, .001 + .005 * r(), .3 + .7 * r(), r, c); } return norm(loop(a, .5), .7); } },
     grollen: { sr: 16000, loop: 1, f: r => { const L = 8, a = buf(L + 1), B = brn(r), l = bq('lp', 70), m = bq('bp', 130, .8); for (let i = 0; i < a.length; i++) { const t = i / SR, s = .5 + .3 * Math.sin(TAU * t / L + 2) + .2 * Math.sin(TAU * 3 * t / L); const b = B(); a[i] = (l.p(b) * 1.4 + m.p(b) * .5) * s; } return norm(loop(a, 1), .8); } },
+    /* Dampflok: vier Auspuffschläge je Radumdrehung, der erste betont, Schienenstöße dazwischen; Pfeife mit fünf Stimmen wie bei den japanischen Schnellzugloks; Dampf aus dem Kessel */
+    lok: { sr: 22050, loop: 1, f: r => { const L = 2.4, a = buf(L + .3), W = wn(r), b = bq('bp', 420, .8), h = bq('bp', 1500, .6), n = 12; for (let k = 0; k <= n; k++) { const t0 = k * L / n, g = (k % 4 ? .72 : 1) * (.9 + .2 * r()), i0 = N(t0); for (let i = 0; i < N(.17) && i0 + i < a.length; i++) { const t = i / SR, e = ar(t, .012, .045) * g, w = W(); a[i0 + i] += (b.p(w) * 2 + h.p(w) * .5) * e; } stoss(a, 85, 52, .03, .05, .6 * g, t0); }
+      for (const t of [.35, .47, 1.55, 1.67]) { modal(a, t, [[310, .25, .03], [1250, .12, .015]], 1, r); burst(a, t, .004, .25, r, bq('bp', 900, 1)); } return norm(loop(a, .3), .75); } },
+    pfiff: { sr: 22050, n: 2, f: r => pfeife(r, .34, .5) },
+    pfiffl: { sr: 22050, f: r => pfeife(r, 2.6, 1.2) },
+    dampf: { sr: 22050, f: r => { const a = buf(2.6), W = wn(r), h = bq('hp', 1800), b = bq('bp', 3800, .7); for (let i = 0; i < a.length; i++) { const t = i / SR, w = W(); a[i] = (h.p(w) * .5 + b.p(w)) * Math.min(1, t / .04) * Math.exp(-t / 1.1) * (.85 + .15 * Math.sin(TAU * 11 * t)); } return norm(a, .8); } },
     /* Musik: Taiko groß und klein, Koto (Saite), Shakuhachi (Bambusflöte), Bordun */
     taiko: { sr: 22050, n: 3, f: (r, v) => norm(taiko(r, 1, [60, 54, 68][v], 2.2), [.95, .8, .65][v]) },
     shime: { sr: 22050, n: 2, f: r => { const a = buf(.5); modal(a, 0, [[420, 1, .07], [690, .5, .045], [1180, .3, .025]], 1, r); burst(a, 0, .004, .6, r, bq('bp', 2200, 1)); return norm(a, .75); } },
