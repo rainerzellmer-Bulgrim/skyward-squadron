@@ -33,8 +33,8 @@ Object.assign(MEV,{
  abwurf(){for(const e of en)if(e.G&&!e.dead&&e.nd<0)for(let i=0;i<12;i++)RI.bo.push({e,q:-i*.13-R()*.05,x:0,y:0,l:0})},
  ramm(){const a=al.find(a=>a.who==='sho'&&flying(a)),e=en.find(e=>e.ziel&&!e.dead);if(!a||!e)return;a.st='ramm';a.q=0;a.sx=a.x;a.sy=a.y;a.zi=e},
 });
-function riGun(e,dt){const d=e.d;if(e.bu){const b=e.bu;if((b.t-=dt)<=0){b.t=.085;const[x,y]=riOrt(e,b.s,b.f);muzzle(x,y,3);eShot(x,y,b.a+rr(-.035,.035),d.tv);if(--b.n<=0)e.bu=null}return}
- if(P.dead>0||RI.ph||e.y<-XT-60||e.y>H+30||(e.fc-=dt)>0||RI.fg>lt)return;
+function riGun(e,dt){const d=e.d;if(RI.ph){e.bu=null;return}if(e.bu){const b=e.bu;if((b.t-=dt)<=0){b.t=.085;const[x,y]=riOrt(e,b.s,b.f);muzzle(x,y,3);eShot(x,y,b.a+rr(-.035,.035),d.tv);if(--b.n<=0)e.bu=null}return}
+ if(P.dead>0||e.y<-XT-60||e.y>H+30||(e.fc-=dt)>0||RI.fg>lt)return;
  let T=P;const jg=al.filter(a=>a.jagd&&flying(a)&&Math.hypot(a.x-e.x,a.y-e.y)<300);if(jg.length&&R()<.4)T=jg[R()*jg.length|0];
  const[s,f]=riLok(e,T.x,T.y),q=Math.hypot(s,f)*e.gs,w=Math.atan2(Math.abs(s),-f),Z=w<.62?d.tur.heck:w<2.1?d.tur.seite:d.tur.bug;
  if(q>470||q<105){e.fc=.3;return}
