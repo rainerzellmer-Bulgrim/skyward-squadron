@@ -21,6 +21,8 @@ const PL=[
   mg:{g:'t97',ammo:1360,x:[-3,3],y:-30,conv:9e9},can:{g:'t99b',ammo:200,x:[-16,16],y:-14,conv:340}},
  {id:'a6m5h',n:'A6M5 in 9.000 m Höhe',s:'a6m5',hp:60,sp:240,folg:6.5, // Mission 10: in der dünnen Luft träge, kaum Reserven
   mg:{g:'t97',ammo:1360,x:[-3,3],y:-30,conv:9e9},can:{g:'t99b',ammo:200,x:[-16,16],y:-14,conv:340}},
+ {id:'gekko',n:'J1N1-Sa Gekkō Modell 11',s:'j1n1sa',hp:78,sp:255,folg:7.5,schraeg:1, // Mission 12: Nachtjäger der 302. Gruppe, zwei Motoren, zwei Mann, schwerfälliger als die Zero
+  mg:{g:'t97',ammo:0,x:[],y:0,conv:9e9},can:{g:'t99',ammo:300,x:[-3,0,3],y:6,conv:9e9}}, // 3 × 20 mm Typ 99-1 hinter der Kanzel, 30° nach oben, je 100 Schuss
 ];
 /* Schwierigkeit: hp = Gegnerzelle, fr = Feuerpause, bv = Geschosstempo, dm = Schaden am Spieler, ad = Schaden an den Verbündeten,
    acc = Faktor auf die Treffsicherheit (Vorhalt), tel = Ankündigung vor einem Angriff in Sekunden, ret = zusätzliche Anflüge je Jäger */
@@ -72,6 +74,7 @@ const EN={
  /* B-29 (08-riesen.js): ai 'riese'. hp = ganze Maschine, mot = Zelle je Motor, motz = Zusatzschaden, wenn ein Motor ausfällt, mg77 = Wirkung der 7,7 mm.
     tur = Feuerstöße der ferngesteuerten Türme (zusammen zehn bis zwölf 12,7 mm, dazu der Heckstand): rate Pause, n Schuss, f Lage am Rumpf (px von der Mitte nach vorn), tv Geschosstempo */
  b29:{n:'B-29 Superfortress',s:'b29',r:70,hp:340,mot:64,motz:26,mg77:.3,sc:1,ai:'riese',rot:0,gs:.8,bd:5,ram:0,acc:.7,tv:330,sink:.09,tur:{heck:{rate:2,n:5,f:-90},seite:{rate:2.9,n:4,f:57},bug:{rate:3.2,n:3,f:60}}},
+ b29n:{n:'B-29 Superfortress',s:'b29n',r:70,hp:640,mot:125,motz:70,sc:1,ai:'strom',rot:0,gs:.92,bd:5,ram:0,acc:.6,tv:320,sink:.11,tur:{heck:{rate:2.4,n:4,f:-90}}}, // Mission 12: niedrig, einzeln, nur noch die Heckwaffe an Bord (08-nacht.js)
  sack:{n:'Schleppsack',s:null,r:17,hp:1,sc:1,ai:'sack',rot:0,ram:0,bd:0},
  /* Schiffe und Flak: feuern Granaten (k 1) auf das nächste Flugzeug, Spieler oder Verbündete. fz = Zeitzünder: die Granate zerplatzt am vorausberechneten Punkt
     zur dunklen Sprengwolke (r = Wirkradius, sc = Streuung des Sperrfeuers), acc = Vorhalt; zz = Zickzack der Schiffe (v = Quertempo px/s, p = Periode s) */
@@ -381,6 +384,40 @@ const M11={id:'m11',after:'m11_nach',before:'m11_vor',name:'Der Kinderzug',date:
   evt(136,'gruss'),say(138,'ren','Sie machen die Fenster auf. Bei dieser Kälte.'),say(143.5,'ren','Im zweiten Wagen. Ein rotes Tuch. … Das kenne ich.'),evt(151,'end')],
  objs:[{id:'n1',t:'Kein Wagen fängt Feuer',kind:'zug'}],
  note:'Am 16. Februar 1945 griffen erstmals Flugzeuge der amerikanischen Trägerflotte den Raum Tokio an, darunter Corsairs der Marineinfanterie. Beide Seiten meldeten weit mehr Abschüsse, als sie erzielten. Der Angriff auf einen Kinderzug an diesem Tag ist erfunden. Züge wurden in den Monaten danach oft beschossen. Am 5. August starben in einem Zug am Yunohana-Tunnel bei Hachiōji mehr als fünfzig Menschen.'};
+/* Mission 12: Shitamachi bei Nacht, Flug nach Norden. Karte frei nach der Lage der echten Orte: Hafen, Fukagawa mit seinen Kanälen und den Holzteichen von Kiba, die Werft, die Schule,
+   der Onagi-Kanal, Honjo mit der Kuppel der Sumōhalle, links der Sumida mit seinen Brücken bis Kototoi. Ab Kartenweg 5200 kommt derselbe Stadtteil noch einmal (wied): Ren kehrt um und fliegt ihn ein zweites Mal an */
+const SUMIDA=lauf([[34,250],[8,900],[26,1500],[64,2300],[112,3000],[116,3700],[186,4400],[250,5200],[232,6000],[262,7300]]);
+const TER_M12={type:'land',stadt:1,seed:12,base:'rgb(34,36,42)',bucht:300,wied:[5200,5000],rivers:[],structs:[],defs:[],
+ wasser:[...SUMIDA.slice(1).map((p,i)=>[...SUMIDA[i],...p,86]),[20,560,500,600,26],[40,1130,500,1112,22],[30,1690,500,1716,24],[330,560,330,1700,20],[180,1120,186,1700,14],[70,2360,500,2330,30],[402,1700,398,2350,18],[110,3060,500,3040,22],[330,3050,336,4300,16],[200,4460,500,4500,24]],
+ teich:[[418,740,92,150],[424,930,84,170]],
+ frei:[[250,860,40,60,1],[262,1512,64,46],[240,2050,480,34],[420,2760,90,110,1],[60,3420,60,140,1],[330,4640,300,40],[330,5300,56,520,1],[150,5300,40,520,1],[430,4000,70,90,1]],
+ bruecken:[[-20,640,100,618,11],[-30,1240,90,1220,12],[-10,2080,130,2050,13],[20,2620,170,2580,16],[50,3300,190,3290,13],[60,3980,240,3950,13],[140,4720,300,4690,17],[170,5480,320,5480,18],[250,545,250,620,8],[120,1100,120,1150,7],[260,1100,260,1140,8],[250,1676,250,1730,8],[120,1668,120,1720,7],[310,900,350,900,7],[310,1400,350,1404,7],[166,1400,202,1400,6],[250,2310,250,2380,10],[160,2320,160,2386,8],[440,2310,440,2360,8],[250,3020,250,3080,8],[420,3015,420,3070,8],[318,3600,354,3600,7],[320,4100,356,4100,7],[330,4440,330,4520,9],[440,4460,440,4520,8]],
+ bauten:[{t:'werft',x:104,d:1168,w:26,h:40},{t:'schule',x:232,d:1512,w:84,h:62},{t:'schule',x:420,d:3420,w:74,h:58},{t:'kuppel',x:206,d:2700,r:30},{t:'tempel',x:72,d:4560,w:60,h:42,a:.05},{t:'halle',x:420,d:480,w:80,h:36},{t:'halle',x:300,d:470,w:60,h:30}]};
+/* Kräfteverhältnis nach der Geschichte (Wikipedia „Bombing of Tokyo“, Stadtarchiv des Bezirks Chūō, National WWII Museum): In der Nacht vom 9. auf den 10. März 1945 starteten 334 B-29, 279 warfen
+   über Tokio 1.665 Tonnen Brandbomben ab, von kurz nach Mitternacht bis gegen Viertel vor vier. Sie kamen nicht im Verband, sondern einzeln hintereinander, 1.500 bis 2.700 m hoch statt neuntausend,
+   ohne Bordwaffen bis auf die im Heck. Nur rund vierzig Nachtjäger kamen zum Einsatz; 14 B-29 gingen aus allen Gründen verloren,
+   wie viele davon auf Nachtjäger gehen, ist nicht gesichert. Im Spiel: Ren allein unter einem Strom, der nicht abreißt, Flak und Scheinwerfer, die mit der Stadt verstummen. Rund achtzehn Bomber kommen ihm nahe.
+   Ein Einsatz der Gekkō in genau dieser Nacht und Rens Abschuss sind erfunden. Kartenbild frei nach der Lage der Orte. Die Werft und die Schule sind erfunden. */
+const M12={id:'m12',after:'m12_nach',before:'m12_vor',name:'Die Nacht, in der der Himmel brannte',date:'10. März 1945',place:'Tokio, Shitamachi',act:2,layer:'Nacht über der Stadt',pl:'gekko',terrain:TER_M12,noSea:1,v:58,still:1,
+ titel:'DIE STADT BRENNT WEITER',wort:'Zurückgekehrt',art:['b29n'],obj:'Nachtjagd. Die Kanonen zeigen schräg nach oben: Flieg unter die Bomber und bring den Zielkreis unter ihre Motoren.',goal:{t:'feuer'},
+ feuer:{len:12600,need:[1,1,1],brand:[[0,0],[40,0],[52,.1],[72,.34],[90,.52],[120,.72],[165,.86]],flak:[[35,0],[38,1],[70,.85],[88,.45],[100,0]],zahl:[[26,0],[30,2],[40,6],[70,64],[110,158],[145,236],[166,279]],
+  licht:[[60,1960],[410,2050],[250,2900],[120,3480],[440,3900],[262,4300],[70,6100],[420,6400],[250,7060],[60,7900],[440,8300]],wende:{t:71,D:5640},
+  sag:{licht:['koji','Wir stehen im Licht! Das sind unsere eigenen! Raus da, Ren!'],hitze:['koji','Das war kein Treffer. Das ist die Luft. Die Hitze wirft uns hoch wie ein Blatt.'],motor:['ren','Der Motor brennt. Jetzt der daneben.'],leer:['ren','Die Trommeln sind leer. … Ich bleibe. Ich kann jetzt nicht wegfliegen.'],
+   ab:[['koji','Er fällt. … Ren. Er fällt in die Häuser.'],['koji','Noch einer. Hinter ihm kommt schon der nächste.'],['ren','Es ändert nichts. Es ändert überhaupt nichts.']]}},
+ script:[say(3,'koji','Atsugi hat zwei Echos über Bōsō gemeldet. Sie sind wieder aufs Meer hinaus. Kein Alarm.'),say(9,'ren','Kein Licht, nirgends. Nur der Fluss. Ich könnte ihn im Schlaf fliegen.'),
+  say(15.5,'koji','Da links, das helle Ding am Ufer. Ist das eure Werft?'),say(20.5,'ren','Ja. Er lässt das Boot auf der Helling nie zudecken. Er sagt, Holz muss die Nacht sehen.'),
+  evt(26,'kreuz',{vor:470}),say(28.6,'koji','Was war das? Da brennt ein Kreuz. Mitten in Fukagawa brennt ein Kreuz!'),evt(33.5,'snd',{k:'siren'}),say(34,'ren','Jetzt erst. Jetzt erst heult die Sirene.'),
+  evt(36,'strom',{x:[250]}),say(39.5,'koji','Über uns! So tief sind sie noch nie geflogen!'),say(44.5,'ren','Einzeln, einer nach dem andern. Ich gehe unter ihn. Die Rohre zeigen nach oben.'),
+  evt(47,'strom',{x:[140]}),say(50,'koji','Der Schacht geht auf! Nicht unter dem Bauch bleiben, unter dem Flügel!'),evt(55,'strom',{x:[330]}),evt(60,'strom',{x:[190]}),
+  say(62,'koji','Seit dem Abend Sturm aus Nord. Ren, der Wind trägt es über die Kanäle. Er trägt es einfach hinüber.'),
+  say(72,'koji','Umkehren. Noch einmal von Süden heran. Es kommen immer mehr.'),evt(74.5,'strom',{x:[300]}),evt(79,'strom',{x:[160]}),say(80,'ren','Wo ist die Werft? Kōji. Wo ist die Werft?'),
+  say(85,'koji','Unter dem Hellen. … Alles da unten ist jetzt das Helle.'),evt(86,'strom',{x:[240,120],gap:210}),say(91,'koji','Das Betondach mit dem Hof. Das ist die Schule. Sieh nach vorn, Ren. Bitte sieh nach vorn.'),
+  evt(95,'strom',{x:[350]}),say(99,'koji','Die Flak schießt nicht mehr. Da ist niemand mehr, der schießt.'),evt(102,'strom',{x:[200]}),evt(107,'strom',{x:[310,150],gap:200}),
+  say(109,'funk','Atsugi an alle in der Luft. Landen, wo ihr könnt. Über Tokio ist keine Sicht. … Man sieht es von hier. Man sieht es von hier.'),
+  evt(116,'strom',{x:[240]}),say(118,'ren','Es riecht. In der Kabine riecht es nach Holz.'),evt(122,'strom',{x:[130,340],gap:120}),say(127,'koji','Ich habe bei zweihundert aufgehört zu zählen.'),evt(130,'strom',{x:[220]}),
+  evt(138,'tief'),say(138.5,'ren','Ich gehe runter. Auf den Fluss. Auf dem Fluss müssen sie sein.'),say(146,'koji','Auf den Brücken … Ren. Sie sind von beiden Seiten auf die Brücken.'),say(152.5,'ren','Ich sehe es.'),
+  say(158,'koji','Dreh um, Ren. … Bitte.'),evt(165,'end')],
+ note:'In der Nacht zum 10. März 1945 warfen 279 B-29 rund 1.665 Tonnen Brandbomben auf die Holzhäuser im Osten Tokios. Der Alarm kam erst nach den ersten Einschlägen. Etwa 41 Quadratkilometer verbrannten, die Zahl der Toten wird meist mit 100.000 angegeben, über eine Million Menschen verloren ihr Zuhause. Es war einer der verheerendsten Luftangriffe der Geschichte. 14 B-29 gingen verloren. Rens Flug und sein Abschuss sind erfunden.'};
 /* ===== KAMPAGNE: 19 Missionen in vier Akten (siehe Story-Dokument). script fehlt = in Vorbereitung ===== */
 const ACTS=['Akt I · Weißer Reiher · 1943','Akt II · Akane · 1944','Akt III · Feuersturm · 1944/45','Akt IV · Kikusui · 1945'];
 const LEVELS=[
@@ -428,7 +465,7 @@ const LEVELS=[
   say(112,'koji','Sie lassen ab. Halt durch, Ren. Noch eine Stunde bis Buin.'),evt(118,'end')],
  objs:[{id:'n1',t:'Vier Corsairs vor dem Motortreffer',kind:'kills',ty:'f4u',n:4}],
  note:'Am 12. Juni 1943 fingen rund neunzig alliierte Jäger einen japanischen Jagdvorstoß nordwestlich und östlich der Russell-Inseln ab. 25 japanische Maschinen gingen verloren, die Alliierten verloren fünf amerikanische und eine neuseeländische. Schon am 7. Juni hatte ein ähnlicher Vorstoß über den Inseln schwere Verluste gebracht.'},
-M4(0),M4(1),M5(0),M5(1),M6(0),M6(1),M7,M8(0),M8(1),M9,M10,M11,
-...[['Die Nacht, in der der Himmel brannte','9./10. März 1945','Tokio',2,'Nacht über der Stadt'],['Klinge','19. März 1945','Kure',2,'Küste'],
+M4(0),M4(1),M5(0),M5(1),M6(0),M6(1),M7,M8(0),M8(1),M9,M10,M11,M12,
+...[['Klinge','19. März 1945','Kure',2,'Küste'],
  ['Das letzte Schiff','7. April 1945','Ostchinesisches Meer',3,'Meer'],['Kirschblütenzweige','April 1945','vor Okinawa',3,'Meer'],['Kentas Flug','Mai 1945','vor Okinawa',3,'Meer'],['Mustangs','Juli 1945','Kantō-Ebene',3,'Land: Bahnknoten'],
- ['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+12),name,date,place,act,layer,terrain:TER_M1}))];
+ ['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+13),name,date,place,act,layer,terrain:TER_M1}))];

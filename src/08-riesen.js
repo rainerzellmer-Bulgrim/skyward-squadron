@@ -8,7 +8,7 @@
    RI.n = abgedrängt oder abgeschossen, RI.w = Windversatz in px. */
 let RI=null;
 const riInit=L=>{RI=L.riesen?{L:L.riesen,n:0,ph:0,t:0,w:0,wz:0,wt:0,kt:0,fg:0,bo:[],eis:Array.from({length:30},()=>[R()*W,R()*VH()-XT,.6+R()*.8]),gy:L.riesen.gipfel?L.riesen.gipfel.y:0,sag:{}}:null;if(RI){fujiBau();frostBau()}};
-const riNeed=()=>RI.L.need[dif],riGenug=()=>RI.n>=riNeed(),windO=()=>RI?RI.w:0;
+const riNeed=()=>RI.L.need[dif],riGenug=()=>RI.n>=riNeed(),windO=()=>RI?RI.w:FN?FN.w:0;
 /* Motoren in Pixeln bei Größe 1: seitlich, nach vorn */
 const RMOT=[[-55.3,42],[-26.8,47],[26.8,47],[55.3,42]];
 const riOrt=(e,s,f)=>[e.x+s*e.gs*-e.nd,e.y+f*e.gs*e.nd]; // nd: 1 Nase nach unten, -1 nach oben

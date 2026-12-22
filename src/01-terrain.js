@@ -5,14 +5,14 @@
 // und zieht langsamer vorbei (terrain.par), darüber die Wolkendecke im vollen Tempo; Flugzeuge werfen ihre Schatten auf die Wolken.
 const TCH = 256, TERC = new Map(), TER = { lv: -1, L: null, C: null, D: 0, defs: [], di: 0, born: new Map() };
 const terK = () => Math.min(DPR, 1.25);
-const tKey = (lv, i, cl) => (cl ? 'c:' : '') + lv + ':' + i;
+const tKey = (lv, i, cl) => ['', 'c:', 'g:'][cl | 0] + lv + ':' + i;
 const gD = () => TER.D * ((TER.L && TER.L.par) || 1); // Kartenweg der Bodenebene
 function needTer(lv, i, front, cl) {
   const key = tKey(lv, i, cl); if (!can3 || i < -1 || TERC.has(key) || PEND3.has('t:' + key)) return;
   const q = Q3.findIndex(j => j.t === key); if (q >= 0) { if (!front) return; Q3.splice(q, 1); }
   const job = { t: key, lv, i, cl }; front ? Q3.unshift(job) : Q3.push(job); pump3();
 }
-function optTer(j) { const b = { d1: (j.i + 1) * TCH, w: W, h: TCH, k: terK() }; return j.cl ? { ...b, C: LEVELS[j.lv].clouds, cloud: 1 } : { ...b, L: LEVELS[j.lv].terrain }; }
+function optTer(j) { const b = { d1: (j.i + 1) * TCH, w: W, h: TCH, k: terK() }; return j.cl === 2 ? { ...b, k: .75, L: LEVELS[j.lv].terrain, glut: 1 } : j.cl ? { ...b, C: LEVELS[j.lv].clouds, cloud: 1 } : { ...b, L: LEVELS[j.lv].terrain }; }
 function seaBand(x, k, r0, h, tint) { // Meeresgrund ab Kachelzeile r0, h logische Pixel hoch
   for (const s of [S.sea, S.foam]) for (let n = 0; n * 512 - r0 < h; n++) x.drawImage(s, 0, (n * 512 - r0) * k, W * k, 512 * k);
   if (tint) { x.fillStyle = tint; x.fillRect(0, 0, W * k, h * k); }
@@ -22,7 +22,7 @@ function doneTer(key, res) {
   PEND3.delete('t:' + key);
   const t = document.createElement('canvas'); t.width = res.w; t.height = res.h;
   t.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(res.data), res.w, res.h), 0, 0);
-  const m = /^(c:)?(\d+):(-?\d+)$/.exec(key), cl = !!m[1], lv = +m[2], i = +m[3], LV = LEVELS[lv];
+  const m = /^([cg]:)?(\d+):(-?\d+)$/.exec(key), cl = !!m[1], lv = +m[2], i = +m[3], LV = LEVELS[lv];
   if (TER.L && lv !== TER.lv && (st == 'play' || st == 'pause')) { pump3(); return; } // veralteter Auftrag aus einem anderen Level
   let c = t;
   if (!cl) {
@@ -33,7 +33,7 @@ function doneTer(key, res) {
   TERC.set(key, c); TER.born.set(key, performance.now());
   // Speicher klein halten: andere Level und schon durchflogene Streifen verwerfen
   const lowG = Math.floor(gD() / TCH) - 1, lowC = Math.floor(TER.D / TCH) - 1;
-  if (lv === TER.lv || !TER.L) for (const k of [...TERC.keys()]) { const q = /^(c:)?(\d+):(-?\d+)$/.exec(k), l = +q[2], j = +q[3]; if (l !== lv || (l === TER.lv && j < (q[1] ? lowC : lowG))) { TERC.delete(k); TER.born.delete(k); } }
+  if (lv === TER.lv || !TER.L) for (const k of [...TERC.keys()]) { const q = /^([cg]:)?(\d+):(-?\d+)$/.exec(k), l = +q[2], j = +q[3]; if (l !== lv || (l === TER.lv && j < (q[1] === 'c:' ? lowC : lowG))) { TERC.delete(k); TER.born.delete(k); } }
   pump3();
 }
 /* Level beginnen: Gelände von vorn, Stellungen an Land nach Kartenweg sortiert */
@@ -41,7 +41,7 @@ function terStart(lv) {
   TER.lv = lv; TER.L = LEVELS[lv].terrain; TER.C = LEVELS[lv].clouds || null; TER.D = 0; TER.di = 0; seaY = 0; // Meer und Gelände laufen ab hier deckungsgleich
   TER.defs = (TER.L.defs || []).slice().sort((a, b) => a[2] - b[2]); TER.own = (TER.L.own || []).slice().sort((a, b) => a[2] - b[2]); TER.oi = 0;
   for (let q = Q3.length - 1; q >= 0; q--) if (Q3[q].t && Q3[q].lv !== lv) Q3.splice(q, 1); // Geländeaufträge anderer Level verwerfen
-  for (let i = 4; i >= -1; i--) { needTer(lv, i, true); if (TER.C) needTer(lv, i, true, 1); }
+  for (let i = 4; i >= -1; i--) { if (TER.L.stadt) needTer(lv, i, true, 2); needTer(lv, i, true); if (TER.C) needTer(lv, i, true, 1); }
 }
 function terPrefetch(lv) { for (let i = 0; i < 4; i++) { needTer(lv, i, false); if (LEVELS[lv].clouds) needTer(lv, i, false, 1); } }
 function terUpdate(dt, spawning) {
@@ -49,6 +49,7 @@ function terUpdate(dt, spawning) {
   TER.D += V * dt;
   const top = Math.floor((gD() + H + XT) / TCH);
   for (let i = top + 2; i >= top - 5; i--) needTer(TER.lv, i, i <= top + 1);
+  if (TER.L.stadt) for (let i = top + 1; i >= top - 4; i--) needTer(TER.lv, i, i <= top, 2);
   if (TER.C) { const tc = Math.floor((TER.D + H + XT) / TCH); for (let i = tc + 2; i >= tc - 5; i--) needTer(TER.lv, i, i <= tc + 1, 1); }
   if (spawning) while (TER.oi < TER.own.length && TER.own[TER.oi][2] < TER.D + H + XT + 120) { const [k, x, d, o] = TER.own[TER.oi++]; spawnOwn(k, x, d, o); } // eigene Schiffe und Flak
   if (spawning) while (TER.di < TER.defs.length && TER.defs[TER.di][2] < TER.D + H + XT + 90) { const [ty, x, d, dr] = TER.defs[TER.di++]; spawn(ty, x, { y: H + TER.D - d, drop: dr || 0 }); }

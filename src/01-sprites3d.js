@@ -14,6 +14,7 @@ const ARTS = {
   zerob: { id: 'a6m5t', s: 5.95, yaw: Math.PI, later: 1 }, zerobb: { id: 'a6m5tb', s: 5.95, yaw: Math.PI, later: 1 }, fm2: { s: 5.95, yaw: Math.PI, later: 1 }, cve: { s: 14, later: 1, ex: .85 }, usde: { s: 14, later: 1, ex: .85 }, usdd: { s: 14, later: 1, ex: .85 }, // Mission 8
   f4ud: { s: 5.95, yaw: Math.PI, later: 1 }, f6f5: { s: 5.95, yaw: Math.PI, later: 1 }, // Mission 11
   b29: { s: 5.95, yaw: Math.PI, later: 1 }, raiden: { id: 'j2m3', s: 5.95, yaw: Math.PI, later: 1 }, // Mission 10
+  b29n: { id: 'b29', s: 5.95, yaw: Math.PI, later: 1, ex: .17 }, // Mission 12: dieselbe Maschine bei Nacht
   boat: { s: 14 }, cruiser: { s: 14 }, maru: { s: 14, later: 1, ex: .72 }, tanker: { s: 14, later: 1, ex: .72 }, jdd: { s: 14, later: 1, ex: .8 }, jca: { s: 14, later: 1, ex: .8 }, // japanische Schiffe dunkler belichtet: Kriegsanstrich, matt
   bunker: { s: 14 }, flak: { s: 14 },
   tur_aa: { s: 14 }, tur_mid: { s: 14 }, tur_heavy: { s: 13, later: 1 },
@@ -61,7 +62,7 @@ function needArt(key, front = true) {
   const i = Q3.findIndex(q => q.a === key); if (i >= 0) { if (!front) return; Q3.splice(i, 1); }
   front ? Q3.unshift({ a: key }) : Q3.push({ a: key }); pump3();
 }
-function opt3(id, r) { const k = DPR, fit = Plane3D.SPECS[id].fit; return { w: Math.round(76 * k), h: Math.round(76 * k), scale: 5.95 * k * fit, ss: 3, roll: r * Math.PI / 180, shadowRes: 384 }; }
+function opt3(id, r) { const k = DPR, { fit, box = 76, ex = 1 } = Plane3D.SPECS[id], b = Math.round(box * k); return { w: b, h: b, scale: 5.95 * k * fit, exposure: ex, ss: 3, roll: r * Math.PI / 180, shadowRes: 384 }; }
 function done3(id, r, res) {
   PEND3.delete(id + ':' + r);
   const c = document.createElement('canvas'); c.width = res.w; c.height = res.h;
@@ -86,7 +87,7 @@ function pump3() {
   if (!W3) {
     W3 = [];
     try {
-      const src = `(${plane3dModule})(self);const M={};onmessage=e=>{const d=e.data;if(d.t){const o=d.o,r=o.cloud?Plane3D.clouds(o.C,o.d1,o.w,o.h,o.k):Plane3D.terrain(o.L,o.d1,o.w,o.h,o.k);postMessage({t:d.t,w:r.w,h:r.h,data:r.data.buffer},[r.data.buffer]);return}const m=M[d.id]||(M[d.id]=Plane3D.build(d.id)),r=Plane3D.render(m,d.o);postMessage({id:d.id,a:d.a,roll:d.roll,w:r.w,h:r.h,data:r.data.buffer,anchors:r.anchors},[r.data.buffer])};`;
+      const src = `(${plane3dModule})(self);const M={};onmessage=e=>{const d=e.data;if(d.t){const o=d.o,r=o.cloud?Plane3D.clouds(o.C,o.d1,o.w,o.h,o.k):o.glut?Plane3D.glut(o.L,o.d1,o.w,o.h,o.k):Plane3D.terrain(o.L,o.d1,o.w,o.h,o.k);postMessage({t:d.t,w:r.w,h:r.h,data:r.data.buffer},[r.data.buffer]);return}const m=M[d.id]||(M[d.id]=Plane3D.build(d.id)),r=Plane3D.render(m,d.o);postMessage({id:d.id,a:d.a,roll:d.roll,w:r.w,h:r.h,data:r.data.buffer,anchors:r.anchors},[r.data.buffer])};`;
       const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
       for (let i = 0; i < ((navigator.hardwareConcurrency || 2) >= 4 ? 2 : 1); i++) {
         const w = new Worker(url); w.job = null;
@@ -101,7 +102,7 @@ function pump3() {
   pump3.busy = true;
   setTimeout(() => {
     const j = Q3.shift(); pump3.busy = false; if (!j) return;
-    if (j.t) { const o = optTer(j), r = o.cloud ? Plane3D.clouds(o.C, o.d1, o.w, o.h, o.k) : Plane3D.terrain(o.L, o.d1, o.w, o.h, o.k); doneTer(j.t, { ...r, data: r.data.buffer }); return; }
+    if (j.t) { const o = optTer(j), r = o.cloud ? Plane3D.clouds(o.C, o.d1, o.w, o.h, o.k) : o.glut ? Plane3D.glut(o.L, o.d1, o.w, o.h, o.k) : Plane3D.terrain(o.L, o.d1, o.w, o.h, o.k); doneTer(j.t, { ...r, data: r.data.buffer }); return; }
     const id = j.a ? artId(j.a) : j.id, m = M3[id] || (M3[id] = Plane3D.build(id)), res = Plane3D.render(m, j.a ? optArt(j.a) : opt3(j.id, j.r));
     j.a ? doneArt(j.a, { ...res, id, data: res.data.buffer }) : done3(j.id, j.r, { ...res, data: res.data.buffer });
   }, 0);
@@ -146,7 +147,7 @@ function props3(s, x, y, a, q, rl = 1) {
 }
 /* Spielerflugzeug: zwei benachbarte Neigungsbilder überblendet, dazu Propeller, Düsen, Spulen, Lichter */
 function drawPlayer3(set, deg, x, y, t) {
-  const [A, B, f] = frame3(set, deg), L = 76, k = A.img.width / L, hw = A.img.width / 2;
+  const [A, B, f] = frame3(set, deg), L = Math.round(A.img.width / DPR), k = A.img.width / L, hw = A.img.width / 2;
   g.globalAlpha = .25 * shK(x + 16, y + 26); g.drawImage(A.sh, x - L / 2 + 16, y - L / 2 + 26, L, L); g.globalAlpha = 1;
   g.drawImage(A.img, x - L / 2, y - L / 2, L, L);
   if (B !== A && f > .02) { g.globalAlpha = f; g.drawImage(B.img, x - L / 2, y - L / 2, L, L); g.globalAlpha = 1; }

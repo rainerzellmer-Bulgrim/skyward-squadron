@@ -1,11 +1,11 @@
 /* ===== DREHBUCH: Manga-Szenen mit Entscheidungen =====
    Schreibweise (eine Anweisung pro Zeile):
    = LAYOUT [dunkel]        neue Seite. Layouts: 1, 2, 3, 2v, 1-2, 2-1, 4, s2, s3, w3, 1-3
-   [bild optionen]          neues Panel. Figur (ren, koji, otaka, hirano, akane, shimura, sho, fumi, mitsu, arai, hayase, morita) mit Bild (nah, augen, halb, profil, rücken, cockpit),
+   [bild optionen]          neues Panel. Figur (ren, koji, otaka, hirano, akane, shimura, sho, fumi, mitsu, arai, hayase, morita, tom) mit Bild (nah, augen, halb, profil, rücken, cockpit),
                             Ausdruck (ruhig, ernst, zorn, trauer, schreck, lacht, lächelt, müde, kalt, weint), Seite (links, rechts),
                             Extras (schatten, haube, brille, fokus, linien, regen, silh) und Hintergrund (siehe BG in 06-manga.js).
                             ~klang spielt beim Erscheinen einen Klang aus MX (04-audio.js), z. B. ~siren; der Hintergrund bestimmt die Geräuschkulisse (AMB in 09-ton.js).
-                            Flugzeuge: zero, val, betty, f4u, f4f, p38, b25, f6f, tbf, sb2c, zero52, tenzan, suisei, f6n, b29, raiden, f4ud mit Haltung (steigt, kurve, oben, front, nah) und formation, brennt, abend, nacht.
+                            Flugzeuge: zero, val, betty, f4u, f4f, p38, b25, f6f, tbf, sb2c, zero52, tenzan, suisei, f6n, b29, raiden, f4ud, gekko mit Haltung (steigt, kurve, oben, front, nah) und formation, brennt, abend, nacht.
                             Brief: [brief #farbe] (Farbe des gemalten Himmels), Text mit > wird dann als Handschrift gesetzt.
    > Text                   Erzählkasten          ! LAUT / !! LAUT    Lautmalerei (rot mit !!)
    name: Text               Sprechblase           name (funk|denkt|ruft): Text
@@ -1580,5 +1580,202 @@ ren: Ich habe mit Morita getauscht. Er bekommt den Zehnten für mich, ich die Na
 > Achtzehn Tage. In der ersten Märzwoche fahren Züge nach Süden, voll mit Kindern, die nach Hause dürfen.
 > Der Wind dreht auf Nord.
 @ende m11
+`,
+m12_vor:`
+= 1 dunkel
+[nacht]
+> Atsugi. Freitag, 9. März 1945, 22 Uhr. Seit dem Nachmittag Sturm aus Nord. An den Zelten schlagen die Leinen.
+= 2-1
+[kalender]
+> Noch zwei Stunden bis zum Zehnten.
+[ren nah lächelt links baracke]
+ren: Um acht Uhr ist die Nachtbereitschaft vorbei. Um zehn geht der Zug nach Tokio.
+[koji nah lacht baracke]
+koji: Und ich trage seit einer Stunde ein sauberes Hemd unter der Kombination. Fass mich nicht an.
+= 2
+[ren halb ruhig links baracke]
+ren: Akane schreibt, ihr Vater hat den Stoff selbst gefärbt. Er verrät nicht, welche Farbe.
+[koji halb lächelt baracke]
+koji: Rot natürlich. Der Mann kann nur Rot.
+= 1
+[brief #b0503c]
+> Die Großen sind zurück. Sie singen schrecklich, wie ich gesagt habe. Mitsu hat das Blumentragen gegen elf Bewerberinnen gewonnen.
+{if gewarnt} > Du hast gesagt, ich soll fort. Nach dem Zehnten, Ren. Ich habe schon gepackt.
+{if nichtgewarnt} > Vater hat am Kanal ein Loch gegraben und nennt es einen Unterstand. Er ist sehr stolz darauf.
+> Die Pflaume blüht. Sie hat nicht auf uns gewartet.
+> Akane
+= 2-1
+[gekko nacht]
+> Draußen steht die Gekkō, das Mondlicht. Zwei Motoren, zwei Mann. Hinter der Kanzel ragen drei Kanonenrohre schräg in den Himmel.
+[morita nah ernst nacht]
+morita: Die Besatzung liegt mit Fieber im Krankenzelt. Beide. Es gibt heute nur Sie, Herr Oberleutnant.
+[ren nah ernst links nacht]
+ren: Ich habe sie viermal geflogen. Bei Tag.
+= 2
+[koji nah ruhig nacht]
+koji: Dann brauchst du jemanden, der hinten sitzt und nach oben schaut. Das kann ich. Ich zähle doch sowieso.
+[ren halb lächelt links nacht]
+ren: In dem Hemd?
+= 1
+[gekko oben nacht]
+> Man schleicht sich unter den Bomber, bis er über einem steht wie ein Dach. Dann schießt man hinauf. Von unten ist er blind.
+= 2 dunkel
+[flugfeld nacht ~siren]
+> 22 Uhr 30. Zwei Echos über der Halbinsel Bōsō. Voralarm. Start.
+[koji profil müde haube cockpit nacht]
+koji (funk): Sie drehen ab. Zurück aufs Meer. … Fliegen wir noch eine Runde über die Stadt, Ren. Ich will sehen, wo ich morgen tanzen soll.
+@mission m12
+`,
+m12_nach:`
+{if m12=down} -> feld
+= 1 dunkel
+[brandnacht]
+> Sie landen um vier. Vom Platz aus, vierzig Kilometer weit weg, kann man bei dem Licht im Norden die Uhr lesen.
+= 2
+[koji nah müde haube rechts nacht]
+{if m12=win} koji: Wir haben getroffen. Und es kamen fast dreihundert. Ich habe es aufgeschrieben, und dann habe ich das Blatt angesehen.
+{if m12=lose} koji: Keiner. Wir haben hinaufgeschossen, und keiner ist gefallen. Es hätte nichts geändert, Ren. Hörst du? Nichts.
+[ren augen müde links]
+ren (denkt): An der Haube klebt etwas. Papier. Ein verkohltes Stück Schiebetür.
+= 1
+[lkw]
+> Um fünf hält ein Löschzug am Tor, auf dem Weg nach Norden. Niemand fragt die beiden, warum sie aufsteigen.
+-> stadt
+:feld
+= 1 dunkel
+[brandnacht]
+> Ein Acker östlich des Arakawa. Die Gekkō liegt auf dem Bauch, ein Motor tickt noch. Der Westen ist hell wie ein Morgen, der nicht aufhört.
+= 2
+[koji nah schreck rechts nacht]
+koji: Bist du ganz? Ich bin ganz. Sogar das Hemd.
+[ren nah ernst links nacht]
+ren: Dort drüben ist die Brücke. Von hier sind es sechs Kilometer.
+= 1
+[lkw]
+> An der Brücke hält ein Löschwagen ohne Wasser. Der Fahrer sieht ihre Fliegerstiefel an und rückt zur Seite.
+:stadt
+= 1
+[asche]
+> Samstag, 10. März 1945. Fukagawa.
+= 2-1
+[ascheboden]
+> Es gibt keine Straßen mehr, nur noch Richtungen. Unter den Sohlen knirschen Dachziegel. Es ist sehr still.
+[ren halb müde links asche]
+ren: Hier war der Tofuladen. Oder dort.
+[koji halb trauer asche]
+koji: Geh in der Mitte, Ren. Schau nicht in den Kanal.
+= 1 dunkel
+[kanal]
+> Wer dem Feuer entkommen wollte, ist zum Wasser gelaufen. Alle sind zum Wasser gelaufen.
+= 2-1
+[helling]
+> Die Werft. Zwei Reihen verkohlter Pfosten. Dazwischen die Nägel eines Bootes, in der Form eines Bootes.
+[ren augen trauer links]
+ren (denkt): Seine Axt. Der Stiel ist fort. Er hat das Boot nie zugedeckt.
+[koji nah weint asche]
+koji: Er war nicht weit weg. Sie haben ihn schon … Der Mann mit der Liste sagt, er hat ihn gekannt. Es tut mir leid. Ren, es tut mir so leid.
+= 1
+[pflaumeasche]
+> Von der Färberei steht der große Bottich. Das Wasser darin ist verkocht. Am Boden liegt eine Kruste, rot.
+= 2
+[ren nah trauer links asche]
+ren: Herr Seto?
+[koji halb trauer asche]
+koji: Vor dem Unterstand. Er hat ihn für die Nachbarn offen gehalten.
+= 1
+[schulruine]
+> Die Schule ist aus Beton. Deshalb sind alle hierher gelaufen.
+= 2-1
+[schulruine nah]
+> Im Hof haben Soldaten Tücher ausgebreitet, lange Reihen. Die Fenster sind geschmolzen und an der Wand heruntergelaufen.
+[ren nah schreck links asche]
+ren: Seto Akane. Die Lehrerin. Wo ist sie? Wo sind die Kinder?
+[koji nah ernst asche]
+koji: Der Gefreite sagt, aus dem Haus ist niemand gekommen. Er sagt auch, er war nicht dabei.
+? Jedes Tuch anheben. Bis er es weiß. -> suchen {herz+1, set gesucht}
+? Er kann es nicht. Kōji geht für ihn. -> nichtsuchen {koji+1, set nichtgesucht}
+:suchen
+= 1 dunkel
+[tuecher]
+> Es dauert zwei Stunden. Er deckt jeden wieder zu. Bei den Kleinen zieht er das Tuch gerade.
+= 2
+[ren nah müde links asche]
+ren: Sie ist nicht dabei. Mitsu auch nicht.
+[koji nah trauer asche]
+koji: Ren. Es sind die, die man noch gefunden hat.
+-> fort
+:nichtsuchen
+= 1 dunkel
+[tuecher]
+> Er bleibt am Tor stehen und sieht auf seine Stiefel. Kōji geht die Reihen ab. Er zählt, weil er nicht anders kann. Dann hört er auf.
+= 2
+[koji nah weint asche]
+koji: Ich habe sie nicht gefunden. Ich weiß nicht, ob ich sie erkannt hätte. Das ist die Wahrheit.
+[ren augen trauer links]
+ren (denkt): Er hat für mich hingesehen. Das Hemd ist grau bis zum Kragen.
+:fort
+= 1
+[amulett]
+> In der Tasche das Amulett. Der rote Faden hat sich gelöst. Er bindet ihn neu, es dauert lange, die Finger wollen nicht.
+= 1-2
+[kototoi]
+> Am Nachmittag, die Kototoi-Brücke. Eine Menge, so still wie der ganze Tag. Dann nicht mehr.
+[tom nah schreck asche]
+!! ドッ
+[ren augen zorn links]
+ren (denkt): Ein Amerikaner. Die Frau mit der Stange war unsere Nachbarin.
+= 2
+[koji halb ernst asche]
+{if m12=win} koji: Der Fallschirm ist gegen eins über Mukōjima heruntergekommen. … Gegen eins, Ren. Da haben wir einen getroffen.
+{if m12=lose} koji: Die Flak hat seine Maschine erwischt, sagen sie. Er hängt seit heute Nacht in einem Telegrafenmast.
+{if m12=down} koji: Der Fallschirm ist gegen eins heruntergekommen. Da standen wir schon auf dem Acker.
+[ren profil kalt links asche]
+ren (denkt): Ich könnte weitergehen. Niemand würde mich je danach fragen.
+? In die Luft schießen. -> schuss {pflicht+1, set tomschuss}
+? Ohne Waffe hineingehen, sich davorstellen. -> davor {herz+1, set tomdavor}
+:schuss
+= 1 dunkel
+[schwarz ~peng]
+!! パン
+> Zum ersten Mal an diesem Tag sehen ihn alle an.
+-> gefangen
+:davor
+= 1
+[ren nah ernst links kototoi]
+> Die Stange trifft ihn an der Schulter. Er bleibt stehen. Die Nachbarin sieht die Uniform, dann das Gesicht. Er weint, und er merkt es nicht.
+= 1 dunkel
+[schwarz ~peng]
+!! パン
+> Erst dann hebt Kōji die Pistole und schießt in die Luft.
+:gefangen
+= 2-1
+[ren nah zorn links asche]
+ren (ruft): Dieser Mann ist Gefangener der Kaiserlichen Marine! Zurück!
+[kototoi nah]
+> Sie weichen, einen Schritt, dann noch einen. Es wird gestoßen. Etwas reißt, ein dünner Faden. Er spürt es nicht.
+[koji nah ernst asche]
+koji: Die Militärpolizei steht drüben am Ufer. Wenn die ihn bekommen, lebt er bis morgen.
+= 1
+[ren nah müde links lkw]
+ren: Er kommt nach Ōfuna. Ins Verhörlager der Marine. Es ist kein guter Ort. Aber sie führen eine Liste.
+= 2
+[tom nah müde]
+tom: Weller. Thomas. Lieutenant. … Navigator. Ohio.
+[tom augen trauer]
+tom: Naze? … Warum?
+= 1
+[ren nah trauer links asche]
+ren: Weil heute Nacht genug Menschen gestorben sind.
+= 2
+[tom halb müde lkw]
+> Er ist dreiundzwanzig. Er hat den Weg hierher berechnet, auf die Minute. Er sieht die ganze Fahrt über nur auf den Boden des Wagens.
+[koji profil müde lkw]
+{if zugliste} koji: Ich habe eine Zeile frei, auf meiner Liste. Unter dem Zug. Einer. Ich schreibe: einer.
+{if !zugliste} koji: Einer. An so einem Tag, Ren. Einer lebt.
+= 1 dunkel
+[amulettasche]
+> Auf der Brücke wird es dunkel. Die Leute sind fort. Der Wind schiebt Asche über das Pflaster.
+> Er merkt es erst Tage später.
+@ende m12
 `,
 };

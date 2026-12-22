@@ -704,6 +704,16 @@ SPECS.j2m3 = { fit: 1, // Mitsubishi J2M3 Raiden: Spannweite 10,8 m, Länge 9,7 
   canopy: CAN([[0, .34], [.1, .43], [.3, .47], [.55, .45], [.8, .32], [1, .05]], [[0, .05], [.1, .38], [.3, .48], [.55, .46], [.8, .3], [1, .03]], .9, -1.2),
   spinner: { y0: 4.35, y1: 5.35, r: .5 }, prop: { R: 1.65, n: 4 }, exh: { y0: 2.7, dy: .18, n: 4, z: -.1 }, guns: { u: [.4, .5], len: .4 }, pilot: { y: -.1 }, antenna: { y: -.95 }, tail: [0, -4.6, 1.6],
   paint: { fs: [-3.8, -2.6, -1.6, 1.3, 2.2, 3.2], body: { c: '#27301f', gloss: 26, spec: .14 }, spin: { c: '#5a4c3c' }, wing: { gl: 26, sp: .09, c: '#27301f', under: '#7a7a66', emblem: HINO44, idLE: IJN_LE } } };
+/* Mission 12 (März 1945) */
+SPECS.j1n1sa = { fit: 1, box: 116, ex: .55, // Nakajima J1N1-Sa Gekkō Modell 11 Kō: Spannweite 17,0 m, Länge 12,2 m, zwei Sakae-Sternmotoren, zwei Mann, glatter Rumpfrücken; drei 20-mm-Kanonen hinter der Kanzel, schräg nach oben und vorn
+  fuse: { y0: -7.1, y1: 5.0, n: 2.1, W: [[0, .1], [.1, .22], [.3, .42], [.5, .58], [.65, .64], [.8, .6], [.92, .44], [.98, .24], [1, .08]], H: [[0, .16], [.1, .28], [.3, .48], [.5, .68], [.65, .76], [.8, .68], [.92, .46], [.98, .24], [1, .08]], Z: [[0, .3], [.4, .08], [.6, 0], [1, -.08]] },
+  nac: { x: 2.72, y0: -2.9, y1: 3.75, n: 2.1, Z: -.12, W: [[0, .06], [.2, .3], [.5, .54], [.8, .64], [.95, .64], [1, .56]], H: [[0, .06], [.2, .32], [.5, .58], [.8, .66], [.95, .64], [1, .56]], spinner: { y0: 3.7, y1: 4.45, r: .32 }, prop: { R: 1.52, n: 3 }, exh: { y0: 2.4, dy: .2, n: 3, z: 0 } },
+  wing: { span: 8.49, cr: 3.65, ct: 1.35, le0: 2.35, le1: .95, u0: .86, t0: .15, t1: .09, z0: -.15, dih: 5, camber: .02 },
+  stab: { span: 3.0, cr: 1.55, ct: .85, le0: -5.0, le1: -5.4, u0: .72, t0: .1, z0: .2 },
+  fin: { cr: 2.1, ct: .95, le0: -4.7, le1: -6.1, u0: .6, t0: .1, z0: .25, z1: 2.5 },
+  canopy: CAN([[0, .24], [.08, .36], [.25, .43], [.6, .43], [.85, .36], [1, .06]], [[0, .05], [.08, .32], [.25, .46], [.6, .46], [.85, .32], [1, .03]], 3.1, -.9),
+  pilot: { y: 1.9 }, crew2: { y: -.2 }, noseGuns: [{ x: -.17, z: .86, y0: -2.2, y1: -1.25, r: .06 }, { x: 0, z: .9, y0: -2.35, y1: -1.4, r: .06 }, { x: .17, z: .86, y0: -2.2, y1: -1.25, r: .06 }], antenna: { y: -1.05 }, tail: [0, -7, 2.0],
+  paint: { fs: [-5.9, -4.3, -2.9, -1.2, 3.2, 4.2], body: { c: '#232b1f', gloss: 24, spec: .13 }, nac: { c: '#232b1f', ring: '#17191a', pin: '#17191a' }, spin: { c: '#4a3c2e' }, wing: { gl: 24, sp: .08, c: '#232b1f', under: '#232b1f', emblem: { ...HINO44, u: .66, r: .8 }, idLE: IJN_LE } } };
 SPECS.a6m2w = { ...SPECS.a6m2, paint: { ...SPECS.a6m2.paint, stripes: [] } };
 
 /* ---------- Gegnerflugzeuge der Obsidian-Armada ---------- */
@@ -1115,6 +1125,7 @@ function ashAt(L, x, d) {
   return a;
 }
 function terrainH(L, x, d) {
+  if (L.stadt) return clamp(stadtW(L, x, d) * .06, -.6, .3);
   if (L.type === 'land') return landH(L, x, d);
   const op = L.open || 0; if (op && d < op) return -1; // offenes Meer am Levelanfang (open 0: Land schon unter dem unteren Bildrand)
   let h = -1;
@@ -1168,20 +1179,83 @@ function landH(L, x, d) {
   }
   return h;
 }
+/* ---------- Stadt bei Nacht (terrain.stadt, Mission 12) ----------
+   Shitamachi vor dem Brand: Holzhäuser in Blöcken, enge Gassen, breite Straßen, Kanäle, der Sumida. Nur das Mondlicht liegt auf den Dächern.
+   bucht: bis hierhin Hafenwasser, wasser: Flüsse und Kanäle [x1, d1, x2, d2, Breite], teich: Holzteiche mit treibenden Stämmen [x, d, b, h],
+   frei: offene Flächen und Brandschneisen [x, d, b, h, Art], bruecken [x1, d1, x2, d2, Breite], bauten: große Gebäude.
+   wied [ab, weg]: ab diesem Kartenweg kehrt derselbe Stadtteil wieder (zweiter Anflug). glut() liefert dasselbe Bild als Feuer. */
+const stD = (L, d) => L.wied && d >= L.wied[0] ? d - L.wied[1] : d;
+function stadtW(L, x, d) { // Abstand zum nächsten Wasser, negativ im Wasser
+  d = stD(L, d); let m = d - L.bucht;
+  for (const [a, b, e, f, w] of L.wasser) { if (d < Math.min(b, f) - w || d > Math.max(b, f) + w) continue; m = Math.min(m, segDist(x, d, a, b, e, f) - w / 2); }
+  for (const [a, b, w, h] of L.teich || []) m = Math.min(m, Math.max(Math.abs(x - a) - w / 2, Math.abs(d - b) - h / 2));
+  return m;
+}
+/* nur das behalten, was im Streifen von d1 abwärts liegt (sonst prüft jeder Bildpunkt den ganzen Sumida) */
+function stadtCut(L, d1, h) { const b = stD(L, d1), a = stD(L, d1 - h); if (b - a !== h) return L; const f = (lo, hi) => hi > a - 60 && lo < b + 60, seg = q => f(Math.min(q[1], q[3]) - q[4], Math.max(q[1], q[3]) + q[4]);
+  return { ...L, wasser: L.wasser.filter(seg), bruecken: (L.bruecken || []).filter(seg), teich: (L.teich || []).filter(q => f(q[1] - q[3], q[1] + q[3])), frei: (L.frei || []).filter(q => f(q[1] - q[3], q[1] + q[3])), bauten: (L.bauten || []).filter(B => f(B.d - 60, B.d + 60)) }; }
+const SQ = { k: 0, id: 0, t: 0, e: 0, w: 0, B: null, lx: 0, ld: 0 }; // k: 0 Wasser, 1 Ufer, 2 Straße, 3 Haus, 4 Hof, 5 frei, 6 Stämme, 7 Brücke, 8 Großbau
+function stadtAt(L, x, d0) {
+  const d = stD(L, d0), Q = SQ; Q.B = null; Q.e = 0; Q.id = 0; Q.w = stadtW(L, x, d0);
+  for (const [a, b, e, f, w] of L.bruecken || []) { if (d < Math.min(b, f) - w || d > Math.max(b, f) + w) continue; const q = segDist(x, d, a, b, e, f); if (q < w / 2) { Q.k = 7; Q.t = q / w * 2; return Q; } }
+  if (Q.w < 0) { Q.k = 0; for (const [a, b, w, h] of L.teich || []) if (Math.abs(x - a) < w / 2 - 2 && Math.abs(d - b) < h / 2 - 2 && vnoise(x * .06, d * .035, 131) > .42) { Q.k = 6; Q.t = Math.sin((x + 6 * vnoise(x * .02, d * .02, 132)) * 2.6); } return Q; }
+  for (const B of L.bauten || []) { const c = Math.cos(B.a || 0), s = Math.sin(B.a || 0), lx = (x - B.x) * c + (d - B.d) * s, ld = -(x - B.x) * s + (d - B.d) * c;
+    if (B.t === 'kuppel' ? Math.hypot(lx, ld) < B.r : Math.abs(lx) < B.w / 2 && Math.abs(ld) < B.h / 2 && !(B.t === 'schule' && lx > -B.w / 2 + 13 && ld < B.h / 2 - 13)) { Q.k = 8; Q.B = B; Q.lx = lx; Q.ld = ld; return Q; } }
+  if (Q.w < 2.4) { Q.k = 1; return Q; }
+  for (const [a, b, w, h, t] of L.frei || []) if (Math.abs(x - a) < w / 2 && Math.abs(d - b) < h / 2) { Q.k = 5; Q.id = t | 0; return Q; }
+  const u = x * .9976 + d * -.0698 + 3000, v = d * .9976 + x * .0698 + 3000, bi = Math.floor(u / 78), bj = Math.floor(v / 58), lu = u - bi * 78, lv = v - bj * 58, eu = bi % 3 ? 2.4 : 5.6, ev = bj % 4 ? 2.2 : 6.4;
+  if (lu < eu || lu > 78 - eu * .4 || lv < ev) { Q.k = 2; Q.t = bi % 3 && bj % 4 ? 0 : 1; return Q; }
+  const rh = (58 - ev) / 4, rj = Math.floor((lv - ev) / rh), tv = (lv - ev) / rh - rj; if (tv < (rj % 2 ? .06 : .17)) { Q.k = 2; Q.t = 0; return Q; }
+  let i = Math.floor(lu / 9); const g = n => (n + .42 * (hash3(bi * 31 + n, bj * 7 + rj, 133) - .5)) * 9; if (lu < g(i)) i--; else if (lu >= g(i + 1)) i++;
+  const a = g(i), b = g(i + 1), tu = (lu - a) / (b - a); Q.id = hash3(bi * 31 + i, bj * 7 + rj, 134); Q.e = Math.min((lu - a), (b - lu)); Q.t = tv; Q.lx = tu;
+  Q.k = Q.id < .055 ? 4 : 3; return Q;
+}
+function stadtRGB(L, x, d, o) {
+  const Q = stadtAt(L, x, d), n = .92 + .16 * vnoise(x * .6, d * .6, 135), wl = .93 + .14 * vnoise(x * .009, d * .009, 136); let r, g, b;
+  if (Q.k === 0) { const rp = vnoise(x * .16, d * .5, 137), gl = sstep(.66, .86, rp) * (.35 + .65 * sstep(.4, .7, vnoise(x * .012, d * .02, 138))), dp = clamp(-Q.w / 30, 0, 1); r = 20 + 34 * gl - 3 * dp; g = 29 + 39 * gl - 3 * dp; b = 41 + 46 * gl - 2 * dp; if (Q.w > -2.5) { r *= .7; g *= .7; b *= .7; } } // Mond auf dem Wasser
+  else if (Q.k === 6) { const l = (.75 + .3 * Q.t) * n; r = 50 * l; g = 46 * l; b = 40 * l; }
+  else if (Q.k === 1) { r = 50; g = 50; b = 50; }
+  else if (Q.k === 7) { const l = Q.t > .8 ? .62 : 1; r = 62 * l; g = 65 * l; b = 70 * l; }
+  else if (Q.k === 2) { r = Q.t ? 38 : 27; g = Q.t ? 41 : 29; b = Q.t ? 48 : 35; }
+  else if (Q.k === 5) { const v = vnoise(x * .11, d * .11, 139); r = 40 + 8 * v; g = 41 + 8 * v; b = 39 + 5 * v; if (Q.id && v > .55) { r = 24; g = 31; b = 27; } }
+  else if (Q.k === 4) { const v = vnoise(x * .3, d * .3, 140); r = 30 + 8 * v; g = 34 + 8 * v; b = 32 + 5 * v; }
+  else if (Q.k === 8) { const B = Q.B; let l = 1;
+    if (B.t === 'kuppel') { const q = Math.hypot(Q.lx, Q.ld) / B.r, a = Math.atan2(Q.ld, Q.lx); l = (.72 - .42 * (Q.lx * .75 - Q.ld * .5) / B.r) * (Math.abs(Math.sin(a * 8)) < .16 ? .82 : 1) * (q > .93 ? .6 : 1); r = 84 * l; g = 90 * l; b = 96 * l; if (q < .12) { r = 60; g = 64; b = 70; } }
+    else if (B.t === 'werft') { const q = Math.abs(Q.ld) / (B.h / 2), hb = 5.2 * (1 - Math.pow(q, 2.6)); r = 44; g = 41; b = 36; if (Math.abs(Q.lx) < hb && q < .92) { l = Math.abs(Q.lx) < .5 ? .6 : 1.1 - .12 * Q.lx; r = 88 * l; g = 76 * l; b = 58 * l; if (Math.floor(Q.ld / 3.2) % 2 && Math.abs(Q.lx) < hb - 1.2) { r *= .66; g *= .66; b *= .66; } } } // ein Boot auf der Helling, Spanten offen
+    else if (B.t === 'tempel') { l = (Q.ld > 0 ? 1.12 : .72) * (Math.abs(Q.ld) < 1.4 ? 1.3 : 1) * (Math.floor(Q.lx / 2.2) % 2 ? .93 : 1); r = 60 * l; g = 65 * l; b = 72 * l; }
+    else { l = (Math.abs(Q.ld - B.h / 2) < 1.6 || Math.abs(Q.lx + B.w / 2) < 1.6 ? 1.2 : 1) * (Math.floor(Q.lx / 9) === 1 && Math.abs(Q.ld % 11) < 2 ? .7 : 1); r = 76 * l; g = 79 * l; b = 82 * l; } } // Betonbau mit flachem Dach
+  else { const c = Q.id < .3 ? [58, 63, 72] : Q.id < .62 ? [47, 51, 60] : Q.id < .82 ? [60, 55, 49] : Q.id < .93 ? [70, 73, 78] : [52, 46, 42]; let l = Q.t < .56 ? .74 : 1.12; if (Math.abs(Q.t - .56) < .06) l = 1.25; if (Q.e < .8 || Q.t > .95) l *= .55; r = c[0] * l; g = c[1] * l; b = c[2] * l; }
+  o[0] = r * n * wl; o[1] = g * n * wl; o[2] = b * n * wl;
+}
+/* wie leicht brennt es hier? 0 Wasser, bis 1 Holzhaus */
+const stadtB = (L, x, d) => { const w = stadtW(L, x, d); if (w < 0) return 0; const D = stD(L, d); for (const [a, b, bw, h] of L.frei || []) if (Math.abs(x - a) < bw / 2 && Math.abs(D - b) < h / 2) return .12; return w < 6 ? .6 : 1; };
+/* Dieselbe Karte in Flammen: dunkelrot in den Straßen, helle Glut in den Häusern, Widerschein auf dem Wasser */
+function glut(L, d1, w, hgt, k) {
+  const W = Math.round(w * k), Hh = Math.round(hgt * k), out = new Uint8ClampedArray(W * Hh * 4), S = [[0, 26, 7, 3], [.25, 74, 22, 9], [.5, 148, 54, 20], [.72, 200, 98, 40], [.9, 226, 150, 80], [1.15, 240, 198, 140]]; L = stadtCut(L, d1, hgt);
+  for (let j = 0; j < Hh; j++) for (let i = 0; i < W; i++) {
+    const x = i / k, d = d1 - j / k, Q = stadtAt(L, x, d), o = (j * W + i) * 4, n1 = vnoise(x * .035 + 9, d * .035, 141), n2 = vnoise(x * .13, d * .1, 142), n3 = vnoise(x * .45, d * .3, 143); let v = -.06 + .5 * n1 + .42 * n2 + .34 * n3;
+    if (Q.k === 0 || Q.k === 6) v = (.1 + .3 * n1) * (.55 + .9 * vnoise(x * .3, d * .07, 144)) + (Q.k ? .12 : 0);
+    else if (Q.k === 2) v *= Q.t ? .5 : .66; else if (Q.k === 5) v *= .3; else if (Q.k === 1 || Q.k === 7) v *= .42; else if (Q.k === 3) v += (Q.id - .5) * .24 + (Q.e < .8 ? -.07 : .03); else if (Q.k === 8) v = Q.B.t === 'schule' ? (Math.floor(Q.lx / 4) % 2 ? .3 : .95) * v : v * 1.15;
+    let q = 0; v = clamp(v, 0, 1.1); while (q < 4 && v > S[q + 1][0]) q++; const A = S[q], B = S[q + 1], t = (v - A[0]) / (B[0] - A[0]);
+    out[o] = mix(A[1], B[1], t); out[o + 1] = mix(A[2], B[2], t); out[o + 2] = mix(A[3], B[3], t); out[o + 3] = 255;
+  }
+  return { data: out, w: W, h: Hh };
+}
 function inRect(S, x, d) { const c = Math.cos(S.a || 0), s = Math.sin(S.a || 0), lx = (x - S.x) * c + (d - S.d) * s, ld = -(x - S.x) * s + (d - S.d) * c; return [lx, ld, Math.abs(lx) < S.w / 2 && Math.abs(ld) < S.h / 2]; }
 function terrain(L, d1, w, hgt, k) {
   const P = TPAL[L.pal || L.type] || TPAL.reef, W = Math.round(w * k), Hh = Math.round(hgt * k), out = new Uint8ClampedArray(W * Hh * 4);
-  const G = new Float32Array((W + 2) * (Hh + 2));
-  for (let j = 0; j < Hh + 2; j++) for (let i = 0; i < W + 2; i++) G[j * (W + 2) + i] = terrainH(L, (i - 1) / k, d1 - (j - 1) / k);
+  const G = new Float32Array((W + 2) * (Hh + 2)); if (L.stadt) L = stadtCut(L, d1, hgt);
+  if (!L.stadt) for (let j = 0; j < Hh + 2; j++) for (let i = 0; i < W + 2; i++) G[j * (W + 2) + i] = terrainH(L, (i - 1) / k, d1 - (j - 1) / k);
   const ln = S => S.t === 'road' || S.t === 'rail';
   const structs = (L.structs || []).filter(S => { const lo = ln(S) ? Math.min(S.d1, S.d2) : S.d - (S.h || 12), hi = ln(S) ? Math.max(S.d1, S.d2) : S.d + (S.h || 12); return lo < d1 + 30 && hi > d1 - hgt - 30; });
-  const LX = -0.52, LY = 0.42, LZ = 0.75; const TOK = new Map();
+  const LX = -0.52, LY = 0.42, LZ = 0.75; const TOK = new Map(), NS = [0, 0, 0];
   for (let j = 0; j < Hh; j++) for (let i = 0; i < W; i++) {
     const gi = (j + 1) * (W + 2) + (i + 1), h = G[gi], x = i / k, d = d1 - j / k, o = (j * W + i) * 4;
     let r = 0, g = 0, b = 0, a = 0;
     const gx = (G[gi + 1] - G[gi - 1]) * k / 2, gy = (G[gi - (W + 2)] - G[gi + (W + 2)]) * k / 2; // Steigung (x nach rechts, d nach oben)
     const fine = vnoise(x * 0.45, d * 0.45, 64) - 0.5; // feines Korn gegen glatte Flächen
-    if (h < 0) {
+    if (L.stadt) { stadtRGB(L, x, d, NS); [r, g, b] = NS; a = 1; }
+    else if (h < 0) {
       if (L.type === 'land') { // Flüsse und Seen: trübes Wasser, deckend; Strömungslinien parallel zu den Ufern, Sandbänke
         const W0 = P.water || P.sh2, dep = clamp(-h / 0.55, 0, 1), fl = 0.5 + 0.5 * Math.sin(h * 70 + vnoise(x * 0.04, d * 0.04, 65) * 9);
         const k2 = (1.08 - 0.34 * dep) * (0.95 + 0.06 * fl + 0.08 * fine);
@@ -1550,7 +1624,7 @@ function outline(px, w, h, k) {
   }
 }
 
-const api = { build, buildHornet: () => build('hornet'), SPECS, MODELS, render, terrain, terrainH, clouds, cloudD, vnoise, LOOK, PARTS: { FUSE, WTOP, GLASS } };
+const api = { build, buildHornet: () => build('hornet'), SPECS, MODELS, render, terrain, terrainH, glut, stadtB, clouds, cloudD, vnoise, LOOK, PARTS: { FUSE, WTOP, GLASS } };
 root.Plane3D = api;
 }
 plane3dModule(globalThis);
