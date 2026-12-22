@@ -243,7 +243,7 @@ test('Mission 4: der Tanker ist ein verborgenes Nebenziel; sinkt er, ist es verf
   assert.ok(tk && tk.k === 'tanker' && tk.st === 'ship', 'Tanker im Hafen');
   g.shipHit(tk, 9999); assert.ok(tk.lost);
   g.endMission(1); assert.equal(g.st, 'debrief'); const o = g.RES.obs.find(o => o.id === 'n1'); assert.ok(o && o.st === 'fail', JSON.stringify(g.RES.obs));
-  assert.equal(g.RES.sof, 8); assert.ok(g.RES.ships <= 7, 'der Tanker zählt als verlorenes Schiff');
+  assert.equal(g.RES.sof, 12); assert.ok(g.RES.ships <= 11, 'der Tanker zählt als verlorenes Schiff');
 });
 
 test('Mission 5: Start zwischen den Trichtern, erst langsam, dann über der Lagune schneller; beim Rollen schweigen die Kanonen', () => {
@@ -486,4 +486,18 @@ test('Geschichte: jeder Weg führt zum Aktende, jede Szene, Zeile und Antwort is
   };
   go('prolog', 0, {}); assert.ok(enden > 0);
   for (const id of ids) { assert.ok(hit[id], 'nie erreicht: ' + id); g.mComp(id).ops.forEach((o, i) => { assert.ok(hit[id].has(String(i)), `nie erreicht: ${id} ${i}`); if (o.k === 'choice') o.o.forEach((q, j) => assert.ok(hit[id].has(i + ':' + j), `nie wählbar: ${id} ${q.t}`)); }); }
+});
+
+test('Mission 4 ist eine Schlacht: eigene Jäger greifen selbst an und treffen, Nachschub kommt, Flak zählt nicht für Ren', () => {
+  for (const id of ['m4', 'm4b']) {
+    const g = boot(); g.dif = 1; g.startMissionId(id); const own = new Set(), jagt = new Set(); let max = 0, leucht = 0, treffer = 0;
+    for (let k = 0; k < 60 * 100 && g.st === 'play'; k++) {
+      g.P.inv = 9; g.P.tx = 30; g.P.ty = 760; g.P.mg = 0; g.P.cf = 0; g.bg(1 / 60); g.sim(1 / 60);
+      const j = g.al.filter(a => a.jagd); for (const a of j) { own.add(a); if (a.wst === 'hunt') jagt.add(a); assert.ok(Number.isFinite(a.x + a.y + a.rot)); }
+      max = Math.max(max, j.filter(a => a.st === 'fly').length); if (g.pb.some(b => b.fl)) leucht++; if (g.en.some(e => e.byJ)) treffer++;
+    }
+    assert.ok(own.size >= 7 && max <= 7, `${id}: ${own.size} Jäger insgesamt, höchstens ${max} zugleich`); assert.ok(jagt.size >= 6, 'die Jäger suchen sich Ziele'); assert.ok(treffer > 0, 'und treffen');
+    assert.ok(leucht > 120, 'Leuchtspur der Schiffe und Batterien'); assert.equal(g.P.kills, 0, 'fremde Abschüsse zählen nicht für Ren');
+    if (g.st === 'play') g.endMission(1); assert.ok(g.RES.jg > 0 && g.RES.fl >= 0 && g.RES.jl >= 0);
+  }
 });

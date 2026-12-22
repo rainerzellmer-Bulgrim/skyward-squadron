@@ -24,6 +24,7 @@ function hurt(e,d){if(e.dead||e.y<-XT-10)return;if(e.armored){e.hit=.03;return}e
 /* Abschuss: zählt für den Spieler nur, wenn sein Geschoss den letzten Treffer gesetzt hat */
 function kill(e){e.dead=1;if(e.byP&&!e.d.part){P.kills++;objKill(e)}
  else if(e.byK){const k=al.find(isWm);if(k){k.kills++;if(R()<.5)wSay(k,'kill',R()<.5?'Der brennt.':'Einer weniger.')}} // Abschuss des Rottenfliegers
+ else if(e.byJ)JST.jg++;else if(e.byF)JST.fl++;
  const air=!e.d.g&&!e.d.part&&!e.d.boss,sw=e.d.wr||20,sl=e.d.wl||40;boom(e.x,e.y,e.d.boss?2:air?e.d.r/34:e.d.r/22);
  if(air)wreck(e); // stürzt brennend und schlägt auf
  else if(e.d.ship){for(let i=0;i<5;i++)ev.push({t:i*.35,f:()=>splash(e.x+rr(-sw,sw),e.y+rr(-sl,sl)*.8,1.2)});debris(e.x,e.y,8,110)} // Schiff: Fontänen und Trümmer
@@ -62,15 +63,15 @@ function sim(dt){
   if(P.to>0){P.to-=dt;const q=1-Math.max(0,P.to)/P.to0;if(q<.6){P.tx=P.x;P.ty=H-50-q*q*320}}else guns(dt); // beim Start: geradeaus über die Piste, erst in der Luft schießen
   if(P.oil&&R()<dt*22)fx.push({x:P.x+rr(-3,3),y:P.y+18,vx:rr(-5,5),vy:80,life:1.2,m:1.2,r:rr(6,10),k:1}); // Ölfahne
   dmgSmoke(P.x,P.y+14,P.hp/P.hpm,dt,.9)} // beschädigt: erst dünne, dann schwarze Rauchfahne mit Flammen
- upAl(dt);
- for(const b of pb){b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.y<-XT-40||b.y>H+XB+40||b.x<-40||b.x>W+40)b.dead=1}
+ upAl(dt);if(st=='play')upSperr(dt);
+ for(const b of pb){b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.nh!=null&&(b.nh-=dt)<=0||b.y<-XT-40||b.y>H+XB+40||b.x<-40||b.x>W+40)b.dead=1}
  for(const b of eb){b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.nh!=null){if((b.nh-=dt)<=0)b.dead=1;continue} // Leuchtspur in Masthöhe: geht unter Ren hindurch ins Ziel
  if(b.fz!=null){if((b.fz-=dt)<=0){b.dead=1;flakBurst(b)}continue} // Zeitzünder: trifft nur durch die Sprengwolke
   if(b.y<-XT-40||b.y>H+XB+40||b.x<-40||b.x>W+40){b.dead=1;continue}
   if(P.dead<=0&&(b.x-P.x)**2+(b.y-P.y)**2<(5+(b.k?6:4))**2){b.dead=1;hitP(b.d);continue}
   for(const a of al)if((a.st=='fly'||a.st=='burn')&&(b.x-a.x)**2+(b.y-a.y)**2<(a.d.r*.62)**2){b.dead=1;allyHit(a,b.d);break}}
  for(const e of en){upE(e,dt);if(e.dead)continue;
-  if(!e.d.boss)for(const b of pb){const br=e.d.r*.85+4;if(!b.dead&&Math.abs(b.x-e.x)<br&&Math.abs(b.y-e.y)<br&&(b.x-e.x)**2+(b.y-e.y)**2<br*br){b.dead=1;e.byP=!!b.pl;e.byK=!!b.wg;if(b.pl)P.hits++;if(b.pl||b.wg)aiHit(e,b);hurt(e,b.d);if(b.d>2||R()<.22)hitFx(b.x,b.y,b.d>2?1.3:.5);else fx.push({x:b.x,y:b.y,vx:rr(-60,60),vy:rr(-60,0),life:.25,m:.25,r:2,k:2})}}
+  if(!e.d.boss)for(const b of pb){const br=e.d.r*.85+4;if(!b.dead&&Math.abs(b.x-e.x)<br&&Math.abs(b.y-e.y)<br&&(b.x-e.x)**2+(b.y-e.y)**2<br*br){b.dead=1;e.byP=!!b.pl;e.byK=!!b.wg;e.byJ=!!b.jg;e.byF=!!b.fl;if(b.pl)P.hits++;if(b.pl||b.wg||b.jg)aiHit(e,b);hurt(e,b.d);if(b.d>2||R()<.22)hitFx(b.x,b.y,b.d>2?1.3:.5);else fx.push({x:b.x,y:b.y,vx:rr(-60,60),vy:rr(-60,0),life:.25,m:.25,r:2,k:2})}}
   if(!e.dead&&!e.d.g&&P.dead<=0&&e.y>0&&Math.abs((e.gs||1)-1)<.12&&e.st!=='out'&&(e.x-P.x)**2+(e.y-P.y)**2<(e.d.r*.7+7)**2){e.byP=1;hurt(e,6);hitP(e.d.ram*DIF[dif].dm)}}
  upWrecks(dt);
  for(const f of fx){f.life-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.k==3)f.r+=700*dt;if(f.sp)f.a+=f.sp*dt;if(f.gv)f.gs-=f.gv*dt}capFx();

@@ -870,6 +870,16 @@ const MODELS = {
     return finishModel(m, { hullW: hw, funTop: 2.6, mats: JMERC });
   } },
   jdd: { build: () => { const r = MODELS.cruiser.build(); return { ...r, mats: JNAVY }; } }, // Zerstörer der Kaiserlichen Marine: Rumpf des Kreuzermodells in Marinegrau
+  jca: { build: () => { // Schwerer Kreuzer der Myōkō-Klasse: langer schlanker Rumpf, fünf Doppeltürme (drei vorn, zwei achtern), Pagodenbrücke, zwei Schornsteine
+    const m = new Mesh(), hw = hull(m, -9.2, 9.2, [[0, .85], [.08, 1.15], [.35, 1.42], [.6, 1.42], [.8, 1.1], [.93, .55], [1, .06]], 0.5);
+    for (const y of [6.3, 5.0, 3.7, -5.0, -6.4]) kDisc(m, 0, y, 0.55, 0.72, 0.12, MT.STEEL);
+    kBox(m, 0, 1.0, 3.0, 1.5, 0.8, 0.55, MT.SUPER); kBox(m, 0, 1.4, 2.9, 1.1, 0.65, 1.35, MT.SUPER); kBox(m, 0, 1.8, 2.7, 0.75, 0.6, 2.0, MT.SUPER); kBox(m, 0, -4.1, -2.9, 1.3, 0.7, 0.55, MT.SUPER);
+    m.ellipsoid([0, 0.45, 1.5], [0.48, 0.62, 0.95], MT.FUNNEL, 8, 16); m.ellipsoid([0, -1.2, 1.4], [0.4, 0.45, 0.8], MT.FUNNEL, 8, 16);
+    shipKit(m, { boats: [[1.05, -0.2, 0.55], [-1.05, -0.2, 0.55]], rafts: [[1.05, 1.6, 0.55], [-1.05, 1.6, 0.55], [1.0, -3.6, 0.55], [-1.0, -3.6, 0.55]], vents: [[0.6, -2.3, 0.55], [-0.6, -2.3, 0.55]],
+      hatch: [[0, 7.4, 0.55, 0.45, 0.4], [0, -7.7, 0.55, 0.5, 0.5]], chains: [[0.2, 7.4, 8.6, 0.55], [-0.2, 7.4, 8.6, 0.55]], glass: [[0, 2.72, 2.4, 0.7, 0.08]],
+      masts: [[0, 1.3, 2.4, 2.0, 1.4], [0, -2.6, 0.55, 2.2, 1.1]], bollards: [[0.9, -7.2, 0.55], [-0.9, -7.2, 0.55]] });
+    return finishModel(m, { hullW: hw, funTop: 2.5, mats: JNAVY });
+  } },
   bunker: { build: () => { // achteckiger Betonbunker
     const m = new Mesh();
     addBody(m, bodyDef({ y0: -2.3, y1: 2.3, n: 5, W: [[0, 1.3], [.27, 2.3], [.73, 2.3], [1, 1.3]], H: [[0, 0.55], [1, 0.55]], Z: 0.55 }), MT.CONCRETE, 30, 30);

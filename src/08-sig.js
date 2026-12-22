@@ -9,7 +9,7 @@ const SIG={rng:210,slow:.35,auto:4,
 let SIGO=0; // Fächer offen (Restzeit)
 const sigWm=()=>al.find(a=>isWm(a)&&flying(a));
 /* Gibt es etwas zu schützen? Bomber und Nachzügler im Verband oder eigene Schiffe */
-const sigProt=()=>al.some(a=>!isWm(a)&&flying(a)&&!a.inv)||al.some(a=>a.own&&a.d.ship&&a.st==='ship');
+const sigProt=()=>al.some(a=>!isWm(a)&&!a.jagd&&flying(a)&&!a.inv)||al.some(a=>a.own&&a.d.ship&&a.st==='ship');
 /* Ziel vor Rens Nase: vorn, nah an seiner Flugbahn */
 function sigTarget(){let b=null,bs=1e9;for(const e of en){if(e.dead||e.d.g||e.y<20||e.y>P.y-20)continue;const s=Math.abs(e.x-P.x)*2.2+(P.y-e.y)*.4;if(Math.abs(e.x-P.x)<130&&s<bs){bs=s;b=e}}return b}
 /* Befehl geben; Rückgabe: angekommen ja oder nein */
@@ -23,8 +23,8 @@ function sigDone(a){a.cmd='frei';a.ctg=null;a.rock=.7}
 /* ---- Bedienelemente (DOM, wie der Kanonenknopf) ---- */
 const SGB=document.getElementById('sig'),SGF=document.getElementById('sigf');let sgS=null;
 function sigBtn(){const a=st=='play'&&P&&P.dead<=0?sigWm():null,s=a?(a.cmd||'frei')+(SIGO>0?'o':''):'';if(s===sgS)return;sgS=s;SGB.hidden=!a;SGF.hidden=!(a&&SIGO>0);if(!a)return;
- if(!SGF.children)return;SGB.lastChild.style.visibility=SIGO>0?'hidden':'';const c=SIG.cmds.find(c=>c.k===(a.cmd||'frei'));SGB.lastChild.textContent=c.k==='schutz'&&!al.some(b=>!isWm(b)&&flying(b)&&!b.inv)?SIG.cmds[2].ns:c.n;
- for(const b of SGF.children){const k=b.dataset.k;b.classList.toggle('on',k===(a.cmd||'frei'));if(k==='schutz'){const ships=!al.some(x=>!isWm(x)&&flying(x)&&!x.inv);b.textContent=ships?SIG.cmds[2].ns:SIG.cmds[2].n;b.disabled=!sigProt()}}}
+ if(!SGF.children)return;SGB.lastChild.style.visibility=SIGO>0?'hidden':'';const c=SIG.cmds.find(c=>c.k===(a.cmd||'frei'));SGB.lastChild.textContent=c.k==='schutz'&&!al.some(b=>!isWm(b)&&!b.jagd&&flying(b)&&!b.inv)?SIG.cmds[2].ns:c.n;
+ for(const b of SGF.children){const k=b.dataset.k;b.classList.toggle('on',k===(a.cmd||'frei'));if(k==='schutz'){const ships=!al.some(x=>!isWm(x)&&!x.jagd&&flying(x)&&!x.inv);b.textContent=ships?SIG.cmds[2].ns:SIG.cmds[2].n;b.disabled=!sigProt()}}}
 function sigOpen(){if(!sigWm())return;snd('tok',{v:.5});SIGO=SIG.auto;sgS=null}
 function sigClose(){SIGO=0;sgS=null}
 {if(SGB&&SGF&&SGF.appendChild){SGB.addEventListener('pointerdown',e=>{e.stopPropagation&&e.stopPropagation();au();SIGO>0?sigClose():sigOpen()});SGB.addEventListener('contextmenu',e=>e.preventDefault&&e.preventDefault());

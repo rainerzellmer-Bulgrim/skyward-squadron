@@ -34,16 +34,16 @@ function wmPick(a){const w=a.w,cmd=a.cmd||'frei',guard=wGuard(a),dry=!a.wmg&&!a.
   if(s>bs){bs=s;best=e;mode=m}}
  if(home&&mode==='hunt'){best=null;mode='form'} // auf dem Heimweg nur noch decken und schützen
  if(best&&best!==a.wtk){if(mode==='cover')wSay(a,'cover',R()<.5?'Einer hinter dir, Ren! Ich hab ihn.':'Halt still, ich nehm ihn dir ab.');
-  else if(mode==='escort')wSay(a,'escort',best.tg&&best.tg.strag?'Ich bleib beim Nachzügler. Keiner kommt an ihn ran.':'Ich geh an die Bomber, da hängt einer dran.');
+  else if(mode==='escort')wSay(a,'escort',best.tg&&best.tg.jagd?'Da hängt einer an unseren Jungs. Ich geh hin.':best.tg&&best.tg.strag?'Ich bleib beim Nachzügler. Keiner kommt an ihn ran.':'Ich geh an die Bomber, da hängt einer dran.');
   else if(mode==='shake')wSay(a,'shake','Einer sitzt mir im Nacken! Ich zieh ihn vor deine Nase, Ren!')}
  a.wtk=best;a.wst=best?mode:'form'}
 /* Feuern entlang der Flugrichtung, wenn der Vorhaltepunkt vor der Nase liegt; nie durch Ren hindurch */
 function wmGuns(a,e,dt){const w=a.w;a.wfc-=dt;a.wcc-=dt;if(!e||!onScr(a,-4))return;const gm=GUNS.t97,gc=GUNS.t99,d=Math.hypot(e.x-a.x,e.y-a.y);if(d>w.rng)return;
  const t=d/gm.v,ax=e.x+(e.vx||0)*t*w.acc,ay=e.y+(e.vy||0)*t*w.acc;let da=Math.atan2(ay-a.y,ax-a.x)-a.hd;da=Math.atan2(Math.sin(da),Math.cos(da));if(Math.abs(da)>.09+e.d.r/Math.max(d,60)*.5)return;
  {const px=P.x-a.x,py=P.y-a.y,pd=Math.hypot(px,py);let pa=Math.atan2(py,px)-a.hd;pa=Math.atan2(Math.sin(pa),Math.cos(pa));if(pd<d&&Math.abs(pa)<.25)return}
- const shot=(g2,x0)=>{const an=a.hd+rr(-g2.spr,g2.spr),c=Math.cos(a.hd),sn=Math.sin(a.hd);pb.push({x:a.x-sn*x0+c*12,y:a.y+c*x0+sn*12,vx:Math.cos(an)*g2.v,vy:Math.sin(an)*g2.v,d:g2.d,k:g2.k,al:1,wg:1});muzzle(a.x-sn*x0+c*12,a.y+c*x0+sn*12,g2.k?5:3)};
- if(a.wmg>0&&a.wfc<=0){a.wfc=gm.rate*1.4;shot(gm,-3);shot(gm,3);snd('mg77',{x:a.x,y:a.y,v:.45,rj:.1});a.wmg=Math.max(0,a.wmg-2)}
- if(a.wca>0&&a.wcc<=0&&d<w.can20){a.wcc=gc.rate*1.6;shot(gc,-12);shot(gc,12);snd('can20',{x:a.x,y:a.y,v:.5,rj:.1});a.wca=Math.max(0,a.wca-2)}
+ const shot=(g2,x0)=>{const an=a.hd+rr(-g2.spr,g2.spr),c=Math.cos(a.hd),sn=Math.sin(a.hd);pb.push({x:a.x-sn*x0+c*12,y:a.y+c*x0+sn*12,vx:Math.cos(an)*g2.v,vy:Math.sin(an)*g2.v,d:g2.d*(a.w.dm??1),k:g2.k,al:1,...(a.jagd?{jg:1}:{wg:1})});muzzle(a.x-sn*x0+c*12,a.y+c*x0+sn*12,g2.k?5:3)};
+ if(a.wmg>0&&a.wfc<=0){a.wfc=gm.rate*1.4;shot(gm,-3);shot(gm,3);snd('mg77',{x:a.x,y:a.y,v:a.jagd?.25:.45,rj:.1});a.wmg=Math.max(0,a.wmg-2)}
+ if(a.wca>0&&a.wcc<=0&&d<w.can20){a.wcc=gc.rate*1.6;shot(gc,-12);shot(gc,12);snd('can20',{x:a.x,y:a.y,v:a.jagd?.28:.5,rj:.1});a.wca=Math.max(0,a.wca-2)}
  if(a.wmg<w.mg*.15&&!a.wlow){a.wlow=1;wSay(a,'low','Meine Trommeln sind fast leer, Ren.')}
  if(!a.wmg&&!a.wca&&a.wlow<2){a.wlow=2;a.rcd=0;wSay(a,'dry','Ich bin leer. Ich bleib an dir dran.')}}
 /* Ein Schritt des Rottenfliegers */
@@ -66,7 +66,7 @@ function upWing(a,dt){const w=a.w;a.rcd-=dt;if(a.rock>0)a.rock-=dt;if((a.wtc-=dt
  if(P.dead<=0)wmGuns(a,att||a.wst!=='form'?e:null,dt)}
 const dhPrev=a=>{const v=a.hd-(a.hdo??a.hd);a.hdo=a.hd;return v*12};
 /* Druck durch Kōji: ein Gegner, den er von hinten vor der Nase hat, will ihn loswerden wie einen Verfolger */
-function wmPressure(e,dt){for(const a of al){if(!isWm(a)||!flying(a))continue;const dx=e.x-a.x,dy=e.y-a.y,d=Math.hypot(dx,dy);if(d>320||d<1)continue;
+function wmPressure(e,dt){for(const a of al){if(!isWm(a)&&!a.jagd||!flying(a))continue;const dx=e.x-a.x,dy=e.y-a.y,d=Math.hypot(dx,dy);if(d>320||d<1)continue;
  let da=Math.atan2(dy,dx)-a.hd;da=Math.atan2(Math.sin(da),Math.cos(da));if(Math.abs(da)>.3)continue;const six=(Math.cos(e.hd)*dx+Math.sin(e.hd)*dy)/d;e.prs+=dt*(six>.3?1.2:six>-.3?.7:.3)}}
 /* Markierung: ein kleiner Ockerwinkel unter Kōji, damit man ihn im Verband findet */
 function drawWingMark(a){if(!isWm(a)||a.st==='gone')return;const y=a.y+a.d.r+9;g.strokeStyle='rgba(184,154,90,.75)';g.lineWidth=2;g.beginPath();g.moveTo(a.x-6,y);g.lineTo(a.x,y+5);g.lineTo(a.x+6,y);g.stroke()}

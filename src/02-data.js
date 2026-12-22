@@ -47,14 +47,15 @@ const EN={
  pc:{n:'Korvette',s:'boat',r:24,hp:16,sc:1,ai:'boat',g:1,ship:1,dv:-16,wr:16,wl:42,wu:340,rot:0,tu:[[0,6]],ts:'tur_aa',rate:1.6,fire:{n:1,sp:0,v:240,at:'ta',k:1},acc:.4,zz:{v:12,p:8},bd:8},
  aa:{n:'Flakstellung',s:'flak',r:19,hp:8,sc:1,ai:'ground',g:1,rot:0,tu:[[0,0]],ts:'tur_aa',rate:1.4,fire:{n:1,sp:0,v:250,at:'ta',k:1,fz:{r:28,sc:40}},acc:.5,bd:8},
 };
-/* Eigene Schiffe und Flak am Boden (09-harbor.js): ship = Schiff (wr/wl halbe Breite und Länge in px), aa = eigene Flak (rate, rng, r = Wirkradius, dm = Schaden, sc = Streuung, acc = Vorhalt) */
+/* Eigene Schiffe und Flak am Boden (09-harbor.js): ship = Schiff (wr/wl halbe Breite und Länge in px), aa = eigene Flak (rate, rng, r = Wirkradius, dm = Schaden, sc = Streuung, acc = Vorhalt, n = Rohre je Salve, mg = leichte 25-mm-Flak mit Leuchtspur: rate, n = Schuss je Stoß, rng) */
 const AL_OWN={
- maru:{n:'Frachter',s:'maru',ship:1,g:1,hp:64,r:34,wr:20,wl:92,tu:[],aa:{rate:2.6,rng:300,r:22,dm:2,sc:46,acc:.3}},   // leichte Flak an Bord
- tanker:{n:'Tanker',s:'tanker',ship:1,g:1,hp:70,r:34,wr:18,wl:98,tu:[],aa:{rate:3,rng:300,r:22,dm:2,sc:46,acc:.3}},
- jdd:{n:'Zerstörer',s:'jdd',ship:1,g:1,hp:110,r:40,wr:24,wl:84,dv:-6,tu:[[0,-48],[0,10],[0,56]],ts:'tur_aa',aa:{rate:.85,rng:380,r:28,dm:3,sc:40,acc:.55}},
- muni:{n:'Munitionsschiff',s:'maru',ship:1,g:1,hp:46,r:34,wr:20,wl:92,tu:[],boom:1,aa:{rate:2.6,rng:300,r:22,dm:2,sc:46,acc:.3}}, // Frachter mit Munition: geht er unter, fliegt er in die Luft
+ maru:{n:'Frachter',s:'maru',ship:1,g:1,hp:64,r:34,wr:20,wl:92,tu:[],aa:{rate:2.6,rng:300,r:22,dm:2,sc:46,acc:.3,mg:{rate:1.9,n:4,rng:240}}},   // leichte Flak an Bord
+ tanker:{n:'Tanker',s:'tanker',ship:1,g:1,hp:70,r:34,wr:18,wl:98,tu:[],aa:{rate:3,rng:300,r:22,dm:2,sc:46,acc:.3,mg:{rate:1.9,n:4,rng:240}}},
+ jdd:{n:'Zerstörer',s:'jdd',ship:1,g:1,hp:110,r:40,wr:24,wl:84,dv:-6,tu:[[0,-48],[0,10],[0,56]],ts:'tur_aa',aa:{rate:.85,rng:380,r:28,dm:3,sc:40,acc:.55,mg:{rate:1.1,n:5,rng:280}}},
+ jca:{n:'Schwerer Kreuzer',s:'jca',ship:1,g:1,hp:210,r:50,wr:22,wl:128,dv:-4,tu:[[0,-88],[0,-70],[0,-52],[0,70],[0,90]],ts:'tur_aa',aa:{rate:.7,n:2,rng:440,r:32,dm:6,sc:46,acc:.55,mg:{rate:.8,n:6,rng:300}}}, // Myōkō-Klasse: 12,7-cm-Flak und viele 25-mm-Rohre
+ muni:{n:'Munitionsschiff',s:'maru',ship:1,g:1,hp:46,r:34,wr:20,wl:92,tu:[],boom:1,aa:{rate:2.6,rng:300,r:22,dm:2,sc:46,acc:.3,mg:{rate:1.9,n:4,rng:240}}}, // Frachter mit Munition: geht er unter, fliegt er in die Luft
  revet:{n:'Splitterschutzwall',s:'zero',draw:'revet',g:1,hp:40,r:30,tgt:1,lost:'Der Splitterschutzwall ist getroffen'}, // Erdwall am Flugfeld mit einer Zero, daneben Hirano
- aaj:{n:'Flakstellung',s:'flak',g:1,hp:20,r:19,inv:1,tu:[[0,0]],ts:'tur_aa',aa:{rate:1.5,rng:400,r:28,dm:3,sc:40,acc:.5}}, // 25-mm-Zwillinge und 12,7-cm-Batterien rund um den Hafen
+ aaj:{n:'Flakstellung',s:'flak',g:1,hp:20,r:19,inv:1,tu:[[0,0]],ts:'tur_aa',aa:{rate:1.35,rng:420,r:30,dm:6,sc:38,acc:.5,mg:{rate:1.3,n:5,rng:300}}}, // 25-mm-Zwillinge und 12,7-cm-Batterien rund um den Hafen
 };
 /* Verbündete im Verband: hp, r = Trefferradius, gun = Bordschütze (rng Reichweite, fwd = nur nach vorn), inv = kann nicht fallen (nur durch das Drehbuch) */
 const AL={
@@ -63,6 +64,8 @@ const AL={
   /* als Rottenflieger (wing) mit eigener KI (08-wing.js): v/vmax = Tempo, tr = Wendigkeit (enger als jeder US-Jäger), leash = wie weit er sich von Ren löst,
      rng = Schussweite, can20 = Entfernung für die 20 mm, acc = Vorhalt, mg/can = Munition wie bei Ren */
   wm:{v:270,vmax:340,tr:2.6,leash:430,rng:330,can20:210,acc:.8,mg:1360,can:120},
+  /* als Jäger der eigenen Ketten (jagd, 08-jagd.js): jagt selbstständig, greift auch die Bomber an, kann fallen; hp = Zelle, dm = Anteil am vollen Schaden, ret = Zelle, ab der mancher heimfliegt */
+  jg:{v:265,vmax:335,tr:2.3,rng:260,can20:150,acc:.5,mg:1360,can:120,hp:7,dm:.3,ret:.5},
   wmNeu:{tr:2.2,leash:340,rng:280,can20:180,acc:.55}}, // der junge Ersatzmann (4b, 5b): weniger Vorhalt, schießt erst näher, dreht weiter
  betty:{n:'G4M1',s:'betty',hp:80,r:52,gun:{rate:.9,rng:230,v:560}},      // Heckstand mit 20 mm, Rumpfstände mit 7,7 mm
  ...AL_OWN,
@@ -110,8 +113,8 @@ const TER_M4={type:'coast',pal:'rabaul',seed:31,open:500,volc:1,dirt:1,
   ...street(70,2700,90,4900,30,1),...town(400,470,4500,5100,10,2),
   {t:'road',x1:0,d1:5600,x2:480,d2:5640,w:8},{t:'road',x1:0,d1:6050,x2:480,d2:6020,w:8},{t:'road',x1:0,d1:6480,x2:480,d2:6500,w:8},{t:'road',x1:150,d1:5300,x2:160,d2:6800,w:8},{t:'road',x1:320,d1:5300,x2:330,d2:6800,w:8},
   ...street(0,5600,480,5640,26,3),...street(0,6050,480,6020,26,4),...street(0,6480,480,6500,28,5),...street(150,5300,160,6800,26,6),...street(320,5300,330,6800,26,7)],
- own:[['maru',250,900],['jdd',300,1500],['tanker',215,2100,{pid:'n1'}],['maru',300,2700],['jdd',230,3200],['maru',280,3700],['maru',215,4300],['jdd',290,4900],
-  ['aaj',60,1950],['aaj',462,2650],['aaj',440,3350],['aaj',78,3600],['aaj',445,4150],['aaj',64,4650]],
+ own:[['maru',250,900],['jdd',300,1500],['tanker',210,2090,{pid:'n1'}],['maru',335,2300],['jdd',215,2720],['maru',330,2880],['jca',262,3260],['maru',325,3640],['maru',212,3780],['jdd',325,4200],['maru',215,4330],['jca',275,4720],
+  ['aaj',60,1950],['aaj',462,2650],['aaj',78,2950],['aaj',440,3350],['aaj',78,3600],['aaj',445,3800],['aaj',72,4050],['aaj',445,4150],['aaj',455,4500],['aaj',64,4650]],
  plume:[[470,1250,1]],defs:[]};
 // Mission 5: Truk, 17. Februar 1944. Erst kreist Ren über dem Flugfeld von Eten (Boden zieht langsam), dann geht es nach Norden über die Lagune:
 // links Dublon mit dem Seeflughafen, rechts Fefan, am Ende Moen. Bombentrichter und ausgebrannte Maschinen in Reihen am Flugfeld (crater, wreck)
@@ -148,20 +151,23 @@ function M5(ohne){const K=ohne?'ren':'koji',v=(a,b)=>ohne?b:a;
 /* Mission 4 in zwei Fassungen: mit Kōji (m4) und ohne ihn (m4b, wenn Kōji über den Russell-Inseln verwundet und heimgeschickt wurde). Gleicher Angriff, andere Stimmen im Funk.
    b25 kommen als Kette in Masthöhe und halten auf die Schiffe zu, p38 decken sie von oben */
 function M4(ohne){const K=ohne?'ren':'koji',v=(a,b)=>ohne?b:a;
- return{id:ohne?'m4b':'m4',base:'m4',alt:ohne,after:'m4_nach',before:'m4_vor',name:'Die Stadt unter dem Vulkan',date:'2. November 1943',place:'Rabaul',act:0,layer:'Hafen und Vulkan',pl:'a6m2',terrain:TER_M4,v:55,ash:1,
+ return{id:ohne?'m4b':'m4',base:'m4',alt:ohne,after:'m4_nach',before:'m4_vor',name:'Die Stadt unter dem Vulkan',date:'2. November 1943',place:'Rabaul',act:0,layer:'Hafen und Vulkan',pl:'a6m2',terrain:TER_M4,v:44,ash:1,
  obj:'Halte den Simpson-Hafen. Lass die Mitchells nicht an die Schiffe.',goal:{t:'ships',need:[4,5,6]},
- allies:[{k:'zero',x:80,y:430,inv:1},{k:'zero',x:400,y:440,inv:1},...[{k:'zero',wing:1,inv:1,who:ohne?'neu':'koji'}]],
- script:[say(2,'funk','Alarm! Großer Verband aus Süden, sehr tief über der Bucht!'),say(6,K,v('Mitchells, in Masthöhe. Die wollen an die Schiffe, Ren!','Mitchells in Masthöhe. Sie wollen an die Schiffe.')),
-  ...grp(7,'b25',3,170,95,.25),...grp(11,'p38',2,120,240,.4),
-  say(17,'funk','Die Flak schießt über den ganzen Hafen. Achtet auf die eigenen Sprengwolken!'),...grp(19,'b25',3,140,95,.25),...grp(24,'p38',2,90,300,.4,{from:'s'}),
-  ...grp(31,'b25',2,240,95,.3),...grp(32,'b25',1,120,0,0,{dmin:1}),...grp(36,'p38',2,100,280,.4),...grp(37,'p38',1,240,0,0,{dmin:2}),
-  say(41,K,v('Der Tanker! Sie haben es auf den Tanker abgesehen!','Der Tanker … Sie gehen auf den Tanker.')),evt(41,'obj',{id:'n1'}),...grp(43,'b25',3,150,95,.25),...grp(50,'p38',2,140,200,.4),
-  ...grp(56,'b25',3,180,95,.25),...grp(58,'p38',2,60,360,.4,{from:'s',dmin:1}),say(63,'funk','Sie werfen Phosphor auf die Flak! Die nächste Welle kommt über den Tavurvur!'),...grp(65,'p38',2,120,240,.3,{dmin:1}),
-  ...grp(70,'b25',3,140,95,.25),...grp(76,'p38',2,90,300,.4),...grp(82,'b25',2,200,100,.3),...grp(83,'b25',1,330,0,0,{dmin:2}),
-  ...grp(90,'p38',2,100,280,.4,{from:'s'}),...grp(94,'b25',3,160,95,.25),...grp(100,'p38',2,130,220,.4,{dmin:1}),
-  say(108,K,v('Sie drehen ab. Der Hafen brennt, aber er schwimmt noch.','Sie drehen ab. Der Hafen brennt, aber er schwimmt noch.')),evt(116,'end')],
+ allies:[{k:'zero',x:90,y:470,jagd:1},{k:'zero',x:140,y:510,jagd:1},{k:'zero',x:340,y:510,jagd:1},{k:'zero',x:390,y:470,jagd:1},{k:'zero',wing:1,inv:1,who:ohne?'neu':'koji'}],
+ script:[say(2,'funk','Alarm! Großer Verband aus Süden, sehr tief über der Bucht! Alle Ketten an den Feind!'),say(6,K,v('Mitchells, in Masthöhe. Die wollen an die Schiffe, Ren!','Mitchells in Masthöhe. Sie wollen an die Schiffe.')),
+  ...grp(7,'b25',4,95,95,.25),...grp(10,'p38',4,90,100,.35),
+  say(16,'funk','Die Flak schießt über den ganzen Hafen. Achtet auf die eigenen Sprengwolken!'),evt(16,'sperr',{dur:9}),...grp(18,'b25',3,140,95,.25),...grp(20,'b25',2,190,100,.25),...grp(24,'p38',2,90,300,.4,{from:'s'}),
+  evt(28,'jagd',{n:3}),say(28,'funk','Dritte Kette von Vunakanau ist da. Sie gehen in den Verband hinein!'),
+  ...grp(31,'b25',4,100,95,.3),...grp(35,'p38',4,80,105,.35),...grp(37,'p38',1,240,0,0,{dmin:2}),evt(38,'sperr',{dur:8}),
+  say(41,K,v('Der Tanker! Sie haben es auf den Tanker abgesehen!','Der Tanker … Sie gehen auf den Tanker.')),evt(41,'obj',{id:'n1'}),...grp(43,'b25',4,110,90,.25),...grp(47,'b25',1,240,0,0,{dmin:1}),...grp(50,'p38',2,140,200,.4),
+  evt(54,'jagd',{n:3}),...grp(56,'b25',5,60,90,.2),...grp(58,'p38',2,60,360,.4,{from:'s'}),
+  say(62,'funk','Sie werfen Phosphor auf die Flak! Die nächste Welle kommt über den Tavurvur!'),evt(62,'phos',{dur:9}),...grp(63,'b25',3,150,90,.25),...grp(65,'p38',4,90,100,.3),
+  say(71,'funk','Die Kreuzer feuern mit allem, was sie haben. Bleibt aus ihrer Schusslinie!'),evt(71,'sperr',{dur:14,n:1.6}),...grp(72,'b25',5,60,90,.2),...grp(76,'p38',2,90,300,.4),
+  evt(79,'jagd',{n:3}),say(79,K,v('Unsere kommen zurück. Frisch aufgetankt, die verrückten Hunde.','Unsere Ketten sind wieder da.')),...grp(82,'b25',4,100,95,.3),...grp(83,'b25',1,240,0,0,{dmin:2}),
+  ...grp(89,'p38',4,80,105,.4,{from:'s'}),evt(92,'sperr',{dur:10,n:1.3}),...grp(93,'b25',5,60,90,.2),...grp(99,'p38',2,130,220,.4,{dmin:1}),...grp(101,'b25',2,180,120,.3),
+  say(109,K,v('Sie drehen ab. Der Hafen brennt, aber er schwimmt noch.','Sie drehen ab. Der Hafen brennt, aber er schwimmt noch.')),evt(117,'end')],
  objs:[{id:'n1',t:'Der Tanker bleibt über Wasser',kind:'protect',hidden:1}],
- note:'Am 2. November 1943 griffen rund 75 B-25 und 80 P-38 der 5. US-Luftflotte die Schiffe im Simpson-Hafen und die Flakstellungen um Rabaul in Masthöhe an. Die Amerikaner verloren neun B-25 und neun P-38; bei ihnen ging der Tag als „Bloody Tuesday“ in die Geschichte ein. Rabaul blieb bis Kriegsende in japanischer Hand, wurde aber umgangen und von der Versorgung abgeschnitten.'}}
+ note:'Am 2. November 1943 griffen rund 75 B-25 und 80 P-38 der 5. US-Luftflotte die Schiffe im Simpson-Hafen und die Flakstellungen um Rabaul an. Im Hafen lagen auch die Schweren Kreuzer Myōkō und Haguro. Die Amerikaner verloren neun B-25 und neun P-38; bei ihnen ging der Tag als „Bloody Tuesday“ in die Geschichte ein. Rabaul blieb bis Kriegsende in japanischer Hand, wurde aber umgangen und von der Versorgung abgeschnitten.'}}
 /* ===== KAMPAGNE: 19 Missionen in vier Akten (siehe Story-Dokument). script fehlt = in Vorbereitung ===== */
 const ACTS=['Akt I · Weißer Reiher · 1943','Akt II · Akane · 1944','Akt III · Feuersturm · 1944/45','Akt IV · Kikusui · 1945'];
 const LEVELS=[

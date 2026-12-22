@@ -69,6 +69,7 @@ Die Module in `src/` werden in Dateinamen-Reihenfolge verkettet und teilen sich 
 | `06-manga.js` | Manga-Seiten: Figuren, Hintergründe, Sprechblasen, Entscheidungen, Missionskarten |
 | `07-missions.js` | Titel, Logbuch, Missionsstart und -ende |
 | `08-guns.js` | Bordwaffen mit Feuerdisziplin, Verband und Bordschützen, Drehbuch-Ereignisse, Funk |
+| `08-jagd.js` | Eigene Jäger (Verbündete mit `jagd: 1`): jagen selbstständig Jäger und Bomber, können fallen, Nachschub aus dem Drehbuch |
 | `08-sig.js` | Handzeichen an den Rottenflieger: Deck mich, Greif mein Ziel an, Schütz die Bomber oder Schiffe, Freie Jagd; kommen nur in Sichtweite an |
 | `08-wing.js` | Rottenflieger (Kōji, in 4b und 5b der junge Ersatzmann) mit eigener KI, folgt den Handzeichen: deckt Ren, schützt Bomber und Nachzügler, jagt freie Gegner, zieht Verfolger vor Rens Nase, eigene Munition |
 | `09-ai.js` | Gegner-KI: Rotten und Schwärme, Anflüge mit Ankündigung, Vorhalt, Thach Weave, Ausweichen, Rückkehr, Abzug; Flak mit Zeitzünder, Schiffe im Zickzack |
