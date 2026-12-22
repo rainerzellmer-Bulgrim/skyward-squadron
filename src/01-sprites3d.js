@@ -9,6 +9,7 @@ const ARTS = {
   // us: Hoheitszeichen nach Missionsdatum (ERA), das Bild wird bei einem neuen Abschnitt neu gerendert
   f4f: { s: 5.95, yaw: Math.PI, us: 1 }, f4u: { s: 5.95, yaw: Math.PI, us: 1 }, p38: { s: 5.95, yaw: Math.PI, us: 1 },
   f6f: { s: 5.95, yaw: Math.PI, us: 1, later: 1 }, b25: { s: 5.95, yaw: Math.PI, us: 1, later: 1 }, tbf: { s: 5.95, yaw: Math.PI, us: 1, later: 1 }, sb2c: { s: 5.95, yaw: Math.PI, us: 1, later: 1 },
+  a6m2k: { s: 5.95, yaw: Math.PI, later: 1 }, k5y: { s: 5.95, yaw: Math.PI, later: 1 }, // Schulmaschinen (Mission 6)
   boat: { s: 14 }, cruiser: { s: 14 }, maru: { s: 14, later: 1, ex: .72 }, tanker: { s: 14, later: 1, ex: .72 }, jdd: { s: 14, later: 1, ex: .8 }, jca: { s: 14, later: 1, ex: .8 }, // japanische Schiffe dunkler belichtet: Kriegsanstrich, matt
   bunker: { s: 14 }, flak: { s: 14 },
   tur_aa: { s: 14 }, tur_mid: { s: 14 }, tur_heavy: { s: 13, later: 1 },

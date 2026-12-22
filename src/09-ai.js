@@ -63,7 +63,7 @@ function evade(e){const d=e.d,m=mate(e);e.np++;e.prs=0;e.cd=2.2;
  if(m&&(m.st==='in'||m.st==='ext'||m.st==='turn'||m.st==='run'&&m.tgO==null)){m.tgO=1;warnSt(m,Math.max(.4,DIF[dif].tel*.7));
   if(d.tac==='weave'&&!THACH&&al.some(a=>a.who==='koji'&&flying(a))){THACH=1;radio('koji','Sie scheren über Kreuz! Der Zweite kommt auf dich zu, Ren.')}}}
 /* Abzug: wer als Angreifer der Bomber bedrängt wird oder schwer getroffen ist, gibt auf */
-function quits(e){return e.hp<e.mhp*.35||(e.role==='strike'&&(e.np>=2||e.hp<e.mhp*.55))}
+function quits(e){return !film()&&(e.hp<e.mhp*.35||(e.role==='strike'&&(e.np>=2||e.hp<e.mhp*.55)))}
 function leave(e){setSt(e,'leave');e.tgO=null;e.lv=e.y<H*.55?-1:1}
 function upFtr(e,dt){const d=e.d,bv=DIF[dif].bv;e.sT+=dt;e.cd=(e.cd||0)-dt;pressure(e,dt);
  if(e.tg&&!flying(e.tg)){e.tg=null;if(e.role==='strike')pickTarget(e)}

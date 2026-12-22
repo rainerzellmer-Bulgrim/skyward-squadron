@@ -1,7 +1,7 @@
-/* ===== DREHBUCH: Akt I als Manga-Szenen mit Entscheidungen =====
+/* ===== DREHBUCH: Manga-Szenen mit Entscheidungen =====
    Schreibweise (eine Anweisung pro Zeile):
    = LAYOUT [dunkel]        neue Seite. Layouts: 1, 2, 3, 2v, 1-2, 2-1, 4, s2, s3, w3, 1-3
-   [bild optionen]          neues Panel. Figur (ren, koji, otaka, hirano, akane, shimura) mit Bild (nah, augen, halb, profil, rücken, cockpit),
+   [bild optionen]          neues Panel. Figur (ren, koji, otaka, hirano, akane, shimura, sho, fumi, mitsu) mit Bild (nah, augen, halb, profil, rücken, cockpit),
                             Ausdruck (ruhig, ernst, zorn, trauer, schreck, lacht, lächelt, müde, kalt, weint), Seite (links, rechts),
                             Extras (schatten, haube, brille, fokus, linien, regen, silh) und Hintergrund (siehe BG in 06-manga.js).
                             ~klang spielt beim Erscheinen einen Klang aus MX (04-audio.js), z. B. ~siren; der Hintergrund bestimmt die Geräuschkulisse (AMB in 09-ton.js).
@@ -12,6 +12,7 @@
    ? Antwort -> marke {werte}   Entscheidung (aufeinanderfolgende ?-Zeilen gehören zusammen)
    :marke   -> marke   {koji+1, set code, set x=wert}   {if bedingung} vor jeder Zeile
    @mission id   @scene id   @ende id
+   @ende: Schlussseite aus ENDEN (06-manga.js); mit next geht die Geschichte nach dem Tippen weiter.
    Werte: ruf, herz, pflicht, koji, akane, otaka. Missionsausgang: m1=win|lose|down. */
 const SCENES={
 prolog:`
@@ -547,4 +548,189 @@ hirano: Dann flickt mich eben einer. Ausnahmsweise.
 !! ドォン
 @ende akt1
 `,
+m6_vor:`
+= 2 dunkel
+[floss]
+> Das Schiff sinkt in elf Minuten. Ren treibt mit zwanzig anderen an einem Floß.
+{if hiranotot} [ren nah müde nacht]
+{if hiranotot} > Hiranos Notizbuch hält er die ganze Nacht über Wasser.
+{if !hiranotot} [hirano nah zorn nacht]
+{if !hiranotot} hirano: Drei Jahre Rabaul, und dann ersaufe ich vor der eigenen Haustür? Kommt nicht in Frage.
+= 2
+[ren halb müde nacht links]
+{if !kojiheim} koji: Takigawa? Lebst du noch? Gut. Du schuldest mir elf Yen.
+{if kojiheim} ren (denkt): Akane. Welche Farbe hat der Himmel jetzt bei dir?
+[dämmerung]
+> Im Morgengrauen zieht ein Zerstörer sie aus dem Wasser. Mehr als die Hälfte der Männer findet er nicht mehr.
+= 2-1
+[otaka halb ernst]
+otaka: Die Flotte stellt neue Trägergruppen auf. Du machst aus Schuljungen Jagdflieger.
+[ren nah ernst links]
+ren: Wie viele Flugstunden haben sie?
+[flugheim]
+> Atsugi, Kantō-Ebene. April 1944. Über den Kiefern steht der Fuji, noch weiß.
+otaka: Weniger als du vor deinem ersten Einsatz. Viel weniger. Fahr vorher nach Hause, Takigawa. Drei Tage.
+{if !hiranotot} -> heim
+= 2
+[yokohama]
+> Yokohama. Die Adresse aus Hiranos Notizbuch. Die Tür geht auf, bevor Ren klopft.
+[fumi halb ruhig]
+fumi: Sie sind Takigawa. Vater hat Sie beschrieben. Kommen Sie herein.
+= 3
+[ren nah trauer]
+{if hiranoversprechen} ren: Ich habe es ihm versprochen. Ich soll Ihnen sagen, dass er gute Arbeit gemacht hat.
+{if !hiranoversprechen} ren: Ich bin gekommen, weil Ihr Vater …
+[fumi nah trauer]
+fumi: Ich bin Krankenschwester. Ich sehe es den Leuten an, bevor sie den Mund aufmachen.
+[brief #5a4a3a]
+> Ren legt das Notizbuch auf den Tisch. Der Rand ist schwarz vom Öl und gewellt vom Salzwasser.
+= 2
+[fumi augen ernst]
+fumi: Behalten Sie es. Da steht drin, wie man Ihren Motor am Leben hält. Bringen Sie es mir, wenn der Krieg aus ist. Selbst.
+[ren profil ernst]
+ren: Selbst. Jawohl.
+{set notizbuch}
+-> fuka
+:heim
+= 3
+[yokohama]
+> Yokohama. Hirano steht vor der eigenen Tür, auf einen Stock gestützt, und klopft nicht.
+[hirano nah müde]
+ren: Klopfen, Oyaji. Das ist kein Motor.
+[fumi halb zorn]
+fumi: Drei Jahre! Und dünn bist du geworden!
+= 2
+[hirano nah lacht]
+hirano: Hab ich es nicht gesagt? Sie schimpft.
+[fumi nah weint]
+{if hiranoversprechen} fumi: Er hat geschrieben, dass Sie mich sonst allein besucht hätten. Danke, dass Sie das nicht mussten.
+{if !hiranoversprechen} fumi: Danke, dass Sie ihn heimgebracht haben.
+:fuka
+= 2
+[färberei]
+> Fukagawa. Über dem Kanal hängen noch drei rote Bahnen. Früher waren es dreißig. Die Bottiche färben jetzt Khaki für das Heer.
+[akane nah schreck]
+akane: Ren? Im Radio haben sie nichts von einem Schiff gesagt.
+= 2-1
+[ren nah lächelt links]
+ren: Von Schiffen sagen sie nie etwas.
+[akane nah weint]
+{if briefwahr} akane: Ich weiß. Du hast mir die Wahrheit geschrieben. Ich habe jede Zeile zweimal gelesen.
+{if !briefwahr} akane: Du hast geschrieben, der Abend sei grün und alles sei ruhig. Ich habe es dir nie geglaubt.
+[schule]
+> Am nächsten Morgen steht er vor ihrer Klasse. Zweiundvierzig Kinder starren ihn an.
+= 2
+[mitsu nah ruhig]
+mitsu: Fräulein Seto, ist das der mit dem Himmel?
+[mitsu halb lächelt schule]
+akane: Das ist er, Mitsu. Am Samstag fliegt er über den Tama. Da machen wir unseren Ausflug.
+mitsu: Dann winken wir! Mit etwas Rotem!
+= 3
+[sho halb ernst flugheim]
+sho: Flugschüler Kusaka! Aus Nagano! Zur Stelle, Herr Oberleutnant!
+[ren nah ruhig links]
+ren: Wie viele Stunden auf der Zero, Kusaka?
+[sho nah lächelt]
+sho: Elf! Aber auf den Geist kommt es an, sagen sie. Nicht auf die Stunden.
+= 2
+[koji halb lacht flugheim]
+{if kojiheim} > Kōji ist seit dem Herbst Fluglehrer. Er trägt Handschuhe, auch wenn es warm ist.
+{if !kojiheim} koji: Sieh dir die Gesichter an. So haben wir auch mal geguckt.
+{if kojiheim} koji: Ich bringe Kindern das Landen bei, und du schwimmst nach Hause. Typisch.
+[koji nah lächelt]
+koji: Nach den Schülern fliegen wir zwei. Filmkamera statt Kanone. Wer verliert, zahlt den Sake am Sumida.
+? „Dann bring genug Geld mit.“ {koji+1}
+? „Erst die Schüler. Dann du.“ {pflicht+1}
+{if kojiheim} @mission m6b
+@mission m6
+`,
+m6_nach:`
+= 2
+[koji halb lacht flugheim]
+{if m6=win} koji: Auf dem Film sieht man nur mein Heck. Den verbrenne ich heute noch.
+{if m6!=win} koji: Zwei Rollen Film, und auf beiden bist du. Sake, Herr Oberleutnant!
+[sho nah lächelt]
+{if m6_n1} sho: Sie haben uns alle vier erwischt. Aber die Amerikaner fliegen bestimmt nicht so wie Sie.
+{if !m6_n1} sho: Sie haben nicht alle von uns erwischt! Jetzt können die Amerikaner kommen!
+= 1
+[ren nah ernst links flugheim]
+ren: Kusaka. Die Amerikaner drehen nicht ab, weil einer mutig ist. Wir üben das am Montag. Und am Dienstag. Bis du es hasst.
+= 1
+[kirsche]
+> Sonntag am Sumida. Laternen gibt es keine mehr, Reiskuchen auch nicht. Die Kirschbäume wissen nichts davon.
+= 3
+[koji halb lacht kirsche]
+koji: … und da steht der Kommandant im Nachthemd im Graben und salutiert vor meinem Kochtopf!
+[akane nah lacht]
+> Akane lacht, bis ihr die Tränen kommen. Ren hat dieses Lachen anderthalb Jahre nicht gehört.
+[koji augen lächelt]
+> Kōji sieht sie an. Einen Atemzug zu lang.
+= 2
+[ren augen ernst]
+{if kojiheim} ren (denkt): Er war hier, all die Monate. Ich nicht.
+{if !kojiheim & kojiliest} ren (denkt): Er kennt ihre Briefe. Ich habe sie ihm selbst gegeben.
+{if !kojiheim & !kojiliest} ren (denkt): Darum wollte er immer ihre Briefe lesen.
+[koji profil ruhig]
+> Später holen die beiden Freunde Wasser am Fluss.
+? „Ich habe gesehen, wie du sie ansiehst.“ -> frag {herz+1, set kojifrage}
+? Nichts sagen. -> still {pflicht+1, set kojistill}
+:frag
+= 2
+[koji nah ernst kirsche]
+koji: Und ich habe gesehen, wie sie dich ansieht. Mehr gibt es da nicht zu sagen.
+[koji profil trauer]
+koji: Komm einfach zurück, Ren. Jedes Mal. Dann bleibt es so.
+{koji+1}
+-> letzter
+:still
+= 2
+[ren profil ernst]
+ren (denkt): Er ist mein Freund. Er war es schon, als ich sonst nichts hatte.
+[koji rücken kirsche]
+> Kōji wirft einen Stein ins Wasser. Die Ringe treiben mit den Blüten davon.
+{koji-1}
+:letzter
+= 2
+[kirschnacht]
+> Der letzte Abend. Die Stadt ist verdunkelt. Nur das Wasser hat noch Licht.
+[akane halb ruhig kirschnacht]
+akane: Morgen früh bist du wieder weg, und ich male wieder Himmel in Briefe.
+= 1
+[ren augen ruhig]
+? „Heirate mich. Wenn der Krieg vorbei ist.“ -> antrag {akane+2, herz+1, set verlobt}
+? Nichts versprechen, was der Krieg brechen kann. -> warten {pflicht+1, set gewartet}
+:antrag
+= 2-1
+[akane nah schreck]
+akane: Sagst du das, weil es schön klingt?
+[ren nah lächelt links]
+ren: Weil ich dann zurückkommen muss.
+[akane halb weint kirschnacht]
+akane: Ja. Aber fragen musst du noch einmal. Im Frieden. Ich will es hören, ohne dass ein Zug wartet.
+-> faden
+:warten
+= 2-1
+[ren nah trauer links]
+ren: Ich wollte dich etwas fragen. Aber nicht jetzt. Nach dem Krieg.
+[akane nah ernst]
+akane: Dann frag mich nach dem Krieg.
+[akane halb lächelt kirschnacht]
+akane: Ich weiß, was es ist, Ren. Die Antwort habe ich schon.
+:faden
+= 1-2
+[amulett]
+> Ein kleiner Beutel aus Stoff, zugezogen mit einem roten Faden aus der Färberei ihres Vaters.
+[akane nah lächelt]
+akane: Damit du den Weg zurück findest. Rot sieht man auch im Dunkeln.
+[ren nah ruhig links]
+> Er hängt ihn sich um den Hals, unter die Uniform.
+{set amulett}
+= 2 dunkel
+[sho rücken flugheim]
+> Shō bleibt in Atsugi. Zum Abschied spielt er auf der Mundharmonika ein Lied aus Nagano. Er trifft nicht jeden Ton.
+[meer nacht]
+> Mai 1944. Ren und Kōji laufen auf einem neuen Träger nach Süden aus. An Bord sind junge Piloten, und kaum einer ist je nachts gelandet.
+@ende m6
+`,
 };
+

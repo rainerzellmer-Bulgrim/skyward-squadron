@@ -54,7 +54,7 @@ function tonFlug(dt) {
   if (fq > .05) lp('f:fire', 'feuer', { v: fq * 1.2, x: fx0 }); else lpOff('f:fire', 1);
   if (LV.terrain && LV.terrain.volc || LV.ash) lp('f:volc', 'grollen', { v: .3, r: 1.5 }); else lpOff('f:volc');
   /* Geschosse knapp vorbei */
-  if (P.dead <= 0) for (const b of eb) { if (b.fz != null || b.wz) continue; const dx = b.x - P.x, dy = b.y - P.y; if (dx * dx + dy * dy < 1300) { b.wz = 1; snd('whiz', { x: b.x, rj: .15 }); } }
+  if (P.dead <= 0) for (const b of eb) { if (b.fz != null || b.wz || b.fm) continue; const dx = b.x - P.x, dy = b.y - P.y; if (dx * dx + dy * dy < 1300) { b.wz = 1; snd('whiz', { x: b.x, rj: .15 }); } }
   /* Funk: Rauschsperre an, Rauschen darunter, Musik und Effekte treten etwas zurück */
   if (RAD !== TR.rad) { if (RAD) snd('rOn', { v: TR.rad ? .6 : 1 }); else snd('rOff'); TR.rad = RAD; }
   if (RAD) lp('f:rad', 'rBed', { v: 1 }); else lpOff('f:rad', .2);
@@ -71,7 +71,8 @@ function vib(ms, k = 0) { if (SAVE.vib === 0 || typeof navigator === 'undefined'
 function tonHitP() { TR.hitT = lt; vib(22); snd('hitP', { x: P.x, rj: .15 }); }
 /* ---- Zwischensequenzen: Umgebung je Hintergrund, Lautmalerei, Klänge an Panels (~name) ---- */
 const AMB = { meer: ['wellen'], strand: ['wellen', 'dschungel'], torpedo: ['wellen'], nacht: ['nacht'], abend: ['grille'], sumida: ['grille'], dschungel: ['dschungel'], flugfeld: ['flugfeld'],
-  rabaul: ['flugfeld', 'grollen'], wall: ['flugfeld', 'feuer'], baracke: ['raum'], büro: ['raum', 'uhr'], brief: ['raum'], explosion: ['feuer'], rauch: ['feuer'], himmel: ['wind'], reiher: ['wind'], dämmerung: ['wellen'], schwarz: [] };
+  rabaul: ['flugfeld', 'grollen'], wall: ['flugfeld', 'feuer'], baracke: ['raum'], büro: ['raum', 'uhr'], brief: ['raum'], explosion: ['feuer'], rauch: ['feuer'], himmel: ['wind'], reiher: ['wind'], dämmerung: ['wellen'], schwarz: [],
+  floss: ['wellen'], flugheim: ['flugfeld'], yokohama: ['wander'], färberei: ['wander'], schule: ['raum'], kirsche: ['wander'], kirschnacht: ['nacht'], amulett: ['nacht'] };
 function tonAmb(list) { for (const id in LP) if (id.startsWith('m:') && !list.includes(id.slice(2))) lpOff(id, 1.5); for (const k of list) lp('m:' + k, k, { v: k === 'grollen' ? .5 : k === 'feuer' && list.length > 1 ? .6 : 1, fade: 1.2 }); TR.amb = list; }
 function tonPanel(toks) {
   if (!ac) return; let a = null; for (const t of toks) if (AMB[t]) { a = AMB[t].slice(); break; }

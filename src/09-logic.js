@@ -20,7 +20,7 @@ function boom(x,y,n=1){for(let i=0;i<4+n*5;i++){const a=rr(0,TAU),v=rr(20,120)*n
  for(let i=0;i<3+n*2;i++)fx.push({x,y,vx:rr(-40,40),vy:rr(-40,40),life:rr(.8,1.4),m:1.4,r:rr(14,24)*n**.5,k:1});
  for(let i=0;i<6+n*3;i++){const a=rr(0,TAU),v=rr(120,300);fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rr(.2,.5),m:.5,r:2,k:2})}
  shk=Math.max(shk,n*3);tonBoom(x,y,n)}
-function hurt(e,d){if(e.dead||e.y<-XT-10)return;if(e.armored){e.hit=.03;return}e.hp-=d;e.hit=.06;snd(e.d.ship?'hitShip':'hitE',{x:e.x,y:e.y,rj:.2});if(e.hp<=0)kill(e)}
+function hurt(e,d){if(e.dead||e.y<-XT-10||uebHurt(e,d))return;if(e.armored){e.hit=.03;return}e.hp-=d;e.hit=.06;snd(e.d.ship?'hitShip':'hitE',{x:e.x,y:e.y,rj:.2});if(e.hp<=0)kill(e)}
 /* Abschuss: zählt für den Spieler nur, wenn sein Geschoss den letzten Treffer gesetzt hat */
 function kill(e){e.dead=1;if(e.byP&&!e.d.part){P.kills++;objKill(e)}
  else if(e.byK){const k=al.find(isWm);if(k){k.kills++;if(R()<.5)wSay(k,'kill',R()<.5?'Der brennt.':'Einer weniger.')}} // Abschuss des Rottenfliegers
@@ -32,7 +32,7 @@ function kill(e){e.dead=1;if(e.byP&&!e.d.part){P.kills++;objKill(e)}
  if(e.d.part){const b=e.par;b.wrecks.push({ox:e.ox,oy:e.oy,r:e.d.r});if(e.d.eng)b.engLeft--;if(--b.left<=0){b.armored=false;flash=Math.max(flash,.35);shk=10}return}
  if(e.d.boss){eb=[];for(const p of e.parts||[])p.dead=1;for(let i=1;i<=16;i++)ev.push({t:i*.2,f:()=>boom(e.x+rr(-e.d.hx,e.d.hx),e.y+rr(-e.d.hy,e.d.hy),1.6)})}}
 /* Treffer am Spieler: die Zero hat keine Panzerung und keine selbstdichtenden Tanks */
-function hitP(dm=8){if(P.inv>0||P.dead>0||st!='play')return;P.inv=.22;P.hp-=dm;shk=Math.max(shk,6);hitFx(P.x+rr(-8,8),P.y+rr(-8,8),1.2);tonHitP();
+function hitP(dm=8){if(P.inv>0||P.dead>0||st!='play')return;if(film()){uebHitP(dm);return}P.inv=.22;P.hp-=dm;shk=Math.max(shk,6);hitFx(P.x+rr(-8,8),P.y+rr(-8,8),1.2);tonHitP();
  if(P.hp<=0){P.hp=0;boom(P.x,P.y,1.6);P.dead=1.6;shk=16;drag=null;P.cf=0}}
 function eFire(e,f){if(f.fz){flakFire(e,f);return}if(f.ring){for(let i=0;i<f.ring;i++)eShot(e.x,e.y,i/f.ring*TAU+e.t,f.v,f.k|0);return}const a=f.at=='ta'?e.ta:ang(e);for(let i=0;i<f.n;i++)eShot(e.x,e.y+(f.oy||0),a+(i-(f.n-1)/2)*f.sp+rr(-.04,.04),f.v,f.k|0)}
 /* Feuerstoß eines Jägers: die Rohre sind starr, die Geschosse fliegen entlang der Flugrichtung */
@@ -41,13 +41,14 @@ function upE(e,dt){e.t+=dt;e.hit-=dt;if(e.d.g&&!e.d.boss&&!e.d.part)e.y+=(V+(e.d
  switch(e.ai||d.ai){
  case'ftr':{// Jäger: Rotte, Anflug mit Ankündigung, Angriff mit Vorhalt, Ausweichen, Rückkehr
   upFtr(e,dt);break} // Zustände in 09-ai.js
+ case'sack':upSack(e,dt);break // Schleppsack (08-uebung.js)
  case'strafer':upStrafer(e,dt);break // Tiefangriff (09-harbor.js)
  case'boat':case'ground':{const T=nearT(e);if(T)e.ta=Math.atan2(T.y-e.y,T.x-e.x);break}
  case'part':e.ta=ang(e);break}
  if(d.fire&&!e.ai&&e.y>20&&e.y<H-60&&(e.fc-=dt)<=0){e.fc=d.rate*DIF[dif].fr;eFire(e,d.fire)}
  if(d.rot!==0&&dt>0&&!e.ai)e.rot+=((Math.atan2(e.y-py,e.x-px)-Math.PI/2)-e.rot)*Math.min(1,dt*10);
  if(!d.part&&e.st!=='out'&&e.y>-XT-20)dmgSmoke(d.g?e.x:e.x-Math.cos(e.hd||0)*d.r*.35,d.g?e.y:e.y-Math.sin(e.hd||0)*d.r*.35,e.hp/e.mhp,dt,d.g?1.5:d.r/24); // Rauch nach Zustand
- if(d.ai==='ftr'?e.t>110:(e.y>H+XB+140||e.x<-160||e.x>W+160||(e.y<-XT-160&&e.t>1.5&&!e.d.g)))e.dead=1}
+ if(d.ai==='ftr'?e.t>110:(e.y>H+XB+140||e.x<-160||e.x>W+160||(e.y<-XT-160&&e.t>1.5&&!e.d.g))&&d.ai!=='sack')e.dead=1}
 function sim(dt){
  if(st=='play')lt+=dt;if(home)home+=dt;
  while(st=='play'&&si<script.length&&script[si].t<=lt){const s=script[si++];if(s.say)radio(s.say,s.s);else if(s.fn)MEV[s.fn](s);else spawn(s.ty,s.x,s.o)}
@@ -71,9 +72,9 @@ function sim(dt){
   if(P.dead<=0&&(b.x-P.x)**2+(b.y-P.y)**2<(5+(b.k?6:4))**2){b.dead=1;hitP(b.d);continue}
   for(const a of al)if((a.st=='fly'||a.st=='burn')&&(b.x-a.x)**2+(b.y-a.y)**2<(a.d.r*.62)**2){b.dead=1;allyHit(a,b.d);break}}
  for(const e of en){upE(e,dt);if(e.dead)continue;
-  if(!e.d.boss)for(const b of pb){const br=e.d.r*.85+4;if(!b.dead&&Math.abs(b.x-e.x)<br&&Math.abs(b.y-e.y)<br&&(b.x-e.x)**2+(b.y-e.y)**2<br*br){b.dead=1;e.byP=!!b.pl;e.byK=!!b.wg;e.byJ=!!b.jg;e.byF=!!b.fl;if(b.pl)P.hits++;if(b.pl||b.wg||b.jg)aiHit(e,b);hurt(e,b.d);if(b.d>2||R()<.22)hitFx(b.x,b.y,b.d>2?1.3:.5);else fx.push({x:b.x,y:b.y,vx:rr(-60,60),vy:rr(-60,0),life:.25,m:.25,r:2,k:2})}}
-  if(!e.dead&&!e.d.g&&P.dead<=0&&e.y>0&&Math.abs((e.gs||1)-1)<.12&&e.st!=='out'&&(e.x-P.x)**2+(e.y-P.y)**2<(e.d.r*.7+7)**2){e.byP=1;hurt(e,6);hitP(e.d.ram*DIF[dif].dm)}}
- upWrecks(dt);
+  if(!e.d.boss)for(const b of pb){const br=e.d.r*.85+4;if(!b.dead&&Math.abs(b.x-e.x)<br&&Math.abs(b.y-e.y)<br&&(b.x-e.x)**2+(b.y-e.y)**2<br*br){b.dead=1;e.byP=!!b.pl;e.byK=!!b.wg;e.byJ=!!b.jg;e.byF=!!b.fl;if(b.pl)P.hits++;if(b.pl||b.wg||b.jg)aiHit(e,b);hurt(e,b.d);if(b.d>2||R()<.22)hitFx(b.x,b.y,b.d>2?1.3:.5);else if(!film())fx.push({x:b.x,y:b.y,vx:rr(-60,60),vy:rr(-60,0),life:.25,m:.25,r:2,k:2})}}
+  if(!film()&&!e.dead&&!e.d.g&&P.dead<=0&&e.y>0&&Math.abs((e.gs||1)-1)<.12&&e.st!=='out'&&(e.x-P.x)**2+(e.y-P.y)**2<(e.d.r*.7+7)**2){e.byP=1;hurt(e,6);hitP(e.d.ram*DIF[dif].dm)}}
+ upWrecks(dt);upUeb(dt);
  for(const f of fx){f.life-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.k==3)f.r+=700*dt;if(f.sp)f.a+=f.sp*dt;if(f.gv)f.gs-=f.gv*dt}capFx();
  for(const t of tx){t.life-=dt;t.y-=40*dt}
  pb=pb.filter(b=>!b.dead);eb=eb.filter(b=>!b.dead);en=en.filter(e=>!e.dead);fx=fx.filter(f=>f.life>0);tx=tx.filter(t=>t.life>0)}

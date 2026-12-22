@@ -4,15 +4,15 @@
 const FXMAX=420;let wr=[];
 const overLand=(x,y)=>TER.L?landAt(x,H+TER.D-y)>0.02:false;
 /* Rauch eines beschädigten Flugzeugs: erst dünn und grau, schwer getroffen schwarz mit Flammen; die Fahne bleibt in der Luft stehen */
-function dmgSmoke(x,y,f,dt,big=1){if(f>.6)return;const heavy=f<.3;
+function dmgSmoke(x,y,f,dt,big=1){if(f>.6||film())return;const heavy=f<.3;
  if(R()<dt*(heavy?26:12))fx.push({x:x+rr(-3,3)*big,y:y+rr(-3,3)*big,vx:rr(-6,6),vy:V*.92,life:heavy?1.7:1.1,m:heavy?1.7:1.1,r:rr(6,10)*big*(heavy?1.2:.8),k:1,dk:heavy?1:0});
  if(heavy&&R()<dt*20)fx.push({x:x+rr(-2,2)*big,y:y+rr(-2,2)*big,vx:rr(-8,8),vy:V*.8,life:.22,m:.22,r:rr(4,7)*big,k:6})}
 /* abfliegende Teile: dunkle Splitter, die sich drehen und nach unten wegfallen (werden kleiner) */
 function debris(x,y,n=4,v=90){for(let i=0;i<n;i++){const a=rr(0,TAU),s=rr(.3,1)*v;fx.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s+V*.5,life:rr(.7,1.4),m:1.4,r:rr(1.5,3.6),k:7,a:rr(0,TAU),sp:rr(-12,12),gs:1,gv:rr(.4,.8)})}}
 /* Treffer an einem Flugzeug: Funken, Splitter, ein Hauch Rauch */
-function hitFx(x,y,n=1){for(let i=0;i<3+2*n;i++){const a=rr(0,TAU),v=rr(80,220);fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rr(.12,.3),m:.3,r:2,k:2})}debris(x,y,1+n,70);fx.push({x,y,vx:0,vy:V*.9,life:.7,m:.7,r:rr(5,8)*n,k:1})}
+function hitFx(x,y,n=1){if(film())return;for(let i=0;i<3+2*n;i++){const a=rr(0,TAU),v=rr(80,220);fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rr(.12,.3),m:.3,r:2,k:2})}debris(x,y,1+n,70);fx.push({x,y,vx:0,vy:V*.9,life:.7,m:.7,r:rr(5,8)*n,k:1})}
 /* Mündungsfeuer: kurzes, mattes Aufblitzen an der Waffe */
-function muzzle(x,y,r=4){fx.push({x,y,vx:0,vy:0,life:.05,m:.05,r,k:8})}
+function muzzle(x,y,r=4){if(film())return;fx.push({x,y,vx:0,vy:0,life:.05,m:.05,r,k:8})}
 /* Fontäne beim Aufschlag im Wasser: grauweißer Ring und Gischt, die zurückfällt */
 function splash(x,y,s=1){snd(s>=1.5?'geysir':'splash',{x,y,rj:.1});fx.push({x,y,vx:0,vy:V,life:1.8,m:1.8,r:11*s,k:9});for(let i=0;i<6*s;i++){const a=rr(0,TAU),v=rr(10,40)*s;fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v+V,life:rr(.6,1.1),m:1.1,r:rr(4,8)*s,k:1,wt:1})}}
 /* Aufschlag an Land: Feuerball, Trümmer, eine Rauchsäule, die eine Weile steht */

@@ -27,8 +27,9 @@ In der App: Vollbild, hochkant, Bildschirm bleibt an, läuft offline. Die Zurüc
 
 ## Stand
 
-- Akt I vollständig spielbar: Missionen 1 bis 5 (April 1943 bis Februar 1944) mit den Varianten 4b und 5b, Ende mit Cliffhanger; Missionen 6 bis 19 (Akte II bis IV) in Vorbereitung
-- Historische Maschinen als 3D-Datenblätter: A6M2 Zero, D3A2, G4M1, F4F-4 Wildcat, F4U-1 Corsair, P-38G Lightning, B-25D Mitchell, F6F-3 Hellcat, TBF Avenger, SB2C Helldiver
+- Akt I vollständig spielbar: Missionen 1 bis 5 (April 1943 bis Februar 1944) mit den Varianten 4b und 5b; Akt II begonnen: Mission 6 „Kirschblüten“ (April 1944, mit Variante 6b), Spielstände vom Ende von Akt I gehen dort weiter; Missionen 7 bis 19 in Vorbereitung
+- Mission 6 ist ein Übungsflug ohne Gegner: Schießen auf den Schleppsack, danach Luftkampf mit der Filmkamera Typ 89 gegen vier Flugschüler und in Runden gegen Kōji
+- Historische Maschinen als 3D-Datenblätter: A6M2 Zero, D3A2, G4M1, F4F-4 Wildcat, F4U-1 Corsair, P-38G Lightning, B-25D Mitchell, F6F-3 Hellcat, TBF Avenger, SB2C Helldiver, Schulmaschinen A6M2-K und K5Y „Akatombo“
 - Bewaffnung der A6M2: 2 × 7,7 mm mit je 680 Schuss, 2 × 20 mm mit je 60 Schuss; keine Panzerung, keine selbstdichtenden Tanks
 - Zwischensequenzen als Manga-Seiten im Stil japanischer Farbholzschnitte (Indigo, Ocker, Krapprot) mit Entscheidungen; die Geschichte verzweigt nach Sieg, Niederlage und Abschuss wie bei Wing Commander
 - Nebenziele mit Folgen für die Geschichte, Funksprüche mit Porträt im Flug
@@ -71,6 +72,7 @@ Die Module in `src/` werden in Dateinamen-Reihenfolge verkettet und teilen sich 
 | `08-guns.js` | Bordwaffen mit Feuerdisziplin, Verband und Bordschützen, Drehbuch-Ereignisse, Funk |
 | `08-jagd.js` | Eigene Jäger (Verbündete mit `jagd: 1`): jagen selbstständig Jäger und Bomber, können fallen, Nachschub aus dem Drehbuch |
 | `08-sig.js` | Handzeichen an den Rottenflieger: Deck mich, Greif mein Ziel an, Schütz die Bomber oder Schiffe, Freie Jagd; kommen nur in Sichtweite an |
+| `08-uebung.js` | Übungsflug (`drill: 1`): Schleppsack, Filmkamera, Übungskampf in Runden, Eisenbahn und Schulflugzeuge als Kulisse |
 | `08-wing.js` | Rottenflieger (Kōji, in 4b und 5b der junge Ersatzmann) mit eigener KI, folgt den Handzeichen: deckt Ren, schützt Bomber und Nachzügler, jagt freie Gegner, zieht Verfolger vor Rens Nase, eigene Munition |
 | `09-ai.js` | Gegner-KI: Rotten und Schwärme, Anflüge mit Ankündigung, Vorhalt, Thach Weave, Ausweichen, Rückkehr, Abzug; Flak mit Zeitzünder, Schiffe im Zickzack |
 | `09-harbor.js` | Eigene Schiffe und Flak im Hafen, Mitchells im Tiefangriff, Vulkanrauch und Ascheregen (Mission 4); Splitterschutzwall, Tiefangriffe auf Bodenziele, Sturzbomber und das explodierende Munitionsschiff (Mission 5) |

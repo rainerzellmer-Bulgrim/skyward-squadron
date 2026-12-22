@@ -22,6 +22,9 @@ const CH={
  hirano:{n:'Hirano',hair:'tuch',wear:'arbeit',age:2,stub:1,side:1},
  akane:{n:'Akane',hair:'akane',wear:'bluse',f:1,side:1},
  shimura:{n:'Shimura',hair:'glatt',wear:'stab',glas:1,side:1},
+ sho:{n:'Shō',hair:'kurz',wear:'pilot',jung:1,side:1},
+ fumi:{n:'Fumi',hair:'schwester',wear:'kittel',f:1,side:1},
+ mitsu:{n:'Mitsu',hair:'pagen',wear:'schule',f:1,kind:1,side:1},
  funk:{n:'Funk'},
 };
 /* ---------- Werkzeuge: alle Formen in lokalen Einheiten aufbauen, gemalt wird in Pixeln (c._b = Grundmatrix) ---------- */
@@ -56,8 +59,10 @@ function clothes(c,h,dark){const W=h.wear,S=s=>s;
  else if(W==='pilot'){body();fl(c,PAPER);ft(c,.35);sk(c,2.2);pl(c,[-1.1,2.1,-.55,3.2,-.9,4.6],0);sk(c,1.6);pl(c,[1.1,2.1,.55,3.2,.9,4.6],0);sk(c,1.6);
   crv(c,[-.75,1.5,-.4,1.85,0,1.95,.4,1.85,.75,1.5,.82,1.85,.3,2.25,-.3,2.25,-.82,1.85],1);fl(c,PAPER);sk(c,2);pl(c,[.1,2.2,.35,3.1,.6,3.0,.3,2.15],1);fl(c,PAPER);sk(c,1.6);pl(c,[-.3,2.0,0,2.1],0);sk(c,1)}
  else if(W==='arbeit'){body();fl(c,PAPER);ft(c,.25);sk(c,2.2);crv(c,[-.8,1.55,0,1.95,.8,1.55,.9,1.9,0,2.3,-.9,1.9],1);fl(c,PAPER);sk(c,1.8);pl(c,[-1.6,2.4,-1.4,4.4],0);sk(c,1.2);pl(c,[1.6,2.4,1.4,4.4],0);sk(c,1.2)}
+ else if(W==='kittel'){body();fl(c,'#f7f0dc');sk(c,2.2);crv(c,[-.7,1.5,0,1.9,.7,1.5,.95,2.0,.15,2.35,0,2.1,-.15,2.35,-.95,2.0],1);fl(c,PAPER);sk(c,1.8);for(let i=0;i<4;i++){c.beginPath();c.arc(0,2.7+i*.5,.05,0,TAU);fl(c,INK)}pl(c,[-1.5,2.5,-1.3,4.6],0);sk(c,1.1);pl(c,[1.5,2.5,1.3,4.6],0);sk(c,1.1)}
+ else if(W==='schule'){body();fl(c,'#2c3b50');sk(c,2);pl(c,[-.95,1.62,-.5,1.45,0,2.2,.5,1.45,.95,1.62,1.1,2.3,0,2.75,-1.1,2.3],1);fl(c,'#3d4c60');sk(c,1.8);pl(c,[-.9,2.2,0,2.6,.9,2.2],0);sk(c,1.4,PAPER);pl(c,[-1.75,2.7,-1.1,2.7,-1.1,3.2,-1.75,3.2],1);fl(c,PAPER);sk(c,1.2);for(let i=0;i<2;i++){pl(c,[-1.62,2.86+i*.16,-1.24,2.86+i*.16],0);sk(c,1)}}
  else if(W==='bluse'){body();fl(c,'#2a2624');ft(c,.2);sk(c,2);pl(c,[-.62,1.58,0,2.35,.62,1.58,.4,1.5,0,1.9,-.4,1.5],1);fl(c,PAPER);sk(c,1.6)}}
-function hairBack(c,h){if(h.hair==='akane'){crv(c,[-1.22,-.5,-1.32,.6,-1.28,1.6,-1.1,2.3,-.5,2.1,0,1.5,.5,2.1,1.1,2.3,1.28,1.6,1.32,.6,1.22,-.5,.8,-1.5,0,-1.7,-.8,-1.5],1);fl(c,INK)}}
+function hairBack(c,h){if(h.hair==='pagen'){crv(c,[-1.18,-.5,-1.3,.3,-1.22,.98,-.6,1.05,.6,1.05,1.22,.98,1.3,.3,1.18,-.5,.8,-1.45,0,-1.62,-.8,-1.45],1);fl(c,INK)}if(h.hair==='schwester'){c.beginPath();c.ellipse(0,.55,1.12,.7,0,0,TAU);fl(c,INK)}if(h.hair==='akane'){crv(c,[-1.22,-.5,-1.32,.6,-1.28,1.6,-1.1,2.3,-.5,2.1,0,1.5,.5,2.1,1.1,2.3,1.28,1.6,1.32,.6,1.22,-.5,.8,-1.5,0,-1.7,-.8,-1.5],1);fl(c,INK)}}
 function hairFront(c,h,o){const H=h.hair,shine=(a,w=7)=>br(c,a,w,1.5,PAPER);
  if(o.helm){crv(c,[-1.14,.5,-1.18,-.6,-.8,-1.45,0,-1.62,.8,-1.45,1.18,-.6,1.14,.5,.95,.45,.9,-.45,0,-.8,-.9,-.45,-.95,.45],1);fl(c,'#2c2724');ft(c,.25);sk(c,2.2);pl(c,[0,-1.6,0,-.82],0);sk(c,1.2);
   if(o.brille){for(const s of[-1,1]){c.beginPath();c.ellipse(.42*s,.0,.34,.27,0,0,TAU);fl(c,'#3b3836');sk(c,2.6);c.beginPath();c.ellipse(.42*s-.08,-.06,.16,.08,-.4,0,TAU);fl(c,PAPER)}pl(c,[-.1,-.02,.1,-.02],0);sk(c,3)}
@@ -66,12 +71,15 @@ function hairFront(c,h,o){const H=h.hair,shine=(a,w=7)=>br(c,a,w,1.5,PAPER);
  if(H==='ren'){crv(c,[-1.06,-.15,-1.14,-.85,-.72,-1.45,0,-1.6,.72,-1.45,1.14,-.85,1.06,-.15,.9,-.5,.74,-.28,.6,-.56,.4,-.3,.2,-.6,-.02,-.28,-.24,-.58,-.44,-.32,-.62,-.6,-.86,-.36],1);fl(c,INK);shine([-.62,-1.18,-.2,-1.36,.25,-1.34]);shine([.4,-1.2,.68,-1.06],5)}
  else if(H==='koji'){crv(c,[-1.04,-.2,-1.12,-.9,-.7,-1.45,0,-1.58,.75,-1.45,1.12,-.92,1.04,-.25,.92,-.72,.5,-.85,.62,-.5,.38,-.82,-.3,-.86,-.8,-.72],1);fl(c,INK);shine([-.7,-1.1,-.1,-1.38,.5,-1.25],8);shine([-.5,-.95,.2,-1.1],4)}
  else if(H==='akane'){crv(c,[-1.08,.2,-1.16,-.8,-.7,-1.42,0,-1.55,.7,-1.42,1.16,-.8,1.08,.2,.92,-.3,.7,-.66,.25,-.8,.05,-.62,-.25,-.82,-.7,-.62,-.95,-.2],1);fl(c,INK);shine([-.75,-1.05,-.3,-1.3,.2,-1.32],7);br(c,[1.0,-.05,1.18,.5,1.12,1.1],7,2,AKA)}
+ else if(H==='kurz'){crv(c,[-1.0,-.3,-1.04,-.9,-.66,-1.38,0,-1.5,.66,-1.38,1.04,-.9,1.0,-.3,.93,-.62,.72,-.86,0,-.98,-.72,-.86,-.93,-.62],1);fl(c,INK);const r=SR(21);for(let i=0;i<26;i++){const a=Math.PI*(1.08+r()*.84),q=.86+r()*.1;pl(c,[Math.cos(a)*1.0*q,Math.sin(a)*1.45*q,Math.cos(a)*1.02*(q+.07),Math.sin(a)*1.47*(q+.07)],0);sk(c,.9,'#6d7584')}} // geschoren
+ else if(H==='pagen'){crv(c,[-1.12,.55,-1.2,-.7,-.72,-1.42,0,-1.55,.72,-1.42,1.2,-.7,1.12,.55,.93,.5,.9,-.36,.45,-.4,0,-.38,-.45,-.4,-.9,-.36,-.93,.5],1);fl(c,INK);shine([-.7,-1.05,-.2,-1.24,.35,-1.18],7)}
+ else if(H==='schwester'){crv(c,[-1.06,.35,-1.12,-.7,-.7,-1.38,0,-1.48,.7,-1.38,1.12,-.7,1.06,.35,.94,.05,.72,-.62,.05,-.86,-.66,-.6,-.94,.05],1);fl(c,INK);crv(c,[-1.02,-.92,-.92,-1.75,-.4,-1.98,.4,-1.98,.92,-1.75,1.02,-.92,0,-1.16],1);fl(c,'#f7f0dc');sk(c,2.2);pl(c,[-.9,-1.18,0,-1.4,.9,-1.18],0);sk(c,1.2)}
  else if(H==='glatt'){crv(c,[-1.02,-.35,-1.08,-1.0,-.6,-1.45,.1,-1.52,.75,-1.4,1.08,-.95,1.02,-.35,.92,-.78,.2,-.92,-.55,-.86,-.9,-.75],1);fl(c,INK);pl(c,[-.3,-.9,-.42,-1.42],0);sk(c,1.4,PAPER)}
  else if(H==='tuch'){crv(c,[-1.03,-.2,-1.08,-.8,-.7,-1.38,0,-1.46,.7,-1.38,1.08,-.8,1.03,-.2,.9,-.6,0,-.72,-.9,-.6],1);fl(c,PAPER);ft(c,.45);sk(c,2);crv(c,[-1.06,-.72,0,-.95,1.06,-.72,1.06,-.48,0,-.7,-1.06,-.48],1);fl(c,PAPER);sk(c,2);pl(c,[-.5,-.86,-.2,-.62],0);sk(c,1);pl(c,[.3,-.88,.55,-.64],0);sk(c,1);crv(c,[1.02,-.62,1.32,-.82,1.4,-.5,1.22,-.42],1);fl(c,PAPER);sk(c,1.8)}
  else if(H==='cap'){pl(c,[-1.06,-.82,-1.02,-1.02,1.02,-1.02,1.06,-.82],1);fl(c,PAPER);ft(c,.5);sk(c,2);crv(c,[-1.0,-1.0,-1.22,-1.55,-.6,-1.85,.6,-1.85,1.22,-1.55,1.0,-1.0],1);fl(c,'#1d1b1a');sk(c,2);
   crv(c,[-1.12,-.86,0,-.66,1.12,-.86,.9,-.98,0,-.85,-.9,-.98],1);fl(c,INK);sk(c,2);br(c,[-.6,-.85,0,-.74,.5,-.84],5,1,PAPER);c.beginPath();c.ellipse(0,-1.32,.16,.14,0,0,TAU);fl(c,PAPER);sk(c,1.2);pl(c,[0,-1.44,0,-1.2,-.1,-1.26,.1,-1.26],0);sk(c,1.2)}}
 function eyes(c,h,ex,o){const F=h.f,k=ex;
- for(const s of[-1,1]){const x0=.13*s,x1=.67*s,ex0=.4*s;let up=k==='zorn'||k==='kalt'?.035:k==='müde'?.05:k==='schreck'?-.05:0,ir=k==='schreck'?.05:k==='kalt'?.058:F?.1:.074;
+ for(const s of[-1,1]){const x0=.13*s,x1=.67*s,ex0=.4*s;let up=k==='zorn'||k==='kalt'?.035:k==='müde'?.05:k==='schreck'?-.05:0,ir=k==='schreck'?.05:k==='kalt'?.058:h.kind?.13:F?.1:h.jung?.09:.074;
   if(k==='lacht'){br(c,[x0,.06,ex0,-.06,x1,.04],2.5,4.5);continue}
   if(k==='trauer'||k==='weint')up+=s>0?0:0;
   const tl=k==='trauer'||k==='weint'?.07:0;
@@ -89,7 +97,7 @@ function mouth(c,h,k){const y=h.f?.84:.86;
  else if(k==='schreck'){c.beginPath();c.ellipse(0,y+.06,.1,.12,0,0,TAU);fl(c,INK)}
  else{const d=k==='trauer'||k==='ernst'||k==='kalt'||k==='weint'?.04:k==='lächelt'?-.05:0;br(c,[-.24,y+d,0,y-.01,.24,y+d],2.2,2.6);pl(c,[-.1,y+.12,.1,y+.12],0);sk(c,1.1)}}
 /* Kopf von vorn. o: s (Maßstab), x/y (Mitte), fl (Spiegeln), ex (Ausdruck), sch (harte Schattenhälfte), helm, brille */
-function head(c,h,o){c.save();c.translate(o.x,o.y);c.scale(o.s*(o.fl||1),o.s);MU=o.s;const ex=o.ex||'ruhig',F=h.f;
+function head(c,h,o){c.save();c.translate(o.x,o.y);if(h.kind)c.translate(0,o.s*.32);c.scale(o.s*(o.fl||1)*(h.kind?.84:1),o.s*(h.kind?.72:1));MU=o.s;const ex=o.ex||'ruhig',F=h.f;
  hairBack(c,h);clothes(c,h);
  pl(c,[-.46,.9,-.52,1.75,.52,1.75,.46,.9],1);fl(c,PAPER);sk(c,2.2);crv(c,[-.5,1.05,0,1.5,.5,1.05,.5,1.4,0,1.68,-.5,1.4],1);fl(c,INK); // Hals mit Schlagschatten
  for(const s of[-1,1]){crv(c,[.94*s,-.12,1.1*s,-.08,1.12*s,.3,.94*s,.48],0);fl(c,PAPER);sk(c,2)}
@@ -105,6 +113,7 @@ function head(c,h,o){c.save();c.translate(o.x,o.y);c.scale(o.s*(o.fl||1),o.s);MU
  if(h.mus){crv(c,[-.3,.74,-.14,.66,0,.7,.14,.66,.3,.74,.14,.76,0,.74,-.14,.76],1);fl(c,INK)}
  if(h.scar){pl(c,[-.62,-.5,-.38,.2],0);sk(c,1.8);for(let i=0;i<4;i++){const t=i/3;pl(c,[-.62+.24*t-.05,-.5+.7*t,-.62+.24*t+.05,-.5+.7*t+.02],0);sk(c,1)}}
  if(h.stub){const r=SR(9);for(let i=0;i<70;i++){const a=r()*Math.PI,rr2=.55+r()*.75;const x=Math.cos(a)*rr2*.75,y=.75+Math.sin(a)*rr2*.45;if(y>.62&&y<1.3){c.beginPath();c.arc(x,y,.012,0,TAU);fl(c,INK)}}}
+ if(h.brand){const r=SR(33);for(let i=0;i<9;i++){const x=.46+r()*.34,y=.02+r()*.75;crv(c,[x-.1,y,x,y-.05,x+.1,y+.02,x+.02,y+.06],1);ft(c,.1)}} // Brandnarben
  if(ex==='schreck'||ex==='müde'&&o.sw){br(c,[-.9,-.7,-.95,-.5],4,2,PAPER,0);pl(c,[-.9,-.7,-.95,-.5],0);sk(c,.8)}
  hairFront(c,h,o);c.restore();MU=1}
 /* Profil nach rechts: Silhouette vor rotem Himmel oder mit Raster */
@@ -127,6 +136,10 @@ function cloud(c,x,y,s,r){const k=[];for(let i=0;i<7;i++){const a=Math.PI+i/6*Ma
 function sea(c,w,h,y0,r,dark){c.beginPath();c.rect(0,y0,w,h-y0);fl(c,dark?INK:PAPER);for(let y=y0+3,i=0;y<h;i++){const g=1+i*.35;y+=g*2;c.beginPath();for(let x=-r()*40;x<w;x+=20+r()*50){const l=8+r()*30+i*2;c.moveTo(x,y);c.lineTo(x+l,y)}sk(c,dark?.8:1+Math.min(1.2,i*.05),dark?'#6a6258':INK)}pl(c,[0,y0,w,y0],0);sk(c,2)}
 function palm(c,x,y,s,r){br(c,[x,y,x+s*.1,y-s*.5,x+s*.05,y-s],s*.09,s*.05,INK,0);const tx=x+s*.05,ty=y-s;for(let i=0;i<7;i++){const a=-Math.PI+i/6*Math.PI+(r()-.5)*.3,l=s*(.45+r()*.2);br(c,[tx,ty,tx+Math.cos(a)*l*.6,ty+Math.sin(a)*l*.4-s*.08,tx+Math.cos(a)*l,ty+Math.sin(a)*l*.4+s*.12],s*.07,s*.01)}}
 function zeroSil(c,x,y,s,f=1){c.save();c.translate(x,y);c.scale(s*f,s);pl(c,[-1,0,-.2,-.12,.35,-.14,.55,-.06,1.0,-.04,1.05,.05,.5,.1,-.2,.08,-.95,.05],1);fl(c,INK);pl(c,[-.15,0,.3,0,.15,.35,-.1,.35],1);fl(c,INK);pl(c,[.75,-.04,.95,-.34,1.02,-.3,.98,0],1);fl(c,INK);c.beginPath();c.arc(-1.0,.02,.06,0,TAU);fl(c,INK);pl(c,[-1.05,-.3,-1.05,.34],0);sk(c,1.2);c.restore()}
+/* Kirschzweige: hängen von oben ins Bild, Blüten in zwei Tönen, einzelne Blätter in der Luft */
+function bluete(c,w,h,r,a,b){for(const[x0,s]of[[w*.02,1],[w*.98,-1]]){br(c,[x0-s*w*.04,h*.95,x0+s*w*.03,h*.5,x0+s*w*.02,h*.12],w*.05,w*.025,INK,0);br(c,[x0+s*w*.02,h*.3,x0+s*w*.2,h*.12,x0+s*w*.42,h*.1],w*.02,w*.006,INK,0)}
+ for(let i=0;i<150;i++){const t=r(),x=t*w,e=Math.abs(t-.5)*2,y=h*(.02+r()*(.1+.24*e*e)),s=5+r()*9;c.beginPath();c.arc(x,y,s,0,TAU);fl(c,r()<.62?a:b);if(r()<.3){c.beginPath();c.arc(x,y,s,Math.PI*.1,Math.PI*.8);sk(c,.8)}}
+ for(let i=0;i<34;i++){c.beginPath();c.ellipse(r()*w,h*(.25+r()*.75),2.6,1.5,r()*3,0,TAU);fl(c,a)}}
 const BG={
  schwarz(c,w,h){c.fillStyle=INK;c.fillRect(0,0,w,h)},
  weiss(c,w,h){c.fillStyle=PAPER;c.fillRect(0,0,w,h)},
@@ -167,6 +180,29 @@ for(let i=0;i<9;i++){c.beginPath();c.arc(w*.74+i*7+r()*14,h*.26-i*h*.04,18+i*6,0
   c.restore();MU=1;c.font='800 28px system-ui,sans-serif';c.fillStyle=PAPER;c.textAlign='center';c.fillText('S-102',w*.42,h*.86)},
  brief(c,w,h,r,o){c.fillStyle=INK;c.fillRect(0,0,w,h);c.save();c.translate(w/2,h/2);c.rotate(-.025);pl(c,[-w*.44,-h*.44,w*.44,-h*.44,w*.44,h*.44,-w*.44,h*.44],1);fl(c,'#d8ceb6');for(let i=1;i<12;i++){pl(c,[-w*.4,-h*.44+i*h*.074,w*.4,-h*.44+i*h*.074],0);sk(c,.6,'#a89c84')}
   if(o.col){const q=c.createLinearGradient(0,-h*.42,0,-h*.2);q.addColorStop(0,o.col);q.addColorStop(1,'#d8a878');c.globalAlpha=.85;crv(c,[w*.12,-h*.42,w*.4,-h*.41,w*.4,-h*.2,w*.26,-h*.22,w*.12,-h*.2],1);c.fillStyle=q;c.fill();c.globalAlpha=1}c.restore()},
+ floss(c,w,h,r){BG.nacht(c,w,h*.4,r);sea(c,w,h,h*.4,r,1);pl(c,[w*.62,h*.4,w*.7,h*.2,w*.78,h*.23,w*.84,h*.4],1);fl(c,INK);sk(c,2,PAPER);for(let i=0;i<8;i++){c.beginPath();c.arc(w*(.76+i*.025),h*(.2-i*.02),w*(.012+i*.006),0,TAU);fl(c,'#4a4a4e')} // Heck ragt aus dem Wasser
+  c.beginPath();c.ellipse(w*.72,h*.415,w*.17,h*.012,0,0,TAU);fl(c,AKA);pl(c,[w*.12,h*.72,w*.6,h*.66,w*.66,h*.74,w*.17,h*.82],1);fl(c,'#76685a');sk(c,2,PAPER);for(let i=1;i<6;i++){pl(c,[w*(.12+i*.08),h*(.72-i*.01),w*(.17+i*.08),h*(.82-i*.013)],0);sk(c,1)}
+  for(let i=0;i<9;i++){const x=w*(.1+i*.068),y=h*(.72+(i%2)*.09-i*.004),s=w*.021;c.beginPath();c.ellipse(x,y+s*1.9,s*1.8,s*1.3,0,Math.PI,TAU);fl(c,INK);sk(c,1.3,PAPER);c.beginPath();c.arc(x,y,s,0,TAU);fl(c,INK);sk(c,1.3,PAPER)}},
+ flugheim(c,w,h,r){c.fillStyle=PAPER;c.fillRect(0,0,w,h);gt(c,w,h*.56,.4,.04);pl(c,[w*.02,h*.52,w*.3,h*.27,w*.35,h*.24,w*.44,h*.24,w*.49,h*.27,w*.8,h*.52],1);fl(c,PAPER);ft(c,.42);sk(c,1.8);pl(c,[w*.21,h*.35,w*.3,h*.27,w*.35,h*.24,w*.44,h*.24,w*.49,h*.27,w*.59,h*.35,w*.53,h*.335,w*.49,h*.375,w*.44,h*.33,w*.39,h*.385,w*.34,h*.33,w*.28,h*.37],1);fl(c,PAPER);sk(c,1.2); // Fuji
+  for(let i=0;i<26;i++){const x=i/25*w,s=h*(.05+r()*.05);c.beginPath();c.ellipse(x,h*.53-s*.4,w*.035,s,0,0,TAU);fl(c,INK)}c.beginPath();c.rect(0,h*.54,w,h*.46);fl(c,PAPER);ft(c,.16);pl(c,[0,h*.54,w,h*.54],0);sk(c,2);for(let i=0;i<5;i++){pl(c,[w*.5,h*.54,w*(-.5+i*.5),h],0);sk(c,.8)}
+  pl(c,[w*.7,h*.56,w*.7,h*.47,w*.78,h*.42,w*.98,h*.42,w*1.02,h*.47,w*1.02,h*.56],1);fl(c,PAPER);ft(c,.5);sk(c,1.8);zeroSil(c,w*.26,h*.67,w*.12);zeroSil(c,w*.6,h*.62,w*.07)},
+ yokohama(c,w,h,r){c.fillStyle=PAPER;c.fillRect(0,0,w,h);gt(c,w,h*.5,.35,.05);sea(c,w,h*.62,h*.46,r,0);for(let i=0;i<3;i++){const x=w*(.4+i*.1),k=h*(.2+r()*.06);pl(c,[x,h*.47,x,k,x+w*.09,k-h*.02],0);sk(c,2);pl(c,[x+w*.08,k-h*.02,x+w*.08,h*.36],0);sk(c,.9)} // Hafenkräne am Ende der Gasse
+  for(const s of[0,1]){const X=v=>s?w-v:v;for(let i=0;i<3;i++){const a=w*(.36-i*.02)-i*w*.02,x0=X(w*(.36-i*.15)),x1=X(w*(.36-(i+1)*.15)),y0=h*(.34-i*.09),y1=h*(.34-(i+1)*.09),b0=h*(.62+i*.13),b1=h*(.62+(i+1)*.13);pl(c,[x0,y0,x1,y1,x1,b1,x0,b0],1);fl(c,PAPER);ft(c,s?.62:.34);sk(c,1.8);pl(c,[X(w*(.38-i*.15)),y0,x1,y1-h*.05,x1,y1+h*.02,X(w*(.38-i*.15)),y0+h*.03],1);fl(c,'#2c3b50');sk(c,1.4);const m=(x0+x1)/2;pl(c,[m-w*.03,(y0+y1)/2+h*.1,m+w*.03,(y0+y1)/2+h*.09,m+w*.03,(b0+b1)/2-h*.06,m-w*.03,(b0+b1)/2-h*.07],1);fl(c,PAPER);sk(c,1.2);pl(c,[m,(y0+y1)/2+h*.095,m,(b0+b1)/2-h*.065],0);sk(c,.9)}}
+  for(let i=0;i<5;i++){pl(c,[w*(.36-i*.1),h*(.64+i*.09),w*(.64+i*.1),h*(.64+i*.09)],0);sk(c,.7)}},
+ färberei(c,w,h,r){c.fillStyle=PAPER;c.fillRect(0,0,w,h);gt(c,w,h*.6,.3,.04);for(let i=0;i<4;i++){const x=w*(-.04+i*.27),y=h*(.4+(i%2)*.05);c.beginPath();c.rect(x,y,w*.25,h*.3);fl(c,PAPER);ft(c,.4+(i%2)*.15);sk(c,1.6);pl(c,[x-w*.02,y,x+w*.05,y-h*.09,x+w*.2,y-h*.09,x+w*.27,y],1);fl(c,'#2c3b50');sk(c,1.6)}
+  c.beginPath();c.rect(0,h*.7,w,h*.3);fl(c,'#4c5d70');for(let y=h*.72;y<h;y+=6){pl(c,[r()*w*.4,y,w*.4+r()*w*.6,y],0);sk(c,.9,'#a3a89c')}pl(c,[0,h*.7,w,h*.7],0);sk(c,3);
+  for(const x of[.08,.94]){pl(c,[w*x,h*.12,w*x,h*.74],0);sk(c,5)}pl(c,[w*.04,h*.16,w*.98,h*.14],0);sk(c,3.5);for(let i=0;i<3;i++){const x=w*(.17+i*.12),q=(r()-.5)*w*.03;crv(c,[x,h*.155,x+w*.085,h*.155,x+w*.085+q,h*.45,x+w*.09+q*.3,h*.72,x+q*.3,h*.73,x+q,h*.45],1);fl(c,AKA);sk(c,1.6);pl(c,[x+w*.03,h*.17,x+w*.03+q,h*.45,x+w*.03+q*.3,h*.7],0);sk(c,.8,AKA2)
+   c.beginPath();c.rect(x,h*.76,w*.085,h*.16);c.save();c.globalAlpha=.4;fl(c,AKA);c.restore()}},
+ schule(c,w,h,r){c.fillStyle=PAPER;c.fillRect(0,0,w,h);c.beginPath();c.rect(0,0,w,h);ft(c,.2);for(let i=0;i<3;i++){const x=w*(.03+i*.13);c.beginPath();c.rect(x,h*.12,w*.115,h*.42);fl(c,PAPER);sk(c,2);pl(c,[x+w*.057,h*.12,x+w*.057,h*.54],0);sk(c,1.2);pl(c,[x,h*.33,x+w*.115,h*.33],0);sk(c,1.2)}
+  c.beginPath();c.rect(w*.46,h*.12,w*.5,h*.36);fl(c,'#2f3f3a');sk(c,3);for(let i=0;i<4;i++){pl(c,[w*(.9-i*.05),h*.17,w*(.9-i*.05),h*(.27+r()*.14)],0);sk(c,2,PAPER)}c.beginPath();c.arc(w*.57,h*.32,h*.055,0,TAU);fl(c,AKA);pl(c,[w*.49,h*.39,w*.67,h*.39],0);sk(c,1.6,PAPER); // Abendrot in Kreide
+  for(let q=0;q<2;q++)for(let i=0;i<7-q;i++){const s=w*(.036+q*.012),x=w*(.06+q*.05)+i*w*(.145+q*.02),y=h*(.7+q*.15);c.beginPath();c.ellipse(x,y+s*2.1,s*1.7,s*1.5,0,Math.PI,TAU);c.lineTo(x+s*1.7,y+s*6);c.lineTo(x-s*1.7,y+s*6);fl(c,(i+q)%2?'#4c5d70':'#c9b38a');sk(c,1.4);c.beginPath();c.arc(x,y,s,0,TAU);fl(c,INK)}},
+ kirsche(c,w,h,r){c.fillStyle=PAPER;c.fillRect(0,0,w,h);gt(c,w,h*.56,.28,.02);c.beginPath();c.rect(0,h*.55,w,h*.2);fl(c,'#76858d');for(let y=h*.57;y<h*.75;y+=5){pl(c,[r()*w*.5,y,w*.4+r()*w*.6,y],0);sk(c,.8,'#efe3c4')}for(let i=0;i<16;i++){const x=i*w/15;c.beginPath();c.rect(x,h*(.5+r()*.03),w*.06,h*.05);ft(c,.6)}pl(c,[0,h*.55,w,h*.55],0);sk(c,1.6);
+  c.beginPath();c.rect(0,h*.75,w,h*.25);fl(c,PAPER);ft(c,.3);pl(c,[0,h*.75,w,h*.75],0);sk(c,2);bluete(c,w,h,r,'#dcb9ae','#c99a92')},
+ kirschnacht(c,w,h,r){BG.nacht(c,w,h,r);c.beginPath();c.rect(0,h*.56,w,h*.44);fl(c,'#2c3b50');for(let y=h*.58;y<h*.8;y+=6){const k=(y/h-.56)*w*.5;pl(c,[w*.78-k*r()-10,y,w*.78+k*r()+10,y],0);sk(c,1.6,PAPER)}for(let i=0;i<16;i++){c.beginPath();c.rect(i*w/15,h*(.51+r()*.03),w*.06,h*.06);fl(c,'#0f1219')}c.beginPath();c.rect(0,h*.8,w,h*.2);fl(c,'#161b26');bluete(c,w,h,r,'#8d8288','#6b6470')},
+ amulett(c,w,h,r){c.fillStyle='#2c3b50';c.fillRect(0,0,w,h);c.save();c.translate(w*.52,h*.56);const k=Math.min(w*.9,h)/300;c.scale(k,k);MU=k; // zwei Hände, darin der Beutel mit dem roten Faden
+  for(const s of[-1,1]){crv(c,[s*230,190,s*215,30,s*150,0,s*104,24,s*70,70,s*14,110,s*20,190],1);fl(c,PAPER);sk(c,2.4);for(let i=3;i>=0;i--){const f=[s*(150-i*8),12+i*26,s*(92-i*6),2+i*22,s*(34-i*5),16+i*20];br(c,f,34,30,INK,0);br(c,f,29,25,PAPER,0);c.beginPath();c.arc(f[4],f[5],15/1.15,0,TAU);fl(c,INK);c.beginPath();c.arc(f[4],f[5],12.6/1.15,0,TAU);fl(c,PAPER);}c.beginPath();c.ellipse(s*166,56,42,70,0,0,TAU);fl(c,PAPER)}
+  crv(c,[-42,-46,-46,20,-40,62,40,62,46,20,42,-46,20,-58,-20,-58],1);fl(c,'#c9b38a');ft(c,.1);sk(c,2.6);for(let i=0;i<5;i++)for(let j=0;j<5;j++){c.beginPath();c.arc(-28+j*14+(i%2)*6,-30+i*20,2,0,TAU);fl(c,'#8a7450')}
+  br(c,[-46,-40,0,-32,46,-40],9,9,AKA,0);for(const s of[-1,1]){br(c,[0,-36,s*28,-66,s*44,-44,s*8,-34],6,6,AKA,0);br(c,[0,-34,s*10,-4,s*16,34],6,3,AKA,0)}br(c,[-16,-56,-60,-120,-20,-170,10,-190],5,5,AKA,0);br(c,[16,-56,70,-110,40,-170,14,-190],5,5,AKA,0);c.restore();MU=1},
  titel(c,w,h,r){c.fillStyle=INK;c.fillRect(0,0,w,h);c.beginPath();c.arc(w*.5,h*.34,w*.28,0,TAU);fl(c,AKA);for(let i=0;i<14;i++){c.beginPath();c.rect(0,h*.34+w*.03+i*6,w,2.4);fl(c,INK)}},
  explosion(c,w,h,r){c.fillStyle=PAPER;c.fillRect(0,0,w,h);const cx=w/2,cy=h/2,a=[];for(let i=0;i<34;i++){const t=i/34*TAU,rr2=(i%2?.25:.48)*Math.min(w,h)*(.8+r()*.4);a.push(cx+Math.cos(t)*rr2,cy+Math.sin(t)*rr2)}pl(c,a,1);fl(c,INK);const b=a.map((v,i)=>i%2?cy+(v-cy)*.7:cx+(v-cx)*.7);pl(c,b,1);fl(c,AKA);const d=a.map((v,i)=>i%2?cy+(v-cy)*.35:cx+(v-cx)*.35);pl(c,d,1);fl(c,PAPER)},
  rauch(c,w,h,r){c.fillStyle=PAPER;c.fillRect(0,0,w,h);gt(c,w,h*.7,.5,.1); // Rauchsäule über dem Dschungel
@@ -224,7 +260,7 @@ function mEff(e){for(let t of(e||'').split(',')){t=t.trim();if(!t)continue;let m
 let MG=null;
 function story(id){const S0=SAVE.sto;S0.at='s:'+id;S0.snap={f:{...S0.f},n:S0.log.length};store();MG={id,...mComp(id),pc:0,page:null,prev:null,ch:null,wait:0,t:0,ff:0};st='manga';en=[];eb=[];pb=[];drag=null;if(P)P.cf=0;mPrefetch(id);mRun()}
 /* Weiter nach einem Neustart: Werte auf den Stand vom Szenenanfang zurücksetzen */
-function resume(){const S0=SAVE.sto;if(!S0.at)return newCampaign();if(S0.snap){S0.f={...S0.snap.f};S0.log.length=S0.snap.n}if(S0.at.startsWith('m:'))mCard(S0.at.slice(2));else story(S0.at.slice(2))}
+function resume(){const S0=SAVE.sto;if(!S0.at)return newCampaign();const E0=endeAt();if(E0){if(E0.next)story(E0.next);else openLog();return}if(S0.snap){S0.f={...S0.snap.f};S0.log.length=S0.snap.n}if(S0.at.startsWith('m:'))mCard(S0.at.slice(2));else story(S0.at.slice(2))}
 function newCampaign(){SAVE.sto={at:null,f:{},log:[]};store();story('prolog')}
 function mPrefetch(id){if(typeof needArt!=='function')return;for(const o of mComp(id).ops)if(o.k==='pan'&&MPL[o.toks[0]]){const p=o.toks.find(x=>MPOSE[x])||'steigt';needArt(mgKey(o.toks[0],p),true)}}
 function mRun(){const M=MG;
@@ -242,7 +278,7 @@ function mRun(){const M=MG;
 function mTap(x,y){const M=MG;if(!M)return;if(x>W-160&&y<52-XT+SAT){M.ff=1;mRun();return}
  if(M.ch){const opts=M.ch.o,y0=chY(opts.length);opts.forEach((q,i)=>{const by=y0+i*66;if(y>=by&&y<by+58&&M.ch){M.ch=null;snd('tok');mEff(q.e);SAVE.sto.log.push({c:q.t});if(q.to){if(!(q.to in M.lab))throw new Error(M.id+': Marke fehlt: '+q.to);M.pc=M.lab[q.to]}mRun()}});return}
  if(M.card){const id=M.card;M.card=null;snd('klack');startMissionId(id);return}
- if(M.endp){openLog();return}
+ if(M.endp){resume();return}
  mRun()}
 function mPage(o){const M=MG;if(M.page&&M.page.panels.length){M.prev={pg:M.page,t:0};snd('blatt',{rj:.1})}pgFit();const polys=(LAY[o.lay]||LAY['1']).map(a=>inset(a.map((v,i)=>i%2?PGY+v*PGH:PGX+v*PGW),5));M.page={lay:o.lay,dark:o.dark,polys,panels:[],t:0}}
 function mPanel(o){const M=MG;if(!M.page||M.page.panels.length>=M.page.polys.length)mPage({lay:'1'});const pg=M.page,poly=pg.polys[pg.panels.length];
@@ -252,7 +288,7 @@ function mPanel(o){const M=MG;if(!M.page||M.page.panels.length>=M.page.polys.len
 function mDraw(p){const[x0,y0,w,h]=p.bb,q=document.createElement('canvas');q.width=Math.ceil(w*DPR);q.height=Math.ceil(h*DPR);const c=q.getContext('2d');p.cv=q;p.need=null;if(!c||!c.setTransform)return;c._b=[DPR];mB(c);
  const t=p.o.toks,r=SR(p.seed),who=CH[t[0]]&&t[0]!=='funk'?t[0]:null;c.save();pl(c,p.poly.map((v,i)=>i%2?v-y0:v-x0),1);c.clip();
  const bgk=t.find(k=>BG[k]&&k!==t[0]),col=t.find(k=>k[0]==='#');
- if(who){const h0=CH[who],fr=t.find(k=>['nah','augen','halb','profil','rücken','cockpit'].includes(k))||'nah',ex=t.find(k=>EXB[k])||'ruhig',side=t.includes('links')?-1:t.includes('rechts')?1:h0.side,sch=t.includes('schatten');
+ if(who){const h0=who==='koji'&&SF().kojiheim?{...CH.koji,brand:1}:CH[who],fr=t.find(k=>['nah','augen','halb','profil','rücken','cockpit'].includes(k))||'nah',ex=t.find(k=>EXB[k])||'ruhig',side=t.includes('links')?-1:t.includes('rechts')?1:h0.side,sch=t.includes('schatten');
   if(bgk)BG[bgk](c,w,h,r,{col});else{c.fillStyle=PAPER;c.fillRect(0,0,w,h);if(fr!=='augen')gt(c,w,h,t.includes('dunkel')?.7:.12,t.includes('dunkel')?.45:.0)}
   if(t.includes('fokus'))fokus(c,w,h,r,w*(.5+side*.2),h*.42);if(t.includes('linien'))linien(c,w,h,r,.3);
   const helm=fr==='cockpit'||t.includes('haube'),fl2=t.includes('spiegel')?-1:1;let hx,hy,s;
@@ -312,11 +348,16 @@ function mangaR(dt){const M=MG;if(!M)return;M.t+=dt;g.drawImage(paperBg(),0,-XT,
  else if(M.wait&&!M.card&&!M.endp&&((M.t*2|0)%2))T('▸',W-22,H+XB-SAB-14,16,M.page&&M.page.dark?PAPER:INK,'right')}
 /* Titelseite einer Mission (Kapitelanfang) und Ende eines Aktes */
 function mCard(id){const i=LEVELS.findIndex(L=>L.id===id);SAVE.sto.at='m:'+id;SAVE.sto.snap={f:{...SAVE.sto.f},n:SAVE.sto.log.length};store();if(!MG)MG={id:'',ops:[],lab:{},pc:0,page:null,t:0};MG.prev=MG.page?{pg:MG.page,t:0}:null;MG.page=null;MG.ch=null;MG.card=id;MG.cardT=0;st='manga';if(i>=0){lvl=i;terPrefetch(i);prefM(i);if(typeof need3==='function')need3(LEVELS[i].pl,true)}}
+/* Schlussseiten: t Titel, s Untertitel, ls Zeilen je nach Stand der Geschichte, fuss Hinweis, next = Szene, mit der es weitergeht (fehlt: hier endet die Geschichte bisher) */
+const ENDEN={akt1:{t:'ENDE VON AKT I',s:'Weißer Reiher',fuss:'Weiter mit Akt II · 1944',next:'m6_vor',ls:f=>[f.kojiheim?'Kōji ist verwundet in Tokio, bei Akane.':'Kōji fährt mit dir nach Hause.',f.hiranolebt?'Hirano lebt. Er hinkt, und er flucht.':f.hiranotot?'Hiranos Notizbuch liegt in deiner Tasche.':'',f.code?'Der Stab hält dich für einen Lügner.':f.kojiluege?'Kōji hat für euch gelogen.':'Du hast die Schuld auf dich genommen.',f.briefwahr?'Akane weiß, wie es hier wirklich ist.':'Akane glaubt an den grünen Abendhimmel.',(f.ruf|0)>0?'Dein Ruf in der Gruppe ist gut.':(f.ruf|0)<0?'Man zählt dich zu den Glücklosen.':'Man spricht nicht über dich.']},
+ m6:{t:'KIRSCHBLÜTEN',s:'Frühling 1944',fuss:'Fortsetzung folgt: Mission 7 · 19. Juni 1944',ls:f=>[f.verlobt?'Akane hat Ja gesagt. Fragen sollst du noch einmal.':'Akane kennt die Frage. Sie wartet auf dich.','Um deinen Hals hängt ein roter Faden.',f.kojifrage?'Zwischen dir und Kōji ist alles gesagt.':'Zwischen dir und Kōji liegt etwas Ungesagtes.',f.notizbuch?'Hiranos Notizbuch fährt mit.':'Hirano sitzt in Yokohama und lässt sich ausschimpfen.',f.m6_n1?'Shō hat gelernt, dass Mut nicht reicht. Vielleicht.':'Shō glaubt, dass Mut reicht.']}};
+/* Steht die Geschichte an einer Schlussseite, von der es weitergeht? Alte Spielstände am Ende von Akt I kommen so in Akt II */
+const endeAt=()=>SAVE.sto.at==='s:ende'?ENDEN[SAVE.sto.done]||ENDEN.akt1:null,endeZu=()=>{const e=endeAt();return !!e&&!e.next};
 function mEnd(id){const M=MG;if(typeof muStinger==='function')muStinger('ende');M.prev=M.page?{pg:M.page,t:0}:null;M.page=null;M.endp=id||'akt1';SAVE.sto.at='s:ende';SAVE.sto.done=M.endp;store()}
 function cardPage(M){const k=Math.min(1,(M.cardT=(M.cardT||0)+1/60)/.4);g.globalAlpha=k;full(INK);g.beginPath();g.arc(W/2,250,120,0,TAU);g.fillStyle=AKA;g.fill();for(let i=0;i<12;i++){g.fillStyle=INK;g.fillRect(0,262+i*9,W,3.5)}
  if(M.card){const L=LEVELS.find(L=>L.id===M.card)||{},n=LEVELS.slice(0,LEVELS.indexOf(L)+1).filter(L=>!L.alt).length;T(ACTS[L.act]||'',W/2,430,14,'#9a8a6a','center');T('MISSION '+n,W/2,470,20,'#c9a56a','center');T(L.name||'',W/2,516,32,PAPER,'center');g.fillStyle='rgba(201,165,106,.6)';g.fillRect(150,540,180,1);
   T(L.date||'',W/2,578,20,PAPER,'center');T((L.place||'')+' · '+(L.layer||''),W/2,606,15,'#9a9a90','center');g.font='600 17px Georgia,serif';g.textAlign='center';g.fillStyle='#d8cfbd';wrap(L.obj||'',380).forEach((s,i)=>g.fillText(s,W/2,660+i*26));T('Tippen zum Start ▸',W-24,H-24,14,'#9a9a90','right')}
- else{T('ENDE VON AKT I',W/2,440,30,PAPER,'center');T('Weißer Reiher',W/2,472,18,'#c9a56a','center');const f=SAVE.sto.f,ls=[f.kojiheim?'Kōji ist verwundet in Tokio, bei Akane.':'Kōji fährt mit dir nach Hause.',f.hiranolebt?'Hirano lebt. Er hinkt, und er flucht.':f.hiranotot?'Hiranos Notizbuch liegt in deiner Tasche.':'',f.code?'Der Stab hält dich für einen Lügner.':f.kojiluege?'Kōji hat für euch gelogen.':'Du hast die Schuld auf dich genommen.',f.briefwahr?'Akane weiß, wie es hier wirklich ist.':'Akane glaubt an den grünen Abendhimmel.',(f.ruf|0)>0?'Dein Ruf in der Gruppe ist gut.':(f.ruf|0)<0?'Man zählt dich zu den Glücklosen.':'Man spricht nicht über dich.'];
-  g.font='500 16px Georgia,serif';g.fillStyle='#d8cfbd';g.textAlign='center';ls.filter(Boolean).forEach((s,i)=>g.fillText(s,W/2,526+i*30));T('Fortsetzung folgt: Akt II · Akane · 1944',W/2,738,14,'#9a9a90','center');T('Tippen ▸',W-24,H-24,14,'#9a9a90','right')}
+ else{const E0=ENDEN[M.endp]||ENDEN.akt1;T(E0.t,W/2,440,30,PAPER,'center');T(E0.s,W/2,472,18,'#c9a56a','center');
+  g.font='500 16px Georgia,serif';g.fillStyle='#d8cfbd';g.textAlign='center';E0.ls(SAVE.sto.f).filter(Boolean).forEach((s,i)=>g.fillText(s,W/2,526+i*30));T(E0.fuss,W/2,738,14,'#9a9a90','center');T('Tippen ▸',W-24,H-24,14,'#9a9a90','right')}
  g.globalAlpha=1}
 function wrap(s,w){const o=[];let l='';for(const t of s.split(' ')){if(g.measureText(l+t).width>w&&l){o.push(l.trim());l=''}l+=t+' '}o.push(l.trim());return o}

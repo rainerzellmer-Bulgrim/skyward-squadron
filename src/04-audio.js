@@ -14,7 +14,7 @@ const MX = {
   passR: { b: 'sfx', g: .5, n: 2, gap: .5, rv: .2, p: 2 }, passI: { b: 'sfx', g: .5, n: 2, gap: .5, rv: .2, p: 2 }, passB: { b: 'sfx', g: .6, n: 1, gap: 1, rv: .25, p: 2 },
   rOn: { b: 'ui', g: .45, n: 1 }, rOff: { b: 'ui', g: .4, n: 1 }, rBed: { b: 'ui', g: .14 },
   siren: { b: 'amb', g: .6, n: 1, rv: .5 }, rin: { b: 'ui', g: .45, n: 1, rv: .4 }, bonsho: { b: 'mus', g: .7, n: 1, rv: .6 }, moku: { b: 'ui', g: .5, n: 1, rv: .3 },
-  klack: { b: 'ui', g: .45, n: 2, gap: .05, rv: .3 }, tok: { b: 'ui', g: .4, n: 2, gap: .05, rv: .2 }, blatt: { b: 'ui', g: .35, n: 1, gap: .15 }, wisch: { b: 'ui', g: .3, n: 1, gap: .2 },
+  kamera: { b: 'sfx', g: .3, n: 2, gap: .09 }, wander: { b: 'amb', g: .5 }, klack: { b: 'ui', g: .45, n: 2, gap: .05, rv: .3 }, tok: { b: 'ui', g: .4, n: 2, gap: .05, rv: .2 }, blatt: { b: 'ui', g: .35, n: 1, gap: .15 }, wisch: { b: 'ui', g: .3, n: 1, gap: .2 },
   puff: { b: 'eng', g: .5, n: 2, gap: .08 }, fall: { b: 'sfx', g: .55, n: 1, rv: .3 },
   wellen: { b: 'amb', g: .5 }, nacht: { b: 'amb', g: .5 }, grille: { b: 'amb', g: .5 }, dschungel: { b: 'amb', g: .5 }, flugfeld: { b: 'amb', g: .45 }, raum: { b: 'amb', g: .6 },
   uhr: { b: 'amb', g: .35 }, regen: { b: 'amb', g: .5 }, feuer: { b: 'amb', g: .5 }, grollen: { b: 'amb', g: .6 },
@@ -23,7 +23,7 @@ const MX = {
 };
 /* Was zuerst gerendert wird: Bedienung und Flug, dann Kampf, Musik, Umgebung */
 const KPRIO = ['klack', 'tok', 'blatt', 'hall', 'eng', 'wind', 'mg77', 'can20', 'hitP', 'hitE', 'boomS', 'en50', 'whiz', 'flak', 'splash', 'pad', 'taiko', 'rOn', 'rOff', 'rBed', 'rin', 'moku', 'shime', 'koto', 'shaku', 'padT',
-  'boomM', 'passR', 'passI', 'crunch', 'aa25', 'aa5', 'puff', 'fall', 'wisch', 'hitShip', 'boomL', 'geysir', 'drone', 'passB', 'grille', 'wellen', 'nacht', 'flugfeld', 'raum', 'bonsho', 'dschungel', 'feuer', 'uhr', 'regen', 'roll', 'grollen', 'siren', 'blast'];
+  'boomM', 'passR', 'passI', 'crunch', 'aa25', 'aa5', 'puff', 'fall', 'wisch', 'kamera', 'hitShip', 'boomL', 'geysir', 'drone', 'passB', 'grille', 'wellen', 'nacht', 'flugfeld', 'raum', 'bonsho', 'dschungel', 'feuer', 'uhr', 'regen', 'roll', 'grollen', 'siren', 'blast', 'wander'];
 let ac = null, AB = null, KW = null; const KB = {}, KQ = [], KP = new Set(), VO = [], LP = {}, KT = {};
 const canSnd = typeof window !== 'undefined' && !!(window.AudioContext || window.webkitAudioContext);
 if (!SAVE.snd) SAVE.snd = { g: .8, s: 1, m: .7, a: .8 };

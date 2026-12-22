@@ -105,7 +105,7 @@ function finSurf(G, side) {
 }
 
 /* ---------- Teile-Kennungen ---------- */
-const FUSE = 1, WTOP = 2, WBOT = 3, STOP = 4, SBOT = 5, FIN = 6, GLASS = 7, SPIN = 8, EXH = 9, GUN = 10, HELM = 11, BODY = 12, DARK = 13, ARMOR = 14, NAC = 15, POD = 16, MSL = 17, SPAT = 18;
+const FUSE = 1, WTOP = 2, WBOT = 3, STOP = 4, SBOT = 5, FIN = 6, GLASS = 7, SPIN = 8, EXH = 9, GUN = 10, HELM = 11, BODY = 12, DARK = 13, ARMOR = 14, NAC = 15, POD = 16, MSL = 17, SPAT = 18, PLAIN = 19; // PLAIN: Streben und Flossen in Rumpffarbe
 const rad = d => d * PI / 180;
 
 /* ---------- Baukasten: Bauteile aus Datenblättern ---------- */
@@ -197,6 +197,15 @@ function build(id) {
     for (let i = 0; i < (TU.guns || 2); i++) m.cylY((i - 0.5) * 0.24, zt + TU.r * 0.3, TU.y - TU.r * 2.2, TU.y - TU.r * 0.4, 0.045, GUN, 8); }
   // feste Fahrwerksverkleidungen (Radschuhe), ragen vor die Flügelvorderkante
   const SP = D.spats; if (SP) for (const s of [1, -1]) m.ellipsoid([s * SP.x, SP.y, SP.z], SP.r, SPAT, 10, 18);
+  // Doppeldecker: unterer Flügel, Streben zwischen den Flügeln, Fahrwerksbeine
+  if (D.wing2) { const W2 = wingDef(D.wing2), z2 = x => W2.z0 + x * Math.tan(W2.dih);
+    for (const s of [1, -1]) {
+      m.surf(wingSurf(W2, s, true), 36, 20, WTOP, { um, vm, curv: 2.4, hint: () => [0, 0, 1] }); m.surf(wingSurf(W2, s, false), 28, 14, WBOT, { um, vm, hint: () => [0, 0, -1] });
+      if (D.spats) m.ellipsoid([s * D.spats.x * 0.75, D.spats.y, -0.85], [0.06, 0.1, 0.45], PLAIN, 6, 8);
+      for (const [x, y] of D.struts || []) { const a = z2(x), b = wingZ(x); m.ellipsoid([s * x, y, (a + b) / 2], [0.05, 0.1, (b - a) / 2], PLAIN, 6, 8); }
+    } }
+  // schmale Trimmflossen am Heck (A6M2-K)
+  const SK = D.strake; if (SK) for (const s of [1, -1]) m.ellipsoid([s * SK.x, SK.y, SK.z], SK.r, PLAIN, 8, 14);
   if (D.antenna) m.ellipsoid([0, D.antenna.y, F.top(D.antenna.y) + 0.16], [0.026, 0.09, 0.2], DARK, 6, 10);
   for (const j of D.jets || []) an.jets.push({ p: j.p, r: j.r });
 
@@ -335,6 +344,7 @@ function livery(mdl, part, pa, pb, x, y, z) {
       break;
     }
     case SPAT: { paint(C(Pn.body.c), Pn.body.gloss || 40, Pn.body.spec || 0.2); mulC(0.9 + 0.1 * vnoise(x * 3, y * 3, z * 3)); if (z < mdl.D.spats.z - mdl.D.spats.r[2] * 0.55) paint(C(Pn.wing.under), 30, 0.2); break; }
+    case PLAIN: paint(C(Pn.body.c), Pn.body.gloss || 40, Pn.body.spec || 0.2); break;
     case EXH: { metal(COL.steel, 30, 0.45); mulC(0.6); break; }
     case GUN: metal(COL.gun, 70, 0.8); break;
     case HELM: { paint(COL.leather, 22, 0.25); const yh = mdl.D.pilot.y; if (y > yh + 0.08 && z > mdl.F.top(yh) + 0.13) paint(lin('#2a3540'), 140, 1.1); break; }
@@ -619,6 +629,24 @@ Object.assign(SPECS, {
 
 usEras();
 // Zero der Begleitjäger und des Rottenfliegers: ohne Führungsband
+/* Schulmaschinen der Heimat, Schulorange (gedeckt, der Renderer hellt auf) */
+const ORANGE = '#6a3414';
+SPECS.a6m2k = { ...SPECS.a6m2, // A6M2-K: zweisitzige Zero, ab März 1944 im Dienst; Schüler vorn im offenen Sitz, Lehrer dahinter unter der Haube, Flossen am Heck, nur Rumpf-MGs
+  canopy: CAN([[0, .34], [.15, .42], [.4, .43], [.65, .36], [.88, .2], [1, .04]], [[0, .12], [.15, .4], [.35, .45], [.6, .4], [.85, .24], [1, .03]], 0.2, -1.85),
+  pilot: { y: 0.95 }, crew2: { y: -0.55 }, strake: { x: 0.42, y: -3.1, z: 0.1, r: [0.3, 1.2, 0.035] }, guns: null, antenna: { y: -1.2 },
+  paint: { ...SPECS.a6m2.paint, body: { c: ORANGE, gloss: 30, spec: 0.14 }, stripes: [], wing: { gl: 30, sp: 0.1, c: ORANGE, under: ORANGE, emblem: HINO } } };
+SPECS.k5y = { // Yokosuka K5Y1 Typ 93 „Akatombo“ (rote Libelle): Doppeldecker, Spannweite 11,0 m, Länge 8,05 m, Neunzylinder Amakaze mit 340 PS, zwei offene Sitze
+  fit: 1,
+  fuse: { y0: -4.5, y1: 2.9, n: 2.4, W: [[0, .06], [.1, .16], [.3, .34], [.5, .44], [.7, .47], [.86, .46], [.9, .6], [.98, .6], [1, .5]], H: [[0, .1], [.1, .2], [.3, .38], [.5, .5], [.7, .55], [.86, .52], [.9, .6], [.98, .6], [1, .5]], Z: [[0, .25], [.3, .1], [.6, 0], [1, 0]] },
+  wing: { span: 5.5, cr: 1.62, ct: 1.55, le0: 1.75, le1: 1.45, u0: 0.86, t0: 0.12, t1: 0.1, z0: 1.05, dih: 1.5, camber: 0.03 },
+  wing2: { span: 5.3, cr: 1.55, ct: 1.5, le0: 0.95, le1: 0.75, u0: 0.86, t0: 0.12, t1: 0.1, z0: -0.55, dih: 3.5, camber: 0.03 }, struts: [[3.7, 1.0], [3.7, 0.2], [0.55, 1.1], [0.55, 0.4]],
+  stab: { span: 1.75, cr: 1.15, ct: 0.8, le0: -3.15, le1: -3.45, u0: 0.6, t0: 0.09, z0: 0.22, dih: 0 },
+  fin: { cr: 1.35, ct: 0.8, le0: -3.3, le1: -3.9, u0: 0.5, t0: 0.09, z0: 0.2, z1: 1.5 },
+  spinner: { y0: 2.85, y1: 3.2, r: 0.16 }, prop: { R: 1.3, n: 2 }, spats: { x: 0.85, y: 1.35, z: -1.35, r: [0.12, 0.38, 0.38] },
+  pilot: { y: -0.25 }, crew2: { y: -1.45 }, tail: [0, -4.4, 1.4],
+  paint: { fs: [-3.6, -2.4, -1.0, 0.8, 2.05], body: { c: ORANGE, gloss: 26, spec: 0.12 }, nose: { y: 2.12, c: '#22201d', pin: '#22201d' }, spin: { c: '#5a3a22', tip: '#5a3a22' },
+    wing: { gl: 24, sp: 0.08, c: ORANGE, under: ORANGE, emblem: { ...HINO, u: 0.66, r: 0.6 } } },
+};
 SPECS.a6m2w = { ...SPECS.a6m2, paint: { ...SPECS.a6m2.paint, stripes: [] } };
 
 /* ---------- Gegnerflugzeuge der Obsidian-Armada ---------- */
@@ -985,6 +1013,9 @@ const TPAL = {
     fields: [[56, 80, 42], [48, 72, 38], [62, 84, 46], [44, 66, 34]] },
   // Rabaul: Caldera mit Simpson-Hafen, Aschehänge der Vulkane, Plantagen und Stadt
   rabaul: { sh: [56, 112, 112], sh2: [24, 70, 84], lag: [88, 132, 124], coral: [90, 92, 76], sand: [120, 112, 96], wet: [92, 86, 74], veg: [86, 100, 60], veg2: [50, 72, 44], rock: [96, 92, 86], tree: [36, 62, 36], tree2: [58, 76, 42], palm: 1, surf: [190, 194, 190], ash: [92, 88, 82], ash2: [54, 51, 48] },
+  // Kantō-Ebene im April: Winterweizen und Gerste, umgebrochene Reisfelder, geflutete Saatbeete, etwas Raps, Zedernwäldchen, Kirschbäume am Ufer
+  kanto: { sh: [56, 84, 80], sh2: [28, 52, 56], water: [66, 78, 74], sand: [128, 120, 96], wet: [96, 90, 70], veg: [80, 90, 58], veg2: [46, 60, 42], rock: [104, 100, 92], tree: [32, 52, 34], tree2: [60, 76, 42], bl: [184, 152, 154], bl2: [204, 184, 180], hedge: [74, 80, 54], surf: [150, 158, 150],
+    fields: [[90, 102, 62], [84, 96, 60], [110, 98, 74], [102, 90, 68], [94, 105, 66], [116, 105, 80], [102, 109, 103], [96, 86, 66], [88, 99, 64], [106, 95, 72], [98, 88, 68], [86, 98, 60], [124, 115, 72], [80, 92, 58]] },
   storm: { sh: [46, 100, 108], sh2: [20, 62, 76], lag: [70, 112, 114], coral: [78, 84, 76], sand: [140, 136, 120], wet: [108, 104, 92], veg: [64, 88, 58], veg2: [44, 64, 44], rock: [92, 96, 100], tree: [34, 56, 38], surf: [196, 206, 210] },
 };
 function coastX(L, d) { // Küstenlinie links (stückweise linear zwischen Stützpunkten)
@@ -1025,10 +1056,19 @@ function clearAt(L, x, d) {
   let c = 0; for (const I of L.islands || []) { if (!I.clear) continue; const dx = (x - I.x) / (I.rx || I.r), dy = (d - I.d) / (I.ry || I.r); c = Math.max(c, 1 - sstep(0.9, 1.3, dx * dx + dy * dy)); }
   return c;
 }
+/* Kirschbäume: Reihen auf der Böschung der Flüsse mit ch:1 */
+function cherryAt(L, x, d) {
+  for (const R of L.rivers || []) { if (!R.ch || d < R.lo || d > R.hi) continue; const p = R.pts, xs = x + 34 * (vnoise(d * 0.005 + L.seed, x * 0.004, 27) - 0.5); let dm = 1e9;
+    for (let i = 0; i < p.length - 1; i++) dm = Math.min(dm, segDist(xs, d, p[i][0], p[i][1], p[i + 1][0], p[i + 1][1]));
+    if (dm > R.w * 1.55 && dm < R.w * 1.55 + 17) return true; }
+  return false;
+}
 /* Landlevel: sanfte Hügel als Grundebene, Flüsse (Polylinien [x, d] mit Breite w) und Seen schneiden sich ein */
 function landH(L, x, d) {
   let h = 0.24 + 0.2 * vnoise(x * 0.0035 + L.seed, d * 0.0035, 21) + 0.06 * vnoise(x * 0.018, d * 0.018, 22);
   for (const R of L.rivers || []) {
+    if (R.lo === undefined) { R.lo = Math.min(...R.pts.map(q => q[1])) - R.w * 2; R.hi = Math.max(...R.pts.map(q => q[1])) + R.w * 2; }
+    if (d < R.lo || d > R.hi) continue; // Fluss liegt woanders auf der Karte
     const p = R.pts, xs = x + 34 * (vnoise(d * 0.005 + L.seed, x * 0.004, 27) - 0.5); let dm = 1e9;
     for (let i = 0; i < p.length - 1; i++) dm = Math.min(dm, segDist(xs, d, p[i][0], p[i][1], p[i + 1][0], p[i + 1][1]));
     const w = R.w * (0.85 + 0.3 * vnoise(d * 0.01, x * 0.01, 26));
@@ -1090,9 +1130,9 @@ function terrain(L, d1, w, hgt, k) {
         else if (vnoise(x * 0.006 + 3, d * 0.006, 23) + (L.forest || 0) > 0.62) c = P.veg2;
         else {
           const an = (vnoise(x * 0.0016, d * 0.0016, 24) - 0.5) * 0.9, ca = Math.cos(an), sn = Math.sin(an), u = x * ca + d * sn + 500, v = d * ca - x * sn + 500;
-          const fw = 62 + 30 * hash3(Math.floor(v / 44), 7, 30), fi = Math.floor(u / fw), fj = Math.floor(v / 44), id = hash3(fi, fj, 25), lu = u - fi * fw, lv = v - fj * 44, F = P.fields[Math.floor(id * P.fields.length) % P.fields.length];
+          const fz = L.fs || 1, FH = 44 * fz, fw = fz * (62 + 30 * hash3(Math.floor(v / FH), 7, 30)), fi = Math.floor(u / fw), fj = Math.floor(v / FH), id = hash3(fi, fj, 25), lu = u - fi * fw, lv = v - fj * FH, F = P.fields[Math.floor(id * P.fields.length) % P.fields.length];
           const fk = (0.92 + 0.08 * Math.sin((id > 0.5 ? lu : lv) * 1.7)) * (0.94 + 0.1 * vnoise(x * 0.04, d * 0.04, 29));
-          c = [F[0] * fk, F[1] * fk, F[2] * fk]; if (Math.min(lu, fw - lu, lv, 44 - lv) < 1) { const hq = id > 0.3 ? 0.55 : 0.85; c = [mix(c[0], P.hedge[0], hq), mix(c[1], P.hedge[1], hq), mix(c[2], P.hedge[2], hq)]; }
+          c = [F[0] * fk, F[1] * fk, F[2] * fk]; if (Math.min(lu, fw - lu, lv, FH - lv) < 1) { const hq = id > 0.3 ? 0.55 : 0.85; c = [mix(c[0], P.hedge[0], hq), mix(c[1], P.hedge[1], hq), mix(c[2], P.hedge[2], hq)]; }
         }
       } else if (h < 0.035) { const q = sstep(0, 0.035, h); c = [mix(P.wet[0] * 0.86, P.wet[0], q), mix(P.wet[1] * 0.86, P.wet[1], q), mix(P.wet[2] * 0.88, P.wet[2], q)]; } // nasser Sand, zum Wasser hin dunkler
       else if (h < 0.1) { const sp = 1 + 0.08 * (hash3(Math.floor(x * 1.6), Math.floor(d * 1.6), 74) - 0.5); c = [P.sand[0] * sp, P.sand[1] * sp, P.sand[2] * sp];
@@ -1117,19 +1157,19 @@ function terrain(L, d1, w, hgt, k) {
           const qi = ci + u, qj = cj + v, ck = qi * 7919 + qj; let T = TOK.get(ck);
           if (T === undefined) { // Baum dieser Zelle einmal je Streifen auswürfeln (Dichte, Lage, Größe, steht er an Land?)
             const dn = L.type === 'land' ? 0.9 * sstep(0.6, 0.68, vnoise(qi * cs * 0.006 + 3, qj * cs * 0.006, 23) + (L.forest || 0)) + 0.025 : 0.62 * sstep(0.3, 0.6, vnoise(qi * cs * 0.012, qj * cs * 0.012, 12)) + 0.02;
-            T = 0; if (hash3(qi, qj, 11) <= dn) { const hs = hash3(qi, qj, 15), em = jg && hs > 0.93, tx = (qi + 0.2 + 0.6 * hash3(qi, qj, 13)) * cs, td = (qj + 0.2 + 0.6 * hash3(qi, qj, 14)) * cs;
-              if (terrainH(L, tx, td) >= (jg ? 0.07 : 0.14) && !(L.volc && ashAt(L, tx, td) > 0.35) && !(L.islands && clearAt(L, tx, td) > 0.5)) T = { hs, em, tx, td, rad: (jg ? 3.8 + 3 * hs : 2.6 + 2 * hs) * (em ? 1.5 : 1) }; }
+            const ch = L.ch && cherryAt(L, (qi + 0.5) * cs, (qj + 0.5) * cs); T = 0; if (hash3(qi, qj, 11) <= (ch ? 0.85 : dn)) { const hs = hash3(qi, qj, 15), em = jg && hs > 0.93, tx = (qi + 0.2 + 0.6 * hash3(qi, qj, 13)) * cs, td = (qj + 0.2 + 0.6 * hash3(qi, qj, 14)) * cs;
+              if (terrainH(L, tx, td) >= (jg ? 0.07 : ch ? 0.05 : 0.14) && !(L.volc && ashAt(L, tx, td) > 0.35) && !(L.islands && clearAt(L, tx, td) > 0.5)) T = { hs, em, tx, td, ch, rad: ch ? 4 + 2 * hs : (jg ? 3.8 + 3 * hs : 2.6 + 2 * hs) * (em ? 1.5 : 1) }; }
             TOK.set(ck, T); }
           if (!T) continue; const { hs, em, tx, td, rad } = T;
           const dx = x - tx, dd = d - td, q = Math.hypot(dx, dd) / rad;
           if (Math.hypot(dx - 2.2 * (em ? 1.8 : 1), dd + 3 * (em ? 1.8 : 1)) / rad < 0.95) shd = 1;
           if (q >= 1) continue; // außerhalb jeder möglichen Kronenform: Form gar nicht erst berechnen
           const ang = Math.atan2(dd, dx), shape = P.palm ? 0.55 + 0.45 * Math.abs(Math.cos(ang * 2.5 + hs * 3)) : 0.86 + 0.14 * vnoise(ang * 1.6 + hs * 9, hs * 5, 78);
-          if (q < shape) { const ht = Math.sqrt(1 - Math.min(1, (q / shape) ** 2)) * rad + (em ? 6 : hs * 2); if (ht > best) { best = ht; tc = { q: q / shape, dx: dx / rad, dd: dd / rad, hs, em }; } }
+          if (q < shape) { const ht = Math.sqrt(1 - Math.min(1, (q / shape) ** 2)) * rad + (em ? 6 : hs * 2); if (ht > best) { best = ht; tc = { q: q / shape, dx: dx / rad, dd: dd / rad, hs, em, ch: T.ch }; } }
         }
         if (tc) { const lump = vnoise(x * 0.75 + tc.hs * 50, d * 0.75, 81), dome = Math.max(0, -tc.dx * 0.5 + tc.dd * 0.42 + 0.45 * Math.sqrt(Math.max(0, 1 - tc.q * tc.q))); // Krone aus Laubballen statt glatter Kugel
           const l = (0.6 + 0.42 * dome) * (0.8 + 0.34 * lump), tv = 0.88 + 0.24 * tc.hs, edge = 1 - 0.38 * sstep(0.68, 1, tc.q);
-          const T0 = P.tree, T1 = P.tree2 || P.tree, m2 = hash3(Math.floor(tc.hs * 977), 3, 79); r = mix(T0[0], T1[0], m2) * l * tv * edge; g = mix(T0[1], T1[1], m2) * l * tv * edge; b = mix(T0[2], T1[2], m2) * l * tv * edge;
+          const T0 = tc.ch ? P.bl : P.tree, T1 = tc.ch ? P.bl2 : P.tree2 || P.tree, m2 = hash3(Math.floor(tc.hs * 977), 3, 79); r = mix(T0[0], T1[0], m2) * l * tv * edge; g = mix(T0[1], T1[1], m2) * l * tv * edge; b = mix(T0[2], T1[2], m2) * l * tv * edge;
           const lf = 1 + 0.12 * (vnoise(x * 0.9, d * 0.9, 80) - 0.5); r *= lf; g *= lf; b *= lf; } // Laubstruktur
         else if (shd) { r *= 0.58; g *= 0.6; b *= 0.64; }
         else if (jg) { r *= 0.62; g *= 0.64; b *= 0.66; } // Boden unter dem Kronendach liegt im Schatten
@@ -1138,13 +1178,16 @@ function terrain(L, d1, w, hgt, k) {
     // Bauwerke: Straßen, Häuser, Stege, Mauern, Leuchtturm
     for (const S of structs) {
       if (S.t === 'rail') { const dd = segDist(x, d, S.x1, S.d1, S.x2, S.d2); if (dd < 6.5) { a = 1; const along = Math.hypot(x - S.x1, d - S.d1), nb = 0.82 + 0.3 * hash3(Math.floor(x * 2), Math.floor(d * 2), 31);
-          r = 92 * nb; g = 86 * nb; b = 78 * nb; if (dd < 5 && along % 3.6 < 1.4) { r = 66; g = 50; b = 38; } if (Math.abs(dd - 2.2) < 0.55) { r = 170; g = 174; b = 178; } if (dd > 5.6) { r *= 0.7; g *= 0.7; b *= 0.7; } } continue; }
+          r = 92 * nb; g = 86 * nb; b = 78 * nb; if (dd < 5 && along % 3.6 < 1.4) { r = 66; g = 50; b = 38; } const rl = Math.hypot(S.x2 - S.x1, S.d2 - S.d1), u0 = ((x - S.x1) * (S.x2 - S.x1) + (d - S.d1) * (S.d2 - S.d1)) / rl; if (Math.abs(dd - 2.2) < 0.55 && u0 > 0 && u0 < rl) { r = 170; g = 174; b = 178; } if (dd > 5.6) { r *= 0.7; g *= 0.7; b *= 0.7; } } continue; }
       if (S.t === 'road') { const dd = segDist(x, d, S.x1, S.d1, S.x2, S.d2); if (dd < S.w / 2) { a = 1;
         if (L.dirt) { const l = (0.9 + 0.14 * vnoise(x * 0.4, d * 0.4, 95)) * (dd > S.w / 2 - 1.2 ? 0.82 : 1); r = 124 * l; g = 112 * l; b = 90 * l; continue; } // Erdstraße mit Spurrillen
         const e = dd > S.w / 2 - 1.2; r = e ? 150 : 92; g = e ? 145 : 88; b = e ? 135 : 84; const along = Math.hypot(x - S.x1, d - S.d1); if (dd < 0.6 && along % 14 < 7) { r = 235; g = 220; b = 160; } } continue; }
       if (S.t === 'crater') { const q = Math.hypot(x - S.x, d - S.d) / S.r * (1 + 0.16 * (vnoise(x * 0.3, d * 0.3, 96) - 0.5)); if (q < 1.9) { // Bombentrichter: dunkler Grund, heller Rand, Auswurf
           if (q < 0.72) { const l = 0.55 + 0.3 * q; r = 74 * l; g = 66 * l; b = 54 * l; a = 1; } else if (q < 1) { const l = 1.02 - 0.2 * (q - 0.72); r = 150 * l; g = 138 * l; b = 112 * l; a = 1; }
           else { const k2 = 0.5 * (1 - sstep(1, 1.9, q)) * (0.6 + 0.8 * vnoise(x * 0.5, d * 0.5, 97)); r = mix(r, 122, k2); g = mix(g, 112, k2); b = mix(b, 92, k2); } } continue; }
+      if (S.t === 'klasse') { for (let i = 0; i < 26; i++) { const px = S.x + (i % 13) * 4.4 - 26 + 2 * hash3(i, 1, 102), pd = S.d + (i < 13 ? 0 : 6) + 2 * hash3(i, 2, 102), q = Math.hypot(x - px, d - pd); // Schulklasse am Ufer: Köpfe, Kittel, ein rotes Tuch
+          if (q < 0.9) { r = 30; g = 28; b = 28; } else if (q < 1.7) { const w = i % 3; r = w ? 198 : 62; g = w ? 192 : 66; b = w ? 180 : 82; } else if (Math.hypot(x - px - 1.4, d - pd + 1.6) < 1.5) { r *= 0.7; g *= 0.7; b *= 0.7; } }
+        if (Math.abs(x - S.x - 33) < 5 && Math.abs(d - S.d - 3 - Math.sin((x - S.x) * 0.7)) < 1.8) { r = 158; g = 46; b = 34; } continue; }
       if (S.t === 'wreck') { const c = Math.cos(S.a || 0), s = Math.sin(S.a || 0), lx = (x - S.x) * c + (d - S.d) * s, ld = -(x - S.x) * s + (d - S.d) * c, q = Math.hypot(lx, ld);
         if (q < 19) { const sc = (1 - sstep(8, 19, q)) * (0.55 + 0.5 * vnoise(x * 0.25, d * 0.25, 98)); r *= 1 - 0.6 * sc; g *= 1 - 0.6 * sc; b *= 1 - 0.58 * sc; // Brandfleck
           const body = Math.abs(lx) < 1.5 && Math.abs(ld) < 8.5, wing = Math.abs(ld - 2) < 2 && Math.abs(lx) < 11.5 * (1 - 0.25 * vnoise(lx * 0.4, 3, 99)), tail = Math.abs(ld + 7.5) < 1.2 && Math.abs(lx) < 4;

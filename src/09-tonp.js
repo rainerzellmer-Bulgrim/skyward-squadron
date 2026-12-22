@@ -10,7 +10,7 @@ const TONP = {
     ['Explosion klein', 'boomS'], ['Explosion mittel', 'boomM'], ['Explosion groß', 'boomL'], ['Munitionsschiff', 'blast'], ['Wassersäule', 'geysir'], ['Aufschlag am Boden', 'crunch'],
     ['Überflug Sternmotor', 'passR'], ['Überflug P-38', 'passI'], ['Überflug Bomber', 'passB'], ['Fehlzündung', 'puff'], ['Absturz', 'fall'],
     ['Funk an', 'rOn'], ['Funk aus', 'rOff'], ['Luftalarm', 'siren'], ['Ziel erreicht', 'rin'], ['Ziel verfehlt', 'moku'], ['Tempelglocke', 'bonsho'],
-    ['Brandung', 'wellen'], ['Nacht', 'nacht'], ['Grillen', 'grille'], ['Dschungel', 'dschungel'], ['Flugfeld', 'flugfeld'], ['Regen', 'regen'], ['Feuer', 'feuer'], ['Vulkan', 'grollen'],
+    ['Brandung', 'wellen'], ['Nacht', 'nacht'], ['Grillen', 'grille'], ['Nachtigall', 'wander'], ['Dschungel', 'dschungel'], ['Flugfeld', 'flugfeld'], ['Regen', 'regen'], ['Feuer', 'feuer'], ['Vulkan', 'grollen'],
     ['Taiko', 'taiko'], ['Shime-Daiko', 'shime'], ['Koto', 'koto'], ['Shakuhachi', 'shaku'], ['Bordun', 'pad'], ['Bordun, Gefahr', 'padT']
   ]
 };

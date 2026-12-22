@@ -41,6 +41,14 @@ const EN={
   tac:'bz',rotte:2,app:['high','side','rear','high'],ret:1,acc:.65,nerve:1.1,ev:['dive','dive','roll']}, // schnell im Sturz, taucht vor der Zero ab
  p38:{n:'P-38G Lightning',s:'p38',r:32,hp:30,sc:1,ai:'ftr',rot:0,vy:300,tr:.55,bd:9,ram:12,rate:1.1,burst:{n:3,v:320},rng:420,tgt:.45,
   tac:'bz',rotte:2,app:['high','rear','side','high'],ret:1,acc:.7,nerve:1,ev:['dive']},              // Bugbewaffnung ohne Konvergenz, hohe Anflüge, kein Kurvenkampf
+ /* Übungsflug (08-uebung.js): schul = Flugschüler im Zweisitzer, treffen heißt filmen; sack = geschleppter Stoffsack als Ziel */
+ zs:{n:'A6M2-K',s:'a6m2k',r:23,hp:15,sc:1,ai:'ftr',schul:1,rot:0,vy:205,tr:1.15,bd:6,ram:0,rate:1.7,burst:{n:2,v:300},rng:300,tgt:0,
+  tac:'weave',rotte:2,app:['front','side','rear'],ret:6,acc:.3,nerve:1.4,ev:['break','roll']}, // brav nach Lehrbuch, spät im Ausweichen
+ zsho:{n:'A6M2-K',s:'a6m2k',r:23,hp:22,sc:1,ai:'ftr',schul:1,rot:0,vy:225,tr:1.3,bd:7,ram:0,rate:1.2,burst:{n:3,v:310},rng:340,tgt:0,
+  tac:'weave',rotte:1,app:['front','high','side'],ret:8,acc:.45,nerve:1.1,ev:['roll','break']}, // Shō: mutig, gibt nicht auf
+ zkoji:{n:'A6M2',s:'zero',r:22,hp:80,sc:1,ai:'ftr',rot:0,vy:250,tr:1.9,bd:18,ram:0,rate:.5,burst:{n:4,v:380},rng:360,tgt:0,slip:150,
+  tac:'weave',rotte:1,app:['high','side','rear'],ret:99,acc:.75,nerve:.45,ev:['roll','break','break']}, // Kōji im Übungskampf: dieselbe Zero wie Ren, kurvt enger als jeder Gegner; slip = rutscht aus Rens Visier (px/s)
+ sack:{n:'Schleppsack',s:null,r:17,hp:1,sc:1,ai:'sack',rot:0,ram:0,bd:0},
  /* Schiffe und Flak: feuern Granaten (k 1) auf das nächste Flugzeug, Spieler oder Verbündete. fz = Zeitzünder: die Granate zerplatzt am vorausberechneten Punkt
     zur dunklen Sprengwolke (r = Wirkradius, sc = Streuung des Sperrfeuers), acc = Vorhalt; zz = Zickzack der Schiffe (v = Quertempo px/s, p = Periode s) */
  dd:{n:'Zerstörer',s:'cruiser',r:48,hp:70,sc:1,ai:'ground',g:1,ship:1,dv:-26,wr:28,wl:84,wu:780,rot:0,tu:[[0,-48],[0,56]],ts:'tur_aa',rate:1.05,fire:{n:2,sp:.1,v:230,at:'ta',k:1,fz:{r:30,sc:46}},acc:.55,zz:{v:16,p:11},bd:9},
@@ -68,6 +76,7 @@ const AL={
   /* als Jäger der eigenen Ketten (jagd, 08-jagd.js): jagt selbstständig, greift auch die Bomber an, kann fallen; hp = Zelle, dm = Anteil am vollen Schaden, ret = Zelle, ab der mancher heimfliegt */
   jg:{v:265,vmax:335,tr:2.3,rng:260,can20:150,acc:.5,mg:1360,can:120,hp:7,dm:.3,ret:.5},
   wmNeu:{tr:2.2,leash:340,rng:280,can20:180,acc:.55}}, // der junge Ersatzmann (4b, 5b): weniger Vorhalt, schießt erst näher, dreht weiter
+ schul:{n:'A6M2-K',s:'a6m2k',hp:40,r:22}, // Flugschüler in Formation (Mission 6)
  betty:{n:'G4M1',s:'betty',hp:80,r:52,gun:{rate:.9,rng:230,v:560}},      // Heckstand mit 20 mm, Rumpfstände mit 7,7 mm
  ...AL_OWN,
 };
@@ -132,6 +141,42 @@ const TER_M5={type:'reef',seed:41,open:0,
   ['maru',160,3120],['jdd',250,3330],['maru',150,3420],['maru',330,3620],['maru',225,3800],['maru',320,4050],['maru',230,4250],
   ['aat',95,2100],['aat',420,3150],['aat',90,4450]],
  plume:[[270,240,.45,1],[130,400,.4,1],[282,560,.45,1],[128,760,.35,1]],defs:[]};
+/* weicher Lauf durch Stützpunkte (Flüsse) */
+const lauf=(p,n=5)=>{const o=[],q=i=>p[Math.max(0,Math.min(p.length-1,i))];for(let i=0;i<p.length-1;i++)for(let k=0;k<n;k++){const t=k/n,[a,b,c,d]=[q(i-1),q(i),q(i+1),q(i+2)];o.push([0,1].map(j=>Math.round(.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(3*b[j]-a[j]-3*c[j]+d[j])*t*t*t))))}o.push(p[p.length-1]);return o};
+// Mission 6: Kantō-Ebene im April. Start in Atsugi, über den Sagami nach Norden, Bahnlinie nach Hachiōji, dann der Tama mit Kirschbäumen (ch) an beiden Ufern und einer Schulklasse;
+// am Ende Felder, Dörfer und Wäldchen für den Übungskampf. zug = Strecke des Personenzugs, fs = Größe der Felder, ch = Kirschbäume
+const THATCH=[[104,90,66],[94,82,62],[112,98,74]],KAWARA=[[84,88,92],[74,78,84]],
+ dorf=(x,d,n,sd,r=70)=>Array.from({length:n},(_,i)=>{const h=k=>hsh(i,k,sd),a=h(1)*6.283,q=Math.sqrt(h(2))*r*.72,st=h(3)<.62;return hz(Math.round(x+Math.cos(a)*q),Math.round(d+Math.sin(a)*q*1.2),st?Math.round(17+h(4)*6):Math.round(11+h(4)*6),st?Math.round(12+h(5)*3):9,st?THATCH[i%3]:KAWARA[i%2],h(6)<.6?0:1.57)}), // Bauernhäuser mit Strohdach, Nebenhäuser mit grauen Ziegeln
+ ZUG=lauf([[-30,3250],[70,3650],[112,4100],[100,5400],[108,6500],[40,6950],[-40,7150]],3),gleis=p=>p.slice(1).map((b,i)=>({t:'rail',x1:p[i][0],d1:p[i][1],x2:b[0],d2:b[1]}));
+const TER_M6={type:'land',pal:'kanto',seed:53,forest:-.09,base:'rgb(84,92,58)',fs:.72,ch:1,dirt:1,zug:ZUG,
+ rivers:[{pts:lauf([[-30,2150],[130,2300],[300,2350],[520,2600]]),w:30},{pts:lauf([[520,4150],[390,4450],[335,4900],[350,5500],[325,6000],[390,6500],[520,6850]],4),w:34,ch:1},{pts:lauf([[-30,8500],[180,8700],[330,9050],[520,9150]]),w:26}],
+ lakes:[],structs:[{t:'strip',x:240,d:430,w:64,h:860,a:0},{t:'road',x1:318,d1:-20,x2:322,d2:1700,w:6},hz(372,180,44,30,[96,98,94]),hz(372,236,44,30,[88,90,88]),hz(372,292,44,30,[96,98,94]),hz(368,380,26,12,KAWARA[0]),hz(368,404,26,12,KAWARA[1]),hz(368,428,26,12,KAWARA[0]),
+  {t:'road',x1:322,d1:1700,x2:250,d2:2100,w:6},{t:'road',x1:250,d1:2100,x2:246,d2:3300,w:6},{t:'bridge',x:248,d:2330,w:11,h:104,a:0},{t:'road',x1:246,d1:3300,x2:300,d2:4100,w:6},{t:'road',x1:300,d1:4100,x2:-10,d2:4420,w:6},{t:'road',x1:-10,d1:6850,x2:150,d2:7000,w:6},
+  ...gleis(ZUG),{t:'road',x1:-10,d1:5180,x2:490,d2:5240,w:6},{t:'bridge',x:343,d:5223,w:11,h:112,a:-1.45},{t:'klasse',x:262,d:5560},
+  {t:'road',x1:150,d1:7000,x2:300,d2:8300,w:6},{t:'road',x1:300,d1:8300,x2:210,d2:9800,w:6},{t:'bridge',x:283,d:8850,w:11,h:96,a:.06},
+  ...dorf(90,1250,14,11),...dorf(410,1900,12,12),...dorf(120,2850,16,13),...dorf(400,3500,16,14),...dorf(210,4600,9,15,50),...dorf(190,5900,12,16,46),...dorf(180,7500,16,17),...dorf(400,7900,12,18),...dorf(120,9500,16,19),...dorf(380,10100,14,20)],
+ defs:[]};
+/* Mission 6 in zwei Fassungen: mit Kōji aus der gemeinsamen Zeit (m6) und mit Kōji, der seit dem Sommer 1943 daheim war und jetzt Fluglehrer ist (m6b).
+   Kräfteverhältnis nach der Geschichte: kein Gegner. Zwischen dem Doolittle-Angriff (18. April 1942) und Yawata (15./16. Juni 1944, 75 B-29) fiel keine Bombe auf die Hauptinseln,
+   der Himmel über der Kantō-Ebene war im April 1944 leer bis auf Schulflugzeuge. Darum ein reiner Übungsflug: Schleppsack mit scharfer Munition, danach Luftkampf mit der Filmkamera (Typ 89). */
+function M6(heim){const v=(a,b)=>heim?b:a;
+ return{id:heim?'m6b':'m6',base:'m6',alt:heim,after:'m6_nach',before:'m6_vor',name:'Kirschblüten',date:'8. April 1944',place:'Kantō-Ebene',act:1,layer:'Land: Felder und Flüsse',pl:'a6m2',terrain:TER_M6,noSea:1,v:50,takeoff:{x:240},drill:1,art:['k5y','zero'],
+ obj:'Übungsflug mit vier Schülern. Und irgendwo da oben wartet Kōji.',goal:{t:'duell'},
+ allies:[{k:'schul',x:60,y:750,inv:1,schul:1},{k:'schul',x:130,y:705,inv:1,schul:1},{k:'schul',x:350,y:705,inv:1,schul:1},{k:'schul',x:420,y:750,inv:1,schul:1}],
+ duell:{ty:'zkoji',w:'koji',n:2,zeit:100,why:'Kōji hat dich auf Film',sprit:'Atsugi an alle: Sprit für zwanzig Sekunden, dann Landung.',
+  start:[{k:'hoch',t:'Kōji kommt aus der Sonne',s:'Im Krieg sagt auch keiner Bescheid!'},{k:'tief',t:'Du sitzt ihm im Nacken'},{k:'vorn',t:'Von vorn, gleiche Höhe'},{k:'hoch',t:'Kōji hat die Höhe'}],
+  sag:{ren:[v('He! Das war mein gutes Gesicht!','He! Ein Jahr am Boden, und du bist immer noch schneller.'),'Schon gut, schon gut. Ich zahle.'],er:[v('Hab dich. Lächeln, Ren!','Hab dich. Verbrannt sind die Hände, nicht die Augen.'),'Zwei Punkte. Der Sake geht auf dich, Ren!']},
+  schueler:['Ich hatte Sie im Bild, Herr Oberleutnant! Glaube ich.','Schon wieder! Das glaubt mir zu Hause keiner.','Verzeihung, Herr Oberleutnant!'],schlepp:['funk','Schleppmaschine hier. Der Sack ist hinten, Herr Oberleutnant! Hinten!']},
+ script:[say(4,'ren','Ketten schließen. Seht nach vorn, nicht auf die Kirschblüten.'),evt(6,'deko',{k:'k5y',n:3,x:-40,y:300,dx:-46,dy:34,vx:58,vy:-6,gs:.58}),
+  say(9,'funk','Schleppmaschine an Takigawa: Der Sack ist draußen. Scharfer Schuss frei.'),evt(11,'sack',{s:1,y:270,v:95}),say(15,'sho','Unter uns fliegen Rote Libellen. Vor einem halben Jahr saß ich noch selbst in so einer.'),
+  evt(21,'sack',{s:-1,y:220,v:115}),say(24,'ren','Haltet vor. Wo das Ziel jetzt ist, ist es nicht mehr, wenn die Kugel ankommt.'),evt(30,'sack',{s:1,y:330,v:140}),
+  say(37,'funk','Schleppmaschine fliegt heim. Danke fürs Vorbeischießen an mir.'),say(41,'ren','Waffen sichern, Filmkamera ein. Jetzt jagt ihr mich. Zu zweit, nie allein.'),evt(44,'kamera'),evt(44.2,'obj',{id:'n1'}),
+  ...grp(48,'zs',2,150,180,.5),say(51,'sho','Kusaka greift an!'),...grp(60,'zs',1,330,0,0,{from:'s'}),...grp(64,'zsho',1,170,0),
+  say(67,'ren','Nicht geradeaus, Kusaka! Eine Hellcat wartet nicht auf dich.'),say(78,'sho','Noch einmal! Bitte, Herr Oberleutnant, noch einmal!'),evt(79,'nochmal'),
+  evt(90,'schulende'),say(90.5,'ren','Genug. Sammeln und nach Hause. Ich komme nach.'),evt(91,'zug',{v:98,n:6}),evt(93,'deko',{k:'k5y',n:2,x:520,y:200,dx:44,dy:40,vx:-56,vy:-10,gs:.58}),
+  say(97,'ren','Der Tama. Kirschbäume an beiden Ufern. Da unten winkt eine Schulklasse mit einem roten Tuch.'),evt(106,'duell')],
+ objs:[{id:'n1',t:'Alle vier Schüler auf Film',kind:'kills',n:4,hidden:1}],
+ note:'Im April 1944 war der Himmel über Tokio leer. Seit April 1942 war keine Bombe auf die Hauptinseln gefallen, erst im Juni 1944 kamen die B-29 aus China. Die Marine übte den Luftkampf mit Filmkameras statt Munition. Neue Piloten kamen mit weit weniger Flugstunden an die Front als die Generation von 1941, weil Treibstoff und Lehrer fehlten.'}}
 /* Mission 5 in zwei Fassungen wie Mission 4: mit Kōji (m5) und ohne ihn (m5b).
    Kräfteverhältnis nach der Geschichte: 72 Hellcats im ersten Vorstoß, rund 45 japanische Jäger beim Alarm in der Luft und etwa 45 danach, später fast keiner mehr;
    Angriffswellen zu 18 bis 30 Maschinen; etwa 40 Flakgeschütze ohne Feuerleitradar; rund 50 Handelsschiffe, kaum Kriegsschiffe.
@@ -223,8 +268,8 @@ const LEVELS=[
   say(112,'koji','Sie lassen ab. Halt durch, Ren. Noch eine Stunde bis Buin.'),evt(118,'end')],
  objs:[{id:'n1',t:'Vier Corsairs vor dem Motortreffer',kind:'kills',ty:'f4u',n:4}],
  note:'Am 12. Juni 1943 fingen rund neunzig alliierte Jäger einen japanischen Jagdvorstoß nordwestlich und östlich der Russell-Inseln ab. 25 japanische Maschinen gingen verloren, die Alliierten verloren fünf amerikanische und eine neuseeländische. Schon am 7. Juni hatte ein ähnlicher Vorstoß über den Inseln schwere Verluste gebracht.'},
-M4(0),M4(1),M5(0),M5(1),
-...[['Kirschblüten','April 1944','Kantō-Ebene',1,'Land'],['Über den Wolken','19. Juni 1944','Philippinensee',1,'Über den Wolken'],['Göttlicher Wind','25. Oktober 1944','Golf von Leyte',1,'Meer'],['Die Liste','Dezember 1944','vor Luzon',1,'Meer'],
+M4(0),M4(1),M5(0),M5(1),M6(0),M6(1),
+...[['Über den Wolken','19. Juni 1944','Philippinensee',1,'Über den Wolken'],['Göttlicher Wind','25. Oktober 1944','Golf von Leyte',1,'Meer'],['Die Liste','Dezember 1944','vor Luzon',1,'Meer'],
  ['Silberne Riesen','Dezember 1944','über dem Fuji',2,'Über den Wolken'],['Der Kinderzug','16. Februar 1945','Kantō-Ebene',2,'Land: Bahnlinie'],['Die Nacht, in der der Himmel brannte','9./10. März 1945','Tokio',2,'Nacht über der Stadt'],['Klinge','19. März 1945','Kure',2,'Küste'],
  ['Das letzte Schiff','7. April 1945','Ostchinesisches Meer',3,'Meer'],['Kirschblütenzweige','April 1945','vor Okinawa',3,'Meer'],['Kentas Flug','Mai 1945','vor Okinawa',3,'Meer'],['Mustangs','Juli 1945','Kantō-Ebene',3,'Land: Bahnknoten'],
- ['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+6),name,date,place,act,layer,terrain:TER_M1}))];
+ ['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+7),name,date,place,act,layer,terrain:TER_M1}))];

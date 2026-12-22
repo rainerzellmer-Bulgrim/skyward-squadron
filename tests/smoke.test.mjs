@@ -29,7 +29,7 @@ function boot(save, ih = 800) {
     get st(){return st}, get P(){return P}, get en(){return en}, get pb(){return pb}, get eb(){return eb}, get al(){return al}, get SAVE(){return SAVE}, get RES(){return RES},
     get lvl(){return lvl}, get TER(){return TER}, get V(){return V}, get lt(){return lt}, get cy(){return cy}, set dif(v){dif=v}, get dif(){return dif}, get MG(){return MG}, get fx(){return fx}, DIF, GRPS, eraOf, datum, get ERA(){return ERA},
     PL, EN, AL, GUNS, LEVELS, SCENES, CH, BG, MPL, MPOSE, EXB, LAY, mComp, story, mTap, newCampaign, resume, startMissionId, afterMission, startLevel, action,
-    openLog, campTap, campDown, campMove, campUp, titleTap, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3, MX, ownShips, shipHit, signal, sigOpen, sigTS, KPRIO, TONP, tonFrame, tonBtn, get Klang(){return Klang}, mCond, mEff, replayM, pauseTap, get XT(){return XT}, get XB(){return XB}, get RPL(){return RPL}, appBack, appPause, appResume, get SIGO(){return SIGO},
+    openLog, campTap, campDown, campMove, campUp, titleTap, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3, MX, ownShips, shipHit, signal, sigOpen, sigTS, KPRIO, TONP, tonFrame, tonBtn, get Klang(){return Klang}, mCond, mEff, replayM, pauseTap, get XT(){return XT}, get XB(){return XB}, get RPL(){return RPL}, appBack, appPause, appResume, get SIGO(){return SIGO}, ENDEN, film, get UEB(){return UEB}, set st(v){st=v},
   };`;
   const fn = new Function(...Object.keys(env), bundleJs() + '\n' + api);
   return fn(...Object.values(env));
@@ -89,7 +89,7 @@ test('Wege durch Akt I: Siege, Niederlagen und Abschuss führen zu verschiedenen
     { pick: o => o.length - 1, res: () => 'lose' },
     { pick: o => 1 % o.length, res: id => id === 'm2' ? 'down' : id === 'm3' ? 'down' : 'win' },
   ];
-  const out = runs.map(r => { const g = boot(); g.render(); g.titleTap(240, 580); assert.equal(g.st, 'manga'); const e = play(g, r.pick, r.res); assert.equal(e, 'ende'); g.render(); return g; });
+  const out = runs.map(r => { const g = boot(); g.render(); g.titleTap(240, 580); assert.equal(g.st, 'manga'); const e = play(g, r.pick, r.res); assert.equal(e, 'ende'); assert.equal(g.MG.endp, 'akt1'); g.render(); return g; });
   const [a, b, c] = out.map(g => g.SAVE.sto);
   assert.equal(a.f.m3, 'win'); assert.ok(!a.f.kojiheim, 'Sieg: Kōji bleibt'); assert.ok(a.f.kojiliest && a.f.briefwahr && a.f.kojiversprechen);
   assert.equal(b.f.m1, 'lose'); assert.ok(b.f.kojiheim, 'Niederlage in Mission 3: Kōji wird nach Japan gebracht'); assert.ok(b.f.kojiluege); assert.ok(b.f.ruf < 0);
@@ -98,7 +98,32 @@ test('Wege durch Akt I: Siege, Niederlagen und Abschuss führen zu verschiedenen
   assert.ok(a.log.some(e => e.m === 'm4'), 'mit Kōji: Mission 4'); assert.ok(b.log.some(e => e.m === 'm4b') && !b.log.some(e => e.m === 'm4'), 'ohne Kōji: Variante 4b');
   assert.ok(b.log.some(e => e.m === 'm5b') && a.log.some(e => e.m === 'm5'), 'Truk mit und ohne Kōji');
   for (const x of [a, b, c]) assert.ok(x.f.hiranolebt || x.f.hiranotot, 'Hiranos Schicksal steht fest');
-  const g = out[0]; g.mTap(240, 400); assert.equal(g.st, 'log'); g.render();
+  const g = out[0]; g.mTap(240, 400); assert.equal(g.st, 'manga'); assert.equal(g.MG.id, 'm6_vor', 'nach Akt I geht es mit Akt II weiter'); g.render();
+});
+
+test('Akt II: alte Spielstände am Ende von Akt I gehen mit Mission 6 weiter, beide Fassungen führen zur Schlussseite', () => {
+  for (const [done, heim] of [['akt1', 0], [undefined, 1]]) {
+    const g = boot({ v: 1, sto: { at: 's:ende', done, f: { hiranotot: 1, ruf: 1, m5: 'win', ...(heim ? { kojiheim: 1 } : {}) }, log: [{ m: 'm5', r: 'win' }] } });
+    g.render(); g.titleTap(240, 580); assert.equal(g.st, 'manga'); assert.equal(g.MG.id, 'm6_vor'); assert.ok(g.SAVE.sto.f.hiranotot);
+    assert.equal(play(g, () => 0, () => heim ? 'lose' : 'win'), 'ende'); assert.equal(g.MG.endp, 'm6');
+    const f = g.SAVE.sto.f; assert.ok(f.verlobt && f.amulett && f.notizbuch); assert.ok(g.SAVE.sto.log.some(e => e.m === (heim ? 'm6b' : 'm6')));
+    g.mTap(240, 400); assert.equal(g.st, 'log'); g.render(); g.st = 'title'; g.render(); g.titleTap(240, 580); assert.equal(g.st, 'log', 'hier endet die Geschichte bisher');
+  }
+});
+
+test('Mission 6 ist ein Übungsflug: leerer Himmel, Filmkamera statt Munition, niemand stürzt ab, Punkte entscheiden', () => {
+  for (const id of ['m6', 'm6b']) {
+    const g = boot(), L = g.LEVELS.find(l => l.id === id); assert.ok(L.drill && L.noSea); assert.ok(L.script.every(s => !s.ty || ['zs', 'zsho'].includes(s.ty)), 'kein echter Gegner');
+    const kills = g.SAVE.kills | 0; g.startMissionId(id); fly(g, 43.5, { inv: false }); assert.ok(g.UEB.sack > 0, 'Treffer im Schleppsack'); assert.ok(!g.film());
+    fly(g, 1, { inv: false }); assert.ok(g.film()); const mg = g.P.mg, ca = g.P.ca; g.P.cf = 1; fly(g, 40, { inv: false }); assert.equal(g.P.mg, mg); assert.equal(g.P.ca, ca, 'Waffen sind gesichert'); assert.ok(g.P.kills > 0, 'Schüler auf Film');
+    assert.ok(!g.en.some(e => e.dead && !e.d.schul) && !g.wrecks?.length); fly(g, 190, { inv: false });
+    assert.ok(['debrief', 'over'].includes(g.st), g.st); g.render(); const [a, b] = g.RES.ueb; assert.equal(g.st === 'debrief', a > b); assert.ok(a + b > 0); assert.equal(g.SAVE.kills | 0, kills, 'Übung zählt nicht als Abschuss');
+    assert.ok(g.P.dead <= 0);
+  }
+  // wer nur geradeaus fliegt, verliert gegen Kōji, wird aber nie abgeschossen
+  const g = boot(); g.startMissionId('m6'); for (let k = 0; k < 60 * 240 && g.st === 'play'; k++) { g.P.tx = 240; g.P.ty = 640; g.bg(1 / 60); g.sim(1 / 60); }
+  assert.equal(g.st, 'over'); assert.equal(g.RES.why, 'Kōji hat dich auf Film'); g.render();
+  g.startMissionId('m1'); assert.equal(g.UEB, null); assert.ok(!g.film());
 });
 
 test('Weiter nach Neustart: Szene beginnt neu, Werte vom Szenenanfang', () => {
@@ -465,10 +490,15 @@ test('Kein Code versehentlich im Zeilenkommentar', () => {
 test('Geschichte: jeder Weg führt zum Aktende, jede Szene, Zeile und Antwort ist erreichbar', () => {
   const g = boot(), ids = Object.keys(g.SCENES), hit = {}, memo = new Set(), S = g.SAVE.sto;
   // nur Werte unterscheiden, die eine Szene auch abfragt: sonst wachsen die Zustände unnötig
-  const gelesen = new Set(['ruf']); for (const id of ids) for (const m of g.SCENES[id].matchAll(/\{if ([^}]*)\}/g)) m[1].split('&').forEach(t => gelesen.add(t.trim().match(/^!?([\wäöü]+)/)[1]));
+  // (ab der jeweiligen Szene: was nur frühere Szenen lesen, ist danach gleichgültig)
+  const liest = {}, folgt = {}; for (const id of ids) {
+    liest[id] = new Set(); for (const m of g.SCENES[id].matchAll(/\{if ([^}]*)\}/g)) m[1].split('&').forEach(t => liest[id].add(t.trim().match(/^!?([\wäöü]+)/)[1]));
+    folgt[id] = g.mComp(id).ops.map(o => o.k === 'scene' ? o.id : o.k === 'mission' ? g.LEVELS.find(l => l.id === o.id).after : o.k === 'ende' ? g.ENDEN[o.id].next : 0).filter(Boolean);
+  }
+  const gelesen = {}; for (const id of ids) { const w = new Set(), st = [id]; while (st.length) { const x = st.pop(); if (!w.has(x)) { w.add(x); st.push(...folgt[x]); } } gelesen[id] = new Set([...w].flatMap(x => [...liest[x]])); }
   let enden = 0;
   const go = (id, pc, f) => {
-    const k = id + pc + JSON.stringify(Object.entries(f).filter(e => gelesen.has(e[0])).sort()); if (memo.has(k)) return; memo.add(k);
+    const k = id + pc + JSON.stringify(Object.entries(f).filter(e => gelesen[id].has(e[0])).sort()); if (memo.has(k)) return; memo.add(k);
     S.f = { ...f }; const M = g.mComp(id), h = hit[id] ??= new Set(); let n = 0;
     while (pc < M.ops.length) {
       assert.ok(++n < 5000, 'Endlosschleife in ' + id); const o = M.ops[pc++]; if (!g.mCond(o.c)) continue; h.add(String(pc - 1));
@@ -480,7 +510,7 @@ test('Geschichte: jeder Weg führt zum Aktende, jede Szene, Zeile und Antwort is
       else if (o.k === 'mission') {
         const L = g.LEVELS.find(l => l.id === o.id), f0 = { ...S.f }, ob = L.objs || [], b = L.base || L.id; assert.ok(L.script, 'Mission ohne Drehbuch: ' + o.id);
         for (const r of ['win', 'lose', 'down']) for (let i = 0; i < 1 << ob.length; i++) { const x = { ...f0, [b]: r, ruf: (+f0.ruf || 0) + (r === 'win' ? 1 : -1) }; ob.forEach((q, j) => { x[b + '_' + q.id] = i >> j & 1; }); go(L.after, 0, x); } return;
-      } else if (o.k === 'ende') { enden++; return; }
+      } else if (o.k === 'ende') { const E = g.ENDEN[o.id]; assert.ok(E, 'Schlussseite fehlt: ' + o.id); assert.ok(E.ls({ ...S.f }).filter(Boolean).every(t => typeof t === 'string')); if (E.next) return go(E.next, 0, { ...S.f }); enden++; return; }
     }
     assert.fail('Sackgasse in ' + id);
   };
