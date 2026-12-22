@@ -193,7 +193,7 @@ function build(id) {
   }
   const RG = D.rearGun; if (RG) { const z = F.top(RG.y0) + RG.z; m.cylY(0, z, RG.y1, RG.y0, 0.045, GUN, 8); }
   // Waffenturm (Glaskuppel mit Zwillings-MG nach hinten)
-  const TU = D.turret; if (TU) { const zt = F.top(TU.y); m.ellipsoid([0, TU.y, zt - 0.05], [TU.r, TU.r, TU.r * 0.75], GLASS, 10, 18);
+  for (const TU of [].concat(D.turret || [])) { const zt = F.top(TU.y); m.ellipsoid([0, TU.y, zt - 0.05], [TU.r, TU.r, TU.r * 0.75], GLASS, 10, 18);
     for (let i = 0; i < (TU.guns || 2); i++) m.cylY((i - 0.5) * 0.24, zt + TU.r * 0.3, TU.y - TU.r * 2.2, TU.y - TU.r * 0.4, 0.045, GUN, 8); }
   // feste Fahrwerksverkleidungen (Radschuhe), ragen vor die Flügelvorderkante
   const SP = D.spats; if (SP) for (const s of [1, -1]) m.ellipsoid([s * SP.x, SP.y, SP.z], SP.r, SPAT, 10, 18);
@@ -683,6 +683,25 @@ const BOMBE250 = { x: 0.01, y: 0.35, z: -0.92, r: [0.19, 0.85, 0.19] };
 SPECS.a6m5t = { ...SPECS.a6m5w, strake: BOMBE250 };
 SPECS.a6m5tb = { ...SPECS.a6m5, strake: BOMBE250 };
 SPECS.fm2 = { ...SPECS['f4f@2'], fin: { ...SPECS.f4f.fin, cr: 1.6, z1: 1.9 }, guns: { u: [0.5, 0.58], len: 0.3 }, paint: { ...SPECS['f4f@2'].paint, body: { c: '#1f2a3a', gloss: 36, spec: 0.18 }, wing: { ...SPECS['f4f@2'].paint.wing, c: '#1f2a3a', under: '#1f2a3a', gl: 36 } } };
+/* Mission 10 (Dezember 1944) */
+SPECS.b29 = { fit: 1, // Boeing B-29 Superfortress: Spannweite 43,1 m, Länge 30,2 m, vier Wright R-3350 mit Vierblattschrauben (5 m), runde Glasnase, ferngesteuerte Türme oben vorn und hinten, Heckstand; blankes Aluminium ohne Tarnung
+  fuse: { y0: -15.1, y1: 15.1, n: 2.0, W: [[0, .3], [.05, .5], [.2, .86], [.4, 1.28], [.52, 1.42], [.86, 1.44], [.93, 1.3], [.975, .95], [1, .35]], H: [[0, .36], [.05, .58], [.2, .92], [.4, 1.3], [.52, 1.44], [.86, 1.46], [.93, 1.32], [.975, .95], [1, .35]], Z: [[0, .5], [.25, .25], [.5, 0], [1, -.05]] },
+  nac: [{ x: 4.5, y0: -1.6, y1: 8.1, n: 2.1, Z: -.35, W: [[0, .1], [.2, .5], [.5, .8], [.8, .9], [.95, .88], [1, .74]], H: [[0, .12], [.2, .6], [.5, 1.0], [.8, 1.1], [.95, 1.0], [1, .8]], spinner: { y0: 8.0, y1: 8.75, r: .36 }, prop: { R: 2.53, n: 4 }, exh: { y0: 5.6, dy: .3, n: 2, z: .1 } },
+    { x: 9.3, y0: -1.2, y1: 7.3, n: 2.1, Z: 0, W: [[0, .1], [.2, .48], [.5, .78], [.8, .88], [.95, .86], [1, .72]], H: [[0, .12], [.2, .58], [.5, .98], [.8, 1.06], [.95, .98], [1, .78]], spinner: { y0: 7.2, y1: 7.95, r: .36 }, prop: { R: 2.53, n: 4 }, exh: { y0: 4.9, dy: .3, n: 2, z: .15 } }],
+  wing: { span: 21.55, cr: 5.4, ct: 2.1, le0: 5.0, le1: 2.35, u0: .93, t0: .17, t1: .1, z0: -.05, dih: 4.5, camber: .02 },
+  stab: { span: 6.55, cr: 3.5, ct: 1.6, le0: -10.2, le1: -11.3, u0: .82, t0: .1, z0: .55 },
+  fin: { cr: 5.2, ct: 2.0, le0: -8.6, le1: -12.4, u0: .7, t0: .09, z0: .6, z1: 5.6 },
+  turret: [{ y: 9.6, r: .62, guns: 2 }, { y: -4.4, r: .62, guns: 2 }, { y: -2.1, r: .36, guns: 0 }], tail: [0, -15, 1.2],
+  paint: { fs: [-12.5, -9.5, -6.2, -3.0, 1.0, 5.2, 8.3, 11.6], body: { c: '#6a7075', gloss: 70, spec: .5 }, nose: { y: 13.1, c: '#262d33', pin: '#4a5055' }, nac: { c: '#666c71', ring: '#4d5256', pin: '#33373a' }, spin: { c: '#3c4043' },
+    wing: { gl: 80, sp: .42, c: '#6c7277', under: '#5e6468', emblem: { ...STARBAR, u: .66, r: 1.35, edge: null } } } };
+SPECS.j2m3 = { fit: 1, // Mitsubishi J2M3 Raiden: Spannweite 10,8 m, Länge 9,7 m, dicker, spindelförmiger Rumpf um den Kasei-Doppelsternmotor mit langer Welle und Vierblattschraube, vier 20 mm in den Flügeln
+  fuse: { y0: -4.75, y1: 4.45, n: 2.0, W: [[0, .1], [.1, .24], [.3, .5], [.5, .7], [.65, .77], [.8, .74], [.92, .62], [1, .48]], H: [[0, .14], [.1, .28], [.3, .54], [.5, .76], [.65, .84], [.8, .78], [.92, .64], [1, .48]], Z: [[0, .28], [.4, .06], [.6, 0], [1, 0]] },
+  wing: { span: 5.4, cr: 2.75, ct: 1.25, le0: 1.35, le1: .6, u0: .84, t0: .15, t1: .09, z0: -.32, dih: 6, camber: .02 },
+  stab: { span: 2.25, cr: 1.25, ct: .75, le0: -3.5, le1: -3.8, u0: .7, t0: .1, z0: .15 },
+  fin: { cr: 1.75, ct: .85, le0: -3.1, le1: -4.2, u0: .6, t0: .1, z0: .2, z1: 1.75 },
+  canopy: CAN([[0, .34], [.1, .43], [.3, .47], [.55, .45], [.8, .32], [1, .05]], [[0, .05], [.1, .38], [.3, .48], [.55, .46], [.8, .3], [1, .03]], .9, -1.2),
+  spinner: { y0: 4.35, y1: 5.35, r: .5 }, prop: { R: 1.65, n: 4 }, exh: { y0: 2.7, dy: .18, n: 4, z: -.1 }, guns: { u: [.4, .5], len: .4 }, pilot: { y: -.1 }, antenna: { y: -.95 }, tail: [0, -4.6, 1.6],
+  paint: { fs: [-3.8, -2.6, -1.6, 1.3, 2.2, 3.2], body: { c: '#27301f', gloss: 26, spec: .14 }, spin: { c: '#5a4c3c' }, wing: { gl: 26, sp: .09, c: '#27301f', under: '#7a7a66', emblem: HINO44, idLE: IJN_LE } } };
 SPECS.a6m2w = { ...SPECS.a6m2, paint: { ...SPECS.a6m2.paint, stripes: [] } };
 
 /* ---------- Gegnerflugzeuge der Obsidian-Armada ---------- */
@@ -1517,7 +1536,7 @@ function outline(px, w, h, k) {
   }
 }
 
-const api = { build, buildHornet: () => build('hornet'), SPECS, MODELS, render, terrain, terrainH, clouds, cloudD, LOOK, PARTS: { FUSE, WTOP, GLASS } };
+const api = { build, buildHornet: () => build('hornet'), SPECS, MODELS, render, terrain, terrainH, clouds, cloudD, vnoise, LOOK, PARTS: { FUSE, WTOP, GLASS } };
 root.Plane3D = api;
 }
 plane3dModule(globalThis);

@@ -4,7 +4,7 @@
 const KONDT=1.5;
 function kondAn(o,an,dt,vis){const k=o.kt||(o.kt=[]),v=(V+70)*dt;for(const p of k){p.y+=v;p.a+=dt}while(k.length&&k[0].a>KONDT)k.shift();
  if(!an||!vis){return}const l=k[k.length-1];if(l&&Math.hypot(l.x-o.x,l.y-o.y)>90)k.length=0;if((o.kc=(o.kc||0)-dt)<=0){o.kc=.075;k.push({x:o.x,y:o.y,a:0})}}
-function upKond(dt){if(!LEVELS[lvl].kond)return;kondAn(P,P.dead<=0,dt,1);for(const a of al)if(a.jagd||a.wing)kondAn(a,flying(a),dt,1);for(const e of en)if(e.d.ai==='ftr')kondAn(e,e.st!=='out',dt,e.x>-100);for(const o of DEKO)if(o.kond)kondAn(o,1,dt,1)}
+function upKond(dt){if(!LEVELS[lvl].kond)return;kondAn(P,P.dead<=0,dt,1);for(const a of al)if(a.jagd||a.wing||a.kond)kondAn(a,flying(a),dt,1);for(const e of en)if(e.d.ai==='ftr')kondAn(e,e.st!=='out',dt,e.x>-100);for(const o of DEKO)if(o.kond)kondAn(o,1,dt,1)}
 function kondZ(k){const n=k.length;if(n<4)return;for(let b=0;b<3;b++){const i0=Math.floor((n-2)*b/3),i1=Math.floor((n-2)*(b+1)/3);g.globalAlpha=.1+.13*b;g.lineWidth=8-2.4*b;g.beginPath();g.moveTo(i0?(k[i0].x+k[i0-1].x)/2:k[0].x,i0?(k[i0].y+k[i0-1].y)/2:k[0].y);for(let i=i0+1;i<=i1;i++)g.quadraticCurveTo(k[i-1].x,k[i-1].y,(k[i].x+k[i-1].x)/2,(k[i].y+k[i-1].y)/2);g.stroke()}} // alt: breit und dünn, frisch: schmal und dicht
 function drawKond(){if(!LEVELS[lvl].kond)return;g.strokeStyle='#eef1f3';g.lineCap='butt';g.lineJoin='round';for(const l of[al,en,DEKO])for(const o of l)if(o.kt)kondZ(o.kt);if(P.kt)kondZ(P.kt);g.globalAlpha=1}
 /* Was durch die Wolkendecke fällt, verschwindet: nur ein paar Fetzen wirbeln auf */

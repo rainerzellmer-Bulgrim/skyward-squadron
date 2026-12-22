@@ -19,6 +19,8 @@ const PL=[
   can:{g:'t99b',ammo:200,x:[-16,16],y:-14,conv:340}}, // 2 × 20 mm Typ 99-2, je 100 Schuss
  {id:'a6m5t',n:'A6M5 mit 250-kg-Bombe',s:'a6m5tb',hp:60,sp:205,folg:4.2, // Mission 9: folgt dem Steuer nur träge (folg, sonst 14)
   mg:{g:'t97',ammo:1360,x:[-3,3],y:-30,conv:9e9},can:{g:'t99b',ammo:200,x:[-16,16],y:-14,conv:340}},
+ {id:'a6m5h',n:'A6M5 in 9.000 m Höhe',s:'a6m5',hp:60,sp:240,folg:6.5, // Mission 10: in der dünnen Luft träge, kaum Reserven
+  mg:{g:'t97',ammo:1360,x:[-3,3],y:-30,conv:9e9},can:{g:'t99b',ammo:200,x:[-16,16],y:-14,conv:340}},
 ];
 /* Schwierigkeit: hp = Gegnerzelle, fr = Feuerpause, bv = Geschosstempo, dm = Schaden am Spieler, ad = Schaden an den Verbündeten,
    acc = Faktor auf die Treffsicherheit (Vorhalt), tel = Ankündigung vor einem Angriff in Sekunden, ret = zusätzliche Anflüge je Jäger */
@@ -60,6 +62,9 @@ const EN={
   tac:'weave',rotte:1,app:['front','high','side'],ret:8,acc:.45,nerve:1.1,ev:['roll','break']}, // Shō: mutig, gibt nicht auf
  zkoji:{n:'A6M2',s:'zero',r:22,hp:80,sc:1,ai:'ftr',rot:0,vy:250,tr:1.9,bd:18,ram:0,rate:.5,burst:{n:4,v:380},rng:360,tgt:0,slip:150,
   tac:'weave',rotte:1,app:['high','side','rear'],ret:99,acc:.75,nerve:.45,ev:['roll','break','break']}, // Kōji im Übungskampf: dieselbe Zero wie Ren, kurvt enger als jeder Gegner; slip = rutscht aus Rens Visier (px/s)
+ /* B-29 (08-riesen.js): ai 'riese'. hp = ganze Maschine, mot = Zelle je Motor, motz = Zusatzschaden, wenn ein Motor ausfällt, mg77 = Wirkung der 7,7 mm.
+    tur = Feuerstöße der ferngesteuerten Türme (zusammen zehn bis zwölf 12,7 mm, dazu der Heckstand): rate Pause, n Schuss, f Lage am Rumpf (px von der Mitte nach vorn), tv Geschosstempo */
+ b29:{n:'B-29 Superfortress',s:'b29',r:70,hp:340,mot:64,motz:26,mg77:.3,sc:1,ai:'riese',rot:0,gs:.8,bd:5,ram:0,acc:.7,tv:330,sink:.09,tur:{heck:{rate:2,n:5,f:-90},seite:{rate:2.9,n:4,f:57},bug:{rate:3.2,n:3,f:60}}},
  sack:{n:'Schleppsack',s:null,r:17,hp:1,sc:1,ai:'sack',rot:0,ram:0,bd:0},
  /* Schiffe und Flak: feuern Granaten (k 1) auf das nächste Flugzeug, Spieler oder Verbündete. fz = Zeitzünder: die Granate zerplatzt am vorausberechneten Punkt
     zur dunklen Sprengwolke (r = Wirkradius, sc = Streuung des Sperrfeuers), acc = Vorhalt; zz = Zickzack der Schiffe (v = Quertempo px/s, p = Periode s) */
@@ -92,6 +97,8 @@ const AL={
   jg:{v:265,vmax:335,tr:2.3,rng:260,can20:150,acc:.5,mg:1360,can:120,hp:7,dm:.3,ret:.5},
   wmNeu:{tr:2.2,leash:340,rng:280,can20:180,acc:.55}}, // der junge Ersatzmann (4b, 5b): weniger Vorhalt, schießt erst näher, dreht weiter
  zero52:{n:'A6M5',s:'zero52',hp:40,r:22,wm:{v:275,vmax:350,tr:2.5,leash:430,rng:330,can20:220,acc:.8,mg:1360,can:200},jg:{v:270,vmax:345,tr:2.2,rng:260,can20:160,acc:.4,mg:1360,can:200,hp:6,dm:.3,ret:.4}},
+ raiden:{n:'J2M3 Raiden',s:'raiden',hp:40,r:21,jg:{v:285,vmax:370,tr:1.7,rng:280,can20:230,acc:.45,mg:0,can:400,hp:7,dm:.3,ret:.4}}, // Abfangjäger der 302. Marinefliegergruppe in Atsugi: vier 20 mm, steigt schnell, kurvt schlecht, ohne Turbolader in großer Höhe schwach
+ zramm:{n:'A6M5 ohne Waffen',s:'zero52',hp:40,r:22}, // Rammrotte: Waffen und Panzerung ausgebaut, um die Höhe zu erreichen
  tenzan:{n:'B6N2 Tenzan',s:'tenzan',hp:15,r:32,bom:1,gun:{rate:1.1,rng:190,v:560}},   // Torpedobomber, drei Mann, Heckschütze mit 7,7 mm
  tenzanb:{n:'B6N2 Tenzan',s:'tenzanb',hp:20,r:32,bom:1,gun:{rate:1,rng:200,v:560}},    // Arais Maschine mit dem weißen Rumpfband
  suisei:{n:'D4Y1 Suisei',s:'suisei',hp:12,r:25,bom:1,gun:{rate:1.2,rng:180,v:560}},    // Sturzkampfbomber, schnell, aber ohne Schutz für Tanks und Besatzung
@@ -304,6 +311,33 @@ const M9={id:'m9',after:'m9_nach',before:'m9_vor',name:'Die Liste',date:'15. Dez
   say(55,'funk','Die Küste liegt hinter uns. Die Hellcats drehen ab.'),...grp(62,'fm2',2,140,200,.5),...grp(68,'fm2',3,100,140,.4),...grp(75,'fm2',2,90,300,.4,{dmin:1}),...grp(80,'fm2',2,150,180,.4),
   evt(86,'flotte',{s:[['cve',240,110],['usdd',66,255],['usde',412,215]]}),say(87,'funk','Träger voraus. Von hier an spricht keiner mehr.'),evt(97,'anflug')],
  note:'Am 15. Dezember 1944 landeten die Amerikaner auf Mindoro, südlich von Luzon. Hellcats kreisten Tag und Nacht über den japanischen Flugplätzen. Mehrere Schiffe wurden von Spezialangriffen getroffen oder beschädigt. Piloten sollten umkehren, wenn die Maschine einen Schaden hatte, und manche kehrten mehr als einmal um. Viele Überlebende sprachen später von Scham. Rens Flug ist erfunden.'};
+/* Mission 10: Kantō-Ebene im Winter tief unter der Wolkendecke */
+const TER_M10={type:'land',pal:'kanto',seed:104,par:.2,fs:.5,base:'#6a6c5c',forest:.06,rivers:[],structs:[],defs:[]};
+/* Kräfteverhältnis nach der Geschichte: Am 27. Dezember 1944 flogen 72 B-29 der 73. Bomberbrigade von Saipan gegen die Flugzeugwerke in Tokio. 39 trafen nach einer Quelle ihr Hauptziel, nach einer anderen
+   kamen im Höhenwind nur 18 zum Bombenwurf auf das Werk; die Verluste werden verschieden angegeben (eine Quelle nennt sechs). Die Amerikaner meldeten über 250 einzelne Angriffe japanischer Jäger.
+   Amerikanischen Begleitschutz gab es nicht, Iwo Jima war noch nicht genommen: darum im Spiel keine feindlichen Jäger. Die schwere Flak erreichte die Höhe kaum: darum keine Flak.
+   Rammeinheiten sind beim Heer belegt (10. Fliegerdivision, ab November 1944); einzelne Piloten überlebten mit dem Fallschirm. Eine Rammrotte der Marine in Atsugi ist erfunden, Shō auch.
+   Der Wind in dieser Höhe erreichte im Winter über 300 km/h und zerriss die Verbände. Im Spiel: vierzehn B-29 in kleinen Verbänden, dagegen Ren, zwei bis fünf Raiden und die unbewaffnete Rammrotte */
+const M10={id:'m10',after:'m10_nach',before:'m10_vor',name:'Silberne Riesen',date:'27. Dezember 1944',place:'über dem Fuji',act:2,layer:'Über den Wolken',pl:'a6m5h',terrain:TER_M10,noSea:1,v:22,kond:1,still:1,titel:'NEUNTAUSEND METER',wort:'Zurückgekehrt',
+ clouds:{seed:31,cover:.74,top:[186,190,196],low:[98,108,126]},haze:'rgba(84,98,118,.64)',art:['b29'],jgk:'raiden',obj:'Dräng B-29 aus dem Verband, bevor die Rammrotte den Befehl bekommt. Ziel auf die Motoren.',goal:{t:'riesen'},
+ riesen:{need:[1,2,2],dauer:20,gipfel:{x:150,y:70,b:330,par:.62},
+  sag:{motor:['ren','Ein Motor brennt. Die anderen drei laufen weiter, als wäre nichts.'],ab:[['sho','Er fällt zurück! Herr Oberleutnant, er fällt zurück!'],['koji','Atsugi hat mitgezählt, Ren. Zwei. Mach weiter.'],['ren','Noch einer. Und dahinter kommen die Nächsten.']]},
+  ramm:[[5.5,['ren','Shō.'],['ren','Shō.']],[10,['ren','Kein Schirm. Ich sehe keinen Schirm.'],['ren','Kein Schirm. Ich sehe keinen Schirm.']],[15,['ren','Die anderen haben nicht einmal den Kurs geändert.'],['ren','Die anderen haben nicht einmal den Kurs geändert.']]]},
+ allies:[{k:'zramm',x:392,y:600,inv:1,who:'sho',kond:1},{k:'zramm',x:438,y:664,inv:1,pid:'r2',kond:1},{k:'raiden',x:70,y:480,jagd:1},{k:'raiden',x:128,y:530,jagd:1}],
+ script:[say(3,'koji','Atsugi an Takigawa. Die Spitze ist über dem Fuji. Höhe neuntausend. Wir zählen zweiundsiebzig.'),say(9,'sho','Herr Oberleutnant, ich spüre die Zehen nicht mehr. Ist das normal?'),
+  evt(15,'riesen',{von:'front',pos:[[300,0]]}),say(14.5,'ren','Ja. Beweg sie trotzdem.'),say(20,'ren','Da. Wie ein Haus, das fliegt.'),
+  evt(25,'riesen',{von:'front',pos:[[140,0]]}),say(27,'ren','Gegen den Wind stehen wir auf der Stelle. Der Fuji rührt sich nicht.'),say(32,'ren','Zwölf Sekunden Kanone habe ich. Für zweiundsiebzig.'),
+  evt(34,'riesen',{von:'front',pos:[[350,0],[130,-190]]}),evt(36,'abdreh1',{id:'r2'}),say(36,'funk','Rammrotte zwei. Der Sauerstoff ist vereist, ich muss runter. Verzeihung. Verzeihung!'),
+  say(47,'ren','Umdrehen. Mit dem Wind. Von hinten sind sie langsam genug.'),evt(49,'kehre',{v:165}),
+  evt(53,'riesen',{von:'mit',pos:[[340,0],[120,150]]}),say(55,'koji','Sie kommen von hinten unter dir durch. Achte auf die Heckstände!'),evt(58,'jagd',{n:2}),
+  evt(65,'boe',{v:64,d:5}),say(66,'sho','Der Wind! Er schiebt mich einfach weg!'),evt(75,'boe',{v:-58,d:4}),
+  evt(80,'zieh'),evt(81,'riesen',{von:'mit',pos:[[240,0],[92,150],[388,170]]}),say(83,'ren','Nah heran. Noch näher. Sonst trägt der Wind alles davon.'),evt(88,'jagd',{n:2}),evt(92,'boe',{v:70,d:5}),
+  evt(101,'boe',{v:-62,d:4}),evt(107,'zieh'),evt(108,'riesen',{von:'mit',ziel:0,pos:[[240,0],[86,130],[394,130],[126,300],[354,312]]}),say(109,'ren','Fünf auf einmal. Die Türme drehen sich von allein. Da sitzt gar keiner drin.'),
+  evt(115,'abwurf'),say(115.5,'ren','Die Schächte sind offen. Unter den Wolken liegt Tokio.'),
+  evt(121,'jenach',{ja:['koji','Rammrotte: abdrehen. Ich wiederhole: abdrehen und landen.'],nein:['koji','Befehl an die Rammrotte. … Angriff.']}),
+  evt(125.5,'jenach',{ja:['sho','Die da fliegen aber weiter, Herr Leutnant. Sie fliegen einfach weiter.'],nein:['sho','Verstanden. … Herr Oberleutnant? Ihre Handschuhe sind warm. Danke.']}),
+  evt(129.5,'ramm'),say(130,'ren','Kusaka! Nein. Nein! Dreh ab!')],
+ note:'Im Winter 1944 flogen B-29 von den Marianen in rund neuntausend Metern Höhe nach Tokio. Der Höhenwind trieb ihre Bomben weit am Ziel vorbei. Am 27. Dezember waren es 72 Maschinen. Das Heer stellte Rammeinheiten auf und baute ihren Jägern dafür Waffen aus. Einige Piloten überlebten mit dem Fallschirm, viele nicht. Shō und die Rammrotte in Atsugi sind erfunden.'};
 /* ===== KAMPAGNE: 19 Missionen in vier Akten (siehe Story-Dokument). script fehlt = in Vorbereitung ===== */
 const ACTS=['Akt I · Weißer Reiher · 1943','Akt II · Akane · 1944','Akt III · Feuersturm · 1944/45','Akt IV · Kikusui · 1945'];
 const LEVELS=[
@@ -351,7 +385,7 @@ const LEVELS=[
   say(112,'koji','Sie lassen ab. Halt durch, Ren. Noch eine Stunde bis Buin.'),evt(118,'end')],
  objs:[{id:'n1',t:'Vier Corsairs vor dem Motortreffer',kind:'kills',ty:'f4u',n:4}],
  note:'Am 12. Juni 1943 fingen rund neunzig alliierte Jäger einen japanischen Jagdvorstoß nordwestlich und östlich der Russell-Inseln ab. 25 japanische Maschinen gingen verloren, die Alliierten verloren fünf amerikanische und eine neuseeländische. Schon am 7. Juni hatte ein ähnlicher Vorstoß über den Inseln schwere Verluste gebracht.'},
-M4(0),M4(1),M5(0),M5(1),M6(0),M6(1),M7,M8(0),M8(1),M9,
-...[['Silberne Riesen','Dezember 1944','über dem Fuji',2,'Über den Wolken'],['Der Kinderzug','16. Februar 1945','Kantō-Ebene',2,'Land: Bahnlinie'],['Die Nacht, in der der Himmel brannte','9./10. März 1945','Tokio',2,'Nacht über der Stadt'],['Klinge','19. März 1945','Kure',2,'Küste'],
+M4(0),M4(1),M5(0),M5(1),M6(0),M6(1),M7,M8(0),M8(1),M9,M10,
+...[['Der Kinderzug','16. Februar 1945','Kantō-Ebene',2,'Land: Bahnlinie'],['Die Nacht, in der der Himmel brannte','9./10. März 1945','Tokio',2,'Nacht über der Stadt'],['Klinge','19. März 1945','Kure',2,'Küste'],
  ['Das letzte Schiff','7. April 1945','Ostchinesisches Meer',3,'Meer'],['Kirschblütenzweige','April 1945','vor Okinawa',3,'Meer'],['Kentas Flug','Mai 1945','vor Okinawa',3,'Meer'],['Mustangs','Juli 1945','Kantō-Ebene',3,'Land: Bahnknoten'],
- ['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+10),name,date,place,act,layer,terrain:TER_M1}))];
+ ['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+11),name,date,place,act,layer,terrain:TER_M1}))];

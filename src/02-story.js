@@ -5,7 +5,7 @@
                             Ausdruck (ruhig, ernst, zorn, trauer, schreck, lacht, lächelt, müde, kalt, weint), Seite (links, rechts),
                             Extras (schatten, haube, brille, fokus, linien, regen, silh) und Hintergrund (siehe BG in 06-manga.js).
                             ~klang spielt beim Erscheinen einen Klang aus MX (04-audio.js), z. B. ~siren; der Hintergrund bestimmt die Geräuschkulisse (AMB in 09-ton.js).
-                            Flugzeuge: zero, val, betty, f4u, f4f, p38, b25, f6f, tbf, sb2c, zero52, tenzan, suisei, f6n mit Haltung (steigt, kurve, oben, front, nah) und formation, brennt, abend, nacht.
+                            Flugzeuge: zero, val, betty, f4u, f4f, p38, b25, f6f, tbf, sb2c, zero52, tenzan, suisei, f6n, b29, raiden mit Haltung (steigt, kurve, oben, front, nah) und formation, brennt, abend, nacht.
                             Brief: [brief #farbe] (Farbe des gemalten Himmels), Text mit > wird dann als Handschrift gesetzt.
    > Text                   Erzählkasten          ! LAUT / !! LAUT    Lautmalerei (rot mit !!)
    name: Text               Sprechblase           name (funk|denkt|ruft): Text
@@ -1249,5 +1249,135 @@ akane: Rot sieht man auch im Dunkeln. Das habe ich ihm gesagt. Ich habe es ihm d
 [schwarz]
 > Der Krieg dauert noch sieben Monate.
 @ende m9x
+`,
+m10_vor:`
+= 1
+[fuji]
+> Atsugi, südwestlich von Tokio. 26. Dezember 1944. An klaren Tagen steht der Fuji am Ende der Startbahn, als gehöre er zum Flugplatz.
+= 1
+[riesen]
+> Mittags kommen sie. Neuntausend Meter hoch, silbern, jeder mit vier weißen Streifen. Die Granaten der Flak platzen weit darunter.
+> Man hört sie erst, wenn sie schon vorbei sind.
+= 2-1
+[sho halb lacht flugheim]
+sho: Herr Oberleutnant! Kusaka, aus Nagano! Sie erinnern sich?
+[ren nah lächelt links]
+ren: Elf Flugstunden.
+[sho nah lächelt]
+sho: Siebenundvierzig! Und eine eigene Jacke. Sie hat einem anderen gehört, die Ärmel sind zu kurz. Aber er braucht sie nicht mehr.
+= 2
+[otaka halb kalt]
+otaka: In dieser Höhe hat eine Zero einen Anflug, höchstens zwei. Dann sind die Bomber über Tokio.
+[otaka nah kalt]
+otaka: Eine Zero, die schießt, trifft selten. Eine Zero, die nicht abdreht, trifft immer.
+= 1-2
+[brett]
+> Die Einteilung für morgen. Hinter zwei Namen steht: Rammrotte. Waffen und Panzerung werden ausgebaut, damit die Maschinen hoch genug kommen.
+[koji halb müde]
+koji: Rammrotte eins: Fliegermaat Kusaka. Freiwillig.
+[ren augen schreck]
+{if dannleb} ren (denkt): Kōji liest es vor wie einen Wetterbericht. Er lebt, wie ich es gesagt habe. So sieht das aus.
+{if gefragt} ren (denkt): Kōji liest es vor und sieht mich an. Diesmal fragt er wenigstens mit den Augen.
+{if wortlos} ren (denkt): Seit Mabalacat haben wir kein Wort gewechselt. Jetzt liest er mir Namen vor.
+= 1 dunkel
+[mundharmonika]
+> In der Nacht sitzt Shō auf den Stufen der Baracke und spielt das Lied aus Nagano. Er trifft jetzt jeden Ton.
+? „Du gehst nicht. Ich rede mit Ōtaka.“ -> bitte {herz+1, set shobitte}
+? „Bleib hinter mir. Wenn ich treffe, musst du nicht.“ -> hinter {pflicht+1, set shohinter}
+? „Warum, Shō?“ -> warum {herz+1, set shofrage}
+:bitte
+= 2 dunkel
+[sho nah ernst nacht]
+sho: Bitte nicht, Herr Oberleutnant. Dann nehmen sie Morita. Der hat zwei Kinder.
+[ren nah müde links nacht]
+> Ren geht trotzdem. Ōtaka hört ihm zu bis zum Schluss. „Schön, dass Sie noch um jemanden bitten“, sagt er. Der Name bleibt stehen.
+-> handschuh
+:hinter
+= 2 dunkel
+[sho nah lächelt nacht]
+sho: Dann treffen Sie bitte gut.
+[ren nah ernst links nacht]
+ren: Ich ziele auf die Motoren. Zwei müssen stehen, dann fällt er zurück. Und du bleibst hinter mir, bis ich etwas anderes sage.
+-> handschuh
+:warum
+= 2 dunkel
+[sho nah ernst nacht]
+sho: In Nagano sagen sie, wir gewinnen. Wenn ich es nicht glaube, wofür stehe ich dann so früh auf?
+[ren augen trauer links nacht]
+ren (denkt): Darauf habe ich keine Antwort. Er ist neunzehn. Er wartet, ob ich eine habe.
+-> handschuh
+:handschuh
+= 2-1 dunkel
+[sho halb lächelt nacht]
+sho: Können Sie die für mich aufheben? Oben friert sie an den Lippen fest. Ich habe es probiert.
+[mundharmonika]
+> Sie ist noch warm von seinen Händen. Ren gibt ihm dafür seine Handschuhe. Sie sind gefüttert, und sie sind Shō zu groß.
+[zero52 steigt ruhig]
+> 27. Dezember. Eine Stunde und zehn Minuten lang steigen sie. Bei minus fünfzig Grad wird das Öl zäh wie Honig.
+@mission m10
+`,
+m10_nach:`
+{if m10=down} -> schirm
+= 1
+[wolkenmeer]
+> Auf dem Rückweg fliegt niemand links neben ihm. Und niemand rechts.
+= 2
+[otaka nah kalt]
+{if m10=win} otaka: Ihre Bomber sind umgekehrt. Kusakas Bomber ist gefallen. Sehen Sie den Unterschied?
+{if m10=lose} otaka: Ihre Schüsse haben niemanden aufgehalten. Kusaka hat jemanden aufgehalten.
+[koji nah trauer]
+{if m10=win} koji: Ich habe sie zurückgerufen, Ren. Ohne Befehl. Er hat gewusst, dass ich es nicht darf.
+{if m10=lose} koji: Ich habe es nur vorgelesen. Es stand auf dem Zettel, und ich habe es vorgelesen.
+-> abend
+:schirm
+= 1
+[schirm]
+> Ren kommt am Fallschirm herunter, durch die Wolken, eine Viertelstunde lang. Bauern ziehen ihn mit Heugabeln aus einem Baum, bis sie sein Gesicht sehen.
+= 2
+[ren nah müde links]
+ren: Kusaka. Hat jemand Kusaka gesehen?
+[koji nah trauer]
+koji: Um zwölf Uhr achtzehn. Ein Bomber, eine Zero. Ich habe die Uhrzeit aufgeschrieben. Mehr weiß ich nicht.
+-> abend
+:abend
+= 1-2
+[baracke]
+> Der Zweite aus der Rammrotte sitzt am Ofen. Sein Sauerstoff war vereist, er musste umkehren. Morgen ist er wieder eingeteilt.
+[sho rücken flugheim]
+> Am Haken hängt Shōs alte Jacke, die ihm gepasst hat.
+[koji halb müde]
+koji: Die Zeitung hat angerufen. Sie wollen ein Foto von ihm. Am liebsten eines, auf dem er lacht.
+= 1
+[brief #8fa0b0]
+> „Heute sind wir mit den Kindern auf den Hof gegangen. Etwas Silbernes ist vom Himmel gefallen, ganz langsam, und die Kinder haben geklatscht.
+> Dann fiel noch etwas, viel kleiner. Da habe ich auch geklatscht, Ren. Ich wusste nicht, was es war. Akane.“
+= 1 dunkel
+[mundharmonika]
+> Jemand muss nach Nagano schreiben. Ōtaka hat einen fertigen Text. Ren nimmt ein leeres Blatt.
+? „Er hat gefroren. Und er hat sich dafür entschuldigt.“ -> wahr {herz+1, set nagano=wahr}
+? „Er hat nicht gelitten. Er war glücklich.“ -> mild {pflicht+1, set nagano=mild}
+:wahr
+= 2 dunkel
+[ren nah ernst links nacht]
+> Er schreibt, wie Shō gelacht hat, wie die Ärmel zu kurz waren und dass er der Beste auf der Mundharmonika war und nicht der Beste am Himmel. Dass er neunzehn war.
+[koji nah ernst nacht]
+koji: Das geht nicht durch die Zensur. Gib her. Ich stemple es selbst.
+-> paket
+:mild
+= 2 dunkel
+[ren nah müde links nacht]
+> Er schreibt drei Zeilen. Sie klingen wie die von Ōtaka. Die Handschrift ist schlechter, das ist der ganze Unterschied.
+[koji nah trauer nacht]
+koji: Vielleicht wollen sie es so. Vielleicht muss man es irgendwem glauben dürfen.
+-> paket
+:paket
+= 1
+[nagano]
+> Anfang Januar trägt der Postbote ein kleines Paket durch den Schnee. Er kennt diese Pakete. Er geht langsam.
+> In Nagano nimmt eine Frau die Mundharmonika aus dem Papier. Sie bläst einmal hinein, ganz leise, um zu hören, ob noch etwas von ihm darin ist.
+= 1 dunkel
+[schwarz]
+> Im Februar kommen andere Motoren. Sie kommen nicht von oben. Sie kommen tief, vom Meer her, und es sind Hunderte.
+@ende m10
 `,
 };

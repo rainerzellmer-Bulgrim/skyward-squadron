@@ -42,9 +42,10 @@ function tonFlug(dt) {
   const w = al.find(a => isWm(a) && flying(a)); if (w) lp('f:wm', 'eng', { v: .38 * sDist(w.x, w.y), r: r * 1.013, x: w.x, lp: 2400 }); else lpOff('f:wm');
   /* Bomberverband: Brummen der Kinsei- und Kasei-Motoren */
   let nb = 0, bx = 0; for (const a of al) if (!a.own && !isWm(a) && flying(a) && (a.k === 'val' || a.k === 'betty' || a.d.bom)) { nb++; bx += a.x; }
+  for (const e of en) if (e.G && !e.dead && e.y > -120 && e.y < H + 160) { nb += 1.4; bx += e.x * 1.4; } // B-29: vier große Sternmotoren je Maschine
   if (nb) lp('f:drone', 'drone', { v: Math.min(1, nb / 4) * .9, x: bx / nb, lp: 1500 }); else lpOff('f:drone', 1.5);
   /* Gegner in der Nähe: tieferes Dröhnen der amerikanischen Doppelsternmotoren */
-  let s = 0, sx = 0; for (const e of en) { if (e.dead || e.d.g || e.d.ship || e.y < -40 || e.y > H + 40) continue; const q = 1 / (1 + Math.hypot(e.x - P.x, e.y - P.y) / 200); s += q; sx += e.x * q;
+  let s = 0, sx = 0; for (const e of en) { if (e.dead || e.G || e.d.g || e.d.ship || e.y < -40 || e.y > H + 40) continue; const q = 1 / (1 + Math.hypot(e.x - P.x, e.y - P.y) / 200); s += q; sx += e.x * q;
     const ox = e.tox ?? e.x, oy = e.toy ?? e.y; e.tox = e.x; e.toy = e.y;
     if (!e.pz && st === 'play') { const vx = (e.x - ox) / Math.max(dt, 1e-3), vv = (e.y - oy) / Math.max(dt, 1e-3) - vy, d = Math.hypot(e.x - P.x, e.y - P.y); // Überflug mit Doppler
       if (d < 120 && Math.hypot(vx, vv) > 140) { e.pz = 1; snd(e.ty === 'p38' ? 'passI' : e.ty === 'b25' ? 'passB' : 'passR', { x: e.x, px: cl1(e.x + vx * 1.3, -100, W + 100), pt: 1.3 }); } } }
@@ -75,7 +76,8 @@ const AMB = { meer: ['wellen'], strand: ['wellen', 'dschungel'], torpedo: ['well
   floss: ['wellen'], flugheim: ['flugfeld'], yokohama: ['wander'], färberei: ['wander'], schule: ['raum'], kirsche: ['wander'], kirschnacht: ['nacht'], amulett: ['nacht'],
   träger: ['wellen', 'wind'], trägerdeck: ['flugfeld', 'wind'], wolkenmeer: ['wind'], sinkend: ['wellen', 'feuer'], zdeck: ['wellen'], funkraum: ['raum'], sechs: ['wellen'], netz: ['wellen'], siebzehn: ['wind'],
   mabalacat: ['flugfeld'], admiral: ['raum', 'uhr'], meldung: ['nacht'], fangen: ['grille'], ball: ['grille'], bombe: ['flugfeld'], motorlauf: ['flugfeld'], deckleute: ['wellen', 'wind'],
-  brett: ['raum'], spind: ['raum', 'nacht'], tuer: ['nacht'], schalen: ['nacht'], kiste: ['raum', 'uhr'] };
+  brett: ['raum'], spind: ['raum', 'nacht'], tuer: ['nacht'], schalen: ['nacht'], kiste: ['raum', 'uhr'],
+  fuji: ['flugfeld', 'wind'], riesen: ['wind'], mundharmonika: ['nacht'], nagano: ['wind'], schirm: ['wind'] };
 function tonAmb(list) { for (const id in LP) if (id.startsWith('m:') && !list.includes(id.slice(2))) lpOff(id, 1.5); for (const k of list) lp('m:' + k, k, { v: k === 'grollen' ? .5 : k === 'feuer' && list.length > 1 ? .6 : 1, fade: 1.2 }); TR.amb = list; }
 function tonPanel(toks) {
   if (!ac) return; let a = null; for (const t of toks) if (AMB[t]) { a = AMB[t].slice(); break; }

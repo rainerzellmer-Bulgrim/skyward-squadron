@@ -18,8 +18,8 @@ function splash(x,y,s=1){if(TER.C&&TER.L){wolkeAuf(x,y,s);return}snd(s>=1.5?'gey
 /* Aufschlag an Land: Feuerball, Trümmer, eine Rauchsäule, die eine Weile steht */
 function groundHit(x,y,s=1){snd('crunch',{x,y,rj:.1});boom(x,y,.7*s);debris(x,y,4,60);for(let i=0;i<8;i++)ev.push({t:i*.22,f:()=>fx.push({x:x+rr(-5,5),y:y-i*1.2,vx:rr(-6,6),vy:V,life:2.6,m:2.6,r:rr(10,16)*s,k:1,dk:1})})}
 /* Abschuss: die Maschine stürzt trudelnd, brennt und schlägt auf */
-function wreck(e){const s=e.d.s;wr.push({s,x:e.x,y:e.y,vx:(e.vx||0)*.45,vy:(e.vy||0)*.45,rot:e.rot,spin:rr(-2.4,2.4),gs:e.gs||1,r:e.d.r,t:0,fire:R()<.8});debris(e.x,e.y,6,120)}
-function upWrecks(dt){for(const w of wr){w.t+=dt;w.x+=w.vx*dt;w.y+=(w.vy+V*.55)*dt;w.vx*=1-dt*.6;w.vy*=1-dt*.6;w.rot+=w.spin*dt;w.gs-=dt*.24;
+function wreck(e){const s=e.d.s;wr.push({s,x:e.x,y:e.y,vx:(e.vx||0)*.45,vy:(e.vy||0)*.45,rot:e.rot,spin:e.G?(e.x<240?-.22:.22):rr(-2.4,2.4),gs:e.gs||1,r:e.d.r,sink:e.d.sink,t:0,fire:R()<.8});debris(e.x,e.y,6,120)}
+function upWrecks(dt){for(const w of wr){w.t+=dt;w.x+=w.vx*dt;w.y+=(w.vy+V*.55)*dt;w.vx*=1-dt*.6;w.vy*=1-dt*.6;w.rot+=w.spin*dt;w.gs-=dt*(w.sink||.24);
  if(R()<dt*30)fx.push({x:w.x+rr(-3,3),y:w.y+rr(-3,3),vx:rr(-5,5),vy:V*.92,life:1.6,m:1.6,r:rr(7,12)*w.gs,k:1,dk:1});
  if(w.fire&&R()<dt*24)fx.push({x:w.x+rr(-3,3),y:w.y,vx:rr(-6,6),vy:V*.7,life:.2,m:.2,r:rr(5,8)*w.gs,k:6});
  if(w.gs<=.36){w.dead=1;if(overLand(w.x,w.y))groundHit(w.x,w.y,w.r/26);else splash(w.x,w.y,w.r/26)}}
