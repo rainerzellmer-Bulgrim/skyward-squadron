@@ -22,7 +22,7 @@ function signal(k){const a=sigWm();sigClose();if(!a||!P||P.dead>0||st!=='play')r
 function sigDone(a){a.cmd='frei';a.ctg=null;a.rock=.7}
 /* ---- Bedienelemente (DOM, wie der Kanonenknopf) ---- */
 const SGB=document.getElementById('sig'),SGF=document.getElementById('sigf');let sgS=null;
-function sigBtn(){const a=st=='play'&&P&&P.dead<=0&&!(ZG&&ZG.ph)?sigWm():null,s=a?(a.cmd||'frei')+(SIGO>0?'o':''):'';if(s===sgS)return;sgS=s;SGB.hidden=!a;SGF.hidden=!(a&&SIGO>0);if(!a)return;
+function sigBtn(){const a=st=='play'&&P&&P.dead<=0&&!stumm()?sigWm():null,s=a?(a.cmd||'frei')+(SIGO>0?'o':''):'';if(s===sgS)return;sgS=s;SGB.hidden=!a;SGF.hidden=!(a&&SIGO>0);if(!a)return;
  if(!SGF.children)return;SGB.lastChild.style.visibility=SIGO>0?'hidden':'';const c=SIG.cmds.find(c=>c.k===(a.cmd||'frei'));SGB.lastChild.textContent=c.k==='schutz'&&!al.some(b=>!isWm(b)&&!b.jagd&&flying(b)&&!b.inv)?SIG.cmds[2].ns:c.n;
  for(const b of SGF.children){const k=b.dataset.k;b.classList.toggle('on',k===(a.cmd||'frei'));if(k==='schutz'){const ships=!al.some(x=>!isWm(x)&&!x.jagd&&flying(x)&&!x.inv);b.textContent=ships?SIG.cmds[2].ns:SIG.cmds[2].n;b.disabled=!sigProt()}}}
 function sigOpen(){if(!sigWm())return;snd('tok',{v:.5});SIGO=SIG.auto;sgS=null}

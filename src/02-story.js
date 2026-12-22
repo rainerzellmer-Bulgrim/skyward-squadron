@@ -1055,4 +1055,199 @@ otaka: Gut. Ihre Mütter werden Ihnen dankbar sein.
 {if handunten} > Am Morgen hängt ein leeres Blatt am Brett. Oben steht: Freiwillige. Es wird nicht leer bleiben.
 @ende m8
 `,
+m9_vor:`
+= 1
+[brett]
+> Dezember 1944. Das Blatt ist nicht leer geblieben. Ōtaka hat es selbst ausgefüllt.
+= 2-1
+[otaka halb kalt]
+otaka: Die Staffel hat sich geschlossen freiwillig gemeldet. Ich habe das nach Manila weitergegeben.
+[koji halb ernst]
+koji: Hast du dich gemeldet?
+ren: Nein.
+[koji nah müde]
+koji: Ich auch nicht. Da sind wir aber sehr freiwillig.
+= 1
+[brett liste]
+> An vierter Stelle: Kōji.
+> „Wenigstens ist die Handschrift schön“, sagt er. Zum ersten Mal lacht keiner.
+? „Ich rede mit Ōtaka.“ -> rede {koji+1, set fuersprache}
+? „Versuch zu schlafen.“ -> schlaf {pflicht+1}
+:rede
+= 2 dunkel
+[ren nah ernst links nacht]
+ren: Du bist morgen nicht auf dieser Liste. Ich verspreche es dir.
+[koji nah trauer nacht]
+koji: Versprich nichts, Ren. Das macht es nur schwerer.
+-> spind
+:schlaf
+= 2 dunkel
+[ren nah müde links nacht]
+ren: Es sind noch zwei Tage.
+[koji nah trauer nacht]
+koji: Zwei Tage. Weißt du, wie laut zwei Tage sind?
+-> spind
+:spind
+= 1 dunkel
+[spind]
+> In der Nacht sucht Kōji im gemeinsamen Spind nach etwas Warmem. Ganz unten, unter dem Winterzeug, liegt ein Brief ohne Adresse.
+= 2 dunkel
+[koji augen trauer]
+> Er liest ihn zweimal.
+[tuer]
+> Unter Ōtakas Tür ist noch Licht.
+= 1
+[brett strich]
+> Am Morgen ist Kōjis Name durchgestrichen. Daneben steht, mit derselben schönen Handschrift: Takigawa.
+= 2
+[otaka nah kalt]
+otaka: „Ich will nicht mehr zusehen.“ Ihre Schrift, Takigawa. Gut. Sie müssen nicht mehr zusehen.
+otaka: Ein Offizier, der so schreibt, kann nur noch eines tun.
+[ren augen schreck]
+{if fuersprache} ren (denkt): Ich wollte ihn um einen Namen bitten. Er hat mir zugehört, bevor ich ein Wort gesagt habe.
+{if !fuersprache} ren (denkt): Der Brief lag im Spind. Der Spind hat zwei Schlüssel.
+= 1-2
+[funkraum]
+> Der Schreiber sieht nicht auf. „Es kam jemand, Herr Oberleutnant. Heute Nacht. Er hatte ein Papier in der Hand, und er hat geweint.“
+[koji halb trauer]
+koji: Einer von uns musste gehen. Du hast wenigstens jemanden, der auf dich wartet.
+[koji nah weint]
+koji: Ich wollte nur leben, Ren.
+? „Dann leb.“ -> leb {herz+1, koji+1, set dannleb}
+? „Du hättest mich fragen können.“ -> frag {koji-1, set gefragt}
+? Wortlos gehen. -> stumm {pflicht+1, koji-1, set wortlos}
+:leb
+= 2
+[ren nah müde links]
+{if !kojiheim} ren: Hier. Elf Yen. Jetzt sind wir quitt.
+{if kojiheim} ren: Dann leb. Aber mach es richtig.
+[koji augen weint]
+> Kōji sagt nichts. Er hält es fest, als wäre es heiß.
+-> flug
+:frag
+= 2
+[ren nah zorn links]
+ren: Ich hätte Ja gesagt. Das ist das Schlimme. Ich hätte Ja gesagt.
+[koji augen schreck]
+koji: Ich weiß. Deshalb habe ich nicht gefragt.
+-> flug
+:stumm
+= 2
+[ren profil kalt links]
+> Ren sieht ihn an, so lange, bis Kōji wegsieht. Dann geht er.
+[koji nah trauer]
+koji: Sag etwas. Schrei mich an. Ren!
+-> flug
+:flug
+@scene m9_flug
+`,
+m9_flug:`
+{set m9_zug=offen}
+= 1 dunkel
+[schalen]
+> 15. Dezember. Vor Sonnenaufgang gibt es Reisschnaps in kleinen Schalen. Haare und Fingernägel liegen schon in Umschlägen, mit Namen, für zu Hause.
+= 2-1
+[ren nah ernst links nacht]
+{if dunkel} > Beim Umziehen reißt der rote Faden. Ren steckt ihn in die Tasche. Er findet keinen Grund, ihn zu knoten.
+{if !dunkel} > Der rote Faden liegt unter dem Kragen, wie immer. Rot sieht man auch im Dunkeln.
+[ball nacht]
+> Hayase hatte unrecht. In der Kanzel ist Platz für einen Ball.
+[bombe]
+{if motorluege} > Unter der Fläche wartet der Junge, der umgekehrt ist. „Der Motor klingt heute nicht gut, Herr Oberleutnant“, sagt er leise. „Ich höre so etwas.“
+{if motorschweigen} > Der Junge, der umgekehrt war, ist vor zwei Wochen noch einmal gestartet. Diesmal hat der Motor gehalten.
+{if m8_n1=0} > Der Wart putzt die Kanzel. Er putzt sie zweimal. Ren hat gehofft, dass er es nicht tut.
+= 2
+[koji rücken abend]
+{if dannleb} > Am Rand des Platzes steht Kōji. Er hebt die Hand. Ren hebt seine.
+{if !dannleb} > Am Rand des Platzes steht jemand. Er winkt nicht.
+[zero52 steigt ruhig]
+> Vier starten. Der Platz links neben Ren bleibt leer.
+@mission m9
+`,
+m9_nach:`
+{if m9_zug=ende} @scene m9_ende
+= 1
+[deckleute]
+{if m9_zug=selbst} > Er hat gezogen, mit beiden Händen und mit den Füßen gegen das Brett. Unter ihm standen Männer und sahen nach oben. Keiner hat verstanden, warum sie noch leben.
+{if m9_zug=hand} > Seine Hände haben gezogen. Er selbst hat zugesehen. Unter ihm standen Männer und sahen nach oben, und er sah ihre Gesichter.
+{if m9=down} > Die Schiffe hat er nur von weitem gesehen. Die Bombe fällt ins Wasser, dann er. Fischer aus Lubang ziehen ihn heraus. Sie fragen nichts.
+{if m9=down} -> wasser
+= 1
+[motorlauf]
+> Der Wart lässt den Motor laufen, eine Viertelstunde lang. Alle hören zu. Er läuft wie eine Nähmaschine.
+-> frage
+:wasser
+= 1
+[mabalacat abend]
+> Drei Tage später bringt ihn ein Lastwagen zurück. Auf seinem Bett liegt schon eine andere Decke.
+-> frage
+:frage
+= 2
+[otaka nah kalt]
+otaka: Nun?
+[ren nah müde links]
+ren: Der Motor hat ausgesetzt, Herr Kapitän. Mehrmals.
+= 2
+{if motorluege} [koji nah ernst]
+{if motorluege} > Lange ist es still. Dann tritt der Junge vor, der im Oktober umgekehrt ist. „Ich habe es beim Start gehört. Mehrmals.“ Seine Stimme zittert nicht. Kōji sieht auf seine Schuhe.
+{if !motorluege} [koji nah trauer]
+{if !motorluege} koji: Ich habe ihn beim Start gehört, Herr Kapitän. Er lief unrund.
+[ren augen müde]
+{if motorluege} ren (denkt): Eine Lüge im Oktober. Eine im Dezember. So hält man Menschen am Leben.
+{if !motorluege} ren (denkt): Er lügt für mich. Er sieht mich nicht an dabei. Ich ihn auch nicht.
+= 1-2
+[baracke]
+> Rückkehrer essen am Ende des Tisches. Niemand sagt es. Es rückt nur keiner mehr zur Seite.
+[otaka halb müde]
+otaka: Ein Telegramm. Über Tokio fliegen jetzt die großen Bomber. Man braucht Leute, die noch fliegen können. Atsugi.
+[otaka nah kalt]
+otaka: Ich übernehme dort das Kommando. Ihr Freund wird mein Adjutant. Wir bleiben also beisammen, Takigawa.
+= 1 dunkel
+[brief #3a3f4c]
+> Ōtaka schiebt ihm den Brief über den Tisch. „Verbrennen Sie das.“
+? Den Brief verbrennen. -> feuer {pflicht+1, set briefverbrannt}
+? So tun, als ob, und ihn behalten. -> behalten {herz+1, akane+1, set briefbehalten}
+:feuer
+= 2 dunkel
+[ren augen trauer]
+> Das Papier wird schwarz, vom Rand her. „Liebe Akane“ brennt zuletzt.
+[otaka profil müde]
+otaka: Es wäre für alle besser gewesen, Sie hätten nie schreiben gelernt.
+-> heim
+:behalten
+= 2 dunkel
+[ren augen ernst]
+> In der Schale brennt ein alter Wetterbericht. Der Brief liegt unter dem Hemd, neben dem roten Faden.
+[otaka profil müde]
+> Ōtaka sieht in die Flamme. Vielleicht hat er es gesehen. Er sagt nichts.
+-> heim
+:heim
+= 1 dunkel
+[schwarz]
+> Atsugi liegt bei Tokio. Zum ersten Mal seit langem fliegt Ren in Akanes Richtung.
+> Über der Stadt ziehen silberne Maschinen, so hoch, dass man sie erst hört, wenn sie schon vorbei sind.
+@ende m9
+`,
+m9_ende:`
+= 1 dunkel
+[sumida]
+> Tokio, Fukagawa. Januar 1945. Am Kanal hängt noch Stoff. Niemand hat ihn abgeholt.
+= 2
+[kiste]
+> Ein Bote bringt eine Kiste aus weißem Holz. Sie wiegt nichts. Darin liegt ein Blatt mit seinem Namen.
+[akane nah trauer]
+> Ein Bericht liegt bei, in schöner Handschrift. „Er hat gelächelt.“
+akane: Das ist nicht wahr. Er lächelt nie, wenn er Angst hat.
+= 1-2 dunkel
+[akane augen weint]
+akane: Rot sieht man auch im Dunkeln. Das habe ich ihm gesagt. Ich habe es ihm doch gesagt.
+[koji profil trauer nacht]
+> In Atsugi sitzt Kōji vor einem leeren Blatt. „Liebe Akane“, schreibt er. Weiter kommt er in keiner Nacht.
+[meer]
+> Der Träger ist am selben Abend weitergefahren.
+= 1 dunkel
+[schwarz]
+> Der Krieg dauert noch sieben Monate.
+@ende m9x
+`,
 };

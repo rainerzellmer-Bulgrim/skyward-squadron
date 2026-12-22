@@ -17,6 +17,8 @@ const PL=[
  {id:'a6m5',n:'A6M5 Typ 0 Modell 52',s:'a6m5',hp:60,sp:315, // ab Herbst 1943: kürzere Flügel, schneller im Sturz, noch immer ohne Panzerung und selbstdichtende Tanks
   mg:{g:'t97',ammo:1360,x:[-3,3],y:-30,conv:9e9},
   can:{g:'t99b',ammo:200,x:[-16,16],y:-14,conv:340}}, // 2 × 20 mm Typ 99-2, je 100 Schuss
+ {id:'a6m5t',n:'A6M5 mit 250-kg-Bombe',s:'a6m5tb',hp:60,sp:205,folg:4.2, // Mission 9: folgt dem Steuer nur träge (folg, sonst 14)
+  mg:{g:'t97',ammo:1360,x:[-3,3],y:-30,conv:9e9},can:{g:'t99b',ammo:200,x:[-16,16],y:-14,conv:340}},
 ];
 /* Schwierigkeit: hp = Gegnerzelle, fr = Feuerpause, bv = Geschosstempo, dm = Schaden am Spieler, ad = Schaden an den Verbündeten,
    acc = Faktor auf die Treffsicherheit (Vorhalt), tel = Ankündigung vor einem Angriff in Sekunden, ret = zusätzliche Anflüge je Jäger */
@@ -285,6 +287,23 @@ function M8(b){const U=b?'hayase':'arai';return{id:b?'m8b':'m8',base:'m8',alt:b,
   evt(92,'flotte',{s:[['cve',250,120],['usde',72,250],['usdd',418,215]]}),say(93,'funk','Kielwasser voraus. Kleine Träger, Zerstörer darum. Sie haben uns gesehen.'),evt(104,'abdrehen')],
  objs:[{id:'n1',t:'Einer ist umgekehrt. Er lebt.',nein:'Einer ist umgekehrt. Er kam nicht an.',kind:'protect',hidden:1}],
  note:'Am 25. Oktober 1944 griffen zum ersten Mal planmäßig aufgestellte Einheiten mit Flugzeugen an, deren Piloten nicht zurückkehren sollten. Der Geleitträger St. Lo sank, weitere Schiffe wurden beschädigt. Eine Quelle nennt 114 Tote auf der St. Lo. Offiziell waren die Piloten Freiwillige; wie frei die Wahl war, ist bis heute umstritten. Rens Gruppe ist erfunden.'}}
+/* Mission 9: offenes Meer südlich von Luzon */
+const TER_M9={type:'reef',seed:95,open:1e9,islands:[],structs:[],defs:[]};
+/* Kräfteverhältnis nach der Geschichte: Am 15. Dezember 1944 landeten die Amerikaner auf Mindoro, südlich von Luzon. Über den Flugplätzen von Luzon kreisten rund um die Uhr Hellcats der großen Träger
+   („Big Blue Blanket“), darum kamen nur wenige Maschinen durch. Zur Landungsflotte gehörten sechs Geleitträger; einer, die Marcus Island, wurde an diesem Tag durch nahe Einschläge beschädigt.
+   Wie viele Jäger genau in der Luft waren, fand sich nicht. Im Spiel: vier Bombenträger mit Ren, zwei Begleiter, dagegen erst Hellcats, dann Wildcats der kleinen Träger, zusammen mehr als dreifach
+   überlegen, aber in kleinen Gruppen. Rens Gruppe ist erfunden, sein Träger wird nicht getroffen (auch im geheimen Ende sinkt er nicht) */
+const M9={id:'m9',after:'m9_nach',before:'m9_vor',name:'Die Liste',date:'15. Dezember 1944',place:'vor Luzon',act:1,layer:'Meer',pl:'a6m5t',terrain:TER_M9,v:88,still:1,titel:'VIER NAMEN',wort:'Zurückgekehrt',
+ art:['fm2'],jgk:'zero52',jg:{hp:6,acc:.32,ret:.3},obj:'Flieg mit der Bombe zu den Trägern südlich von Luzon.',goal:{t:'last'},
+ last:{leicht:'a6m5',zeit:9,weg:330,sag:{deck:'Da ist es. Das Deck. Es ist so klein.',mann:'Männer. Einer schiebt den anderen vor sich her, damit er schneller läuft.',selbst:'Nein. Nein. Hoch mit dir. Hoch!',hand:'Meine Hände … Ich habe nichts befohlen. Sie ziehen.',motor:'Motorschaden. Hörst du, Motor? Du hast einen Schaden.'},
+  zeilen:{selbst:['Vier gestartet.','Einer zurück.'],hand:['Vier gestartet.','Einer zurück.'],ende:['Niemand flog neben ihm.','Niemand wird es berichten.']}},
+ allies:[{k:'zerob',x:150,y:400},{k:'zerob',x:330,y:400},{k:'zerob',x:240,y:350},{k:'zero52',x:60,y:340,jagd:1},{k:'zero52',x:420,y:340,jagd:1}],
+ script:[say(3,'ren','Sie liegt in der Luft wie ein nasser Balken. Jede Kurve kommt eine Sekunde zu spät.'),say(9,'ren','Links neben mir ist Platz. Da fliegt sonst einer.'),
+  ...grp(14,'f6f',2,140,200,.5),say(16,'funk','Hellcats! Sie kreisen über der ganzen Insel!'),...grp(23,'f6f',2,90,300,.4),...grp(29,'f6f',2,170,140,.4,{dmin:1}),
+  ...grp(36,'f6f',2,120,240,.4),say(38,'ren','Nicht kämpfen. Nur nicht da sein, wo sie hinschießen.'),...grp(43,'f6f',2,80,320,.4,{from:'s'}),...grp(50,'f6f',3,110,130,.4,{dmin:2}),
+  say(55,'funk','Die Küste liegt hinter uns. Die Hellcats drehen ab.'),...grp(62,'fm2',2,140,200,.5),...grp(68,'fm2',3,100,140,.4),...grp(75,'fm2',2,90,300,.4,{dmin:1}),...grp(80,'fm2',2,150,180,.4),
+  evt(86,'flotte',{s:[['cve',240,110],['usdd',66,255],['usde',412,215]]}),say(87,'funk','Träger voraus. Von hier an spricht keiner mehr.'),evt(97,'anflug')],
+ note:'Am 15. Dezember 1944 landeten die Amerikaner auf Mindoro, südlich von Luzon. Hellcats kreisten Tag und Nacht über den japanischen Flugplätzen. Mehrere Schiffe wurden von Spezialangriffen getroffen oder beschädigt. Piloten sollten umkehren, wenn die Maschine einen Schaden hatte, und manche kehrten mehr als einmal um. Viele Überlebende sprachen später von Scham. Rens Flug ist erfunden.'};
 /* ===== KAMPAGNE: 19 Missionen in vier Akten (siehe Story-Dokument). script fehlt = in Vorbereitung ===== */
 const ACTS=['Akt I · Weißer Reiher · 1943','Akt II · Akane · 1944','Akt III · Feuersturm · 1944/45','Akt IV · Kikusui · 1945'];
 const LEVELS=[
@@ -332,8 +351,7 @@ const LEVELS=[
   say(112,'koji','Sie lassen ab. Halt durch, Ren. Noch eine Stunde bis Buin.'),evt(118,'end')],
  objs:[{id:'n1',t:'Vier Corsairs vor dem Motortreffer',kind:'kills',ty:'f4u',n:4}],
  note:'Am 12. Juni 1943 fingen rund neunzig alliierte Jäger einen japanischen Jagdvorstoß nordwestlich und östlich der Russell-Inseln ab. 25 japanische Maschinen gingen verloren, die Alliierten verloren fünf amerikanische und eine neuseeländische. Schon am 7. Juni hatte ein ähnlicher Vorstoß über den Inseln schwere Verluste gebracht.'},
-M4(0),M4(1),M5(0),M5(1),M6(0),M6(1),M7,M8(0),M8(1),
-...[['Die Liste','Dezember 1944','vor Luzon',1,'Meer'],
- ['Silberne Riesen','Dezember 1944','über dem Fuji',2,'Über den Wolken'],['Der Kinderzug','16. Februar 1945','Kantō-Ebene',2,'Land: Bahnlinie'],['Die Nacht, in der der Himmel brannte','9./10. März 1945','Tokio',2,'Nacht über der Stadt'],['Klinge','19. März 1945','Kure',2,'Küste'],
+M4(0),M4(1),M5(0),M5(1),M6(0),M6(1),M7,M8(0),M8(1),M9,
+...[['Silberne Riesen','Dezember 1944','über dem Fuji',2,'Über den Wolken'],['Der Kinderzug','16. Februar 1945','Kantō-Ebene',2,'Land: Bahnlinie'],['Die Nacht, in der der Himmel brannte','9./10. März 1945','Tokio',2,'Nacht über der Stadt'],['Klinge','19. März 1945','Kure',2,'Küste'],
  ['Das letzte Schiff','7. April 1945','Ostchinesisches Meer',3,'Meer'],['Kirschblütenzweige','April 1945','vor Okinawa',3,'Meer'],['Kentas Flug','Mai 1945','vor Okinawa',3,'Meer'],['Mustangs','Juli 1945','Kantō-Ebene',3,'Land: Bahnknoten'],
- ['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+9),name,date,place,act,layer,terrain:TER_M1}))];
+ ['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+10),name,date,place,act,layer,terrain:TER_M1}))];

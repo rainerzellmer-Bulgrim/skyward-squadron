@@ -21,7 +21,7 @@ function tonState(a, b) {
 function tonFrame(dt) {
   if (!ac || !AB) return; const T = ac.currentTime;
   if (st !== TR.st) { tonState(TR.st, st); TR.st = st; }
-  AB.muf.frequency.setTargetAtTime(st === 'pause' ? 520 : st === 'play' && ZG && ZG.ph ? (ZG.ph > 1 ? 260 : 900) : 20000, T, .08); // Pause: alles klingt wie durch die Haube
+  AB.muf.frequency.setTargetAtTime(st === 'pause' ? 520 : st === 'play' && stumm() ? (ZG.ph > 1 || LZ && LZ.ph > 2 ? 260 : 900) : 20000, T, .08); // Pause: alles klingt wie durch die Haube
   if (P && (st === 'play' || st === 'debrief' || st === 'over')) tonFlug(dt);
   muFrame(dt);
 }
@@ -61,7 +61,7 @@ function tonFlug(dt) {
   AB.duck.gain.setTargetAtTime(RAD ? .8 : 1, T, .15); AB.duckM.gain.setTargetAtTime(RAD ? .55 : 1, T, .3);
   if (warn > TR.warn + .5) muStinger('hinterhalt'); TR.warn = warn;
   if (banner > TR.banner + .5) muStinger('start'); TR.banner = banner;
-  MUS.It = st === 'play' && !(ZG && ZG.ph) ? tonGefahr() : 0; if (ZG && ZG.ph && st === 'play') MUS.nx = T + 2; // beim Zusehen schweigt die Musik
+  MUS.It = st === 'play' && !stumm() ? tonGefahr() : 0; if (stumm() && st === 'play') MUS.nx = T + 2; // beim Zusehen schweigt die Musik
 }
 /* ---- Ereignisse aus der Spiellogik ---- */
 function tonBoom(x, y, n) { snd(n >= 2 ? 'boomL' : n >= 1.2 ? 'boomM' : 'boomS', { x, y, v: Math.min(1, .5 + .45 * n), rj: .12 }); if (P && n >= 1.4 && sDist(x, y) > .55) vib(35); }
@@ -74,7 +74,8 @@ const AMB = { meer: ['wellen'], strand: ['wellen', 'dschungel'], torpedo: ['well
   rabaul: ['flugfeld', 'grollen'], wall: ['flugfeld', 'feuer'], baracke: ['raum'], büro: ['raum', 'uhr'], brief: ['raum'], explosion: ['feuer'], rauch: ['feuer'], himmel: ['wind'], reiher: ['wind'], dämmerung: ['wellen'], schwarz: [],
   floss: ['wellen'], flugheim: ['flugfeld'], yokohama: ['wander'], färberei: ['wander'], schule: ['raum'], kirsche: ['wander'], kirschnacht: ['nacht'], amulett: ['nacht'],
   träger: ['wellen', 'wind'], trägerdeck: ['flugfeld', 'wind'], wolkenmeer: ['wind'], sinkend: ['wellen', 'feuer'], zdeck: ['wellen'], funkraum: ['raum'], sechs: ['wellen'], netz: ['wellen'], siebzehn: ['wind'],
-  mabalacat: ['flugfeld'], admiral: ['raum', 'uhr'], meldung: ['nacht'], fangen: ['grille'], ball: ['grille'], bombe: ['flugfeld'], motorlauf: ['flugfeld'], deckleute: ['wellen', 'wind'] };
+  mabalacat: ['flugfeld'], admiral: ['raum', 'uhr'], meldung: ['nacht'], fangen: ['grille'], ball: ['grille'], bombe: ['flugfeld'], motorlauf: ['flugfeld'], deckleute: ['wellen', 'wind'],
+  brett: ['raum'], spind: ['raum', 'nacht'], tuer: ['nacht'], schalen: ['nacht'], kiste: ['raum', 'uhr'] };
 function tonAmb(list) { for (const id in LP) if (id.startsWith('m:') && !list.includes(id.slice(2))) lpOff(id, 1.5); for (const k of list) lp('m:' + k, k, { v: k === 'grollen' ? .5 : k === 'feuer' && list.length > 1 ? .6 : 1, fade: 1.2 }); TR.amb = list; }
 function tonPanel(toks) {
   if (!ac) return; let a = null; for (const t of toks) if (AMB[t]) { a = AMB[t].slice(); break; }

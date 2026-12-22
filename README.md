@@ -31,6 +31,7 @@ In der App: Vollbild, hochkant, Bildschirm bleibt an, läuft offline. Die Zurüc
 - Mission 6 ist ein Übungsflug ohne Gegner: Schießen auf den Schleppsack, danach Luftkampf mit der Filmkamera Typ 89 gegen vier Flugschüler und in Runden gegen Kōji
 - Mission 7 ist eine Schlacht über der Wolkendecke: Suisei und Tenzan gegen immer neue Hellcats, Kondensstreifen, am Ende ein Duell, das keiner gewinnt
 - Mission 8 kennt keinen Sieg: Begleitschutz für fünf Bomben-Zeros, einer kehrt um, am Ziel schweigen die eigenen Waffen, das Bild wird vor dem Einschlag schwarz
+- Mission 9 „Die Liste“ (vor Luzon, 15. Dezember 1944) schließt Akt II ab: Ren fliegt selbst mit der Bombe, träge und ohne Flügelmann; am Deck zieht der Spieler hoch, oder Rens Hände tun es
 - Historische Maschinen als 3D-Datenblätter: A6M2 und A6M5 Zero, B6N2 Tenzan, D4Y1 Suisei, D3A2, G4M1, F4F-4 Wildcat, F4U-1 Corsair, P-38G Lightning, B-25D Mitchell, F6F-3 Hellcat, TBF Avenger, SB2C Helldiver, Schulmaschinen A6M2-K und K5Y „Akatombo“
 - Bewaffnung der A6M2: 2 × 7,7 mm mit je 680 Schuss, 2 × 20 mm mit je 60 Schuss; keine Panzerung, keine selbstdichtenden Tanks
 - Zwischensequenzen als Manga-Seiten im Stil japanischer Farbholzschnitte (Indigo, Ocker, Krapprot) mit Entscheidungen; die Geschichte verzweigt nach Sieg, Niederlage und Abschuss wie bei Wing Commander
@@ -74,6 +75,7 @@ Die Module in `src/` werden in Dateinamen-Reihenfolge verkettet und teilen sich 
 | `08-guns.js` | Bordwaffen mit Feuerdisziplin, Verband und Bordschützen, Drehbuch-Ereignisse, Funk |
 | `08-jagd.js` | Eigene Jäger (Verbündete mit `jagd: 1`): jagen selbstständig Jäger und Bomber, können fallen, Nachschub aus dem Drehbuch |
 | `08-sig.js` | Handzeichen an den Rottenflieger: Deck mich, Greif mein Ziel an, Schütz die Bomber oder Schiffe, Freie Jagd; kommen nur in Sichtweite an |
+| `08-last.js` | Die Last (Mission 9): Anflug mit schweigenden Waffen, Hochziehen, Bombenabwurf ins Meer, dunkles Ende |
 | `08-uebung.js` | Übungsflug (`drill: 1`): Schleppsack, Filmkamera, Übungskampf in Runden, Eisenbahn und Schulflugzeuge als Kulisse |
 | `08-wing.js` | Rottenflieger (Kōji, in 4b und 5b der junge Ersatzmann) mit eigener KI, folgt den Handzeichen: deckt Ren, schützt Bomber und Nachzügler, jagt freie Gegner, zieht Verfolger vor Rens Nase, eigene Munition |
 | `09-ai.js` | Gegner-KI: Rotten und Schwärme, Anflüge mit Ankündigung, Vorhalt, Thach Weave, Ausweichen, Rückkehr, Abzug; Flak mit Zeitzünder, Schiffe im Zickzack |
