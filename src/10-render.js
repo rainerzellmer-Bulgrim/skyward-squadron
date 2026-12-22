@@ -47,7 +47,7 @@ function render(){g.setTransform(DPR,0,0,DPR,0,XT*DPR);g.imageSmoothingQuality='
   const fl=(o,x,y,a)=>{const s=S[o.d.s];if(!s||o.st==='out')return;const q=o.gs||1,hq=Math.max(0,(q-.6)/.4),rl=o.rl?Math.cos(o.rl):1; // Höhe: größer und mit weiterem Schatten; Rolle: schmaler
    rot(S[o.d.s+'s'],x+5+14*hq,y+8+22*hq,a,.25*shK(x+5+14*hq,y+8+22*hq),q,rl);rot(s,x,y,a,1,q,rl);props3(s,x,y,a,q,rl);if(o.hit>0){g.globalCompositeOperation='lighter';rot(s,x,y,a,.6,q,rl);g.globalCompositeOperation='source-over'}};
   for(const e of en)if(e.d.boss&&e.d.air)drawBoss(e);
-  drawWrecks();drawAl();for(const e of en)if(e.d.ai==='sack')drawSack(e);else if(!e.d.g){fl(e,e.x,e.y,e.rot);if(film())drawFilm(e)}
+  drawKond();drawWrecks();drawAl();for(const e of en)if(e.d.ai==='sack')drawSack(e);else if(!e.d.g){fl(e,e.x,e.y,e.rot);if(film())drawFilm(e)}
   if(P.dead<=0&&!(P.inv>0&&P.inv<.2&&!film()&&(P.inv*30|0)%2)){const f3=F3[P.pl.s],tq0=P.to>0?1-P.to/P.to0:1,tq=.6+.4*tq0*tq0*(3-2*tq0);g.save();if(tq<1){g.translate(P.x,P.y);g.scale(tq,tq);g.translate(-P.x,-P.y)} /* beim Start klein: noch am Boden */if(f3&&f3.size)drawPlayer3(f3,P.tilt*40+(P.rock>0?Math.sin(P.rock*26)*28:0),P.x,P.y,lt);else if(S[P.pl.s]){const s=S[P.pl.s],sx=1-.14*Math.abs(P.tilt);g.save();g.translate(P.x+16,P.y+26);g.globalAlpha=.25;g.scale(sx,1);g.drawImage(S[P.pl.s+'s'],-38,-38);g.restore();g.save();g.translate(P.x,P.y);g.scale(sx,1);g.drawImage(s,-38,-38);g.restore()}g.restore()}
   g.globalCompositeOperation='lighter';
   for(const b of pb){if(b.fm){filmLine(b);continue}const s=b.k?S.b1:S.b0,a=Math.atan2(b.vy,b.vx)+Math.PI/2;rot(s,b.x,b.y,a,b.al?.6:1,b.k?.62:.5)}
@@ -57,7 +57,7 @@ function render(){g.setTransform(DPR,0,0,DPR,0,XT*DPR);g.imageSmoothingQuality='
   for(const f of fx)if(f.k==1){const u=1-f.life/f.m,r=f.r*(1+u);g.globalAlpha=(1-u)*(f.wt?.4:f.dk?.78:.6);g.drawImage(f.wt?S.fm:S.sm,f.x-r,f.y-r,r*2,r*2)} // Rauch: dk dunkel und dicht, wt Gischt
    else if(f.k==7||f.k==9)drawFxNorm(f,1-f.life/f.m)
    else if(f.k==4){const u=1-f.life/f.m,r=f.r*(.5+.7*Math.sqrt(u));g.globalAlpha=Math.min(1,(1-u)**1.2*1.15);g.drawImage(S.flk,f.x-r,f.y-r,r*2,r*2)} // Sprengwolke der Flak
-  g.globalAlpha=1;drawWarn()}
+  g.globalAlpha=1;drawWarn();drawZwei()}
  {const v=S.vig;g.drawImage(v[0],0,-XT,W,120+XT*.4);g.drawImage(v[1],0,H-140+XB*.6,W,140+XB*.4);g.drawImage(v[2],0,-XT,60,VH());g.drawImage(v[3],W-60,-XT,60,VH())}
  if(LV.ash&&fly)ashFall();
  if(LV.dawn&&fly){const q=.44*(1-Math.min(1,lt/75));if(q>.005){full(`rgba(14,18,36,${q.toFixed(3)})`)}} // Angriff vor Sonnenaufgang: es wird langsam hell
@@ -78,7 +78,7 @@ function hud(){canBtn();sigBtn();if(st=='log'){campR();return}
  g.save();g.translate(0,SAT-XT); // Anzeigen sitzen am echten Bildrand
  T(L.name,14,28,15,'#b89a5a');if(!UEB)T('Abschüsse '+P.kills,W-14,28,15,'#ece6da','right');
  if(al.some(a=>a.jagd)){const n=jgLeft();T('Eigene Jäger '+n,W-14,50,13,n?'#cfc6b4':'#c45a4c','right')}
- const G=L.goal||{};if(UEB)uebHud();else if(G.t=='ships'){const s=ownShips(),need=G.need[dif];T('Schiffe '+s.left+'/'+s.all+'  ·  nötig '+need,14,50,13,s.left>need?'#cfc6b4':s.left==need?'#d0a060':'#c45a4c')}else if(G.t=='escort'){const n=al.filter(a=>a.k==G.ally),ok=n.filter(a=>!a.lost).length,need=G.need[dif];T('Bomber '+ok+'/'+n.length+'  ·  nötig '+need,14,50,13,ok>need?'#cfc6b4':ok==need?'#d0a060':'#c45a4c')}
+ const G=L.goal||{};if(UEB)uebHud();else if(G.t=='ships'){const s=ownShips(),need=G.need[dif];T('Schiffe '+s.left+'/'+s.all+'  ·  nötig '+need,14,50,13,s.left>need?'#cfc6b4':s.left==need?'#d0a060':'#c45a4c')}else if(G.t=='escort'){const n=al.filter(a=>gAl(a,G)),ok=n.filter(a=>!a.lost).length,need=G.need[dif];T('Bomber '+ok+'/'+n.length+'  ·  nötig '+need,14,50,13,ok>need?'#cfc6b4':ok==need?'#d0a060':'#c45a4c')}
  else T('Ziel: überleben',14,50,13,'#cfc6b4');
  let oy=68;for(const o of OBS)if(o.st!=='verborgen'){T((o.st==='ok'?'✓ ':o.st==='fail'?'✗ ':'◇ ')+'Nebenziel: '+o.t,14,oy,12,o.st==='ok'?'#9aa07a':o.st==='fail'?'#8a6a60':'#cfc6b4');oy+=17}
  if(RAD){const c=CH[RAD.w]||{n:'Funk'},a=Math.min(1,RAD.life*2),pt=rPort(RAD.w),y0=oy+4,tx0=pt?76:24;g.globalAlpha=a;g.fillStyle='rgba(12,12,11,.76)';g.beginPath();g.roundRect(12,y0,456,60,6);g.fill();g.fillStyle='rgba(184,154,90,.7)';g.fillRect(12,y0,3,60);

@@ -65,9 +65,10 @@ function terDraw() {
     if (c) { g.globalAlpha = al; g.drawImage(c, 0, y, W, TCH + 0.5); g.globalAlpha = 1; }
   }
   if (!TER.C) return;
+  const px = y => Math.round((y + XT) * DPR) / DPR - XT; // auf ganze Pixel, sonst zeigt die durchscheinende Decke Nähte
   for (let i = Math.floor((TER.D - XB) / TCH); i <= Math.floor((TER.D + H + XT) / TCH); i++) { // Wolkendecke
-    const key = 'c:' + TER.lv + ':' + i, c = TERC.get(key), y = H + TER.D - (i + 1) * TCH; if (!c || y >= H + XB || y + TCH <= -XT) continue;
-    g.globalAlpha = Math.min(1, (now - TER.born.get(key)) / 300); g.drawImage(c, 0, y, W, TCH + 0.5); g.globalAlpha = 1;
+    const key = 'c:' + TER.lv + ':' + i, c = TERC.get(key), y = px(H + TER.D - (i + 1) * TCH); if (!c || y >= H + XB || y + TCH <= -XT) continue;
+    g.globalAlpha = Math.min(1, (now - TER.born.get(key)) / 300); g.drawImage(c, 0, y, W, px(H + TER.D - i * TCH) - y); g.globalAlpha = 1;
   }
 }
 /* Schattenstärke an einer Bildschirmstelle: über den Wolken nur dort, wo Wolken sind; in Lücken fällt der Schatten in die Tiefe */

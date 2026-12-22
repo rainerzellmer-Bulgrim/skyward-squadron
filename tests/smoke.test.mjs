@@ -29,7 +29,7 @@ function boot(save, ih = 800) {
     get st(){return st}, get P(){return P}, get en(){return en}, get pb(){return pb}, get eb(){return eb}, get al(){return al}, get SAVE(){return SAVE}, get RES(){return RES},
     get lvl(){return lvl}, get TER(){return TER}, get V(){return V}, get lt(){return lt}, get cy(){return cy}, set dif(v){dif=v}, get dif(){return dif}, get MG(){return MG}, get fx(){return fx}, DIF, GRPS, eraOf, datum, get ERA(){return ERA},
     PL, EN, AL, GUNS, LEVELS, SCENES, CH, BG, MPL, MPOSE, EXB, LAY, mComp, story, mTap, newCampaign, resume, startMissionId, afterMission, startLevel, action,
-    openLog, campTap, campDown, campMove, campUp, titleTap, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3, MX, ownShips, shipHit, signal, sigOpen, sigTS, KPRIO, TONP, tonFrame, tonBtn, get Klang(){return Klang}, mCond, mEff, replayM, pauseTap, get XT(){return XT}, get XB(){return XB}, get RPL(){return RPL}, appBack, appPause, appResume, get SIGO(){return SIGO}, ENDEN, film, get UEB(){return UEB}, set st(v){st=v},
+    openLog, campTap, campDown, campMove, campUp, titleTap, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3, MX, ownShips, shipHit, signal, sigOpen, sigTS, KPRIO, TONP, tonFrame, tonBtn, get Klang(){return Klang}, mCond, mEff, replayM, pauseTap, get XT(){return XT}, get XB(){return XB}, get RPL(){return RPL}, appBack, appPause, appResume, get SIGO(){return SIGO}, ENDEN, film, get UEB(){return UEB}, get ZW(){return ZW}, set st(v){st=v},
   };`;
   const fn = new Function(...Object.keys(env), bundleJs() + '\n' + api);
   return fn(...Object.values(env));
@@ -101,11 +101,12 @@ test('Wege durch Akt I: Siege, Niederlagen und Abschuss führen zu verschiedenen
   const g = out[0]; g.mTap(240, 400); assert.equal(g.st, 'manga'); assert.equal(g.MG.id, 'm6_vor', 'nach Akt I geht es mit Akt II weiter'); g.render();
 });
 
-test('Akt II: alte Spielstände am Ende von Akt I gehen mit Mission 6 weiter, beide Fassungen führen zur Schlussseite', () => {
+test('Akt II: alte Spielstände am Ende von Akt I gehen mit Mission 6 weiter, beide Fassungen führen über Mission 7 zur Schlussseite', () => {
   for (const [done, heim] of [['akt1', 0], [undefined, 1]]) {
     const g = boot({ v: 1, sto: { at: 's:ende', done, f: { hiranotot: 1, ruf: 1, m5: 'win', ...(heim ? { kojiheim: 1 } : {}) }, log: [{ m: 'm5', r: 'win' }] } });
     g.render(); g.titleTap(240, 580); assert.equal(g.st, 'manga'); assert.equal(g.MG.id, 'm6_vor'); assert.ok(g.SAVE.sto.f.hiranotot);
     assert.equal(play(g, () => 0, () => heim ? 'lose' : 'win'), 'ende'); assert.equal(g.MG.endp, 'm6');
+    g.mTap(240, 400); assert.equal(g.MG.id, 'm7_vor', 'nach Mission 6 kommt Mission 7'); assert.equal(play(g, o => heim ? o.length - 1 : 0, () => heim ? 'down' : 'win'), 'ende'); assert.equal(g.MG.endp, 'm7'); assert.ok(g.SAVE.sto.log.some(e => e.m === 'm7'));
     const f = g.SAVE.sto.f; assert.ok(f.verlobt && f.amulett && f.notizbuch); assert.ok(g.SAVE.sto.log.some(e => e.m === (heim ? 'm6b' : 'm6')));
     g.mTap(240, 400); assert.equal(g.st, 'log'); g.render(); g.st = 'title'; g.render(); g.titleTap(240, 580); assert.equal(g.st, 'log', 'hier endet die Geschichte bisher');
   }
@@ -509,7 +510,7 @@ test('Geschichte: jeder Weg führt zum Aktende, jede Szene, Zeile und Antwort is
       } else if (o.k === 'scene') return go(o.id, 0, { ...S.f });
       else if (o.k === 'mission') {
         const L = g.LEVELS.find(l => l.id === o.id), f0 = { ...S.f }, ob = L.objs || [], b = L.base || L.id; assert.ok(L.script, 'Mission ohne Drehbuch: ' + o.id);
-        for (const r of ['win', 'lose', 'down']) for (let i = 0; i < 1 << ob.length; i++) { const x = { ...f0, [b]: r, ruf: (+f0.ruf || 0) + (r === 'win' ? 1 : -1) }; ob.forEach((q, j) => { x[b + '_' + q.id] = i >> j & 1; }); go(L.after, 0, x); } return;
+        for (const r of ['win', 'lose', 'down']) for (let i = 0; i < 1 << ob.length; i++) { const x = { ...f0, [b]: r, ruf: (+f0.ruf || 0) + (r === 'win' ? 1 : -1) }; ob.forEach((q, j) => { x[b + '_' + q.id] = i >> j & 1; }); for (const a of L.zwei && r === 'win' ? ['ren', 'er', 'leer'] : [0]) go(L.after, 0, a ? { ...x, [L.zwei.wert]: a } : x); } return;
       } else if (o.k === 'ende') { const E = g.ENDEN[o.id]; assert.ok(E, 'Schlussseite fehlt: ' + o.id); assert.ok(E.ls({ ...S.f }).filter(Boolean).every(t => typeof t === 'string')); if (E.next) return go(E.next, 0, { ...S.f }); enden++; return; }
     }
     assert.fail('Sackgasse in ' + id);
@@ -542,4 +543,38 @@ test('Mission 5 folgt dem Kräfteverhältnis von Truk: viele Hellcats, wenig Fla
     for (let k = 0; k < 60 * 110 && g.st === 'play'; k++) { g.P.inv = 9; g.bg(1 / 60); g.sim(1 / 60); const j = g.al.filter(a => a.jagd && a.st === 'fly').length; if (g.lt < 45) frueh = Math.max(frueh, j); if (g.lt > 98) spaet = Math.max(spaet, j); }
     assert.ok(frueh >= 3 && spaet === 0, `${id}: erst ${frueh}, am Ende ${spaet}`);
   }
+});
+
+test('Alter Spielstand am Ende von Mission 6 geht mit Mission 7 weiter', () => {
+  const g = boot({ v: 1, sto: { at: 's:ende', done: 'm6', f: { m6: 'win', kojifrage: 1 }, log: [{ m: 'm6', r: 'win' }] } });
+  g.render(); g.titleTap(240, 580); assert.equal(g.st, 'manga'); assert.equal(g.MG.id, 'm7_vor'); assert.ok(g.SAVE.sto.f.kojifrage);
+});
+
+test('Mission 7 folgt dem Kräfteverhältnis der Philippinensee: 2 Suisei je Tenzan, viele Hellcats, keine Flak, kein Schiff', () => {
+  const g = boot(), L = g.LEVELS.find(l => l.id === 'm7'), n = k => L.allies.filter(a => a.k.startsWith(k)).length + L.script.filter(s => s.fn === 'staffel' && s.k === k).reduce((a, s) => a + s.n, 0);
+  assert.equal(n('suisei'), 8); assert.equal(n('tenzan'), 4); const zero = 1 + n('zero52') + L.script.filter(s => s.fn === 'jagd').reduce((a, s) => a + s.n, 0); assert.ok(zero < 12, 'weniger Jäger als Bomber');
+  const hell = L.script.filter(s => /^f6/.test(s.ty || '')).length; assert.ok(hell >= 45 && hell <= 65, hell + ' Hellcats'); assert.ok(L.script.every(s => !s.ty || /^f6/.test(s.ty)), 'nur Hellcats'); assert.equal(L.terrain.defs.length, 0);
+});
+
+test('Mission 7: Bomber stoßen durch die Wolken und zählen als gerettet, Kondensstreifen, danach das Duell ohne Abschuss', () => {
+  const g = boot(); g.dif = 0; g.startMissionId('m7'); let kond = 0;
+  for (let k = 0; k < 60 * 113; k++) { for (const a of g.al) if (a.d.bom) a.hp = 99; fly(g, 1 / 60); if (g.en.some(e => e.kt?.length > 4)) kond++; } assert.ok(kond > 300, 'Hellcats ziehen Streifen');
+  assert.equal(g.st, 'play'); assert.equal(g.al.filter(a => a.d.bom && !a.lost).length, g.al.filter(a => a.d.bom).length);
+  let tauch = 0; for (let k = 0; k < 60 * 10.5; k++) { fly(g, 1 / 60); if (g.al.some(a => a.st === 'tauch' && a.gs < .8)) tauch++; } assert.ok(tauch > 30, 'die Bomber sinken sichtbar'); assert.ok(g.al.filter(a => a.d.bom).every(a => a.st === 'gone' && !a.lost));
+  fly(g, 3); assert.ok(g.ZW, 'Nummer 17 ist da'); assert.equal(g.en.filter(e => e.d.s === 'f6n').length, 1); const e = g.ZW.e; g.hurt(e, 9999, 'k'); assert.ok(e.hp > 0 && !e.dead, 'er kann nicht abgeschossen werden');
+  fly(g, 90); assert.equal(g.st, 'debrief'); assert.ok(['ren', 'er', 'leer'].includes(g.RES.f.m7_17)); assert.equal(g.RES.obs[0].st, 'ok'); g.render();
+});
+
+test('Mission 7: im Duell am Ende heißt verschont, nicht abgeschossen; leere Trommeln beenden es auch', () => {
+  for (const fall of ['zelle', 'munition']) {
+    const g = boot(); g.dif = 1; g.startMissionId('m7'); for (let k = 0; k < 60 * 127; k++) { for (const a of g.al) if (a.d.bom) a.hp = 99; fly(g, 1 / 60); }
+    assert.ok(g.ZW && !g.ZW.end, fall); if (fall === 'zelle') g.P.hp = .01; else g.P.mg = g.P.ca = 0;
+    for (let k = 0; k < 60 * 100 && g.st === 'play'; k++) { if (!g.ZW.end) { g.ZW.e.hp = g.ZW.e.mhp; g.ZW.e.mun = 9; } fly(g, 1 / 60, { inv: false, aim: false }); }
+    assert.equal(g.st, 'debrief', fall); assert.equal(g.RES.f.m7_17, 'er', fall); assert.ok(g.P.dead <= 0);
+  }
+  { // Zeit um, Ren hat noch Patronen: er schießt nicht
+    const g = boot(); g.dif = 1; g.startMissionId('m7'); for (let k = 0; k < 60 * 220 && g.st === 'play'; k++) { for (const a of g.al) if (a.d.bom) a.hp = 99; g.P.mg = 900; if (g.ZW && !g.ZW.end) { g.ZW.e.hp = g.ZW.e.mhp; g.ZW.e.mun = 9; } fly(g, 1 / 60, { aim: false }); }
+    assert.equal(g.RES.f.m7_17, 'ren');
+  }
+  const g = boot(); g.startMissionId('m1'); assert.equal(g.ZW, null);
 });

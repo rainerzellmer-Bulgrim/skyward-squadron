@@ -27,9 +27,10 @@ In der App: Vollbild, hochkant, Bildschirm bleibt an, läuft offline. Die Zurüc
 
 ## Stand
 
-- Akt I vollständig spielbar: Missionen 1 bis 5 (April 1943 bis Februar 1944) mit den Varianten 4b und 5b; Akt II begonnen: Mission 6 „Kirschblüten“ (April 1944, mit Variante 6b), Spielstände vom Ende von Akt I gehen dort weiter; Missionen 7 bis 19 in Vorbereitung
+- Akt I vollständig spielbar: Missionen 1 bis 5 (April 1943 bis Februar 1944) mit den Varianten 4b und 5b; Akt II begonnen: Mission 6 „Kirschblüten“ (April 1944, mit Variante 6b) und Mission 7 „Über den Wolken“ (Philippinensee, 19. Juni 1944), Spielstände vom Ende von Akt I gehen dort weiter; Missionen 8 bis 19 in Vorbereitung
 - Mission 6 ist ein Übungsflug ohne Gegner: Schießen auf den Schleppsack, danach Luftkampf mit der Filmkamera Typ 89 gegen vier Flugschüler und in Runden gegen Kōji
-- Historische Maschinen als 3D-Datenblätter: A6M2 Zero, D3A2, G4M1, F4F-4 Wildcat, F4U-1 Corsair, P-38G Lightning, B-25D Mitchell, F6F-3 Hellcat, TBF Avenger, SB2C Helldiver, Schulmaschinen A6M2-K und K5Y „Akatombo“
+- Mission 7 ist eine Schlacht über der Wolkendecke: Suisei und Tenzan gegen immer neue Hellcats, Kondensstreifen, am Ende ein Duell, das keiner gewinnt
+- Historische Maschinen als 3D-Datenblätter: A6M2 und A6M5 Zero, B6N2 Tenzan, D4Y1 Suisei, D3A2, G4M1, F4F-4 Wildcat, F4U-1 Corsair, P-38G Lightning, B-25D Mitchell, F6F-3 Hellcat, TBF Avenger, SB2C Helldiver, Schulmaschinen A6M2-K und K5Y „Akatombo“
 - Bewaffnung der A6M2: 2 × 7,7 mm mit je 680 Schuss, 2 × 20 mm mit je 60 Schuss; keine Panzerung, keine selbstdichtenden Tanks
 - Zwischensequenzen als Manga-Seiten im Stil japanischer Farbholzschnitte (Indigo, Ocker, Krapprot) mit Entscheidungen; die Geschichte verzweigt nach Sieg, Niederlage und Abschuss wie bei Wing Commander
 - Nebenziele mit Folgen für die Geschichte, Funksprüche mit Porträt im Flug

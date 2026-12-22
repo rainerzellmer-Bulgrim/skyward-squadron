@@ -25,6 +25,7 @@ const CH={
  sho:{n:'Shō',hair:'kurz',wear:'pilot',jung:1,side:1},
  fumi:{n:'Fumi',hair:'schwester',wear:'kittel',f:1,side:1},
  mitsu:{n:'Mitsu',hair:'pagen',wear:'schule',f:1,kind:1,side:1},
+ arai:{n:'Arai',hair:'kurz',wear:'pilot',jung:1,sommer:1,side:1},
  funk:{n:'Funk'},
 };
 /* ---------- Werkzeuge: alle Formen in lokalen Einheiten aufbauen, gemalt wird in Pixeln (c._b = Grundmatrix) ---------- */
@@ -113,6 +114,7 @@ function head(c,h,o){c.save();c.translate(o.x,o.y);if(h.kind)c.translate(0,o.s*.
  if(h.mus){crv(c,[-.3,.74,-.14,.66,0,.7,.14,.66,.3,.74,.14,.76,0,.74,-.14,.76],1);fl(c,INK)}
  if(h.scar){pl(c,[-.62,-.5,-.38,.2],0);sk(c,1.8);for(let i=0;i<4;i++){const t=i/3;pl(c,[-.62+.24*t-.05,-.5+.7*t,-.62+.24*t+.05,-.5+.7*t+.02],0);sk(c,1)}}
  if(h.stub){const r=SR(9);for(let i=0;i<70;i++){const a=r()*Math.PI,rr2=.55+r()*.75;const x=Math.cos(a)*rr2*.75,y=.75+Math.sin(a)*rr2*.45;if(y>.62&&y<1.3){c.beginPath();c.arc(x,y,.012,0,TAU);fl(c,INK)}}}
+ if(h.sommer){const r=SR(12);for(let i=0;i<16;i++){const s=i%2?1:-1;c.beginPath();c.arc(s*(.3+r()*.36),.3+r()*.26,.018,0,TAU);fl(c,INK)}} // Sommersprossen
  if(h.brand){const r=SR(33);for(let i=0;i<9;i++){const x=.46+r()*.34,y=.02+r()*.75;crv(c,[x-.1,y,x,y-.05,x+.1,y+.02,x+.02,y+.06],1);ft(c,.1)}} // Brandnarben
  if(ex==='schreck'||ex==='müde'&&o.sw){br(c,[-.9,-.7,-.95,-.5],4,2,PAPER,0);pl(c,[-.9,-.7,-.95,-.5],0);sk(c,.8)}
  hairFront(c,h,o);c.restore();MU=1}
@@ -140,6 +142,9 @@ function zeroSil(c,x,y,s,f=1){c.save();c.translate(x,y);c.scale(s*f,s);pl(c,[-1,
 function bluete(c,w,h,r,a,b){for(const[x0,s]of[[w*.02,1],[w*.98,-1]]){br(c,[x0-s*w*.04,h*.95,x0+s*w*.03,h*.5,x0+s*w*.02,h*.12],w*.05,w*.025,INK,0);br(c,[x0+s*w*.02,h*.3,x0+s*w*.2,h*.12,x0+s*w*.42,h*.1],w*.02,w*.006,INK,0)}
  for(let i=0;i<150;i++){const t=r(),x=t*w,e=Math.abs(t-.5)*2,y=h*(.02+r()*(.1+.24*e*e)),s=5+r()*9;c.beginPath();c.arc(x,y,s,0,TAU);fl(c,r()<.62?a:b);if(r()<.3){c.beginPath();c.arc(x,y,s,Math.PI*.1,Math.PI*.8);sk(c,.8)}}
  for(let i=0;i<34;i++){c.beginPath();c.ellipse(r()*w,h*(.25+r()*.75),2.6,1.5,r()*3,0,TAU);fl(c,a)}}
+/* Träger der Kaiserlichen Marine von der Seite: langes Flugdeck, Insel mit schrägem Schornstein; y = Wasserlinie, k = Länge */
+function traegerSil(c,w,h,y,k,hell){const L=w*.44*k,x=w*.5,s=Math.min(h*.1,w*.088)*k,Y=h*y,ln=hell?PAPER:INK;pl(c,[x-L,Y-s*.75,x+L*1.02,Y-s*.85,x+L*.9,Y+s*.2,x-L*.88,Y+s*.2],1);fl(c,hell?'#161b26':'#4c5d70');sk(c,2,ln);pl(c,[x-L*1.04,Y-s*.95,x+L*1.06,Y-s*.95,x+L*1.06,Y-s*.72,x-L*1.04,Y-s*.72],1);fl(c,hell?'#2c3b50':'#c9b38a');sk(c,1.6,ln);
+ pl(c,[x+L*.1,Y-s*.95,x+L*.1,Y-s*1.9,x+L*.17,Y-s*1.9,x+L*.17,Y-s*2.5,x+L*.23,Y-s*2.5,x+L*.23,Y-s*1.8,x+L*.36,Y-s*1.5,x+L*.36,Y-s*.95],1);fl(c,hell?'#161b26':'#2c3b50');sk(c,1.6,ln);pl(c,[x-L*.02,Y-s*.95,x-L*.09,Y-s*2,x-L*.01,Y-s*2.05,x+L*.08,Y-s*.95],1);fl(c,INK);sk(c,1.2,ln);pl(c,[x+L*.2,Y-s*2.5,x+L*.2,Y-s*3.4],0);sk(c,1.6,ln)}
 const BG={
  schwarz(c,w,h){c.fillStyle=INK;c.fillRect(0,0,w,h)},
  weiss(c,w,h){c.fillStyle=PAPER;c.fillRect(0,0,w,h)},
@@ -209,12 +214,41 @@ for(let i=0;i<9;i++){c.beginPath();c.arc(w*.74+i*7+r()*14,h*.26-i*h*.04,18+i*6,0
   for(let i=0;i<22;i++){const t=i/21,x=w*.44+Math.sin(t*5)*w*.05+t*w*.12,y=h*(.78-t*.74),s=w*(.05+t*.13);c.beginPath();c.arc(x,y,s,0,TAU);fl(c,PAPER);ft(c,.55-t*.3);c.beginPath();c.arc(x,y,s,Math.PI*.8,Math.PI*1.9);sk(c,1.3)}
   c.beginPath();c.ellipse(w*.44,h*.8,w*.1,h*.04,0,0,TAU);fl(c,AKA);
   for(let i=0;i<40;i++){const x=r()*w,y=h*(.78+r()*.24),s=14+r()*26;c.beginPath();c.ellipse(x,y,s,s*.6,0,Math.PI,TAU);c.lineTo(x+s,y+s);c.lineTo(x-s,y+s);fl(c,INK);br(c,[x-s*.7,y-s*.25,x,y-s*.55,x+s*.7,y-s*.25],2,.5,'#7a746a')}},
+
+ träger(c,w,h,r,o={}){if(o.nacht)BG.nacht(c,w,h*.5,r);else{c.fillStyle=PAPER;c.fillRect(0,0,w,h);gt(c,w,h*.5,.5,.06)}sea(c,w,h,h*.5,r,o.nacht?1:0);traegerSil(c,w,h,.52,1,o.nacht);
+  zeroSil(c,w*.74,h*.2,w*.05,-1);zeroSil(c,w*.84,h*.16,w*.04,-1)},
+ trägerdeck(c,w,h,r,o={}){if(o.nacht)BG.nacht(c,w,h*.4,r);else{c.fillStyle=PAPER;c.fillRect(0,0,w,h);gt(c,w,h*.42,.4,.05)}sea(c,w,h*.5,h*.38,r,o.nacht?1:0); // Flugdeck nach vorn, rechts die Insel mit schräg gestelltem Schornstein
+  pl(c,[w*.36,h*.42,w*.62,h*.42,w*1.08,h,-w*.12,h],1);fl(c,'#c9b38a');ft(c,.12);sk(c,2);for(let i=-4;i<9;i++){pl(c,[w*(.36+.26*i/8),h*.42,w*(-.12+1.2*i/8),h],0);sk(c,.7)}pl(c,[w*.49,h*.42,w*.46,h],0);sk(c,3,PAPER);
+  pl(c,[w*.66,h*.62,w*.66,h*.16,w*.74,h*.16,w*.76,h*.06,w*.86,h*.04,w*.85,h*.2,w*.94,h*.24,w*.96,h*.7],1);fl(c,'#4c5d70');sk(c,2);for(let i=0;i<4;i++){c.beginPath();c.rect(w*(.68+i*.055),h*.24,w*.035,h*.035);fl(c,PAPER);sk(c,1)}pl(c,[w*.7,h*.16,w*.7,h*.02],0);sk(c,1.6);
+  zeroSil(c,w*.42,h*.6,w*.07);zeroSil(c,w*.34,h*.72,w*.1);zeroSil(c,w*.22,h*.88,w*.15)},
+ wolkenmeer(c,w,h,r){c.fillStyle=PAPER;c.fillRect(0,0,w,h);gt(c,w,h*.5,.6,.02);const q=SR(77); // jede Reihe eine geschlossene Wolkenbank, nach vorn größer
+  for(let j=0;j<8;j++){const y=h*(.45+j*.075),s=w*(.045+j*.017),b=[];for(let x=-s;x<w+s*2;x+=s*(1.1+q()*.5))b.push([x,y+(q()-.5)*s*.7,s*(.75+q()*.5)]);c.beginPath();for(const[x,Y,R]of b){c.moveTo(x+R,Y);c.arc(x,Y,R,0,TAU)}c.rect(-9,y,w+18,h);fl(c,j%2?'#dfe0d8':PAPER);
+   for(const[x,Y,R]of b){c.beginPath();c.arc(x,Y,R*.97,Math.PI*1.12,Math.PI*1.78);sk(c,1+j*.12)}}
+  for(let i=0;i<3;i++){pl(c,[w*(.1+i*.12),h*(.3-i*.05),w*(.62+i*.12),h*(.13-i*.04)],0);sk(c,3-i*.6,PAPER);zeroSil(c,w*(.64+i*.12),h*(.125-i*.04),w*.028,-1)}},
+ sinkend(c,w,h,r){c.fillStyle=PAPER;c.fillRect(0,0,w,h);gt(c,w,h*.55,.35,.1);for(let i=0;i<30;i++){const t=i/29,x=w*(.5+Math.sin(t*4)*.05+t*.16),y=h*(.5-t*.52),s=w*(.05+t*.15);c.beginPath();c.arc(x,y,s,0,TAU);fl(c,t<.5?INK:'#2c3b50');c.beginPath();c.arc(x,y,s,Math.PI*.8,Math.PI*1.8);sk(c,1.2,'#76858d')}
+  sea(c,w,h,h*.58,r,0);c.save();c.translate(w*.5,h*.58);c.rotate(.13);c.translate(-w*.5,-h*.58);traegerSil(c,w,h,.62,.8,0);for(let i=0;i<5;i++){c.beginPath();c.ellipse(w*(.36+i*.06),h*(.545+.008*(i%2)),w*.028,h*.03,0,Math.PI,TAU);fl(c,AKA)}c.restore();sea(c,w,h,h*.665,r,0);
+  for(let i=0;i<12;i++){c.beginPath();c.arc(w*(.1+r()*.75),h*(.74+r()*.2),2.6+r()*2,0,TAU);fl(c,INK)}},
+ zdeck(c,w,h,r,o={}){if(o.nacht)BG.nacht(c,w,h*.5,r);else BG.abend(c,w,h*.5,r);sea(c,w,h*.56,h*.42,r,1);pl(c,[0,h*.56,w,h*.5,w,h,0,h],1);fl(c,'#76858d');ft(c,.2);sk(c,2);for(const y of[.36,.43]){pl(c,[0,h*(y+.06),w,h*y],0);sk(c,1.6)}for(let i=0;i<8;i++){pl(c,[w*i/7,h*(.41-.06*i/7),w*i/7,h*(.56-.06*i/7)],0);sk(c,1.6)} // Reling; Gerettete in Decken
+  for(let i=0;i<7;i++){const x=w*(.08+i*.145),y=h*(.74+(i%2)*.09),s=w*.034;crv(c,[x-s*2,y+s*4.4,x-s*1.8,y+s*1.4,x,y+s*.6,x+s*1.8,y+s*1.4,x+s*2,y+s*4.4],1);fl(c,i%3?'#c9b38a':'#4c5d70');sk(c,1.6);c.beginPath();c.arc(x,y,s,0,TAU);fl(c,i%3===1?PAPER:INK);sk(c,1.2)}},
+ funkraum(c,w,h,r){BG.baracke(c,w,h,r);for(let j=0;j<2;j++)for(let i=0;i<4;i++){const x=w*(.04+i*.13),y=h*(.14+j*.2);c.beginPath();c.rect(x,y,w*.12,h*.18);fl(c,'#4c5d70');sk(c,1.8);c.beginPath();c.arc(x+w*.06,y+h*.07,w*.032,0,TAU);fl(c,PAPER);sk(c,1.3);pl(c,[x+w*.06,y+h*.07,x+w*(.05+r()*.04),y+h*.035],0);sk(c,1.2,AKA);for(let q=0;q<3;q++){c.beginPath();c.arc(x+w*(.03+q*.03),y+h*.145,2.4,0,TAU);fl(c,INK)}}pl(c,[0,h*.62,w,h*.62,w,h*.68,0,h*.68],1);fl(c,'#76685a');sk(c,2)},
+ netz(c,w,h,r){c.fillStyle=PAPER;c.fillRect(0,0,w,h);gt(c,w,h*.4,.45,.05);sea(c,w,h,h*.52,r,0);pl(c,[0,h*.16,w*.62,h*.22,w*.56,h*.74,0,h*.8],1);fl(c,'#4c5d70');ft(c,.14);sk(c,2.4);pl(c,[0,h*.09,w*.63,h*.16],0);sk(c,1.6);for(let i=0;i<6;i++){pl(c,[w*i*.115,h*(.1+i*.011),w*i*.115,h*(.165+i*.012)],0);sk(c,1.4)} // Bordwand mit Kletternetz, Männer im Wasser
+  for(let i=0;i<8;i++){pl(c,[w*(.14+i*.05),h*(.175+i*.004),w*(.12+i*.052),h*.8],0);sk(c,1.6,PAPER)}for(let i=0;i<10;i++){pl(c,[w*.13,h*(.22+i*.06),w*.49,h*(.235+i*.06)],0);sk(c,1.4,PAPER)}
+  const s=Math.min(w*.032,h*.03);for(const[x,y,a]of[[.24,.42,0],[.38,.6,1]]){const X=w*x,Y=h*y;br(c,[X-s*.6,Y+s,X-s*1.8,Y-s*2.2],s*.9,s*.6,'#76685a',0);br(c,[X+s*.6,Y+s,X+s*1.7,Y-s*1.4],s*.9,s*.6,'#76685a',0);br(c,[X,Y+s*.8,X+s*.2,Y+s*4.6],s*2.4,s*1.8,'#76685a',0);br(c,[X,Y+s*4,X-s,Y+s*7.4],s*1.1,s*.8,'#76685a',0);c.beginPath();c.arc(X,Y,s,0,TAU);fl(c,INK)}
+  for(const[x,y]of[[.52,.83],[.62,.86],[.82,.78]]){c.beginPath();c.arc(w*x,h*y,s,0,TAU);fl(c,INK);for(let i=1;i<3;i++){c.beginPath();c.ellipse(w*x,h*y+s*.8,s*(1+i),s*.4*i,0,0,Math.PI);sk(c,1.2)}}},
+ sechs(c,w,h,r){c.fillStyle=PAPER;c.fillRect(0,0,w,h);gt(c,w,h*.3,.4,.05);sea(c,w,h,h*.3,r,0);traegerSil(c,w,h,.33,.62,0); // sechs Blasenbahnen, eine Fontäne vor dem Ziel
+  for(let i=0;i<6;i++){const x0=w*(-.05+i*.17),x1=w*(.36+i*.045),n=30;for(let q=0;q<n;q++){const t=q/n;c.beginPath();c.arc(x0+(x1-x0)*t+(r()-.5)*5,h*(1.02-t*(i===2?.42:.62))+(r()-.5)*3,(1-t)*3.4*r()+.8,0,TAU);fl(c,PAPER);sk(c,.7)}}
+  const x=w*.35,y=h*.6;for(let i=0;i<11;i++){const a=-Math.PI*(.2+.06*i);br(c,[x,y,x+Math.cos(a)*w*.05,y+Math.sin(a)*h*.14,x+Math.cos(a)*w*.1,y+Math.sin(a)*h*(.2+r()*.08)],9,2,'#76858d',0)}c.beginPath();c.ellipse(x,y,w*.1,h*.02,0,0,TAU);fl(c,PAPER);sk(c,1.6)},
+ siebzehn(c,w,h,r){c.fillStyle=PAPER;c.fillRect(0,0,w,h);gt(c,w,h,.4,.04);const k=Math.min(w/460,h/330);c.save();c.translate(w*.5,h*.6);c.scale(k,k);MU=k; // Hellcat längsseits: Rumpf, Kanzel, die Zahl, eine erhobene Hand
+  pl(c,[-250,-34,-120,-52,110,-50,220,-34,260,-10,260,60,190,84,-120,78,-250,30],1);fl(c,'#2c3b50');sk(c,3);pl(c,[-250,30,-120,46,190,54,260,40,260,60,190,84,-120,78],1);fl(c,'#a3a89c');sk(c,1.4);for(const x of[-150,-20,96,170]){pl(c,[x,-50,x,78],0);sk(c,1,'#1f2533')}
+  crv(c,[-38,-50,-20,-112,24,-128,74,-118,112,-50],0);c.closePath();fl(c,'#e2d3ad');sk(c,3);pl(c,[36,-128,40,-50],0);sk(c,2);c.beginPath();c.ellipse(12,-84,17,20,0,0,TAU);fl(c,INK);c.beginPath();c.ellipse(16,-86,9,7,0,0,TAU);fl(c,PAPER);pl(c,[-14,-50,-4,-66,28,-66,36,-50],1);fl(c,'#76685a');sk(c,1.6);
+  br(c,[30,-56,50,-78,48,-102],13,10,'#76685a',0);c.beginPath();c.ellipse(48,-108,9,11,0,0,TAU);fl(c,PAPER);sk(c,1.8);for(let i=0;i<4;i++){br(c,[42+i*4,-112,40+i*5,-126],4.6,4,PAPER,0)}
+  c.font='800 74px system-ui,sans-serif';c.fillStyle=PAPER;c.textAlign='center';c.fillText('17',-86,30);c.beginPath();c.arc(-196,0,22,0,TAU);fl(c,'#1f2533');c.font='800 40px system-ui,sans-serif';c.fillStyle=PAPER;c.fillText('★',-196,14);c.restore();MU=1},
 };
 /* Effekte: Konzentrationslinien, Speedlines */
 function fokus(c,w,h,r,x=w/2,y=h/2){const R=Math.hypot(w,h);for(let i=0;i<110;i++){const a=r()*TAU,d=.32+r()*.25,w2=.006+r()*.01;pl(c,[x+Math.cos(a-w2)*R,y+Math.sin(a-w2)*R,x+Math.cos(a)*R*d*.5,y+Math.sin(a)*R*d*.5,x+Math.cos(a+w2)*R,y+Math.sin(a+w2)*R],1);fl(c,INK)}}
 function linien(c,w,h,r,a=0){c.save();c.translate(w/2,h/2);c.rotate(a);const R=Math.hypot(w,h)/2;for(let i=0;i<60;i++){const y=(r()-.5)*2*R,x=(r()-.5)*R,l=R*(.4+r());pl(c,[x-l,y,x+l,y],0);sk(c,.6+r()*1.6)}c.restore()}
 /* ---------- Flugzeuge in Tusche: 3D-Modell des Spiels, im Worker gerendert und gerastert (inkify in 01-sprites3d.js) ---------- */
-const MPL={zero:'a6m2',val:'d3a2',betty:'g4m1',f4u:'f4u',f4f:'f4f',p38:'p38',b25:'b25@2',f6f:'f6f@2',tbf:'tbf@2',sb2c:'sb2c@2'},MPOSE={steigt:{yaw:-.55,roll:-1.05,s:15},kurve:{yaw:.9,roll:-.7,s:15},oben:{yaw:-.25,roll:-.25,s:15},front:{yaw:1.57,roll:-1.1,s:17},nah:{yaw:-.4,roll:-.9,s:28}};
+const MPL={zero:'a6m2',val:'d3a2',betty:'g4m1',f4u:'f4u',f4f:'f4f',p38:'p38',b25:'b25@2',f6f:'f6f@2',tbf:'tbf@2',sb2c:'sb2c@2',zero52:'a6m5',tenzan:'b6n2b',suisei:'d4y1',f6n:'f6f17'},MPOSE={steigt:{yaw:-.55,roll:-1.05,s:15},kurve:{yaw:.9,roll:-.7,s:15},oben:{yaw:-.25,roll:-.25,s:15},front:{yaw:1.57,roll:-1.1,s:17},nah:{yaw:-.4,roll:-.9,s:28}};
 function mgKey(t,p){const k='mg_'+t+'_'+p;if(typeof ARTS!=='undefined'&&!ARTS[k]){const q=MPOSE[p]||MPOSE.steigt;ARTS[k]={id:MPL[t],s:q.s,yaw:q.yaw,roll:q.roll,ink:1,later:1}}return k}
 function planeShot(c,w,h,r,t,o,pn){const pose=o.toks.find(x=>MPOSE[x])||'steigt',k=mgKey(t,pose),img=S[k];
  if(o.toks.includes('abend'))BG.abend(c,w,h,r);else if(o.toks.includes('nacht'))BG.nacht(c,w,h,r);else BG.himmel(c,w,h,r);
@@ -347,10 +381,11 @@ function mangaR(dt){const M=MG;if(!M)return;M.t+=dt;g.drawImage(paperBg(),0,-XT,
   T('WAS TUST DU?',W/2,y0-24,15,'#c9a56a','center');opts.forEach((o,i)=>{const by=y0+i*66+(1-a)*20;g.save();g.translate(W/2,by+29);g.rotate((i%2?.008:-.008));g.fillStyle=PAPER;g.strokeStyle=INK;g.lineWidth=3;g.fillRect(-214,-29,428,58);g.strokeRect(-214,-29,428,58);g.fillStyle=AKA;g.fillRect(-214,-29,8,58);g.font='600 16px system-ui,sans-serif';g.fillStyle=INK;g.textAlign='left';const l=wrap(o.t,380);l.slice(0,2).forEach((s,j)=>g.fillText(s,-196,(l.length>1?-6:6)+j*20));g.restore()});g.globalAlpha=1}
  else if(M.wait&&!M.card&&!M.endp&&((M.t*2|0)%2))T('▸',W-22,H+XB-SAB-14,16,M.page&&M.page.dark?PAPER:INK,'right')}
 /* Titelseite einer Mission (Kapitelanfang) und Ende eines Aktes */
-function mCard(id){const i=LEVELS.findIndex(L=>L.id===id);SAVE.sto.at='m:'+id;SAVE.sto.snap={f:{...SAVE.sto.f},n:SAVE.sto.log.length};store();if(!MG)MG={id:'',ops:[],lab:{},pc:0,page:null,t:0};MG.prev=MG.page?{pg:MG.page,t:0}:null;MG.page=null;MG.ch=null;MG.card=id;MG.cardT=0;st='manga';if(i>=0){lvl=i;terPrefetch(i);prefM(i);if(typeof need3==='function')need3(LEVELS[i].pl,true)}}
+function mCard(id){const i=LEVELS.findIndex(L=>L.id===id);SAVE.sto.at='m:'+id;SAVE.sto.snap={f:{...SAVE.sto.f},n:SAVE.sto.log.length};store();if(!MG)MG={id:'',ops:[],lab:{},pc:0,page:null,t:0};MG.prev=MG.page?{pg:MG.page,t:0}:null;MG.page=null;MG.ch=null;MG.card=id;MG.cardT=0;st='manga';if(i>=0){lvl=i;terPrefetch(i);prefM(i)}}
 /* Schlussseiten: t Titel, s Untertitel, ls Zeilen je nach Stand der Geschichte, fuss Hinweis, next = Szene, mit der es weitergeht (fehlt: hier endet die Geschichte bisher) */
 const ENDEN={akt1:{t:'ENDE VON AKT I',s:'Weißer Reiher',fuss:'Weiter mit Akt II · 1944',next:'m6_vor',ls:f=>[f.kojiheim?'Kōji ist verwundet in Tokio, bei Akane.':'Kōji fährt mit dir nach Hause.',f.hiranolebt?'Hirano lebt. Er hinkt, und er flucht.':f.hiranotot?'Hiranos Notizbuch liegt in deiner Tasche.':'',f.code?'Der Stab hält dich für einen Lügner.':f.kojiluege?'Kōji hat für euch gelogen.':'Du hast die Schuld auf dich genommen.',f.briefwahr?'Akane weiß, wie es hier wirklich ist.':'Akane glaubt an den grünen Abendhimmel.',(f.ruf|0)>0?'Dein Ruf in der Gruppe ist gut.':(f.ruf|0)<0?'Man zählt dich zu den Glücklosen.':'Man spricht nicht über dich.']},
- m6:{t:'KIRSCHBLÜTEN',s:'Frühling 1944',fuss:'Fortsetzung folgt: Mission 7 · 19. Juni 1944',ls:f=>[f.verlobt?'Akane hat Ja gesagt. Fragen sollst du noch einmal.':'Akane kennt die Frage. Sie wartet auf dich.','Um deinen Hals hängt ein roter Faden.',f.kojifrage?'Zwischen dir und Kōji ist alles gesagt.':'Zwischen dir und Kōji liegt etwas Ungesagtes.',f.notizbuch?'Hiranos Notizbuch fährt mit.':'Hirano sitzt in Yokohama und lässt sich ausschimpfen.',f.m6_n1?'Shō hat gelernt, dass Mut nicht reicht. Vielleicht.':'Shō glaubt, dass Mut reicht.']}};
+ m6:{t:'KIRSCHBLÜTEN',s:'Frühling 1944',fuss:'Weiter mit Mission 7 · 19. Juni 1944',next:'m7_vor',ls:f=>[f.verlobt?'Akane hat Ja gesagt. Fragen sollst du noch einmal.':'Akane kennt die Frage. Sie wartet auf dich.','Um deinen Hals hängt ein roter Faden.',f.kojifrage?'Zwischen dir und Kōji ist alles gesagt.':'Zwischen dir und Kōji liegt etwas Ungesagtes.',f.notizbuch?'Hiranos Notizbuch fährt mit.':'Hirano sitzt in Yokohama und lässt sich ausschimpfen.',f.m6_n1?'Shō hat gelernt, dass Mut nicht reicht. Vielleicht.':'Shō glaubt, dass Mut reicht.']},
+ m7:{t:'ÜBER DEN WOLKEN',s:'19. Juni 1944',fuss:'Fortsetzung folgt: Mission 8 · 25. Oktober 1944',ls:f=>['Einunddreißig von hundertachtundzwanzig.',f.m7_n1?'Arai lebt. Er lernt jetzt schwimmen.':'Arais Schuhe stehen noch in Kure.',f.m7_17==='ren'?'Du hattest noch Patronen. Er weiß es.':f.m7_17==='er'?'Er hätte nur abdrücken müssen.':'Die Siebzehn war leer. Du auch.',f.hand?'Akane kennt die Hand über den Wolken.':'Von der Hand über den Wolken weiß niemand.']}};
 /* Steht die Geschichte an einer Schlussseite, von der es weitergeht? Alte Spielstände am Ende von Akt I kommen so in Akt II */
 const endeAt=()=>SAVE.sto.at==='s:ende'?ENDEN[SAVE.sto.done]||ENDEN.akt1:null,endeZu=()=>{const e=endeAt();return !!e&&!e.next};
 function mEnd(id){const M=MG;if(typeof muStinger==='function')muStinger('ende');M.prev=M.page?{pg:M.page,t:0}:null;M.page=null;M.endp=id||'akt1';SAVE.sto.at='s:ende';SAVE.sto.done=M.endp;store()}

@@ -41,7 +41,7 @@ function tonFlug(dt) {
   /* Rottenflieger: derselbe Motor, ein Hauch verstimmt, dort im Bild, wo er fliegt */
   const w = al.find(a => isWm(a) && flying(a)); if (w) lp('f:wm', 'eng', { v: .38 * sDist(w.x, w.y), r: r * 1.013, x: w.x, lp: 2400 }); else lpOff('f:wm');
   /* Bomberverband: Brummen der Kinsei- und Kasei-Motoren */
-  let nb = 0, bx = 0; for (const a of al) if (!a.own && !isWm(a) && flying(a) && (a.k === 'val' || a.k === 'betty')) { nb++; bx += a.x; }
+  let nb = 0, bx = 0; for (const a of al) if (!a.own && !isWm(a) && flying(a) && (a.k === 'val' || a.k === 'betty' || a.d.bom)) { nb++; bx += a.x; }
   if (nb) lp('f:drone', 'drone', { v: Math.min(1, nb / 4) * .9, x: bx / nb, lp: 1500 }); else lpOff('f:drone', 1.5);
   /* Gegner in der Nähe: tieferes Dröhnen der amerikanischen Doppelsternmotoren */
   let s = 0, sx = 0; for (const e of en) { if (e.dead || e.d.g || e.d.ship || e.y < -40 || e.y > H + 40) continue; const q = 1 / (1 + Math.hypot(e.x - P.x, e.y - P.y) / 200); s += q; sx += e.x * q;
@@ -72,7 +72,8 @@ function tonHitP() { TR.hitT = lt; vib(22); snd('hitP', { x: P.x, rj: .15 }); }
 /* ---- Zwischensequenzen: Umgebung je Hintergrund, Lautmalerei, Klänge an Panels (~name) ---- */
 const AMB = { meer: ['wellen'], strand: ['wellen', 'dschungel'], torpedo: ['wellen'], nacht: ['nacht'], abend: ['grille'], sumida: ['grille'], dschungel: ['dschungel'], flugfeld: ['flugfeld'],
   rabaul: ['flugfeld', 'grollen'], wall: ['flugfeld', 'feuer'], baracke: ['raum'], büro: ['raum', 'uhr'], brief: ['raum'], explosion: ['feuer'], rauch: ['feuer'], himmel: ['wind'], reiher: ['wind'], dämmerung: ['wellen'], schwarz: [],
-  floss: ['wellen'], flugheim: ['flugfeld'], yokohama: ['wander'], färberei: ['wander'], schule: ['raum'], kirsche: ['wander'], kirschnacht: ['nacht'], amulett: ['nacht'] };
+  floss: ['wellen'], flugheim: ['flugfeld'], yokohama: ['wander'], färberei: ['wander'], schule: ['raum'], kirsche: ['wander'], kirschnacht: ['nacht'], amulett: ['nacht'],
+  träger: ['wellen', 'wind'], trägerdeck: ['flugfeld', 'wind'], wolkenmeer: ['wind'], sinkend: ['wellen', 'feuer'], zdeck: ['wellen'], funkraum: ['raum'], sechs: ['wellen'], netz: ['wellen'], siebzehn: ['wind'] };
 function tonAmb(list) { for (const id in LP) if (id.startsWith('m:') && !list.includes(id.slice(2))) lpOff(id, 1.5); for (const k of list) lp('m:' + k, k, { v: k === 'grollen' ? .5 : k === 'feuer' && list.length > 1 ? .6 : 1, fade: 1.2 }); TR.amb = list; }
 function tonPanel(toks) {
   if (!ac) return; let a = null; for (const t of toks) if (AMB[t]) { a = AMB[t].slice(); break; }

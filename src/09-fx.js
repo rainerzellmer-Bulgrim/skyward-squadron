@@ -14,7 +14,7 @@ function hitFx(x,y,n=1){if(film())return;for(let i=0;i<3+2*n;i++){const a=rr(0,T
 /* Mündungsfeuer: kurzes, mattes Aufblitzen an der Waffe */
 function muzzle(x,y,r=4){if(film())return;fx.push({x,y,vx:0,vy:0,life:.05,m:.05,r,k:8})}
 /* Fontäne beim Aufschlag im Wasser: grauweißer Ring und Gischt, die zurückfällt */
-function splash(x,y,s=1){snd(s>=1.5?'geysir':'splash',{x,y,rj:.1});fx.push({x,y,vx:0,vy:V,life:1.8,m:1.8,r:11*s,k:9});for(let i=0;i<6*s;i++){const a=rr(0,TAU),v=rr(10,40)*s;fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v+V,life:rr(.6,1.1),m:1.1,r:rr(4,8)*s,k:1,wt:1})}}
+function splash(x,y,s=1){if(TER.C&&TER.L){wolkeAuf(x,y,s);return}snd(s>=1.5?'geysir':'splash',{x,y,rj:.1});fx.push({x,y,vx:0,vy:V,life:1.8,m:1.8,r:11*s,k:9});for(let i=0;i<6*s;i++){const a=rr(0,TAU),v=rr(10,40)*s;fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v+V,life:rr(.6,1.1),m:1.1,r:rr(4,8)*s,k:1,wt:1})}}
 /* Aufschlag an Land: Feuerball, Trümmer, eine Rauchsäule, die eine Weile steht */
 function groundHit(x,y,s=1){snd('crunch',{x,y,rj:.1});boom(x,y,.7*s);debris(x,y,4,60);for(let i=0;i<8;i++)ev.push({t:i*.22,f:()=>fx.push({x:x+rr(-5,5),y:y-i*1.2,vx:rr(-6,6),vy:V,life:2.6,m:2.6,r:rr(10,16)*s,k:1,dk:1})})}
 /* Abschuss: die Maschine stürzt trudelnd, brennt und schlägt auf */

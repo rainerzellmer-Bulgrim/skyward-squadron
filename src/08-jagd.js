@@ -37,4 +37,4 @@ const jgLeft=()=>al.filter(a=>a.jagd&&flying(a)).length;
 /* Drehbuch: die letzten eigenen Jäger haben sich leer geschossen und fliegen heim */
 MEV.jagdheim=()=>{for(const a of al)if(a.jagd&&flying(a)){a.st='leave';a.vx=(a.x<W/2?-1:1)*90;a.vy=50}};
 /* Drehbuch: eine neue Kette (n Zeros) steigt von unten in den Kampf ein; nie mehr als sieben zugleich, damit das Bild lesbar bleibt */
-MEV.jagd=o=>{const d=AL.zero,n=Math.min(o.n||3,7-jgLeft()),x0=o.x??(P.x<W/2?300:90);for(let i=0;i<n;i++){const x=x0+i*46,a={k:'zero',d,jagd:1,i:al.length,hp:d.hp,mhp:d.hp,fx:x,fy:480+(i%2)*40,x,y:H+XB+50+(i%2)*34,st:'fly',t:0,ph:R()*6,gc:1,gs:1,rot:Math.PI,hit:0};jgInit(a);al.push(a)}};
+MEV.jagd=o=>{const kz=LEVELS[lvl].jgk||'zero',d=AL[kz],n=Math.min(o.n||3,7-jgLeft()),x0=o.x??(P.x<W/2?300:90);for(let i=0;i<n;i++){const x=x0+i*46,a={k:kz,d,jagd:1,i:al.length,hp:d.hp,mhp:d.hp,fx:x,fy:480+(i%2)*40,x,y:H+XB+50+(i%2)*34,st:'fly',t:0,ph:R()*6,gc:1,gs:1,rot:Math.PI,hit:0};jgInit(a);al.push(a)}};

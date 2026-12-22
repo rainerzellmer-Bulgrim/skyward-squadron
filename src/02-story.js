@@ -1,11 +1,11 @@
 /* ===== DREHBUCH: Manga-Szenen mit Entscheidungen =====
    Schreibweise (eine Anweisung pro Zeile):
    = LAYOUT [dunkel]        neue Seite. Layouts: 1, 2, 3, 2v, 1-2, 2-1, 4, s2, s3, w3, 1-3
-   [bild optionen]          neues Panel. Figur (ren, koji, otaka, hirano, akane, shimura, sho, fumi, mitsu) mit Bild (nah, augen, halb, profil, rücken, cockpit),
+   [bild optionen]          neues Panel. Figur (ren, koji, otaka, hirano, akane, shimura, sho, fumi, mitsu, arai) mit Bild (nah, augen, halb, profil, rücken, cockpit),
                             Ausdruck (ruhig, ernst, zorn, trauer, schreck, lacht, lächelt, müde, kalt, weint), Seite (links, rechts),
                             Extras (schatten, haube, brille, fokus, linien, regen, silh) und Hintergrund (siehe BG in 06-manga.js).
                             ~klang spielt beim Erscheinen einen Klang aus MX (04-audio.js), z. B. ~siren; der Hintergrund bestimmt die Geräuschkulisse (AMB in 09-ton.js).
-                            Flugzeuge: zero, val, betty, f4u, f4f, p38, b25, f6f, tbf, sb2c mit Haltung (steigt, kurve, oben, front, nah) und formation, brennt, abend, nacht.
+                            Flugzeuge: zero, val, betty, f4u, f4f, p38, b25, f6f, tbf, sb2c, zero52, tenzan, suisei, f6n mit Haltung (steigt, kurve, oben, front, nah) und formation, brennt, abend, nacht.
                             Brief: [brief #farbe] (Farbe des gemalten Himmels), Text mit > wird dann als Handschrift gesetzt.
    > Text                   Erzählkasten          ! LAUT / !! LAUT    Lautmalerei (rot mit !!)
    name: Text               Sprechblase           name (funk|denkt|ruft): Text
@@ -732,5 +732,160 @@ akane: Damit du den Weg zurück findest. Rot sieht man auch im Dunkeln.
 > Mai 1944. Ren und Kōji laufen auf einem neuen Träger nach Süden aus. An Bord sind junge Piloten, und kaum einer ist je nachts gelandet.
 @ende m6
 `,
+m7_vor:`
+= 1
+[träger]
+> Auf See, westlich der Marianen. Juni 1944. Der neueste Träger der Flotte hat ein gepanzertes Deck. Man sagt, er sei unsinkbar.
+= 3
+[koji halb lacht trägerdeck]
+koji: Riech mal. Frische Farbe. Auf einem Schiff, das frisch riecht, bin ich noch nie untergegangen.
+[ren nah lächelt links]
+{if hiranotot} ren: Du bist noch nie auf einem frischen Schiff gewesen.
+{if !hiranotot} ren: Hirano würde sagen: Neu heißt nur, dass noch keiner weiß, was klappert.
+[koji nah ernst]
+koji: Hast du die Jungen heute landen sehen? Vier Anflüge für eine Maschine. Und das war einer von den Guten.
+= 2-1
+[arai halb ernst trägerdeck]
+arai: Flieger Arai, Tenzan, Kagoshima! Mein erster Einsatz, Herr Oberleutnant!
+[ren nah ruhig links]
+ren: Wie oft sind Sie auf einem Deck gelandet, Arai?
+[arai nah lächelt]
+arai: Sechsmal! Fünfmal gut. Meine Mutter hat mir ein weißes Band geschickt. Der Wart hat gleich den ganzen Rumpf weiß umwickelt.
+? „Bleiben Sie dicht bei mir. Ich sehe Ihr Band.“ {herz+1, set araiband}
+? „Platz halten. Mehr müssen Sie nicht können.“ {pflicht+1}
+= 2 dunkel
+[träger nacht]
+> In der Nacht vor der Schlacht schläft keiner. Der Motorenlärm im Hangar hört nicht auf.
+{if kojifrage} [koji profil ruhig nacht]
+{if kojifrage} koji: Weißt du noch, am Fluss? Ich bin froh, dass du gefragt hast. Schleppt sich leichter, wenn zwei tragen.
+{if kojistill} [koji profil trauer nacht]
+{if kojistill} koji: Am Fluss neulich. Du wolltest etwas sagen und hast es nicht getan.
+{if kojistill} ren: Du auch nicht.
+= 1-2
+[trägerdeck]
+> 19. Juni, früher Morgen. Suchflugzeuge haben die amerikanischen Träger gefunden, sechshundert Kilometer voraus. Weiter, als deren Flugzeuge reichen. So lautet der Plan.
+[otaka halb ernst]
+otaka: 128 Maschinen in unserer Welle. Sie decken die Bomber. Nicht sich selbst, Takigawa. Die Bomber.
+[ren augen ernst haube]
+{if notizbuch} ren (denkt): Öldruck, Zündung, dann erst Gas. Seite drei, Hiranos Schrift.
+{if !notizbuch} ren (denkt): Der rote Faden. Er ist noch da.
+= 2
+[zero52 steigt formation]
+!! ゴォォォ
+> Welle um Welle hebt ab. Die Maschinen sammeln über der Flotte.
+[sechs]
+> Unter ihnen laufen sechs Blasenbahnen auf den Träger zu. Ein Pilot, eben erst gestartet, stürzt sich mit seiner Maschine auf eine davon.
+= 2-1
+[ren cockpit schreck links]
+ren (denkt): Er hat sie gesehen. Er hat nicht gezögert.
+[koji cockpit ernst]
+koji (funk): Einer hat getroffen, Ren. Vorn, unter dem Deck. Aber sie läuft weiter!
+[träger]
+> Der Träger wird kaum langsamer. Auf dem Deck winkt jemand mit der Mütze. Dann verschwindet er unter den Wolken.
+@mission m7
+`,
+m7_nach:`
+= 1
+[wolkenmeer]
+{if m7=win} > Drei Stunden Rückflug über dem weißen Meer. Der Himmel ist so leer, dass man ihn für Frieden halten könnte.
+{if m7=lose} > Der Verband ist fort. Wo hundertachtundzwanzig Maschinen flogen, zieht nur noch Rauch über die Wolken.
+{if m7=down} > Der Motor spuckt Öl, aber er dreht. Ren bringt die Maschine in die Wolken und lässt sie gleiten, nach Westen, immer nach Westen.
+= 2
+[siebzehn]
+{if m7_17} > Er denkt an die Hand.
+{if !m7_17} > Dann ist da eine Hellcat neben ihm, Flügel an Flügel. Weiße Siebzehn am Rumpf. Auch ihre Rohre schweigen. Der Mann darin hebt die Hand und dreht ab.
+[ren cockpit ernst links]
+{if m7_17=ren} ren (denkt): Ich hatte ihn im Visier. Er wusste es. Und hat gegrüßt.
+{if m7_17=er} ren (denkt): Er hätte nur abdrücken müssen. Warum hat er es nicht getan?
+{if m7_17=leer} ren (denkt): Zwei leere Flugzeuge über den Wolken. Wir hätten uns die Hand geben können.
+{if !m7_17} ren (denkt): Ich kenne jetzt ein Gesicht. Das macht es nicht leichter.
+= 1
+[sinkend ~blast]
+> Wo sein Träger sein sollte, steht eine Säule aus Rauch.
+> Ein einziger Treffer am Morgen. Stundenlang sammelte sich Benzindampf im geschlossenen Rumpf. Dann ein Funke.
+= 2-1
+[ren cockpit müde links]
+ren (denkt): Kein Deck. Kein Sprit. Hinter das Heck des Zerstörers. Klappen, Nase hoch, flach aufsetzen.
+[meer]
+!! ズン
+> Die Zero schwimmt dreißig Sekunden.
+[meer]
+> Ein paar Meter weiter treibt ein Mechaniker mit dem Gesicht zum Himmel. Die Augen sind offen. Der Zerstörer wirft ein Netz aus, er kann nicht lange liegen bleiben.
+? Zu dem Mann schwimmen. -> mann {herz+1, set mechaniker}
+? Zum Netz. Er bewegt sich nicht. -> netz {pflicht+1, set netz}
+:mann
+= 1
+[netz]
+> Der Mann ist schwer, und Ren hat keine Kraft mehr. Vier Hände ziehen sie zusammen ins Netz. Der Mann hustet. Er lebt.
+-> deck
+:netz
+= 1
+[netz]
+> Vom Deck aus sucht Ren die Stelle. Da ist nur noch Öl.
+-> deck
+:deck
+= 1
+[zdeck]
+> Auf dem Zerstörer sitzen sie in Decken nebeneinander und reden nicht. Ein zweiter großer Träger ist schon vorher gesunken. Auch ihn hat ein Unterseeboot gefunden.
+= 2-1
+[koji nah müde]
+{if !kojiheim} koji: Da bist du ja. Elf Yen, Ren. Ich lasse dich nicht davonkommen.
+{if kojiheim} koji: Da bist du ja. Ich habe jeden gezählt, den sie heraufgezogen haben. Bis du kamst.
+[ren nah müde links]
+ren: Wie viele?
+[koji augen trauer]
+koji: Von unseren zwölf Bombern? Frag mich morgen.
+{if !m7_n1} -> ohnearai
+= 2
+[arai halb müde zdeck]
+arai: Herr Oberleutnant. Ich bin gelandet. Neben dem Schiff … aber es war eine gute Landung.
+{if araiband} arai: Sie haben gesagt, Sie sehen mein Band. Ich habe die ganze Zeit daran gedacht.
+[ren nah lächelt links]
+ren: Sechsmal gut, Arai. Von sieben.
+-> funk
+:ohnearai
+= 2
+[tenzan oben ruhig]
+> Die Tenzan mit dem weißen Band hat niemand landen sehen.
+[ren profil trauer]
+{if araiband} ren (denkt): Ich habe gesagt, ich sehe sein Band. Ich habe es gesehen. Bis zuletzt.
+{if !araiband} ren (denkt): Platz halten, habe ich gesagt. Er hat ihn gehalten.
+-> funk
+:funk
+= 3 dunkel
+[funkraum]
+> In der Nacht hört der Funker die Amerikaner ab. Einer an Bord hat in Kalifornien studiert. Er übersetzt leise.
+[otaka nah kalt]
+otaka: Weiter. Was sagen sie?
+[funkraum]
+> „Sie lachen, Herr Kapitän. Einer sagt, es war wie zu Hause beim Truthahnschießen.“
+= 1
+[ren nah ernst links nacht]
+ren: Für sie sind wir Truthähne.
+ren: Für uns sind es Brüder.
+= 2-1
+[otaka halb trauer]
+> Ōtaka schreibt Namen in ein Heft. Er schreibt die ganze Nacht.
+[koji nah ernst]
+koji: 128 sind gestartet. 31 sind wieder da.
+[otaka nah müde]
+otaka: Mit dem, was wir heute hatten, wollten wir den Krieg wenden. Morgen haben sie noch alles. Wir haben noch Männer.
+= 1 dunkel
+[brief #d8dade]
+> Liebe Akane. Heute war der Himmel weiß, und zwar unten.
+? Schreib ihr von der Hand über den Wolken. -> hand {akane+1, set hand}
+? Schreib nur, dass du lebst. -> kurz {set kurzbrief}
+:hand
+> Einer von ihnen hat mir gewinkt. Ich weiß nicht, wem ich das sonst erzählen soll.
+-> schluss
+:kurz
+> Ich lebe. Kōji auch. Der Faden ist nass geworden, aber er hält.
+-> schluss
+:schluss
+= 1 dunkel
+[schwarz]
+> Zu Hause ist von versenkten feindlichen Trägern die Rede.
+> Es war kein einziger. Die Trägerflugzeuge sind verloren. Die Träger, die noch schwimmen, haben fast keine Piloten mehr.
+@ende m7
+`,
 };
-

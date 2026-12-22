@@ -60,7 +60,7 @@ S.zlok=spr(20,68,x=>{x.fillStyle='rgba(0,0,0,.35)';x.fillRect(3,3,17,64);x.fillS
 S.zwag=spr(20,72,x=>{x.fillStyle='rgba(0,0,0,.35)';x.fillRect(3,3,17,68);x.fillStyle='#4b4640';x.fillRect(2,0,14,69);x.fillStyle='#5d574e';x.fillRect(4,0,6,69);x.fillStyle='#322f2b';for(let y=7;y<66;y+=13)x.fillRect(7,y,4,5);x.fillStyle='rgba(0,0,0,.4)';x.fillRect(2,0,14,1.5);x.fillRect(2,67.5,14,1.5)});S.zwag.k=2; // Personenwagen, graues Dach mit Lüftern
 /* ---- Drehbuch ---- */
 Object.assign(MEV,{
- deko(o){for(let i=0;i<(o.n||1);i++)DEKO.push({k:o.k,x:o.x+(o.dx||0)*i,y:o.y+(o.dy||0)*i,vx:o.vx||0,vy:o.vy||0,gs:o.gs||.6,t:R()*6})},
+ deko(o){for(let i=0;i<(o.n||1);i++)DEKO.push({k:o.k,x:o.x+(o.dx||0)*i,y:o.y+(o.dy||0)*i,vx:o.vx||0,vy:o.vy||0,gs:o.gs||.6,kond:o.kond,t:R()*6})},
  zug(o){const p=TER.L.zug;let q=0;for(let i=0;i<p.length-1;i++){const d=H+TER.D-(H+XB+60),l=Math.hypot(p[i+1][0]-p[i][0],p[i+1][1]-p[i][1]);if(p[i+1][1]>d){q+=l*cl2((d-p[i][1])/(p[i+1][1]-p[i][1]),0,1);break}q+=l}DEKO.push({k:'zug',pts:p,q,v:o.v||95,n:o.n||6,sm:0,rauch:[]})}, // kommt von unten ins Bild und überholt
  sack(o){spawn('sack',0,{o});const e=en[en.length-1];e.x=o.s>0?-210:W+210;e.y=o.y},
  kamera(){UEB.film=1;P.cf=0;pb=[];P.hp=P.hpm;for(const e of en)if(e.d.ai==='sack')e.dead=1;for(const a of al)if(a.schul){a.st='leave';a.vx=(a.x<W/2?-1:1)*rr(40,90);a.vy=-rr(110,150)}uebMsg('FILMKAMERA EIN','Waffen gesichert')},

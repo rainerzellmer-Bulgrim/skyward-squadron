@@ -5,6 +5,7 @@ const sh=(x,y,vx,vy,d,k,c)=>pb.push({x,y,vx,vy,d,k,c});
    rate = Sekunden zwischen zwei Salven (alle Rohre zugleich), spr = Streuung, k = Leuchtspurbild */
 const GUNS={
  t97:{n:'7,7 mm',d:1,v:1000,rate:.067,spr:.018,k:0}, // Typ 97, rund 900 Schuss pro Minute je Rohr
+ t99b:{n:'20 mm',d:6,v:950,rate:.122,spr:.02,k:1},  // Typ 99-2 mit langem Rohr: schnellere Granate, etwas langsamere Folge, Trommel mit 100 Schuss
  t99:{n:'20 mm',d:6,v:760,rate:.116,spr:.026,k:1},   // Typ 99-1, rund 520 Schuss pro Minute, langsame Granate aus der 60-Schuss-Trommel
 };
 /* Spielermaschinen. hp = Zelle (ohne Panzerung und selbstdichtende Tanks), sp = Steuergeschwindigkeit (px/s).
@@ -13,6 +14,9 @@ const PL=[
  {id:'a6m2',n:'A6M2 Typ 0 Modell 21',s:'a6m2',hp:60,sp:300,
   mg:{g:'t97',ammo:1360,x:[-3,3],y:-30,conv:9e9},  // 2 × 7,7 mm Typ 97 in der Motorhaube, je 680 Schuss
   can:{g:'t99',ammo:120,x:[-17,17],y:-10,conv:300}}, // 2 × 20 mm Typ 99-1 in den Flügeln, je 60 Schuss
+ {id:'a6m5',n:'A6M5 Typ 0 Modell 52',s:'a6m5',hp:60,sp:315, // ab Herbst 1943: kürzere Flügel, schneller im Sturz, noch immer ohne Panzerung und selbstdichtende Tanks
+  mg:{g:'t97',ammo:1360,x:[-3,3],y:-30,conv:9e9},
+  can:{g:'t99b',ammo:200,x:[-16,16],y:-14,conv:340}}, // 2 × 20 mm Typ 99-2, je 100 Schuss
 ];
 /* Schwierigkeit: hp = Gegnerzelle, fr = Feuerpause, bv = Geschosstempo, dm = Schaden am Spieler, ad = Schaden an den Verbündeten,
    acc = Faktor auf die Treffsicherheit (Vorhalt), tel = Ankündigung vor einem Angriff in Sekunden, ret = zusätzliche Anflüge je Jäger */
@@ -35,6 +39,10 @@ const EN={
   nose:{rng:220,dps:6,v:330},bomb:{rng:110,dm:60,acc:.65},tur:{rate:3,n:1,v:300,rng:180,acc:.3,arc:.4,sp:.18,min:70}}, // kommt hoch, kippt über dem Ziel ab; Heckschütze mit zwei 7,62 mm
  f6f:{n:'F6F-3 Hellcat',s:'f6f',r:25,hp:28,sc:1,ai:'ftr',rot:0,vy:250,tr:.95,bd:8,ram:10,rate:1.3,burst:{n:3,v:310},rng:380,tgt:.35,
   tac:'weave',rotte:2,app:['high','front','side','rear'],ret:1,acc:.68,nerve:1,ev:['dive','roll','break']}, // schneller und robuster als die Zero; Navy-Rotten fliegen den Thach Weave
+ f6h:{n:'F6F-3 Hellcat',s:'f6f',r:25,hp:52,flieht:.45,sc:1,ai:'ftr',rot:0,vy:275,tr:.95,bd:9,ram:10,rate:.8,burst:{n:4,v:330},rng:420,tgt:.85,
+  tac:'bz',rotte:2,app:['high','high','side'],ret:2,acc:.85,nerve:1.3,ev:['dive','roll','break']}, // vom Radar geführt: wartet hoch über den Wolken, stürzt durch den Verband und zieht wieder hoch
+ f6n:{n:'F6F-3 Hellcat',s:'f6n',r:25,hp:400,sc:1,ai:'ftr',rot:0,vy:265,tr:1.5,bd:7,ram:0,slip:140,rate:.95,burst:{n:3,v:330},rng:380,tgt:0,
+  tac:'weave',rotte:1,app:['high','side','front'],ret:99,acc:.72,nerve:.6,ev:['roll','break','dive']}, // Nummer 17: der beste Flieger, dem Ren begegnet (Mission 7)
  f4f:{n:'F4F-4 Wildcat',s:'f4f',r:24,hp:22,sc:1,ai:'ftr',rot:0,vy:200,tr:1.25,bd:8,ram:10,rate:1.5,burst:{n:3,v:290},rng:340,tgt:.4,
   tac:'weave',rotte:2,app:['front','side','rear'],ret:1,acc:.6,nerve:.8,ev:['break','roll','dive']},  // sechs 12,7 mm, wendig, aber langsamer als die Zero im Steigen
  f4u:{n:'F4U-1 Corsair',s:'f4u',r:25,hp:26,sc:1,ai:'ftr',rot:0,vy:265,tr:.85,bd:8,ram:10,rate:1.3,burst:{n:3,v:310},rng:400,tgt:.4,
@@ -76,6 +84,10 @@ const AL={
   /* als Jäger der eigenen Ketten (jagd, 08-jagd.js): jagt selbstständig, greift auch die Bomber an, kann fallen; hp = Zelle, dm = Anteil am vollen Schaden, ret = Zelle, ab der mancher heimfliegt */
   jg:{v:265,vmax:335,tr:2.3,rng:260,can20:150,acc:.5,mg:1360,can:120,hp:7,dm:.3,ret:.5},
   wmNeu:{tr:2.2,leash:340,rng:280,can20:180,acc:.55}}, // der junge Ersatzmann (4b, 5b): weniger Vorhalt, schießt erst näher, dreht weiter
+ zero52:{n:'A6M5',s:'zero52',hp:40,r:22,wm:{v:275,vmax:350,tr:2.5,leash:430,rng:330,can20:220,acc:.8,mg:1360,can:200},jg:{v:270,vmax:345,tr:2.2,rng:260,can20:160,acc:.4,mg:1360,can:200,hp:6,dm:.3,ret:.4}},
+ tenzan:{n:'B6N2 Tenzan',s:'tenzan',hp:15,r:32,bom:1,gun:{rate:1.1,rng:190,v:560}},   // Torpedobomber, drei Mann, Heckschütze mit 7,7 mm
+ tenzanb:{n:'B6N2 Tenzan',s:'tenzanb',hp:20,r:32,bom:1,gun:{rate:1,rng:200,v:560}},    // Arais Maschine mit dem weißen Rumpfband
+ suisei:{n:'D4Y1 Suisei',s:'suisei',hp:12,r:25,bom:1,gun:{rate:1.2,rng:180,v:560}},    // Sturzkampfbomber, schnell, aber ohne Schutz für Tanks und Besatzung
  schul:{n:'A6M2-K',s:'a6m2k',hp:40,r:22}, // Flugschüler in Formation (Mission 6)
  betty:{n:'G4M1',s:'betty',hp:80,r:52,gun:{rate:.9,rng:230,v:560}},      // Heckstand mit 20 mm, Rumpfstände mit 7,7 mm
  ...AL_OWN,
@@ -221,6 +233,31 @@ function M4(ohne){const K=ohne?'ren':'koji',v=(a,b)=>ohne?b:a;
   say(109,K,v('Sie drehen ab. Der Hafen brennt, aber er schwimmt noch.','Sie drehen ab. Der Hafen brennt, aber er schwimmt noch.')),evt(117,'end')],
  objs:[{id:'n1',t:'Der Tanker bleibt über Wasser',kind:'protect',hidden:1}],
  note:'Am 2. November 1943 griffen rund 75 B-25 und 80 P-38 der 5. US-Luftflotte die Schiffe im Simpson-Hafen und die Flakstellungen um Rabaul an. Im Hafen lagen auch die Schweren Kreuzer Myōkō und Haguro. Die Amerikaner verloren neun B-25 und neun P-38; bei ihnen ging der Tag als „Bloody Tuesday“ in die Geschichte ein. Rabaul blieb bis Kriegsende in japanischer Hand, wurde aber umgangen und von der Versorgung abgeschnitten.'}}
+/* Mission 7: offenes Meer weit unten, darüber die Wolkendecke (clouds am Level) mit Lücken */
+const TER_M7={type:'reef',seed:71,open:1e9,par:.28,islands:[],structs:[],defs:[]};
+/* Kräfteverhältnis nach der Geschichte: die zweite Welle der Ersten Trägerdivision (Taihō, Shōkaku, Zuikaku), rund 128 Maschinen: 53 Sturzkampfbomber, 27 Torpedobomber, der Rest (rechnerisch 48) Zeros.
+   Das Radar der Task Force 58 meldete 107 bis 109 davon, die ersten Hellcats der Essex (je nach Quelle rund ein Dutzend) trafen sie 60 Meilen vor den Trägern, dann kamen immer neue Gruppen.
+   Etwa 70 fielen vor den Schiffen, rund 20 brachen durch, 97 kehrten nicht zurück. Auf amerikanischer Seite waren die Verluste gering.
+   Im Spiel: 8 Suisei und 4 Tenzan (2:1), 11 Zeros mit Ren und Kōji (knapp so viele wie Bomber), dagegen rund fünfzig Hellcats in immer neuen Gruppen, die von oben kommen und zuerst auf die Bomber gehen.
+   Keine Flak: der Kampf lag weit vor der Flotte. Von zwölf Bombern sollen drei durchkommen (auf Schwer reichen zwei, dort treffen die Hellcats härter). Danach das Duell mit der Nummer 17 */
+const M7={id:'m7',after:'m7_nach',before:'m7_vor',name:'Über den Wolken',date:'19. Juni 1944',place:'Philippinensee',act:1,layer:'Über den Wolken',pl:'a6m5',terrain:TER_M7,v:95,kond:1,
+ clouds:{seed:7,cover:.7,top:[172,178,184],low:[92,104,120]},haze:'rgba(70,88,106,.4)',art:['f6f'],jgk:'zero52',jg:{hp:5,acc:.35,ret:.3},
+ obj:'Bring die Tenzan und Suisei über die Wolken bis an die Flotte.',goal:{t:'escort',ally:['tenzan','tenzanb','suisei'],need:[3,3,2]},
+ allies:[{k:'suisei',x:100,y:430},{k:'suisei',x:193,y:410},{k:'suisei',x:287,y:410},{k:'suisei',x:380,y:430},{k:'tenzan',x:66,y:540},{k:'tenzan',x:182,y:520},{k:'tenzanb',x:298,y:520,pid:'n1'},{k:'tenzan',x:414,y:540},
+  {k:'zero52',x:46,y:340,jagd:1},{k:'zero52',x:150,y:310,jagd:1},{k:'zero52',x:330,y:310,jagd:1},{k:'zero52',x:434,y:340,jagd:1},{k:'zero52',wing:1,inv:1,who:'koji'}],
+ script:[say(3,'koji','So viele von uns auf einmal habe ich seit Rabaul nicht gesehen.'),say(9,'arai','Arai an Führer. Ich halte meinen Platz, Herr Oberleutnant. Ich lasse ihn nicht los!'),evt(9,'obj',{id:'n1'}),
+  evt(14,'deko',{k:'f6f',n:4,x:-40,y:40,dx:-52,dy:-24,vx:150,vy:26,gs:.66,kond:1}),say(15,'koji','Kondensstreifen. Über uns, mindestens ein Dutzend. Die haben auf uns gewartet, Ren.'),
+  ...grp(20,'f6h',4,90,100,.35),say(24,'funk','Hellcats von oben! Bomber dicht zusammenbleiben!'),...grp(27,'f6h',4,80,105,.35),...grp(33,'f6h',2,120,240,.5),
+  evt(37,'jagd',{n:3}),say(37,'funk','Die hintere Kette schließt auf!'),...grp(40,'f6h',4,80,105,.3),say(45,'arai','Die Suisei neben mir … die war eben noch da.'),...grp(48,'f6h',4,90,100,.35),
+  evt(55,'staffel',{k:'suisei',n:4,pos:[[100,430],[193,410],[287,410],[380,430],[66,540],[182,520],[414,540],[128,625],[240,605],[352,625],[240,470]]}),say(55,'funk','Zweite Staffel schließt auf. Füllt die Lücken!'),
+  ...grp(58,'f6h',4,90,100,.35),...grp(64,'f6h',4,80,105,.35),say(68,'koji','Für jeden, den du verjagst, kommen zwei. Wo nehmen die das her?'),evt(71,'jagd',{n:2}),...grp(73,'f6h',4,70,110,.3),
+  ...grp(80,'f6h',4,90,100,.35),...grp(87,'f6h',4,70,110,.35),say(92,'koji','Zähl sie nicht. Zähl unsere.'),...grp(95,'f6h',4,90,100,.35),...grp(98,'f6h',2,150,180,.4,{dmin:1}),...grp(100,'f6f',2,110,260,.4,{from:'s'}),
+  say(105,'funk','Kielwasser durch die Wolken! Große Schiffe, voraus unten!'),...grp(106,'f6h',2,90,300,.4),
+  evt(114,'stoss'),say(114,'funk','Angriff! Alle Maschinen durch die Wolken!'),evt(116,'wmheim'),say(118,'koji','Ich gehe mit ihnen runter. Halt uns die da oben vom Hals. Und komm nach, hörst du?'),evt(118,'jagdheim'),evt(123,'zwei')],
+ zwei:{ty:'f6n',nr:'Nr. 17',mun:[16,19,22],zeit:75,wert:'m7_17',sag:'Eine einzelne. Weiße Siebzehn am Rumpf. Der fliegt nicht wie die anderen.',
+  ende:{ren:'Er schießt nicht mehr. Ich habe ihn vor der Nase, und ich habe noch Patronen. … Nein.',er:'Ich habe nichts mehr. Er sitzt hinter mir, er müsste nur abdrücken. Er kommt längsseits.',leer:'Leer. Und er auch. Er kommt längsseits.'},gruss:'Er hebt die Hand. Einfach so. Als hätten wir uns auf der Straße getroffen.'},
+ objs:[{id:'n1',t:'Arais Tenzan kommt durch',kind:'protect',hidden:1}],
+ note:'Am 19. Juni 1944 schickte die Erste Trägerdivision rund 128 Flugzeuge gegen die amerikanische Flotte. Das Radar sah sie früh kommen, Hellcats fingen sie 60 Meilen vor den Trägern ab. 97 kehrten nicht zurück. Am selben Tag versenkten zwei U-Boote die Träger Taihō und Shōkaku. Insgesamt verlor Japan an diesem Tag rund 300 Flugzeuge, die Amerikaner nicht einmal dreißig.'};
 /* ===== KAMPAGNE: 19 Missionen in vier Akten (siehe Story-Dokument). script fehlt = in Vorbereitung ===== */
 const ACTS=['Akt I · Weißer Reiher · 1943','Akt II · Akane · 1944','Akt III · Feuersturm · 1944/45','Akt IV · Kikusui · 1945'];
 const LEVELS=[
@@ -268,8 +305,8 @@ const LEVELS=[
   say(112,'koji','Sie lassen ab. Halt durch, Ren. Noch eine Stunde bis Buin.'),evt(118,'end')],
  objs:[{id:'n1',t:'Vier Corsairs vor dem Motortreffer',kind:'kills',ty:'f4u',n:4}],
  note:'Am 12. Juni 1943 fingen rund neunzig alliierte Jäger einen japanischen Jagdvorstoß nordwestlich und östlich der Russell-Inseln ab. 25 japanische Maschinen gingen verloren, die Alliierten verloren fünf amerikanische und eine neuseeländische. Schon am 7. Juni hatte ein ähnlicher Vorstoß über den Inseln schwere Verluste gebracht.'},
-M4(0),M4(1),M5(0),M5(1),M6(0),M6(1),
-...[['Über den Wolken','19. Juni 1944','Philippinensee',1,'Über den Wolken'],['Göttlicher Wind','25. Oktober 1944','Golf von Leyte',1,'Meer'],['Die Liste','Dezember 1944','vor Luzon',1,'Meer'],
+M4(0),M4(1),M5(0),M5(1),M6(0),M6(1),M7,
+...[['Göttlicher Wind','25. Oktober 1944','Golf von Leyte',1,'Meer'],['Die Liste','Dezember 1944','vor Luzon',1,'Meer'],
  ['Silberne Riesen','Dezember 1944','über dem Fuji',2,'Über den Wolken'],['Der Kinderzug','16. Februar 1945','Kantō-Ebene',2,'Land: Bahnlinie'],['Die Nacht, in der der Himmel brannte','9./10. März 1945','Tokio',2,'Nacht über der Stadt'],['Klinge','19. März 1945','Kure',2,'Küste'],
  ['Das letzte Schiff','7. April 1945','Ostchinesisches Meer',3,'Meer'],['Kirschblütenzweige','April 1945','vor Okinawa',3,'Meer'],['Kentas Flug','Mai 1945','vor Okinawa',3,'Meer'],['Mustangs','Juli 1945','Kantō-Ebene',3,'Land: Bahnknoten'],
- ['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+7),name,date,place,act,layer,terrain:TER_M1}))];
+ ['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+8),name,date,place,act,layer,terrain:TER_M1}))];

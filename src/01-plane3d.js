@@ -259,6 +259,10 @@ function livery(mdl, part, pa, pb, x, y, z) {
       const G = Pn.glare; if (G && y > G.y0 && y < G.y1) { const half = mix(G.w0, G.w1, (y - G.y0) / (G.y1 - G.y0)); if (Math.abs(a - PI / 2) < half) { paint(C(G.c), 12, 0.18); mulC(0.95 + 0.1 * vnoise(x * 6, y * 6, 1)); } }
       const Nn = Pn.nose; if (Nn) { if (y > Nn.y) paint(C(Nn.c), 55, 0.5); else if (Nn.pin && y > Nn.y - 0.06) paint(C(Nn.pin), 40, 0.4); }
       const K = Pn.check; if (K && y > K.y0 && y < K.y1) { const i = Math.floor((y - K.y0) / ((K.y1 - K.y0) / K.rows)), j = Math.floor(pb * K.n); paint(C((i + j) % 2 ? K.c2 : K.c1), 70, 0.3); }
+      if (Pn.num && Math.abs(ca) > 0.35) { // weiße 17 auf beiden Rumpfseiten, in Leserichtung
+        const q = (y + 2.15) * Math.sign(x), h = z - 0.02;
+        if (Math.min(segDist(q, h, -0.3, -0.36, -0.3, 0.36), segDist(q, h, -0.3, 0.36, -0.44, 0.22), segDist(q, h, 0, 0.34, 0.46, 0.34), segDist(q, h, 0.46, 0.34, 0.16, -0.36)) < 0.065) paint(C('#d4d6d6'), 24, 0.1);
+      }
       for (const S of Pn.stripes || []) if (y > S.y0 && y < S.y1) { const k = Math.floor((y - S.y0) / ((S.y1 - S.y0) / S.n)); paint(C(S.cols[k % S.cols.length]), 60, 0.35); }
       const Q = Pn.cheat; if (Q && y > Q.y0 && y < Q.y1 && Math.abs(sa) < Q.w) paint(C(Q.c), 75, 0.3);
       const Zg = Pn.zig; if (Zg && y > Zg.y0 && y < Zg.y1 && sa > 0.2) { const f = ((y - Zg.y0) / Zg.per) % 1, xc = (Math.abs(f * 2 - 1) * 2 - 1) * Zg.amp; if (Math.abs(x - xc) < Zg.w) paint(C(Zg.c), 75, 0.35); }
@@ -647,6 +651,33 @@ SPECS.k5y = { // Yokosuka K5Y1 Typ 93 „Akatombo“ (rote Libelle): Doppeldecke
   paint: { fs: [-3.6, -2.4, -1.0, 0.8, 2.05], body: { c: ORANGE, gloss: 26, spec: 0.12 }, nose: { y: 2.12, c: '#22201d', pin: '#22201d' }, spin: { c: '#5a3a22', tip: '#5a3a22' },
     wing: { gl: 24, sp: 0.08, c: ORANGE, under: ORANGE, emblem: { ...HINO, u: 0.66, r: 0.6 } } },
 };
+/* Mission 7 (Juni 1944): Hinomaru mit weißem Rand auf dunkelgrüner Oberseite */
+const HINO44 = { ...HINO, ring: '#b9b5a9' };
+SPECS.a6m5 = { ...SPECS.a6m2, // A6M5 Typ 0 Modell 52: Flügel auf 11,0 m gekürzt mit runden Enden, einzelne Auspuffstutzen am Haubenrand, längere 20-mm-Rohre
+  wing: { ...SPECS.a6m2.wing, span: 5.5, ct: 1.42, le1: 0.86, u0: 0.86 }, exh: { y0: 2.35, dy: 0.16, n: 4, z: -0.05 }, guns: { u: [0.49], len: 0.62 },
+  spinner: { y0: 3.95, y1: 4.7, r: 0.4 }, prop: { R: 1.52, n: 3 },
+  paint: { ...SPECS.a6m2.paint, body: { c: '#27301f', gloss: 26, spec: 0.14 }, wing: { gl: 26, sp: 0.09, c: '#27301f', under: '#7a7a66', emblem: HINO44, idLE: IJN_LE } } };
+SPECS.a6m5w = { ...SPECS.a6m5, paint: { ...SPECS.a6m5.paint, stripes: [] } };
+SPECS.b6n2 = { fit: 1, // Nakajima B6N2 Tenzan: Spannweite 14,9 m, Länge 10,9 m, Kasei-Sternmotor mit Vierblattschraube, lange Kanzel für drei Mann, Torpedo rechts unter dem Rumpf, vorgeneigtes Seitenleitwerk
+  fuse: { y0: -5.35, y1: 4.75, n: 2.1, W: [[0, .14], [.1, .24], [.3, .42], [.5, .58], [.65, .66], [.8, .72], [.92, .74], [1, .68]], H: [[0, .2], [.1, .3], [.3, .48], [.5, .62], [.65, .7], [.8, .74], [.92, .74], [1, .68]], Z: [[0, .26], [.4, .06], [.6, 0], [1, 0]] },
+  wing: { span: 7.45, cr: 3.35, ct: 1.3, le0: 1.75, le1: 0.75, u0: 0.88, t0: 0.15, t1: 0.09, z0: -0.4, dih: 6, camber: 0.02 },
+  stab: { span: 2.85, cr: 1.5, ct: 0.85, le0: -3.75, le1: -4.1, u0: 0.75, t0: 0.1, z0: 0.18 },
+  fin: { cr: 1.75, ct: 1.15, le0: -3.55, le1: -3.95, u0: 0.75, t0: 0.1, z0: 0.2, z1: 1.95 },
+  canopy: CAN([[0, .26], [.05, .37], [.18, .43], [.5, .44], [.82, .41], [.94, .31], [1, .06]], [[0, .05], [.05, .33], [.18, .43], [.5, .45], [.82, .41], [.94, .27], [1, .04]], 2.55, -2.1),
+  spinner: { y0: 4.7, y1: 5.55, r: 0.46 }, prop: { R: 1.7, n: 4 }, exh: { y0: 3.5, dy: 0.2, n: 3, z: -0.1 },
+  pilot: { y: 1.75 }, crew2: { y: -1.25 }, rearGun: { y0: -1.7, y1: -2.95, z: 0.32 }, strake: { x: 0.28, y: 0.7, z: -0.98, r: [0.23, 2.7, 0.23] }, tail: [0, -5.25, 1.85],
+  paint: { fs: [-4.4, -3.2, -2.2, 2.4, 3.2, 3.9], body: { c: '#2b3322', gloss: 26, spec: 0.14 }, spin: { c: '#5a4c3c' }, wing: { gl: 26, sp: 0.09, c: '#2b3322', under: '#7a7a66', emblem: { ...HINO44, u: 0.6, r: 0.74 }, idLE: IJN_LE } } };
+SPECS.b6n2b = { ...SPECS.b6n2, paint: { ...SPECS.b6n2.paint, stripes: [{ y0: -3.45, y1: -2.95, n: 1, cols: ['#b4ae9e'] }] } }; // die Maschine von Arai: weißes Rumpfband
+SPECS.d4y1 = { fit: 1, // Yokosuka D4Y1 Suisei: Spannweite 11,5 m, Länge 10,2 m, flüssigkeitsgekühlter Reihenmotor Atsuta in schlanker Nase, zwei Mann, Bombe im Schacht
+  fuse: { y0: -5.15, y1: 4.45, n: 2.2, W: [[0, .07], [.1, .17], [.3, .34], [.5, .46], [.65, .5], [.8, .47], [.92, .4], [1, .32]], H: [[0, .12], [.1, .22], [.3, .4], [.5, .55], [.65, .62], [.8, .6], [.92, .5], [1, .38]], Z: [[0, .28], [.4, .06], [.6, 0], [1, 0]] },
+  wing: { span: 5.75, cr: 2.75, ct: 1.15, le0: 1.4, le1: 0.65, u0: 0.86, t0: 0.15, t1: 0.09, z0: -0.35, dih: 6, camber: 0.02 },
+  stab: { span: 2.2, cr: 1.2, ct: 0.7, le0: -3.75, le1: -4.05, u0: 0.75, t0: 0.1, z0: 0.15 },
+  fin: { cr: 1.65, ct: 0.7, le0: -3.45, le1: -4.5, u0: 0.6, t0: 0.1, z0: 0.2, z1: 1.6 },
+  canopy: CAN([[0, .22], [.06, .32], [.2, .38], [.5, .39], [.8, .36], [.93, .27], [1, .05]], [[0, .05], [.06, .3], [.2, .4], [.5, .42], [.8, .37], [.93, .24], [1, .03]], 1.7, -1.8),
+  spinner: { y0: 4.4, y1: 5.1, r: 0.33 }, prop: { R: 1.6, n: 3 }, exh: { y0: 2.7, dy: 0.18, n: 6, z: 0.12 },
+  pilot: { y: 0.95 }, crew2: { y: -1.1 }, rearGun: { y0: -1.45, y1: -2.45, z: 0.3 }, tail: [0, -5.05, 1.5],
+  paint: { fs: [-4.2, -3.0, -2.0, 1.9, 2.7, 3.6], body: { c: '#27301f', gloss: 26, spec: 0.14 }, spin: { c: '#5a4c3c' }, wing: { gl: 26, sp: 0.09, c: '#27301f', under: '#7a7a66', emblem: { ...HINO44, u: 0.58, r: 0.6 }, idLE: IJN_LE } } };
+SPECS.f6f17 = { ...SPECS['f6f@2'], paint: { ...SPECS['f6f@2'].paint, num: 1 } }; // die Hellcat mit der Nummer 17
 SPECS.a6m2w = { ...SPECS.a6m2, paint: { ...SPECS.a6m2.paint, stripes: [] } };
 
 /* ---------- Gegnerflugzeuge der Obsidian-Armada ---------- */
@@ -1216,16 +1247,25 @@ function terrain(L, d1, w, hgt, k) {
 // C = { seed, cover }: Dichte 0..1 an (x, d); Streifen mit Lichtseite oben links, kühlen Schatten in den Tälern, weichen Rändern
 const billow = (x, d, s) => 1 - Math.abs(2 * vnoise(x * 0.8 + d * 0.6, d * 0.8 - x * 0.6, s) - 1); // gedreht, damit kein Raster sichtbar wird
 const cloudB = (C, x, d) => 0.62 * vnoise(x * 0.003 + C.seed, d * 0.003, 41) + 0.38 * vnoise(x * 0.0075, d * 0.0075, 42); // große, runde Formen
+// Blumenkohl: runde Kuppen in einem verschobenen Raster, weich ineinander verschmolzen
+function kuppen(x, d, z, s) {
+  const u = x / z, v = d / z, i0 = Math.floor(u), j0 = Math.floor(v); let m = 0;
+  for (let j = j0 - 1; j <= j0 + 1; j++) for (let i = i0 - 1; i <= i0 + 1; i++) {
+    const h = hash3(i, j, s), dx = u - i - 0.15 - 0.7 * h, dy = v - j - 0.15 - 0.7 * hash3(i, j, s + 1), r = 0.55 + 0.45 * hash3(i, j, s + 2), q = 1 - (dx * dx + dy * dy) / (r * r);
+    if (q > 0) { const w = q * q * (0.5 + 0.5 * h); m += w * w * w; }
+  }
+  return Math.cbrt(m);
+}
 function cloudN(C, x, d) { return cloudB(C, x, d) + 0.1 * (billow(x * 0.02, d * 0.02, 43) - 0.5) + 0.04 * (vnoise(x * 0.06, d * 0.06, 45) - 0.5); }
 function cloudD(C, x, d) { const t = 1 - (C.cover ?? 0.55); return sstep(t - 0.025, t + 0.09, cloudN(C, x, d)); }
 function clouds(C, d1, w, hgt, k) {
   const W = Math.round(w * k), Hh = Math.round(hgt * k), out = new Uint8ClampedArray(W * Hh * 4), G = new Float32Array((W + 2) * (Hh + 2)), B = new Float32Array((W + 2) * (Hh + 2)), t = 1 - (C.cover ?? 0.55);
-  for (let j = 0; j < Hh + 2; j++) for (let i = 0; i < W + 2; i++) { const x = (i - 1) / k, d = d1 - (j - 1) / k, q = j * (W + 2) + i; B[q] = cloudB(C, x, d) + 0.025 * (billow(x * 0.02, d * 0.02, 43) - 0.5); G[q] = cloudN(C, x, d); }
+  for (let j = 0; j < Hh + 2; j++) for (let i = 0; i < W + 2; i++) { const x = (i - 1) / k, d = d1 - (j - 1) / k, q = j * (W + 2) + i; const wx = x + 12 * (vnoise(x * 0.02, d * 0.02, 46) - 0.5), wd = d + 12 * (vnoise(x * 0.02, d * 0.02, 47) - 0.5); B[q] = cloudB(C, x, d) + 0.085 * kuppen(wx, wd, 150, 61) + 0.026 * kuppen(wx, wd, 58, 64) + 0.006 * vnoise(x * 0.09 + d * 0.05, d * 0.09 - x * 0.05, 48); G[q] = cloudN(C, x, d); }
   const top = C.top || [224, 224, 222], low = C.low || [70, 80, 96];
   for (let j = 0; j < Hh; j++) for (let i = 0; i < W; i++) {
     const gi = (j + 1) * (W + 2) + (i + 1), n = G[gi], dn = sstep(t - 0.025, t + 0.09, n), o = (j * W + i) * 4; if (dn <= 0) continue;
     const gx = (B[gi + 1] - B[gi - 1]) * k * 150, gy = (B[gi - (W + 2)] - B[gi + (W + 2)]) * k * 150, nl = Math.hypot(gx, gy, 1);
-    const li = clamp(0.3 + 0.7 * ((gx * 0.52 - gy * 0.42) / nl) + 0.5 * sstep(t, t + 0.22, B[gi]) - 0.3 * (1 - sstep(t - 0.01, t + 0.06, n)), 0, 1.1) * (0.95 + 0.08 * vnoise(i / k * 0.08, (d1 - j / k) * 0.08, 44));
+    const li = clamp(0.3 + 0.7 * ((gx * 0.52 - gy * 0.42) / nl) + 0.42 * sstep(t + 0.03, t + 0.32, B[gi]) - 0.3 * (1 - sstep(t - 0.01, t + 0.06, n)), 0, 1.1) * (0.95 + 0.08 * vnoise(i / k * 0.08, (d1 - j / k) * 0.08, 44));
     out[o] = mix(low[0], top[0], li); out[o + 1] = mix(low[1], top[1], li); out[o + 2] = mix(low[2], top[2], li); out[o + 3] = 255 * Math.pow(dn, 0.8);
   }
   return { data: out, w: W, h: Hh };

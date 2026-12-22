@@ -12,7 +12,7 @@ function campMove(x,y,id){if(!cdrag||cdrag.id!==id)return;if(Math.abs(y-cdrag.y0
 function campUp(x,y,id){const d=cdrag;cdrag=null;if(!d||d.id!==id||d.m)return;const q=y-LY0+cy,r=logRows().r.find(r=>r.e.m&&q>=r.y&&q<r.y+r.h);if(r)replayM(r.e.m)}
 /* Eine geflogene Mission aus dem Logbuch noch einmal fliegen: ändert nichts an der Geschichte (RPL) */
 let RPL=0;
-function replayM(id){const i=LEVELS.findIndex(L=>L.id===id);if(!playable(i))return;snd('klack');lvl=i;terPrefetch(i);prefM(i);if(typeof need3==='function')need3(LEVELS[i].pl,true);startLevel();RPL=1}
+function replayM(id){const i=LEVELS.findIndex(L=>L.id===id);if(!playable(i))return;snd('klack');lvl=i;terPrefetch(i);prefM(i);startLevel();RPL=1}
 /* Pause: weiter, neu starten oder hinaus (die Geschichte wartet an der Missionskarte) */
 function pauseTap(x,y){if(x<90||x>=390)return;if(y>=380&&y<436){snd('tok',{v:.5});pause()}else if(y>=452&&y<508){snd('klack');startLevel()}else if(y>=524&&y<580){snd('klack');eb=[];pb=[];en=[];if(RPL)openLog();else st='title'}}
 function campTap(x,y){
@@ -33,8 +33,8 @@ function titleTap(x,y){if(x<90||x>=390)return;if(y>=560&&y<616){snd('klack');res
 /* Gescheitert: neu versuchen oder die Niederlage annehmen (die Geschichte geht weiter) */
 function overTap(x,y){if(y>=500&&y<552){snd('klack');if(x<240)startLevel();else afterMission(RES&&RES.why==='Abgeschossen'?'down':'lose')}}
 /* Bilder einer Mission vorziehen: Flugzeuge, Schiffe und Verbündete aus dem Drehbuch */
-function prefM(i){if(typeof needArt!=='function')return;const L=LEVELS[i],ks=new Set();setEra(eraOf(L));for(const s of L.script||[])if(s.ty){ks.add(EN[s.ty].s);if(EN[s.ty].ts)ks.add(EN[s.ty].ts)}for(const a of L.allies||[])ks.add(AL[a.k].s);for(const d of(L.terrain.defs||[])){ks.add(EN[d[0]].s);ks.add(EN[d[0]].ts)}for(const d of(L.terrain.own||[])){ks.add(AL[d[0]].s);ks.add(AL[d[0]].ts)}for(const k of L.art||[])ks.add(k);ks.forEach(k=>k&&ARTS[k]&&needArt(k,true))}
+function prefM(i){if(typeof needArt!=='function')return;const L=LEVELS[i],ks=new Set();setEra(eraOf(L));if(typeof need3==='function')need3(L.pl,true);for(const s of L.script||[])if(s.ty){ks.add(EN[s.ty].s);if(EN[s.ty].ts)ks.add(EN[s.ty].ts)}if(L.zwei)ks.add(EN[L.zwei.ty].s);for(const a of L.allies||[])ks.add(AL[a.k].s);for(const d of(L.terrain.defs||[])){ks.add(EN[d[0]].s);ks.add(EN[d[0]].ts)}for(const d of(L.terrain.own||[])){ks.add(AL[d[0]].s);ks.add(AL[d[0]].ts)}for(const k of L.art||[])ks.add(k);ks.forEach(k=>k&&ARTS[k]&&needArt(k,true))}
 /* Mission aus dem Drehbuch starten; nach dem Ende geht es in der Szene after weiter */
 function startMissionId(id){const i=LEVELS.findIndex(L=>L.id===id);if(i<0||!playable(i)){mEnd(SAVE.sto.done||'akt1');return}lvl=i;RPL=0;store();startLevel()}
-function afterMission(r){if(RPL){RPL=0;openLog();return}const L=LEVELS[lvl],f=SAVE.sto.f,id=L.base||L.id;f[id]=r;f.ruf=(+f.ruf||0)+(r==='win'?1:-1);SAVE.sto.log.push({m:L.id,r});
+function afterMission(r){if(RPL){RPL=0;openLog();return}const L=LEVELS[lvl],f=SAVE.sto.f,id=L.base||L.id;f[id]=r;Object.assign(f,RES&&RES.f||{});f.ruf=(+f.ruf||0)+(r==='win'?1:-1);SAVE.sto.log.push({m:L.id,r});
  for(const o of(RES&&RES.obs)||[]){f[id+'_'+o.id]=o.st==='ok'?1:0;SAVE.sto.log.push({c:'Nebenziel '+(o.st==='ok'?'erfüllt':'verfehlt')+': '+o.t})} /* Nebenziele wirken in der Geschichte weiter */store();if(L.after)story(L.after);else openLog()}
