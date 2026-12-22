@@ -501,3 +501,15 @@ test('Mission 4 ist eine Schlacht: eigene Jäger greifen selbst an und treffen, 
     if (g.st === 'play') g.endMission(1); assert.ok(g.RES.jg > 0 && g.RES.fl >= 0 && g.RES.jl >= 0);
   }
 });
+
+test('Mission 5 folgt dem Kräfteverhältnis von Truk: viele Hellcats, wenig Flak, viele Frachter, am Ende keine eigenen Jäger', () => {
+  const g = boot(), own = id => g.LEVELS.find(l => l.id === id).terrain.own.map(o => o[0]), n = (id, f) => own(id).filter(f).length;
+  assert.ok(n('m5', k => /^aa/.test(k)) < n('m4', k => /^aa/.test(k)), 'weniger Flak als in Rabaul'); assert.ok(n('m5', k => k === 'maru') > n('m4', k => k === 'maru'), 'mehr Frachter'); assert.equal(n('m5', k => k === 'jca'), 0, 'keine Kreuzer');
+  for (const id of ['m5', 'm5b']) {
+    const L = g.LEVELS.find(l => l.id === id), hell = L.script.filter(s => s.t < 47 && /^f6f/.test(s.ty || '')).length, jg = L.allies.filter(a => a.jagd).length + L.script.filter(s => s.fn === 'jagd').reduce((a, s) => a + s.n, 0);
+    assert.ok(hell / jg > 1.4 && hell / jg < 2.8, `${id}: ${hell} Hellcats gegen ${jg} eigene Jäger`);
+    g.dif = 1; g.startMissionId(id); let frueh = 0, spaet = 0;
+    for (let k = 0; k < 60 * 110 && g.st === 'play'; k++) { g.P.inv = 9; g.bg(1 / 60); g.sim(1 / 60); const j = g.al.filter(a => a.jagd && a.st === 'fly').length; if (g.lt < 45) frueh = Math.max(frueh, j); if (g.lt > 98) spaet = Math.max(spaet, j); }
+    assert.ok(frueh >= 3 && spaet === 0, `${id}: erst ${frueh}, am Ende ${spaet}`);
+  }
+});

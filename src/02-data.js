@@ -54,8 +54,9 @@ const AL_OWN={
  jdd:{n:'Zerstörer',s:'jdd',ship:1,g:1,hp:110,r:40,wr:24,wl:84,dv:-6,tu:[[0,-48],[0,10],[0,56]],ts:'tur_aa',aa:{rate:.85,rng:380,r:28,dm:3,sc:40,acc:.55,mg:{rate:1.1,n:5,rng:280}}},
  jca:{n:'Schwerer Kreuzer',s:'jca',ship:1,g:1,hp:210,r:50,wr:22,wl:128,dv:-4,tu:[[0,-88],[0,-70],[0,-52],[0,70],[0,90]],ts:'tur_aa',aa:{rate:.7,n:2,rng:440,r:32,dm:6,sc:46,acc:.55,mg:{rate:.8,n:6,rng:300}}}, // Myōkō-Klasse: 12,7-cm-Flak und viele 25-mm-Rohre
  muni:{n:'Munitionsschiff',s:'maru',ship:1,g:1,hp:46,r:34,wr:20,wl:92,tu:[],boom:1,aa:{rate:2.6,rng:300,r:22,dm:2,sc:46,acc:.3,mg:{rate:1.9,n:4,rng:240}}}, // Frachter mit Munition: geht er unter, fliegt er in die Luft
- revet:{n:'Splitterschutzwall',s:'zero',draw:'revet',g:1,hp:40,r:30,tgt:1,lost:'Der Splitterschutzwall ist getroffen'}, // Erdwall am Flugfeld mit einer Zero, daneben Hirano
+ revet:{n:'Splitterschutzwall',s:'zero',draw:'revet',g:1,hp:52,r:30,tgt:1,lost:'Der Splitterschutzwall ist getroffen'}, // Erdwall am Flugfeld mit einer Zero, daneben Hirano
  aaj:{n:'Flakstellung',s:'flak',g:1,hp:20,r:19,inv:1,tu:[[0,0]],ts:'tur_aa',aa:{rate:1.35,rng:420,r:30,dm:6,sc:38,acc:.5,mg:{rate:1.3,n:5,rng:300}}}, // 25-mm-Zwillinge und 12,7-cm-Batterien rund um den Hafen
+ aat:{n:'Flakstellung',s:'flak',g:1,hp:20,r:19,inv:1,tu:[[0,0]],ts:'tur_aa',aa:{rate:2.6,rng:360,r:26,dm:3,sc:64,acc:.15,mg:{rate:2.4,n:4,rng:260}}}, // Truk: wenige Geschütze ohne Feuerleitradar, schießen langsam und ungenau
 };
 /* Verbündete im Verband: hp, r = Trefferradius, gun = Bordschütze (rng Reichweite, fwd = nur nach vorn), inv = kann nicht fallen (nur durch das Drehbuch) */
 const AL={
@@ -125,29 +126,36 @@ const TER_M5={type:'reef',seed:41,open:0,
   crater(196,300,9),crater(212,520,11),crater(186,700,8),crater(260,420,10),crater(150,610,9),crater(300,820,8),crater(206,150,7),
   burnt(270,240,.3),burnt(292,300,.2),burnt(268,360,.35),burnt(130,400,-.4),burnt(126,470,-.3),burnt(282,560,.25),burnt(128,760,-.2),
   {t:'pier',x:150,d:2000,w:60,h:8,a:0},{t:'pier',x:150,d:2140,w:50,h:8,a:0},...town(20,110,1950,2200,10,8)],
- own:[['revet',338,620,{pid:'n1'}],['aaj',112,300],['aaj',318,840],
-  ['maru',230,1500],['jdd',310,1900],['muni',215,2350,{tag:'muni'}],['tanker',300,2800],['maru',220,3300],['jdd',260,3800],['maru',300,4300],['maru',210,4850],
-  ['aaj',95,2100],['aaj',420,3150],['aaj',90,4500]],
+ own:[['revet',338,620,{pid:'n1'}],['aat',112,300],['aat',318,840],
+  // die Lagune liegt voller Frachter und Tanker, dazwischen nur zwei Zerstörer; die großen Kriegsschiffe sind abgezogen
+  ['maru',230,1300],['maru',340,1420],['jdd',255,1620],['maru',345,1780],['maru',240,1950],['tanker',345,2080],['muni',225,2380,{tag:'muni'}],['maru',330,2580],['maru',215,2700],['tanker',250,3000],
+  ['maru',160,3120],['jdd',250,3330],['maru',150,3420],['maru',330,3620],['maru',225,3800],['maru',320,4050],['maru',230,4250],
+  ['aat',95,2100],['aat',420,3150],['aat',90,4450]],
  plume:[[270,240,.45,1],[130,400,.4,1],[282,560,.45,1],[128,760,.35,1]],defs:[]};
-/* Mission 5 in zwei Fassungen wie Mission 4: mit Kōji (m5) und ohne ihn (m5b). Am Anfang Hellcats im Tiefflug über dem Flugfeld, dann Avenger und Helldiver über der Lagune */
+/* Mission 5 in zwei Fassungen wie Mission 4: mit Kōji (m5) und ohne ihn (m5b).
+   Kräfteverhältnis nach der Geschichte: 72 Hellcats im ersten Vorstoß, rund 45 japanische Jäger beim Alarm in der Luft und etwa 45 danach, später fast keiner mehr;
+   Angriffswellen zu 18 bis 30 Maschinen; etwa 40 Flakgeschütze ohne Feuerleitradar; rund 50 Handelsschiffe, kaum Kriegsschiffe.
+   Im Spiel: erst Luftkampf über dem Flugfeld (eigene Jäger etwa 1:2), dann tröpfelt der letzte Nachschub, ab der zweiten Welle ist Ren mit seinem Rottenflieger allein. Wenig Flak, viele Schiffe */
 function M5(ohne){const K=ohne?'ren':'koji',v=(a,b)=>ohne?b:a;
  return{id:ohne?'m5b':'m5',base:'m5',alt:ohne,after:'m5_nach',before:'m5_vor',name:'Hagel',date:'17. Februar 1944',place:'Truk',act:0,layer:'Meer: Atoll',pl:'a6m2',terrain:TER_M5,v:8,dawn:1,takeoff:{x:200},
- obj:'Starte zwischen den Trichtern. Halte die Lagune.',goal:{t:'ships',need:[4,6,6]},
- allies:[{k:'zero',x:90,y:470,inv:1},...[{k:'zero',wing:1,inv:1,who:ohne?'neu':'koji'}]],
+ obj:'Starte zwischen den Trichtern. Halte die Lagune.',goal:{t:'ships',need:[8,10,8]},jg:{hp:4,acc:.4,ret:.3},
+ allies:[{k:'zero',x:90,y:480,jagd:1},{k:'zero',x:140,y:530,jagd:1},{k:'zero',x:390,y:500,jagd:1},{k:'zero',wing:1,inv:1,who:ohne?'neu':'koji'}],
  script:[say(0,'funk','Fliegeralarm! Trägerflugzeuge über Eten, sie sind schon da!'),evt(0,'snd',{k:'siren',far:.3}),evt(0,'obj',{id:'n1'}),...grp(3,'f6fs',2,150,140,.6),
-  say(4,K,v('Hellcats im Tiefflug über der Piste! Sie schießen auf alles, was am Boden steht.','Hellcats im Tiefflug. Sie schießen auf alles am Boden.')),...grp(5,'f6f',2,100,280,.4),
+  say(4,K,v('Hellcats im Tiefflug über der Piste! Sie schießen auf alles, was am Boden steht.','Hellcats im Tiefflug. Sie schießen auf alles am Boden.')),...grp(6,'f6f',4,80,105,.35),
   ...grp(11,'f6fs',2,320,-130,.5),say(13,K,v('Ren, der Splitterschutzwall! Da unten ist Hirano!','Der Splitterschutzwall … Oyaji ist noch da unten.')),
-  ...grp(18,'f6f',2,120,240,.4,{from:'s'}),...grp(23,'f6fs',3,190,95,.4),say(27,'funk','Die Maschinen am Boden brennen in Reihen. Wer oben ist, bleibt oben!'),
-  ...grp(31,'f6f',2,90,300,.4),...grp(35,'f6fs',2,330,-120,.5,{dmin:1}),...grp(41,'f6f',2,140,200,.4,{dmin:2}),
-  say(47,'funk','Torpedoflugzeuge über dem Nordpass! Sie gehen auf die Schiffe in der Lagune!'),evt(48,'v',{v:55}),
-  ...grp(54,'f6f',2,120,240,.4),...grp(58,'tbf',3,170,95,.3),say(61,K,v('Avengers, tief über dem Wasser. Und darüber Helldiver!','Avengers tief über dem Wasser. Darüber Helldiver.')),
-  ...grp(64,'sb2c',2,150,180,.5),...grp(68,'f6f',2,100,280,.4,{from:'s'}),...grp(73,'tbf',3,150,95,.3),
-  say(77,'funk','Weg von dem Frachter! Der hat Munition geladen!'),evt(81,'blast',{tag:'muni'}),say(84,K,v('… Das war ein ganzes Schiff.','Das war ein ganzes Schiff.')),
-  ...grp(86,'sb2c',3,130,110,.4,{dmin:1}),...grp(90,'f6f',2,90,300,.4),say(95,'funk','Zweite Welle! Haltet die Lagune!'),...grp(96,'tbf',2,200,100,.3),
-  ...grp(101,'sb2c',2,160,160,.5),...grp(104,'f6f',2,140,200,.4,{dmin:1}),...grp(108,'tbf',3,160,95,.3,{dmin:2}),
-  say(119,K,v('Sie drehen ab. Unter uns brennt alles.','Sie drehen ab. Unter mir brennt alles.')),evt(125,'end')],
+  evt(16,'jagd',{n:3}),...grp(18,'f6f',2,120,240,.4,{from:'s'}),say(19,'funk','Von Moen kommen noch welche hoch. Einzeln, wie sie gerade aus den Reihen rollen.'),...grp(23,'f6fs',3,190,95,.4),
+  ...grp(26,'f6f',4,70,110,.35),say(29,'funk','Die Maschinen am Boden brennen in Reihen. Wer oben ist, bleibt oben!'),
+  evt(33,'jagd',{n:3}),...grp(35,'f6fs',2,330,-120,.5),...grp(38,'f6f',4,90,100,.35),...grp(43,'f6f',2,140,200,.4,{dmin:1}),
+  say(47,'funk','Torpedoflugzeuge über dem Nordpass! Sie gehen auf die Schiffe in der Lagune!'),evt(47,'v',{v:46}),
+  ...grp(53,'f6f',2,120,240,.4),...grp(55,'tbf',4,100,95,.25),say(57,K,v('Avengers, tief über dem Wasser. Und darüber Helldiver!','Avengers tief über dem Wasser. Darüber Helldiver.')),
+  ...grp(60,'sb2c',4,90,100,.3),evt(62,'jagd',{n:2}),...grp(64,'f6f',4,80,105,.35),...grp(69,'tbf',4,130,90,.25),
+  say(75,'funk','Weg von dem Frachter! Der hat Munition geladen!'),...grp(75,'sb2c',3,130,110,.3),evt(80,'blast',{tag:'muni'}),say(83,K,v('… Das war ein ganzes Schiff.','Das war ein ganzes Schiff.')),
+  ...grp(85,'f6f',2,90,300,.4,{from:'s'}),...grp(86,'tbf',4,90,100,.25),...grp(90,'sb2c',3,140,100,.3),evt(92,'jagdheim'),
+  say(93,K,v('Unsere sind weg, Ren. Leer geschossen oder unten. Es sind nur noch wir beide.','Von unserer Gruppe ist keiner mehr oben. Nur noch wir zwei.')),
+  say(99,'funk','Zweite Welle! Die Flak trifft nichts, sie schießt nach Gehör!'),...grp(100,'tbf',4,100,95,.25),...grp(103,'f6f',4,80,105,.35),...grp(105,'sb2c',4,90,100,.3),...grp(111,'tbf',3,160,95,.3,{dmin:1}),...grp(113,'sb2c',2,160,160,.4,{dmin:2}),
+  say(121,K,v('Sie drehen ab. Unter uns brennt alles.','Sie drehen ab. Unter mir brennt alles.')),evt(127,'end')],
  objs:[{id:'n1',t:'Hiranos Splitterschutzwall hält',kind:'protect'}],
- note:'Am 17. Februar 1944 griff die amerikanische Trägerflotte Truk an. Kurz vor Sonnenaufgang kam ein Jägervorstoß von 72 Hellcats, danach Welle um Welle von Bombern. In zwei Tagen wurden über 40 Schiffe in der Lagune versenkt und rund 250 Flugzeuge zerstört; von etwa 365 Maschinen auf Truk blieben rund 100. Die Amerikaner verloren 25 Flugzeuge. Als Flottenstützpunkt war Truk danach verloren.'}}
+ note:'Am 17. Februar 1944 fielen bei Sonnenaufgang 72 Hellcats über Truk her. Rund 90 japanische Jäger kamen nach und nach hoch, am Nachmittag flog fast keiner mehr. Etwa 40 Flakgeschütze ohne Feuerleitradar schützten das Atoll, die großen Kriegsschiffe waren abgezogen. In zwei Tagen sanken über 40 Schiffe, rund 250 Flugzeuge wurden zerstört. Die Amerikaner verloren 25 Flugzeuge.'}}
 /* Mission 4 in zwei Fassungen: mit Kōji (m4) und ohne ihn (m4b, wenn Kōji über den Russell-Inseln verwundet und heimgeschickt wurde). Gleicher Angriff, andere Stimmen im Funk.
    b25 kommen als Kette in Masthöhe und halten auf die Schiffe zu, p38 decken sie von oben */
 function M4(ohne){const K=ohne?'ren':'koji',v=(a,b)=>ohne?b:a;

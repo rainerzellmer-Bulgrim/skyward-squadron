@@ -6,7 +6,7 @@
    Sie nehmen Ren nicht das Ziel vor der Nase weg, können fallen und fliegen schwer getroffen heim. Nachschub kommt aus dem Drehbuch (MEV.jagd).
    JST zählt für Anzeige und Nachbesprechung: jg = Abschüsse der Jäger, fl = Abschüsse der Flak. */
 const JST={jg:0,fl:0};
-function jgInit(a){a.w={...a.d.jg};a.hp=a.mhp=a.w.hp;a.zaeh=R()<.5;a.hd=-Math.PI/2;a.sp=a.w.v;a.wst='form';a.wmg=a.w.mg;a.wca=a.w.can;a.wfc=rr(0,.2);a.wcc=rr(0,.3);a.wtc=rr(0,.4);a.wtk=null;a.rcd=1e9;a.wsay={};a.wlow=9;a.bt=0}
+function jgInit(a){a.w={...a.d.jg,...LEVELS[lvl].jg};a.hp=a.mhp=a.w.hp;a.zaeh=R()<.5;a.hd=-Math.PI/2;a.sp=a.w.v;a.wst='form';a.wmg=a.w.mg;a.wca=a.w.can;a.wfc=rr(0,.2);a.wcc=rr(0,.3);a.wtc=rr(0,.4);a.wtk=null;a.rcd=1e9;a.wsay={};a.wlow=9;a.bt=0}
 function jgPick(a){let b=null,bs=-1e9;for(const e of en){if(e.dead||e.d.g||e.st==='out'||e.st==='leave'||!onScr(e,-6))continue;
   if(e.st==='evade'&&e.mv==='dive')continue; // dem Sturz der Amerikaner folgt die Zero nicht
   let s=-Math.hypot(e.x-a.x,e.y-a.y)*.01;const T=e.d.ai==='ftr'?ftrT(e):null;
@@ -34,5 +34,7 @@ function upJagd(a,dt){const w=a.w;if(a.wst!=='ab'&&(a.wtc-=dt)<=0){a.wtc=.3;jgPi
  a.gs+=(gsT-a.gs)*Math.min(1,dt*2);a.rot=a.hd-Math.PI/2+cl2(dhPrev(a),-.35,.35)*.4;dmgSmoke(a.x,a.y+a.d.r*.3,a.hp/a.mhp,dt,a.d.r/26);
  if(P.dead<=0&&e&&a.wst==='hunt')wmGuns(a,e,dt)}
 const jgLeft=()=>al.filter(a=>a.jagd&&flying(a)).length;
+/* Drehbuch: die letzten eigenen Jäger haben sich leer geschossen und fliegen heim */
+MEV.jagdheim=()=>{for(const a of al)if(a.jagd&&flying(a)){a.st='leave';a.vx=(a.x<W/2?-1:1)*90;a.vy=50}};
 /* Drehbuch: eine neue Kette (n Zeros) steigt von unten in den Kampf ein; nie mehr als sieben zugleich, damit das Bild lesbar bleibt */
 MEV.jagd=o=>{const d=AL.zero,n=Math.min(o.n||3,7-jgLeft()),x0=o.x??(P.x<W/2?300:90);for(let i=0;i<n;i++){const x=x0+i*46,a={k:'zero',d,jagd:1,i:al.length,hp:d.hp,mhp:d.hp,fx:x,fy:480+(i%2)*40,x,y:H+XB+50+(i%2)*34,st:'fly',t:0,ph:R()*6,gc:1,gs:1,rot:Math.PI,hit:0};jgInit(a);al.push(a)}};
