@@ -27,7 +27,7 @@ In der App: Vollbild, hochkant, Bildschirm bleibt an, läuft offline. Die Zurüc
 
 ## Stand
 
-- Akt I vollständig spielbar: Missionen 1 bis 5 (April 1943 bis Februar 1944) mit den Varianten 4b und 5b; Akt II begonnen: Mission 6 „Kirschblüten“ (April 1944, mit Variante 6b) und Mission 7 „Über den Wolken“ (Philippinensee, 19. Juni 1944), Spielstände vom Ende von Akt I gehen dort weiter und Mission 8 „Göttlicher Wind“ (Golf von Leyte, 25. Oktober 1944, Varianten m8 mit und m8b ohne Arai); Akt III und IV mit den Missionen 9 bis 17; Mission 19 in Vorbereitung
+- Akt I vollständig spielbar: Missionen 1 bis 5 (April 1943 bis Februar 1944) mit den Varianten 4b und 5b; Akt II begonnen: Mission 6 „Kirschblüten“ (April 1944, mit Variante 6b) und Mission 7 „Über den Wolken“ (Philippinensee, 19. Juni 1944), Spielstände vom Ende von Akt I gehen dort weiter und Mission 8 „Göttlicher Wind“ (Golf von Leyte, 25. Oktober 1944, Varianten m8 mit und m8b ohne Arai); Akt III und IV mit den Missionen 9 bis 18; Mission 19 in Vorbereitung
 - Mission 6 ist ein Übungsflug ohne Gegner: Schießen auf den Schleppsack, danach Luftkampf mit der Filmkamera Typ 89 gegen vier Flugschüler und in Runden gegen Kōji
 - Mission 7 ist eine Schlacht über der Wolkendecke: Suisei und Tenzan gegen immer neue Hellcats, Kondensstreifen, am Ende ein Duell, das keiner gewinnt
 - Mission 8 kennt keinen Sieg: Begleitschutz für fünf Bomben-Zeros, einer kehrt um, am Ziel schweigen die eigenen Waffen, das Bild wird vor dem Einschlag schwarz
