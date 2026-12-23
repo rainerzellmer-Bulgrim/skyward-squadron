@@ -794,7 +794,7 @@ test('Drehbuch: kein Ereignisname ist zweimal vergeben (sonst überschreibt eine
 function kolonne(g, kreis, bis = 1e9) {
   const log = { linie: [], starts: 0, max: 0, dose: [] }; let ph = 0, n = -1;
   for (let k = 0; k < 60 * 270 && g.st === 'play' && g.lt < bis; k++) {
-    const K = g.KO, P = g.P; P.inv = 9; const t = g.en.filter(e => !e.d.g && e.y > 0 && e.y < 560).sort((a, b) => b.y - a.y)[0];
+    const K = g.KO, P = g.P; P.inv = 9; if (kreis.includes(1)) for (const a of g.koLeute()) if (a.name === 'Kubota' && a.st === 'fly') a.inv = 1; /* sonst fällt er selten schon vor der Insel */ const t = g.en.filter(e => !e.d.g && e.y > 0 && e.y < 560).sort((a, b) => b.y - a.y)[0];
     P.tx = t ? t.x : 240; P.ty = 600; if (K.kr && K.kr.st === 'offen' && K.kr.y > 100 && kreis.includes(K.kr.alle ? 2 : 1)) { P.tx = K.kr.x; P.ty = K.kr.y; }
     P.cf = t && Math.abs(t.x - P.x) < 24 ? 1 : 0; g.bg(1 / 60); g.sim(1 / 60); if (k % 20 === 0) g.render();
     if (K.n !== n) { n = K.n; log.starts++; log.dose.push(K.F.briefe); assert.equal(P.hp, P.hpm, 'jeder Flug beginnt mit heiler Maschine'); }

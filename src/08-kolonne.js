@@ -70,7 +70,7 @@ Object.assign(MEV,{
  /* Die eigenen Jäger kommen nach: wer vom Schwarm noch lebt, fliegt die hohe Deckung */
  abschirm(){if(!KO)return;for(const a of makeAllies({allies:KO.L.deckung})){a.i=al.length;al.push(a)}},
  schauer(o){if(KO)for(const[x,r,dy]of o.s)KO.sch.push({x,y:-XT-r-(dy||0),r,p:R()*6})},
- motor(o){const a=koDa().find(a=>a.pid===o.id);if(!a)return;a.motor=1;a.inv=0;a.hp=a.mhp;objSet('n1','aktiv');tx.push({x:a.x,y:a.y-30,s:a.name+': Motor stottert',c:'#d0a060',life:2.4});snd('puff',{x:a.x});koSag(KO.L.sag.motor)},
+ motor(o){const a=koDa().find(a=>a.pid===o.id);if(!a)return;a.motor=1;a.inv=0;a.hp=a.mhp=a.d.hp; /* volle Festigkeit: eine einzelne Garbe soll ihn nicht sofort holen */ objSet('n1','aktiv');tx.push({x:a.x,y:a.y-30,s:a.name+': Motor stottert',c:'#d0a060',life:2.4});snd('puff',{x:a.x});koSag(KO.L.sag.motor)},
  kreis(o){if(!KO||KO.ph)return;if(!o.alle&&!koDa().some(a=>a.motor))return;if(o.alle&&!koDa().length)return;KO.kr={st:'offen',q:0,t:0,z:0,alle:o.alle?1:0,x:240,y:-900}},
  linie(){if(!KO||KO.ph)return;const I=KO;I.ph=1;I.q=0;I.leer=0;VT=44;eb=[];pb=[];for(const e of en){if(e.d.ai==='ftr')leave(e);e.fc=1e9}MEV.jagdheim();const L=koDa();I.linie+=L.length;I.leer=!L.length;if(I.n===I.L.fluege.length-1)I.weg='flotte';L.forEach((a,i)=>{a.st='vor';a.inv=1;a.vz=-1-i*.95});RAD=null;koSag(L.length?I.F.gruss.filter(z=>!z[2]||L.some(a=>a.name===z[2])):I.L.sag.leer);const z=Math.max(0,Math.min(620,P.ty)-P.ty);if(z)koSetz(P.tx,P.ty+z)},
 });
