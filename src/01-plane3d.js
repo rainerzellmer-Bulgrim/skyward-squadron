@@ -298,6 +298,10 @@ function livery(mdl, part, pa, pb, x, y, z) {
         const Em = Wp.emblem, IL = Wp.idLE;
         if (IL && X > IL.u0 * span && X < IL.u1 * span && vy < IL.w) coat(IL.c); // gelber Kennstreifen (japanische Maschinen ab Ende 1942)
         if (Em && Em.only && Math.sign(x) !== Em.only) { /* Hoheitszeichen nur auf einer Flügelseite */ }
+        else if (Em && Em.shape === 'kreuz') { // grünes Kreuz auf Weiß (Mission 18)
+          const k = (Em.r || 0.62) / 0.62, dx = Math.abs(X - Em.u * G.span) / k, dy = Math.abs(y - midAt(G, Em.u)) / k;
+          if (Math.max(dx, dy) < 0.62 && Math.min(dx, dy) < 0.19) coat(Em.disc);
+        }
         else if (Em && (Em.shape === 'hinomaru' || Em.shape === 'star' || Em.shape === 'starbar')) {
           const k = (Em.r || 0.62) / 0.62, dx = (X - Em.u * G.span) / k, dy = (y - midAt(G, Em.u)) / k, rr = Math.hypot(dx, dy);
           if (Em.shape === 'hinomaru') { if (rr < 0.62) coat(Em.ring && rr > 0.52 ? Em.ring : Em.disc); }
@@ -706,6 +710,10 @@ SPECS.b29 = { fit: 1, // Boeing B-29 Superfortress: Spannweite 43,1 m, Länge 30
   turret: [{ y: 9.6, r: .62, guns: 2 }, { y: -4.4, r: .62, guns: 2 }, { y: -2.1, r: .36, guns: 0 }], tail: [0, -15, 1.2],
   paint: { fs: [-12.5, -9.5, -6.2, -3.0, 1.0, 5.2, 8.3, 11.6], body: { c: '#6a7075', gloss: 70, spec: .5 }, nose: { y: 13.1, c: '#262d33', pin: '#4a5055' }, nac: { c: '#666c71', ring: '#4d5256', pin: '#33373a' }, spin: { c: '#3c4043' },
     wing: { gl: 80, sp: .42, c: '#6c7277', under: '#5e6468', emblem: { ...STARBAR, u: .66, r: 1.35, edge: null } } } };
+/* Mission 18: G4M1 ohne Waffen, weiß übermalt, grüne Kreuze statt der roten Sonnen */
+SPECS.g4m1w = { ...SPECS.g4m1, paint: { ...SPECS.g4m1.paint, body: { c: '#b9b8ad', gloss: 26, spec: 0.12 }, glare: { ...SPECS.g4m1.paint.glare, c: '#4a5358' }, nac: { c: '#b4b3a8', ring: '#2a2a28', pin: '#2a2a28' },
+  wing: { gl: 26, sp: 0.08, c: '#bab9ae', under: '#b0afa4', emblem: { shape: 'kreuz', u: 0.66, r: 1.15, disc: '#24513a' } } } };
+SPECS.p38l = { ...SPECS.p38, paint: { ...SPECS.p38.paint, nac: { ...SPECS.p38.paint.nac, c: '#83878a' }, body: { c: '#878b8d', gloss: 60, spec: 0.35 }, wing: { ...SPECS.p38.paint.wing, gl: 60, sp: 0.3, c: '#85898b', under: '#7e8284', emblem: { ...STARBAR, r: 0.5 } } } }; // blankes Metall, Sommer 1945
 SPECS.j2m3 = { fit: 1, // Mitsubishi J2M3 Raiden: Spannweite 10,8 m, Länge 9,7 m, dicker, spindelförmiger Rumpf um den Kasei-Doppelsternmotor mit langer Welle und Vierblattschraube, vier 20 mm in den Flügeln
   fuse: { y0: -4.75, y1: 4.45, n: 2.0, W: [[0, .1], [.1, .24], [.3, .5], [.5, .7], [.65, .77], [.8, .74], [.92, .62], [1, .48]], H: [[0, .14], [.1, .28], [.3, .54], [.5, .76], [.65, .84], [.8, .78], [.92, .64], [1, .48]], Z: [[0, .28], [.4, .06], [.6, 0], [1, 0]] },
   wing: { span: 5.4, cr: 2.75, ct: 1.25, le0: 1.35, le1: .6, u0: .84, t0: .15, t1: .09, z0: -.32, dih: 6, camber: .02 },
@@ -1495,7 +1503,7 @@ function terrain(L, d1, w, hgt, k) {
 /* ---------- Wolkendecke für Level über den Wolken ---------- */
 // C = { seed, cover }: Dichte 0..1 an (x, d); Streifen mit Lichtseite oben links, kühlen Schatten in den Tälern, weichen Rändern
 const billow = (x, d, s) => 1 - Math.abs(2 * vnoise(x * 0.8 + d * 0.6, d * 0.8 - x * 0.6, s) - 1); // gedreht, damit kein Raster sichtbar wird
-const cloudB = (C, x, d) => 0.62 * vnoise(x * 0.003 + C.seed, d * 0.003, 41) + 0.38 * vnoise(x * 0.0075, d * 0.0075, 42); // große, runde Formen
+const cloudB = (C, x, d) => (C.von ? 0.6 * sstep(C.von - 900, C.von, d) - 0.6 : 0) + 0.62 * vnoise(x * 0.003 + C.seed, d * 0.003, 41) + 0.38 * vnoise(x * 0.0075, d * 0.0075, 42); // große, runde Formen
 // Blumenkohl: runde Kuppen in einem verschobenen Raster, weich ineinander verschmolzen
 function kuppen(x, d, z, s) {
   const u = x / z, v = d / z, i0 = Math.floor(u), j0 = Math.floor(v); let m = 0;

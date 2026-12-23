@@ -5,7 +5,7 @@
                             Ausdruck (ruhig, ernst, zorn, trauer, schreck, lacht, lächelt, müde, kalt, weint), Seite (links, rechts),
                             Extras (schatten, haube, brille, fokus, linien, regen, silh) und Hintergrund (siehe BG in 06-manga.js).
                             ~klang spielt beim Erscheinen einen Klang aus MX (04-audio.js), z. B. ~siren; der Hintergrund bestimmt die Geräuschkulisse (AMB in 09-ton.js).
-                            Flugzeuge: zero, val, betty, f4u, f4f, p38, b25, f6f, tbf, sb2c, zero52, tenzan, suisei, f6n, b29, raiden, f4ud, gekko, shidenkai, shiragiku mit Haltung (steigt, kurve, oben, front, nah) und formation, brennt, abend, nacht.
+                            Flugzeuge: zero, val, betty, f4u, f4f, p38, b25, f6f, tbf, sb2c, zero52, tenzan, suisei, f6n, b29, raiden, f4ud, gekko, shidenkai, shiragiku, weiss mit Haltung (steigt, kurve, oben, front, nah) und formation, brennt, abend, nacht.
                             Brief: [brief #farbe] (Farbe des gemalten Himmels), Text mit > wird dann als Handschrift gesetzt.
    > Text                   Erzählkasten          ! LAUT / !! LAUT    Lautmalerei (rot mit !!)
    name: Text               Sprechblase           name (funk|denkt|ruft): Text
@@ -2766,7 +2766,7 @@ ren (denkt): Shō. Du hast immer gesagt, hier ist die Luft besser.
 = 1
 [schale]
 > Drei Schalen, aus jeder drei Schluck. Ihre Hände können nichts halten. Also hält Ren sie für beide.
-> Um den Verband hat er den roten Faden aus dem Amulett gebunden. Ihr Vater konnte nur Rot.
+> Um den Verband ist ein roter Faden gebunden. Das Amulett ist fort, seit jener Nacht. Der Faden ist neu. Ihr Vater konnte auch nur Rot.
 = 2
 {if verlobt} [akane nah lacht schrein]
 {if verlobt} akane: Du wolltest mich noch einmal fragen.
@@ -2829,5 +2829,252 @@ akane: Das hast du noch nie gesagt. Dass du willst.
 > Mitsu läutet die Glocke, bis man den Zug nicht mehr hört.
 {if akanekiyo} > Es ist nicht Mittag. Es ist auch nicht halb zehn.
 @ende m17
+`,
+m18_vor:`
+= 1 dunkel
+[tunnel leer]
+> August 1945. Der Zug nach Tokio braucht zwei Nächte. Wer aussteigt, sieht Himmel, wo früher Bahnhöfe standen.
+= 2
+[koji nah müde flugheim]
+{if m17_n2} koji: Du bist wirklich gekommen. BITTE habe ich nur hingeschrieben, weil ich dachte, es kommt sowieso keiner.
+{if !m17_n2} koji: Du bist wirklich gekommen. Das BITTE habe ich mit links getippt. Der Arm geht aber wieder.
+[ren nah ernst links flugheim]
+{if kojiwahr} ren: Sie will dich anschreien. Danach bekommst du Kartoffeln.
+{if !kojiwahr} ren: Sie lässt die Post grüßen. Sie ist ihr nicht böse. Noch nicht.
+= 1
+[koji augen weint]
+{if kojiwahr} > Er lacht. Es dauert, bis man merkt, dass es kein Lachen mehr ist.
+{if !kojiwahr} koji: … Sie weiß es. Sie weiß es immer, oder?
+= 2-1
+[otaka nah kalt büro]
+otaka: Tokio verhandelt. Ich habe Befehl, das nicht zu wissen.
+[ren nah kalt links büro]
+ren: Und was wissen Sie, Herr Kapitän?
+[otaka augen müde]
+> Vor ihm liegt das Heft mit den Namen. Er hält die Hand darauf, als könnte es jemand wegnehmen.
+= 1 dunkel
+[platte]
+> In der Nacht zum 15. August besetzen junge Offiziere den Kaiserpalast. Sie suchen eine Schallplatte. Darauf ist eine Stimme, die das Volk noch nie gehört hat.
+= 2 dunkel
+[platte leer]
+> Sie suchen bis zum Morgen. Sie finden sie nicht.
+[otaka nah kalt nacht]
+> In Atsugi sitzt Kapitän Ōtaka die ganze Nacht neben dem Telefon. Er weiß, worauf er wartet. Es klingelt nicht.
+= 1
+[antreten]
+> Zwölf Uhr mittags. Das ganze Flugfeld steht in der Sonne vor einem Lautsprecher. Es rauscht. Dann spricht jemand, sehr hoch und sehr weit weg.
+= 2
+[koji nah schreck flugheim]
+koji: Was sagt er? Das ist Hofsprache. Ich verstehe jedes dritte Wort.
+[ren nah ernst links flugheim]
+ren: Dass es vorbei ist.
+= 1
+[koji nah zorn flugheim]
+koji: Das hat er nicht gesagt. Ich habe aufgepasst, Ren. Das Wort hat er nicht gesagt.
+= 1
+[antreten leer]
+> Es stimmt. Das Wort Kapitulation kommt in der ganzen Rede nicht vor. Neben Ren weint ein Mann, der es trotzdem verstanden hat. Die Zikaden machen einfach weiter.
+= 2-1
+[otaka halb zorn flugheim]
+otaka: Das war nicht der Wille des Kaisers. Das waren die Männer um ihn herum. Diese Luftgruppe ergibt sich nicht!
+[koji nah ernst flugheim]
+koji (ruft): Jawohl!
+[ren augen schreck links]
+ren (denkt): Er hat als Erster gerufen.
+= 1
+[flugblatt]
+> 16. August. Aus Atsugi starten Maschinen ohne Bomben. Über der ganzen Kantō-Ebene schneit es Papier: Kämpft weiter. Glaubt den Verrätern nicht.
+= 2
+[ren nah ernst links abend]
+ren: Das glaubst du doch selbst nicht.
+[koji nah trauer abend]
+koji: Nein. Aber solange wir fliegen, muss ich nicht zählen.
+= 1
+[koji nah weint abend]
+koji: Wenn der letzte Motor steht, fange ich an. Und ich kenne sie alle, Ren. Ich habe ihre Post sortiert.
+? „Dann zählen wir zusammen.“ -> zusammen {herz+1, set zaehlen}
+? „Es ist vorbei. Das ist ein Befehl.“ -> befehl {pflicht+1, set schlussbefehl}
+? Ihm das Flugblatt aus der Hand nehmen. -> nimm {koji+1}
+:zusammen
+= 1
+[koji nah müde abend]
+koji: Zu zweit dauert das auch Jahre.
+ren: Ja.
+-> nachts
+:befehl
+= 1
+[koji nah kalt abend]
+koji: Von wem? Von dem im Radio? Den hat ja keiner verstanden.
+-> nachts
+:nimm
+= 1
+[koji augen trauer]
+> Kōji lässt los. Er hat noch einen ganzen Stapel davon.
+:nachts
+= 1 dunkel
+[ren halb müde links nacht]
+> Zwei Nächte später klopft es an der Baracke. Ein Mann in einem Zivilmantel, darunter die Uniform.
+= 2
+[shimura nah ernst baracke]
+shimura: Shimura. Rabaul, vor zwei Jahren. Sie haben mir einen Bericht gegeben.
+[ren nah kalt links baracke]
+{if code} ren: Sie sagten, unsere Schlüssel seien sicher.
+{if !code} ren: Einen Bericht, sagten Sie. Keinen Roman.
+= 1
+[shimura augen müde]
+{if code} shimura: Ja. Das habe ich gesagt. Ich denke jeden Tag daran, wie sicher ich war.
+{if !code} shimura: Den Roman habe dann ich geschrieben. Es kam niemand darin vor, der schuld war.
+= 1
+[shimura nah ernst baracke]
+shimura: Morgen früh fliegen zwei Maschinen nach Süden. Unterhändler. Nicht von hier, sondern von Kisarazu.
+shimura: Sie machen einen Umweg um Atsugi. Alle fürchten, dass Ihr Kapitän sie abschießen lässt.
+= 2
+[ren nah ernst links baracke]
+ren: Warum ich?
+[shimura nah müde baracke]
+shimura: Weil die da oben Sie kennen. Vielleicht schießen sie nicht auf Sie.
+= 1
+[ren augen ernst links]
+ren: Und ich nicht auf sie.
+shimura: Dann lassen Sie sich etwas einfallen, Oberleutnant.
+= 1
+[kreuzmal]
+> Kisarazu, 19. August 1945. Zwei Maler streichen die rote Sonne zu. Darüber kommt ein grünes Kreuz. So verlangen es die Amerikaner. Die Farbe ist noch feucht.
+= 1-2
+[weiss oben]
+> Zwei Bomber, weiß wie Verbandszeug. Kein einziges Gewehr an Bord.
+[ren nah ernst links flugheim]
+> Ren lässt die Kanonen aus seiner Zero ausbauen. Zwei kleine MGs bleiben.
+[ren augen müde links]
+ren (denkt): Damit trifft man einen Motor, und der Mann kommt nach Hause.
+= 1 dunkel
+[ren nah trauer links himmel]
+ren (denkt): Akane. Heute schieße ich auf Leute, neben denen ich gegessen habe.
+ren (denkt): Ich erzähle es dir selbst.
+@mission m18
+`,
+m18_nach:`
+{if m18=down} -> wasser
+{if m18=lose} -> verloren
+= 2
+[weiss oben]
+> Zwei weiße Maschinen zwischen den Lightnings. Erst sind sie noch Flugzeuge, dann ein Glitzern, dann Himmel.
+[ren nah müde links himmel]
+{if m18_ruhe} > Der Amerikaner neben ihm hat die Hand gehoben. Ren hat zurückgewinkt, bevor er darüber nachdenken konnte.
+{if !m18_ruhe} > Die Leuchtspur vor seiner Nase war kein Angriff. Es war ein Satz. Er hat ihn verstanden.
+-> namen
+:wasser
+= 1 dunkel
+[meer]
+> Fischer aus Bōsō ziehen ihn aus dem Wasser. Er liegt auf ihren Netzen und sieht zwei weiße Maschinen nach Süden fliegen, ohne ihn.
+> Sie kommen an.
+-> namen
+:verloren
+= 2
+[weiss steigt brennt]
+> Die weiße Maschine brennt lange. Das Weiß verschwindet zuletzt.
+[shimura nah müde büro]
+shimura: Die beiden richtigen waren schon fort. Weiter draußen. Sie haben die Täuschung begleitet, Takigawa. Ich durfte es Ihnen nicht sagen.
+= 1
+[ren nah zorn links büro]
+ren: Wer saß darin?
+= 1
+[shimura augen trauer]
+shimura: Sechs Mann. Freiwillige. … Ich schreibe Ihnen die Namen auf.
+:namen
+= 1
+[brief #3f4a44 strich]
+{if m18_tot<1} > Ren schreibt zwölf Namen auf, der Reihe nach. Hinter jeden schreibt er: gelandet.
+{if m18_tot>=1&m18_tot<4} > Ren schreibt zwölf Namen auf, der Reihe nach. Nicht hinter jeden kann er schreiben: gelandet.
+{if m18_tot>=4} > Ren schreibt zwölf Namen auf. Bei zu vielen bleibt die Zeile dahinter leer. Es war niemand anderes da, der geschossen hat.
+> Aoki, Murai, Fujita, Sakuma. Ogawa, Hasebe, Tamura. Inoue, Matsuo. Asai, Noguchi, Kanda.
+{if m18_tot>=1} -> buero
+= 1
+[flugheim]
+> Asai ist siebzehn. Als er Ren in Atsugi sieht, salutiert er. Dann lacht er, und dann muss er sich hinsetzen.
+:buero
+= 2-1
+[otaka nah kalt büro]
+otaka: Sie sind gegen Ihre eigene Luftgruppe geflogen.
+[ren nah ernst links büro]
+ren: Ja, Herr Kapitän.
+[otaka augen müde]
+{if m18_tot>=1} otaka: Dann sagen Sie mir, wen ich eintragen muss. Langsam bitte. Ich schreibe jeden einzeln.
+{if m18_tot<1&m18!=lose} otaka: Und niemand fehlt? … Ich habe seit drei Jahren jeden Abend etwas eingetragen. Ich weiß gar nicht, was man abends sonst macht.
+{if m18_tot<1&m18=lose} > Die sechs aus der weißen Maschine gehörten nicht zu seiner Gruppe. Er schreibt sie trotzdem in das Heft.
+{if m18_weg=schild} -> schild
+{if m18_weg=schuss} -> schuss
+{if m18_weg=fern} -> fern
+{if m18_weg=kojischuss} -> kojischuss
+= 2
+[koji nah müde nacht]
+koji: Ich bin gestartet und wieder umgekehrt. Ich wusste, dass du da oben bist.
+[ren nah ernst links nacht]
+ren: Ich habe nach dir gesucht.
+-> strand
+:schild
+= 2
+[koji nah müde nacht]
+koji: Du wärst nicht weggeflogen.
+[ren nah ernst links nacht]
+ren: Nein.
+= 1
+[koji augen trauer]
+koji: Ich habe den Abzug angesehen. Er ist so klein, Ren. Das alles, und er ist so klein.
+-> strand
+:schuss
+= 2
+[koji nah müde nacht]
+koji: Sechsundzwanzig Löcher im Motor. Keins in der Kabine. Du hast gezielt wie ein Uhrmacher.
+[ren nah trauer links nacht]
+ren: Ich hatte die ganze Zeit Angst, dass du niest.
+= 1
+[koji nah lächelt nacht]
+> Kōji lacht. Sie lachen beide. Dann hört Kōji auf, und Ren merkt es zu spät.
+-> strand
+:fern
+= 2
+[koji nah müde nacht]
+koji: Danebengeschossen. Auf hundert Meter. Ein Bomber, so breit wie eine Scheune.
+[ren nah ernst links nacht]
+ren: Ich habe es gesehen.
+= 1
+[koji augen trauer]
+koji: Sag es keinem. Ich habe einen Ruf.
+-> strand
+:kojischuss
+= 1 dunkel
+[koji nah weint nacht]
+koji: Sag mir, dass sie leer war. Ōtaka sagt, sie war leer.
+? „Sie war leer.“ -> war {koji+1, set leerluege}
+? „Es waren sechs Mann.“ -> sechs {herz+1, set sechswahr}
+:war
+= 1
+[koji augen weint]
+> Kōji nickt. Er glaubt kein Wort. Er ist dankbar für jedes einzelne.
+-> strand
+:sechs
+= 1
+[koji augen schreck]
+koji: … Sechs. Gut. Dann zähle ich sechs.
+:strand
+= 1 dunkel
+[mondstrand]
+> In der Nacht zum 21. August geht einer der beiden Maschinen auf dem Rückweg der Treibstoff aus. Sie setzt im flachen Wasser auf, vor Iwata. Leute aus dem Dorf helfen den Männern an Land.
+> Die Papiere für den Frieden kommen in Tokio an.
+= 1
+[flugheim]
+> 21. August. Mehr als dreißig Maschinen verlassen Atsugi. Sie suchen einen Flugplatz, auf dem der Krieg noch weitergeht. Sie finden keinen.
+= 1-2 dunkel
+[shidenkai front nacht ruhig]
+> Kōji ist nicht mitgeflogen. Er sitzt nachts im Hangar bei seiner Shiden-Kai. Unter den Flügeln hängen zwei Bomben.
+[ren nah schreck links nacht]
+ren: Wofür sind die?
+[koji nah ruhig nacht]
+koji: Vor der Sagami-Bucht stehen ihre ersten Schiffe. Ich möchte sie mir ansehen.
+= 1 dunkel
+[koji augen ruhig]
+koji: Nur ansehen.
+@ende m18
 `,
 };

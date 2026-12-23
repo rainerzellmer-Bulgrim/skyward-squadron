@@ -64,6 +64,10 @@ const EN={
  /* P-51D (Mission 17): schneller als alles, was Atsugi hat. p51 = freie Jagd, taucht durch und kommt wieder; p51s = Sturz auf einen Zug (ai 'blitz', 08-zugknoten.js), bricht = Anteil der Zelle, unter dem sie den Anflug aufgibt */
  p51:{n:'P-51D Mustang',s:'p51d',r:24,hp:34,flieht:.5,sc:1,ai:'ftr',rot:0,vy:320,tr:.78,bd:8,ram:10,rate:1.15,burst:{n:4,v:335},rng:420,tgt:0,
   tac:'bz',rotte:2,app:['high','front','side','rear'],ret:2,acc:.5,nerve:.7,ev:['dive','dive','roll']},
+ /* Mission 18 (08-zzkreuz.js): die Aufständischen aus Atsugi. Sie greifen nur die weißen Maschinen an; nerve hoch: Vor Ren weichen sie nicht aus, er ist einer von ihnen */
+ za:{n:'A6M5',s:'zero52',r:22,hp:30,sc:1,ai:'ftr',rot:0,vy:235,tr:1.45,bd:9,ram:4,rate:1.25,burst:{n:2,v:320},rng:350,tgt:1,tac:'weave',rotte:2,app:['front','side','rear','high'],ret:2,acc:.55,nerve:3,ev:['roll','break']},
+ ra:{n:'J2M3 Raiden',s:'raiden',r:21,hp:30,sc:1,ai:'ftr',rot:0,vy:285,tr:.95,bd:12,ram:4,rate:1.2,burst:{n:3,v:330},rng:380,tgt:1,tac:'bz',rotte:2,app:['high','front','side'],ret:2,acc:.6,nerve:3,ev:['roll','dive']},
+ bruder:{n:'N1K2-J',s:'shiden',r:24,hp:9999,sc:1,ai:'bruder',rot:0,vy:0,bd:12,ram:0},
  p51s:{n:'P-51D Mustang',s:'p51d',r:24,hp:32,sc:1,ai:'blitz',rot:0,vy:430,bd:8,ram:0,rng:330,bricht:.8},
  f6fn:{n:'F6F-5N Hellcat',s:'f6f5',r:25,hp:46,flieht:.6,sc:1,ai:'ftr',rot:0,vy:225,tr:.9,bd:7,ram:10,rate:1.2,burst:{n:3,v:300},rng:360,tgt:1,
   tac:'bz',rotte:1,app:['rear','side','rear'],ret:1,acc:.66,nerve:1,ev:['dive','break']}, // Nachtjäger der Marines mit Radar: kommt allein, von hinten unten, und zieht angeschossen ab (Mission 16)
@@ -131,6 +135,7 @@ const AL={
   wmNeu:{tr:2.2,leash:340,rng:280,can20:180,acc:.55}}, // der junge Ersatzmann (4b, 5b): weniger Vorhalt, schießt erst näher, dreht weiter
  lok:{n:'Lokomotive',g:1,hp:1,r:12,tu:[],tgt:0},wagen:{n:'Personenwagen',g:1,hp:1,r:12,tu:[],tgt:0},bruecke:{n:'Brücke',g:1,hp:1,r:30,tu:[],draw:'none',tgt:0}, // Mission 11 (08-zug.js)
  zero52:{n:'A6M5',s:'zero52',hp:40,r:22,wm:{v:275,vmax:350,tr:2.5,leash:430,rng:330,can20:220,acc:.8,mg:1360,can:200},jg:{v:270,vmax:345,tr:2.2,rng:260,can20:160,acc:.4,mg:1360,can:200,hp:6,dm:.3,ret:.4}},
+ weiss:{n:'G4M1',s:'weiss',hp:60,r:50,gk:1}, // Mission 18: ohne Waffen
  raiden:{n:'J2M3 Raiden',s:'raiden',hp:40,r:21,jg:{v:285,vmax:370,tr:1.7,rng:280,can20:230,acc:.45,mg:0,can:400,hp:7,dm:.3,ret:.4}}, // Abfangjäger der 302. Marinefliegergruppe in Atsugi: vier 20 mm, steigt schnell, kurvt schlecht, ohne Turbolader in großer Höhe schwach
  shiden:{n:'N1K2-J',s:'shiden',hp:36,r:22,wm:{v:300,vmax:385,tr:2.3,leash:420,rng:330,can20:300,acc:.75,mg:0,can:900},sw:{v:285,vmax:300,tr:2.4,rng:330,can20:300,acc:.6,mg:0,can:900,dm:.2}, // Mission 13: im Schwarm neben Ren (08-schwarm.js) und als Jäger der 343. Gruppe
   jg:{v:285,vmax:375,tr:2.3,rng:270,can20:210,acc:.42,mg:0,can:900,hp:7,dm:.2,ret:.4}},
@@ -659,6 +664,36 @@ const BL=(t,n,von,o)=>evt(t,'blitz',{n,von,...o}),
   evt(136,'umkehrzeit'),say(137,'ren','Sie ziehen hoch. Alle auf einmal. … Der Sprit. Sie haben noch das ganze Meer vor sich.'),evt(142,'v',{v:58}),{t:144,fn:'gsag',k:'ende1'},{t:150,fn:'gsag',k:'ende2'},evt(157,'end')],
  objs:[{id:'n1',t:'Der Zug nach Nagano kommt durch',nein:'Der Zug nach Nagano blieb liegen',kind:'gleis'},{id:'n2',t:'Kōji die Mustangs vom Heck geholt',kind:'gleis',hidden:1}],
  note:'Am 28. Juli 1945 griffen gut 140 Mustangs von Iwo Jima Ziele rund um Tokio an, darunter viele Lokomotiven. Japanische Jäger stiegen kaum noch auf. Der Angriff auf den Bahnhof Hachiōji an diesem Tag ist erfunden. In der Nacht zum 2. August brannte die Stadt nach einem Luftangriff nieder. Am 5. August beschossen Mustangs am Yunohana-Tunnel bei Hachiōji den Zug nach Nagano. Mehr als fünfzig Menschen starben.'};
+/* Mission 18: von Kisarazu nach Süden, links die Küste von Bōsō, rechts die Bucht von Tokio. Der Umweg nach Süden ist belegt. Weiter draußen eine Insel, dann Wolken, die unter den Maschinen liegen (C.von) */
+const TER_M18={type:'coast',pal:'sommer',seed:181,open:0,par:.7,dirt:1,coast:[[0,250],[700,235],[1200,200],[1700,226],[2300,170],[2900,196],[3400,130],[3900,60],[4400,-240],[12000,-240]],
+ islands:[{x:380,d:5350,rx:96,ry:130,s:7,h:1.4},{x:150,d:6500,r:40,s:3,h:.8}],
+ structs:[{t:'strip',x:172,d:430,w:52,h:820,a:0},hz(98,200,40,28,[96,98,94]),hz(98,250,40,28,[88,90,88]),hz(98,300,40,28,[72,70,66]),{t:'crater',x:214,d:300,r:12},{t:'crater',x:128,d:560,r:13},{t:'road',x1:60,d1:-20,x2:70,d2:1500,w:6},{t:'road',x1:70,d1:1500,x2:40,d2:3300,w:6},
+  ...dorf(110,1080,12,181),{t:'pier',x:212,d:1210,w:34,h:5,a:0},...dorf(130,1700,14,182),...dorf(90,2350,12,183),{t:'pier',x:182,d:2320,w:32,h:5,a:.1},...dorf(100,2900,12,184),...dorf(60,3400,9,185)],defs:[]};
+/* Kräfteverhältnis nach der Geschichte: Am 19. August 1945 flogen zwei unbewaffnete, weiß gestrichene G4M mit grünen Kreuzen (Rufzeichen Bataan 1 und 2) von Kisarazu nach Ie Shima. Sie nahmen einen Umweg, weil man Angriffe aus Atsugi fürchtete;
+   Täuschungsflugzeuge erwähnen nur einzelne Quellen. Dass sie tatsächlich angegriffen wurden, ist nicht belegt. In Atsugi standen genug flugbereite Maschinen: Am 21. August starteten dort noch gut dreißig Zeros und Suisei der Meuterer nach Saitama.
+   Im Spiel darum zwölf Jäger in kleinen Gruppen, wie Leute, die jeder für sich beschlossen haben zu fliegen; Ren ist allein. Amerikanischer Geleitschutz: P-38 und B-25 der 345. Bombergruppe */
+const AUF=(t,w,von,o)=>evt(t,'auf',{w,von,...o}),
+ M18={id:'m18',after:'m18_nach',before:'m18_vor',name:'Grüne Kreuze',date:'19. August 1945',place:'Kisarazu',act:3,layer:'Meer und Wolken',pl:'a6m5',terrain:TER_M18,v:66,still:1,titel:'ZWÖLF NAMEN',wort:'Übergeben',
+ clouds:{seed:18,cover:.64,von:5900,top:[180,179,172],low:[96,108,122]},art:['weiss','p38l','b25','raiden','shiden'],obj:'Bring zwei weiße Maschinen aufs Meer hinaus. Wer sie angreift, gehört zu dir.',goal:{t:'kreuz'},
+ allies:[{k:'weiss',x:160,y:545,gk:1},{k:'weiss',x:320,y:610,gk:1}],
+ kreuz:{rest:[15,10,9],gnade:[.6,.3,.22],
+  leute:{Aoki:{ty:'za',wil:20,h:'Ich habe eine Tochter, Takigawa. … Ich fliege heim.'},Murai:{ty:'za',wil:24,h:'Du bist ein guter Schütze. Du hättest mich haben können.'},Fujita:{ty:'ra',wil:26,h:'Motor läuft heiß. Sagen wir, der Motor läuft heiß.'},
+   Ogawa:{ty:'za',wil:20,h:'Mir hat niemand gesagt, dass Sie dabei sind, Herr Oberleutnant.'},Hasebe:{ty:'za',wil:26,hart:1,h:'Dann soll es ein anderer tun.'},Tamura:{ty:'ra',wil:32,hart:1,h:'Verräter! … Verräter. Ach, verdammt.'},Sakuma:{ty:'ra',wil:25,h:'Ich habe nicht einmal gefragt, wer da drin sitzt.'},
+   Inoue:{ty:'za',wil:23,h:'Zwei Jahre geflogen, und am Ende auf Weiß schießen. Nein.'},Matsuo:{ty:'za',wil:26,h:'Mein Bruder hätte das hier gern erlebt. Also gut.'},Noguchi:{ty:'ra',wil:34,hart:1,h:'Sag Ōtaka, ich hätte getroffen.'},Asai:{ty:'za',wil:13,h:'Ich wollte gar nicht. Ich wollte nur nicht der Einzige sein, der nicht will.'},Kanda:{ty:'ra',wil:34,hart:1,h:'Und was mache ich jetzt? Kann mir das jemand sagen?'}},
+  sag:{weg:'Takigawa? Bist du das? Geh aus dem Weg!',verl:'Nein … Nein. Sie war weiß. Sie hatte nichts, womit sie schießen konnte.',
+   tot:{erst:'%. … Das war %. Er saß beim Essen neben mir.',mehr:'%. Noch ein Name.',um:'% hatte schon abgedreht. Er hatte schon abgedreht!'},
+   zuck:['Leuchtspur vor meiner Nase. Schon gut. Ich bewege mich nicht.','Ruhig. Nicht die Hand am Hebel. Nur atmen.','Das ging durch den Flügel. Sie meinen es ernst.'],
+   us:['Da vorn. Zwei Rümpfe, ein Flugzeug. Lightnings, und dahinter Bomber. Ich sichere die Waffen.','Sie setzen sich neben mich. So nah war noch nie einer, ohne zu schießen.','Er sieht herüber. Er hebt die Hand. Es ist nichts darin.','Weiter darf ich nicht. Der Rest gehört ihnen. … Bringt sie gut hin.'],
+   koji:{da:[{wenn:'kojiflug',s:'Hier Sakaki. Diesmal fliege ich nicht an deinem Flügel. Mach Platz, Ren.'},{s:'Hier Sakaki. Nicht neben dir, hast du gesagt. Gut. Dann vor dir. Mach Platz, Ren.'}],ren:'Du bist allein gekommen, Kōji.',
+    rede:[['koji','Da drin sitzt einer, der unterschreibt. Und dann war alles umsonst. Shō. Hirano. Kenta. Alle.'],['ren','Es war umsonst. Und es hört trotzdem auf.'],['koji','Geh da weg. Bitte. … Ich kann nicht um dich herum zielen.']],wild:'Ich treffe nicht. Ich treffe sonst immer.',
+    schild:[[.6,'koji','… Du würdest da stehen bleiben. Bis der Sprit alle ist.'],[5.6,'ren','Ja.'],[8.6,'koji','Das ist gemein von dir, Ren. Das ist wirklich gemein.']],
+    schuss:[[.6,'koji','Du hast geschossen. Auf mich.'],[5.6,'ren','Auf deinen Motor. Du kommst damit heim.'],[10.4,'koji','Du hast immer sauber geschossen. … Heim. Wo soll das sein?']],
+    fern:[[.6,'koji','Der Finger will nicht. Der dumme Finger.'],[5.6,'ren','Er hat recht, Kōji.'],[8.6,'koji','Sag nichts. Sag einfach nichts.']]}}},
+ script:[say(2.5,'funk','Kisarazu an Weiß Eins, Weiß Zwei. Freier Start. Kurs Süd, bis kein Land mehr zu sehen ist.'),say(8,'ren','Zwei Maschinen, weiß bis über die Fenster. Man sieht sie zwanzig Kilometer weit. Das ist der Sinn.'),AUF(14,['Aoki','Murai'],'n'),say(19.5,'ren','Das sind Zeros. Das sind unsere. Ich kenne die Nummern.'),
+  AUF(25,['Fujita','Sakuma'],'n'),say(29,'ren','Kurze Stöße. Wenn einer abdreht, lass ihn ziehen. Dann sofort weg mit der Nase.'),AUF(37,['Ogawa','Hasebe'],'seite'),AUF(49,['Tamura'],'n'),say(61,'ren','Die letzte Landzunge. Dahinter ist nur noch Wasser. Wir steigen.'),
+  say(71,'funk','Weiß Eins an Begleitung. Hier hinten redet keiner. Alle sehen aus dem Fenster, auf Ihre eine Zero.'),AUF(78,['Inoue','Matsuo'],'wolke'),say(80,'ren','Aus den Wolken! Unter den Weißen!'),AUF(90,['Asai','Noguchi'],'wolke',{dt:1.6}),AUF(102,['Kanda'],'n'),say(112,'ren','Zwölf. Ich habe mitgezählt. Einer fehlt noch.'),evt(119,'bruder')],
+ objs:[{id:'n1',t:'Keiner aus Atsugi fällt',nein:'Es sind Männer aus Atsugi gefallen',kind:'kreuz'}],
+ note:'Am 19. August 1945 flogen zwei weiß gestrichene, unbewaffnete Bomber mit grünen Kreuzen die japanischen Unterhändler von Kisarazu nach Ie Shima. Sie nahmen einen Umweg, weil man Angriffe der Luftgruppe 302 fürchtete, die in Atsugi die Kapitulation ablehnte. P-38 und B-25 geleiteten sie ans Ziel. Dass Jäger aus Atsugi sie wirklich angriffen, ist nicht belegt: Rens Flug, der Kampf und alle zwölf Namen sind erfunden.'};
 const LEVELS=[
 {id:'m1',after:'m1_nach',before:'m1_vor',name:'Brennendes Wasser',date:'7. April 1943',place:'Guadalcanal',act:0,layer:'Meer mit Inseln',pl:'a6m2',terrain:TER_M1,
  obj:'Bring die Sturzkampfbomber zu den Schiffen vor Guadalcanal.',goal:{t:'escort',ally:'val',need:[2,3,3]},
@@ -704,5 +739,5 @@ const LEVELS=[
   say(112,'koji','Sie lassen ab. Halt durch, Ren. Noch eine Stunde bis Buin.'),evt(118,'end')],
  objs:[{id:'n1',t:'Vier Corsairs vor dem Motortreffer',kind:'kills',ty:'f4u',n:4}],
  note:'Am 12. Juni 1943 fingen rund neunzig alliierte Jäger einen japanischen Jagdvorstoß nordwestlich und östlich der Russell-Inseln ab. 25 japanische Maschinen gingen verloren, die Alliierten verloren fünf amerikanische und eine neuseeländische. Schon am 7. Juni hatte ein ähnlicher Vorstoß über den Inseln schwere Verluste gebracht.'},
-M4(0),M4(1),M5(0),M5(1),M6(0),M6(1),M7,M8(0),M8(1),M9,M10,M11,M12,M13,M14,M15,M16,M17,
-...[['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+18),name,date,place,act,layer,terrain:TER_M1}))];
+M4(0),M4(1),M5(0),M5(1),M6(0),M6(1),M7,M8(0),M8(1),M9,M10,M11,M12,M13,M14,M15,M16,M17,M18,
+...[['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+19),name,date,place,act,layer,terrain:TER_M1}))];
