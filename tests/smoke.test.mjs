@@ -437,7 +437,7 @@ test('Balance: Leicht ist ohne Unverwundbarkeit sicher zu schaffen', () => {
 /* ===== Rottenflieger ===== */
 const koji = g => g.al.find(a => a.who === 'koji');
 test('Kōji deckt Ren: setzt sich hinter einen Angreifer, schießt ihn ab und wird in der Nachbesprechung gezählt', () => {
-  const g = boot(); g.dif = 1; g.startMissionId('m3'); g.en.length = 0; g.P.mg = 0; g.P.ca = 0; const k = koji(g);
+  const g = boot(); g.dif = 1; g.startMissionId('m3'); g.en.length = 0; g.P.mg = 0; g.P.ca = 0; const k = koji(g); g.al.splice(0, 99, k); // ohne die Jägerketten, die ihm die Abschüsse wegnehmen
   let cov = 0;
   for (let n = 0; n < 4 && !k.kills; n++) { g.spawn('f4f', 120 + n * 80); const e = g.en[g.en.length - 1]; e.role = 'bind'; e.tg = null;
     for (let i = 0; i < 60 * 8 && !e.dead; i++) { g.P.inv = 9; g.P.tx = 240; g.P.ty = 650; g.sim(1 / 60); if (k.wst === 'cover' && k.wtk === e) cov = 1; } }

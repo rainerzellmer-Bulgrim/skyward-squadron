@@ -276,7 +276,10 @@ function M5(ohne){const K=ohne?'ren':'koji',v=(a,b)=>ohne?b:a;
   ...grp(85,'f6f',2,90,300,.4,{from:'s'}),...grp(86,'tbf',4,90,100,.25),...grp(90,'sb2c',3,140,100,.3),evt(92,'jagdheim'),
   say(93,K,v('Unsere sind weg, Ren. Leer geschossen oder unten. Es sind nur noch wir beide.','Von unserer Gruppe ist keiner mehr oben. Nur noch wir zwei.')),
   say(99,'funk','Zweite Welle! Die Flak trifft nichts, sie schießt nach Gehör!'),...grp(100,'tbf',4,100,95,.25),...grp(103,'f6f',4,80,105,.35),...grp(105,'sb2c',4,90,100,.3),...grp(111,'tbf',3,160,95,.3,{dmin:1}),...grp(113,'sb2c',2,160,160,.4,{dmin:2}),
-  say(121,K,v('Sie drehen ab. Unter uns brennt alles.','Sie drehen ab. Unter mir brennt alles.')),evt(127,'end')],
+  say(121,K,v('Sie drehen ab. Unter uns brennt alles.','Sie drehen ab. Unter mir brennt alles.')),
+  // Das Zählen aus Mission 1 kehrt wieder, nur fragt jetzt der Boden
+  evt(126,'v',{v:22}),say(127,'funk','Eten an alle Jäger. Meldet euch.'),say(133,'funk','Eten an alle Jäger. … Irgendwer.'),say(138.4,'ren',v('Takigawa.','Takigawa. Und der Junge neben mir.')),
+  ...(ohne?[]:[say(142,'koji','Sakaki.')]),say(146,'funk','… Verstanden. Zwei.'),say(151.4,'ren','Heute Morgen lagen die Schiffe so dicht, man hätte zu Fuß über die Lagune gehen können.'),evt(158,'end')],
  objs:[{id:'n1',t:'Hiranos Splitterschutzwall hält',kind:'protect'}],
  note:'Am 17. Februar 1944 fielen bei Sonnenaufgang 72 Hellcats über Truk her. Rund 90 japanische Jäger kamen nach und nach hoch, am Nachmittag flog fast keiner mehr. Etwa 40 Flakgeschütze ohne Feuerleitradar schützten das Atoll, die großen Kriegsschiffe waren abgezogen. In zwei Tagen sanken über 40 Schiffe, rund 250 Flugzeuge wurden zerstört. Die Amerikaner verloren 25 Flugzeuge.'}}
 /* Mission 4 in zwei Fassungen: mit Kōji (m4) und ohne ihn (m4b, wenn Kōji über den Russell-Inseln verwundet und heimgeschickt wurde). Gleicher Angriff, andere Stimmen im Funk.
