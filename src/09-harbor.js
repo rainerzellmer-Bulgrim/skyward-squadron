@@ -7,7 +7,7 @@ function spawnOwn(k,x,d,o={}){const D=AL[k];al.push({k,d:D,x,y:H+TER.D-d,hp:D.hp
 function ownShips(){const L=TER.L||{},all=(L.own||[]).filter(o=>AL[o[0]].ship).length,lost=al.filter(a=>a.own&&a.d.ship&&a.lost).length;return{all,lost,left:all-lost}}
 function upOwn(a,dt){a.t+=dt;a.hit-=dt;const d=a.d;if(a.zug!=null)return; // der Zug fährt in upZug (08-zug.js)
  if(a.st==='past'||a.st==='gone')return;
- a.y+=(V+(LEVELS[lvl].fest?0:d.dv||0))*dt;if(d.ship&&!LEVELS[lvl].fest)trail(a,dt);
+ if(a.si&&a.st==='ship')siFahrt(a,dt);else a.y+=(V+(LEVELS[lvl].fest||SI&&a.lost?0:d.dv||0))*dt;if(d.ship&&!LEVELS[lvl].fest)trail(a,dt);
  if(a.y>H+XB+(d.wl||60)+40){a.st=a.st==='sink'||a.st==='burnt'?'gone':'past';return}
  if(a.st==='burnt'){if(R()<dt*7)fx.push({x:a.x+rr(-10,10),y:a.y+rr(-8,8),vx:rr(4,14),vy:V*.92,life:rr(2,3),m:3,r:rr(10,18),k:1,dk:1});if(R()<dt*8)fx.push({x:a.x+rr(-8,8),y:a.y+rr(-6,6),vx:0,vy:V,life:.35,m:.35,r:rr(5,9),k:6});return} // ausgebrannt: Feuer und Rauch
  if(a.st==='sink'){a.sk=(a.sk||0)+dt;if(R()<dt*14)fx.push({x:a.x+rr(-d.wr,d.wr)*.6,y:a.y+rr(-d.wl,d.wl)*.6,vx:rr(-6,6),vy:V*.9,life:1.8,m:1.8,r:rr(10,18),k:1,dk:1});
@@ -19,13 +19,13 @@ function upOwn(a,dt){a.t+=dt;a.hit-=dt;const d=a.d;if(a.zug!=null)return; // der
 function ownFlak(a,dt){const A=a.d.aa;if(!A||a.y<-XT+10||a.y>H+XB-20)return;if(A.mg)ownMg(a,A.mg,dt);if((a.gc-=dt)>0)return;a.gc=A.rate*rr(.8,1.25);
  const[t,m]=flakTgt(a,A.rng);if(!t)return;snd(A.r>=30?'aa5':'aa25',{x:a.x,y:a.y,v:.8,rj:.1});
  const v=velOf(t),T=m/320,sc=A.sc*(1-A.acc*.6);for(let i=0;i<(A.n||1);i++){const bx=t.x+v[0]*T+rr(-sc,sc),by=t.y+v[1]*T+rr(-sc,sc);a.ta=Math.atan2(by-a.y,bx-a.x);
-  const q=d=>d[i%d.length]||[0,0],[mx,my]=a.d.tu.length?q(a.d.tu):[0,0];muzzle(a.x+mx+Math.cos(a.ta)*12,a.y+my+Math.sin(a.ta)*12,a.d.ship?5:4);ev.push({t:T+i*.09,f:()=>ownBurst(bx,by,A.r,A.dm)})}}
+  const q=d=>d[i%d.length]||[0,0],[mx,my]=a.d.fl?a.d.fl[R()*a.d.fl.length|0]:a.d.tu.length?q(a.d.tu):[0,0];muzzle(a.x+mx+Math.cos(a.ta)*12,a.y+my+Math.sin(a.ta)*12,a.d.ship?5:4);ev.push({t:T+i*.09,f:()=>ownBurst(bx,by,A.r,A.dm)})}}
 function flakTgt(a,rng){let t=null,m=rng*rng;for(const e of en){if(e.dead||e.d.g||e.st==='out'||e.y<-XT+10||e.y>H+XB-40)continue;const q=(e.x-a.x)**2+(e.y-a.y)**2;if(q<m){m=q;t=e}}return[t,Math.sqrt(m)]}
 function ownBurst(x,y,r,dm){snd('flak',{x,y,rj:.12,v:.45});fx.push({x,y,vx:rr(-8,8),vy:V*.6,life:1.5,m:1.5,r:r*.95,k:4},{x,y,vx:0,vy:0,life:.16,m:.16,r:r*.8,k:5});
  for(const e of en)if(!e.dead&&!e.d.g&&(e.x-x)**2+(e.y-y)**2<r*r){e.byP=e.byK=e.byJ=false;e.byF=true;hurt(e,dm)}}
 function ownMg(a,M,dt){a.mc=(a.mc??rr(0,M.rate))-dt;if(a.mc>0)return;if(!(a.mn>0)){const[t]=flakTgt(a,M.rng);if(!t){a.mc=.3;return}a.mt=t;a.mn=M.n;a.mo=rr(-.8,.8)}
  const t=a.mt;if(!t||t.dead||t.st==='out'){a.mn=0;a.mc=.4;return}
- const oy=(a.d.wl||0)*a.mo*.7,x=a.x,y=a.y+oy,v=velOf(t),q=Math.hypot(t.x-x,t.y-y)/560,an=Math.atan2(t.y+v[1]*q-y,t.x+v[0]*q-x)+rr(-.07,.07);if(!a.d.tu.length||!a.d.ship)a.ta=an;
+ const oy=(a.d.wl||0)*a.mo*.7,x=a.x+(a.d.fl?(t.x<a.x?-1:1)*a.d.wr*.7:0),y=a.y+oy,v=velOf(t),q=Math.hypot(t.x-x,t.y-y)/560,an=Math.atan2(t.y+v[1]*q-y,t.x+v[0]*q-x)+rr(-.07,.07);if(!a.d.tu.length||!a.d.ship)a.ta=an;
  pb.push({x,y,vx:Math.cos(an)*560,vy:Math.sin(an)*560,d:1,k:0,al:1,fl:1,nh:M.rng*1.25/560});muzzle(x,y,3);if(a.mn===M.n)snd('aa25',{x,y,v:.4,rj:.15});a.mc=--a.mn>0?.085:M.rate*rr(.7,1.4)}
 /* Drehbuch: Sperrfeuer der Batterien rund um den Hafen. Sprengwolken über der Einflugschneise, dur = Sekunden, n = Dichte; Ren wird davon nicht getroffen */
 let SPR=null;MEV.sperr=o=>{SPR={t:o.dur||8,c:0,n:o.n||1}};
@@ -35,7 +35,7 @@ MEV.phos=o=>{for(const a of al)if(a.own&&!a.d.ship&&a.st==='ship'&&a.y>-XT-160&&
  for(let i=0;i<26;i++)ev.push({t:.3+i*.28+R()*.2,f:()=>{if(i<3)snd('puff',{x:a.x,y:a.y});fx.push({x:a.x+rr(-26,26),y:a.y+rr(-20,20),vx:rr(-4,12),vy:V*.95,life:rr(2.4,3.6),m:3.6,r:rr(14,24),k:1,wt:1});
   if(i<8)for(let j=0;j<3;j++){const w=rr(0,TAU);fx.push({x:a.x,y:a.y,vx:Math.cos(w)*rr(50,110),vy:Math.sin(w)*rr(50,110)+V,life:rr(.5,.9),m:.9,r:rr(3,6),k:1,wt:1})}}})}};
 /* Treffer an einem eigenen Schiff: Funken, Rauch nach Zustand, bei hp 0 sinkt es */
-function shipHit(a,dm,q){if(a.zug!=null){zugHit(a,dm,q);return}if(a.k==='bruecke'){brueckeHit(a,dm);return}if(a.lost||a.st!=='ship'||a.inv)return;if(!q){a.hit=.08;snd('hitShip',{x:a.x,y:a.y,rj:.15})}a.hp-=dm*DIF[dif].ad*1.5;if(R()<(q?.1:.5))hitFx(a.x+rr(-a.d.wr,a.d.wr)*.6,a.y+rr(-a.d.wl,a.d.wl)*.6,.8);if(a.hp<=0)shipDown(a)}
+function shipHit(a,dm,q){if(a.si){siHit(a,dm,q);return}if(a.zug!=null){zugHit(a,dm,q);return}if(a.k==='bruecke'){brueckeHit(a,dm);return}if(a.lost||a.st!=='ship'||a.inv)return;if(!q){a.hit=.08;snd('hitShip',{x:a.x,y:a.y,rj:.15})}a.hp-=dm*DIF[dif].ad*1.5;if(R()<(q?.1:.5))hitFx(a.x+rr(-a.d.wr,a.d.wr)*.6,a.y+rr(-a.d.wl,a.d.wl)*.6,.8);if(a.hp<=0)shipDown(a)}
 function shipDown(a){a.lost=1;if(a.d.ship&&LEVELS[lvl].fest){schiffBrennt(a);return}if(!a.d.ship){a.st='burnt';boom(a.x,a.y,1.3);debris(a.x,a.y,8,110);tx.push({x:a.x,y:a.y-40,s:a.d.lost||'Zerstört',c:'#c45a4c',life:2.4});if(a.pid)objSet(a.pid,'fail');return}
  a.st='sink';boom(a.x,a.y,1.4);if(a.d.boom)blast(a);for(let i=0;i<4;i++)ev.push({t:.4+i*.5,f:()=>boom(a.x+rr(-a.d.wr,a.d.wr)*.5,a.y+rr(-a.d.wl,a.d.wl)*.6,.8)});
  tx.push({x:a.x,y:a.y-40,s:a.k==='tanker'?'Tanker verloren':'Schiff verloren',c:'#c45a4c',life:2});if(a.pid)objSet(a.pid,'fail');
@@ -53,7 +53,7 @@ function shipTargets(e){const w=e.tgt||e.d.tgt||'ship';return al.filter(a=>a.own
 function initStrafer(e){e.hd=Math.PI/2;e.gs=e.d.dive?e.d.dive.gs:e.d.gs;e.sp=1;e.tc=rr(.3,.9)*(e.d.tur?e.d.tur.rate:1);e.hp0=e.hp}
 function upStrafer(e,dt){const d=e.d;if(e.hd==null)initStrafer(e);
  if(!e.tg||e.tg.st!=='ship'||e.tg.y<e.y+20){ // höchstens zwei Mitchells je Schiff, die zweite versetzt daneben; die übrigen halten ihre Bahn
-  const by=t=>en.filter(o=>o!==e&&!o.dead&&o.tg===t),c=shipTargets(e).filter(t=>by(t).length<2).sort((a,b)=>Math.abs(a.x-e.x)+(a.y-e.y)*.3+by(a).length*90-Math.abs(b.x-e.x)-(b.y-e.y)*.3-by(b).length*90);
+  const by=t=>en.filter(o=>o!==e&&!o.dead&&o.tg===t),c=shipTargets(e).filter(t=>by(t).length<(t.d.viel||2)).sort((a,b)=>Math.abs(a.x-e.x)+(a.y-e.y)*.3+by(a).length*90-(a.d.viel?220:0)-Math.abs(b.x-e.x)-(b.y-e.y)*.3-by(b).length*90+(b.d.viel?220:0));
   e.tg=c[0]||null;e.bombed=0;e.off=0;if(e.tg){const o=by(e.tg)[0];if(o)e.off=(e.x>=o.x?1:-1)*40}}
  const T=e.tg;let want=Math.PI/2;
  if(T){const tx=T.x+(e.off||0),ty=T.y+V*.6;want=Math.atan2(ty-e.y,tx-e.x);want=cl2(want,Math.PI/2-.75,Math.PI/2+.75)} // nie gegen die Flugrichtung

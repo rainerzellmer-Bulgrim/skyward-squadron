@@ -10,11 +10,11 @@ function guns(dt){if(st!='play'||P.dead>0||P.halt)return;const pl=P.pl;P.mc-=dt;
 
 /* Verbündete: halten ihren Platz im Verband (fx, fy), der Rottenflieger (wing) folgt dem Spieler. Zustände:
    fly, burn (brennt, fliegt weiter), fall (stürzt), leave (fliegt aus dem Bild), dive (Sturzangriff), pull (abfangen und heim), gone */
-function makeAllies(L){return(L.allies||[]).map((a,i)=>{const d=AL[a.k];return{...a,d,i,hp:d.hp,mhp:d.hp,fx:a.x??300,fy:a.y??736,x:a.wing?P.x+62:a.x,y:H+XB+90+(a.y||600)*.25,st:'fly',t:0,ph:R()*6,gc:rr(.4,1.4),gs:1,rot:Math.PI,hit:0}}).map(a=>(isWm(a)?wmInit(a):a.jagd&&jgInit(a),a))}
+function makeAllies(L){return(L.allies||[]).filter(a=>!a.wenn||SAVE.sto.f[a.wenn]!==0).map((a,i)=>{const d=AL[a.k];return{...a,d,i,hp:d.hp,mhp:d.hp,fx:a.x??300,fy:a.y??736,x:a.wing?P.x+62:a.x,y:H+XB+90+(a.y||600)*.25,st:'fly',t:0,ph:R()*6,gc:rr(.4,1.4),gs:1,rot:Math.PI,hit:0}}).map(a=>(isWm(a)?wmInit(a):a.jagd&&jgInit(a),a))}
 const gAl=(a,G)=>Array.isArray(G.ally)?G.ally.includes(a.k):a.k==G.ally; // gehört der Verbündete zu denen, die der Auftrag schützt?
 const flying=a=>a.st=='fly'||a.st=='burn'||a.st=='dive';
 function allyHit(a,d){a.hit=.08;snd('hitE',{x:a.x,y:a.y,v:.6,rj:.2});if(R()<.3)hitFx(a.x+rr(-8,8),a.y+rr(-8,8),.7);if(a.inv)return;if(a.sw)d*=a.fern>=.6?2.4:.9;a.hp-=d*.5*DIF[dif].ad/DIF[dif].dm;if(a.hp<=0)allyDown(a)}
-function allyDown(a){a.st='fall';a.lost=1;a.vx=rr(-40,40);a.vy=rr(30,60);a.spin=rr(-1.2,1.2);boom(a.x,a.y,.8);if(a.pid&&!a.d.ship)objSet(a.pid,'fail');if(a.sw&&SW){objSet('n1','fail');SW.rc=0;RAD=null;if(!SW.ph)swSay('verlust')}tx.push({x:a.x,y:a.y-30,s:a.k=='val'||a.d.bom?'Bomber verloren':'Maschine verloren',c:'#c45a4c',life:1.8});
+function allyDown(a){if(SI&&a.sw){siRaus(a);return}a.st='fall';a.lost=1;a.vx=rr(-40,40);a.vy=rr(30,60);a.spin=rr(-1.2,1.2);boom(a.x,a.y,.8);if(a.pid&&!a.d.ship)objSet(a.pid,'fail');if(a.sw&&SW){objSet('n1','fail');SW.rc=0;RAD=null;if(!SW.ph)swSay('verlust')}tx.push({x:a.x,y:a.y-30,s:a.k=='val'||a.d.bom?'Bomber verloren':'Maschine verloren',c:'#c45a4c',life:1.8});
  if(a.strag)for(const o of OBS)if(o.kind==='protect')objSet(o.id,'fail');
  const G=LEVELS[lvl].goal;if(G&&G.t=='protect'&&a.who==G.who){radio('funk','Sakaki ist getroffen!');ev.push({t:2.6,f:()=>endMission(0,'Kōji abgeschossen')})}
  if(G&&G.t=='escort'&&gAl(a,G)){const left=al.filter(b=>gAl(b,G)&&!b.lost).length;if(left<G.need[dif])ev.push({t:2.2,f:()=>endMission(0,'Zu viele Bomber verloren')})}}

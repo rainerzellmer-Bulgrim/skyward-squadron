@@ -53,6 +53,10 @@ const EN={
   nose:{rng:220,dps:6,v:330},bomb:{rng:110,dm:60,acc:.6},tur:{rate:3,n:1,v:300,rng:180,acc:.3,arc:.4,sp:.18,min:70}}, // zwei 20 mm in den Flügeln, Heckschütze mit zwei 7,62 mm
  tbm3:{n:'TBM-3 Avenger',s:'tbm3',r:34,hp:42,sc:1,ai:'strafer',rot:0,vy:172,tr:.6,gs:.84,bd:7,ram:0,
   nose:{rng:200,dps:5,v:330},bomb:{rng:130,dm:55,acc:.55},tur:{rate:2.8,n:1,v:330,rng:200,acc:.35,arc:.3,sp:.16,min:70}},
+ /* Mission 14 (08-schiff.js): tbmt = Avenger mit Torpedo, f4ut/f6ft = Jäger, die die Flak der Zerstörer niederhalten, pbm = Flugboot als Fühlungshalter, nicht abzuschießen, nur zu vertreiben */
+ tbmt:{n:'TBM-3 Avenger mit Torpedo',s:'tbm3',r:34,hp:40,sc:1,ai:'torp',rot:0,vy:112,tr:1.25,gs:.84,bd:7,ram:0,tur:{rate:2.6,v:330,rng:210,arc:.3,sp:.16,min:70}},
+ f4ut:{n:'F4U-1D Corsair',s:'f4ud',r:25,hp:27,sc:1,ai:'strafer',rot:0,vy:215,tr:1,gs:.86,bd:8,ram:0,nose:{rng:235,dps:10,v:340}},
+ pbm:{n:'PBM-5 Mariner',s:'pbm',r:46,hp:120,sc:1,ai:'schatten',rot:0,bd:6,ram:0},
  f4ud:{n:'F4U-1D Corsair',s:'f4ud',r:25,hp:27,sc:1,ai:'ftr',rot:0,vy:270,tr:.9,bd:8,ram:10,rate:1.25,burst:{n:3,v:315},rng:400,tgt:.3,
   tac:'bz',rotte:2,app:['high','side','rear','high'],ret:1,acc:.68,nerve:1.1,ev:['dive','dive','roll']},
  f6f5:{n:'F6F-5 Hellcat',s:'f6f5',r:25,hp:28,sc:1,ai:'ftr',rot:0,vy:255,tr:.97,bd:8,ram:10,rate:1.25,burst:{n:3,v:315},rng:380,tgt:.3,
@@ -100,6 +104,10 @@ const AL_OWN={
  jca:{n:'Schwerer Kreuzer',s:'jca',ship:1,g:1,hp:210,r:50,wr:22,wl:128,dv:-4,tu:[[0,-88],[0,-70],[0,-52],[0,70],[0,90]],ts:'tur_aa',aa:{rate:.7,n:2,rng:440,r:32,dm:6,sc:46,acc:.55,mg:{rate:.8,n:6,rng:300}}}, // Myōkō-Klasse: 12,7-cm-Flak und viele 25-mm-Rohre
  jbb:{n:'Schlachtschiff',s:'jbb',ship:1,g:1,hp:300,r:60,wr:27,wl:136,tu:[[0,-91],[0,-67],[0,47],[0,86]],ts:'tur_mid',aa:{rate:.6,n:2,rng:450,r:32,dm:6,sc:46,acc:.55,mg:{rate:.6,n:7,rng:310}}}, // Kongō-Klasse (Haruna): liegt fest, dicht mit 12,7-cm-Flak und 25-mm-Drillingen besetzt
  jcv:{n:'Flugzeugträger',s:'jcv',ship:1,g:1,hp:180,r:60,wr:24,wl:140,tu:[],aa:{rate:.9,n:2,rng:420,r:30,dm:5,sc:46,acc:.5,mg:{rate:.8,n:6,rng:300}}}, // Unryū-Klasse (Amagi, Katsuragi): fertig gebaut, aber ohne Flugzeuge
+ /* Mission 14: fl = Lage der Flakrohre, viel = so viele Angreifer dürfen zugleich auf dieses Schiff zielen; die 46-cm-Türme zeichnet 08-schiff.js */
+ yamato:{n:'Schlachtschiff Yamato',s:'yamato',ship:1,g:1,hp:1000,r:70,wr:31,wl:204,viel:5,tu:[],fl:[[21,23],[-21,23],[21,-3],[-21,-3],[21,-29],[-21,-29],[21,42],[-21,42]],aa:{rate:.42,n:3,rng:480,r:30,dm:3,sc:58,acc:.4,mg:{rate:.4,n:7,rng:330}}},
+ ydd:{n:'Zerstörer',s:'jdds',ship:1,g:1,hp:110,r:30,wr:17,wl:61,tu:[[0,-35],[0,7],[0,41]],ts:'tur_dd',aa:{rate:.95,rng:380,r:28,dm:3,sc:48,acc:.5,mg:{rate:1.1,n:5,rng:280}}},
+ yahagi:{n:'Leichter Kreuzer Yahagi',s:'jcl',ship:1,g:1,hp:200,r:44,wr:15,wl:121,tu:[],fl:[[9,30],[-9,30],[9,-10],[-9,-10]],aa:{rate:.9,n:2,rng:420,r:28,dm:3,sc:52,acc:.45,mg:{rate:.8,n:5,rng:300}}},
  muni:{n:'Munitionsschiff',s:'maru',ship:1,g:1,hp:46,r:34,wr:20,wl:92,tu:[],boom:1,aa:{rate:2.6,rng:300,r:22,dm:2,sc:46,acc:.3,mg:{rate:1.9,n:4,rng:240}}}, // Frachter mit Munition: geht er unter, fliegt er in die Luft
  revet:{n:'Splitterschutzwall',s:'zero',draw:'revet',g:1,hp:52,r:30,tgt:1,lost:'Der Splitterschutzwall ist getroffen'}, // Erdwall am Flugfeld mit einer Zero, daneben Hirano
  aaj:{n:'Flakstellung',s:'flak',g:1,hp:20,r:19,inv:1,tu:[[0,0]],ts:'tur_aa',aa:{rate:1.35,rng:420,r:30,dm:6,sc:38,acc:.5,mg:{rate:1.3,n:5,rng:300}}}, // 25-mm-Zwillinge und 12,7-cm-Batterien rund um den Hafen
@@ -472,6 +480,50 @@ const M13={id:'m13',after:'m13_nach',before:'m13_vor',name:'Klinge',date:'19. M�
   ...grp(98,'tbm3',4,110,90,.25),...grp(101,'f6f5',2,160,160,.4),...grp(103,'sb2c4',4,130,80,.3),...grp(105,'f4ud',2,120,240,.4,{dmin:1}),say(110,'iwase','Sie drehen ab! Nach Süden, hinaus aufs Meer!'),evt(117,'kehr')],
  objs:[{id:'n1',t:'Alle vier kommen heim',kind:'schwarm'}],
  note:'Am 19. März 1945 stellte sich die neue 343. Marinefliegergruppe aus Matsuyama den Trägerflugzeugen entgegen, die Kure angriffen: 54 Shiden-Kai (andere Quellen: bis zu 72 Jäger) gegen mehr als 300. Sie meldete 52 Abschüsse, die Amerikaner 63. Wirklich verloren gingen 15 Jäger mit 13 Piloten auf der einen, 14 Jäger mit sieben Piloten und etwa elf andere Maschinen auf der anderen Seite. Ren, sein Schwarm und ihr Kampf über dem Hafen sind erfunden.'};
+/* Mission 14: offene See südwestlich von Kyūshū, tiefe Wolken, Regen */
+const TER_M14={type:'reef',pal:'storm',seed:147,open:1e9,islands:[],structs:[],defs:[]};
+/* Kräfteverhältnis nach der Geschichte (H-Gram 44 der US Navy, Wikipedia „Operation Ten-Go“, „Yamato“, „Yahagi“, „Asashimo“, USNI, USSBS-Befragung Nr. 32): Am 7. April 1945 fuhren die Yamato, der Leichte Kreuzer
+   Yahagi und acht Zerstörer nach Okinawa. Geplant war Jagdschutz nur von 6 bis 10 Uhr, danach war der Himmel über den Schiffen leer. Um 6:57 Uhr fiel die Asashimo mit Maschinenschaden zurück; sie wurde mittags allein versenkt.
+   Ab 10:14 Uhr hielten zwei Mariner-Flugboote Fühlung; die Yamato schoss um 10:17 Uhr mit der Hauptartillerie auf sie, ohne Treffer. Ab 12:32 Uhr griffen in Wellen 386 Trägerflugzeuge an (Zahl der meisten Quellen).
+   Die Hamakaze sank gegen 12:47 Uhr, die Yahagi lag kurz nach Beginn gestoppt und sank gegen 14:05 Uhr. Torpedos trafen die Yamato vor allem an Backbord. Sie kenterte und explodierte um 14:23 Uhr. Die Flak schoss dicht, traf aber
+   wenig: zehn amerikanische Flugzeuge gingen verloren. Im Spiel: Ren und höchstens drei Kameraden gegen rund hundertzwanzig in Wellen, die Flak der Schiffe trifft selten, zwei Zerstörer und der Kreuzer
+   sind nicht zu retten, die Yamato auch nicht. Wann genau die Hülse, die Lampe, der Schwarm: alles erfunden. In Wahrheit war mittags kein japanischer Jäger mehr da */
+const YSCHWARM=[{k:'shiden',sw:1,who:'kuri',slot:[-56,34],y:734,wenn:'m13_kuri'},{k:'shiden',sw:1,who:'natsume',slot:[56,34],y:734,wenn:'m13_natsume'},{k:'shiden',sw:1,who:'iwase',slot:[108,66],y:766,wenn:'m13_iwase'}];
+const er=(t,...s)=>evt(t,'einer',{s}); // Funkspruch des ersten, der noch lebt
+const M14={id:'m14',after:'m14_nach',before:'m14_vor',name:'Das letzte Schiff',date:'7. April 1945',place:'Ostchinesisches Meer',act:3,layer:'Meer',pl:'n1k2',terrain:TER_M14,v:84,still:1,rain:1,tint:'rgba(58,66,72,.34)',zelle:1.45,titel:'14:23 UHR',wort:'Zurückgekehrt',
+ art:['yamato','jcl','jdds','tur_dd','tur_yam','pbm','zero52'],obj:'Flieg über der Yamato, solange der Treibstoff reicht.',goal:{t:'schiff'},allies:YSCHWARM,
+ schwarm:{zeit:13,sag:{leer:'Trommeln leer, Oberleutnant. Bleiben Sie hinter uns.',fern:[['natsume','Nicht so weit weg! In der Suppe finden wir uns nie wieder!'],['kuri','Ich sehe Sie nicht mehr! Herr Oberleutnant!'],['iwase','Wo sind Sie? Hier ist alles grau!']],
+  deck:[['natsume','Hinter Ihnen. Hab ihn.'],['iwase','Einer im Nacken, ich komme!'],['kuri','Ich sehe ihn! Ich bin dran!']],verlust:[]}},
+ schiff:{marke:.4,spaet:22,aus:34,torp:4,knall:863,
+  flotte:[['yamato',240,404,'Yamato'],['yahagi',236,42,'Yahagi'],['ydd',98,128,'Kasumi'],['ydd',388,118,'Isokaze'],['ydd',58,382,'Hamakaze'],['ydd',424,360,'Yukikaze'],['ydd',84,640,'Hatsushimo'],['ydd',402,622,'Fuyutsuki'],['ydd',244,744,'Suzutsuki']],
+  tank:[[0,1],[80,.9],[90,.62],[132,.52],[140,.48],[164,.4],[186,.31],[198,.25]],uhr:[[0,580],[24,592],[54,614],[62,617],[80,632],[86,737],[96,752],[130,772],[138,797],[164,810],[198,822]],
+  sag:{weg:[['natsume','Er zieht in die Wolken. Der kommt wieder, und er redet dabei mit der halben Welt.'],['ren','Er zieht in die Wolken. Er hat längst alles gemeldet.']],
+   huelse:'Einer hat sie aufgehoben. Weiße Schürze. Er winkt … Er winkt mit beiden Armen.',huelsezu:[['ren','Die Männer müssen auf ihre Posten. Die Hülse steckt noch neben meinem Sitz.']],
+   befehl:'Kanoya an Schwarm Takigawa: Treibstoff erreicht. Umkehren. Das ist ein Befehl.',lampe:'Die Brücke blinkt uns an. Kurz, lang … „Genug. Geht nach Hause.“',
+   mahn:[['natsume','Oberleutnant. Die Nadel. Sehen Sie auf die Nadel.'],['kuri','Herr Oberleutnant? Meine Lampe leuchtet rot.'],['iwase','Oberleutnant, ich fliege gleich auf Dampf!'],['ren','Ich brauche nur noch einen Anflug. Nur noch einen.']],
+   spaet:[['natsume','Jetzt reicht es nicht mehr bis Kanoya. Das wissen Sie.'],['ren','Bis Kanoya reicht es nicht mehr.']],
+   ab:[['natsume','Schwarm dreht ab. … Sie schießt immer noch. Hören Sie das?'],['kuri','Wir lassen sie allein. Wir lassen sie doch allein, oder?'],['iwase','Wir drehen ab. … Dreitausend Mann. Und wir drehen ab.'],['ren','Ich drehe ab. … Sie schießt immer noch.']],
+   oel:'Hier fuhr heute Morgen einer hinterher. Er wollte aufholen.',leer:[['kuri','Mein Motor steht. Er steht einfach.'],['iwase','Das war der letzte Tropfen. Alle aufs Wasser.'],['natsume','Trocken. Wir gehen aufs Wasser, Oberleutnant.'],['ren','Der Motor steht. Wie still das ist.']],
+   donner:[['kuri','War das ein Gewitter?'],['iwase','Donner. … Oder?'],['natsume','Nicht umdrehen, Oberleutnant.'],['ren','Das war kein Donner.']],
+   raus:{kuri:'Ich verliere Öl! Ich muss … Es tut mir leid, ich muss zurück!',natsume:'Kühler ist hin. Ich fliege heim, solange er noch dreht. Machen Sie keinen Unsinn.',iwase:'Getroffen! Motor läuft noch. Ich humple nach Hause!'}}},
+ script:[er(3,['natsume','Wolken auf sechshundert Metern. Darunter ist das Zimmer niedrig.'],['iwase','Wolken auf sechshundert Metern. Mein Funkgerät kriegt nasse Füße.'],['kuri','Man sieht gar nicht, wo das Meer aufhört.'],['ren','Wolken auf sechshundert Metern. Kein Mensch weit und breit.']),
+  evt(5,'allein',{x:150}),say(9,'ren','Ein Zerstörer, ganz allein. Er blinkt: Maschinenschaden. Kommt nach.'),evt(13,'regenwand',{h:1000,a:.62,v:96}),
+  er(16,['kuri','Der wird doch wieder schneller? Herr Oberleutnant?'],['iwase','Allein da draußen. Kein schöner Platz.'],['natsume','Allein. Das ist da draußen kein guter Zustand.'],['ren','Er wird immer kleiner.']),evt(17,'schiffe'),
+  er(26,['kuri','Da! Da ist … Das ist kein Schiff. Das ist eine Insel.'],['iwase','Großer Himmel. Das ist kein Schiff, das ist ein Stadtteil.'],['natsume','Da ist sie. Zwölf Jahre Marine, und ich habe sie nie gesehen.'],['ren','Da ist sie. Die Yamato.']),
+  evt(31,'abloes'),say(32,'funk','Hier die letzten beiden Zeros. Unser Treibstoff ist zu Ende. Ihr seid jetzt der Luftschutz. Viel Glück.'),evt(36,'huelse',{dur:15}),say(37.5,'ren','Kuzes Sohn kocht auf diesem Schiff. Die Hülse, tief über das Achterdeck. Ruhig halten.'),
+  evt(50,'regenwand',{h:620,a:.4}),evt(53,'schatten',{dur:27}),er(54.5,['natsume','Flugboote. Zwei. Am Rand der Wolken. Die zählen uns.'],['kuri','Da oben ist etwas Großes! Zwei davon!'],['iwase','Dicke Brummer im Dunst, zwei Stück!'],['ren','Zwei Flugboote am Rand der Wolken. Sie zählen uns.']),
+  evt(60,'salve'),say(60.5,'funk','Yamato an Flugzeuge: Hauptartillerie feuert. Abstand halten!'),er(66,['kuri','Mir klingeln die Ohren! In der Luft!'],['iwase','Das habe ich in den Zähnen gespürt!'],['natsume','Achtzehn Zoll. Auf zwei Flugboote.'],['ren','Das Meer hat sich geduckt.']),
+  say(72,'ren','Sie leben noch. So nah, und sie haben nicht einmal gewackelt.'),evt(80,'sprung',{z:['Zwei Stunden.','Nichts als Regen.','Niemand löst sie ab.']}),
+  say(88,'funk','Der einzelne Zerstörer hat Flugzeuge gemeldet. Seitdem antwortet er nicht.'),evt(90,'regenwand',{h:700,a:.5}),say(93.5,'funk','Ausguck: Flugzeuge, Backbord voraus! … Über hundert. Über zweihundert.'),evt(95.5,'tanks'),
+  ...grp(96,'f6f5',4,90,100,.3),...grp(98,'sb2c4',4,120,80,.3),er(100,['natsume','Zusatztanks weg. Rottenweise. Zuerst die mit den Bomben.'],['ren','Es sind nicht zweihundert. Es hört gar nicht auf.']),...grp(102,'tbmt',2,38,34,1.1),...grp(104,'f4ut',2,120,240,.4),...grp(105,'f4ud',2,110,260,.4,{from:'s'}),
+  ...grp(107,'sb2c4',4,130,75,.25),...grp(109,'tbmt',2,60,360,.9),say(110,'ren','Torpedos! Die Tiefen zuerst, bevor sie werfen!'),...grp(112,'f6f5',4,80,105,.3),evt(113,'untergang',{n:'Yahagi',brennt:1,wx:-14}),...grp(114,'sb2c4',3,150,90,.3),
+  ...grp(116,'tbmt',3,30,34,.8),evt(118,'untergang',{n:'Hamakaze'}),er(119.5,['kuri','Der Zerstörer da … Der war doch eben noch da!'],['iwase','Der bricht einfach durch. Einfach mittendurch.'],['natsume','Zerstörer verloren. Nicht hinsehen. Weiter.'],['ren','Eben war da noch ein Zerstörer.']),...grp(121,'f4ut',2,100,280,.4),...grp(123,'f6f5',2,140,200,.4,{from:'s',dmin:1}),
+  er(129,['iwase','Sie drehen ab! Haben wir … Sie drehen ab!'],['kuri','Sie fliegen weg! Haben wir gewonnen?'],['natsume','Sie drehen ab. Nicht freuen.'],['ren','Sie drehen ab.']),evt(131,'regenwand',{h:560,a:.45,v:80}),say(134,'funk','Ausguck: zweite Welle. Wieder von Backbord.'),
+  ...grp(136,'f6f5',4,90,100,.3),...grp(138,'tbmt',3,28,34,.8),...grp(140,'sb2c4',4,120,80,.25),...grp(143,'f4ud',4,80,105,.3),...grp(145,'tbmt',3,30,36,.8),say(147,'ren','Alle von links. Sie wollen, dass sie auf eine Seite fällt.'),...grp(149,'sb2c4',4,130,75,.25),...grp(151,'f4ut',2,130,220,.4),
+  ...grp(153,'tbmt',3,34,30,.8),...grp(156,'f6f5',4,80,105,.3,{from:'s'}),...grp(158,'sb2c4',3,150,90,.3),...grp(161,'tbmt',2,40,40,.8),evt(164,'rueckruf'),...grp(166,'f4ud',2,120,240,.4),...grp(168,'tbmt',3,30,34,.8),...grp(171,'sb2c4',4,120,80,.25),
+  ...grp(174,'f6f5',4,90,100,.3),...grp(177,'tbmt',3,34,34,.8),...grp(181,'sb2c4',4,120,80,.25),evt(183,'untergang',{n:'Kasumi',brennt:1,wx:-6}),...grp(184,'f4ud',4,80,105,.3),...grp(187,'tbmt',3,30,34,.8),...grp(191,'f6f5',4,90,100,.3)],
+ objs:[{id:'n1',t:'Die Meldehülse ist an Bord der Yamato',nein:'Die Meldehülse blieb neben dem Sitz',kind:'huelse'},{id:'n2',t:'Höchstens vier Torpedos trafen, solange du da warst',nein:'Mehr als vier Torpedos trafen, solange du da warst',kind:'torp'}],
+ note:'Am 7. April 1945 sank die Yamato auf dem Weg nach Okinawa, angegriffen von 386 Trägerflugzeugen. Von 3.332 Mann überlebten rund 270. Auch die Yahagi und vier der acht Zerstörer gingen verloren, die Amerikaner verloren zehn Flugzeuge. Jagdschutz gab es nur bis etwa zehn Uhr, mittags war kein japanischer Jäger mehr da: Rens Schwarm, die Hülse und die Lampe sind erfunden. Ob das Öl nur für einen Weg reichte, ist umstritten.'};
 /* ===== KAMPAGNE: 19 Missionen in vier Akten (siehe Story-Dokument). script fehlt = in Vorbereitung ===== */
 const ACTS=['Akt I · Weißer Reiher · 1943','Akt II · Akane · 1944','Akt III · Feuersturm · 1944/45','Akt IV · Kikusui · 1945'];
 const LEVELS=[
@@ -519,6 +571,6 @@ const LEVELS=[
   say(112,'koji','Sie lassen ab. Halt durch, Ren. Noch eine Stunde bis Buin.'),evt(118,'end')],
  objs:[{id:'n1',t:'Vier Corsairs vor dem Motortreffer',kind:'kills',ty:'f4u',n:4}],
  note:'Am 12. Juni 1943 fingen rund neunzig alliierte Jäger einen japanischen Jagdvorstoß nordwestlich und östlich der Russell-Inseln ab. 25 japanische Maschinen gingen verloren, die Alliierten verloren fünf amerikanische und eine neuseeländische. Schon am 7. Juni hatte ein ähnlicher Vorstoß über den Inseln schwere Verluste gebracht.'},
-M4(0),M4(1),M5(0),M5(1),M6(0),M6(1),M7,M8(0),M8(1),M9,M10,M11,M12,M13,
-...[['Das letzte Schiff','7. April 1945','Ostchinesisches Meer',3,'Meer'],['Kirschblütenzweige','April 1945','vor Okinawa',3,'Meer'],['Kentas Flug','Mai 1945','vor Okinawa',3,'Meer'],['Mustangs','Juli 1945','Kantō-Ebene',3,'Land: Bahnknoten'],
- ['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+14),name,date,place,act,layer,terrain:TER_M1}))];
+M4(0),M4(1),M5(0),M5(1),M6(0),M6(1),M7,M8(0),M8(1),M9,M10,M11,M12,M13,M14,
+...[['Kirschblütenzweige','April 1945','vor Okinawa',3,'Meer'],['Kentas Flug','Mai 1945','vor Okinawa',3,'Meer'],['Mustangs','Juli 1945','Kantō-Ebene',3,'Land: Bahnknoten'],
+ ['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+15),name,date,place,act,layer,terrain:TER_M1}))];

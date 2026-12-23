@@ -726,6 +726,18 @@ SPECS.n1k2 = { fit: 1, // Kawanishi N1K2-J Shiden-Kai Modell 21: Spannweite 12,0
     wing: { gl: 26, sp: .09, c: '#29341f', under: '#8a8c86', emblem: { ...HINO44, u: .6, r: .66 }, idLE: IJN_LE } } };
 SPECS.n1k2w = { ...SPECS.n1k2, paint: { ...SPECS.n1k2.paint, stripes: [] } }; // Rottenflieger und die übrigen Maschinen: ohne das weiße Band des Schwarmführers
 for (const [n, o] of [['sb2c4', 'sb2c'], ['tbm3', 'tbf']]) { const P = SPECS[o + '@2'].paint; SPECS[n] = { ...SPECS[o + '@2'], prop: { ...SPECS[o].prop, n: n === 'sb2c4' ? 4 : 3 }, paint: { ...P, body: { c: '#18222f', gloss: 46, spec: 0.24 }, wing: { ...P.wing, c: '#18222f', under: '#18222f', gl: 46, sp: 0.16 } } }; } // Glossy Sea Blue; SB2C-4 mit Vierblattschraube
+SPECS.pbm = { // Martin PBM-5 Mariner: Flugboot, Spannweite 36 m, Länge 24 m, Knickflügel mit zwei großen Sternmotoren am Knick, schräge Seitenleitwerke, drei Waffentürme
+  fit: 1,
+  fuse: { y0: -12.4, y1: 11.4, n: 2.5, W: [[0, .1], [.08, .4], [.25, .95], [.45, 1.45], [.65, 1.6], [.82, 1.5], [.93, 1.1], [1, .35]], H: [[0, .2], [.08, .6], [.25, 1.15], [.45, 1.6], [.65, 1.75], [.82, 1.6], [.93, 1.15], [1, .35]], Z: [[0, .8], [.3, .3], [.6, 0], [1, -.05]] },
+  nac: { x: 4.5, y0: -2.6, y1: 5.2, n: 2.1, Z: 1.5, W: [[0, .12], [.2, .55], [.5, .95], [.8, 1.0], [1, .86]], H: [[0, .12], [.2, .55], [.5, .95], [.8, 1.0], [1, .86]], spinner: { y0: 5.15, y1: 5.7, r: .3 }, prop: { R: 2.45, n: 4 }, exh: { y0: 3.4, dy: .3, n: 3, z: 0 } },
+  wing: { span: 18, cr: 5.0, ct: 1.9, le0: 3.0, le1: 1.2, u0: .3, t0: .16, t1: .09, z0: 1.2, dih: 3, camber: .02 },
+  stab: { span: 4.6, cr: 2.2, ct: 1.6, le0: -9.4, le1: -9.7, u0: .85, t0: .1, z0: 1.7 },
+  fins: [{ x: 4.5, cr: 2.6, ct: 1.5, le0: -9.0, le1: -9.8, u0: .5, t0: .1, z0: .9, z1: 3.6 }, { x: -4.5, cr: 2.6, ct: 1.5, le0: -9.0, le1: -9.8, u0: .5, t0: .1, z0: .9, z1: 3.6 }],
+  canopy: CAN([[0, .3], [.2, .7], [.5, .8], [.8, .65], [1, .05]], [[0, .05], [.2, .5], [.5, .6], [.8, .45], [1, .04]], 8.6, 5.8),
+  turret: [{ y: 10.4, r: .6, guns: 2 }, { y: -1.2, r: .62, guns: 2 }], pilot: { y: 7.6 }, tail: [0, -12.2, 1.4],
+  paint: { fs: [-9.0, -6.0, -3.0, 0.0, 3.0, 6.0, 9.0], body: { c: '#2b3a4a', gloss: 26, spec: .14 }, nac: { c: '#2b3a4a', ring: '#17191e', pin: '#17191e' }, spin: { c: '#1d2024' },
+    wing: { gl: 26, sp: .1, c: '#2b3a4a', under: '#a6adb2', emblem: { ...SPECS.tbm3.paint.wing.emblem, u: .7, r: 1.1 } } },
+};
 SPECS.a6m2w = { ...SPECS.a6m2, paint: { ...SPECS.a6m2.paint, stripes: [] } };
 
 /* ---------- Gegnerflugzeuge der Obsidian-Armada ---------- */
@@ -1031,6 +1043,34 @@ const MODELS = {
     for (const y of [1.7, 0.7]) m.ellipsoid([2.2, y, 1.35], [0.34, 0.42, 0.3], MT.FUNNEL, 6, 12);
     shipKit(m, { masts: [[1.95, 3.6, 3.1, 1.6, 1.1]], rafts: [[-2.05, 2.6, 1.5], [-2.05, 4.8, 1.5]] });
     return finishModel(m, { hullW: hw, deckW: y => FD.W(clamp((y + 11.0) / 21.1, 0, 1)), funTop: 1.6, mats: { ...JNAVY, [MT.FDECK]: { c: '#3f4a3a', metal: 1, gloss: 24, spec: 0.2, pat: 'fdeck', deck: '#454a37' } } });
+  } },
+  yamato: { build: () => { // Schlachtschiff Yamato, April 1945: 263 m lang, sehr breit; drei Drillingstürme 46 cm (eigene Sprites tur_yam), zwei Drillinge 15,5 cm vorn und achtern, mittschiffs ein Wald aus 12,7-cm- und 25-mm-Flak, ein schräger Schornstein
+    const m = new Mesh(), hw = hull(m, -14, 14, [[0, .95], [.05, 1.45], [.18, 1.95], [.36, 2.12], [.58, 2.1], [.74, 1.6], [.87, .95], [.95, .5], [1, .06]], 0.7);
+    for (const y of [6.7, 4.05, -6.3]) kDisc(m, 0, y, 0.74, 1.28, 0.16, MT.STEEL);
+    kBox(m, 0, -4.4, 2.75, 2.5, 0.8, 0.74, MT.SUPER); kBox(m, 0, -3.4, 2.3, 1.75, 0.5, 1.5, MT.SUPER);
+    for (const [y, d] of [[2.45, 1], [-4.25, -1]]) { kBox(m, 0, y - 0.42, y + 0.42, 0.86, 0.42, 1.56, MT.STEEL); for (const q of [-.2, 0, .2]) m.cylY(q, 1.95, d > 0 ? y + 0.35 : y - 1.25, d > 0 ? y + 1.25 : y - 0.35, 0.05, MT.GUNM, 6); }
+    kBox(m, 0, 0.35, 1.55, 1.05, 1.5, 1.9, MT.SUPER); kBox(m, 0, 0.5, 1.4, 0.8, 0.9, 3.3, MT.SUPER); kBox(m, 0, 0.72, 1.12, 1.9, 0.16, 4.15, MT.STEEL); kDisc(m, 0, 0.92, 4.4, 0.32, 0.2, MT.STEEL);
+    m.ellipsoid([0, -0.85, 2.1], [0.6, 0.92, 1.35], MT.FUNNEL, 10, 18); m.ellipsoid([0, -1.05, 3.3], [0.42, 0.66, 0.16], MT.DARK, 6, 14);
+    kBox(m, 0, -3.0, -2.2, 0.85, 1.1, 1.9, MT.SUPER); kDisc(m, 0, -2.6, 3.05, 0.3, 0.16, MT.STEEL);
+    for (const s of [1, -1]) {
+      for (const y of [1.75, 0.75, -0.25, -1.25, -2.25, -3.25]) { kDisc(m, s * 1.62, y, 1.05, 0.36, 0.24, MT.STEEL); for (const q of [-.09, .09]) m.cylY(s * 1.62 + q, 1.36, y, y + 0.62, 0.035, MT.GUNM, 6); } // sechs 12,7-cm-Zwillinge je Seite
+      for (const [x, y] of [[1.98, 2.6], [1.98, 1.25], [1.99, .25], [1.99, -.75], [1.99, -1.75], [1.98, -2.75], [1.9, -3.9], [1.05, 2.2], [1.1, 1.2], [1.1, -.1], [1.1, -1.75], [1.1, -2.7], [1.02, -3.9], [.62, 8.7], [.75, -8.2], [.7, -9.2], [1.5, 5.4], [1.55, -5.1]]) { kDisc(m, s * x, y, Math.abs(y) > 4.5 ? 0.78 : x < 1.5 ? 1.32 : 0.86, 0.19, 0.1, MT.STEEL); m.cylY(s * x, Math.abs(y) > 4.5 ? .95 : x < 1.5 ? 1.5 : 1.04, y, y + 0.36, 0.045, MT.GUNM, 5); } // 25-mm-Drillinge
+      kBox(m, s * 0.85, -12.9, -11.1, 0.16, 0.12, 0.74, MT.STEEL, 5, 4, 12); // Katapulte
+    }
+    kBox(m, 0, -13.5, -13.1, 0.5, 0.22, 0.74, MT.STEEL); m.cylY(0, 1.0, -13.9, -12.9, 0.05, MT.DARK, 5);
+    shipKit(m, { hatch: [[0, -10.4, 0.72, 1.0, 1.0], [0, 9.6, 0.72, 0.5, 0.45]], chains: [[0.3, 9.6, 12.6, 0.72], [-0.3, 9.6, 12.6, 0.72]], glass: [[0, 1.42, 3.15, 0.8, 0.08], [0, 1.57, 2.2, 0.9, 0.08]],
+      masts: [[0, -1.95, 2.3, 2.6, 1.9]], vents: [[0.4, -7.9, 0.72], [-0.4, -7.9, 0.72]], bollards: [[1.1, 9.0, 0.72], [-1.1, 9.0, 0.72], [1.2, -11.6, 0.72], [-1.2, -11.6, 0.72]] });
+    return finishModel(m, { hullW: hw, funTop: 3.3, mats: JNAVY });
+  } },
+  tur_yam: { build: () => turret({ base: 1.3, house: 1.16, hh: 0.5, barrels: 3, gap: 0.52, len: 2.75, br: 0.15 }) },
+  jcl: { build: () => { // Leichter Kreuzer der Agano-Klasse (Yahagi): sehr schlank, drei Doppeltürme 15,2 cm, ein breiter Schornstein, Flugzeugdeck achtern
+    const m = new Mesh(), hw = hull(m, -9.2, 9.4, [[0, .5], [.06, .72], [.3, .86], [.6, .86], [.78, .62], [.92, .3], [1, .05]], 0.55);
+    for (const [y, d, z] of [[5.6, 1, .58], [4.2, 1, .82], [-6.6, -1, .58]]) { kDisc(m, 0, y, z, 0.6, 0.14, MT.STEEL); kBox(m, 0, y - 0.42, y + 0.42, 0.6, 0.36, z + .12, MT.STEEL); for (const q of [-.17, .17]) m.cylY(q, z + .32, d > 0 ? y + .35 : y - 1.35, d > 0 ? y + 1.35 : y - .35, 0.05, MT.GUNM, 6); }
+    kBox(m, 0, -2.6, 3.3, 1.05, 0.55, 0.56, MT.SUPER); kBox(m, 0, 2.0, 3.1, 0.75, 0.95, 1.1, MT.SUPER); kBox(m, 0, 2.2, 2.9, 0.9, 0.2, 2.05, MT.STEEL); m.ellipsoid([0, 0.75, 1.5], [0.42, 0.95, 0.95], MT.FUNNEL, 8, 16);
+    kBox(m, 0, -4.6, -2.7, 1.25, 0.12, 0.95, MT.STEEL);
+    for (const s of [1, -1]) for (const y of [2.6, 1.3, 0.2, -0.9, -2.0]) { kDisc(m, s * .68, y, 0.9, 0.2, 0.1, MT.STEEL); m.cylY(s * .68, 1.05, y, y + .4, 0.045, MT.GUNM, 5); }
+    shipKit(m, { boats: [[.62, -3.6, 1.05]], rafts: [[-.6, -3.5, 1.05]], chains: [[.14, 7.2, 8.6, .56], [-.14, 7.2, 8.6, .56]], glass: [[0, 2.96, 1.9, .7, .07]], masts: [[0, 1.75, 2.0, 1.7, 1.2], [0, -1.5, 1.2, 1.6, .9]], hatch: [[0, -8, .56, .4, .5]] });
+    return finishModel(m, { hullW: hw, funTop: 2.45, mats: JNAVY });
   } },
   bunker: { build: () => { // achteckiger Betonbunker
     const m = new Mesh();

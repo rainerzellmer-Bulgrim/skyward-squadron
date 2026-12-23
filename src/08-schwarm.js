@@ -30,9 +30,9 @@ function upSchwarm(a,dt){const w=a.d.sw;if(!a.w){a.w=w;a.x=P.x+a.slot[0]*1.6;a.h
    else if(T)wmGuns(a,T,dt)}}
  a.gs=1;dmgSmoke(a.x,a.y+a.d.r*.3,a.hp/a.mhp,dt,a.d.r/26)}
 /* Ziel im vorderen Kegel */
-function swZiel(a){let b=null,m=330;for(const e of en){if(e.dead||e.d.g||e.st==='out'||e.y>a.y-30||!onScr(e,-4))continue;const dx=Math.abs(e.x-a.x),dy=a.y-e.y;if(dx>dy*.5+16)continue;const q=dx*1.5+dy;if(q<m){m=q;b=e}}return b}
+function swZiel(a){if(SI&&SI.ph===3)return null;let b=null,m=330;for(const e of en){if(e.dead||e.d.g||e.st==='out'||e.y>a.y-30||!onScr(e,-4))continue;const dx=Math.abs(e.x-a.x),dy=a.y-e.y;if(dx>dy*.5+16)continue;const q=dx*1.5+dy;if(q<m){m=q;b=e}}return b}
 /* Ein Schritt für den ganzen Schwarm: Rückendeckung, Funk, Umkehr */
-function upSw(dt){if(!SW||st!=='play'||P.dead>0)return;const S1=SW,M=swM();S1.rc-=dt;S1.dc=(S1.dc||0)-dt;
+function upSw(dt){if(!SW||st!=='play'||P.dead>0||SI&&SI.ph===3)return;const S1=SW,M=swM();S1.rc-=dt;S1.dc=(S1.dc||0)-dt;
  if(!S1.ph){const los=M.filter(a=>swDa(a)&&a.fern>=.6);if(los.length)swSay('fern');if(!P.ca&&!S1.s.leer&&!RAD&&flying(swMann('natsume'))){S1.s.leer=1;radio('natsume',S1.L.sag.leer)}
   if(S1.dc<=0){S1.dc=.25;for(const e of en){if(e.d.ai!=='ftr'||e.dead||e.st!=='warn'&&e.st!=='run'||!onScr(e,20)||e.y<P.y-120&&Math.abs(e.x-P.x)<90)continue;const T=ftrT(e);if(T!==P&&!(T&&T.sw)||M.some(a=>a.deck===e))continue;
     const a=M.filter(a=>swDicht(a)&&a.dcd<=0&&a!==T).sort((p,q)=>Math.hypot(p.x-e.x,p.y-e.y)-Math.hypot(q.x-e.x,q.y-e.y))[0];if(!a)break;a.deck=e;a.dt2=3.6;swSay('deck');break}}return}

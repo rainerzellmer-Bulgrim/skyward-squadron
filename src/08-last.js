@@ -7,7 +7,7 @@
    LZ.ph: 0 Flug, 1 Anflug, 2 hochgezogen, 3 schwarz. Wert für die Geschichte: <id>_zug. */
 let LZ=null;
 const lzInit=L=>{LZ=L.last?{L:L.last,ph:0,t:0,q:0,sw:0,zug:null,T:null,min:H,k:0}:null;if(LZ)ZG={ph:0}}; // ZG für das Flugdeck und die letzten Anflüge der anderen
-const stumm=()=>!!(ZG&&ZG.ph||LZ&&LZ.ph); // Ton gedämpft, Musik schweigt, Knöpfe weg
+const stumm=()=>!!(ZG&&ZG.ph||LZ&&LZ.ph||SI&&(SI.ph===3||SI.sw>.5)); // Ton gedämpft, Musik schweigt, Knöpfe weg
 /* Wie viel ist verloren? Ab fünf von acht steht das dunkle Ende offen. In Szenen als Bedingung {if dunkel} */
 const VERLUST=[f=>f.hiranotot,f=>f.m7&&!f.m7_n1,f=>f.m8&&!f.m8_n1,f=>(+f.ruf||0)<0,f=>f.kojistill,f=>(+f.herz||0)<(+f.pflicht||0),f=>f.berichtschoen,f=>f.kojiheim];
 const dunkel=f=>VERLUST.filter(v=>v(f)).length>=5;

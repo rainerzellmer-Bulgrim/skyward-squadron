@@ -1,7 +1,7 @@
 /* ===== DREHBUCH: Manga-Szenen mit Entscheidungen =====
    Schreibweise (eine Anweisung pro Zeile):
    = LAYOUT [dunkel]        neue Seite. Layouts: 1, 2, 3, 2v, 1-2, 2-1, 4, s2, s3, w3, 1-3
-   [bild optionen]          neues Panel. Figur (ren, koji, otaka, hirano, akane, shimura, sho, fumi, mitsu, arai, hayase, morita, tom, natsume, iwase, kuri) mit Bild (nah, augen, halb, profil, rücken, cockpit),
+   [bild optionen]          neues Panel. Figur (ren, koji, otaka, hirano, akane, shimura, sho, fumi, mitsu, arai, hayase, morita, tom, natsume, iwase, kuri, kuze) mit Bild (nah, augen, halb, profil, rücken, cockpit),
                             Ausdruck (ruhig, ernst, zorn, trauer, schreck, lacht, lächelt, müde, kalt, weint), Seite (links, rechts),
                             Extras (schatten, haube, brille, fokus, linien, regen, silh) und Hintergrund (siehe BG in 06-manga.js).
                             ~klang spielt beim Erscheinen einen Klang aus MX (04-audio.js), z. B. ~siren; der Hintergrund bestimmt die Geräuschkulisse (AMB in 09-ton.js).
@@ -1971,5 +1971,172 @@ ren (denkt): Sie haben Angst. Nicht vor den Amerikanern.
 [umschlag jacke]
 > Kōji steckt den Brief in seine Jacke. Er sagt niemandem etwas.
 @ende m13
+`,
+m14_vor:`
+= 1
+[kanoya]
+> Kanoya, am Südende von Kyūshū, 4. April 1945. Die Gruppe ist hierher verlegt worden, näher an Okinawa. Neben der Piste blühen die Kirschen.
+= 2-1
+[zero steigt formation]
+> Jeden Tag landen Maschinen aus dem Norden. Alte, geflickte. Manche Piloten haben noch nie über Wasser navigiert. Sie sind sehr jung und sehr höflich.
+{if !m13_natsume} [ren augen kalt links]
+{if !m13_natsume} ren (denkt): Diese Höflichkeit kenne ich.
+{if m13_natsume} [natsume nah ernst kanoya]
+{if m13_natsume} natsume: Starren Sie nicht hin, Oberleutnant. Die merken das.
+[ren nah kalt links kanoya]
+ren (denkt): Keiner von ihnen fragt nach einem Fallschirm.
+= 1
+[kuze nah lächelt kanoya]
+> Der Wart seiner Shiden-Kai heißt Kuze. Er spricht mit Motoren, und wenn es sein muss, auch mit Offizieren.
+= 2
+[kuze nah ernst kanoya]
+kuze: Sie fliegen über die Flotte, hört man. Über die Yamato.
+[ren nah kalt links kanoya]
+ren: Das ist geheim. Wer sagt so etwas?
+= 1-2
+[kuze nah lächelt kanoya]
+kuze: Mein Sohn. Isamu, neunzehn. Er kocht auf ihr Reis für dreitausend Mann. Im Februar hat er geschrieben, er habe jetzt den größten Topf der Marine. Seitdem nichts.
+[huelse]
+> Eine Meldehülse. Man wirft sie aus dem Flugzeug, wenn der Funk schweigen muss. Kuze hat ein rotes Band daran genäht.
+[kuze augen müde]
+kuze: Da steht nur drin, dass seine Mutter gesund ist. Und wo der Hausschlüssel liegt.
+? Die Hülse nehmen. -> ja {herz+1, set kuzeja}
+? „Ich bin kein Briefträger.“ -> nein {pflicht+1, set kuzenein}
+:ja
+= 1
+[ren nah ernst links kanoya]
+ren: Schürze?
+kuze: Weiß. Er verliert sie ständig. Sie erkennen ihn daran, dass er winkt. Er winkt allem, was fliegt.
+-> sechster
+:nein
+= 1
+[kuze nah müde kanoya]
+> Kuze nickt. Am nächsten Morgen steckt die Hülse neben dem Sitz, sauber festgeklemmt. Keiner von beiden sagt etwas dazu.
+:sechster
+= 1
+[yamatosee abend]
+> 6. April. Am Nachmittag läuft sie aus. Ein Schlachtschiff, ein Kreuzer, acht Zerstörer. Das Öl, sagt man, reicht für einen Weg.
+= 2
+[ren profil kalt links baracke]
+ren (denkt): Vater baut Boote, die zurückkommen. Alles andere, sagt er, ist nur Holz auf dem Wasser.
+[ren nah müde links baracke]
+ren (denkt): Wie nennt er dann das da?
+= 1
+[schwarmtafel]
+> Der Jagdschutz: von sechs bis zehn Uhr. Danach nichts. Rens Schwarm fliegt zuletzt, mit Zusatztanks. Er soll bleiben, solange der Treibstoff reicht. Dann soll er umkehren.
+= 2-1
+[dämmerung]
+> 7. April 1945.
+[ren augen müde links]
+> Auf den Tag genau vor zwei Jahren ist er zum ersten Mal mit Kōji nach Guadalcanal geflogen. Er zählt nach, wer von damals noch lebt.
+[ren nah kalt links kanoya]
+> Er braucht dafür eine Hand.
+@mission m14
+`,
+m14_nach:`
+{if m14=down} -> oel
+{if m14=lose} -> wasser
+= 2 dunkel
+[shidenkai steigt formation ruhig]
+> 14:23 Uhr. Die Küste ist schon in Sicht. Hinter ihnen wird es hell.
+[ren augen schreck links]
+> Kein Ton. Der Ton braucht noch lange.
+-> saeule
+:wasser
+= 1
+[meer]
+> Der Motor bleibt stehen, vierzig Kilometer vor der Küste. Er setzt die Maschine auf das Wasser. Ein Fischer zieht ihn an der Schwimmweste ins Boot.
+= 2
+[ren nah müde links meer]
+ren (denkt): Ich wollte nicht weg. Das ist kein Befehl, den man melden kann.
+[ren augen schreck links]
+> Der alte Mann rudert nicht mehr. Er sieht an Ren vorbei, nach Südwesten.
+-> saeule
+:oel
+= 1 dunkel
+[oelmeer]
+> Er treibt zwischen Männern, die alle dieselbe Farbe haben. Das Öl ist überall. Jemand singt. Jemand anders bittet ihn, leiser zu singen.
+= 2
+[ren nah schreck links meer]
+ren (denkt): Wo ist sie? Sie war doch eben noch da. Man kann so etwas Großes nicht verlieren.
+[ren augen weint links]
+> Jemand schiebt ihm ein Stück Holz hin. Es ist die Tür von einem Vorratsschrank. Die Hand trägt einen weißen Ärmel. Dann ist sie weg.
+:saeule
+= 1
+[saeule ~blast]
+> Eine Säule aus Rauch, höher als die Wolken. Man sieht sie bis nach Kagoshima, erzählt man später.
+= 1 dunkel
+[schwarz]
+> 3.332 Mann waren an Bord. Etwa 270 leben noch.
+{if m14=down} -> zurueck
+= 1
+[kanoya regen]
+> Kanoya, am Abend. Es regnet auf die Kirschblüten. Der Befehl ist kurz: Über das Schiff wird nicht gesprochen.
+-> zaehlen
+:zurueck
+= 1
+[kanoya]
+> Ein Zerstörer hat sie aufgelesen, nachts, ohne Licht. Die Überlebenden bringt man fort, damit sie nichts erzählen. Ren darf nach zwei Tagen zurück nach Kanoya. Auch er darf nichts erzählen.
+:zaehlen
+= 2
+[ren profil kalt links kanoya]
+{if m14_n2} ren (denkt): Vier Torpedos habe ich gezählt. Höchstens vier. Es waren noch so viele übrig.
+{if !m14_n2} ren (denkt): Irgendwann habe ich aufgehört, die Blasenbahnen zu zählen.
+{if !m13_kuri} [ren nah müde links kanoya]
+{if !m13_kuri} ren (denkt): Kuri hätte gefragt, wie man dreitausend Briefe schreibt.
+{if m13_kuri} [kuri nah trauer kanoya]
+{if m13_kuri} kuri: Dreitausend, Herr Oberleutnant. Wer schreibt denn dreitausend Briefe?
+= 1
+[kuze nah lächelt kanoya]
+kuze: Und? Ist sie wirklich so groß?
+= 2
+{if m14_n1} [ren nah ernst links kanoya]
+{if m14_n1} ren: Einer mit weißer Schürze hat sie aufgehoben. Er hat gewinkt. Mit beiden Armen.
+{if !m14_n1} [ren nah trauer links kanoya]
+{if !m14_n1} ren: Die Hülse ist nicht angekommen. Es tut mir leid.
+{if m14_n1} [kuze nah weint kanoya]
+{if m14_n1} kuze: Das ist er. Sehen Sie? Das ist er!
+{if !m14_n1} [kuze nah lächelt kanoya]
+{if !m14_n1} kuze: Ach, das macht nichts. Er weiß ja, wo der Schlüssel liegt.
+= 1
+[kuze nah lächelt kanoya]
+kuze: Und wann läuft sie wieder ein?
+? „Sie läuft nicht mehr ein.“ -> wahr {herz+1, set kuzewahr}
+? Schweigen. Es ist ein Befehl. -> stumm {pflicht+1, set kuzestumm}
+:wahr
+= 2-1
+[ren nah trauer links kanoya]
+ren: Sie läuft nicht mehr ein, Kuze.
+[kuze augen schreck]
+> Der Wart nimmt einen Schraubenschlüssel vom Tuch und wischt ihn ab. Er wischt sehr lange.
+[kuze nah weint kanoya]
+kuze: Danke, Herr Oberleutnant. Ich hätte sonst jeden Tag gefragt.
+-> nacht
+:stumm
+= 1-2
+[ren nah kalt links kanoya]
+ren: Das darf ich nicht sagen.
+[kuze nah lächelt kanoya]
+kuze: Natürlich. Ist ja geheim. Dann wird es wohl noch dauern.
+[ren augen trauer links]
+> Von da an fragt Kuze jeden Morgen, ob es etwas Neues gibt.
+:nacht
+= 1 dunkel
+[huelse nacht]
+> In dieser Nacht näht Kuze ein neues rotes Band. Er sagt, man wisse nie, wer noch etwas zu verschicken habe.
+= 1
+[flugheim]
+> Atsugi, Mitte April. Wieder ein Umschlag aus Nagano.
+= 1-2
+[umschlag gerade]
+> Die Schrift ist gerader geworden. Jemand hat mit der linken Hand geübt.
+[koji nah trauer baracke]
+koji (denkt): Wenn er es weiß, kommt er. Ohne Befehl. Und dann stellen sie ihn an die Wand.
+[koji augen kalt]
+koji (denkt): Das ist der Grund. Das ist der ganze Grund.
+= 1
+[umschlag jacke]
+> Er schiebt den zweiten Brief zu dem ersten. Beide sind ungeöffnet. Beide sind schwerer, als Papier sein sollte.
+@ende m14
 `,
 };

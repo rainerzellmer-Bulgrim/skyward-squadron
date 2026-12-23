@@ -29,7 +29,7 @@ function boot(save, ih = 800) {
     get st(){return st}, get P(){return P}, get en(){return en}, get pb(){return pb}, get eb(){return eb}, get al(){return al}, get SAVE(){return SAVE}, get RES(){return RES},
     get lvl(){return lvl}, get TER(){return TER}, get V(){return V}, get lt(){return lt}, get cy(){return cy}, set dif(v){dif=v}, get dif(){return dif}, get MG(){return MG}, get fx(){return fx}, DIF, GRPS, eraOf, datum, get ERA(){return ERA},
     PL, EN, AL, GUNS, LEVELS, SCENES, CH, BG, MPL, MPOSE, EXB, LAY, mComp, story, mTap, newCampaign, resume, startMissionId, afterMission, startLevel, action,
-    openLog, campTap, campDown, campMove, campUp, titleTap, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3, MX, ownShips, shipHit, signal, sigOpen, sigTS, KPRIO, TONP, tonFrame, tonBtn, get Klang(){return Klang}, mCond, mEff, replayM, pauseTap, get XT(){return XT}, get XB(){return XB}, get RPL(){return RPL}, appBack, appPause, appResume, get FN(){return FN}, get S(){return S}, feZiel, riOrt, RMOT, feGlut, get SIGO(){return SIGO}, ENDEN, film, get UEB(){return UEB}, get ZW(){return ZW}, get ZG(){return ZG}, get LZ(){return LZ}, get RI(){return RI}, get BZ(){return BZ}, zugHit, brueckeHit, zugHalt, bzWagen, get OBS(){return OBS}, riTrifft, windO, dunkel, MEV, objSet, get SW(){return SW}, swM, swWeg, klappen, get JST(){return JST}, lastAll, zgText, set st(v){st=v},
+    openLog, campTap, campDown, campMove, campUp, titleTap, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3, MX, ownShips, shipHit, signal, sigOpen, sigTS, KPRIO, TONP, tonFrame, tonBtn, get Klang(){return Klang}, mCond, mEff, replayM, pauseTap, get XT(){return XT}, get XB(){return XB}, get RPL(){return RPL}, appBack, appPause, appResume, get FN(){return FN}, get S(){return S}, feZiel, riOrt, RMOT, feGlut, get SIGO(){return SIGO}, ENDEN, film, get UEB(){return UEB}, get ZW(){return ZW}, get ZG(){return ZG}, get LZ(){return LZ}, get RI(){return RI}, get BZ(){return BZ}, zugHit, brueckeHit, zugHalt, bzWagen, get OBS(){return OBS}, riTrifft, windO, dunkel, MEV, objSet, get SW(){return SW}, swM, swWeg, klappen, get SI(){return SI}, siHeim, siTank, siUhr, siHit, siY, get JST(){return JST}, lastAll, zgText, set st(v){st=v},
   };`;
   const fn = new Function(...Object.keys(env), bundleJs() + '\n' + api);
   return fn(...Object.values(env));
@@ -70,7 +70,7 @@ test('Drehbuch: Szenen, Sprünge, Figuren, Bilder, Seiten und Missionen stimmen'
     for (const o of ops) {
       if (o.k === 'page') { page(); assert.ok(g.LAY[o.lay], `${id}: Layout ${o.lay}`); slots = g.LAY[o.lay].length; }
       if (o.k === 'pan') { const t = o.toks[0]; assert.ok(g.CH[t] || g.BG[t] || g.MPL[t], `${id}: Bild ${t}`); if (o.c) cond = 1; else used++;
-        for (const k of o.toks.slice(1)) assert.ok(g.BG[k] || g.EXB[k] || g.MPOSE[k] || k[0] === '#' || (k[0] === '~' && g.MX[k.slice(1)]) || ['nah', 'augen', 'halb', 'profil', 'rücken', 'cockpit', 'links', 'rechts', 'schatten', 'haube', 'brille', 'fokus', 'linien', 'regen', 'silh', 'formation', 'brennt', 'dunkel', 'spiegel', 'ruhig', 'strich', 'liste', 'jacke', 'voll'].includes(k), `${id}: Zusatz ${k}`); }
+        for (const k of o.toks.slice(1)) assert.ok(g.BG[k] || g.EXB[k] || g.MPOSE[k] || k[0] === '#' || (k[0] === '~' && g.MX[k.slice(1)]) || ['nah', 'augen', 'halb', 'profil', 'rücken', 'cockpit', 'links', 'rechts', 'schatten', 'haube', 'brille', 'fokus', 'linien', 'regen', 'silh', 'formation', 'brennt', 'dunkel', 'spiegel', 'ruhig', 'strich', 'liste', 'jacke', 'voll', 'gerade'].includes(k), `${id}: Zusatz ${k}`); }
       if (o.k === 'say' && o.w) assert.ok(g.CH[o.w], `${id}: Figur ${o.w}`);
       if (o.k === 'jump') { assert.ok(o.to in lab, `${id}: Marke ${o.to}`); if (!o.c) [used, slots] = atCh; } // nächster Zweig beginnt beim Stand der Entscheidung
       if (o.k === 'choice') atCh = [used, slots];
@@ -114,6 +114,7 @@ test('Akt II: alte Spielstände am Ende von Akt I gehen mit Mission 6 weiter, be
     g.mTap(240, 400); assert.equal(g.MG.id, 'm11_vor', 'nach Mission 10 kommt Mission 11'); assert.equal(play(g, o => heim ? o.length - 1 : 0, () => heim ? 'down' : 'win'), 'ende'); assert.equal(g.MG.endp, 'm11'); assert.ok(heim ? g.SAVE.sto.f.nichtgewarnt : g.SAVE.sto.f.gewarnt);
     g.mTap(240, 400); assert.equal(g.MG.id, 'm12_vor', 'nach Mission 11 kommt Mission 12'); assert.equal(play(g, o => heim ? o.length - 1 : 0, () => heim ? 'down' : 'win'), 'ende'); assert.equal(g.MG.endp, 'm12'); assert.ok(heim ? g.SAVE.sto.f.tomdavor : g.SAVE.sto.f.tomschuss);
     g.mTap(240, 400); assert.equal(g.MG.id, 'm13_vor', 'nach Mission 12 kommt Mission 13'); assert.equal(play(g, o => heim ? o.length - 1 : 0, () => heim ? 'down' : 'win'), 'ende'); assert.equal(g.MG.endp, 'm13'); assert.ok(heim ? g.SAVE.sto.f.zurmaschine : g.SAVE.sto.f.amtisch);
+    g.mTap(240, 400); assert.equal(g.MG.id, 'm14_vor', 'nach Mission 13 beginnt Akt IV'); assert.equal(play(g, o => heim ? o.length - 1 : 0, () => heim ? 'down' : 'win'), 'ende'); assert.equal(g.MG.endp, 'm14'); assert.ok(heim ? g.SAVE.sto.f.kuzestumm && g.SAVE.sto.f.kuzenein : g.SAVE.sto.f.kuzewahr && g.SAVE.sto.f.kuzeja);
     g.mTap(240, 400); assert.equal(g.st, 'log'); g.render(); g.st = 'title'; g.render(); g.titleTap(240, 580); assert.equal(g.st, 'log', 'hier endet die Geschichte bisher');
   }
 });
@@ -521,7 +522,7 @@ test('Geschichte: jeder Weg führt zum Aktende, jede Szene, Zeile und Antwort is
       } else if (o.k === 'scene') return go(o.id, 0, { ...S.f });
       else if (o.k === 'mission') {
         const L = g.LEVELS.find(l => l.id === o.id), f0 = { ...S.f }, ob = L.objs || [], b = L.base || L.id; assert.ok(L.script, 'Mission ohne Drehbuch: ' + o.id);
-        for (const r of ['win', 'lose', 'down']) for (let i = 0; i < 1 << ob.length; i++) { const x = { ...f0, [b]: r, ruf: (+f0.ruf || 0) + (L.still ? 0 : r === 'win' ? 1 : -1) }; ob.forEach((q, j) => { x[b + '_' + q.id] = i >> j & 1; }); for (const a of L.zwei && r === 'win' ? ['ren', 'er', 'leer'] : [0]) go(L.after, 0, a ? { ...x, [L.zwei.wert]: a } : x); if (L.schwarm) for (const w of r === 'down' ? ['heim'] : ['heim', 'weiter']) for (const n of [0, 1]) for (const o of [0, 1]) go(L.after, 0, { ...x, [b + '_weg']: w, [b + '_kuri']: w === 'heim' ? 1 : 0, [b + '_natsume']: n, [b + '_iwase']: o }); if (L.zeuge && r === 'win') for (const n of [0, 3]) go(L.after, 0, { ...x, [b + '_an']: n }); if (L.last && r === 'win') for (const z of ['selbst', 'hand', ...(g.dunkel(x) ? ['ende'] : [])]) go(L.after, 0, { ...x, [b + '_zug']: z }); } return;
+        for (const r of ['win', 'lose', 'down']) for (let i = 0; i < 1 << ob.length; i++) { const x = { ...f0, [b]: r, ruf: (+f0.ruf || 0) + (L.still ? 0 : r === 'win' ? 1 : -1) }; ob.forEach((q, j) => { x[b + '_' + q.id] = i >> j & 1; }); if (L.schiff) x[b + '_weg'] = r === 'lose' ? 'spaet' : 'heim'; for (const a of L.zwei && r === 'win' ? ['ren', 'er', 'leer'] : [0]) go(L.after, 0, a ? { ...x, [L.zwei.wert]: a } : x); if (L.schwarm && !L.schiff) for (const w of r === 'down' ? ['heim'] : ['heim', 'weiter']) for (const n of [0, 1]) for (const o of [0, 1]) go(L.after, 0, { ...x, [b + '_weg']: w, [b + '_kuri']: w === 'heim' ? 1 : 0, [b + '_natsume']: n, [b + '_iwase']: o }); if (L.zeuge && r === 'win') for (const n of [0, 3]) go(L.after, 0, { ...x, [b + '_an']: n }); if (L.last && r === 'win') for (const z of ['selbst', 'hand', ...(g.dunkel(x) ? ['ende'] : [])]) go(L.after, 0, { ...x, [b + '_zug']: z }); } return;
       } else if (o.k === 'ende') { const E = g.ENDEN[o.id]; assert.ok(E, 'Schlussseite fehlt: ' + o.id); assert.ok(E.ls({ ...S.f }).filter(Boolean).every(t => typeof t === 'string')); if (E.next) return go(E.next, 0, { ...S.f }); enden++; return; }
     }
     assert.fail('Sackgasse in ' + id);
@@ -740,4 +741,50 @@ test('Mission 13: Schiffe liegen im Wasser, Flak steht an Land, der Übermacht s
   const g = boot(), L = g.LEVELS.find(l => l.id === 'm13'), H3 = (x, d) => g.Plane3D.terrainH(L.terrain, x, d); let n = 0;
   for (const [k, x, d] of L.terrain.own) { const a = g.AL[k]; if (a.ship) { n++; for (const s of [-1, 0, 1]) for (const q of [-.8, 0, .8]) assert.ok(H3(x + s * a.wr, d + q * a.wl) < -.03, `${k} ${x},${d} liegt frei`); } else assert.ok(H3(x, d) > .04, `${k} ${x},${d} steht an Land`); }
   assert.equal(n, 11); const f = L.script.filter(s => s.ty).length; assert.ok(f > 90 && f < 140, 'Gegner: ' + f);
+});
+
+/* Mission 14 ohne Kampf durchfliegen: über der Meldehülse kreisen, nach dem Rückruf abdrehen oder bleiben */
+function luftschutz(g, bis, { huelse = 1, heim = 1, leer = 0 } = {}) {
+  for (let i = 0; g.st === 'play' && g.lt < bis && i < 60 * 260; i++) {
+    const P = g.P, I = g.SI, U = I.hu; if (I.ph < 3) P.inv = 9; if (leer) { g.en.length = 0; g.eb.length = 0; }
+    if (huelse && U && U.st === 'offen' && U.x) { P.tx = U.x; P.ty = U.y; } else { P.tx = 240; P.ty = I.ph === 2 && heim && I.rt > 3 ? 780 : 640; }
+    g.bg(1 / 60); g.sim(1 / 60); if (i % 40 === 0) g.render();
+  }
+  return g;
+}
+
+test('Mission 14: Wer auf den Rückruf hört, kommt heim; wer bleibt, geht aufs Wasser. Das Schicksal der Schiffe ist beide Male gleich', () => {
+  const lauf = heim => { const g = boot(); g.startMissionId('m14'); return luftschutz(g, 999, { heim, huelse: heim }); }, a = lauf(1), b = lauf(0);
+  assert.equal(a.st, 'debrief'); assert.equal(b.st, 'over'); a.render(); b.render(); assert.ok(b.P.hp > 0, 'nicht abgeschossen');
+  assert.equal(a.RES.f.m14_weg, 'heim'); assert.equal(b.RES.f.m14_weg, 'spaet'); assert.equal(a.OBS.find(o => o.id === 'n1').st, 'ok'); assert.equal(b.OBS.find(o => o.id === 'n1').st, 'fail');
+  for (const g of [a, b]) { assert.ok(!g.siY() || ['ship', 'past'].includes(g.siY().st), 'der Untergang wird nicht gezeigt'); assert.ok(g.swM().every(x => !x.lost), 'kein Kamerad fällt'); assert.equal(g.RES.rows.find(r => r[0] === 'Die Explosion')[1], '14:23 Uhr'); }
+});
+
+test('Mission 14: Die Begleiter fallen nach dem Drehbuch, die Yamato lässt sich nicht versenken', () => {
+  const g = boot(); g.startMissionId('m14'); luftschutz(g, 40, { leer: 1 }); const Y = g.siY(); assert.ok(Y); assert.equal(g.al.filter(a => a.si).length, 9, 'Yamato, Yahagi und sieben Zerstörer');
+  for (let i = 0; i < 60; i++) g.shipHit(Y, 9999); assert.equal(Y.st, 'ship'); assert.ok(Y.hp > 0); luftschutz(g, 122, { leer: 1 });
+  const da = g.al.filter(a => a.si).map(a => a.name); assert.equal(da.length, 7); assert.ok(!da.includes('Yahagi') && !da.includes('Hamakaze')); assert.equal(g.SI.torp, 0, 'ohne Torpedobomber kein Treffer');
+});
+
+test('Mission 14: Die Flugboote verschwinden angeschossen in den Wolken, ein Abschuss gelingt nicht', () => {
+  const g = boot(); g.startMissionId('m14'); luftschutz(g, 57); const E = g.en.filter(e => e.d.ai === 'schatten'), k = g.P.kills; assert.equal(E.length, 2);
+  for (const e of E) for (let i = 0; i < 40; i++) g.hurt(e, 50); luftschutz(g, 68); assert.equal(g.P.kills, k); assert.ok(!g.en.some(e => e.d.ai === 'schatten'), 'sie sind weg');
+});
+
+test('Mission 14: Wer über Kure gefallen ist, fliegt nicht mehr mit; die Funksprüche übernimmt ein anderer', () => {
+  for (const [f, n] of [[{ m13_kuri: 0, m13_natsume: 0 }, 1], [{ m13_kuri: 0, m13_natsume: 0, m13_iwase: 0 }, 0], [{}, 3]]) {
+    const g = boot({ v: 1, sto: { at: 's:ende', done: 'm13', f: { m13: 'win', ...f }, log: [{ m: 'm13', r: 'win' }] } }); g.titleTap(240, 580); assert.equal(g.MG.id, 'm14_vor', 'alter Spielstand geht weiter');
+    g.startMissionId('m14'); assert.equal(g.swM().length, n); luftschutz(g, 30); assert.equal(g.st, 'play');
+  }
+});
+
+test('Mission 14: Kräfteverhältnis: Übermacht aus der Luft, kein japanischer Jäger außer dem Schwarm, Torpedos nur von Backbord', () => {
+  const g = boot(), L = g.LEVELS.find(l => l.id === 'm14'), G = L.script.filter(s => s.ty); assert.ok(G.length > 90, 'Gegner: ' + G.length); assert.ok(L.allies.every(a => a.sw)); assert.ok(!L.script.some(s => s.fn === 'jagd'));
+  assert.ok(G.every(s => s.t > 90), 'bis Mittag greift niemand an'); const T = G.filter(s => s.ty === 'tbmt'); assert.ok(T.length >= 15 && T.filter(s => s.x < 240).length / T.length > .85, 'von links'); assert.ok(!L.terrain.islands.length && !L.terrain.defs.length, 'offene See');
+});
+
+test('Drehbuch: kein Ereignisname ist zweimal vergeben (sonst überschreibt eine Mission die andere)', () => {
+  const js = bundleJs(), n = {}; let teile = 0;
+  for (const m of js.matchAll(/(?:const MEV=\{|Object\.assign\(MEV,\{)([\s\S]*?)\n\}/g)) { teile++; for (const e of m[1].matchAll(/^ (\w+)(?:\(|:)/gm)) if (!/^(if|for|while)$/.test(e[1])) (n[e[1]] ??= []).push(teile); }
+  assert.ok(teile >= 8, 'Teile: ' + teile); assert.ok(n.boe && n.regenwand && n.riesen); const doppelt = Object.entries(n).filter(e => e[1].length > 1).map(e => e[0]); assert.deepEqual(doppelt, []);
 });
