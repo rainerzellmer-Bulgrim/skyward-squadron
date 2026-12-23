@@ -29,7 +29,7 @@ function boot(save, ih = 800) {
     get st(){return st}, get P(){return P}, get en(){return en}, get pb(){return pb}, get eb(){return eb}, get al(){return al}, get SAVE(){return SAVE}, get RES(){return RES},
     get lvl(){return lvl}, get TER(){return TER}, get V(){return V}, get lt(){return lt}, get cy(){return cy}, set dif(v){dif=v}, get dif(){return dif}, get MG(){return MG}, get fx(){return fx}, DIF, GRPS, eraOf, datum, get ERA(){return ERA},
     PL, EN, AL, GUNS, LEVELS, SCENES, CH, BG, MPL, MPOSE, EXB, LAY, mComp, story, mTap, newCampaign, resume, startMissionId, afterMission, startLevel, action,
-    openLog, campTap, campDown, campMove, campUp, titleTap, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3, MX, ownShips, shipHit, signal, sigOpen, sigTS, KPRIO, TONP, tonFrame, tonBtn, get Klang(){return Klang}, mCond, mEff, replayM, pauseTap, get XT(){return XT}, get XB(){return XB}, get RPL(){return RPL}, appBack, appPause, appResume, get FN(){return FN}, get S(){return S}, feZiel, riOrt, RMOT, feGlut, get SIGO(){return SIGO}, ENDEN, film, get UEB(){return UEB}, get ZW(){return ZW}, get ZG(){return ZG}, get LZ(){return LZ}, get RI(){return RI}, get BZ(){return BZ}, zugHit, brueckeHit, zugHalt, bzWagen, get OBS(){return OBS}, riTrifft, windO, dunkel, MEV, objSet, get SW(){return SW}, swM, swWeg, klappen, get SI(){return SI}, get KO(){return KO}, koDa, koLeute, get KE(){return KE}, keK, keZahl, keTafel, keEmpf, keSprich, get GB(){return GB}, blitzNeu, gbTeil, gbDurch, gbTreffer, get GK(){return GK}, gkUm, gkWeg, gkNeu, gkTot, siHeim, siTank, siUhr, siHit, siY, get JST(){return JST}, lastAll, zgText, set st(v){st=v},
+    openLog, campTap, campDown, campMove, campUp, titleTap, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3, MX, ownShips, shipHit, signal, sigOpen, sigTS, KPRIO, TONP, tonFrame, tonBtn, get Klang(){return Klang}, mCond, mEff, replayM, pauseTap, get XT(){return XT}, get XB(){return XB}, get RPL(){return RPL}, appBack, appPause, appResume, get FN(){return FN}, get S(){return S}, feZiel, riOrt, RMOT, feGlut, get SIGO(){return SIGO}, ENDEN, film, get UEB(){return UEB}, get ZW(){return ZW}, get ZG(){return ZG}, get LZ(){return LZ}, get RI(){return RI}, get BZ(){return BZ}, zugHit, brueckeHit, zugHalt, bzWagen, get OBS(){return OBS}, riTrifft, windO, dunkel, MEV, objSet, get SW(){return SW}, swM, swWeg, klappen, get SI(){return SI}, get KO(){return KO}, koDa, koLeute, get KE(){return KE}, keK, keZahl, keTafel, keEmpf, keSprich, get GB(){return GB}, blitzNeu, gbTeil, gbDurch, gbTreffer, get GK(){return GK}, get LF(){return LF}, get RAD(){return RAD}, lfAus, lfPlatz, gkUm, gkWeg, gkNeu, gkTot, siHeim, siTank, siUhr, siHit, siY, get JST(){return JST}, lastAll, zgText, set st(v){st=v},
   };`;
   const fn = new Function(...Object.keys(env), bundleJs() + '\n' + api);
   return fn(...Object.values(env));
@@ -119,7 +119,9 @@ test('Akt II: alte Spielstände am Ende von Akt I gehen mit Mission 6 weiter, be
     g.mTap(240, 400); assert.equal(g.MG.id, 'm16_vor', 'nach Mission 15 kommt Mission 16'); assert.equal(play(g, o => heim ? o.length - 1 : 0, () => heim ? 'down' : 'win'), 'ende'); assert.equal(g.MG.endp, 'm16'); assert.ok(heim ? g.SAVE.sto.f.kentakerzen && g.SAVE.sto.f.akanekiyo : g.SAVE.sto.f.kentabitte && g.SAVE.sto.f.akanedienst);
     g.mTap(240, 400); assert.equal(g.MG.id, 'm17_vor', 'nach Mission 16 kommt Mission 17'); assert.equal(play(g, o => heim ? o.length - 1 : 0, () => heim ? 'down' : 'win'), 'ende'); assert.equal(g.MG.endp, 'm17'); assert.ok(heim ? g.SAVE.sto.f.kojifort && g.SAVE.sto.f.kojiwahr : g.SAVE.sto.f.kojiflug && g.SAVE.sto.f.kojischutz);
     g.mTap(240, 400); assert.equal(g.MG.id, 'm18_vor', 'nach Mission 17 kommt Mission 18'); assert.equal(play(g, o => heim ? o.length - 1 : 0, () => heim ? 'down' : 'win'), 'ende'); assert.equal(g.MG.endp, 'm18'); assert.ok(heim ? !g.SAVE.sto.f.zaehlen : g.SAVE.sto.f.zaehlen);
-    g.mTap(240, 400); assert.equal(g.st, 'log'); g.render(); g.st = 'title'; g.render(); g.titleTap(240, 580); assert.equal(g.st, 'log', 'hier endet die Geschichte bisher');
+    g.mTap(240, 400); assert.equal(g.MG.id, 'm19_vor', 'nach Mission 18 kommt Mission 19'); assert.equal(play(g, o => heim ? o.length - 1 : 0, () => heim ? 'down' : 'win'), 'ende'); assert.equal(g.MG.endp, 'm19'); assert.ok(heim ? g.SAVE.sto.f.heftstumm : g.SAVE.sto.f.heftfrage);
+    g.mTap(240, 400); assert.equal(g.MG.id, 'epilog', 'zum Schluss der Epilog'); assert.equal(play(g, () => 0, () => 'win'), 'ende'); assert.equal(g.MG.endp, 'epilog');
+    g.mTap(240, 400); assert.equal(g.st, 'log'); g.render(); g.st = 'title'; g.render(); g.titleTap(240, 580); assert.equal(g.st, 'log', 'hier endet die Geschichte');
   }
 });
 
@@ -510,11 +512,13 @@ test('Geschichte: jeder Weg führt zum Aktende, jede Szene, Zeile und Antwort is
   // (ab der jeweiligen Szene: was nur frühere Szenen lesen, ist danach gleichgültig)
   const liest = {}, folgt = {}; for (const id of ids) {
     liest[id] = new Set(); for (const m of g.SCENES[id].matchAll(/\{if ([^}]*)\}/g)) m[1].split('&').forEach(t => liest[id].add(t.trim().match(/^!?([\wäöü]+)/)[1]));
-    folgt[id] = g.mComp(id).ops.map(o => o.k === 'scene' ? o.id : o.k === 'mission' ? g.LEVELS.find(l => l.id === o.id).after : o.k === 'ende' ? g.ENDEN[o.id].next : 0).filter(Boolean);
+    folgt[id] = g.mComp(id).ops.map(o => o.k === 'scene' ? o.id : o.k === 'mission' ? g.LEVELS.find(l => l.id === o.id).after : o.k === 'ende' && g.ENDEN[o.id].next !== 'epilog' ? g.ENDEN[o.id].next : 0).filter(Boolean);
   }
   const gelesen = {}; for (const id of ids) { const w = new Set(), st = [id]; while (st.length) { const x = st.pop(); if (!w.has(x)) { w.add(x); st.push(...folgt[x]); } } gelesen[id] = new Set([...w].flatMap(x => [...liest[x]])); }
-  let enden = 0;
+  // Der Epilog fragt Werte aus der ganzen Kampagne ab. Damit sie nicht jeden früheren Zustand vervielfachen, läuft er am Ende für sich, mit allen Werten, die unterwegs vorkamen
+  let enden = 0; const kam = {}; for (const k of liest.epilog) kam[k] = new Set([undefined]);
   const go = (id, pc, f) => {
+    for (const k in kam) kam[k].add(f[k]);
     const k = id + pc + (gelesen[id].has('dunkel') ? g.dunkel(f) : '') + JSON.stringify(Object.entries(f).filter(e => gelesen[id].has(e[0])).sort()); if (memo.has(k)) return; memo.add(k);
     S.f = { ...f }; const M = g.mComp(id), h = hit[id] ??= new Set(); let n = 0;
     while (pc < M.ops.length) {
@@ -526,12 +530,13 @@ test('Geschichte: jeder Weg führt zum Aktende, jede Szene, Zeile und Antwort is
       } else if (o.k === 'scene') return go(o.id, 0, { ...S.f });
       else if (o.k === 'mission') {
         const L = g.LEVELS.find(l => l.id === o.id), f0 = { ...S.f }, ob = L.objs || [], b = L.base || L.id; assert.ok(L.script, 'Mission ohne Drehbuch: ' + o.id);
-        for (const r of ['win', 'lose', 'down']) for (let i = 0; i < 1 << ob.length; i++) { const x = { ...f0, [b]: r, ruf: (+f0.ruf || 0) + (L.still ? 0 : r === 'win' ? 1 : -1) }; ob.forEach((q, j) => { x[b + '_' + q.id] = i >> j & 1; }); if (L.schiff) x[b + '_weg'] = r === 'lose' ? 'spaet' : 'heim'; for (const a of L.zwei && r === 'win' ? ['ren', 'er', 'leer'] : [0]) go(L.after, 0, a ? { ...x, [L.zwei.wert]: a } : x); if (L.schwarm && !L.schiff) for (const w of r === 'down' ? ['heim'] : ['heim', 'weiter']) for (const n of [0, 1]) for (const o of [0, 1]) go(L.after, 0, { ...x, [b + '_weg']: w, [b + '_kuri']: w === 'heim' ? 1 : 0, [b + '_natsume']: n, [b + '_iwase']: o }); if (L.kolonne && r === 'win') for (const w of ['kikai', 'flotte']) go(L.after, 0, { ...x, [b + '_weg']: w, [b + '_da']: w === 'kikai' ? 3 : 0 }); if (L.stimme) { const ids = L.stimme.saetze.filter(z => z.id && !z.runde).map(z => z.id); for (const [n, an] of [[0, []], [1, ['haende']], [1, ['meer']], [2, ['suppe', 'angst']], [3, ids.slice(0, 3)], [8, ids]]) for (const k of n > 1 ? [0, 1] : [0]) go(L.after, 0, { ...x, [b + '_n1']: n >= L.stimme.need ? 1 : 0, [b + '_worte']: n, [b + '_kreis']: k, ...Object.fromEntries(ids.map(id => [b + '_' + id, an.includes(id) ? 1 : 0])) }); } if (L.kreuz) for (const w of r === 'win' ? ['schild', 'schuss', 'fern'] : r === 'lose' ? [0, 'kojischuss'] : [0]) for (const n of [0, 2, 5]) for (const u of r === 'win' ? [0, 1] : [0]) go(L.after, 0, { ...x, [b + '_weg']: w, [b + '_tot']: n, [b + '_n1']: n ? 0 : 1, [b + '_ruhe']: u }); if (L.zeuge && r === 'win') for (const n of [0, 3]) go(L.after, 0, { ...x, [b + '_an']: n }); if (L.last && r === 'win') for (const z of ['selbst', 'hand', ...(g.dunkel(x) ? ['ende'] : [])]) go(L.after, 0, { ...x, [b + '_zug']: z }); } return;
-      } else if (o.k === 'ende') { const E = g.ENDEN[o.id]; assert.ok(E, 'Schlussseite fehlt: ' + o.id); assert.ok(E.ls({ ...S.f }).filter(Boolean).every(t => typeof t === 'string')); if (E.next) return go(E.next, 0, { ...S.f }); enden++; return; }
+        for (const r of ['win', 'lose', 'down']) for (let i = 0; i < 1 << ob.length; i++) { const x = { ...f0, [b]: r, ruf: (+f0.ruf || 0) + (L.still ? 0 : r === 'win' ? 1 : -1) }; ob.forEach((q, j) => { x[b + '_' + q.id] = i >> j & 1; }); if (L.schiff) x[b + '_weg'] = r === 'lose' ? 'spaet' : 'heim'; for (const a of L.zwei && r === 'win' ? ['ren', 'er', 'leer'] : [0]) go(L.after, 0, a ? { ...x, [L.zwei.wert]: a } : x); if (L.schwarm && !L.schiff) for (const w of r === 'down' ? ['heim'] : ['heim', 'weiter']) for (const n of [0, 1]) for (const o of [0, 1]) go(L.after, 0, { ...x, [b + '_weg']: w, [b + '_kuri']: w === 'heim' ? 1 : 0, [b + '_natsume']: n, [b + '_iwase']: o }); if (L.kolonne && r === 'win') for (const w of ['kikai', 'flotte']) go(L.after, 0, { ...x, [b + '_weg']: w, [b + '_da']: w === 'kikai' ? 3 : 0 }); if (L.stimme) { const ids = L.stimme.saetze.filter(z => z.id && !z.runde).map(z => z.id); for (const [n, an] of [[0, []], [1, ['haende']], [1, ['meer']], [2, ['suppe', 'angst']], [3, ids.slice(0, 3)], [8, ids]]) for (const k of n > 1 ? [0, 1] : [0]) go(L.after, 0, { ...x, [b + '_n1']: n >= L.stimme.need ? 1 : 0, [b + '_worte']: n, [b + '_kreis']: k, ...Object.fromEntries(ids.map(id => [b + '_' + id, an.includes(id) ? 1 : 0])) }); } if (L.kreuz) for (const w of r === 'win' ? ['schild', 'schuss', 'fern'] : r === 'lose' ? [0, 'kojischuss'] : [0]) for (const n of [0, 2, 5]) for (const u of r === 'win' ? [0, 1] : [0]) go(L.after, 0, { ...x, [b + '_weg']: w, [b + '_tot']: n, [b + '_n1']: n ? 0 : 1, [b + '_asaitot']: n > 2 ? 1 : 0, [b + '_ruhe']: u }); if (L.letzt) for (const w of r === 'win' ? ['flaeche', 'wund', 'selbst'] : r === 'lose' ? ['fort'] : ['down']) go(L.after, 0, { ...x, [b + '_koji']: w }); if (L.zeuge && r === 'win') for (const n of [0, 3]) go(L.after, 0, { ...x, [b + '_an']: n }); if (L.last && r === 'win') for (const z of ['selbst', 'hand', ...(g.dunkel(x) ? ['ende'] : [])]) go(L.after, 0, { ...x, [b + '_zug']: z }); } return;
+      } else if (o.k === 'ende') { const E = g.ENDEN[o.id]; assert.ok(E, 'Schlussseite fehlt: ' + o.id); assert.ok(E.ls({ ...S.f }).filter(Boolean).every(t => typeof t === 'string')); if (E.next === 'epilog') { epi++; return; } if (E.next) return go(E.next, 0, { ...S.f }); enden++; return; }
     }
     assert.fail('Sackgasse in ' + id);
   };
-  go('prolog', 0, {}); assert.ok(enden > 0);
+  let epi = 0; go('prolog', 0, {}); assert.ok(epi > 0, 'Epilog wird erreicht');
+  let alle = [{}]; for (const k in kam) alle = alle.flatMap(f => [...kam[k]].map(v => ({ ...f, [k]: v }))); for (const f of alle) go('epilog', 0, f); assert.ok(enden > 0);
   for (const id of ids) { assert.ok(hit[id], 'nie erreicht: ' + id); g.mComp(id).ops.forEach((o, i) => { assert.ok(hit[id].has(String(i)), `nie erreicht: ${id} ${i}`); if (o.k === 'choice') o.o.forEach((q, j) => assert.ok(hit[id].has(i + ':' + j), `nie wählbar: ${id} ${q.t}`)); }); }
 });
 
@@ -930,4 +935,39 @@ test('Mission 18: unbewaffnete weiße Maschinen, zwölf Namen, keine Amerikaner 
 });
 test('Alter Spielstand am Ende von Mission 17 geht mit Mission 18 weiter', () => {
   const g = boot({ v: 1, dif: 1, sto: { at: 's:ende', done: 'm17', f: { m17: 'win' }, log: [] } }); g.titleTap(240, 580); assert.equal(g.st, 'manga'); assert.equal(g.MG.id, 'm18_vor');
+});
+/* Mission 19: rechnen bis zur Zeit oder Phase; plan schuss = auf die Flächen, neben = an Kōjis Seite, weg = weit fort; halt = Platz an der Fläche halten */
+function letzt(g, bis, { plan = 'schuss', halt = 1, off = 14, ph = 9 } = {}) {
+  for (let t = 0; t < 420 * 60 && g.st === 'play' && g.lt < bis && g.LF.ph < ph; t++) {
+    const P = g.P, I = g.LF, K = I.K; P.inv = 9; P.cf = 0;
+    if (I.ph === 0) { const c = plan === 'schuss' && g.en.find(e => e.ln && !e.hm && e !== K && e.gn <= g.lt); P.tx = c ? c.x + off : 24; P.ty = c ? 430 : 760; }
+    else if (I.ph === 2) { P.tx = plan === 'schuss' ? K.x + off : plan === 'neben' ? K.x + (K.x > 240 ? -72 : 72) : 24; P.ty = plan === 'schuss' ? K.y + 190 : plan === 'neben' ? K.y : 790; }
+    else if (I.ph === 3 && halt) [P.tx, P.ty] = g.lfPlatz(); else if (I.ph === 3) { P.tx = 24; P.ty = 790; } else if (I.ph === 4) P.ty = 790;
+    g.bg(1 / 60); g.sim(1 / 60);
+  }
+}
+test('Mission 19: Treffer in die Flächen kosten Kōji nur die Bomben, seine drei Begleiter drehen um, die Bucht ist leer', () => {
+  const g = boot({ v: 1, dif: 1 }); g.startMissionId('m19'); const L = g.LEVELS.find(l => l.id === 'm19'); assert.ok(!L.terrain.defs.length && L.script.every(s => !s.ty), 'keine Schiffe, keine Flak');
+  assert.equal(g.P.ca, 0); letzt(g, 999, { ph: 1 }); assert.equal(g.LF.um, 3); letzt(g, 999, { ph: 2 }); assert.equal(g.al.filter(a => a.jagd).length, 0, 'Ono und Asai bringen die anderen heim'); assert.equal(g.LF.K.bo, 1);
+  letzt(g, 999); assert.equal(g.st, 'debrief'); g.render(); const f = g.RES.f; assert.ok(['flaeche', 'selbst'].includes(f.m19_koji), f.m19_koji); assert.equal(f.m19_um, 3); assert.equal(f.m19_namen, 1); assert.equal(g.P.kills, 0); assert.ok(g.RES.obs.every(o => o.st === 'ok'));
+});
+test('Mission 19: Wer neben ihm fliegt, statt zu schießen, und die Namen mitzählt, dem wirft Kōji die Bomben selbst ab', () => {
+  const g = boot({ v: 1, dif: 1 }); g.startMissionId('m19'); letzt(g, 999, { plan: 'neben', ph: 2 }); assert.equal(g.LF.um, 3, 'spätestens in der leeren Bucht drehen alle um'); const mg = g.P.mg; letzt(g, 999, { plan: 'neben' });
+  assert.equal(g.st, 'debrief'); assert.equal(g.RES.f.m19_koji, 'selbst'); assert.equal(g.RES.f.m19_um, 0); assert.ok(mg - g.P.mg < 120);
+});
+test('Mission 19: Wer fortbleibt, verliert ihn an das leere Meer; wer auf die Mitte zielt, verwundet ihn', () => {
+  const g = boot({ v: 1, dif: 0 }); g.startMissionId('m19'); letzt(g, 999, { plan: 'weg', halt: 0 }); assert.equal(g.st, 'over'); assert.equal(g.RES.f.m19_koji, 'fort'); assert.equal(g.RES.f.m19_namen, 0);
+  const h = boot({ v: 1, dif: 1 }); h.startMissionId('m19'); letzt(h, 999, { ph: 2, plan: 'weg' }); h.sim(1 / 60); const K = h.LF.K, k0 = h.LF.ka;
+  h.hurt(K, 1, { pl: 1, x: K.x, y: K.y }); assert.equal(h.LF.ka, k0 + 1); h.hurt(K, 1, { pl: 1, x: K.x + 16, y: K.y }); assert.ok(h.LF.fl >= 1); assert.equal(h.LF.ka, k0 + 1);
+  for (let i = 0; i < 400 && !h.LF.aus; i++) h.hurt(K, 1, { pl: 1, x: K.x, y: K.y }); assert.equal(h.LF.aus, 'wund'); assert.ok(!K.dead, 'er fällt nicht'); letzt(h, 999); assert.equal(h.st, 'debrief'); assert.equal(h.RES.obs.find(o => o.id === 'n1').st, 'fail');
+});
+test('Mission 19: Die Namen hängen vom Weg des Spielers ab', () => {
+  const namen = f => { const g = boot({ v: 1, dif: 1 }); g.SAVE.sto.f = f; g.startMissionId('m19'); letzt(g, 999, { plan: 'weg', ph: 2 }); g.lfAus(null); return g.LF.zeilen.map(z => z.n); };
+  const gut = namen({ hiranolebt: 1, m7_n1: 1, m8_n1: 1, motorluege: 1, m13_kuri: 1, m13_natsume: 1, m13_iwase: 1, m18_tot: 0 }), schlecht = namen({ hiranotot: 1, m7_n1: 0, m8_n1: 0, m13_kuri: 0, m13_natsume: 0, m13_iwase: 0, m18_tot: 4 });
+  for (const n of ['Hirano', 'Arai', 'Kuri', 'Natsume', 'Iwase']) { assert.ok(!gut.includes(n), n); assert.ok(schlecht.includes(n), n); } for (const l of [gut, schlecht]) { assert.ok(l.includes('Shō') && l.includes('Kenta') && l.length < 18); assert.equal(new Set(l).size, l.length, 'kein Name zweimal'); }
+});
+test('Mission 19: Asai fliegt nur mit, wenn er lebt; alter Spielstand nach Mission 18 geht weiter, nach dem Epilog ist die Kampagne beendet', () => {
+  const g = boot({ v: 1, dif: 1, sto: { at: 's:ende', done: 'm18', f: { m18: 'win', m18_weg: 'schild' }, log: [] } }); g.titleTap(240, 580); assert.equal(g.st, 'manga'); assert.equal(g.MG.id, 'm19_vor'); g.startMissionId('m19'); assert.equal(g.al.length, 2);
+  const h = boot({ v: 1, dif: 1 }); h.SAVE.sto.f = { m18_asai: 0, m18_asaitot: 1 }; h.startMissionId('m19'); assert.equal(h.al.length, 1);
+  const e = boot({ v: 1, dif: 1, sto: { at: 's:ende', done: 'epilog', f: { m19: 'win', m19_koji: 'selbst' }, log: [{ m: 'm19', r: 'win' }] } }); e.render(); e.titleTap(240, 580); assert.equal(e.st, 'log'); e.render();
 });

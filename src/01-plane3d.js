@@ -743,6 +743,7 @@ SPECS.n1k2 = { fit: 1, // Kawanishi N1K2-J Shiden-Kai Modell 21: Spannweite 12,0
   paint: { fs: [-3.6, -2.5, -1.5, 1.35, 2.2, 3.1], body: { c: '#29341f', gloss: 26, spec: .14 }, nose: { y: 3.2, c: '#252f1d', pin: '#1c2317' }, spin: { c: '#5a4030' }, stripes: [{ y0: -2.75, y1: -2.35, n: 1, cols: ['#b4ae9e'] }],
     wing: { gl: 26, sp: .09, c: '#29341f', under: '#8a8c86', emblem: { ...HINO44, u: .6, r: .66 }, idLE: IJN_LE } } };
 SPECS.n1k2w = { ...SPECS.n1k2, paint: { ...SPECS.n1k2.paint, stripes: [] } }; // Rottenflieger und die übrigen Maschinen: ohne das weiße Band des Schwarmführers
+SPECS.n1k2b = { ...SPECS.n1k2w, strake: { x: 1.95, y: 1.75, z: -0.75, r: [0.19, 0.9, 0.19] } }; // Mission 19: zwei 250-kg-Bomben unter den Flächen
 for (const [n, o] of [['sb2c4', 'sb2c'], ['tbm3', 'tbf']]) { const P = SPECS[o + '@2'].paint; SPECS[n] = { ...SPECS[o + '@2'], prop: { ...SPECS[o].prop, n: n === 'sb2c4' ? 4 : 3 }, paint: { ...P, body: { c: '#18222f', gloss: 46, spec: 0.24 }, wing: { ...P.wing, c: '#18222f', under: '#18222f', gl: 46, sp: 0.16 } } }; } // Glossy Sea Blue; SB2C-4 mit Vierblattschraube
 SPECS.pbm = { // Martin PBM-5 Mariner: Flugboot, Spannweite 36 m, Länge 24 m, Knickflügel mit zwei großen Sternmotoren am Knick, schräge Seitenleitwerke, drei Waffentürme
   fit: 1,
@@ -1501,9 +1502,9 @@ function terrain(L, d1, w, hgt, k) {
 }
 
 /* ---------- Wolkendecke für Level über den Wolken ---------- */
-// C = { seed, cover }: Dichte 0..1 an (x, d); Streifen mit Lichtseite oben links, kühlen Schatten in den Tälern, weichen Rändern
+// C = { seed, cover, von = Beginn, loch = [von, bis] ohne Wolken }: Dichte 0..1 an (x, d); Streifen mit Lichtseite oben links, kühlen Schatten in den Tälern, weichen Rändern
 const billow = (x, d, s) => 1 - Math.abs(2 * vnoise(x * 0.8 + d * 0.6, d * 0.8 - x * 0.6, s) - 1); // gedreht, damit kein Raster sichtbar wird
-const cloudB = (C, x, d) => (C.von ? 0.6 * sstep(C.von - 900, C.von, d) - 0.6 : 0) + 0.62 * vnoise(x * 0.003 + C.seed, d * 0.003, 41) + 0.38 * vnoise(x * 0.0075, d * 0.0075, 42); // große, runde Formen
+const cloudB = (C, x, d) => (C.von ? 0.6 * sstep(C.von - 900, C.von, d) - 0.6 : 0) - (C.loch ? 0.6 * sstep(C.loch[0] - 700, C.loch[0], d) * (1 - sstep(C.loch[1], C.loch[1] + 900, d)) : 0) + 0.62 * vnoise(x * 0.003 + C.seed, d * 0.003, 41) + 0.38 * vnoise(x * 0.0075, d * 0.0075, 42); // große, runde Formen
 // Blumenkohl: runde Kuppen in einem verschobenen Raster, weich ineinander verschmolzen
 function kuppen(x, d, z, s) {
   const u = x / z, v = d / z, i0 = Math.floor(u), j0 = Math.floor(v); let m = 0;

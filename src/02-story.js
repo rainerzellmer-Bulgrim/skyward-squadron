@@ -13,6 +13,7 @@
    :marke   -> marke   {koji+1, set code, set x=wert}   {if bedingung} vor jeder Zeile
    @mission id   @scene id   @ende id
    @ende: Schlussseite aus ENDEN (06-manga.js); mit next geht die Geschichte nach dem Tippen weiter.
+   Bilder ab Mission 19: leerebucht (abend), kochtopf, namensheft (voll), propeller, notwerft, sumidaneu (voll); Figuren im Epilog: renalt, akanealt, tomalt, mitsualt
    Werte: ruf, herz, pflicht, koji, akane, otaka. Missionsausgang: m1=win|lose|down. */
 const SCENES={
 prolog:`
@@ -3071,10 +3072,251 @@ koji: … Sechs. Gut. Dann zähle ich sechs.
 [ren nah schreck links nacht]
 ren: Wofür sind die?
 [koji nah ruhig nacht]
-koji: Vor der Sagami-Bucht stehen ihre ersten Schiffe. Ich möchte sie mir ansehen.
+koji: In der Sagami-Bucht sollen ihre ersten Schiffe stehen. Ich möchte sie mir ansehen.
 = 1 dunkel
 [koji augen ruhig]
 koji: Nur ansehen.
 @ende m18
+`,
+m19_vor:`
+= 1
+[büro]
+> Atsugi, 21. August. Ōtaka räumt seinen Schreibtisch leer. Die Karten verbrennt er. Das Heft mit den Namen legt er obenauf.
+= 2
+[otaka nah müde büro]
+otaka: Morgen Abend nehmen sie die Propeller ab. Von jeder Maschine. Dann ist das hier ein Schrottplatz.
+[ren nah ernst links büro]
+ren: Und Kōji?
+= 1
+[otaka augen trauer]
+otaka: Ihr Freund hat mich um Benzin gebeten, Takigawa. Ich habe gesagt, es gibt keins mehr. Er hat genickt und ist gegangen. Er hat welches.
+= 2 dunkel
+[koji halb lächelt nacht]
+> Nachts brennt hinter dem Hangar ein kleines Feuer. Kōji kocht. Es riecht nach Süßkartoffel und Motorenöl.
+[ren nah müde links nacht]
+ren: Du kannst noch immer nicht kochen.
+= 1
+[koji nah ruhig nacht]
+koji: Mein Vater hat gesagt: Ein Sakaki stirbt nicht für nichts. Er hat nie gesagt, was ein Sakaki tut, wenn es für nichts war.
+? „Er steht morgens auf. Wie alle anderen.“ -> auf {herz+1, koji+1, set aufstehen}
+? „Niemand verlangt es mehr von dir, Kōji.“ -> frei {pflicht+1, set niemandverlangt}
+:auf
+= 1
+[koji augen müde]
+koji: Ja. Das wäre die mutigere Antwort. Du hattest immer die mutigeren Antworten.
+-> topf
+:frei
+= 1
+[koji augen trauer]
+koji: Das ist es ja. Früher hat wenigstens jemand geschrien.
+:topf
+= 1
+[koji nah lächelt nacht]
+koji: Geh schlafen, Ren. Du fährst übermorgen nach Nagano. Du sollst nicht aussehen wie ich.
+= 2
+[kochtopf]
+> 22. August, fünf Uhr nachmittags. Auf Rens Bett steht der Kochtopf, sauber geschrubbt. Darin ein Zettel: „Für die Kartoffeln.“
+[ren augen schreck links]
+> Draußen laufen vier Motoren.
+= 2
+[shidenkai steigt formation abend]
+> Als er die Bahn erreicht, sind sie schon über den Bäumen.
+[ren nah zorn links flugheim]
+ren (ruft): Laden! Nur die Maschinengewehre. Die Kanonen bleiben draußen!
+= 2
+[zero52 front abend]
+> Der alte Wart fragt nicht, worauf er schießen will.
+[flugheim]
+{if m18_asaitot} > Neben der Bahn wartet Ono, achtzehn. Er sitzt schon in seiner Maschine und sieht geradeaus, damit ihn keiner fortschicken kann. Der Platz daneben ist leer.
+{if !m18_asaitot} > Neben der Bahn sitzen zwei Jungen schon in ihren Maschinen, Ono und Asai. Sie sehen geradeaus, damit sie keiner fortschicken kann.
+@mission m19
+`,
+m19_nach:`
+{if m19=down} -> wasser
+{if m19_koji=fort} -> fort
+{if m19_koji=wund} -> wund
+= 1 dunkel
+[leerebucht abend]
+> Ren ist geflogen, bis der Zeiger auf Rot stand. Der Punkt am Himmel wurde kleiner. Dann war er so klein, dass Ren nicht mehr wusste, ob er ihn sieht oder sich nur an ihn erinnert.
+= 1
+[flugheim]
+{if m19_koji=flaeche} > Er landet mit den letzten Tropfen. Kōjis Bomben liegen in der Sagami-Bucht auf dem Grund. Niemand wird sie je vermissen.
+{if m19_koji=selbst} > Er landet mit den letzten Tropfen. Kōji hat seine Bomben selbst abgeworfen. Ren sagt es jedem, der fragt. Es fragt keiner.
+-> warten
+:wund
+= 1 dunkel
+[leerebucht abend]
+> Ren hat gesehen, dass die Kabine rot war. Er hat auch gesehen, dass Kōji noch einmal gewinkt hat. Er sagt später nur das Zweite.
+-> warten
+:fort
+= 1 dunkel
+[leerebucht abend]
+> Ren ist geflogen, bis der Zeiger auf Rot stand. Dann musste er umkehren, und Kōji nicht.
+= 1
+[ren nah müde links flugheim]
+> In keinem amerikanischen Bericht aus diesen Tagen steht etwas von einem einzelnen Flugzeug. Ren wird Jahre später danach fragen. Kōji ist nie bei ihnen angekommen.
+-> warten
+:wasser
+= 2 dunkel
+[leerebucht abend]
+> Ren treibt in seiner Schwimmweste. Über ihm kreist eine Shiden-Kai. Zwei Bomben fallen weit weg ins Meer, eine nach der anderen.
+[ren augen weint links]
+> Kōji kreist, bis das Fischerboot da ist. Er hat dafür Sprit verbraucht, den er für etwas anderes wollte.
+= 1
+[shidenkai steigt abend ruhig]
+koji (funk): Wir sind nicht alt geworden, Ren. Aber wir sind quitt.
+> Dann wackelt er mit den Flächen und fliegt nach Osten, wo es schon dunkel ist.
+:warten
+= 1 dunkel
+[ren rücken nacht]
+> Eine Shiden-Kai hat Sprit bis neun. Um elf steht Ren noch immer an der Bahn. Um eins bringt ihm jemand eine Decke.
+= 1
+[otaka halb müde baracke]
+> Gegen Morgen setzt sich jemand neben ihn auf die Bank. Es ist Ōtaka. Er sagt lange nichts. Ren hat ihn noch nie sitzen sehen, wenn andere warten.
+= 2
+[namensheft]
+> Er legt ihm das Heft in den Schoß. Drei Jahre, jeden Abend eine Seite. Name, Alter, Uhrzeit. Kein Wort über Blüten.
+[otaka nah trauer baracke]
+otaka: Irgendjemand muss sie aufzählen. Ich kann es nicht. Ich habe die meisten davon losgeschickt.
+? „Warum haben Sie es aufgeschrieben?“ -> warum {otaka+1, set heftfrage}
+? Das Heft nehmen. Nichts sagen. -> stumm {herz+1, set heftstumm}
+:warum
+= 1
+[otaka augen weint]
+otaka: Damit es nicht so leicht ist. … Es hat nicht geholfen. Es war trotzdem leicht. Jeden Morgen.
+-> polizei
+:stumm
+= 1
+[otaka augen müde]
+> Ōtaka nickt. Er hat keine Vergebung erwartet. Er hatte nur Angst, das Heft könnte verloren gehen.
+:polizei
+= 1
+[tuer]
+> Zwei Männer der Marinepolizei warten vor der Tür. Sie sind höflich. Ōtaka zieht die Mütze gerade. Dann geht er mit, als hätte er sie bestellt.
+= 2
+[namensheft voll]
+> Den letzten Namen schreibt Ren selbst hinein. Sakaki Kōji.
+[ren nah trauer links baracke]
+> Bei der Uhrzeit lässt er die Zeile leer.
+= 1
+[propeller]
+> Am nächsten Tag nehmen sie die Propeller ab. Sie legen sie nebeneinander ins Gras wie Fische. Danach sehen die Maschinen aus, als hätten sie nie fliegen können.
+= 1
+[flugheim]
+> 30. August. Ein silbernes Flugzeug landet in Atsugi. Ein General mit einer Pfeife steigt aus. Alle Kameras sehen dorthin.
+= 1-2
+[ren rücken abend]
+> Niemand sieht den Mann am Bahnsteig, mit einem Heft in der Jacke und einem Kochtopf unter dem Arm.
+[ren nah müde links flugheim]
+ren (denkt): Sechs Stunden bis Nagano. Wie sagt man ihr das?
+[kochtopf]
+> Er hat nie gelernt, wie man Kartoffeln kocht. Er wird es lernen.
+@ende m19
+`,
+epilog:`
+= 1
+[notwerft]
+> Fukagawa, Frühling 1946. Zwischen den Baracken aus verkohltem Holz steht etwas Helles. Ren baut ein Boot.
+= 2
+[ren nah ruhig links notwerft]
+> Es ist das erste. Es hat zu viele Nägel und liegt schief im Wasser. Der Fischer, der es gekauft hat, sagt, es fährt.
+{if hiranolebt} [hirano nah lacht notwerft]
+{if hiranolebt} hirano: Zu viele Nägel! Wer hat dir das beigebracht? Ich nicht. Rutsch mal.
+{if hiranotot} [fumi nah weint]
+{if hiranotot} > In Yokohama gibt er das Notizbuch zurück. Selbst, wie versprochen. „Seite drei“, sagt er. „Seite drei hat mich heimgebracht.“
+= 1
+[tafel]
+> Akane unterrichtet in einer Baracke mit einem Loch im Dach. Bei Regen rücken alle zusammen.
+= 2
+[akane nah ruhig]
+> Am ersten Tag hat ein Junge auf ihre Hände gezeigt. Sie hat sie nicht versteckt. Sie hat sie hochgehalten.
+[akane halb lächelt]
+akane: Das ist eine Landkarte. Hier war ein Kanal. Und hier, siehst du, hier bin ich herausgekommen.
+= 1
+[kochtopf leer]
+> Sonntags gibt es Kartoffeln. Sie schreit den Topf nicht an. Nur einmal, im Herbst. Danach geht es ihr besser.
+= 2 dunkel
+[dose voll nacht]
+{if todapost} > Abends trägt Ren Briefe aus. Zu jedem in der Dose gehört eine Tür. Bei Todas Mutter steht schon eine Schale Pflaumen bereit.
+{if !todapost} > Abends trägt Ren Briefe aus. Zu jedem in der Dose gehört eine Tür. Den von Toda bringt er zuerst.
+[ren nah müde links nacht]
+> Er sagt überall dasselbe. Dass er dabei war. Dass er zurückgekommen ist. Und dass es ihm leid tut, beides.
+= 1
+[notwerft]
+{if m18_tot<1&m13_kuri} > Manchmal kommt Post zurück. Asai lernt Zahnarzt. Kuri hat eine Tochter und fragt, wie man einen Kinderwagen lenkt, wenn einem jemand am Flügel hängt.
+{if m18_tot<1&!m13_kuri} > Manchmal kommt Post zurück. Asai lernt Zahnarzt. Kuris Mutter schickt jeden Winter ein Paar warme Socken.
+{if m18_tot>=1} > Manchmal kommt Post zurück. Manchmal kommt der Umschlag zurück, ungeöffnet. Er versteht beides.
+{if m8_n1&motorluege} > Der Junge, dessen Motor im Oktober ausgesetzt hat, führt eine Werkstatt. Er sagt, er hört so etwas.
+= 2
+[namensheft voll]
+> Jedes Jahr am 15. August setzt er sich ans Wasser und liest das Heft vor. Laut, von der ersten Seite an. Es dauert bis zum Abend.
+{if m7_17} [siebzehn]
+{if m7_17} > Zum Schluss sagt er immer noch eine Zahl. Siebzehn. Den Namen dazu hat er nie erfahren.
+{if !m7_17} [ren profil müde links abend]
+{if !m7_17} > Zum Schluss kommen die, deren Namen er nicht weiß. Für die ist er einfach still.
+= 1
+[ren profil trauer links abend]
+> Kōji liest er als Letzten. Eine Uhrzeit hat er nie eingetragen. Akane sagt, das sei die einzige Lüge im ganzen Heft. Er sagt, es sei keine.
+= 1 dunkel
+[schwarz]
+> Vierzig Jahre später.
+= 1
+[sumidaneu]
+> Fukagawa, August 1985. Am Ufer steht Beton, darüber die Autobahn. Der Fluss ist derselbe.
+= 2
+[renalt nah ruhig links sumidaneu]
+> Vierundsechzig Boote hat er gebaut. Das letzte liegt noch da. Es hat genau die richtige Zahl Nägel.
+[akanealt nah lächelt sumidaneu]
+akanealt: Da vorn steht einer und sieht seit zehn Minuten die Brücke an.
+= 1-2
+[tomalt halb ernst sumidaneu]
+> Ein alter Amerikaner mit einem Stock. Er vergleicht das Ufer mit etwas, das er im Kopf hat. Nichts davon ist noch da.
+[tomalt nah ernst]
+tomalt: Sumimasen. … Takigawa? Marine? 1945?
+[renalt augen schreck links]
+renalt: … Weller. Thomas. Navigator. Ohio.
+= 1
+[amulett strich]
+> Er hat es im September 1945 gefunden, als sie ihn aus dem Lager holten. Er wollte die Brücke noch einmal sehen. Es lag im Rinnstein, unter der Asche. Vierzig Jahre hat er es aufgehoben. Der Faden ist fast weiß.
+= 2
+[tomalt nah weint]
+{if tomdavor} tomalt: Du hast dich vor mich gestellt. Ich habe nie gewusst, warum. Ich wollte fragen, bevor es zu spät ist.
+{if !tomdavor} tomalt: Du hast in die Luft geschossen. Alle anderen wollten tiefer zielen. Ich habe nie gewusst, warum.
+[renalt nah ruhig links]
+renalt: Es war ein so langer Tag. Ich wollte, dass einer lebt.
+= 1
+[akanealt nah weint sumidaneu]
+> Akane nimmt den Beutel in beide Hände. Sie hat ihn 1944 genäht. Es ist kein schöner Stich. Sie hatte Eile.
+= 2
+[mitsualt halb lacht links sumidaneu ~fingerpfiff]
+!! ピィィィ
+> Zwei Finger, ein Pfiff. Dreißig Kinder bleiben stehen. Frau Arai unterrichtet Englisch, und ihre Klasse gehorcht sofort.
+[mitsualt nah lächelt links]
+mitsualt: Das sind die Leute, von denen ich euch erzählt habe. Er baut Boote. Sie malt. Und er hier hat den ganzen Weg gerechnet.
+= 1
+[sumidaneu voll]
+> Ein Mädchen fragt den Amerikaner, ob er damals Angst hatte. Mitsu übersetzt. Er denkt lange nach. „Ja“, sagt er. „Aber nicht genug.“
+= 1
+[sumida]
+> Die Sonne geht unter. Der Himmel über dem Sumida wird rot wie Krapp, vom Wasser bis ganz oben. Akanezora.
+= 2
+[renalt profil ruhig links abend]
+renalt: Früher hatte ich Angst vor diesem Himmel.
+[akanealt profil lächelt abend]
+akanealt: Und jetzt?
+= 1
+[renalt nah lächelt links abend]
+renalt: Jetzt ist es nur ein Abend.
+= 1 dunkel
+[schwarz]
+> In der Nacht zum 10. März 1945 starben in Tokio etwa hunderttausend Menschen, fast alle Zivilisten.
+> In den Sondereinheiten flogen Tausende in den Tod. Viele waren keine zwanzig Jahre alt. Nicht jeder, der als Freiwilliger galt, war freiwillig dort.
+> Vor ihnen lagen die Schiffe mit den anderen. Auch dort starben Tausende.
+= 1 dunkel
+[schwarz]
+> Ren, Akane und Kōji hat es nicht gegeben.
+> Die anderen schon.
+> Für alle, die nicht zurückkamen.
+@ende epilog
 `,
 };
