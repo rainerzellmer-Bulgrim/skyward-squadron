@@ -1177,7 +1177,20 @@ const MODELS = {
 /* ---------- Gelände: Höhenkarte je Level, gerendert in Streifen ---------- */
 // Koordinaten: x in logischen Pixeln (0..480), d = Kartenweg in Pixeln (wächst nach oben, Richtung Levelende).
 // Höhe h: < -0.45 Tiefwasser (durchsichtig, darunter liegt das animierte Meer), -0.45..0 Flachwasser, ab 0 Land.
+/* Mission 17 (Juli 1945) */
+SPECS.p51d = { fit: 1, // North American P-51D Mustang: Spannweite 11,28 m, Länge 9,83 m, flüssigkeitsgekühlter V-1650, schmaler Rumpf mit Kühlerschacht im Bauch, Tropfenhaube, Vierblattschraube (3,4 m), sechs 12,7 mm; blankes Metall, olivgrüner Blendschutz
+  fuse: { y0: -5.3, y1: 3.5, n: 2.3, W: [[0, .06], [.1, .18], [.3, .34], [.5, .46], [.65, .48], [.8, .45], [.93, .4], [1, .34]], H: [[0, .14], [.1, .27], [.3, .46], [.5, .72], [.62, .76], [.8, .58], [.93, .46], [1, .36]], Z: [[0, .28], [.3, .1], [.5, -.08], [.7, -.04], [1, .02]] },
+  wing: { span: 5.64, cr: 2.75, ct: 1.28, le0: 1.2, le1: .55, u0: .97, t0: .15, t1: .11, z0: -.42, dih: 5, camber: .015 },
+  stab: { span: 2.0, cr: 1.25, ct: .75, le0: -3.75, le1: -4.05, u0: .95, t0: .1, z0: .22 },
+  fin: { cr: 1.9, ct: .8, le0: -3.35, le1: -4.5, u0: .93, t0: .1, z0: .2, z1: 1.7 },
+  canopy: CAN([[0, .2], [.1, .33], [.3, .39], [.6, .39], [.85, .28], [1, .05]], [[0, .05], [.1, .3], [.3, .46], [.6, .48], [.85, .3], [1, .03]], .85, -1.45),
+  spinner: { y0: 3.4, y1: 4.35, r: .36 }, prop: { R: 1.7, n: 4 }, exh: { y0: 2.75, dy: .16, n: 6, z: .12 }, guns: { u: [.36, .42, .48], len: .22 }, pilot: { y: -.15 }, tail: [0, -5.2, 1.6],
+  paint: { fs: [-4.2, -3.0, -1.9, 1.2, 2.1, 3.0], body: { c: '#565c60', gloss: 60, spec: .34 }, glare: { y0: .85, y1: 3.5, w0: .5, w1: .62, c: '#33382c' }, spin: { c: '#24272b' }, stripes: [{ y0: -3.05, y1: -2.65, n: 1, cols: ['#1d2024'] }],
+    wing: { gl: 60, sp: .28, c: '#575d61', under: '#4a5054', emblem: { ...STARBAR, u: .62, r: .58, edge: null } } } };
 const TPAL = {
+  // Kantō-Ebene Ende Juli: sattgrüner Reis, Maulbeerhecken, dunkle Hügel, trockene Straßen
+  sommer: { sh: [56, 80, 74], sh2: [28, 50, 52], water: [66, 80, 70], sand: [132, 122, 94], wet: [98, 90, 68], veg: [70, 90, 48], veg2: [40, 60, 36], rock: [104, 100, 90], tree: [28, 48, 29], tree2: [50, 70, 36], hedge: [54, 74, 40], surf: [150, 158, 146],
+    fields: [[72, 86, 51], [66, 81, 49], [80, 91, 56], [63, 75, 47], [87, 91, 60], [74, 81, 53], [100, 86, 68], [59, 74, 49], [83, 88, 54], [68, 82, 54], [93, 81, 62], [76, 88, 49]] },
   reef: { sh: [58, 128, 124], sh2: [22, 76, 92], lag: [96, 150, 138], coral: [92, 98, 76], sand: [182, 168, 130], wet: [140, 128, 96], veg: [74, 96, 58], veg2: [42, 70, 44], rock: [104, 104, 98], tree: [30, 62, 36], tree2: [52, 74, 40], palm: 1, surf: [206, 212, 210] },
   coast: { sh: [62, 126, 122], sh2: [24, 78, 92], lag: [100, 148, 136], coral: [96, 98, 78], sand: [186, 164, 122], wet: [146, 128, 92], veg: [130, 122, 78], veg2: [88, 96, 56], rock: [120, 92, 70], tree: [60, 76, 42], tree2: [78, 84, 48], surf: [206, 210, 206] },
   land: { sh: [56, 84, 80], sh2: [28, 52, 56], water: [56, 72, 72], sand: [138, 126, 96], wet: [98, 90, 70], veg: [88, 98, 58], veg2: [38, 56, 34], rock: [104, 100, 92], tree: [30, 50, 30], hedge: [46, 62, 38], surf: [150, 158, 150],

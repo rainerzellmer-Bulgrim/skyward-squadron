@@ -2490,4 +2490,344 @@ kiyo: Nagano ist weit. Zwischen hier und dort brennt jede Nacht ein Bahnhof. Abe
 {if !akanedienst} > Drei Umschläge. Die Jacke geht nicht mehr zu.
 @ende m16
 `,
+m17_vor:`
+= 1 dunkel
+[flugheim]
+> Atsugi, 26. Juli 1945. Ren überführt eine der letzten Shiden-Kai nach Norden. Auf dem Befehl steht derselbe Platz wie im Dezember.
+= 2-1
+[shidenkai front]
+> Geflogen wird kaum noch. Das Benzin ist für die Landung, mit der alle rechnen. Die Maschinen stehen unter Netzen im Wald.
+[otaka nah kalt büro]
+otaka: Takigawa. Sie sind dünn geworden. Setzen Sie sich nicht, es dauert nicht lang.
+[ren nah kalt links büro]
+ren (denkt): Nein. Es dauert schon seit April.
+= 2 dunkel
+[koji halb schreck nacht]
+> Nachts, im Hangar. Kōji hört die Schritte und weiß, wessen es sind.
+[ren nah zorn links nacht]
+{if akanedienst} ren: Ich habe ihr geschrieben. Über dich. Ich wollte sehen, was du damit machst.
+{if !akanedienst} ren: Akane lebt. Ein Achtzehnjähriger musste es mir sagen, einen Tag bevor er flog.
+= 1
+[ren augen zorn links]
+ren: Alle Post für mich geht über deinen Tisch.
+= 1
+[koji nah weint nacht]
+koji: … Ja.
+= 1
+[dreibriefe]
+> Kōji knöpft die Jacke auf. Drei Umschläge aus Nagano. Keiner ist geöffnet. Keiner ist verbrannt.
+{if akanedienst} > Er sucht noch einmal in der Tasche. Der vierte ist der von Ren.
+= 2
+[koji nah trauer nacht]
+koji: Ich wollte sie ihr nach dem Krieg selbst zurückbringen. Ich weiß nicht, ob als Freund oder als Feigling.
+[ren nah kalt links nacht]
+ren: Ich habe in Fukagawa nach ihr gesucht. Du warst dabei.
+? Zuschlagen. -> schlag {set kojischlag}
+? „Warum?“ -> warum {koji+1, set kojiwarum}
+? Die Briefe nehmen. Kein Wort. -> nichts {herz+1}
+:schlag
+= 1
+[koji nah trauer nacht]
+!! ドン
+> Kōji hebt die Hände nicht. Er hat seit April darauf gewartet.
+-> briefe
+:warum
+= 1
+[koji nah weint nacht]
+koji: Beim ersten dachte ich: morgen. Es sind viele Morgen geworden. Und jeden Abend hat sie mir geschrieben. Es stand nur dein Name drauf.
+-> briefe
+:nichts
+= 1
+[koji augen weint]
+> Es wäre leichter gewesen, wenn er geschlagen hätte.
+:briefe
+= 1
+[brief]
+> Ren. Ich lebe. Mitsu lebt auch, und sechs andere. Ich schreibe mit der linken Hand. Die rechte schläft noch.
+> Vater ist am Kanal geblieben. Dein Vater war bei ihm.
+> In der Ecke ist kein Himmel. Ich habe keine Farben mehr.
+> Akane
+= 1
+[brief #55585c strich]
+> Du schreibst nicht. Ich sage den Kindern, die Post ist schuld.
+> Heute hat Mitsu gefragt, was vier mal sieben ist, und ich wusste es. Das hat geholfen.
+> Der Himmel in der Ecke ist aus Kohle.
+> Akane
+= 1
+[brief #9c3f34]
+> Ich habe aufgehört, auf den Briefträger zu warten. Ich habe es bis mittags geschafft.
+> Mitsu findet dich doof. Ich habe ihr gesagt, du bist der, der zurückkommt.
+> Der Himmel ist aus Holunderbeeren. Er wird jeden Tag dunkler. Beeil dich.
+> Akane
+= 2
+[ren nah weint links nacht]
+ren (denkt): Holunder. Sie hat sich eine Farbe gesucht.
+[koji nah müde nacht]
+koji: Hier. Dein Urlaubsschein, zehn Tage. Den Stempel habe ich seit April. Es fehlt nur das Datum.
+= 1
+[koji augen trauer]
+koji: Samstag, 16 Uhr 10, ab Hachiōji. Ich kenne den Fahrplan auswendig.
+= 1 dunkel
+[flugheim ~siren]
+> Samstag, 28. Juli. Mehr als hundert Jäger sind von Iwo Jima gestartet. Zwölfhundert Kilometer über das Meer, nur um auf Züge zu schießen.
+= 2-1
+[otaka nah kalt büro]
+otaka: Zwei Maschinen bekommen Treibstoff. In Hachiōji stehen drei Züge. Verwundete. Kesselwagen. Und einer mit Zivilisten.
+[ren nah ernst links büro]
+ren: Wohin fährt der dritte?
+[otaka augen kalt]
+otaka: Nagano. Der ist nicht so wichtig.
+= 1
+[koji halb ernst büro]
+koji: Ich fliege die zweite. Ich bin Jagdflieger, Herr Kapitän. Ich habe nur sehr lange Post sortiert.
+? „An meinem Flügel. Wie immer.“ -> mit {koji+1, set kojiflug}
+? „Nicht neben mir.“ -> allein {set kojifort, kojiflug=0}
+:mit
+= 1
+[koji nah schreck flugheim]
+> Er sagt nichts. Er rennt zu seiner Maschine, als könnte Ren es sich anders überlegen.
+-> los
+:allein
+= 1
+[koji nah trauer flugheim]
+> Kōji nickt. Dann geht er trotzdem zu der anderen Maschine.
+:los
+@mission m17
+`,
+m17_nach:`
+{if m17=down} -> feld
+{if m17_n1&m17_n2} -> beide
+{if m17_n1} -> zugda
+-> steht
+:feld
+= 1
+[schirm]
+> Ein Schirm in einem Baum über den Reisfeldern. Kōji kreist darüber, bis die Mustangs fort sind.
+= 2
+[ren nah müde links abend]
+ren (denkt): Er hätte abdrehen können. Er hat so lange sortiert. Heute nicht.
+[koji nah ernst flugheim]
+koji: Du hast noch neun Tage. Geh zum Bahnhof. Ich sage Ōtaka, ich finde dich nicht.
+{if m17_n1} -> fahrt
+-> fuss
+:beide
+= 2
+[koji nah lächelt flugheim]
+koji: Du hättest beim Zug bleiben sollen.
+[ren nah ruhig links flugheim]
+ren: Ich war beim Zug. Du warst nur auch da.
+-> fahrt
+:zugda
+= 2
+[koji halb müde baracke]
+koji: Er ist durch. Hast du gesehen? Er ist durch.
+[ren nah trauer links baracke]
+ren: Dein Arm.
+= 1
+[koji nah lächelt baracke]
+koji: Das ist nur der, mit dem ich Briefe einstecke.
+-> fahrt
+:steht
+= 1 dunkel
+[tunnel]
+> Der Zug nach Nagano steht mit zerschossenem Kessel vor den Bergen. Die Leute sind ausgestiegen und gehen zu Fuß.
+= 1
+{if m17_n2} [koji nah ernst flugheim]
+{if m17_n2} koji: Du hättest beim Zug bleiben sollen. Nicht bei mir.
+{if !m17_n2} [koji nah müde baracke]
+{if !m17_n2} koji: Der Arm heilt. Es ist nur der, mit dem ich Briefe einstecke. Und jetzt geh. Zu Fuß, wenn es sein muss.
+:fuss
+= 1 dunkel
+[ren halb müde links abend]
+> Er geht zwei Tage. Dann nimmt ihn ein Lastwagen mit, dann ein Ochsenkarren, dann wieder niemand.
+-> tempel
+:fahrt
+= 1 dunkel
+[tunnel leer]
+> Er steht elf Stunden zwischen Bündeln und Hühnern. In jedem Tunnel hält der Zug an und wartet, ob draußen noch jemand fliegt.
+:tempel
+= 1
+[tempel]
+> Ein Bergdorf bei Nagano. Eine Glocke, ein Feld Kartoffeln, zweiunddreißig Kinder aus Tokio.
+= 2
+[mitsu nah ernst links tempel]
+mitsu: Sie sind der mit dem Himmel.
+[ren nah schreck tempel]
+ren: Ja.
+= 1
+[mitsu augen zorn links]
+mitsu: Sie sind doof.
+= 1
+{if akanekiyo} [mitsu nah ruhig links tempel]
+{if akanekiyo} mitsu: Ihr Brief kam am Montag. Ganz klein gefaltet. Fräulein Seto hat ihn gelesen und die Mittagsglocke geläutet. Um halb zehn.
+{if !akanekiyo} [mitsu nah ernst links tempel]
+{if !akanekiyo} mitsu: Fräulein Seto hat gesagt, entweder ist die Post schuld oder Sie sind tot. Ich war für die Post.
+= 1
+[tafel]
+> Die Kreide ist mit einem Band an die Hand gebunden. An der Tafel steht: vier mal sieben. Dahinter steht noch nichts.
+= 1
+[akane nah weint tempel]
+akane: Du kommst mitten in die Stunde.
+= 1-2
+[ren nah weint links tempel]
+ren: Soll ich draußen warten?
+[akane augen weint]
+akane: Nein. Du wartest nirgends mehr.
+[mitsu halb lacht links tempel]
+mitsu (ruft): Achtundzwanzig!
+= 1
+[verband]
+> Er weiß nicht, wie fest man sie halten darf.
+akane: Nicht drücken. … Doch. Drück.
+= 2 dunkel
+[akane nah müde nacht]
+akane: Drei Briefe, Ren. Wo waren sie?
+[ren nah ernst links nacht]
+ren (denkt): In einer Jacke. An einem Herzen, das nicht meins ist.
+? „Bei der Post.“ -> post {koji+1, set kojischutz}
+? „Bei Kōji.“ -> kojiwahr {herz+1, set kojiwahr}
+:post
+= 1
+[akane nah lächelt nacht]
+akane: Eine sehr traurige Post muss das sein. Grüß sie von mir. Und sag ihr, ich bin ihr nicht böse. Noch nicht.
+-> kenta
+:kojiwahr
+= 1
+[akane nah zorn nacht]
+akane: Dann soll er herkommen und es mir selbst sagen. Ich will ihn anschreien. Danach bekommt er Kartoffeln.
+:kenta
+= 1
+[tempel abend]
+> Am nächsten Abend sitzt Mitsu auf der Mauer hinter dem Tempel. Neben ihr ist genau ein Platz frei.
+= 1
+[mitsu nah ernst links abend]
+mitsu: Sie sind nicht nur wegen Fräulein Seto gekommen.
+? „Dein Bruder kommt nicht zurück.“ -> sagen {herz+1, set mitsuwahr}
+? Sich neben sie setzen und warten, bis sie fragt. -> warten {set mitsufragt}
+:warten
+= 1 dunkel
+[mitsu augen müde links]
+> Es wird dunkel. Dann fragt sie nicht, sondern sagt es selbst.
+mitsu: Er wollte Straßenbahn fahren. Er fährt nicht mehr, oder?
+-> blatt
+:sagen
+= 1
+[mitsu augen trauer links]
+> Sie nickt, als hätte er ihr gesagt, wie spät es ist.
+:blatt
+{if m16_worte<1} -> rauschen
+= 1
+[blatt voll]
+> Er gibt ihr das Blatt. Sie liest mit dem Finger, Wort für Wort.
+{if m16_pfiff} mitsu: Er hat gepfiffen? Mitten in der Nacht?
+{if !m16_pfiff} mitsu: Sie haben aber eine schlimme Schrift.
+= 2
+{if m16_murmeln} [mitsu nah trauer links abend]
+{if m16_murmeln} mitsu: Dreiundzwanzig? Es waren immer vierundzwanzig. … Dann hat er eine mitgenommen.
+{if !m16_murmeln} [mitsu nah trauer links abend]
+{if !m16_murmeln} mitsu: Das ist aber wenig. Er redet doch sonst so viel.
+[ren nah trauer abend]
+{if m16_suppe} ren: Und die Katze war es nicht. Das war ihm wichtig.
+{if !m16_suppe} ren: Es war mehr. Den Rest habe ich nicht verstanden. Das liegt an mir, nicht an ihm.
+= 1
+[mitsu nah ernst links abend]
+{if m16_meer} mitsu: Hat er noch etwas gesagt, das hier nicht steht?
+{if !m16_meer} mitsu: Hat er Angst gehabt?
+= 1
+[ren nah ernst abend]
+{if m16_meer} ren: Ja. Aber er hat mich gebeten, es für mich zu behalten.
+{if !m16_meer&m16_angst} ren: Ja. Er hat gesagt: Dann redet man einfach weiter.
+{if !m16_meer&!m16_angst} ren: Ja. Und er hat trotzdem von dir geredet.
+-> falten
+:rauschen
+= 2
+[ren nah weint abend]
+ren: Er hat eine Stunde lang geredet. Von dir. Und ich habe nichts verstanden, weil ich zu weit weg war.
+[mitsu nah trauer links abend]
+mitsu: Er redet immer zu schnell. Man muss ganz nah rangehen.
+:falten
+= 1
+[mitsu nah weint links abend]
+{if m16_worte>=1} > Sie faltet das Blatt so klein, dass es in eine Faust passt. Dann weint sie, ganz leise, damit die Kleineren nicht aufwachen.
+{if m16_worte<1} > Sie weint ganz leise, damit die Kleineren nicht aufwachen.
+= 1 dunkel
+[rauch nacht]
+> In der Nacht zum 2. August brennt Hachiōji. Im Tempel erfährt man es von denen, die zu Fuß kommen.
+= 1
+[schrein]
+> Sonntag, 5. August 1945. Der Dorfschrein hat ein Strohdach und einen Priester, der fast nichts mehr hört. Man muss laut Ja sagen.
+= 2
+[akane nah lächelt schrein]
+> Den Kimono leiht ihr eine Bäuerin aus dem Dorf. Sie heißt Kusaka. Ihr Sohn war Flieger.
+{if nagano=wahr} > „Sie haben geschrieben, dass er gefroren hat“, sagt sie zu Ren. „Danke. Alle anderen haben gelogen.“
+{if nagano=mild} > „Sie haben geschrieben, dass er glücklich war“, sagt sie zu Ren. „Sie sind ein höflicher Mensch.“
+[ren nah trauer links schrein]
+ren (denkt): Shō. Du hast immer gesagt, hier ist die Luft besser.
+= 1
+[schale]
+> Drei Schalen, aus jeder drei Schluck. Ihre Hände können nichts halten. Also hält Ren sie für beide.
+> Um den Verband hat er den roten Faden aus dem Amulett gebunden. Ihr Vater konnte nur Rot.
+= 2
+{if verlobt} [akane nah lacht schrein]
+{if verlobt} akane: Du wolltest mich noch einmal fragen.
+{if !verlobt} [akane nah lacht schrein]
+{if !verlobt} akane: Gefragt hast du mich nie richtig.
+[ren nah lächelt links schrein]
+ren: Willst du?
+= 1
+[akane nah weint schrein]
+akane (ruft): Ja!
+> Jetzt hat es auch der Priester gehört.
+= 1-2
+[mitsu nah ernst links schrein]
+mitsu: Bei einer Hochzeit muss jemand pfeifen.
+[mitsu augen ruhig links]
+> Zwei Finger. Es kommt nur Luft. Noch einmal, nur Luft.
+[mitsu halb lacht links schrein ~fingerpfiff]
+!! ピィィィ
+= 1
+[schrein abend]
+> Die Trauzeugen sind zwischen sieben und elf Jahre alt. Es gibt Kartoffeln. Eine Mundharmonika spielt ein Lied aus Nagano, und jeder Ton stimmt.
+= 1 dunkel
+[tunnel leer]
+> Der Mittagszug aus Tokio kommt an diesem Sonntag nicht an. Mustangs haben ihn vor einem Tunnel bei Hachiōji gefunden.
+= 1 dunkel
+[ren nah trauer links nacht]
+akane: Welche Farbe hat der Himmel?
+ren: Ich sehe keine.
+akane: Dann schau noch einmal hin. Wir haben Zeit bis morgen früh.
+= 1
+[radio]
+> 7. August. Das ganze Dorf steht um ein Radio. Auf Hiroshima ist eine Bombe neuer Art gefallen. Es gebe beträchtliche Schäden.
+= 2
+[akane nah schreck radio]
+akane: Eine? Eine einzige?
+[ren nah kalt links radio]
+ren (denkt): Wenn sie „beträchtlich“ sagen, steht dort nichts mehr.
+= 1 dunkel
+[schwarz]
+> 9. August. Die Sowjetunion ist jetzt auch im Krieg mit Japan. Am selben Vormittag fällt die zweite Bombe, auf Nagasaki. Im Dorf erfährt man es erst später.
+= 2
+[ren nah ernst links tempel]
+> Das Telegramm ist von Ōtaka: ZURÜCK NACH ATSUGI. SOFORT. Getippt hat es Kōji. Darunter steht noch ein Wort, das kein Kapitän schreibt: BITTE.
+[akane nah ernst tempel]
+akane: Du kommst zurück. Sag es nicht höflich. Sag es, wie es ist.
+? „Ich komme zurück.“ -> komme {akane+1, set versprochen}
+? „Ich weiß es nicht. Aber ich will.“ -> will {herz+1, set ehrlich}
+:komme
+= 1
+[akane nah weint tempel]
+akane: Gut. Dann decke ich für zwei.
+-> glocke
+:will
+= 1
+[akane nah lächelt tempel]
+akane: Das hast du noch nie gesagt. Dass du willst.
+:glocke
+= 1
+[tempel abend ~bonsho]
+> Mitsu läutet die Glocke, bis man den Zug nicht mehr hört.
+{if akanekiyo} > Es ist nicht Mittag. Es ist auch nicht halb zehn.
+@ende m17
+`,
 };

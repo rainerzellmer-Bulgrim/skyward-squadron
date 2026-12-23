@@ -13,7 +13,7 @@ function guns(dt){if(st!='play'||P.dead>0||P.halt)return;const pl=P.pl;P.mc-=dt;
 function makeAllies(L){return(L.allies||[]).filter(a=>!a.wenn||SAVE.sto.f[a.wenn]!==0).map((a,i)=>{const d=AL[a.k];return{...a,d,i,hp:d.hp,mhp:d.hp,fx:a.x??300,fy:a.y??736,x:a.wing?P.x+62:a.x,y:H+XB+90+(a.y||600)*.25,st:'fly',t:0,ph:R()*6,gc:rr(.4,1.4),gs:1,rot:Math.PI,hit:0}}).map(a=>(isWm(a)?wmInit(a):a.jagd&&jgInit(a),a))}
 const gAl=(a,G)=>Array.isArray(G.ally)?G.ally.includes(a.k):a.k==G.ally; // gehört der Verbündete zu denen, die der Auftrag schützt?
 const flying=a=>a.st=='fly'||a.st=='burn'||a.st=='dive';
-function allyHit(a,d){a.hit=.08;snd('hitE',{x:a.x,y:a.y,v:.6,rj:.2});if(R()<.3)hitFx(a.x+rr(-8,8),a.y+rr(-8,8),.7);if(a.ke){keTreffer(a);return}if(a.inv)return;if(a.sw)d*=a.fern>=.6?2.4:.9;a.hp-=d*.5*DIF[dif].ad/DIF[dif].dm;if(a.hp<=0)allyDown(a)}
+function allyHit(a,d){a.hit=.08;snd('hitE',{x:a.x,y:a.y,v:.6,rj:.2});if(R()<.3)hitFx(a.x+rr(-8,8),a.y+rr(-8,8),.7);if(a.ke){keTreffer(a);return}if(a.not){kojiTreffer(a,d);return}if(a.inv)return;if(a.sw)d*=a.fern>=.6?2.4:.9;a.hp-=d*.5*DIF[dif].ad/DIF[dif].dm;if(a.hp<=0)allyDown(a)}
 function allyDown(a){if(SI&&a.sw){siRaus(a);return}a.st='fall';a.lost=1;a.vx=rr(-40,40);a.vy=rr(30,60);a.spin=rr(-1.2,1.2);boom(a.x,a.y,.8);if(a.pid&&!a.d.ship)objSet(a.pid,'fail');if(a.sw&&SW){objSet('n1','fail');SW.rc=0;RAD=null;if(!SW.ph)swSay('verlust')}tx.push({x:a.x,y:a.y-30,s:a.ko?a.name+' fällt':a.k=='val'||a.d.bom?'Bomber verloren':'Maschine verloren',c:'#c45a4c',life:1.8});
  if(a.strag)for(const o of OBS)if(o.kind==='protect')objSet(o.id,'fail');
  const G=LEVELS[lvl].goal;if(G&&G.t=='protect'&&a.who==G.who){radio('funk','Sakaki ist getroffen!');ev.push({t:2.6,f:()=>endMission(0,'Kōji abgeschossen')})}
@@ -63,7 +63,7 @@ function objFinish(){for(const o of OBS)if(o.st==='aktiv'){if(o.kind==='protect'
 const MEV={
  dive(){const ships=en.filter(e=>e.d.ship&&!e.dead&&e.y>-60&&e.y<H-60);let k=0;for(const a of al)if(a.k=='val'&&flying(a)){a.st='dive';a.q=0;a.sx=a.x;a.sy=a.y;a.tg=ships.length?ships[k++%ships.length]:null;a.ex=a.x+rr(-60,60);a.ey=a.y-260}},
  home(){home=.01},
- end(){const G=LEVELS[lvl].goal||{};if(G.t=='feuer')feEnde();else if(G.t=='zug'){if(!BZ.aus){objSet('n1','ok');endMission(1)}}else if(G.t=='protect'){const k=al.find(a=>a.who==G.who);endMission(!k||!k.lost,'Kōji abgeschossen')}else if(G.t=='ships'){const s=ownShips();endMission(s.left>=G.need[dif],LEVELS[lvl].fest?'Zu viele Schiffe schwer getroffen':'Zu viele Schiffe verloren')}else if(G.t=='escort'){const n=al.filter(a=>gAl(a,G)&&!a.lost).length;endMission(n>=G.need[dif],n>=G.need[dif]?0:'Zu viele Bomber verloren')}else endMission(1)},
+ end(){const G=LEVELS[lvl].goal||{};if(G.t=='feuer')feEnde();else if(G.t=='gleis')gbSchluss();else if(G.t=='zug'){if(!BZ.aus){objSet('n1','ok');endMission(1)}}else if(G.t=='protect'){const k=al.find(a=>a.who==G.who);endMission(!k||!k.lost,'Kōji abgeschossen')}else if(G.t=='ships'){const s=ownShips();endMission(s.left>=G.need[dif],LEVELS[lvl].fest?'Zu viele Schiffe schwer getroffen':'Zu viele Schiffe verloren')}else if(G.t=='escort'){const n=al.filter(a=>gAl(a,G)&&!a.lost).length;endMission(n>=G.need[dif],n>=G.need[dif]?0:'Zu viele Bomber verloren')}else endMission(1)},
  ambush(){warn=2.4},
  alt(o){for(const a of al)if((!o.k||a.k==o.k)&&!isWm(a))a.ga=o.gs}, // Höhenwechsel laut Drehbuch: gs < 1 tiefer (kleiner, Schatten näher), > 1 höher
  obj(o){objSet(o.id,o.s||'aktiv')},objend(o){const b=OBS.find(b=>b.id===o.id);if(b&&b.st==='aktiv')objSet(o.id,'fail')},

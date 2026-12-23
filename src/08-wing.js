@@ -10,14 +10,16 @@
 function wmInit(a){a.w={...a.d.wm,...(a.who!=='koji'&&a.d.wmNeu||{})};const w=a.w;a.cmd='frei';a.ctg=null;a.rock=0;a.hd=-Math.PI/2;a.sp=w.v;a.wst='form';a.wmg=w.mg;a.wca=w.can;a.wfc=0;a.wcc=0;a.wtc=0;a.wtk=null;a.rcd=5;a.wsay={};a.kills=0;a.wlow=0}
 const isWm=a=>a&&a.wing&&a.d.wm;
 /* Funkspruch des Rottenfliegers: nur wenn gerade niemand funkt, mit Pause und ohne Wiederholung */
-function wSay(a,key,s){if(a.who!=='koji')s=(LEVELS[lvl].wsag||{})[key];if(!s||RAD||BZ&&BZ.aus||a.rcd>0||(a.wsay[key]||0)>lt)return;radio(a.who,s);a.rcd=8;a.wsay[key]=lt+35}
+function wSay(a,key,s){{const q=LEVELS[lvl].wsag||{};if(a.who!=='koji'||key in q)s=q[key]}if(!s||RAD||BZ&&BZ.aus||a.rcd>0||(a.wsay[key]||0)>lt)return;radio(a.who,s);a.rcd=8;a.wsay[key]=lt+35}
 /* Kōji schützt sich selbst, wenn er fallen kann und Ren angeschlagen ist (Mission 3 nach dem Motortreffer) */
+const dK0=(e,a)=>Math.hypot(e.x-a.x,e.y-a.y);
 const wGuard=a=>!!P.slow||(!a.inv&&LEVELS[lvl].goal&&LEVELS[lvl].goal.who===a.who);
 /* Lage beurteilen: welcher Gegner ist der dringendste? */
 function wmPick(a){const w=a.w,cmd=a.cmd||'frei',guard=wGuard(a),dry=!a.wmg&&!a.wca;let best=null,bs=-1e9,mode='form';
  if(a.ctg&&(a.ctg.dead||a.ctg.st==='out'||a.ctg.st==='leave'||!onScr(a.ctg,-40)))sigDone(a); // befohlenes Ziel erledigt oder entkommen
  if(cmd==='ziel'&&a.ctg){a.wtk=a.ctg;a.wst='hunt';return}
  for(const e of en){if(e.dead||e.d.g||e.st==='out'||e.st==='leave'||!onScr(e,-12))continue;
+  if(e.d.ai==='blitz'){if(e.ab||e.L<60||cmd==='deck')continue;const s=(cmd==='schutz'?8:4.5)-dK0(e,a)*.006+(e===a.wtk?1.5:0);if(s>bs){bs=s;best=e;mode='escort'}continue} // Mustang im Sturz auf einen Zug (Mission 17)
   if(e.d.ai==='strafer'){if(cmd!=='schutz')continue;const s=7-Math.hypot(e.x-a.x,e.y-a.y)*.008+(e===a.wtk?1.5:0);if(s>bs){bs=s;best=e;mode='escort'}continue} // Tiefangreifer auf die Schiffe nur auf Befehl
   if(e.d.ai!=='ftr')continue;
   if(e.st==='evade'&&e.mv==='dive'&&e===a.wtk){if(e.sT<.3)wSay(a,'dive','Der taucht weg. Dem komm ich nicht nach.');continue} // dem Sturz der Amerikaner folgt die Zero nicht
@@ -48,7 +50,7 @@ function wmGuns(a,e,dt){const w=a.w;a.wfc-=dt;a.wcc-=dt;if(!e||!onScr(a,-4))retu
  if(a.wmg<w.mg*.15&&!a.wlow){a.wlow=1;wSay(a,'low','Meine Trommeln sind fast leer, Ren.')}
  if(!a.wmg&&!a.wca&&a.wlow<2){a.wlow=2;a.rcd=0;wSay(a,'dry','Ich bin leer. Ich bleib an dir dran.')}}
 /* Ein Schritt des Rottenfliegers */
-function upWing(a,dt){const w=a.w;a.rcd-=dt;if(a.rock>0)a.rock-=dt;if((a.wtc-=dt)<=0){a.wtc=.2;wmPick(a)}
+function upWing(a,dt){if(a.not){kojiNot(a,dt);return}const w=a.w;a.rcd-=dt;if(a.rock>0)a.rock-=dt;if((a.wtc-=dt)<=0){a.wtc=.2;wmPick(a)}
  const e=a.wtk&&!a.wtk.dead&&a.wtk.st!=='out'?a.wtk:null;if(!e&&a.wst!=='form')a.wst='form';
  const s=P.x>W-110?-1:1,guard=wGuard(a);let tx,ty,sp=w.v,att=0;
  if(a.wst==='form'){const dk=a.cmd==='deck';tx=guard?P.x+34*s:P.x+(dk?46:62)*s;ty=guard?P.y-92:Math.min(H-40,P.y+(dk?30:38))}

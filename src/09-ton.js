@@ -6,7 +6,7 @@ const TR = { st: null, rad: null, py: 0, dead: 0, warn: 0, banner: 0, puff: 1, a
 const cl1 = (v, a, b) => Math.max(a, Math.min(b, v));
 /* Gefahr für die Musik: Gegner im Bild, Angriffe auf Ren, Treffer, Flak in der Nähe, Hinterhalt */
 function tonGefahr() {
-  let n = 0, att = 0; for (const e of en) { if (e.dead || e.y < -20 || e.y > H + 20) continue; if (e.d.g) { n += .3; continue; } n += e.d.boss ? 3 : 1; if (e.tg === P || (!e.tg && (e.st === 'warn' || e.st === 'run'))) att++; else if (e.d.ai === 'strafer' || e.tg) att += .6; }
+  let n = 0, att = 0; for (const e of en) { if (e.dead || e.y < -20 || e.y > H + 20) continue; if (e.d.g) { n += .3; continue; } n += e.d.boss ? 3 : 1; if (e.tg === P || (!e.tg && (e.st === 'warn' || e.st === 'run'))) att++; else if (e.d.ai === 'strafer' || e.d.ai === 'blitz' || e.tg) att += .6; }
   const hit = Math.max(0, 1 - (lt - TR.hitT) / 4);
   return cl1(.1 * n + .22 * att + .35 * hit + (warn > 0 ? .6 : 0) + (boss ? .5 : 0), 0, 1);
 }
@@ -87,6 +87,7 @@ const AMB = { meer: ['wellen'], strand: ['wellen', 'dschungel'], torpedo: ['well
   bahnhof: ['lok'], kinderzug: ['lok', 'wind'], graben: ['wind'], theater: ['raum'], haende: ['raum'], ballone: ['wind', 'wellen'], pflaume: ['wellen'], brandnacht: ['sturm'], lkw: ['wind'], asche: ['wind'], ascheboden: ['wind'], kanal: ['wind'], helling: ['wind'], pflaumeasche: ['wind'], schulruine: ['wind'], tuecher: ['wind'], kototoi: ['wind'], amulettasche: ['wind'], kalender: ['raum', 'uhr'],
   matsuyama: ['flugfeld', 'wind'], kure: ['wellen', 'feuer'], schwarmtafel: ['raum'], vierstuhl: ['raum', 'uhr'], leererbrief: ['raum', 'uhr'], leeretasche: ['nacht'], umschlag: ['raum'],
   kanoya: ['flugfeld', 'wind'], yamatosee: ['wellen', 'wind'], huelse: ['raum'], saeule: ['wellen', 'wind'], oelmeer: ['wellen'],
+  dreibriefe: ['nacht'], tempel: ['grille'], tafel: ['raum'], verband: ['grille'], schale: ['grille'], schrein: ['grille'], radio: ['raum'], tunnel: ['wind'],
   weissblume: ['nacht'], postkarte: ['nacht'], blatt: ['raum', 'uhr'],
   zweige: ['flugfeld', 'wind'], dose: ['raum'], kikaifeld: ['wellen', 'wind'] };
 function tonAmb(list) { for (const id in LP) if (id.startsWith('m:') && !list.includes(id.slice(2))) lpOff(id, 1.5); for (const k of list) lp('m:' + k, k, { v: k === 'grollen' ? .5 : k === 'feuer' && list.length > 1 ? .6 : 1, fade: 1.2 }); TR.amb = list; }

@@ -61,6 +61,10 @@ const EN={
   tac:'bz',rotte:2,app:['high','side','rear','high'],ret:1,acc:.68,nerve:1.1,ev:['dive','dive','roll']},
  f6f5:{n:'F6F-5 Hellcat',s:'f6f5',r:25,hp:28,sc:1,ai:'ftr',rot:0,vy:255,tr:.97,bd:8,ram:10,rate:1.25,burst:{n:3,v:315},rng:380,tgt:.3,
   tac:'weave',rotte:2,app:['high','front','side','rear'],ret:1,acc:.68,nerve:1,ev:['dive','roll','break']},
+ /* P-51D (Mission 17): schneller als alles, was Atsugi hat. p51 = freie Jagd, taucht durch und kommt wieder; p51s = Sturz auf einen Zug (ai 'blitz', 08-zugknoten.js), bricht = Anteil der Zelle, unter dem sie den Anflug aufgibt */
+ p51:{n:'P-51D Mustang',s:'p51d',r:24,hp:34,flieht:.5,sc:1,ai:'ftr',rot:0,vy:320,tr:.78,bd:8,ram:10,rate:1.15,burst:{n:4,v:335},rng:420,tgt:0,
+  tac:'bz',rotte:2,app:['high','front','side','rear'],ret:2,acc:.5,nerve:.7,ev:['dive','dive','roll']},
+ p51s:{n:'P-51D Mustang',s:'p51d',r:24,hp:32,sc:1,ai:'blitz',rot:0,vy:430,bd:8,ram:0,rng:330,bricht:.8},
  f6fn:{n:'F6F-5N Hellcat',s:'f6f5',r:25,hp:46,flieht:.6,sc:1,ai:'ftr',rot:0,vy:225,tr:.9,bd:7,ram:10,rate:1.2,burst:{n:3,v:300},rng:360,tgt:1,
   tac:'bz',rotte:1,app:['rear','side','rear'],ret:1,acc:.66,nerve:1,ev:['dive','break']}, // Nachtjäger der Marines mit Radar: kommt allein, von hinten unten, und zieht angeschossen ab (Mission 16)
  f6f:{n:'F6F-3 Hellcat',s:'f6f',r:25,hp:28,sc:1,ai:'ftr',rot:0,vy:250,tr:.95,bd:8,ram:10,rate:1.3,burst:{n:3,v:310},rng:380,tgt:.35,
@@ -128,7 +132,7 @@ const AL={
  lok:{n:'Lokomotive',g:1,hp:1,r:12,tu:[],tgt:0},wagen:{n:'Personenwagen',g:1,hp:1,r:12,tu:[],tgt:0},bruecke:{n:'Brücke',g:1,hp:1,r:30,tu:[],draw:'none',tgt:0}, // Mission 11 (08-zug.js)
  zero52:{n:'A6M5',s:'zero52',hp:40,r:22,wm:{v:275,vmax:350,tr:2.5,leash:430,rng:330,can20:220,acc:.8,mg:1360,can:200},jg:{v:270,vmax:345,tr:2.2,rng:260,can20:160,acc:.4,mg:1360,can:200,hp:6,dm:.3,ret:.4}},
  raiden:{n:'J2M3 Raiden',s:'raiden',hp:40,r:21,jg:{v:285,vmax:370,tr:1.7,rng:280,can20:230,acc:.45,mg:0,can:400,hp:7,dm:.3,ret:.4}}, // Abfangjäger der 302. Marinefliegergruppe in Atsugi: vier 20 mm, steigt schnell, kurvt schlecht, ohne Turbolader in großer Höhe schwach
- shiden:{n:'N1K2-J',s:'shiden',hp:36,r:22,sw:{v:285,vmax:300,tr:2.4,rng:330,can20:300,acc:.6,mg:0,can:900,dm:.2}, // Mission 13: im Schwarm neben Ren (08-schwarm.js) und als Jäger der 343. Gruppe
+ shiden:{n:'N1K2-J',s:'shiden',hp:36,r:22,wm:{v:300,vmax:385,tr:2.3,leash:420,rng:330,can20:300,acc:.75,mg:0,can:900},sw:{v:285,vmax:300,tr:2.4,rng:330,can20:300,acc:.6,mg:0,can:900,dm:.2}, // Mission 13: im Schwarm neben Ren (08-schwarm.js) und als Jäger der 343. Gruppe
   jg:{v:285,vmax:375,tr:2.3,rng:270,can20:210,acc:.42,mg:0,can:900,hp:7,dm:.2,ret:.4}},
  zramm:{n:'A6M5 ohne Waffen',s:'zero52',hp:40,r:22}, // Rammrotte: Waffen und Panzerung ausgebaut, um die Höhe zu erreichen
  tenzan:{n:'B6N2 Tenzan',s:'tenzan',hp:15,r:32,bom:1,gun:{rate:1.1,rng:190,v:560}},   // Torpedobomber, drei Mann, Heckschütze mit 7,7 mm
@@ -617,6 +621,44 @@ const M16={id:'m16',after:'m16_nach',before:'m16_vor',name:'Kentas Stimme',date:
   evt(76,'mondfeld',{s:[[130,125],[230,96,150]]}),KE16(84,130,{from:'s'}),KE16(99,526,{y:260}),evt(102,'mondfeld',{s:[[340,135]]}),{t:114,ty:'f6fn',x:240,o:{}},KE16(116,90,{from:'s'}),evt(124,'mondfeld',{s:[[160,120]]}),KE16(133,380,{from:'s',dmin:1})],
  objs:[{id:'n1',t:'Mindestens fünf Sätze für Mitsu verstanden',nein:'Das meiste blieb im Rauschen',kind:'stimme'}],
  note:'Ab dem 24. Mai 1945 schickte die Marine auch Schulflugzeuge vom Typ Shiragiku, „weiße Chrysantheme“, nach Okinawa: nachts, dicht über dem Wasser, kaum 200 km/h schnell. Die Einheit aus Kōchi flog von Kanoya und verlor 52 Mann. Nur ein Teil der Maschinen hatte ein Funkgerät. Jagdschutz bekamen sie nicht: Kenta, Rens Begleitflug und alles, was im Funk gesagt wird, sind erfunden.'};
+/* Mission 17: von Atsugi nach Norden, über den Tama hinein nach Hachiōji. Der Bahnhof ist länger und schmaler als das Vorbild: Lazarettgleis im Süden, Güterseite in der Mitte, der Bahnsteig der Chūō-Linie im Norden.
+   Dahinter teilen sich die Strecken: links in die Berge nach Nagano, rechts die Hachikō-Linie nach Norden */
+const GL17=(()=>{const S=[...lauf([[520,980],[438,1300],[330,1720],[252,2200],[220,2600],[214,2900]],4)],N=lauf([[214,3960],[190,4140],[110,4380],[-50,4580]],4),K=lauf([[240,3960],[262,4180],[330,4560],[362,5060],[330,5860],[352,7200]],4),X=[[150,3440],[150,3060],[214,2930]],Y=[[286,3240],[286,3600],[240,3700]];
+ return{S,N,K,sued:[...X,...S.slice(0,-1).reverse()],nord:[...Y,...K],nagano:[[214,3400],...N],alle:[S,[[214,2900],[214,3960]],N,[[214,2900],[240,2960],[240,3960]],K,[[214,2930],[150,3060],[150,3440],[214,3540]],[[240,3140],[286,3240],[286,3600],[240,3700]],[[118,3090],[118,3390]],[[118,3090],[150,3060]],[[316,3260],[316,3560]],[[316,3260],[286,3240]]]}})();
+const TER_M17={type:'land',pal:'sommer',seed:117,forest:-.1,haine:[[60,4900,150,330],[430,4700,90,300],[70,5600,170,420],[420,6100,120,360]],base:'rgb(72,88,50)',fs:.72,dirt:1,zug:GL17.S,
+ rivers:[{pts:lauf([[-30,1880],[140,1990],[320,2030],[520,2160]]),w:34},{pts:lauf([[-30,2790],[120,2760],[330,2800],[520,2740]]),w:15}],lakes:[],
+ structs:[{t:'strip',x:240,d:430,w:64,h:860,a:0},{t:'road',x1:318,d1:-20,x2:322,d2:1500,w:6},hz(372,180,44,30,[96,98,94]),hz(372,236,44,30,[88,90,88]),hz(372,292,44,30,[72,70,66]),hz(368,380,26,12,KAWARA[0]),hz(368,404,26,12,KAWARA[1]),{t:'crater',x:300,d:260,r:13},{t:'crater',x:176,d:520,r:15},{t:'crater',x:300,d:640,r:11},
+  {t:'road',x1:322,d1:1500,x2:180,d2:2300,w:6},{t:'bridge',x:230,d:2016,w:11,h:78,a:-.18},{t:'bridge',x:275,d:2026,w:16,h:78,a:-.17},{t:'bridge',x:215,d:2780,w:16,h:52,a:0},{t:'bridge',x:120,d:2762,w:11,h:44,a:0},{t:'road',x1:180,d1:2300,x2:92,d2:3000,w:7},{t:'road',x1:92,d1:3000,x2:84,d2:4300,w:8},{t:'road',x1:366,d1:2950,x2:372,d2:4200,w:7},{t:'road',x1:-10,d1:3020,x2:140,d2:3014,w:7},{t:'road',x1:310,d1:3120,x2:490,d2:3110,w:7},{t:'road',x1:-10,d1:3900,x2:490,d2:3886,w:7},{t:'road',x1:84,d1:4300,x2:200,d2:5200,w:6},{t:'road',x1:200,d1:5200,x2:180,d2:7000,w:6},
+  {t:'hof',x:200,d:3270,w:250,h:470,a:0},{t:'hof',x:206,d:3700,w:170,h:420,a:0},...GL17.alle.flatMap(gleis),
+  {t:'wall',x:183,d:3660,w:18,h:300,a:0},hz(183,3680,13,150,KAWARA[0],0),{t:'wall',x:262,d:3820,w:16,h:150,a:0},hz(262,3820,11,90,KAWARA[1],0),
+  hz(138,3660,40,86,KAWARA[1],0),hz(138,3740,24,30,KAWARA[0],0),hz(136,3580,26,34,[126,118,104],0),hz(344,3420,30,150,[92,88,80],0),hz(344,3560,28,70,KAWARA[1],0),hz(92,3240,30,120,[88,84,78],0),{t:'wreck',x:320,d:3330,w:12,h:20,a:.3},
+  ...dorf(420,1180,12,71),...dorf(90,1500,14,72),...dorf(400,2350,14,73),...dorf(70,2500,12,74),...dorf(40,3130,26,75,84),...dorf(36,3380,26,76,84),...dorf(40,3640,28,77,84),...dorf(34,3860,22,78,80),...dorf(430,3060,24,79,84),...dorf(430,3300,28,80,84),...dorf(430,3560,28,81,84),...dorf(430,3800,24,82,84),...dorf(320,4060,14,83,56),...dorf(130,4060,14,84,56),...dorf(300,5400,12,85),...dorf(240,6300,12,86)],
+ own:[['aat',328,3140],['aat',92,3520]],defs:[]};
+/* Kräfteverhältnis nach der Geschichte (Pacific Wrecks zum 28. Juli 1945, 506th Fighter Group, Air & Space Forces Magazine „The Mustangs of Iwo“): Am 28. Juli 1945 starteten von Iwo Jima gut 140 P-51D gegen Flugplätze, Lokomotiven, Stromleitungen und Tanks
+   im weiten Umkreis von Tokio. Ein Teil blieb im Unwetter über See hängen, sieben Maschinen und drei Piloten gingen verloren. Der Flug ging über gut 1.200 km offenes Meer, sieben bis acht Stunden im Sitz; über dem Ziel blieb wenig Zeit.
+   In der Luft trafen sie seit Mitte Juli kaum noch auf Gegner: Japan sparte Treibstoff und Maschinen für die erwartete Landung. Im Spiel darum zwei eigene Jäger gegen immer neue Paare von Mustangs, dazu zwei leichte Flakstellungen am Bahnhof.
+   Der Angriff auf den Bahnhof Hachiōji an diesem Tag und die drei Züge sind erfunden, das steht in der Notiz. */
+const BL=(t,n,von,o)=>evt(t,'blitz',{n,von,...o}),
+ M17={id:'m17',after:'m17_nach',before:'m17_vor',name:'Der Zug nach Nagano',date:'28. Juli 1945',place:'Hachiōji',act:3,layer:'Land: Bahnknoten',pl:'n1k2',terrain:TER_M17,noSea:1,v:62,takeoff:{x:240},
+ art:['p51d','shiden'],obj:'Drei Züge, ein Bahnhof. Halt die Mustangs auf, bis sie fahren.',goal:{t:'gleis',need:[1,2,2]},allies:[{k:'shiden',wing:1,inv:1,who:'koji',wenn:'kojiflug'}],
+ gleis:{hp:100,schaden:[15,20,25],anlauf:1150,ende:136,kojihp:[60,50,50],frist:[24,17,13],bahnsteig:[184,3660,138],
+  zuege:[{n:'Verwundete',art:'wag',wag:3,pts:GL17.sued,lok:3190,start:-40,dauer:20,vmax:84,ab:['ren','Der mit den Verwundeten rollt. Nach Süden. Unter uns durch.']},
+   {n:'Kesselwagen',art:'kess',wag:3,pts:GL17.nord,lok:3545,start:-10,dauer:34,ab:['koji','Die Kesselwagen fahren. Wenn die einer trifft, ist der Bahnhof weg.']},
+   {n:'Nagano',art:'wag',wag:3,pts:GL17.nagano,lok:3800,start:-20,dauer:36,leute:40,heim:1}],
+  sag:{erst:[{wenn:'kojifort',s:'Hier Sakaki. Ich starte auch. Das ist keine Bitte.'},{s:'Hier Sakaki. Ich bin an deinem Flügel. Du musst nichts sagen.'}],
+   zweit:'Mustangs! Nicht hinterherfliegen, die sind schneller. Warte, bis sie zu dir kommen!',dritt:'Sie stürzen längs der Gleise, dann treffen sie am meisten. Ein paar Treffer, und sie ziehen hoch.',viert:'Ich habe den Zug hundertmal im Fahrplan angesehen, Ren. Vier Uhr zehn wärst du dort gewesen.',
+   ende1:[{wenn:'!kojifort',s:'Ren? Ich lande. Und du nimmst den nächsten Zug. Das ist ein Befehl deines Adjutanten.'},{s:'Ich lande weit weg von dir. Nimm den nächsten Zug, Ren.'}],ende2:'Sag ihr … Nein. Sag ihr nichts von mir.',
+   doch:'Ich fliege nicht an deinem Flügel. Ich fliege nur zufällig in dieselbe Richtung.',
+   verl:'Einer steht. Bleibt zwei.',aus:'Die Lok! … Sie springen aus den Fenstern. Lauft. Weg von den Gleisen!',
+   not1:'Ren. Ich habe zwei hinter mir. Bleib bei dem Zug. Hörst du? Das ist der nach Nagano!',not2:'Bleib da! Ich bin nur der Rottenflieger.',dank:'… Warum bist du gekommen, du Idiot?',weg:'Rechter Arm. Geht noch. Ich bringe sie heim. Dreh dich nicht um.'}},
+ wsag:{escort:'Einer stürzt auf die Lok! Ich gehe dazwischen.',dive:'Der ist weg. Lass ihn. Er kommt wieder.',shake:'Einer sitzt mir im Nacken! Ich zieh ihn dir vor die Rohre, Ren!'},
+ script:[say(4.5,'funk','Atsugi an alle. Kleine Maschinen über der Sagami-Bucht. Mehr als hundert.'),{t:9.5,fn:'gsag',k:'erst'},say(15,'ren','Zwei Maschinen. Mehr Treibstoff gibt Tokio nicht her. Der Rest ist für die Landung.'),
+  ...grp(17.5,'p51',2,130,220,.5),{t:20,fn:'gsag',k:'zweit'},evt(28,'kojida'),BL(30,1,'n',{pkt:[232,2560]}),say(31,'ren','Der Schatten ist vor ihr da. Wo der hinläuft, da muss ich sein.'),...grp(35,'p51',1,350,0,0,{from:'s'}),BL(38,1,'n',{pkt:[220,2990]}),
+  evt(42,'v',{v:9}),say(43,'ren','Hachiōji. Drei Züge unter Dampf. Und der Bahnsteig ist voll.'),BL(48,2,'n'),{t:50,fn:'gsag',k:'dritt'},BL(54.5,2,'w'),...grp(58,'p51',1,380,0,0),BL(60,2,'s'),BL(66,2,'n'),say(68,'ren','Wenn die Lok pfeift, werfen sie sich hin. Dann stehen sie wieder auf und stellen sich an.'),
+  BL(72,2,'o'),BL(77.5,2,'n'),...grp(80,'p51',2,90,300,.4,{from:'s',dmin:1}),BL(83,2,'s'),{t:86,fn:'gsag',k:'viert'},BL(89,3,'n',{dt:.9}),BL(95,2,'w'),BL(100.5,2,'n',{ziel:2}),...grp(103,'p51',1,240,0,0),BL(106,2,'o',{ziel:2}),BL(111,2,'n',{ziel:2}),BL(116,2,'s',{ziel:2}),BL(121,2,'n',{ziel:2}),evt(122,'kojinot'),BL(126,2,'w',{ziel:2}),BL(131,1,'n',{ziel:2}),
+  evt(136,'umkehrzeit'),say(137,'ren','Sie ziehen hoch. Alle auf einmal. … Der Sprit. Sie haben noch das ganze Meer vor sich.'),evt(142,'v',{v:58}),{t:144,fn:'gsag',k:'ende1'},{t:150,fn:'gsag',k:'ende2'},evt(157,'end')],
+ objs:[{id:'n1',t:'Der Zug nach Nagano kommt durch',nein:'Der Zug nach Nagano blieb liegen',kind:'gleis'},{id:'n2',t:'Kōji die Mustangs vom Heck geholt',kind:'gleis',hidden:1}],
+ note:'Am 28. Juli 1945 griffen gut 140 Mustangs von Iwo Jima Ziele rund um Tokio an, darunter viele Lokomotiven. Japanische Jäger stiegen kaum noch auf. Der Angriff auf den Bahnhof Hachiōji an diesem Tag ist erfunden. In der Nacht zum 2. August brannte die Stadt nach einem Luftangriff nieder. Am 5. August beschossen Mustangs am Yunohana-Tunnel bei Hachiōji den Zug nach Nagano. Mehr als fünfzig Menschen starben.'};
 const LEVELS=[
 {id:'m1',after:'m1_nach',before:'m1_vor',name:'Brennendes Wasser',date:'7. April 1943',place:'Guadalcanal',act:0,layer:'Meer mit Inseln',pl:'a6m2',terrain:TER_M1,
  obj:'Bring die Sturzkampfbomber zu den Schiffen vor Guadalcanal.',goal:{t:'escort',ally:'val',need:[2,3,3]},
@@ -662,6 +704,5 @@ const LEVELS=[
   say(112,'koji','Sie lassen ab. Halt durch, Ren. Noch eine Stunde bis Buin.'),evt(118,'end')],
  objs:[{id:'n1',t:'Vier Corsairs vor dem Motortreffer',kind:'kills',ty:'f4u',n:4}],
  note:'Am 12. Juni 1943 fingen rund neunzig alliierte Jäger einen japanischen Jagdvorstoß nordwestlich und östlich der Russell-Inseln ab. 25 japanische Maschinen gingen verloren, die Alliierten verloren fünf amerikanische und eine neuseeländische. Schon am 7. Juni hatte ein ähnlicher Vorstoß über den Inseln schwere Verluste gebracht.'},
-M4(0),M4(1),M5(0),M5(1),M6(0),M6(1),M7,M8(0),M8(1),M9,M10,M11,M12,M13,M14,M15,M16,
-...[['Mustangs','Juli 1945','Kantō-Ebene',3,'Land: Bahnknoten'],
- ['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+17),name,date,place,act,layer,terrain:TER_M1}))];
+M4(0),M4(1),M5(0),M5(1),M6(0),M6(1),M7,M8(0),M8(1),M9,M10,M11,M12,M13,M14,M15,M16,M17,
+...[['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+18),name,date,place,act,layer,terrain:TER_M1}))];
