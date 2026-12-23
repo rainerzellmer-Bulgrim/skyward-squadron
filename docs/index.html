@@ -6290,7 +6290,7 @@ function endMission(ok,why){if(st!=='play')return;const L=LEVELS[lvl],n=L.goal&&
  if(swf)RES.f=swf;
  if(ok){SAVE.cp[lvl]=Math.max(SAVE.cp[lvl]|0,dif+1);if(!L.drill)SAVE.kills=(SAVE.kills|0)+P.kills;store();st='debrief'}
  else{eb=[];st='over'}}
-function action(){if(st=='title')titleTap(240,580);else if(st=='debrief'){snd('klack');afterMission('win')}else if(st=='manga')mTap(240,400)}
+function action(){if(st=='title')titleTap(240,580);else if(st=='debrief'){snd('klack');afterMission('win')}else if(st=='manga')mTap(240,400);else if(st=='k2')K2.buehne.tipp(240,400)}
 function pause(){if(st=='play')st='pause';else if(st=='pause')st='play'}
 /* ===== TON: Mischpult, Klangbank, Abspielen =====
    Klänge kommen aus 04-klang.js und werden im Hintergrund (Worker) gerendert; ein Klang, der noch fehlt, bleibt still.
@@ -6729,11 +6729,11 @@ addEventListener('keydown',e=>{K[e.code]=1;au();if(['Space','ArrowUp','ArrowDown
 addEventListener('keyup',e=>{K[e.code]=0;if((e.code=='Space'||e.code=='KeyB')&&P)P.cf=0});addEventListener('blur',()=>{if(st=='play')st='pause';if(P)P.cf=0});
 const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*VH()/r.height-XT]};
 cv.addEventListener('pointerdown',e=>{au();if(typeof tonOpen!=='undefined'&&tonOpen){tonClose();return}const[x,y]=pt(e);
- if(st=='title')titleTap(x,y);
+ if(st=='title')titleTap(x,y);else if(st=='k2'){K2.buehne.ab(x,y);cv.setPointerCapture(e.pointerId)}
  else if(st=='manga')mTap(x,y);else if(st=='log')campDown(x,y,e.pointerId);else if(st=='debrief')action();else if(st=='over')overTap(x,y);else if(st=='pause')pauseTap(x,y);
  else if(st=='play'&&P){drag={id:e.pointerId,sx:x,sy:y,px:P.tx,py:P.ty};cv.setPointerCapture(e.pointerId)}});
-cv.addEventListener('pointermove',e=>{const[x,y]=pt(e);if(st=='log')campMove(x,y,e.pointerId);else if(drag&&drag.id==e.pointerId){P.tx=drag.px+(x-drag.sx)*1.15;P.ty=drag.py+(y-drag.sy)*1.15}});
-cv.addEventListener('pointerup',e=>{if(st=='log'){const[x,y]=pt(e);campUp(x,y,e.pointerId)}drag=null});cv.addEventListener('pointercancel',()=>{drag=null;cdrag=null});
+cv.addEventListener('pointermove',e=>{const[x,y]=pt(e);if(st=='log')campMove(x,y,e.pointerId);else if(st=='k2')K2.buehne.zieh(x,y);else if(drag&&drag.id==e.pointerId){P.tx=drag.px+(x-drag.sx)*1.15;P.ty=drag.py+(y-drag.sy)*1.15}});
+cv.addEventListener('pointerup',e=>{if(st=='k2')K2.buehne.los(...pt(e));else if(st=='log'){const[x,y]=pt(e);campUp(x,y,e.pointerId)}drag=null});cv.addEventListener('pointercancel',()=>{drag=null;cdrag=null;if(st=='k2')K2.buehne.abbruch()});
 /* Kanonenknopf: solange gedrückt, feuern die 20-mm-Kanonen */
 {const b=document.getElementById('bomb'),on=v=>e=>{e.stopPropagation&&e.stopPropagation();au();if(P)P.cf=v};
  b.addEventListener('pointerdown',on(1));b.addEventListener('pointerup',on(0));b.addEventListener('pointercancel',on(0));b.addEventListener('pointerleave',on(0));b.addEventListener('contextmenu',e=>e.preventDefault&&e.preventDefault())}
@@ -7533,8 +7533,8 @@ function campR(){full('rgba(8,8,9,.94)');const q=g.createLinearGradient(0,-XT,0,
   else{g.font='italic 13px Georgia,serif';g.fillStyle='#bdb4a2';g.textAlign='left';g.fillText('› '+r.e.c,66,y+18)}}
  g.restore();const m=cyMax();if(m>0){const h=(LY1-LY0)*(LY1-LY0)/(LY1-LY0+m);g.fillStyle='rgba(184,154,90,.35)';g.fillRect(470,LY0+(LY1-LY0-h)*cy/m,3,h)}
  const end=endeZu();btn(16,716,136,52,'TITEL',1,'#7a7870');btn(162,716,152,52,newAsk?'WIRKLICH NEU?':'NEUE KAMPAGNE',1,newAsk?'#b04a3a':'#7a7870');btn(324,716,140,52,end?'ZU ENDE':SAVE.sto.at?'WEITER':'BEGINNEN',!end)}
-/* Titel: Fortsetzen oder neu beginnen, Logbuch */
-function titleTap(x,y){if(x<90||x>=390)return;if(y>=560&&y<616){snd('klack');resume()}else if(y>=632&&y<688){snd('klack');openLog()}}
+/* Titel: Fortsetzen oder neu beginnen, Logbuch, zweite Kampagne (src/12-k2.js) */
+function titleTap(x,y){if(x<90||x>=390)return;if(y>=560&&y<616){snd('klack');resume()}else if(y>=632&&y<688){snd('klack');openLog()}else if(y>=700&&y<742){snd('klack');k2Auf()}}
 /* Gescheitert: neu versuchen oder die Niederlage annehmen (die Geschichte geht weiter) */
 function overTap(x,y){if(y>=500&&y<552){snd('klack');if(x<240)startLevel();else afterMission(RES&&(RES.why==='Abgeschossen'||RES.why==='Notwasserung')?'down':'lose')}}
 /* Bilder einer Mission vorziehen: Flugzeuge, Schiffe und Verbündete aus dem Drehbuch */
@@ -9603,7 +9603,7 @@ function T(s,x,y,sz=20,col='#fff',al='left'){g.font=`800 ${sz}px system-ui,sans-
 function tile(t,off){const y=off%512;if(XT>0)g.drawImage(t,0,y-1024);g.drawImage(t,0,y-512);g.drawImage(t,0,y);g.drawImage(t,0,y+512)}
 const rot=(s,x,y,a,al=1,sc=1,sx=1)=>{const q=sc/(s.k||1);g.save();g.translate(x,y);g.rotate(a);g.scale(q*(Math.abs(sx)<.12?.12*Math.sign(sx||1):sx),q);g.globalAlpha=al;g.drawImage(s,-s.width/2,-s.height/2);g.restore()};
 let FDT=0;
-function render(){g.setTransform(DPR,0,0,DPR,0,XT*DPR);g.imageSmoothingQuality='high';if(st=='manga'){canBtn();mangaR(FDT);return}g.save();g.clearRect(0,-XT,W,VH());if(shk>0)g.translate(rr(-shk,shk)/2,rr(-shk,shk)/2);
+function render(){g.setTransform(DPR,0,0,DPR,0,XT*DPR);g.imageSmoothingQuality='high';if(st=='k2'){k2R();return}if(st=='manga'){canBtn();mangaR(FDT);return}g.save();g.clearRect(0,-XT,W,VH());if(shk>0)g.translate(rr(-shk,shk)/2,rr(-shk,shk)/2);
  const LV=LEVELS[lvl],fly=P&&(st=='play'||st=='debrief'||st=='over'||st=='pause');if(TER.L&&fly){terDraw();drawFeuerU();drawOelU();drawAdmU();drawFlaecheU()}else{tile(S.sea,seaY);tile(S.foam,foamY);if(LV.tint){full(LV.tint)}}
  if(!((TER.C||KE)&&fly))cs.forEach(o=>g.drawImage(S.cs[o.i],o.x,o.y,380*o.k,250*o.k)); // über den Wolken keine Wolkenschatten von oben
  if(fly){
@@ -9637,8 +9637,8 @@ function hud(){canBtn();sigBtn();if(st=='log'){campR();return}
  if(st=='title'){akane();g.font='300 18px Georgia,serif';T('茜空',240,150,40,'#c4523e','center');T('AKANEZORA',240,215,56,'#e8e2d4','center');T('Roter Himmel',240,252,20,'#b89a5a','center');
   T('Pazifik 1943 – 1945',240,300,15,'#9a9a90','center');
   if(S.a6m2){g.globalAlpha=.25;g.drawImage(S.a6m2s,240-76+22,420-76+34,152,152);g.globalAlpha=.95;g.drawImage(S.a6m2,240-76,420-76,152,152);g.globalAlpha=1}
-  const at=SAVE.sto.at;btn(90,560,300,56,endeZu()?'KAMPAGNE BEENDET':at?'FORTSETZEN':'KAMPAGNE BEGINNEN');btn(90,632,300,56,'LOGBUCH',1,'#7a7870');
-  T('Ziehen oder Pfeiltasten · Kanonen: Knopf oder Leertaste',240,752,12,'#8a8a82','center');T('Die Ereignisse sind historisch, die Hauptfiguren erfunden.',240,772,12,'#6a6a64','center');return}
+  const at=SAVE.sto.at;btn(90,560,300,56,endeZu()?'KAMPAGNE BEENDET':at?'FORTSETZEN':'KAMPAGNE BEGINNEN');btn(90,632,300,56,'LOGBUCH',1,'#7a7870');btn(90,700,300,42,K2S==='lädt'?'WIRD GELADEN …':K2S==='fehlt'?'NICHT GEFUNDEN, NOCH MAL?':'BLEIHIMMEL · 1910–1945',1,'#6f7f86');
+  T('Ziehen oder Pfeiltasten · Kanonen: Knopf oder Leertaste',240,766,12,'#8a8a82','center');T('Die Ereignisse sind historisch, die Hauptfiguren erfunden.',240,784,12,'#6a6a64','center');return}
  const L=LEVELS[lvl];
  g.save();g.translate(0,SAT-XT); // Anzeigen sitzen am echten Bildrand
  T(L.name,14,28,15,'#b89a5a');if(!UEB&&!L.still&&!GB&&!GK&&!LF)T('Abschüsse '+P.kills,W-14,28,15,'#ece6da','right');
@@ -9676,20 +9676,30 @@ function hud(){canBtn();sigBtn();if(st=='log'){campR();return}
   g.fillStyle='rgba(184,154,90,.4)';g.fillRect(70,232+rows.length*rh-14,340,1);T('WAS WIRKLICH GESCHAH',240,268+rows.length*rh,13,'#b89a5a','center');
   g.font='italic 16px Georgia,serif';g.textAlign='center';g.fillStyle='#d6cdb8';wrap(L.note||'',380).forEach((s,i)=>g.fillText(s,240,298+rows.length*rh+i*23));T('Tippen ▸',W-24,H-30,14,'#9a9a90','right')}
  g.font='800 16px system-ui';for(const t of tx){g.globalAlpha=Math.min(1,t.life*2);T(t.s,t.x,t.y,14,t.c||'#ece6da','center')}g.globalAlpha=1}
-function frame(t){const dt0=Math.min(.033,(t-last)/1000||0),dt=st=='play'?sigTS(dt0):dt0;last=t;FDT=dt;if(st!='pause'&&st!='manga')bg(dt);if(P&&(st=='play'||st=='debrief'||st=='over'))sim(dt);render();if(typeof tonFrame==='function'){tonFrame(dt0);tonBtn()}requestAnimationFrame(frame)}
+function frame(t){const dt0=Math.min(.033,(t-last)/1000||0),dt=st=='play'?sigTS(dt0):dt0;last=t;FDT=dt;if(st!='pause'&&st!='manga'&&st!='k2')bg(dt);if(P&&(st=='play'||st=='debrief'||st=='over'))sim(dt);render();if(typeof tonFrame==='function'){tonFrame(dt0);tonBtn()}requestAnimationFrame(frame)}
 mStyle(SAVE.mst);requestAnimationFrame(frame);
 /* ===== ANDROID-APP: Brücke zur nativen Hülle (Capacitor, android/…/MainActivity.java) =====
    Zurück-Taste: erst Menüs schließen, im Flug pausieren, in der Pause weiterfliegen, auf Manga-Seiten und im Logbuch
-   zum Titel; nur im Titel gibt die Funktion false zurück, dann geht die App in den Hintergrund.
+   zum Titel, in der zweiten Kampagne erst in deren Menü; nur im Titel gibt die Funktion false zurück, dann geht die App in den Hintergrund.
    App-Wechsel: Flug pausiert, Ton schweigt; beim Zurückkommen läuft der Ton wieder (die Pause bleibt, bis man tippt). */
 function appBack() {
   if (tonOpen) { tonClose(); return true; }
   if (SIGO > 0) { sigClose(); return true; }
   if (st === 'play' || st === 'pause') { pause(); snd('tok', { v: .5 }); return true; }
+  if (st === 'k2') { snd('klack'); return K2.buehne.zurueck(); }
   if (st === 'manga' || st === 'log') { snd('klack'); st = 'title'; return true; }
   return st !== 'title';
 }
 function appPause() { if (st === 'play') pause(); if (ac && ac.state === 'running') ac.suspend(); store(); }
 function appResume() { if (ac) ac.resume(); } // in der Pause gedämpft (Tiefpass), damit man hört, dass das Spiel wartet
 if (typeof window !== 'undefined') Object.assign(window, { appBack, appPause, appResume });
+/* ===== KAMPAGNE II „BLEIHIMMEL“: Tür im Titel und Nachladen =====
+   Kern, Oberfläche und Akte der zweiten Kampagne liegen in docs/k2 (gebaut aus src/k2) und kommen erst, wenn man sie öffnet.
+   Klassische Skripte teilen sich den globalen Bereich, darum sieht die Oberfläche g, W, H, snd und die Funktionen hier. */
+const K2V='f0b5e799b1',K2L={};let K2S='',K2F=0;
+function k2Skript(n){return K2L[n]=K2L[n]||new Promise((ja,nein)=>{const s=document.createElement('script');s.src='k2/'+n+'.js?v='+K2V;s.onload=()=>ja();s.onerror=()=>{delete K2L[n];s.remove();nein(new Error(n))};document.head.appendChild(s)})}
+const k2Lade=nr=>k2Skript('akt'+String(nr).padStart(2,'0'));
+function k2Auf(){if(K2S==='lädt')return;K2S='lädt';k2Skript('kern').then(()=>Promise.all([k2Lade(0),k2Lade(1),k2Lade(2),K2.buehne.auf()])).then(()=>{K2S='';if(st==='title')st='k2'}).catch(()=>{K2S='fehlt'})}
+function k2Zu(){st='title'}
+function k2R(){const t=performance.now(),dt=(t-K2F)/1000;K2F=t;canBtn();K2.buehne.zeig(dt>0&&dt<1?dt:.016)}
 </script></body></html>

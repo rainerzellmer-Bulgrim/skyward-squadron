@@ -22,5 +22,5 @@ function endMission(ok,why){if(st!=='play')return;const L=LEVELS[lvl],n=L.goal&&
  if(swf)RES.f=swf;
  if(ok){SAVE.cp[lvl]=Math.max(SAVE.cp[lvl]|0,dif+1);if(!L.drill)SAVE.kills=(SAVE.kills|0)+P.kills;store();st='debrief'}
  else{eb=[];st='over'}}
-function action(){if(st=='title')titleTap(240,580);else if(st=='debrief'){snd('klack');afterMission('win')}else if(st=='manga')mTap(240,400)}
+function action(){if(st=='title')titleTap(240,580);else if(st=='debrief'){snd('klack');afterMission('win')}else if(st=='manga')mTap(240,400);else if(st=='k2')K2.buehne.tipp(240,400)}
 function pause(){if(st=='play')st='pause';else if(st=='pause')st='play'}

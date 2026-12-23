@@ -1,0 +1,76 @@
+/* ===== TEXTE: Schreibweise der Szenen =====
+   Eine Anweisung pro Zeile, verwandt mit dem Drehbuch der ersten Kampagne (src/02-story.js):
+     = maschine|druck|brief|zeitung|formular|kalender   neues Blatt (ohne Angabe: maschine)
+     > Text              Erzähltext, immer in Du-Form, damit er für jeden passt, der die Akte führt
+     ~ Text              Handschrift              # Text    Überschrift oder amtliche Zeile
+     jonas: Text         jemand spricht (nur Lebende; Briefe Toter als ~)
+     ? Antwort {wirkung} -> marke      aufeinanderfolgende ?-Zeilen gehören zusammen
+     % heil 70, wund 10, gefangen 5 kann.haft      Schicksal: springt gewichtet zu einer Marke, Wort dahinter ist Bedingung
+     {dann wirkung}      :marke        -> marke        -> ende
+     {wenn bedingung} vor jeder Zeile
+   Im Text: [bedingung ? so | anders], $jonas (Vorname), $jonas.name (voller Name), $er(rolle) $ihn(rolle) $ihm(rolle) $sein(rolle),
+            $datum $jahr $alter $ort; Rollen und ehe und held gehen wie Personen. Großschreibung: $Er(rolle). */
+const TEXTE = new Map();
+const EINSATZ = /\[([^[\]?]+)\?([^[\]|]*)(?:\|([^[\]]*))?\]/g;
+function liesText(t) {
+  let T0 = TEXTE.get(t); if (T0) return T0;
+  const ops = [], marke = {}; let wahl = null;
+  for (let z of t.split('\n')) {
+    z = z.trim(); if (!z) continue;
+    let c = null, m;
+    if (m = z.match(/^\{wenn ([^}]+)\}\s*(.*)$/)) { c = m[1].trim(); z = m[2]; }
+    if (z[0] === '?') {
+      m = z.match(/^\?\s*(.*?)\s*(?:\{([^}]*)\})?\s*(?:->\s*(\w+))?$/);
+      if (!wahl) ops.push(wahl = { k: 'wahl', o: [] });
+      wahl.o.push({ t: m[1], e: m[2] || '', z: m[3], c }); continue;
+    }
+    wahl = null;
+    if (z[0] === ':') marke[z.slice(1).trim()] = ops.length;
+    else if (m = z.match(/^->\s*(\w+)$/)) ops.push({ k: 'geh', z: m[1], c });
+    else if (m = z.match(/^\{dann ([^}]+)\}$/)) ops.push({ k: 'dann', e: m[1], c });
+    else if (z[0] === '%') ops.push({ k: 'los', c, o: z.slice(1).split(',').map(x => { const [a, g, w] = x.trim().split(/\s+/); return { z: a, g: +g, c: w }; }) });
+    else if (z[0] === '=') ops.push({ k: 'blatt', b: z.slice(1).trim() || 'maschine', c });
+    else if (z[0] === '>') ops.push({ k: 'text', t: z.slice(1).trim(), c });
+    else if (z[0] === '~') ops.push({ k: 'hand', t: z.slice(1).trim(), c });
+    else if (z[0] === '#') ops.push({ k: 'amt', t: z.slice(1).trim(), c });
+    else if (m = z.match(/^([a-z_]\w*):\s*(.+)$/)) ops.push({ k: 'rede', w: m[1], t: m[2], c });
+    else throw new Error('Zeile unlesbar: ' + z);
+  }
+  TEXTE.set(t, T0 = { ops, marke }); return T0;
+}
+const FUER = { er: ['er', 'sie'], ihn: ['ihn', 'sie'], ihm: ['ihm', 'ihr'], sein: ['sein', 'ihr'] };
+function setze(L, t, r) {
+  const k = { L, r }, wer = p => r?.[p] ?? (p === 'held' ? L.held : p === 'ehe' ? L.ehe : LEUTE[p] ? p : null);
+  for (let v = null; v !== t;) { v = t; t = t.replace(EINSATZ, (_, c, a, b) => wenn(c.trim(), k) ? a.trim() : (b || '').trim()); } // von innen nach außen
+  return t.replace(/\$([A-Za-z]+)\((\w+)\)/g, (_, f, p) => { const w = FUER[f.toLowerCase()][mannVon(L, wer(p)) ? 0 : 1]; return f[0] < 'a' ? w[0].toUpperCase() + w.slice(1) : w; })
+    .replace(/\$(\w+)(?:\.(name))?/g, (_, p, voller) => {
+      if (p === 'datum') return datumText(L.d); if (p === 'jahr') return L.d.slice(0, 4); if (p === 'alter') return String(alter(L, L.held)); if (p === 'ort') return L.wo || STN[L.stn]?.ort || '';
+      const q = wer(p); if (!q) throw new Error('Unbekannt im Text: $' + p); return voller ? nameVon(L, q) : L.leute[q]?.vor || LEUTE[q].vor;
+    }).replace(/ {2,}/g, ' ').replace(/ ([.,!?])/g, '$1').trim();
+}
+/* Ein Blatt abspielen. weiter() liefert die nächste Zeile oder { k: 'wahl', o: […] }, am Ende null; waehle(i) beantwortet die Wahl.
+   Oberfläche und Simulator benutzen dasselbe. */
+function ablauf(L, text, r, danach) {
+  const { ops, marke } = liesText(text), k = { L, r }; let pc = 0, offen = null, n = 0, aus = 0;
+  const geh = z => { if (z === 'ende') pc = ops.length; else if (z in marke) pc = marke[z]; else throw new Error('Marke fehlt: ' + z); };
+  return {
+    weiter() {
+      if (offen) throw new Error('Erst wählen');
+      while (pc < ops.length) {
+        const o = ops[pc++]; if (++n > 2000) throw new Error('Szene läuft im Kreis');
+        if (o.c && !wenn(o.c, k)) continue;
+        switch (o.k) {
+          case 'geh': geh(o.z); break;
+          case 'dann': wirke(L, o.e, r); break;
+          case 'los': { const l = o.o.filter(q => !q.c || wenn(q.c, k)).map(q => [q.z, q.g]); geh(ziehe(L, l)); break; }
+          case 'wahl': offen = o.o.filter(q => !q.c || wenn(q.c, k)); if (!offen.length) throw new Error('Wahl ohne Antwort'); return { k: 'wahl', o: offen.map(q => setze(L, q.t, r)) };
+          case 'blatt': return { k: 'blatt', b: o.b };
+          default: { const t = setze(L, o.t, r); if (t) return { k: o.k, w: o.w && (r?.[o.w] ?? (o.w === 'held' ? L.held : o.w === 'ehe' ? L.ehe : o.w)), t }; }
+        }
+      }
+      if (!aus) { aus = 1; danach?.(); }
+      return null;
+    },
+    waehle(i) { const q = offen[i]; offen = null; wirke(L, q.e, r); if (q.z) geh(q.z); return q; },
+  };
+}

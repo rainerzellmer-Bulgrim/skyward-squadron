@@ -56,13 +56,20 @@ In der App: Vollbild, hochkant, Bildschirm bleibt an, läuft offline. Die Zurüc
 
 Die frühere Arcade-Fassung (Upgrades, Drohnen, Ultima-Waffen) liegt im Branch `arcade`.
 
+## Kampagne II „Bleihimmel“ (im Bau)
+
+Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1910 neben dem Flugplatz Johannisthal auf. Der dritte Knopf im Titel öffnet die Rohfassung: ein ganzes Leben bis 1955 im Zeitraffer, noch ohne Flug, mit 177 Stationen, rund 260 Szenen und einem Fragebogen am Ende, der sich an alles erinnert. Stirbt Hannes, führt jemand aus der Familie die Akte weiter. Geflogen wird, sobald die Akte einzeln gebaut sind; Konzept und Bauplan stehen im [Konzeptdokument](https://claude.ai/artifact/6e9osEGSBh2sXVH1Cd7yyA).
+
+Die Dateien liegen in `src/k2/` (Kern, Akte, Schriften) und werden nach `docs/k2/` gebaut; das Spiel lädt sie erst, wenn man die Kampagne öffnet. Die Schriften stehen unter der SIL Open Font License und der Apache License 2.0 (`src/k2/schrift/LIZENZEN.txt`).
+
 ## Entwicklung
 
 Voraussetzung: Node.js 20 oder neuer, keine weiteren Abhängigkeiten.
 
 ```sh
-npm run build   # baut docs/index.html aus src/
+npm run build   # baut docs/index.html und docs/k2/ aus src/
 npm test        # Rauchtests ohne Browser
+npm run sim     # Kampagne II: 10.000 Zufallsleben durchspielen (-- 500 für weniger, -- --leben 4711 druckt eines)
 ```
 
 Die Module in `src/` werden in Dateinamen-Reihenfolge verkettet und teilen sich einen Gültigkeitsbereich.
@@ -106,6 +113,7 @@ Die Module in `src/` werden in Dateinamen-Reihenfolge verkettet und teilen sich 
 | `09-logic.js` | Spiellogik, Erscheinen der Gegner, Bodenziele, Kollisionen |
 | `10-render.js` | Zeichnen, HUD, Nachbesprechung, Spielschleife |
 | `11-app.js` | Brücke zur Android-App: Zurück-Taste, App-Wechsel |
+| `12-k2.js` | Tür zur Kampagne II: Kern und Akte aus `docs/k2/` nachladen |
 | `index.template.html` | HTML-Gerüst und Styles |
 
 Nach jeder Änderung an `src/` den Build laufen lassen und `docs/index.html` mit committen.

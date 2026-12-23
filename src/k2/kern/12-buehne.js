@@ -1,0 +1,232 @@
+/* ===== BÜHNE: Oberfläche der Kampagne II =====
+   Ein Tisch, darauf Blätter: Schreibmaschine, Bekanntmachung, Brief, Zeitung, Formular, Kalender, Todesanzeige.
+   Tippen bringt die nächste Zeile, Antworten sind dunkle Knöpfe am unteren Rand. Alles liegt in x 0–480, y 0–800;
+   Tisch und Papier laufen auf langen Handys darüber hinaus.
+   Aus dem Spiel (src/00 bis 12) kommen g, W, H, XT, XB, DPR, snd und k2Lade, benutzt wird das erst beim Aufruf.
+   Spielstand: localStorage 'sq_k2' = { v: 1, L, alben }. L wird vor jedem Schritt gespeichert; nach dem Laden kommt derselbe Schritt noch einmal. */
+const RAND = 40, BREIT = 400, OBEN = 58, UNTEN_Y = 792; // Textspalte und Blatt
+const TINTE = '#221d18', ROT = '#8f2c1c', BLAU = '#27405a', CREME = '#ece4cf', GRAU = '#5a4c39';
+const ART = { // Papierfarbe und Schrift je Blattsorte: [Papier, Text, Amtliches]
+  maschine: ['#e6dcc3', 'typ', 'gothic'], druck: ['#ddd1b2', 'jost', 'jost'], brief: ['#ece4d2', 'typ', 'jost'], zeitung: ['#d9d0bb', 'jost', 'fraktur'],
+  formular: ['#dcdccb', 'typ', 'jost'], kalender: ['#ebe3d0', 'jost', 'jost'], trauer: ['#e9e5da', 'jost', 'jost'],
+};
+const STIL = { // Größe, Zeilenhöhe, Farbe, Zeichen je Sekunde
+  text: [20, 28, TINTE, 75], rede: [20, 28, TINTE, 65], hand: [27, 31, BLAU, 48], amt: [22, 28, TINTE, 90], ich: [25, 30, ROT, 0], klein: [15, 21, GRAU, 0], gross: [34, 38, TINTE, 0],
+};
+const ROEM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII'];
+const B = { m: 'menue', L: null, alben: [], blaetter: 0, z: [], y: 0, yz: 0, wahl: null, warten: 0, t: 0, neu: 0, heft: null, frage: 0, zieh: null };
+
+/* ----- Spielstand ----- */
+function b_lies() {
+  let s = null; try { s = JSON.parse(localStorage.getItem('sq_k2') || 'null'); } catch { s = null; }
+  if (!s || s.v !== 1) s = { v: 1, L: null, alben: [] };
+  B.alben = Array.isArray(s.alben) ? s.alben : []; B.L = s.L && s.L.v === 1 && s.L.d ? s.L : null;
+}
+function b_sichere() { try { localStorage.setItem('sq_k2', JSON.stringify({ v: 1, L: B.L, alben: B.alben })); } catch { /* Speicher voll oder gesperrt: weiterspielen geht trotzdem */ } }
+
+/* ----- Schriften ----- */
+const SCHRIFTEN = [['K2 Typ', 'special-elite', 400], ['K2 Hand', 'caveat', 600], ['K2 Jost', 'jost', 400], ['K2 Jost', 'jost-fett', 800], ['K2 Gothic', 'league-gothic', 400], ['K2 Fraktur', 'unifrakturcook', 700]];
+function schriften() {
+  if (typeof FontFace === 'undefined' || !document.fonts?.add) return Promise.resolve();
+  return Promise.all(SCHRIFTEN.map(([n, f, w]) => { const q = new FontFace(n, `url(k2/schrift/${f}.woff2)`, { weight: String(w) }); return q.load().then(q => document.fonts.add(q)).catch(() => { }); }));
+}
+
+/* ----- Papier und Tisch, einmal vorgerechnet ----- */
+const BILD = new Map();
+function papier(art) {
+  let c = BILD.get(art); if (c) return c;
+  const w = 452, h = 1000, s = 1.5; c = leinwand(w * s, h * s); const x = stift(c, 1); x.scale(s, s); x.fillStyle = ART[art][0]; x.fill(linienzug(faser([[2, 2], [w - 2, 2], [w - 2, h - 2], [2, h - 2]], art.length * 7, 1.2, 9)));
+  if (art === 'brief') { x.fillStyle = 'rgba(39,64,90,.13)'; for (let y = 70; y < h; y += 31) x.fillRect(18, y, w - 36, 1); }
+  if (art === 'druck') { x.strokeStyle = 'rgba(34,29,24,.75)'; x.lineWidth = 3; x.strokeRect(10, 10, w - 20, h); x.lineWidth = 1; x.strokeRect(15, 15, w - 30, h); }
+  if (art === 'formular') { x.fillStyle = 'rgba(34,29,24,.5)'; x.fillRect(12, 12, w - 24, 2); x.fillRect(12, 17, w - 24, .8); for (const X of [12, w - 13]) x.fillRect(X, 12, 1, h); }
+  if (art === 'zeitung') { x.fillStyle = 'rgba(34,29,24,.8)'; x.fillRect(14, 14, w - 28, 3); x.fillRect(14, 19, w - 28, 1); }
+  if (art === 'trauer') { x.strokeStyle = '#14110e'; x.lineWidth = 10; x.strokeRect(7, 7, w - 14, h); }
+  if (art === 'maschine') { x.fillStyle = 'rgba(60,45,30,.35)'; for (const y of [250, 480]) { x.beginPath(); x.arc(12, y, 5, 0, 7); x.fill(); } }
+  const I = x.getImageData(0, 0, w * s, h * s), D = I.data, { fein, wolke } = kacheln(), n = w * s;
+  for (let i = 0, p = 0; i < D.length; i += 4, p++) { if (!D[i + 3]) continue; const X = p % n, Y = p / n | 0, v = .95 + fein[(Y & KN - 1) * KN + (X & KN - 1)] * .06 + (wolke[(Y & KN - 1) * KN + (X & KN - 1)] - .5) * .06; D[i] *= v; D[i + 1] *= v; D[i + 2] *= v * .985; }
+  x.putImageData(I, 0, 0); BILD.set(art, c); return c;
+}
+function tisch() {
+  let c = BILD.get('tisch'); if (c) return c;
+  const w = 240, h = 560; c = leinwand(w, h); const x = stift(c, 1), I = x.createImageData(w, h), D = I.data, { dx, wolke } = kacheln();
+  for (let y = 0; y < h; y++) for (let X = 0; X < w; X++) { const i = (y * w + X) * 4, v = .62 + dx[((y * .06 | 0) & KN - 1) * KN + (X * 3 & KN - 1)] * .3 + wolke[(y & KN - 1) * KN + (X & KN - 1)] * .3; D[i] = 50 * v; D[i + 1] = 40 * v; D[i + 2] = 31 * v; D[i + 3] = 255; }
+  x.putImageData(I, 0, 0); BILD.set('tisch', c); return c;
+}
+
+/* ----- Zeilen setzen ----- */
+const schrift = (px, f, w = 400) => { g.font = `${w} ${px}px ${SCHRIFT[f]}`; };
+function umbruch(s, w) { const o = []; let l = ''; for (const t of s.split(' ')) { if (l && g.measureText(l + ' ' + t).width > w) { o.push(l); l = t; } else l = l ? l + ' ' + t : t; } o.push(l); return o; }
+function setzeZeile(z) {
+  const A = ART[B.blatt], [px, lh, c, cps] = STIL[z.k]; z.lh = lh; z.c = c; z.cps = cps; z.px = px; z.w = 400; z.kopf = 0;
+  z.f = z.k === 'hand' || z.k === 'ich' ? 'hand' : z.k === 'amt' || z.k === 'gross' ? A[2] : z.k === 'klein' ? 'jost' : A[1];
+  if (z.k === 'amt') { if (A[2] === 'gothic') { z.px = 31; z.lh = 35; } else if (A[2] === 'fraktur' && B.L.d < '1941') { z.px = 30; z.lh = 36; z.w = 700; } else { if (A[2] === 'fraktur') z.f = 'jost'; z.w = 800; } }
+  if (z.k === 'gross') { z.w = 800; if (z.f === 'fraktur') z.f = 'jost'; }
+  if (z.f === 'jost' && z.k === 'text') z.px = 19.5;
+  if (z.k === 'hand' || z.k === 'ich') z.w = 600;
+  if (z.k === 'rede') { z.name = z.wer; z.kopf = 20; z.t = `„${z.t}“`; }
+  if (z.k === 'ich') z.t = '– ' + z.t;
+  schrift(z.px, z.f, z.w); z.l = umbruch(z.t, BREIT); z.n = z.l.reduce((a, l) => a + l.length, 0); z.h = z.kopf + z.l.length * z.lh + (z.k === 'klein' ? 6 : 13); z.s = z.cps ? 0 : z.n; z.a = 0;
+  z.y = B.z.length ? B.z.at(-1).y + B.z.at(-1).h : B.blatt === 'druck' || B.blatt === 'trauer' ? 22 : 10; B.z.push(z); return z;
+}
+function neuesBlatt(art) { if (!(art in ART)) art = 'maschine'; B.blatt = art; B.z = []; B.y = B.yz = 0; B.kippe = [(B.blaetter * 37 % 11 - 5) * .0025, (B.blaetter * 53 % 9 - 4) * .8]; B.blaetter++; B.fall = 0; snd('blatt', { v: .8 }); }
+
+/* ----- Ablauf ----- */
+const ortVon = L => L.wo || STN[L.stn]?.ort || '';
+function weiter() { // der nächste Schritt im Leben
+  b_sichere(); let s;
+  try { s = schritt(B.L); } catch (e) { console.error(e); return fehler('Dieses Leben ist an eine Stelle geraten, die es nicht geben dürfte.'); }
+  B.wahl = null; B.danach = null; B.ab = null;
+  switch (s.art) {
+    case 'lade': B.m = 'warten'; k2Lade(s.akt).then(() => { if (B.m === 'warten') weiter(); }, () => fehler('Der nächste Akt ließ sich nicht laden. Bitte die Verbindung prüfen.', weiter)); return;
+    case 'akt': B.m = 'akt'; B.akt = s.nr; B.pl = PLAKATE[s.nr] ? new Plakat(PLAKATE[s.nr]) : null; B.riss = 0; return;
+    case 'station': B.m = 'blatt'; neuesBlatt('maschine'); setzeZeile({ k: 'amt', t: STN[s.id].n }); setzeZeile({ k: 'klein', t: [ortVon(B.L), datumText(B.L.d)].filter(Boolean).join(', ') }); return spielAb(spiele(B.L, s));
+    case 'szene': return szene(s);
+    case 'tag': { B.m = 'blatt'; neuesBlatt('kalender'); B.kal = B.L.d; setzeZeile({ k: 'text', t: s.wahl.length > 2 ? 'Du kannst nur an einem Ort sein. Alles andere wirst du versäumen.' : 'Du kannst nur an einem Ort sein. Das andere wirst du versäumen.' });
+      B.wahl = s.wahl.map(w => setze(B.L, SZ[w.id].wahl, w.r)); B.danach = i => szene(amTag(B.L, s, i)); return; }
+    case 'weiche': B.m = 'blatt'; neuesBlatt('maschine'); setzeZeile({ k: 'klein', t: [ortVon(B.L), monatText(B.L.d)].filter(Boolean).join(', ') }); setzeZeile({ k: 'amt', t: B.L.stn === 'start' ? 'Womit alles anfängt' : 'Wohin jetzt?' }); setzeZeile({ k: 'text', t: B.L.stn === 'start' ? 'Dein Vater hat ein Flugzeug gesehen und kann nicht mehr schlafen.' : `Du bist ${alter(B.L, B.L.held)}. Es gibt ${s.wege.length === 2 ? 'zwei Wege' : ['', '', '', 'drei', 'vier', 'fünf', 'sechs'][s.wege.length] + ' Wege'}, und keiner führt zurück.` });
+      B.wahl = s.wege.map(id => setze(B.L, STN[id].tuer || STN[id].n, {})); B.danach = i => { gehe(B.L, s.wege[i]); weiter(); }; return;
+    case 'erbe': { B.m = 'blatt'; neuesBlatt('trauer'); const [p, d, grund] = s.tot; anzeige(p, d, grund); const LW = B.L;
+      B.wahl = s.wer.map(w => `${nameVon(LW, w)}, ${verwandt(LW, w, p)}`); setzeZeile({ k: 'text', t: s.wer.length > 1 ? 'Jemand muss die Akte weiterführen. Wer?' : 'Eine Person ist noch da, die die Akte weiterführt.' }); B.danach = i => { uebernimm(LW, s.wer[i]); weiter(); }; return; }
+    case 'ende': return schluss();
+    default: return fehler('Hier geht es nicht weiter: ' + (STN[s.stn]?.n || s.stn));
+  }
+}
+function anzeige(p, d, grund) { setzeZeile({ k: 'gross', t: nameVon(B.L, p) }); setzeZeile({ k: 'text', t: `* ${datumText(B.L.leute[p]?.geb || LEUTE[p].geb)}   † ${datumText(d)}` }); if (grund) setzeZeile({ k: 'klein', t: GRUND[grund] || grund }); }
+const GRUND = { Absturz: 'Abgestürzt', Berlin: 'Gefallen in Berlin', Feindflug: 'Vom Feindflug nicht zurückgekehrt', Flakfeuer: 'Im Flakfeuer gefallen', Luftkampf: 'Im Luftkampf gefallen', Nachtjagd: 'Bei der Nachtjagd gefallen', Normandie: 'Gefallen in der Normandie', Osten: 'Gefallen im Osten', Stalingrad: 'Vermisst in Stalingrad', Standgericht: 'Vom Standgericht zum Tode verurteilt', Transportflug: 'Auf einem Transportflug gefallen', Vercors: 'Gefallen im Vercors' };
+const verwandt = (L, w, p) => KINDER.includes(w) ? mannVon(L, w) ? 'der Sohn' : 'die Tochter' : w === 'lene' ? 'die Schwester' : w === L.ehe || p === L.ehe ? mannVon(L, w) ? 'der Mann' : 'die Frau' : 'die Nächste';
+function szene(s) { B.m = 'blatt'; neuesBlatt('maschine'); const ab = spiele(B.L, s); setzeZeile({ k: 'klein', t: [ortVon(B.L), SZ[s.id].art === 'tag' || SZ[s.id].art === 'fest' ? datumText(B.L.d) : monatText(B.L.d)].filter(Boolean).join(', ') }); spielAb(ab); }
+function spielAb(ab) { B.ab = ab; B.vor = undefined; hole(); }
+/* Die nächste Zeile holen: Neue Blätter und Fragen kommen sofort, Text wartet auf das Tippen */
+function hole() {
+  B.vor = undefined; const z = B.ab.weiter(), n = Object.keys(B.L.buch).length; if (n > (B.fakten || 0) && B.fakten !== undefined) B.neu = 2.5; B.fakten = n;
+  if (!z) { B.ab = null; return; }
+  if (z.k === 'blatt') { if (B.z.some(q => q.k !== 'klein')) neuesBlatt(z.b); else { B.blatt = z.b in ART ? z.b : 'maschine'; const alt = B.z; B.z = []; alt.forEach(q => setzeZeile({ k: q.k, t: q.t })); } return hole(); }
+  if (z.k === 'wahl') { B.wahl = z.o; B.danach = i => { const t = z.o[i]; B.ab.waehle(i); setzeZeile({ k: 'ich', t }); hole(); }; return; }
+  zeile(z);
+}
+function zeile(z) { setzeZeile({ k: z.k, t: z.t, wer: z.w && nameVon(B.L, z.w) }); B.vorgeholt = 0; }
+const fertigGetippt = () => B.z.every(z => z.s >= z.n); // getippt wird immer nur eine Zeile, die nächste wartet
+function tippe() { // Tippen auf das Blatt
+  if (!fertigGetippt()) { for (const z of B.z) z.s = z.n; return; }
+  if (B.wahl) return; snd('tok', { v: .35 }); if (B.ab) hole(); if (!B.ab && !B.wahl && B.warten) { B.warten = 0; return; } if (!B.ab && !B.wahl && fertigGetippt()) weiter();
+}
+
+/* ----- Ende des Lebens ----- */
+function schluss() {
+  const L = B.L, b = bilanz(L); B.m = 'ende'; neuesBlatt('formular'); setzeZeile({ k: 'gross', t: 'Die Akte ist geschlossen' });
+  setzeZeile({ k: 'text', t: L.niemand ? `Niemand führt sie weiter. Hannes Wieland, ${L.weg.length} Stationen, 1910 bis ${L.d.slice(0, 4)}.` : `${L.erben.length ? `Geführt von ${[...L.erben.map(e => nameVon(L, e[0])), nameVon(L, L.held)].join(', dann von ')}.` : 'Geführt von Hannes Wieland, von der ersten bis zur letzten Seite.'} ${b.stationen} Stationen, 1910 bis ${L.d.slice(0, 4)}.` });
+  setzeZeile({ k: 'text', t: `${b.tatsachen} Eintragungen im Notizheft. ${b.versaeumt ? `${b.versaeumt} ${b.versaeumt > 1 ? 'Dinge' : 'Ding'} hast du versäumt, weil du an diesem Tag woanders warst.` : 'Versäumt hast du nichts, wovon du weißt.'}` });
+  setzeZeile({ k: 'amt', t: 'Was du nicht wissen konntest' }); for (const [f, a] of b.wahr) { setzeZeile({ k: 'klein', t: f }); setzeZeile({ k: 'text', t: a }); }
+  for (const z of B.z) z.s = z.n; B.yz = B.y = 0; B.wahl = ['Ins Album legen']; B.danach = () => { B.alben.unshift({ n: nameVon(L, L.held), b: L.d.slice(0, 4), s: L.weg.length, e: STN[L.stn]?.n || '', h: L.erben.length }); B.alben.length = Math.min(B.alben.length, 60); B.L = null; b_sichere(); menue(); };
+}
+function fehler(t, nochmal) { B.m = 'blatt'; B.ab = null; neuesBlatt('formular'); setzeZeile({ k: 'amt', t: 'Störung' }); setzeZeile({ k: 'text', t }); B.wahl = nochmal ? ['Noch einmal versuchen', 'Zurück'] : ['Zurück']; B.danach = i => nochmal && !i ? nochmal() : menue(); }
+function menue() { B.m = 'menue'; B.wahl = null; B.frage = 0; B.heft = null; if (!B.titel) B.titel = new Plakat(PLAKATE[0]); }
+
+/* ----- Zeichnen ----- */
+const TASTE = { menue: () => { const o = []; if (B.L) o.push(['LEBEN FORTSETZEN', fortsetzen, `${nameVon(B.L, B.L.held)}, ${monatText(B.L.d)}`]); o.push([B.frage ? 'WIRKLICH NEU ANFANGEN?' : 'NEUES LEBEN', neu, B.L ? B.frage ? 'Das jetzige Leben geht verloren.' : '' : 'Berlin-Treptow, Mai 1910']); if (B.alben.length) o.push(['ALBUM', album, B.alben.length === 1 ? 'ein Leben' : B.alben.length + ' Leben']); return o; } };
+function fortsetzen() {
+  const L = B.L; B.fakten = undefined; B.m = 'warten';
+  ladeBis(L).then(() => { if (B.m !== 'warten') return; if (L.stn !== 'start' && !STN[L.stn] || L.nach && !STN[L.nach]) fehler('Diese Station gibt es in der neuen Fassung nicht mehr. Bitte ein neues Leben beginnen.'); else weiter(); }, () => fehler('Die Akten ließen sich nicht laden. Bitte die Verbindung prüfen.', fortsetzen));
+}
+/* Beim Fortsetzen alle Akte bis heute laden (für Rückblicke) und den nächsten (dort kann die Station liegen, zu der man unterwegs ist) */
+const ladeBis = L => Promise.all(Array.from({ length: Math.min(13, Math.max(1, L.akt) + 1) + 1 }, (_, i) => k2Lade(i)));
+function neu() { if (B.L && !B.frage) { B.frage = 1; return; } B.frage = 0; B.L = neuesLeben(Math.random() * 2 ** 31 | 0); B.fakten = undefined; fortsetzen(); }
+function album() { B.m = 'album'; B.yz = B.y = 0; }
+
+function rahmen(x, y, w, h, c = 'rgba(30,27,23,.95)') { g.fillStyle = c; g.strokeStyle = 'rgba(236,228,207,.55)'; g.lineWidth = 1.2; g.beginPath(); g.roundRect(x, y, w, h, 4); g.fill(); g.stroke(); }
+function schreib(s, x, y, px, f, c, al = 'left', w = 400) { schrift(px, f, w); g.textAlign = al; g.fillStyle = c; g.fillText(s, x, y); }
+/* Antwortknöpfe am unteren Rand; liefert die oberste Kante */
+function knoepfe() {
+  if (!B.wahl) return UNTEN_Y; if (B.wahl.kn) return B.wahl.kn[0].y - 16;
+  schrift(18, 'jost'); const z = B.wahl.map(t => { const o = umbruch(t, 396); let l = o, w = 396; while (o.length > 1 && w > 200 && (l = umbruch(t, w - 12)).length === o.length) w -= 12; return umbruch(t, w); }); /* Zeilen gleich lang */ let y = UNTEN_Y; const kn = [];
+  for (let i = z.length - 1; i >= 0; i--) { const h = z[i].length * 22 + 24; y -= h; kn[i] = { y, h, z: z[i] }; y -= 9; } B.wahl.kn = kn; return kn[0].y - 16;
+}
+function zeigBlatt(dt) {
+  const y0 = -XT, hh = H + XT + XB, kn = B.wahl && (fertigGetippt() || B.m === 'ende') ? 1 : 0; B.auf = Math.max(0, Math.min(1, (B.auf || 0) + (kn ? dt * 5 : -1))); const unten = B.wahl ? knoepfe() : UNTEN_Y - 14;
+  g.drawImage(tisch(), 0, y0, W, hh); B.fall = Math.min(1, B.fall + dt * 4.5); const e = 1 - (1 - B.fall) ** 3, [w, dx] = B.kippe;
+  if (B.blaetter > 1) for (const [a, x] of [[.018, 6], [-.014, -5]]) { g.save(); g.translate(240 + x, 420); g.rotate(a); g.globalAlpha = .55; g.drawImage(papier('maschine'), -226, -372, 452, 1000); g.globalAlpha = 1; g.restore(); }
+  g.save(); g.translate(240 + dx, 420 + (1 - e) * 90); g.rotate(w + (1 - e) * .05); g.globalAlpha = Math.min(1, e * 1.4);
+  g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(-222, -366, 452, 1000); g.drawImage(papier(B.blatt), -226, -372, 452, 1000); g.restore(); g.globalAlpha = 1;
+  /* Text */
+  let oben = OBEN; if (B.blatt === 'kalender') { kalender(); oben = 330; }
+  const l = B.z.at(-1), ende = l ? l.y + l.h : 0, sicht = unten - oben - 6; const tz = B.z.find(z => z.s < z.n); if (tz && B.fall > .6) tz.s = Math.min(tz.n, tz.s + tz.cps * dt);
+  if (!B.zieh) { if (B.m !== 'ende' && !B.frei) B.yz = Math.max(0, ende - sicht); B.y += (B.yz - B.y) * Math.min(1, dt * 9); } B.max = Math.max(0, ende - sicht);
+  g.save(); g.beginPath(); g.rect(0, oben - 14, W, sicht + 20); g.clip(); g.textBaseline = 'alphabetic';
+  for (const z of B.z) {
+    let y = oben + z.y - B.y; if (y > oben + sicht + 10 || y + z.h < oben - 20) continue; if (tz && z.y > tz.y) break; z.a = Math.min(1, z.a + dt * 5); g.globalAlpha = e * (z.cps ? 1 : z.a);
+    if (z.name) { schreib(z.name.toUpperCase(), RAND, y + 14, 14, 'jost', ROT, 'left', 800); y += z.kopf; }
+    let n = z.s; schrift(z.px, z.f, z.w); g.textAlign = 'left'; g.fillStyle = z.c; for (const t of z.l) { if (n <= 0) break; g.fillText(n >= t.length ? t : t.slice(0, Math.floor(n)), RAND, y + z.px * .92); n -= t.length; y += z.lh; }
+    if (z.k === 'amt' && B.blatt === 'formular') { g.fillStyle = 'rgba(34,29,24,.5)'; g.fillRect(RAND, y - 1, BREIT, 1); }
+  }
+  g.restore(); g.globalAlpha = 1;
+  if (B.max > 0 && B.y > 4) { const q = g.createLinearGradient(0, oben - 16, 0, oben + 16), c = farbe(ART[B.blatt][0]).join(','); q.addColorStop(0, `rgba(${c},1)`); q.addColorStop(1, `rgba(${c},0)`); g.fillStyle = q; g.fillRect(24, oben - 16, 432, 32); }
+  /* Knöpfe */
+  if (B.wahl && B.auf > 0) { g.globalAlpha = B.auf; const q = g.createLinearGradient(0, unten - 14, 0, unten + 26); q.addColorStop(0, 'rgba(20,16,12,0)'); q.addColorStop(1, 'rgba(20,16,12,.86)'); g.fillStyle = q; g.fillRect(0, unten - 14, W, H + XB - unten + 14);
+    for (const k of B.wahl.kn) { rahmen(28, k.y, 424, k.h); k.z.forEach((t, i) => schreib(t, 240, k.y + 30 + i * 22, 18, 'jost', CREME, 'center')); } g.globalAlpha = 1; }
+  else if (fertigGetippt() && !B.wahl) { const a = .45 + .35 * Math.sin(B.t * 3.2); g.fillStyle = `rgba(34,29,24,${a})`; g.beginPath(); g.moveTo(424, 762); g.lineTo(440, 762); g.lineTo(432, 772); g.fill(); }
+}
+function kalender() {
+  const d = B.kal, wt = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'][new Date(tagNr(d) * TAG).getUTCDay()];
+  g.fillStyle = ROT; g.fillRect(22, OBEN - 4, 436, 44); schreib(`${MONATE[+d.slice(5, 7) - 1].toUpperCase()} ${d.slice(0, 4)}`, 240, OBEN + 27, 25, 'jost', CREME, 'center', 800);
+  schreib(String(+d.slice(8)), 240, OBEN + 208, 190, 'gothic', TINTE, 'center'); schreib(wt, 240, OBEN + 244, 24, 'jost', GRAU, 'center');
+}
+function kopfzeile() { // zurück, Datum, Notizheft
+  const q = g.createLinearGradient(0, -30, 0, 50); q.addColorStop(0, 'rgba(14,11,8,0)'); q.addColorStop(.5, 'rgba(14,11,8,.62)'); q.addColorStop(1, 'rgba(14,11,8,0)'); g.fillStyle = q; g.fillRect(0, -30, W, 80);
+  schreib('‹', 24, 33, 36, 'jost', CREME, 'center'); const t = B.heft ? 'Notizheft' : B.m === 'album' ? 'Album' : B.m === 'ende' ? 'Schluss' : monatText(B.L.d); schreib(t, 240, 28, 19, 'jost', CREME, 'center', 800); if (B.heft || B.m === 'album' || B.m === 'ende') return;
+  B.neu = Math.max(0, B.neu - FDT_); const n = B.neu > 0 ? .5 + .5 * Math.sin(B.neu * 9) : 0; g.fillStyle = n ? `rgb(${143 + 93 * n | 0},${44 + 160 * n | 0},${28 + 120 * n | 0})` : ROT; g.fillRect(441, 9, 22, 27); g.fillStyle = CREME; g.fillRect(446, 15, 13, 7); g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(441, 9, 3, 27);
+}
+let FDT_ = 0;
+function zeigAkt(dt) {
+  g.drawImage(tisch(), 0, -XT, W, H + XT + XB); const A = AKTE[B.akt], P_ = B.pl; let y = 330;
+  if (P_) { P_.druck(); if (B.riss && P_.bereit && P_.offen < 1) { if (!P_.offen) snd('wisch', { v: 1 }); P_.offen = Math.min(1, P_.offen + dt * 1.7); }
+    g.fillStyle = 'rgba(0,0,0,.4)'; g.fillRect(44, 22, 400, 668); P_.zeig(g, 38, 14, 404); g.fillStyle = '#a8a294'; for (const [a, b] of [[46, 22], [434, 22]]) { g.beginPath(); g.arc(a, b, 3.5, 0, 7); g.fill(); } y = 726; }
+  schreib(`AKT ${ROEM[B.akt]}`, 240, y, 25, 'gothic', '#b8a888', 'center'); schreib(A.titel, 240, y + 34, 31, 'jost', CREME, 'center', 800); const [a, b] = A.z.map(q => q.slice(0, 4)); schreib(a === b ? a : `${a} bis ${b}`, 240, y + 58, 17, 'jost', '#b8a888', 'center');
+}
+function zeigMenue(dt) {
+  B.titel.druck(); g.fillStyle = '#5a6265'; g.fillRect(0, -XT, W, H + XT + XB); const s = 1 + XT / H; B.titel.zeig(g, W * (1 - s) / 2, -XT, W * s);
+  const q = g.createLinearGradient(0, 470, 0, 640); q.addColorStop(0, 'rgba(20,24,26,0)'); q.addColorStop(1, 'rgba(20,24,26,.9)'); g.fillStyle = q; g.fillRect(0, 470, W, H + XB - 470); schreib('‹', 24, 34, 36, 'jost', CREME, 'center');
+  const o = TASTE.menue(); let y = 772 - o.length * 66; o.forEach(([t, , u]) => { rahmen(70, y, 340, 56); schreib(t, 240, y + (u ? 27 : 35), 20, 'jost', CREME, 'center', 800); if (u) schreib(u, 240, y + 46, 14.5, 'jost', '#b8a888', 'center'); y += 66; });
+  schreib('Rohfassung: ein ganzes Leben im Zeitraffer, noch ohne Flug.', 240, 788, 14, 'jost', '#a9a08c', 'center');
+}
+/* ----- Notizheft: Tatsachen, Lebenslauf, Menschen ----- */
+const REITER = ['Notizen', 'Lebenslauf', 'Menschen'];
+function heftAuf(n = 0) {
+  const L = B.L; let z = [];
+  if (n === 0) z = Object.entries(L.buch).filter(([k]) => FAKTEN[k]).sort((a, b) => a[1].d < b[1].d ? -1 : 1).map(([k, f]) => [monatText(f.d) + (f.h && f.h !== L.held ? ', ' + L.leute[f.h]?.vor || LEUTE[f.h].vor : ''), FAKTEN[k]]);
+  if (n === 1) z = L.weg.filter(([id]) => STN[id]).map(([id, d, h]) => [monatText(d) + (h !== 'hannes' ? ', ' + nameVon(L, h) : ''), STN[id].n + (STN[id].ort && !STN[id].n.includes(STN[id].ort) ? ', ' + STN[id].ort : '')]);
+  if (n === 2) z = Object.keys(LEUTE).filter(p => p !== L.held && !LEUTE[p].real && eigen(L, p, 'kennt') && (LEUTE[p].geb || L.leute[p]?.geb) && !(L.leute[p]?.geb > L.d)).map(p => { const s = L.leute[p] || {}, tot = s.tot && s.tot <= L.d;
+    return [p === L.ehe ? 'verheiratet mit dir' : KINDER.includes(p) ? `${mannVon(L, p) ? 'dein Sohn' : 'deine Tochter'}, geboren ${s.geb.slice(0, 4)}` : LEUTE[p].w || '', nameVon(L, p) + (tot ? `, † ${monatText(s.tot)}` : s.fort ? '. Kein Lebenszeichen mehr.' : '')]; }).reverse();
+  schrift(18, 'typ'); let y = 0; const o = z.reverse().map(([k, t]) => { const l = umbruch(t, BREIT), q = { k, l, y }; y += 24 + l.length * 24 + 10; return q; }); if (!o.length) o.push({ k: '', l: ['Noch leer.'], y: 0 });
+  B.heft = { n, z: o, h: y }; B.yz = B.y = 0;
+}
+function zeigListe(z, h, reiter) {
+  g.drawImage(tisch(), 0, -XT, W, H + XT + XB); g.drawImage(papier('maschine'), 14, 48, 452, 1000); const y0 = reiter ? 112 : 70, sicht = 780 - y0; B.max = Math.max(0, h - sicht); if (!B.zieh) { B.yz = Math.max(0, Math.min(B.max, B.yz)); B.y += (B.yz - B.y) * .25; }
+  if (reiter) REITER.forEach((t, i) => { const an = i === B.heft.n; schreib(t, 94 + i * 146, 86, 18, 'jost', an ? ROT : GRAU, 'center', an ? 800 : 400); if (an) { g.fillStyle = ROT; g.fillRect(54 + i * 146, 94, 80, 2); } });
+  g.save(); g.beginPath(); g.rect(0, y0 - 6, W, sicht + 6); g.clip(); for (const q of z) { const y = y0 + q.y - B.y; if (y > 790 || y < y0 - 200) continue; schreib(q.k, RAND, y + 14, 14.5, 'jost', ROT, 'left', 800); q.l.forEach((t, i) => schreib(t, RAND, y + 38 + i * 24, 18, 'typ', TINTE)); } g.restore();
+}
+function zeig(dt) {
+  dt = Math.min(dt, .1); FDT_ = dt; B.t += dt; g.textBaseline = 'alphabetic';
+  if (B.heft) { zeigListe(B.heft.z, B.heft.h, 1); return kopfzeile(); }
+  if (B.m === 'menue') return zeigMenue(dt); if (B.m === 'akt') return zeigAkt(dt);
+  if (B.m === 'album') { let y = 0; zeigListe(B.alben.map(a => { const q = { k: `1910 bis ${a.b}`, l: [a.n, `${a.s} Stationen, zuletzt: ${a.e}`].flatMap(t => (schrift(18, 'typ'), umbruch(t, BREIT))), y }; y += 38 + q.l.length * 24; return q; }), y, 0); return kopfzeile(); }
+  if (B.m === 'warten') { g.drawImage(tisch(), 0, -XT, W, H + XT + XB); schreib('Die Akte wird geholt …', 240, 400, 22, 'jost', CREME, 'center'); return; }
+  zeigBlatt(dt); kopfzeile();
+}
+/* ----- Eingabe ----- */
+function tipp(x, y) {
+  if (y < 52 && x < 70) { snd('klack', { v: .6 }); return zurueck(); }
+  if (B.heft) { if (y > 62 && y < 104) { snd('tok', { v: .5 }); heftAuf(Math.max(0, Math.min(2, (x - 21) / 146 | 0))); } return; }
+  if (B.m === 'menue') { const o = TASTE.menue(), y0 = 772 - o.length * 66, i = Math.floor((y - y0) / 66); if (x > 60 && x < 420 && o[i] && y - y0 - i * 66 < 58) { snd('klack', { v: .7 }); o[i][1](); } else B.frage = 0; return; }
+  if (B.m === 'akt') { const p = B.pl; if (!p) return weiter(); if (!p.fertig) return; if (!p.p.riss || p.offen >= 1) { B.pl = null; return weiter(); } B.riss = 1; return; }
+  if (B.m !== 'blatt' && B.m !== 'ende') return;
+  if (y < 52 && x > 410 && B.m === 'blatt') { snd('blatt', { v: .7 }); B.neu = 0; return heftAuf(0); }
+  if (B.wahl && (fertigGetippt() || B.m === 'ende')) { knoepfe(); const i = B.wahl.kn.findIndex(k => y >= k.y - 4 && y < k.y + k.h + 5); if (i >= 0 && x > 16 && x < 464 && B.auf > .5) { const f = B.danach; B.wahl = null; B.danach = null; B.frei = 0; B.auf = 0; snd('klack', { v: .7 }); f(i); } return; }
+  B.frei = 0; tippe();
+}
+function ab(x, y) { B.zieh = { x, y, y0: B.y, weit: 0 }; }
+function zieh(x, y) { const z = B.zieh; if (!z) return; if (Math.abs(y - z.y) > 9) z.weit = 1; if (z.weit && (B.max > 0 || B.y > 0)) { B.y = B.yz = Math.max(0, Math.min(B.max || 0, z.y0 + z.y - y)); B.frei = 1; } }
+function los(x, y) { const z = B.zieh; B.zieh = null; if (z && !z.weit) tipp(x, y); }
+/* Zurück: Heft zu, sonst ins Menü, von dort zum Titel (liefert dann false) */
+function zurueck() { if (B.heft) { B.heft = null; B.frei = 0; B.y = B.yz = 0; return true; } if (B.m === 'menue') { k2Zu(); return true; } b_lies(); menue(); return true; }
+function auf() { b_lies(); menue(); return schriften(); }
+Object.assign(K2, { buehne: { B, auf, zeig, ab, zieh, los, tipp, zurueck, abbruch() { B.zieh = null; } }, PLAKATE, Plakat });

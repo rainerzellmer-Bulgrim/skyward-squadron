@@ -35,3 +35,15 @@
 - Spielstand in `localStorage` unter `sq_save` (Version `v:1`). Änderungen am Format müssen alte Spielstände übernehmen.
 - Ziel ist das Handy: Touch-Bedienung, 480×800-Spielfeld, Leistung auf älteren Geräten im Blick behalten.
 - Lange Handys zeigen mehr Himmel: sichtbar ist y von `-XT` bis `H+XB` (`src/00-core.js`). Erscheinen, Verschwinden und Flächen danach richten (`full(farbe)` füllt alles), Knöpfe und Texte bleiben in 0 bis 800.
+
+# Kampagne II „Bleihimmel“ (`src/k2`)
+
+- Europa 1910 bis 1955, ein ganzes Leben: Hannes Wieland, Motorenschlossersohn aus Berlin-Treptow. Konzept, Figuren, Ketten, Quellen und Bauplan: https://claude.ai/artifact/6e9osEGSBh2sXVH1Cd7yyA. Gebaut wird Akt für Akt; Stufe 0 (Fundament) ist das ganze Leben im Zeitraffer ohne Flug. Kampagne I und ihr Spielstand bleiben davon unberührt.
+- Aufbau: `kern/` (Regeln, Regie, Oberfläche) und `akte/NN.js` (nur Daten; `00.js` gilt in allen Akten) werden nach `docs/k2/` gebaut und erst beim Öffnen nachgeladen (`src/12-k2.js`). Jede Datei steckt in einer eigenen Hülle; der Kern läuft ohne Browser, was `g`, `W`, `snd` braucht, wird erst beim Aufruf benutzt. `docs/k2/` mitcommitten, nie von Hand ändern.
+- Schreibweisen stehen oben in den Dateien: Bedingungen und Wirkungen in `01-regeln.js`, Szenentexte in `03-text.js`, Szenenarten und Schritte in `04-regie.js`, Figuren in `05-figuren.js`. Neues als Daten anlegen, nicht als Sonderfall im Kern.
+- Alles, was geschieht, steht im Faktenbuch (`L.buch`), jede Tatsache braucht einen Satz in `fakten`. Der Zufall steckt im Leben (`L.r`): Dasselbe Leben mit denselben Antworten verläuft immer gleich.
+- Nach jeder Änderung `npm run sim` (10.000 Zufallsleben, etwa 16 Sekunden): keine Fehler, keine Sackgassen, nichts „nie gesehen“. `npm run sim -- --leben 4711` druckt ein ganzes Leben zum Durchlesen; das nach neuen Szenen auch tun, denn Unsinn im Text findet der Simulator nicht.
+- Stirbt der Held ab 1919, führt jemand aus der Familie die Akte weiter (Kind ab 16, Ehepartner, Schwester). Texte in Du-Form, Szenen gelten ohne Angabe nur für Hannes (`held: 'alle'` oder `'erben'`). Lene ist gehörlos: in Szenen für alle nichts „hören“ lassen, ohne den Fall `held = lene` zu bedenken.
+- Bildstil „Plakat und Riss“: Lithografie in wenigen Farben (`10-druck.js`, `11-plakate.js`), unter dem Riss eine Kohlezeichnung mit einem Satz. Kein Manga.
+- Hier gelten eigene Regeln für echte Personen und Zeichen: Hakenkreuze stehen dort, wo sie historisch standen, aber nicht in Menü und Logo. Echte Personen sprechen, kurz und dienstlich; längere Aussagen nur aus Quellen (Tab „Figuren“ im Konzept). Keine Entscheidung ändert ihr Schicksal. Hitler erscheint nicht im Bild. Verbrechen werden nicht verklärt und nicht ausgemalt.
+- Spielstand: `localStorage` unter `sq_k2` (`{ v: 1, L, alben }`), gespeichert vor jedem Schritt. Bezeichner von Stationen und Szenen nicht umbenennen, sonst finden alte Leben nicht weiter.
