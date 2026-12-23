@@ -584,7 +584,7 @@ const M15={id:'m15',after:'m15_nach',before:'m15_vor',name:'Kirschblütenzweige'
    evt(29,'kreis',{alle:1}),evt(49,'schauer',{s:[[170,90]]}),
    say(60,'ren','Die Linie. Ich kenne sie jetzt wie eine Haustür.'),evt(60.5,'flotte',{s:[['usde',126,96],['usdd',262,36],['usde',396,112]]}),evt(68,'linie'))],
  objs:[{id:'n1',t:'Kubota landet auf Kikai',kind:'kolonne',hidden:1}],
- note:'Kikusui, „schwimmende Chrysanthemen“, hießen die zehn Massenangriffe auf die Flotte vor Okinawa. Allein im April 1945 waren es vier. Viele Flieger fielen, bevor sie ein Schiff erreichten; viele waren Studenten und Schüler der Marine. Schülerinnen, die mit Zweigen winkten und Briefe an der Zensur vorbeitrugen, sind aus Chiran belegt, dem Platz des Heeres. Belegt ist auch, dass ein Notgelandeter wenige Tage später noch einmal starten musste. Rens Flüge, die Namen und die Landung auf Kikai sind erfunden.'};
+ note:'Kikusui, „schwimmende Chrysanthemen“, hießen die zehn Massenangriffe auf die Flotte vor Okinawa. Allein im April 1945 waren es vier. Viele Flieger fielen, bevor sie ein Schiff erreichten; viele waren Studenten und Schüler der Marine. Schülerinnen, die mit Zweigen winkten und Briefe an der Zensur vorbeitrugen, sind aus Chiran belegt, dem Platz des Heeres. Belegt ist auch, dass ein Notgelandeter noch im selben Monat wieder starten musste. Rens Flüge, die Namen und die Landung auf Kikai sind erfunden.'};
 const LEVELS=[
 {id:'m1',after:'m1_nach',before:'m1_vor',name:'Brennendes Wasser',date:'7. April 1943',place:'Guadalcanal',act:0,layer:'Meer mit Inseln',pl:'a6m2',terrain:TER_M1,
  obj:'Bring die Sturzkampfbomber zu den Schiffen vor Guadalcanal.',goal:{t:'escort',ally:'val',need:[2,3,3]},
