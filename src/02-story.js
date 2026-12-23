@@ -5,7 +5,7 @@
                             Ausdruck (ruhig, ernst, zorn, trauer, schreck, lacht, lächelt, müde, kalt, weint), Seite (links, rechts),
                             Extras (schatten, haube, brille, fokus, linien, regen, silh) und Hintergrund (siehe BG in 06-manga.js).
                             ~klang spielt beim Erscheinen einen Klang aus MX (04-audio.js), z. B. ~siren; der Hintergrund bestimmt die Geräuschkulisse (AMB in 09-ton.js).
-                            Flugzeuge: zero, val, betty, f4u, f4f, p38, b25, f6f, tbf, sb2c, zero52, tenzan, suisei, f6n, b29, raiden, f4ud, gekko, shidenkai mit Haltung (steigt, kurve, oben, front, nah) und formation, brennt, abend, nacht.
+                            Flugzeuge: zero, val, betty, f4u, f4f, p38, b25, f6f, tbf, sb2c, zero52, tenzan, suisei, f6n, b29, raiden, f4ud, gekko, shidenkai, shiragiku mit Haltung (steigt, kurve, oben, front, nah) und formation, brennt, abend, nacht.
                             Brief: [brief #farbe] (Farbe des gemalten Himmels), Text mit > wird dann als Handschrift gesetzt.
    > Text                   Erzählkasten          ! LAUT / !! LAUT    Lautmalerei (rot mit !!)
    name: Text               Sprechblase           name (funk|denkt|ruft): Text
@@ -2298,5 +2298,196 @@ kenta: Arai Kenta, achtzehn! Man sagt, Sie nehmen Briefe an, Herr Oberleutnant. 
 [ren augen schreck links]
 ren (denkt): Arai. So hieß schon einmal einer.
 @ende m15
+`,
+m16_vor:`
+= 1 dunkel
+[weissblume]
+> Kanoya, 23. Mai 1945. Die neuen Maschinen heißen Shiragiku, weiße Chrysantheme. Es sind Schulflugzeuge.
+= 2
+[kuze nah müde baracke]
+kuze: Zweihundert in der Stunde, wenn man sie bittet. Mit zwei Bomben hilft auch Bitten nicht.
+[ren nah kalt links baracke]
+ren: Und darum fliegen sie nachts.
+= 1
+[kuze nah ernst baracke]
+kuze: Am Tag holt sie ein Storch ein, Herr Oberleutnant.
+= 1
+[kenta nah lacht baracke]
+> Arai Kenta redet, seit er hier ist. Er redet mit der Küchenkatze, mit dem Höhenmesser und im Schlaf.
+= 2
+[kenta nah lächelt baracke]
+kenta: Meine Schwester hat geschrieben! Neun Jahre alt, und Fehler wie ein Admiral. Wollen Sie hören?
+[ren nah müde links baracke]
+ren (denkt): Ich will schlafen. Aber er hält die Karte schon ins Licht.
+= 1
+[postkarte]
+> „Lieber Kenta! Nagano ist kalt und es gibt Kartoffeln. Wir schlafen im Tempel neben der Glocke. Ich habe jetzt zwei Zöpfe, aber einer ist kürzer.“
+= 1
+[postkarte voll]
+> „Fräulein Seto wohnt auch hier. Sie hat uns aus dem Feuer gezogen. Sie wartet auf Post von dem mit dem Himmel. Er schreibt nie. Ich finde ihn jetzt doof. Deine Mitsu.“
+= 2
+[ren augen schreck links]
+> Ren nimmt ihm die Karte aus der Hand.
+[kenta nah ruhig baracke]
+kenta: Das ist ihre Lehrerin. Wer der mit dem Himmel ist, weiß ich auch nicht. Mitsu schreibt manchmal so Sachen.
+= 1 dunkel
+[ren nah weint links baracke]
+> Zehn Wochen lang hat Ren diesen Namen nicht gehört. Er hat ihn begraben, ohne Grab.
+= 2
+[ren nah weint links baracke]
+ren: Wann hat sie das geschrieben? Wann, Arai?
+[kenta nah schreck baracke]
+kenta: Anfang Mai. Herr Oberleutnant? Ist Ihnen schlecht?
+= 2
+[ren nah kalt links baracke]
+ren (denkt): Er schreibt nie. Aber ich habe nichts bekommen. Unsere Post läuft über Atsugi.
+[koji augen kalt]
+ren (denkt): Über einen einzigen Schreibtisch.
+= 1
+[kenta nah lacht baracke]
+kenta: Morgen Nacht fliege ich. Und wissen Sie was? Ich habe eine mit Funkgerät! Jetzt muss mir endlich jemand zuhören.
+? „Fliegen Sie morgen nicht. Ich bitte Sie.“ -> bitte {herz+1, set kentabitte}
+? Zu Kuze gehen. Zündkerzen kann man verlieren. -> kerzen {pflicht-1, set kentakerzen}
+:bitte
+= 2
+[ren nah weint links baracke]
+ren: Fliegen Sie morgen nicht. Ich bitte Sie. Mitsu hat doch schon genug verloren.
+[kenta nah lächelt baracke]
+kenta: Wenn ich nicht fliege, fliegt Yamane. Der ist siebzehn. Er weint nachts und sagt, es ist Schnupfen.
+= 1
+[kenta nah ernst baracke]
+> Zum ersten Mal, seit er hier ist, sagt Kenta eine Weile nichts.
+-> start
+:kerzen
+= 2
+[ren nah ernst links baracke]
+ren: Kuze. Was braucht so ein Motor, damit er nicht anspringt?
+[kuze nah ernst baracke]
+kuze: Neun Zylinder, achtzehn Kerzen. Ich finde sie übermorgen in meiner Hose. So etwas kommt vor.
+= 1
+[kuze nah lächelt baracke]
+ren: Danke.
+kuze: Wofür? Es fehlt doch noch gar nichts.
+:start
+= 1
+[weissblume]
+> 24. Mai. Der Mond ist fast voll. Sie starten einzeln, jede für sich. Begleitschutz ist nicht vorgesehen.
+= 2
+[kuze nah ernst baracke]
+kuze: Ihr Motor gefällt mir nicht, Herr Oberleutnant. Den müsste einmal jemand probelaufen lassen. In der Luft. Heute Nacht.
+[ren nah ernst links baracke]
+ren: Klingt er schlimm?
+= 1
+[kuze nah lächelt baracke]
+kuze: Wie eine Nachtigall. Sagen Sie es keinem.
+@mission m16
+`,
+m16_nach:`
+{if m16=down} -> wasser
+= 1 dunkel
+[nacht]
+> Kanoya, lange nach Mitternacht. Der Motor steht. In den Kopfhörern rauscht es weiter.
+= 2
+[kiyo nah trauer kanoya laub]
+kiyo: Zwei Lichter sind hinausgeflogen. Ich habe bis zum Morgen gewartet, falls ich mich verzählt habe.
+[ren nah trauer links kanoya laub]
+ren: Sie haben sich nicht verzählt.
+-> blatt
+:wasser
+= 1 dunkel
+[meer]
+> Ein Fischkutter nimmt ihn auf. Kentas Maschine ist weitergeflogen, leise brummend, nach Süden. Er hat noch lange geredet. Man hat ihn nur nicht mehr verstanden.
+= 1
+[ren nah müde links baracke]
+ren (denkt): Wie es zu Ende ging, weiß ich nicht. Ich weiß nur, was er gesagt hat.
+:blatt
+{if m16_worte<1} -> leer
+= 1
+[blatt]
+> Er hatte keinen Brief. Er konnte nur reden. Also schreibt Ren es auf, bevor es weniger wird.
+= 1
+[blatt]
+> „Mitsu, das soll ich Dir von Deinem Bruder sagen.“
+{if m16_pfiff} > „Den Pfiff auf zwei Fingern habe ich gehört. Er war sehr laut.“
+{if m16_suppe} > „Die Katze ist unschuldig. Die Suppe hat er gegessen.“
+{if m16_murmeln} > „Hinter dem Schrein, unter dem dritten Stein, liegen dreiundzwanzig Murmeln. Die blaue gehört Dir.“
+= 1
+[blatt voll]
+{if m16_tuch} > „Das rote Tuch sollte grün sein. Er fand Rot dann aber auch schön.“
+{if m16_angst} > „Er hatte Angst. Er hat mir gesagt, wie man das macht: Man redet weiter.“
+{if m16_bahn} > „Er wollte Straßenbahn fahren. Hin und wieder zurück.“
+{if !m16_n1} > „Das andere habe ich nicht verstanden. Es tut mir leid.“
+{if !m16_meer&!m16_haende} -> dose
+= 2
+{if m16_meer} [ren nah lächelt links baracke]
+{if m16_meer} ren (denkt): Das mit dem silbernen Meer schreibe ich nicht. Er hat mich darum gebeten.
+{if !m16_meer} [ren nah müde links baracke]
+{if !m16_meer} ren (denkt): Sieben Kinder, Akane. Immer wenn die Funken kamen.
+[ren augen weint links]
+{if m16_haende} ren (denkt): Ihre Hände waren nicht unter Wasser.
+{if !m16_haende} ren (denkt): Von Akane hat er auch etwas gesagt. Es ging im Rauschen unter.
+-> dose
+:leer
+= 1
+[blatt leer]
+> Einer hat eine Stunde lang geredet, und Ren hat gekämpft. Geblieben ist ein Rauschen.
+= 1
+[ren nah weint links baracke]
+ren (denkt): Er wollte nur, dass jemand zuhört.
+:dose
+= 1 dunkel
+[dose voll nacht]
+> Es ist der einzige Brief in der Dose, den Ren selbst geschrieben hat.
+{if m16=win} > Er hört mitten im Satz auf.
+{if m16=win&m16_kreis} > Darunter hat er einen Kreis gezeichnet.
+{if kentakerzen} -> yamane
+= 2
+[brett strich]
+> Drei Tage später steht Yamane auf der Liste. Siebzehn Jahre alt, mit Schnupfen.
+[ren nah kalt links kanoya laub]
+ren (denkt): Kenta ist geflogen, damit er nicht muss. Es hat drei Tage gehalten.
+-> brief
+:yamane
+= 2
+[kuze nah müde baracke]
+kuze: Kentas Kerzen waren in meiner Hose. Da hat er sich einfach Yamanes Maschine genommen.
+[baracke]
+> Yamane hat verschlafen. Für ihn gibt es kein Flugzeug mehr. Er sitzt auf Kentas Pritsche und fragt jeden, ob Arai noch etwas gesagt hat.
+:brief
+= 1
+[blatt leer]
+> Dann nimmt Ren ein zweites Blatt. Was schreibt man jemandem, den man schon begraben hat?
+= 1
+[ren nah weint links baracke]
+> Er schreibt: „Ich lebe. Der Himmel ist noch da.“ Mehr geht nicht.
+? Mit der Dienstpost, über Atsugi. Kōji soll ihn sehen. -> dienst {koji+1, set akanedienst}
+? Kiyo soll ihn mitnehmen. -> kiyo {herz+1, set akanekiyo}
+:dienst
+= 1
+[ren nah kalt links baracke]
+ren (denkt): Du sortierst die Post, Kōji. Dann sortier.
+-> atsugi
+:kiyo
+= 1
+[kiyo nah ernst kanoya laub]
+kiyo: Nagano ist weit. Zwischen hier und dort brennt jede Nacht ein Bahnhof. Aber ich finde jemanden, der jemanden kennt.
+:atsugi
+= 1
+[flugheim]
+> Atsugi, Ende Mai. Der dritte Umschlag aus Nagano.
+= 1-2
+[umschlag gerade]
+> Diesmal ist die Schrift fast wieder ihre eigene. Am Rand steht in Kinderbuchstaben: DOOF.
+{if akanedienst} [koji nah schreck baracke]
+{if akanedienst} koji (denkt): Und einer in die andere Richtung. Rens Schrift. Er weiß es.
+{if !akanedienst} [koji nah trauer baracke]
+{if !akanedienst} koji (denkt): Einen Brief hätte ich erklären können. Drei erklärt man nicht mehr.
+[koji augen weint]
+> Er riecht an dem Papier. Kartoffeln und Verbandsmull.
+= 1
+[umschlag jacke]
+{if akanedienst} > Vier Briefe, die einander suchen. Sie liegen in derselben Jacke.
+{if !akanedienst} > Drei Umschläge. Die Jacke geht nicht mehr zu.
+@ende m16
 `,
 };

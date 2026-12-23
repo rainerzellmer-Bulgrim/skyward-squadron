@@ -61,6 +61,8 @@ const EN={
   tac:'bz',rotte:2,app:['high','side','rear','high'],ret:1,acc:.68,nerve:1.1,ev:['dive','dive','roll']},
  f6f5:{n:'F6F-5 Hellcat',s:'f6f5',r:25,hp:28,sc:1,ai:'ftr',rot:0,vy:255,tr:.97,bd:8,ram:10,rate:1.25,burst:{n:3,v:315},rng:380,tgt:.3,
   tac:'weave',rotte:2,app:['high','front','side','rear'],ret:1,acc:.68,nerve:1,ev:['dive','roll','break']},
+ f6fn:{n:'F6F-5N Hellcat',s:'f6f5',r:25,hp:46,flieht:.6,sc:1,ai:'ftr',rot:0,vy:225,tr:.9,bd:7,ram:10,rate:1.2,burst:{n:3,v:300},rng:360,tgt:1,
+  tac:'bz',rotte:1,app:['rear','side','rear'],ret:1,acc:.66,nerve:1,ev:['dive','break']}, // Nachtjäger der Marines mit Radar: kommt allein, von hinten unten, und zieht angeschossen ab (Mission 16)
  f6f:{n:'F6F-3 Hellcat',s:'f6f',r:25,hp:28,sc:1,ai:'ftr',rot:0,vy:250,tr:.95,bd:8,ram:10,rate:1.3,burst:{n:3,v:310},rng:380,tgt:.35,
   tac:'weave',rotte:2,app:['high','front','side','rear'],ret:1,acc:.68,nerve:1,ev:['dive','roll','break']}, // schneller und robuster als die Zero; Navy-Rotten fliegen den Thach Weave
  f6h:{n:'F6F-3 Hellcat',s:'f6f',r:25,hp:52,flieht:.45,sc:1,ai:'ftr',rot:0,vy:275,tr:.95,bd:9,ram:10,rate:.8,burst:{n:4,v:330},rng:420,tgt:.85,
@@ -132,6 +134,7 @@ const AL={
  tenzan:{n:'B6N2 Tenzan',s:'tenzan',hp:15,r:32,bom:1,gun:{rate:1.1,rng:190,v:560}},   // Torpedobomber, drei Mann, Heckschütze mit 7,7 mm
  tenzanb:{n:'B6N2 Tenzan',s:'tenzanb',hp:20,r:32,bom:1,gun:{rate:1,rng:200,v:560}},    // Arais Maschine mit dem weißen Rumpfband
  suisei:{n:'D4Y1 Suisei',s:'suisei',hp:12,r:25,bom:1,gun:{rate:1.2,rng:180,v:560}},    // Sturzkampfbomber, schnell, aber ohne Schutz für Tanks und Besatzung
+ shiragiku:{n:'K11W1 Shiragiku',s:'k11w',hp:30,r:27,last:1}, // Schulflugzeug mit zwei 250-kg-Bomben, unbewaffnet (Mission 16, 08-stimme.js)
  zerob:{n:'A6M5 mit Bombe',s:'zerob',hp:15,r:22,last:1},  // 250 kg unter dem Rumpf: träge, unbewaffnet im Verband, Ziel des Begleitschutzes (Mission 8)
  zerobb:{n:'A6M5 mit Bombe',s:'zerobb',hp:15,r:22,last:1}, // mit dem weißen Rumpfband von Arai
  valb:{n:'D3A mit Bombe',s:'val',hp:18,r:26,last:1}, // Sturzkampfbomber aus einem Schulverband, langsam, ohne Schützen (Mission 15)
@@ -585,6 +588,35 @@ const M15={id:'m15',after:'m15_nach',before:'m15_vor',name:'Kirschblütenzweige'
    say(60,'ren','Die Linie. Ich kenne sie jetzt wie eine Haustür.'),evt(60.5,'flotte',{s:[['usde',126,96],['usdd',262,36],['usde',396,112]]}),evt(68,'linie'))],
  objs:[{id:'n1',t:'Kubota landet auf Kikai',kind:'kolonne',hidden:1}],
  note:'Kikusui, „schwimmende Chrysanthemen“, hießen die zehn Massenangriffe auf die Flotte vor Okinawa. Allein im April 1945 waren es vier. Viele Flieger fielen, bevor sie ein Schiff erreichten; viele waren Studenten und Schüler der Marine. Schülerinnen, die mit Zweigen winkten und Briefe an der Zensur vorbeitrugen, sind aus Chiran belegt, dem Platz des Heeres. Belegt ist auch, dass ein Notgelandeter noch im selben Monat wieder starten musste. Rens Flüge, die Namen und die Landung auf Kikai sind erfunden.'};
+/* Mission 16: Kanoya bei Mond, die Küste von Ōsumi, das flache Kikai, dann nur noch Meer. Dieselbe Karte wie in Mission 15, eine Farbe der Nacht. */
+const TER_M16=(()=>{const A=kanoya15(0,3),B=kikai15(480,252);return{type:'coast',pal:'mond',seed:416,open:0,ch:1,coast:A.coast,islands:[platz15(0),B.isl],structs:[...A.structs,...B.structs],kirsch:A.kirsch,defs:[]}})();
+/* Kräfteverhältnis nach der Geschichte (kamikazeimages.net zur Shiragiku-Einheit Kōchi, Wikipedia „Kyushu K11W“, „VMA-533“, „VMA-543“, „Operation Kikusui“): Vom 24. Mai 1945 an, während Kikusui Nr. 7, flogen Schulmaschinen vom Typ Shiragiku
+   rund einen Monat lang nachts von Kanoya und Kushira nach Okinawa, einzeln und dicht über dem Wasser, ohne Jagdschutz. Höchsttempo rund 230 km/h, mit Bomben weniger. Allein die Einheit aus Kōchi verlor 52 Mann in 26 Maschinen.
+   Nur ein Teil hatte ein Funkgerät. Dagegen standen über Okinawa einzelne Nachtjäger der Marines (F6F-5N mit Radar, VMF(N)-533, -542 und -543) und davor die Zerstörer der Radarvorposten.
+   Im Spiel: ein Schulflugzeug und Ren gegen fünf bis sieben einzelne Nachtjäger, nie mehr als zwei zugleich, am Ende drei Schiffe. Der Himmel ist leer, das ist er auch hier. Mond: zwölf Tage alt, Vollmond war am 27. Mai.
+   Belegt sind Flugzeug, Zeit, Weg und Gegner; Kenta, Rens heimliche Begleitung und jedes Wort im Funk sind erfunden. */
+const KE16=(t,x,o)=>({t,ty:'f6fn',x,o:{tg:'kenta',...o}});
+const M16={id:'m16',after:'m16_nach',before:'m16_vor',name:'Kentas Stimme',date:'24. Mai 1945, nachts',place:'vor Okinawa',act:3,layer:'Meer bei Mond',pl:'n1k2',terrain:TER_M16,tint:'rgba(14,24,36,.56)',v:54,still:1,takeoff:{x:240},titel:'WAS ANKAM',wort:'Zugehört',
+ art:['k11w','f6f5','usdd','usde'],obj:'Bleib bei Kenta. Hör ihm zu.',goal:{t:'stimme'},allies:[{k:'shiragiku',x:240,y:430,ke:1,name:'Kenta'}],
+ stimme:{v:54,reich:138,cps:15,warte:9,dauer:11,need:5,insel:[252,3890],lampen:[194,286,-240,960,17],kiyo:[304,470],schiffe:[['usde',92,64],['usdd',252,-6],['usde',398,74]],
+  sag:{weg:['Arai, ich höre nur Rauschen.','Das kam nicht an, Arai.','Näher ran. Ich verstehe ihn nicht.'],kikai:'Kikai. Wenn ich kreise, sieht er mich. Vielleicht landet er.',ruf:['Arai.','Arai, kommen.','… Kenta.']},
+  saetze:[
+   {s:[{wenn:'kentakerzen',s:'Hier Arai! Hören Sie mich? Meine Zündkerzen waren weg. Da habe ich Yamanes Maschine genommen. Er schläft noch.'},{s:'Hier Arai! Hören Sie mich? Mein Funker hat Fieber. Der Sitz hinter mir ist leer. So ein Glück muss man haben.'}],ren:'Ich höre Sie, Arai. Bleiben Sie tief.',pau:4.2},
+   {id:'pfiff',s:'Mitsu kann auf zwei Fingern pfeifen. Von mir! So: …',kurz:'Pfeifen auf zwei Fingern hat sie von ihm.',ton:'fingerpfiff',ren:'Laut genug, Arai. Bis Nagano.',pau:4.4},
+   {id:'suppe',s:'Die Suppe damals, das war nicht die Katze. Das war ich. Sagen Sie ihr, die Katze ist unschuldig.',kurz:'Die Katze ist unschuldig.',ren:'Die Katze ist unschuldig. Verstanden.',pau:4.6},
+   {id:'murmeln',s:'Hinter dem Schrein in Fukagawa, unter dem dritten Stein, liegen dreiundzwanzig Murmeln. Die blaue darf sie behalten.',kurz:'Dreiundzwanzig Murmeln, dritter Stein.',ren:'Und die anderen zweiundzwanzig?',pau:4.6},
+   {s:'Die leiht sie mir. Bis ich … Na ja. Die leiht sie mir eben.',pau:3},
+   {runde:1,id:'kreis',s:[{wenn:'m15_weg=kikai',s:'Hier haben Sie die anderen landen lassen, das weiß jeder. Aber wenn ich lande, fliegt Yamane. Der ist siebzehn und schnarcht. Eine Runde. Dann muss ich.'},{s:'Das ist lieb von Ihnen. Aber wenn ich lande, fliegt Yamane. Der ist siebzehn und schnarcht. Eine Runde fliege ich mit. Dann muss ich.'}],kurz:'Eine Runde über Kikai, Flügel an Flügel.',pau:3},
+   {id:'tuch',s:'Das rote Tuch ist von meinem ersten Lohn. Es sollte grün sein. Grün war aus. Jetzt tut sie, als wäre Rot ihre Idee gewesen.',kurz:'Das rote Tuch sollte grün sein.',ren:'Ich habe es gesehen. Es hing aus einem Zug.',pau:4.8},
+   {id:'haende',s:'Fräulein Seto hat sieben Kinder unter Wasser gedrückt, immer wenn die Funken kamen. Sieben! Ihre eigenen Hände waren nicht unter Wasser.',kurz:'Sieben Kinder. Ihre Hände waren nicht unter Wasser.',ren:'…',pau:5.4},
+   {id:'meer',s:'Das Meer ist ganz silbern. Schreiben Sie ihr das nicht. Sonst will sie auch fliegen.',kurz:'Vom silbernen Meer nichts schreiben.',ren:'Kein Wort vom Meer.',pau:4.6},
+   {id:'angst',s:'Ich rede so viel, weil ich Angst habe. Solange ich rede, höre ich sie nicht. Stört es Sie?',kurz:'Er redet, damit er die Angst nicht hört.',ren:'Nein. Reden Sie weiter, Kenta.',pau:4.6},
+   {id:'bahn',s:'Ich wollte Straßenbahnfahrer werden. Über die Eitai-Brücke. Man fährt hin, und dann fährt man wieder zurück.',kurz:'Straßenbahnfahrer. Hin und wieder zurück.',pau:2.4}],
+  schluss:['Da vorn sind Lichter. Ganz viele. Wie beim Feuerwerk am Sumida.','Sagen Sie Mitsu …']},
+ script:[say(1,'ren','Am Ende der Piste steht Kiyo, mit einer Laterne unter dem Ärmel. Nachts winkt sonst niemand.'),evt(17,'mondfeld',{s:[[150,125]]}),say(22.4,'ren','Ein Wolkenschatten. Da drin finden sie ihn nicht. Er fliegt mir nach.'),KE16(24,350,{from:'s'}),evt(36,'mondfeld',{s:[[350,130]]}),KE16(43,-46,{y:300}),KE16(57,140,{from:'s',dmin:1}),
+  evt(76,'mondfeld',{s:[[130,125],[230,96,150]]}),KE16(84,130,{from:'s'}),KE16(99,526,{y:260}),evt(102,'mondfeld',{s:[[340,135]]}),{t:114,ty:'f6fn',x:240,o:{}},KE16(116,90,{from:'s'}),evt(124,'mondfeld',{s:[[160,120]]}),KE16(133,380,{from:'s',dmin:1})],
+ objs:[{id:'n1',t:'Mindestens fünf Sätze für Mitsu verstanden',nein:'Das meiste blieb im Rauschen',kind:'stimme'}],
+ note:'Ab dem 24. Mai 1945 schickte die Marine auch Schulflugzeuge vom Typ Shiragiku, „weiße Chrysantheme“, nach Okinawa: nachts, dicht über dem Wasser, kaum 200 km/h schnell. Die Einheit aus Kōchi flog von Kanoya und verlor 52 Mann. Nur ein Teil der Maschinen hatte ein Funkgerät. Jagdschutz bekamen sie nicht: Kenta, Rens Begleitflug und alles, was im Funk gesagt wird, sind erfunden.'};
 const LEVELS=[
 {id:'m1',after:'m1_nach',before:'m1_vor',name:'Brennendes Wasser',date:'7. April 1943',place:'Guadalcanal',act:0,layer:'Meer mit Inseln',pl:'a6m2',terrain:TER_M1,
  obj:'Bring die Sturzkampfbomber zu den Schiffen vor Guadalcanal.',goal:{t:'escort',ally:'val',need:[2,3,3]},
@@ -630,6 +662,6 @@ const LEVELS=[
   say(112,'koji','Sie lassen ab. Halt durch, Ren. Noch eine Stunde bis Buin.'),evt(118,'end')],
  objs:[{id:'n1',t:'Vier Corsairs vor dem Motortreffer',kind:'kills',ty:'f4u',n:4}],
  note:'Am 12. Juni 1943 fingen rund neunzig alliierte Jäger einen japanischen Jagdvorstoß nordwestlich und östlich der Russell-Inseln ab. 25 japanische Maschinen gingen verloren, die Alliierten verloren fünf amerikanische und eine neuseeländische. Schon am 7. Juni hatte ein ähnlicher Vorstoß über den Inseln schwere Verluste gebracht.'},
-M4(0),M4(1),M5(0),M5(1),M6(0),M6(1),M7,M8(0),M8(1),M9,M10,M11,M12,M13,M14,M15,
-...[['Kentas Flug','Mai 1945','vor Okinawa',3,'Meer'],['Mustangs','Juli 1945','Kantō-Ebene',3,'Land: Bahnknoten'],
- ['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+16),name,date,place,act,layer,terrain:TER_M1}))];
+M4(0),M4(1),M5(0),M5(1),M6(0),M6(1),M7,M8(0),M8(1),M9,M10,M11,M12,M13,M14,M15,M16,
+...[['Mustangs','Juli 1945','Kantō-Ebene',3,'Land: Bahnknoten'],
+ ['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+17),name,date,place,act,layer,terrain:TER_M1}))];

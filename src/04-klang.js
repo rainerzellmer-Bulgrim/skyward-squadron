@@ -223,6 +223,8 @@ function klangModule(G) {
       for (const t of [.35, .47, 1.55, 1.67]) { modal(a, t, [[310, .25, .03], [1250, .12, .015]], 1, r); burst(a, t, .004, .25, r, bq('bp', 900, 1)); } return norm(loop(a, .3), .75); } },
     pfiff: { sr: 22050, n: 2, f: r => pfeife(r, .34, .5) },
     pfiffl: { sr: 22050, f: r => pfeife(r, 2.6, 1.2) },
+    /* Pfiff auf zwei Fingern, durch ein Funkgerät gehört: kurz hoch, abgesetzt, dann lang hoch und wieder herunter */
+    fingerpfiff: { sr: 22050, f: r => { const a = buf(1.25), W = wn(r), b = bq('bp', 2300, 3); let ph = 0; for (let i = 0; i < a.length; i++) { const t = i / SR, u = t < .28 ? t / .28 : (t - .4) / .75, an = t < .28 || t > .4 && t < 1.15, f = t < .28 ? 1550 + 750 * u : 1600 + 1150 * Math.sin(Math.PI * Math.min(1, Math.max(0, u)) * .82), e = an ? Math.min(1, u * 14) * Math.min(1, (1 - u) * 9) : 0; ph += TAU * f / SR; a[i] = (Math.sin(ph) * .8 + .12 * Math.sin(2 * ph) + b.p(W()) * .5) * e; } return norm(a, .7); } },
     dampf: { sr: 22050, f: r => { const a = buf(2.6), W = wn(r), h = bq('hp', 1800), b = bq('bp', 3800, .7); for (let i = 0; i < a.length; i++) { const t = i / SR, w = W(); a[i] = (h.p(w) * .5 + b.p(w)) * Math.min(1, t / .04) * Math.exp(-t / 1.1) * (.85 + .15 * Math.sin(TAU * 11 * t)); } return norm(a, .8); } },
     /* Musik: Taiko groß und klein, Koto (Saite), Shakuhachi (Bambusflöte), Bordun */
     taiko: { sr: 22050, n: 3, f: (r, v) => norm(taiko(r, 1, [60, 54, 68][v], 2.2), [.95, .8, .65][v]) },

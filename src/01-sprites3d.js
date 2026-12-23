@@ -15,6 +15,7 @@ const ARTS = {
   f4ud: { s: 5.95, yaw: Math.PI, later: 1 }, f6f5: { s: 5.95, yaw: Math.PI, later: 1 }, // Mission 11
   n1k2: { s: 5.95, yaw: Math.PI, later: 1 }, shiden: { id: 'n1k2w', s: 5.95, yaw: Math.PI, later: 1 }, sb2c4: { s: 5.95, yaw: Math.PI, later: 1 }, tbm3: { s: 5.95, yaw: Math.PI, later: 1 }, jbb: { s: 13, later: 1, ex: .8 }, jcv: { s: 12.6, later: 1, ex: .8 }, // Mission 13
   yamato: { s: 14.6, later: 1, ex: .8 }, jdds: { id: 'jdd', s: 10.2, later: 1, ex: .8 }, tur_dd: { id: 'tur_aa', s: 10.2, later: 1 }, tur_yam: { s: 12.9, later: 1, ex: .8 }, jcl: { s: 13, later: 1, ex: .8 }, pbm: { s: 4.7, yaw: Math.PI, later: 1 }, // Mission 14
+  k11w: { s: 5.95, yaw: Math.PI, later: 1 }, // Mission 16
   b29: { s: 5.95, yaw: Math.PI, later: 1 }, raiden: { id: 'j2m3', s: 5.95, yaw: Math.PI, later: 1 }, // Mission 10
   b29n: { id: 'b29', s: 5.95, yaw: Math.PI, later: 1, ex: .17 }, // Mission 12: dieselbe Maschine bei Nacht
   boat: { s: 14 }, cruiser: { s: 14 }, maru: { s: 14, later: 1, ex: .72 }, tanker: { s: 14, later: 1, ex: .72 }, jdd: { s: 14, later: 1, ex: .8 }, jca: { s: 14, later: 1, ex: .8 }, // japanische Schiffe dunkler belichtet: Kriegsanstrich, matt

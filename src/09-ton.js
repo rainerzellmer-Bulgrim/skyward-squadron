@@ -21,7 +21,7 @@ function tonState(a, b) {
 function tonFrame(dt) {
   if (!ac || !AB) return; const T = ac.currentTime;
   if (st !== TR.st) { tonState(TR.st, st); TR.st = st; }
-  AB.muf.frequency.setTargetAtTime(st === 'pause' ? 520 : st === 'play' && stumm() ? (ZG && ZG.ph > 1 || LZ && LZ.ph > 2 ? 260 : 900) : 20000, T, .08); // Pause: alles klingt wie durch die Haube
+  AB.muf.frequency.setTargetAtTime(st === 'pause' ? 520 : st === 'play' && stumm() && !(KE && KE.ph === 2) ? (ZG && ZG.ph > 1 || LZ && LZ.ph > 2 ? 260 : 900) : 20000, T, .08); // Pause: alles klingt wie durch die Haube
   if (P && (st === 'play' || st === 'debrief' || st === 'over')) tonFlug(dt);
   muFrame(dt);
 }
@@ -63,6 +63,7 @@ function tonFlug(dt) {
   if (P.dead <= 0) for (const b of eb) { if (b.fz != null || b.wz || b.fm) continue; const dx = b.x - P.x, dy = b.y - P.y; if (dx * dx + dy * dy < 1300) { b.wz = 1; snd('whiz', { x: b.x, rj: .15 }); } }
   /* Funk: Rauschsperre an, Rauschen darunter, Musik und Effekte treten etwas zurück */
   if (RAD !== TR.rad) { if (RAD) snd('rOn', { v: TR.rad ? .6 : 1 }); else snd('rOff'); TR.rad = RAD; }
+  if (KE && P.dead <= 0 && (KE.ph === 2 || KE.ph < 2 && KE.rede)) lp('f:ferne', 'rBed', { v: KE.ph === 2 ? 2.4 : .5 + 2.6 * (1 - KE.q), r: KE.ph === 2 ? .92 : 1.04, tc: .15 }); else lpOff('f:ferne', KE && KE.ph > 2 ? 2 : .3); // Kentas Sender: je weiter weg, desto mehr Rauschen
   if (RAD) lp('f:rad', 'rBed', { v: 1 }); else lpOff('f:rad', .2);
   AB.duck.gain.setTargetAtTime(RAD ? .8 : 1, T, .15); AB.duckM.gain.setTargetAtTime(RAD ? .55 : 1, T, .3);
   if (warn > TR.warn + .5) muStinger('hinterhalt'); TR.warn = warn;
@@ -86,6 +87,7 @@ const AMB = { meer: ['wellen'], strand: ['wellen', 'dschungel'], torpedo: ['well
   bahnhof: ['lok'], kinderzug: ['lok', 'wind'], graben: ['wind'], theater: ['raum'], haende: ['raum'], ballone: ['wind', 'wellen'], pflaume: ['wellen'], brandnacht: ['sturm'], lkw: ['wind'], asche: ['wind'], ascheboden: ['wind'], kanal: ['wind'], helling: ['wind'], pflaumeasche: ['wind'], schulruine: ['wind'], tuecher: ['wind'], kototoi: ['wind'], amulettasche: ['wind'], kalender: ['raum', 'uhr'],
   matsuyama: ['flugfeld', 'wind'], kure: ['wellen', 'feuer'], schwarmtafel: ['raum'], vierstuhl: ['raum', 'uhr'], leererbrief: ['raum', 'uhr'], leeretasche: ['nacht'], umschlag: ['raum'],
   kanoya: ['flugfeld', 'wind'], yamatosee: ['wellen', 'wind'], huelse: ['raum'], saeule: ['wellen', 'wind'], oelmeer: ['wellen'],
+  weissblume: ['nacht'], postkarte: ['nacht'], blatt: ['raum', 'uhr'],
   zweige: ['flugfeld', 'wind'], dose: ['raum'], kikaifeld: ['wellen', 'wind'] };
 function tonAmb(list) { for (const id in LP) if (id.startsWith('m:') && !list.includes(id.slice(2))) lpOff(id, 1.5); for (const k of list) lp('m:' + k, k, { v: k === 'grollen' ? .5 : k === 'feuer' && list.length > 1 ? .6 : 1, fade: 1.2 }); TR.amb = list; }
 function tonPanel(toks) {

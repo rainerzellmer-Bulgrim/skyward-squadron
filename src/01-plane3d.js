@@ -683,6 +683,16 @@ SPECS.f6f17 = { ...SPECS['f6f@2'], paint: { ...SPECS['f6f@2'].paint, num: 1 } };
 /* Mission 8 (Oktober 1944): Zero mit 250-kg-Bombe am Rumpf statt des Zusatztanks; Arais Maschine trägt weiter das weiße Band. FM-2: höheres Seitenleitwerk, vier statt sechs MG, dunkelblauer Anstrich */
 const BOMBE250 = { x: 0.01, y: 0.35, z: -0.92, r: [0.19, 0.85, 0.19] };
 SPECS.a6m5t = { ...SPECS.a6m5w, strake: BOMBE250 };
+SPECS.k11w = { fit: 1, // Kyūshū K11W1 Shiragiku („weiße Chrysantheme“): Schulflugzeug für Funker und Bombenschützen, Spannweite 14,98 m, Länge 10,24 m, Neunzylinder Amakaze mit 515 PS, festes Fahrwerk, bauchiger Rumpf, langes Glasdach; hier mit zwei 250-kg-Bomben
+  fuse: { y0: -5.75, y1: 3.75, n: 2.7, W: [[0, .07], [.1, .17], [.3, .36], [.5, .56], [.65, .64], [.8, .62], [.88, .58], [.91, .66], [.98, .66], [1, .56]], H: [[0, .12], [.1, .24], [.3, .5], [.5, .78], [.65, .86], [.8, .76], [.88, .6], [.91, .66], [.98, .66], [1, .56]], Z: [[0, .32], [.3, .1], [.55, -.12], [.8, -.06], [1, 0]] },
+  wing: { span: 7.49, cr: 2.55, ct: 1.35, le0: 1.5, le1: 0.75, u0: 0.82, t0: 0.15, t1: 0.1, z0: -0.1, dih: 3.5, camber: 0.025 },
+  stab: { span: 2.55, cr: 1.4, ct: 0.85, le0: -4.2, le1: -4.6, u0: 0.65, t0: 0.09, z0: 0.2 },
+  fin: { cr: 1.75, ct: 0.95, le0: -4.0, le1: -4.7, u0: 0.55, t0: 0.09, z0: 0.2, z1: 1.75 },
+  canopy: CAN([[0, .34], [.06, .46], [.2, .5], [.5, .52], [.8, .46], [.93, .34], [1, .08]], [[0, .05], [.08, .34], [.22, .46], [.5, .46], [.8, .4], [.93, .24], [1, .04]], 2.0, -1.7),
+  spinner: { y0: 3.7, y1: 4.1, r: 0.2 }, prop: { R: 1.35, n: 2 }, exh: { y0: 2.7, dy: 0.18, n: 2, z: -0.2 },
+  pilot: { y: 1.1 }, spats: { x: 1.5, y: 1.35, z: -1.35, r: [0.13, 0.4, 0.4] }, strake: { x: 1.02, y: 0.55, z: -0.78, r: [0.19, 0.85, 0.19] }, tail: [0, -5.6, 1.65],
+  paint: { fs: [-4.6, -3.4, -2.2, 1.8, 2.7], body: { c: '#30382a', gloss: 16, spec: 0.08 }, nose: { y: 2.95, c: '#1a1a18' }, spin: { c: '#5a3a22' },
+    wing: { gl: 16, sp: 0.06, c: '#30382a', under: ORANGE, emblem: { ...HINO44, u: 0.68, r: 0.74 }, idLE: IJN_LE } } };
 SPECS.a6m5tb = { ...SPECS.a6m5, strake: BOMBE250 };
 SPECS.fm2 = { ...SPECS['f4f@2'], fin: { ...SPECS.f4f.fin, cr: 1.6, z1: 1.9 }, guns: { u: [0.5, 0.58], len: 0.3 }, paint: { ...SPECS['f4f@2'].paint, body: { c: '#1f2a3a', gloss: 36, spec: 0.18 }, wing: { ...SPECS['f4f@2'].paint.wing, c: '#1f2a3a', under: '#1f2a3a', gl: 36 } } };
 /* Mission 10 (Dezember 1944) */
@@ -1179,6 +1189,8 @@ const TPAL = {
   seto: { sh: [66, 100, 100], sh2: [30, 62, 72], lag: [84, 112, 106], coral: [84, 88, 76], sand: [150, 138, 114], wet: [116, 106, 86], veg: [92, 92, 62], veg2: [58, 70, 46], rock: [118, 110, 98], tree: [34, 54, 38], tree2: [54, 70, 42], surf: [176, 182, 178], stufe: 13 },
   // Süd-Kyūshū im April: helle Schirasu-Asche unter dünnem Gras, frisches Grün, Kiefern; laub = Kirschbäume nach der Blüte
   kyushu: { sh: [58, 108, 112], sh2: [24, 66, 82], lag: [92, 134, 126], coral: [94, 98, 80], sand: [156, 146, 122], wet: [122, 112, 92], veg: [96, 104, 66], veg2: [66, 82, 50], rock: [122, 114, 100], tree: [38, 60, 38], tree2: [58, 78, 44], bl: [186, 154, 156], bl2: [206, 186, 182], laub: [92, 106, 54], laub2: [76, 94, 48], surf: [186, 192, 188] },
+  // dasselbe Kyūshū in einer Mondnacht im Mai: alles blaugrau, der Sand am hellsten
+  mond: { sh: [34, 58, 76], sh2: [16, 36, 54], lag: [50, 74, 88], coral: [44, 56, 60], sand: [98, 104, 106], wet: [66, 74, 80], veg: [42, 54, 50], veg2: [28, 40, 42], rock: [62, 68, 74], tree: [17, 29, 31], tree2: [25, 38, 37], bl: [70, 74, 82], bl2: [80, 84, 92], laub: [29, 43, 37], laub2: [23, 35, 33], surf: [122, 140, 154] },
   // Rabaul: Caldera mit Simpson-Hafen, Aschehänge der Vulkane, Plantagen und Stadt
   rabaul: { sh: [56, 112, 112], sh2: [24, 70, 84], lag: [88, 132, 124], coral: [90, 92, 76], sand: [120, 112, 96], wet: [92, 86, 74], veg: [86, 100, 60], veg2: [50, 72, 44], rock: [96, 92, 86], tree: [36, 62, 36], tree2: [58, 76, 42], palm: 1, surf: [190, 194, 190], ash: [92, 88, 82], ash2: [54, 51, 48] },
   // Kantō-Ebene im April: Winterweizen und Gerste, umgebrochene Reisfelder, geflutete Saatbeete, etwas Raps, Zedernwäldchen, Kirschbäume am Ufer

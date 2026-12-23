@@ -18,13 +18,13 @@ const MX = {
   puff: { b: 'eng', g: .5, n: 2, gap: .08 }, fall: { b: 'sfx', g: .55, n: 1, rv: .3 },
   wellen: { b: 'amb', g: .5 }, nacht: { b: 'amb', g: .5 }, grille: { b: 'amb', g: .5 }, dschungel: { b: 'amb', g: .5 }, flugfeld: { b: 'amb', g: .45 }, raum: { b: 'amb', g: .6 },
   uhr: { b: 'amb', g: .35 }, regen: { b: 'amb', g: .5 }, feuer: { b: 'amb', g: .5 }, sturm: { b: 'amb', g: .75 }, peng: { b: 'sfx', g: .7, n: 1, rv: .8, p: 4 }, bombreg: { b: 'sfx', g: .5, n: 2, gap: .3, rv: .4, p: 3 }, grollen: { b: 'amb', g: .6 },
-  lok: { b: 'amb', g: .5 }, pfiff: { b: 'sfx', g: .55, n: 2, gap: .2, rv: .5, p: 3 }, pfiffl: { b: 'sfx', g: .6, n: 1, rv: .6, p: 4 }, dampf: { b: 'sfx', g: .5, n: 1, gap: 1, rv: .3, p: 2 },
+  lok: { b: 'amb', g: .5 }, pfiff: { b: 'sfx', g: .55, n: 2, gap: .2, rv: .5, p: 3 }, pfiffl: { b: 'sfx', g: .6, n: 1, rv: .6, p: 4 }, dampf: { b: 'sfx', g: .5, n: 1, gap: 1, rv: .3, p: 2 }, fingerpfiff: { b: 'sfx', g: .34, n: 1, rv: .25, p: 3 },
   taiko: { b: 'mus', g: .8, n: 4, rv: .45 }, shime: { b: 'mus', g: .45, n: 4, rv: .3 }, koto: { b: 'mus', g: .55, n: 10, rv: .5 }, shaku: { b: 'mus', g: .42, n: 2, rv: .6 },
   pad: { b: 'mus', g: .4 }, padT: { b: 'mus', g: .4 },
 };
 /* Was zuerst gerendert wird: Bedienung und Flug, dann Kampf, Musik, Umgebung */
 const KPRIO = ['klack', 'tok', 'blatt', 'hall', 'eng', 'wind', 'mg77', 'can20', 'hitP', 'hitE', 'boomS', 'en50', 'whiz', 'flak', 'splash', 'pad', 'taiko', 'rOn', 'rOff', 'rBed', 'rin', 'moku', 'shime', 'koto', 'shaku', 'padT',
-  'boomM', 'passR', 'passI', 'crunch', 'aa25', 'aa5', 'puff', 'fall', 'wisch', 'kamera', 'hitShip', 'boomL', 'geysir', 'drone', 'passB', 'grille', 'wellen', 'nacht', 'flugfeld', 'raum', 'bonsho', 'dschungel', 'feuer', 'uhr', 'regen', 'roll', 'grollen', 'siren', 'blast', 'sturm', 'bombreg', 'peng', 'wander', 'lok', 'pfiff', 'pfiffl', 'dampf'];
+  'boomM', 'passR', 'passI', 'crunch', 'aa25', 'aa5', 'puff', 'fall', 'wisch', 'kamera', 'hitShip', 'boomL', 'geysir', 'drone', 'passB', 'grille', 'wellen', 'nacht', 'flugfeld', 'raum', 'bonsho', 'dschungel', 'feuer', 'uhr', 'regen', 'roll', 'grollen', 'siren', 'blast', 'sturm', 'bombreg', 'peng', 'wander', 'lok', 'pfiff', 'pfiffl', 'dampf', 'fingerpfiff'];
 let ac = null, AB = null, KW = null; const KB = {}, KQ = [], KP = new Set(), VO = [], LP = {}, KT = {};
 const canSnd = typeof window !== 'undefined' && !!(window.AudioContext || window.webkitAudioContext);
 if (!SAVE.snd) SAVE.snd = { g: .8, s: 1, m: .7, a: .8 };
