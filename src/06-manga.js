@@ -19,6 +19,7 @@ const CH={
  ren:{n:'Ren',hair:'ren',wear:'pilot',side:-1},
  koji:{n:'Kōji',hair:'koji',wear:'pilot',side:1},
  otaka:{n:'Ōtaka',hair:'cap',wear:'offz',age:2,mus:1,scar:1,side:1},
+ mori:{n:'Mori',hair:'glatt',wear:'pilot',age:1,stub:1,side:1}, // Bomberpilot aus Mission 1
  hirano:{n:'Hirano',hair:'tuch',wear:'arbeit',age:2,stub:1,side:1},
  akane:{n:'Akane',hair:'akane',wear:'bluse',f:1,side:1},
  shimura:{n:'Shimura',hair:'glatt',wear:'stab',glas:1,side:1},

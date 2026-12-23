@@ -1020,6 +1020,7 @@ const MODELS = {
     shipKit(m, { masts: [[2.1, 4.0, 3.1, 1.6, 1.1]], rafts: [[2.2, 1.7, 1.5], [-2.2, 2.2, 1.5], [-2.2, 4.6, 1.5]] });
     return finishModel(m, { hullW: hw, deckW: y => FD.W(clamp((y + 10.7) / 20.9, 0, 1)), funTop: 2.2, mats: USN44 });
   } },
+  uso: { build: () => { const r = MODELS.tanker.build(); return { ...r, mats: USN44 }; } }, // Tanker der US-Marine (Mission 1)
   usdd: { build: () => { const r = MODELS.cruiser.build(); return { ...r, mats: USN44 }; } }, // Zerstörer der US-Marine 1944
   usde: { build: () => {
     const m = new Mesh(), hw = hull(m, -5.6, 5.6, [[0, .75], [.08, .95], [.5, 1.02], [.8, .8], [.93, .42], [1, .06]], 0.42);

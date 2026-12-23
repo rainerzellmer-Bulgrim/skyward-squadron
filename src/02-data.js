@@ -82,6 +82,8 @@ const EN={
   tac:'weave',rotte:2,app:['high','side','front'],ret:1,acc:.6,nerve:1,ev:['roll','break','dive']}, // leichter und stärker als die F4F-4, vier MG: der Jäger der kleinen Träger (Mission 8)
  f4f:{n:'F4F-4 Wildcat',s:'f4f',r:24,hp:22,sc:1,ai:'ftr',rot:0,vy:200,tr:1.25,bd:8,ram:10,rate:1.5,burst:{n:3,v:290},rng:340,tgt:.4,
   tac:'weave',rotte:2,app:['front','side','rear'],ret:1,acc:.6,nerve:.8,ev:['break','roll','dive']},  // sechs 12,7 mm, wendig, aber langsamer als die Zero im Steigen
+ f4fk:{n:'F4F-4 Wildcat',s:'f4f',r:24,hp:20,sc:1,ai:'folger',rot:0,vy:200,bd:8,ram:0}, // Mission 1: hängt sich an einen stürzenden Bomber (08-oel.js)
+ uso:{n:'Tanker',s:'uso',r:40,hp:999,sc:1,ai:'ground',g:1,ship:1,wr:18,wl:98,rot:0,tu:[],rate:2.4,fire:{n:1,sp:0,v:240,at:'ta',k:1,fz:{r:24,sc:50}},acc:.35,bd:7},
  f4u:{n:'F4U-1 Corsair',s:'f4u',r:25,hp:26,sc:1,ai:'ftr',rot:0,vy:265,tr:.85,bd:8,ram:10,rate:1.3,burst:{n:3,v:310},rng:400,tgt:.4,
   tac:'bz',rotte:2,app:['high','side','rear','high'],ret:1,acc:.65,nerve:1.1,ev:['dive','dive','roll']}, // schnell im Sturz, taucht vor der Zero ab
  p38:{n:'P-38G Lightning',s:'p38',r:32,hp:30,sc:1,ai:'ftr',rot:0,vy:300,tr:.55,bd:9,ram:12,rate:1.1,burst:{n:3,v:320},rng:420,tgt:.45,
@@ -165,12 +167,17 @@ function expand(L){return(L.script||[]).filter(s=>(s.dmin||0)<=dif).slice().sort
 
 /* Gelände. Kartenweg d in Pixeln (70 px je Sekunde); x 0..480. coast: Küste links als [d, x]; defs: Stellungen an Land [Gegner, x, d] */
 const hz=(x,d,w,h,c,a)=>({t:'house',x,d,w,h,c,a}),WALL=[214,206,186],RED=[181,85,58];
+const ROOF=[118,118,112],RUST=[112,76,56],hsh=(i,k,sd)=>{const v=Math.sin((i+1)*12.9898+k*78.233+sd*37.719)*43758.5453;return v-Math.floor(v)},
+ hroof=r=>r<.5?ROOF:r<.8?RUST:[164,156,140],
+ town=(x0,x1,d0,d1,n,sd)=>Array.from({length:n},(_,i)=>{const r=k=>hsh(i,k,sd);return hz(Math.round(x0+r(1)*(x1-x0)),Math.round(d0+r(2)*(d1-d0)),Math.round(10+r(3)*12),Math.round(8+r(4)*8),hroof(r(5)),r(6)<.5?0:Math.PI/2)}), // Häuser mit Wellblechdächern
+ street=(x1,d1,x2,d2,gap,sd)=>{const L=Math.hypot(x2-x1,d2-d1),n=Math.floor(L/gap),a=Math.atan2(x2-x1,d2-d1),o=[];for(let i=0;i<n;i++)for(const s of[-1,1]){const r=k=>hsh(i*2+(s>0),k,sd);if(r(7)<.18)continue;
+  const t=(i+.5)/n,w=Math.round(12+r(3)*10),h=Math.round(9+r(4)*6),off=s*(10+h/2+r(5)*4);o.push(hz(Math.round(x1+(x2-x1)*t+Math.cos(a)*off),Math.round(d1+(d2-d1)*t-Math.sin(a)*off),w,h,hroof(r(6)),-a))}return o}; // Häuser zu beiden Seiten einer Straße
 // Mission 1: Eisengrundsund. Erst offenes Meer, dann Savo, am Ende die Nordküste Guadalcanals bei Lunga Point und Florida Island rechts
-const TER_M1={type:'coast',pal:'reef',seed:13,open:1300,
- coast:[[0,-240],[6900,-240],[7400,40],[7900,96],[8500,122],[9100,112],[9700,136],[10400,118],[12500,110]],
- islands:[{x:70,d:2300,r:26,s:2},{x:380,d:4500,r:70,ry:78,s:3,h:1.5},{x:470,d:6200,r:34,s:6},{x:500,d:8900,r:96,ry:120,s:4,h:1.2},{x:430,d:9800,r:30,s:8}],
- structs:[{t:'road',x1:-14,d1:7500,x2:60,d2:8300,w:7},{t:'road',x1:60,d1:8300,x2:55,d2:10200,w:7},{t:'pier',x:120,d:8650,w:46,h:7,a:0},hz(30,8600,14,9,WALL),hz(52,8640,11,8,RED),hz(26,8700,12,10,WALL)],
- defs:[['aa',70,8000],['aa',40,8420],['aa',90,8900],['aa',60,9400],['aa',455,8960]]};
+const TER_M1={type:'coast',pal:'reef',seed:13,open:0,ch:1,
+ coast:[[0,-240],[8300,-240],[8900,20],[9500,70],[10300,96],[11300,60],[12000,-40],[12500,-240],[20000,-240]],
+ islands:[{x:240,d:330,rx:236,ry:900,s:2,h:.36,clear:1},{x:470,d:2500,r:44,ry:80,s:2},{x:30,d:3500,r:26,s:12},{x:380,d:5000,r:70,ry:78,s:3,h:1.5},{x:470,d:6900,r:34,s:6},{x:560,d:9700,r:110,ry:300,s:4,h:1.2},{x:20,d:13900,r:80,ry:90,s:3,h:1.5}],
+ structs:[{t:'strip',x:240,d:420,w:74,h:1060,a:0},{t:'road',x1:392,d1:40,x2:400,d2:1000,w:6},...town(392,440,300,760,9,17),...town(40,96,420,900,7,23),{t:'road',x1:-14,d1:8950,x2:50,d2:9500,w:7},{t:'road',x1:50,d1:9500,x2:40,d2:10700,w:7},{t:'pier',x:92,d:10250,w:46,h:7,a:0},hz(24,10200,14,9,WALL),hz(44,10240,11,8,RED),hz(20,10300,12,10,WALL)],
+ defs:[['aa',50,9600],['aa',34,10050],['aa',60,10500]]};
 // Mission 2: Dschungel im Süden Bougainvilles, braune Flüsse, kein Meer
 const TER_M2={type:'land',pal:'jungle',seed:17,forest:.55,base:'rgb(30,48,26)',
  rivers:[{pts:[[-20,900],[120,1150],[200,1500],[330,1800],[520,2050]],w:30},{pts:[[520,4300],[380,4600],[300,5000],[150,5300],[-20,5600]],w:36},{pts:[[-20,7200],[160,7500],[250,7900],[420,8200],[520,8350]],w:28}],
@@ -182,11 +189,6 @@ const TER_M3={type:'reef',seed:21,open:1100,
  structs:[],defs:[['aa',120,4700],['aa',100,4640],['aa',440,5600],['aa',455,7600]]};
 // Mission 4: Rabaul, 2. November 1943. Von Süden über die Blanche-Bucht in den Simpson-Hafen; links der Vulcan, rechts der rauchende Tavurvur und das Flugfeld Lakunai,
 // am Ende die Stadt. own = eigene Schiffe und Flakstellungen [Verbündeter, x, d, Zusatz], plume = Rauchsäule eines Vulkans [x, d, Stärke]
-const ROOF=[118,118,112],RUST=[112,76,56],hsh=(i,k,sd)=>{const v=Math.sin((i+1)*12.9898+k*78.233+sd*37.719)*43758.5453;return v-Math.floor(v)},
- hroof=r=>r<.5?ROOF:r<.8?RUST:[164,156,140],
- town=(x0,x1,d0,d1,n,sd)=>Array.from({length:n},(_,i)=>{const r=k=>hsh(i,k,sd);return hz(Math.round(x0+r(1)*(x1-x0)),Math.round(d0+r(2)*(d1-d0)),Math.round(10+r(3)*12),Math.round(8+r(4)*8),hroof(r(5)),r(6)<.5?0:Math.PI/2)}), // Häuser mit Wellblechdächern
- street=(x1,d1,x2,d2,gap,sd)=>{const L=Math.hypot(x2-x1,d2-d1),n=Math.floor(L/gap),a=Math.atan2(x2-x1,d2-d1),o=[];for(let i=0;i<n;i++)for(const s of[-1,1]){const r=k=>hsh(i*2+(s>0),k,sd);if(r(7)<.18)continue;
-  const t=(i+.5)/n,w=Math.round(12+r(3)*10),h=Math.round(9+r(4)*6),off=s*(10+h/2+r(5)*4);o.push(hz(Math.round(x1+(x2-x1)*t+Math.cos(a)*off),Math.round(d1+(d2-d1)*t-Math.sin(a)*off),w,h,hroof(r(6)),-a))}return o}; // Häuser zu beiden Seiten einer Straße
 const TER_M4={type:'coast',pal:'rabaul',seed:31,open:500,volc:1,dirt:1,
  coast:[[0,-240],[500,-240],[900,70],[1500,120],[2400,90],[3200,105],[4200,115],[4900,150],[5300,520],[9000,520]],
  islands:[{x:20,d:1500,r:110,ry:125,s:4,h:3,volc:{cr:.3,ash:.9}},{x:470,d:1250,r:100,ry:110,s:6,h:3.4,volc:{cr:.28}},{x:392,d:2000,r:30,s:9,h:.7},{x:575,d:3600,rx:175,ry:1750,s:12,h:1.1}],
@@ -709,7 +711,7 @@ const NM=(n,wenn)=>({n,wenn}),
  letzt:{wil:[52,66,76],jwil:[13,18,22],fl:[190,235,270],ka:[155,120,98],zeit:84,neben:13,
   leute:[{n:'Kase',dx:-84,dy:44,h:'Fläche getroffen. Bomben sind weg. … Ich glaube, ich bin froh.'},{n:'Hori',dx:84,dy:44,h:'Sakaki, ich drehe um. Es tut mir leid. Nein. Es tut mir nicht leid.'},{n:'Nagai',dx:0,dy:86,h:'Meine Frau hat gestern Bohnen gesetzt. Man setzt doch keine Bohnen, wenn alles vorbei ist.'}],
   /* Wer hier steht, hängt vom Verlauf ab: jeder Verlust der Kampagne, dazu die, die immer fallen */
-  namen:[NM('Hirano','hiranotot'),NM('Arai','m7_n1=0'),NM('Arai','m7_n1&m8_n1=0'),NM('Arai','m7_n1&m8_n1&motorschweigen'),NM('Hayase','m7_n1'),NM('Hayase','!m7_n1&m8_n1=0'),NM('Hayase','!m7_n1&m8_n1&motorschweigen'),NM('Shō'),NM('Dein Vater'),NM('Akanes Vater'),NM('Kuri','m13_kuri=0'),NM('Natsume','m13_natsume=0'),NM('Iwase','m13_iwase=0'),NM('Dreitausend auf einem Schiff'),NM('Toda'),NM('Shiina'),NM('Kenta'),NM('Zwei aus Atsugi oder mehr','m18_tot>=2'),NM('Einer aus Atsugi','m18_tot=1'),NM('Die Männer auf dem Deck, mit dem Kaffee')],
+  namen:[NM('Die nicht geantwortet haben, über Savo','m1_heim>=1&m1_heim<6'),NM('Hirano','hiranotot'),NM('Arai','m7_n1=0'),NM('Arai','m7_n1&m8_n1=0'),NM('Arai','m7_n1&m8_n1&motorschweigen'),NM('Hayase','m7_n1'),NM('Hayase','!m7_n1&m8_n1=0'),NM('Hayase','!m7_n1&m8_n1&motorschweigen'),NM('Shō'),NM('Dein Vater'),NM('Akanes Vater'),NM('Kuri','m13_kuri=0'),NM('Natsume','m13_natsume=0'),NM('Iwase','m13_iwase=0'),NM('Dreitausend auf einem Schiff'),NM('Toda'),NM('Shiina'),NM('Kenta'),NM('Zwei aus Atsugi oder mehr','m18_tot>=2'),NM('Einer aus Atsugi','m18_tot=1'),NM('Die Männer auf dem Deck, mit dem Kaffee')],
   sag:{ono:'Ono hier. Wir haben keinen Befehl, Herr Oberleutnant. Wir fliegen trotzdem mit.',asai:[{wenn:'m18_asaitot',s:'Asai wäre auch gern mitgekommen. Glaube ich.'},{s:'Asai auch. Diesmal will ich. Nur damit Sie es wissen.'}],
    koji0:[{wenn:'m18_weg=schild',s:'Ren. Natürlich. Willst du dich wieder dazwischenstellen? Diesmal ist niemand da, vor den du dich stellen kannst.'},{wenn:'m18_weg=schuss',s:'Ren. Du hast schon einmal auf mich geschossen. Es wird nicht leichter, glaub mir.'},{s:'Ren. Natürlich. Kehr um. Du hast vor drei Tagen schon genug Leute nach Hause gebracht.'}],
    jheim:'Es reicht. Wir begleiten hier nur noch Särge. Ich drehe um.',mwund:'Ich bin getroffen! Der Arm … Ich gehe zurück. Ich gehe zurück.',
@@ -724,24 +726,31 @@ const NM=(n,wenn)=>({n,wenn}),
   say(23.4,'ren','Flächen, nicht die Mitte. Wer die Bomben verliert, darf umdrehen.'),evt(29,'lsag',{w:'koji',k:'koji0'}),evt(33,'jaeger',{n:2}),evt(47,'jaeger',{n:2,von:'s'}),say(53,'ren','Enoshima. Dahinter kommt die Bucht. Noch ein paar Wolken, dann sieht man sie.'),evt(62,'jaeger',{n:1}),evt(86,'bucht')],
  objs:[{id:'n1',t:'Niemand wird verwundet',nein:'Es gab Verwundete',kind:'letzt'},{id:'n2',t:'Kōjis Begleiter drehen vor der Bucht um',nein:'Sie mussten es erst selbst sehen',kind:'letzt'}],
  note:'Am 22. August 1945 war die Sagami-Bucht leer. Die amerikanische Flotte kreuzte rund 300 Meilen weiter draußen und lief erst am 27. August ein. Am Tag davor war in Atsugi die Meuterei der Luftgruppe 302 zu Ende gegangen, die letzten Piloten waren fortgeflogen. Kōjis Angriff, der Kampf und alle Namen sind erfunden.'};
-const LEVELS=[
-{id:'m1',after:'m1_nach',before:'m1_vor',name:'Brennendes Wasser',date:'7. April 1943',place:'Guadalcanal',act:0,layer:'Meer mit Inseln',pl:'a6m2',terrain:TER_M1,
- obj:'Bring die Sturzkampfbomber zu den Schiffen vor Guadalcanal.',goal:{t:'escort',ally:'val',need:[2,3,3]},
- allies:[{k:'val',x:150,y:470},{k:'val',x:240,y:450},{k:'val',x:330,y:470},{k:'val',x:105,y:560},{k:'val',x:240,y:545},{k:'val',x:375,y:560},{k:'zero',x:50,y:400,inv:1},{k:'zero',x:430,y:400,inv:1},{k:'zero',wing:1,inv:1,who:'koji'}],
- script:[say(3,'koji','Bomber in Formation. Wir bleiben über ihnen, Ren.'),say(9,'funk','Feindjäger, elf Uhr hoch!'),
-  ...grp(11,'f4f',2,140,200,.6),...grp(19,'f4f',2,90,300,.4),say(25,'koji','Links! Sie wollen an die Bomber.'),...grp(27,'f4f',3,100,140,.5),
-  say(35,'funk','Zweimotorige von oben. Lightnings!'),...grp(37,'p38',2,120,240,.3),...grp(46,'f4f',2,80,70,.3),...grp(47.5,'f4f',2,330,70,.3),
-  ...grp(58,'p38',2,100,280,.4),...grp(60,'f4f',2,200,80,.5),...grp(63,'f4f',2,60,360,.4,{dmin:1}),
-  say(64,'koji','Savo voraus. Die Insel liegt da wie ein Hut im Wasser.'),...grp(72,'pc',2,150,180,5),
-  ...grp(80,'f4f',4,70,110,.35),...grp(92,'p38',3,90,150,.4),...grp(96,'f4u',2,130,220,.5,{dmin:2}),...grp(104,'f4f',3,100,140,.4),...grp(106,'p38',2,140,200,.3),
-  say(112,'funk','Ziel in Sicht. Schiffe vor Lunga Point.'),{t:113,ty:'dd',x:300},{t:115,ty:'dd',x:150},{t:116,ty:'pc',x:390},{t:118,ty:'pc',x:80},
-  evt(121,'dive'),say(121,'funk','Bomber stürzen. Haltet ihnen die Wildcats vom Leib!'),...grp(123,'f4f',3,120,120,.5),...grp(127,'f4f',2,70,340,.4,{dmin:1}),
-  evt(134,'home'),say(134,'koji','Bomben sind weg. Nach Hause, Ren.'),
-  evt(138,'straggler'),say(138,'funk','Mori hier, Bomber drei. Motor getroffen, ich falle zurück …'),...grp(142,'p38',2,120,240,.5,{tg:'strag'}),
-  ...grp(148,'f4f',2,90,300,.5,{tg:'strag'}),say(152,'koji','Bleib bei ihm, Ren. Ich decke von oben.'),...grp(155,'p38',2,140,200,.4,{from:'s',tg:'strag'}),...grp(160,'f4f',2,70,340,.4,{tg:'strag',dmin:1}),
-  say(166,'funk','Mori hier. Ich sehe Rabaul. Danke, Jäger.'),evt(170,'end')],
+/* Kräfteverhältnis nach der Geschichte (Wikipedia „Operation I-Go“, „USS Aaron Ward (DD-483)“, Pacific Wrecks zum 7. April 1943): 67 Sturzkampfbomber und 110 Zeros gegen 76 Jäger, meist Wildcats, dazu Corsairs, Lightnings und Airacobras.
+   Die Japaner waren also in der Überzahl, verloren aber 21 Maschinen gegen sieben. Gegen drei Uhr nachmittags fielen die Bomben: Der Zerstörer Aaron Ward sank am Abend, die neuseeländische Korvette Moa in Minuten,
+   der Tanker Kanawha brannte vor Tulagi, wurde auf Strand gesetzt und ging verloren. Sein Öl brannte auf dem Wasser.
+   Im Spiel: sechs D3A mit Namen, Ren und Kōji, zwei Ketten Zeros, die nachrücken, gegen rund fünfzig Jäger in Rotten nacheinander. Zwischenlandung in Buin (Kahili) zum Tanken ist üblich gewesen; Namen und Funksprüche sind erfunden. */
+const M1={id:'m1',after:'m1_nach',before:'m1_vor',name:'Brennendes Wasser',date:'7. April 1943',place:'Guadalcanal',act:0,layer:'Meer mit Inseln',pl:'a6m2',terrain:TER_M1,takeoff:{x:240},art:['uso','f4f','cruiser','boat'],
+ obj:'Bring die Sturzkampfbomber zu den Schiffen. Halte ihnen die Wildcats vom Leib.',goal:{t:'escort',ally:'val',need:[2,3,3]},
+ allies:[{k:'val',x:150,y:470,name:'Nishida',mann:'Oka'},{k:'val',x:240,y:450,name:'Yano',mann:'Sugi'},{k:'val',x:330,y:470,name:'Mori',mann:'Abe',inv:1},{k:'val',x:105,y:560,name:'Tani',mann:'Hoshi'},{k:'val',x:240,y:545,name:'Okada',mann:'Ueda'},{k:'val',x:375,y:560,name:'Miki',mann:'Sano'},
+  {k:'zero',x:50,y:390,jagd:1},{k:'zero',x:430,y:390,jagd:1},{k:'zero',wing:1,inv:1,who:'koji'}],
+ oel:{flotte:[['uso',318,250,'tanker'],['dd',160,185,'dd'],['pc',424,150,'pc']],reihe:['dd','tanker','pc','tanker','dd','tanker'],takt:5,jagd:[24,32,40],ab:.5,letzt:'Mori',
+  sag:{mori1:'Mori, Bomber drei. Schöner Tag, Jäger. Bleibt in der Nähe, ja?',tani:'Tani hier. Hoshi sagt, er sieht hinten nichts. Er sagt, das macht ihm Sorgen.',okada:'Okada an Jäger. Das war knapp. Danke.',
+   zahl:['Eins.','Zwei.','Drei. … Ich zähle mit.','Vier.','Fünf.','Sechs. Keiner mehr.'],antwort:['Keiner antwortet.','Einer antwortet. Einer.','Zwei. Zwei Stimmen.','Drei Stimmen. Es waren sechs.','Vier Stimmen. Zwei fehlen.','Fünf Stimmen. Eine fehlt.','Sechs Stimmen. Alle sechs. Kōji, alle sechs!'],
+   brand:'Treffer! Das ist ein Tanker, Ren! Sieh dir das an!',andere:'Die nächste Gruppe ist über dem Tanker.',wasser:'Das Wasser brennt. Ich wusste nicht, dass Wasser brennen kann.',leute:'Da unten schwimmen welche, Kōji.',weg:'… Schau nach vorn, Ren. Komm. Schau nach vorn.',
+   abe1:'Abe? … Abe, sag etwas. Hinten ist es so still.',abe2:'Abe hat die Augen auf. Er flucht. Er flucht wieder! Danke, Jäger.'}},
+ script:[say(4.6,'koji','Buin liegt hinter uns. Getankt, gezählt, gebetet. Da kommen unsere Bomber.'),evt(10,'mann',{n:'Mori',k:'mori1'}),say(15.4,'koji','Zwei Mann in jeder. Ōtaka sagt, man soll sich die Namen nicht merken.'),say(20.2,'ren','Zu spät.'),
+  say(24,'funk','Feindjäger, elf Uhr hoch!'),...grp(25,'f4f',2,140,200,.6),...grp(32,'f4f',3,90,150,.4),say(37,'koji','Links! Sie wollen an die Bomber.'),...grp(39,'f4f',3,100,140,.5),
+  say(46,'funk','Zweimotorige von oben. Lightnings!'),...grp(48,'p38',2,120,240,.3),evt(52,'mann',{n:'Tani',k:'tani'}),...grp(56,'f4f',4,70,105,.3),evt(60,'jagd',{n:2}),...grp(64,'p38',2,100,280,.4),...grp(66,'f4u',2,160,160,.5),
+  say(70,'koji','Savo voraus. Die Insel liegt da wie ein Hut im Wasser.'),...grp(77,'f4f',4,70,110,.35),...grp(84,'f4f',2,60,360,.4,{dmin:1}),evt(88,'mann',{n:'Okada',k:'okada',sonst:1}),...grp(92,'p38',3,90,150,.4),evt(95,'jagd',{n:2}),...grp(100,'f4f',3,100,140,.4),...grp(103,'f4u',2,130,220,.5,{dmin:2}),
+  say(112,'funk','Ziel in Sicht. Tanker, Zerstörer, ein Geleitboot.'),evt(112,'ziel'),say(117.4,'koji','Sie stürzen einzeln, und jedem hängt sich eine Wildcat an. Hol sie runter, bevor die Bombe fällt!'),evt(123,'kippen'),...grp(134,'f4f',2,60,360,.5,{dmin:1}),
+  evt(176,'sammeln'),say(176.2,'koji','Sammeln über Savo. Zählt durch.'),
+  evt(189,'straggler'),evt(189.2,'mann',{n:'Mori',k:'abe1',sonst:1}),...grp(193,'p38',2,120,240,.5,{tg:'strag'}),say(195.5,'koji','Mori fällt zurück. Bleib bei ihm, Ren. Ich decke von oben.'),...grp(200,'f4f',2,90,300,.5,{tg:'strag'}),...grp(206,'p38',2,140,200,.4,{from:'s',tg:'strag'}),...grp(210,'f4f',2,70,340,.4,{tg:'strag',dmin:1}),
+  evt(208,'abend'),evt(219,'mann',{n:'Mori',k:'abe2',sonst:1}),say(225,'koji','Sag mal. Welche Farbe ist das da vorn? Du musst ihr doch etwas schreiben.'),say(230.4,'ren','Rot. Und ganz unten am Rand grün. Das glaubt sie mir nie.'),say(235.8,'koji','Dann schreib, ich hätte es auch gesehen. Zwei Zeugen, Ren.'),evt(242,'end')],
  objs:[{id:'n1',t:'Bring den angeschossenen Bomber heim',kind:'protect',hidden:1}],
- note:'Am 7. April 1943 griffen 67 Sturzkampfbomber und 110 Zeros die Schiffe vor Guadalcanal und Tulagi an, 76 alliierte Jäger stiegen auf. Versenkt wurden der Zerstörer Aaron Ward, die Korvette Moa und der Tanker Kanawha. Japan verlor 21 Maschinen, die Alliierten sieben. In Tokio meldete man weit größere Erfolge.'},
+ note:'Am 7. April 1943 griffen 67 Sturzkampfbomber und 110 Zeros die Schiffe vor Guadalcanal und Tulagi an, 76 alliierte Jäger stiegen auf. Verloren gingen der Zerstörer Aaron Ward, die Korvette Moa und der brennende Tanker Kanawha. Japan verlor 21 Maschinen, die Alliierten sieben. Tokio meldete weit größere Erfolge. Die sechs Besatzungen sind erfunden.'};
+const LEVELS=[
+M1,
 {id:'m2',after:'m2_nach',before:'m2_vor',name:'Der Admiral',date:'18. April 1943',place:'Bougainville',act:0,layer:'Land: Dschungel',pl:'a6m2',terrain:TER_M2,noSea:1,
  obj:'Hohe Deckung für die Maschinen des Oberbefehlshabers. Komm zurück.',goal:{t:'survive'},
  allies:[{k:'betty',x:200,y:500,inv:1},{k:'betty',x:310,y:575,inv:1},{k:'zero',x:120,y:400,inv:1},{k:'zero',x:165,y:430,inv:1},{k:'zero',x:75,y:430,inv:1},

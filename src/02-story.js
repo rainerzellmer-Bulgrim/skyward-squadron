@@ -138,23 +138,33 @@ koji: Er hat recht, Herr Kapitän. Wir hätten doppelt so viele sein müssen.
 :sieg
 = 3
 [flugfeld dämmerung]
-> Rabaul, am Abend. Die Bomber sind über dem Ziel gewesen.
+{if m1_heim=6} > Rabaul, am Abend. Sechs Bomber sind hinausgeflogen, sechs stehen am Rand der Bahn. Die Mechaniker gehen von einem zum anderen und fassen sie an.
+{if m1_heim!=6} > Rabaul, am Abend. Sechs Bomber sind hinausgeflogen. Am Rand der Bahn stehen Mechaniker und schauen nach Süden, auch als längst keiner mehr kommt.
 [otaka nah ruhig]
-otaka: Gut geflogen, Takigawa. Sakaki.
+otaka: Der Tanker ist verloren, sagt die Aufklärung. Gut geflogen, Takigawa. Sakaki.
 {otaka+1}
-[koji nah lacht]
-koji: Hast du den Zerstörer brennen sehen? Wie eine Fackel!
+[ren nah ernst schatten]
+ren (denkt): Er sagt Tanker. Er sagt nicht, wer drin war.
+= 2
+[koji halb lacht flugfeld]
+koji: Wie eine Fackel, Ren! Die ganze Bucht!
+[ren halb ernst]
+ren: Da schwammen welche, Kōji. Mitten darin.
+= 1
+[koji nah müde]
+koji: Ich weiß. Ich habe es auch gesehen. Was glaubst du, warum ich so laut rede?
 :abend
 {if m1_n1} = 2
 {if m1_n1} [flugfeld dämmerung]
 {if m1_n1} > Spät am Abend steht ein Bomberpilot vor der Baracke, den Arm in einer Schlinge. Leutnant Mori, Bomber drei.
-{if m1_n1} [ren nah ruhig]
-{if m1_n1} > Er sagt nichts. Er verbeugt sich, stellt eine Flasche Sake auf die Stufe und geht.
+{if m1_n1} [mori halb müde]
+{if m1_n1} mori: Abe lebt. Er flucht schon wieder mit den Sanitätern.
+{if m1_n1} > Er verbeugt sich, stellt eine Flasche Sake auf die Stufe und geht.
 = 2-1
 [baracke]
 > Im Radio meldet Tokio zwölf versenkte Schiffe.
 [ren nah müde]
-ren (denkt): Im Radio gewinnen wir jeden Tag. Am Himmel zähle ich die Lücken in unserer Formation.
+ren (denkt): Im Radio gewinnen wir jeden Tag. Ich zähle die Stimmen.
 [ren rücken baracke]
 > Ren schreibt an Akane. Die Zensur liest mit.
 ? Schreib ihr die Wahrheit. -> wahr {akane+1, herz+1, set briefwahr}
