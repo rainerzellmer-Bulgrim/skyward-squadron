@@ -607,8 +607,8 @@ function mgKey(t,p){const k='mg_'+t+'_'+p;if(typeof ARTS!=='undefined'&&!ARTS[k]
 function planeShot(c,w,h,r,t,o,pn){const pose=o.toks.find(x=>MPOSE[x])||'steigt',k=mgKey(t,pose),img=S[k];
  if(o.toks.includes('abend'))BG.abend(c,w,h,r);else if(o.toks.includes('nacht'))BG.nacht(c,w,h,r);else BG.himmel(c,w,h,r);
  if(!o.toks.includes('ruhig'))linien(c,w,h,r,pose==='steigt'?-.5:pose==='kurve'?.4:-.2);
- const n=o.toks.includes('formation')?3:1;
- for(let i=0;i<n;i++){const q=n>1?[[.5,.42,1],[.24,.68,.62],[.8,.7,.55]][i]:[.5,.5,1];
+ const pa=o.toks.includes('paar'),n=pa?2:o.toks.includes('formation')?3:1;
+ for(let i=0;i<n;i++){const q=pa?[[.64,.38,.72],[.36,.62,.72]][i]:n>1?[[.5,.42,1],[.24,.68,.62],[.8,.7,.55]][i]:[.5,.5,1];
   if(img&&img.ink){const sc=Math.min(w*.86/(img.width/img.k),h*.86/(img.height/img.k))*q[2],iw=img.width/img.k*sc,ih=img.height/img.k*sc;c.drawImage(img,w*q[0]-iw/2,h*q[1]-ih/2,iw,ih)}
   else{pn.need=k;zeroSil(c,w*q[0],h*q[1],w*.3*q[2])}}
  if(o.toks.includes('brennt')){for(let i=0;i<16;i++){c.beginPath();c.arc(w*.5-i*w*.04,h*.55+i*h*.03,8+i*2.5,0,TAU);fl(c,PAPER);ft(c,.5);sk(c,1)}c.beginPath();c.ellipse(w*.52,h*.52,18,10,.4,0,TAU);fl(c,AKA)}}

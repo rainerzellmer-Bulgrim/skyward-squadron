@@ -29,7 +29,7 @@ function boot(save, ih = 800) {
     get st(){return st}, get P(){return P}, get en(){return en}, get pb(){return pb}, get eb(){return eb}, get al(){return al}, get SAVE(){return SAVE}, get RES(){return RES},
     get lvl(){return lvl}, get TER(){return TER}, get V(){return V}, get lt(){return lt}, get cy(){return cy}, set dif(v){dif=v}, get dif(){return dif}, get MG(){return MG}, get fx(){return fx}, DIF, GRPS, eraOf, datum, get ERA(){return ERA},
     PL, EN, AL, GUNS, LEVELS, SCENES, CH, BG, MPL, MPOSE, EXB, LAY, mComp, story, mTap, newCampaign, resume, startMissionId, afterMission, startLevel, action,
-    openLog, campTap, campDown, campMove, campUp, titleTap, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3, MX, ownShips, shipHit, signal, sigOpen, sigTS, KPRIO, TONP, tonFrame, tonBtn, get Klang(){return Klang}, mCond, mEff, replayM, pauseTap, get XT(){return XT}, get XB(){return XB}, get RPL(){return RPL}, appBack, appPause, appResume, get FN(){return FN}, get S(){return S}, feZiel, riOrt, RMOT, feGlut, get SIGO(){return SIGO}, ENDEN, film, get UEB(){return UEB}, get ZW(){return ZW}, get ZG(){return ZG}, get LZ(){return LZ}, get RI(){return RI}, get BZ(){return BZ}, zugHit, brueckeHit, zugHalt, bzWagen, get OBS(){return OBS}, riTrifft, windO, dunkel, MEV, objSet, get SW(){return SW}, swM, swWeg, klappen, get SI(){return SI}, get KO(){return KO}, koDa, koLeute, get KE(){return KE}, keK, keZahl, keTafel, keEmpf, keSprich, get GB(){return GB}, blitzNeu, gbTeil, gbDurch, gbTreffer, get GK(){return GK}, get LF(){return LF}, get OE() { return OE }, get RAD(){return RAD}, lfAus, lfPlatz, gkUm, gkWeg, gkNeu, gkTot, siHeim, siTank, siUhr, siHit, siY, get JST(){return JST}, lastAll, zgText, set st(v){st=v},
+    openLog, campTap, campDown, campMove, campUp, titleTap, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3, MX, ownShips, shipHit, adZeit, akPlatz, signal, sigOpen, sigTS, KPRIO, TONP, tonFrame, tonBtn, get Klang(){return Klang}, mCond, mEff, replayM, pauseTap, get XT(){return XT}, get XB(){return XB}, get RPL(){return RPL}, appBack, appPause, appResume, get FN(){return FN}, get S(){return S}, feZiel, riOrt, RMOT, feGlut, get SIGO(){return SIGO}, ENDEN, film, get UEB(){return UEB}, get ZW(){return ZW}, get ZG(){return ZG}, get LZ(){return LZ}, get RI(){return RI}, get BZ(){return BZ}, zugHit, brueckeHit, zugHalt, bzWagen, get OBS(){return OBS}, riTrifft, windO, dunkel, MEV, objSet, get SW(){return SW}, swM, swWeg, klappen, get SI(){return SI}, get KO(){return KO}, koDa, koLeute, get KE(){return KE}, keK, keZahl, keTafel, keEmpf, keSprich, get GB(){return GB}, blitzNeu, gbTeil, gbDurch, gbTreffer, get GK(){return GK}, get LF(){return LF}, get OE() { return OE }, get AD() { return AD }, get KF() { return KF }, get RAD(){return RAD}, lfAus, lfPlatz, gkUm, gkWeg, gkNeu, gkTot, siHeim, siTank, siUhr, siHit, siY, get JST(){return JST}, lastAll, zgText, set st(v){st=v},
   };`;
   const fn = new Function(...Object.keys(env), bundleJs() + '\n' + api);
   return fn(...Object.values(env));
@@ -41,7 +41,7 @@ function fly(g, seconds, { inv = true, aim = true } = {}) {
     g.bg(1 / 60);
     if (inv) g.P.inv = 9;
     const t = aim && g.en.filter(e => !e.d.g && e.y > 0 && e.y < 560).sort((a, b) => b.y - a.y)[0];
-    g.P.tx = t ? t.x : 240; g.P.ty = 640; g.P.cf = t && Math.abs(t.x - g.P.x) < 20 && g.P.y - t.y < 300 ? 1 : 0;
+    g.P.tx = t ? t.x : 240; g.P.ty = 640; g.P.cf = t && Math.abs(t.x - g.P.x) < 20 && g.P.y - t.y < 300 ? 1 : 0; const pl = aim && g.akPlatz(); if (pl) [g.P.tx, g.P.ty] = pl; // Mission 3: an Kōjis Fläche bleiben
     g.sim(1 / 60); g.render();
   }
   return g.st;
@@ -70,7 +70,7 @@ test('Drehbuch: Szenen, Sprünge, Figuren, Bilder, Seiten und Missionen stimmen'
     for (const o of ops) {
       if (o.k === 'page') { page(); assert.ok(g.LAY[o.lay], `${id}: Layout ${o.lay}`); slots = g.LAY[o.lay].length; }
       if (o.k === 'pan') { const t = o.toks[0]; assert.ok(g.CH[t] || g.BG[t] || g.MPL[t], `${id}: Bild ${t}`); if (o.c) cond = 1; else used++;
-        for (const k of o.toks.slice(1)) assert.ok(g.BG[k] || g.EXB[k] || g.MPOSE[k] || k[0] === '#' || (k[0] === '~' && g.MX[k.slice(1)]) || ['nah', 'augen', 'halb', 'profil', 'rücken', 'cockpit', 'links', 'rechts', 'schatten', 'haube', 'brille', 'fokus', 'linien', 'regen', 'silh', 'formation', 'brennt', 'dunkel', 'spiegel', 'ruhig', 'strich', 'liste', 'jacke', 'voll', 'gerade', 'laub', 'leer'].includes(k), `${id}: Zusatz ${k}`); }
+        for (const k of o.toks.slice(1)) assert.ok(k === 'paar' || g.BG[k] || g.EXB[k] || g.MPOSE[k] || k[0] === '#' || (k[0] === '~' && g.MX[k.slice(1)]) || ['nah', 'augen', 'halb', 'profil', 'rücken', 'cockpit', 'links', 'rechts', 'schatten', 'haube', 'brille', 'fokus', 'linien', 'regen', 'silh', 'formation', 'brennt', 'dunkel', 'spiegel', 'ruhig', 'strich', 'liste', 'jacke', 'voll', 'gerade', 'laub', 'leer'].includes(k), `${id}: Zusatz ${k}`); }
       if (o.k === 'say' && o.w) assert.ok(g.CH[o.w], `${id}: Figur ${o.w}`);
       if (o.k === 'jump') { assert.ok(o.to in lab, `${id}: Marke ${o.to}`); if (!o.c) [used, slots] = atCh; } // nächster Zweig beginnt beim Stand der Entscheidung
       if (o.k === 'choice') atCh = [used, slots];
@@ -179,8 +179,8 @@ test('Mission 1: sechs Bomber mit Namen stürzen einzeln, der Verfolger verdirbt
   const lauf = stoer => {
     const g = boot({ v: 1, dif: 1 }); g.dif = 1; g.startMissionId('m1'); const funk = new Set(), nach = new Set(); let ein = 0;
     for (let k = 0; k < 60 * 188 && g.st === 'play'; k++) {
-      g.P.inv = 9; g.P.tx = 30; g.P.ty = 760; g.P.cf = 0; for (const a of g.al) if (a.mann && g.OE.ph !== 1) a.hp = a.mhp;
-      for (const e of g.en) if (e.opfer) { nach.add(e.opfer.name); e.hp = stoer ? 1 : e.mhp; } else if (!e.d.g) e.dead = 1; ein = Math.max(ein, g.al.filter(a => a.st === 'sturz').length);
+      g.P.inv = 9; g.P.tx = 30; g.P.ty = 760; g.P.cf = 0; for (const a of g.al) if (a.mann) a.hp = a.mhp;
+      for (const e of g.en) if (e.opfer) { nach.add(e.opfer.name); e.hp = e.mhp = stoer ? 1 : 1e5; } else if (!e.d.g) e.dead = 1; ein = Math.max(ein, g.al.filter(a => a.st === 'sturz').length);
       g.bg(1 / 60); g.sim(1 / 60); if (g.RAD) funk.add(g.RAD.s);
     } return { g, funk: [...funk], nach, ein };
   };
@@ -208,31 +208,49 @@ test('Jäger greifen die Bomber an und treffen sie', () => {
   assert.ok(v.hp < hp || v.lost, 'Bomber getroffen');
 });
 
-test('Mission 2: der Admiral ist nicht zu retten, Überleben genügt', () => {
+test('Mission 2: der Admiral ist nicht zu retten, die Uhr läuft auf 07:34 zu, nie mehr als 16 Lightnings', () => {
   const g = boot(); g.dif = 1; g.startMissionId('m2'); assert.equal(g.st, 'play');
   const [a, b] = g.al; assert.equal(a.k, 'betty'); assert.equal(b.k, 'betty');
-  fly(g, 45); assert.ok(a.st === 'gone' || a.st === 'fall', 'Maschine des Admirals stürzt: ' + a.st); assert.ok(b.st !== 'fly', 'zweite Maschine getroffen');
-  fly(g, 90); assert.equal(g.st, 'debrief', JSON.stringify(g.RES));
+  let erst = 0, max = 0; const zeit = () => { g.render(); return g.adZeit(); };
+  for (let k = 0; k < 60 * 82; k++) { fly(g, 1 / 60 + 1e-9); const n = g.en.filter(e => e.ty === 'p38v').length; if (n && !erst) erst = zeit(); max = Math.max(max, n + g.AD.pool + g.AD.ab); }
+  assert.match(erst, /^07:34/); assert.ok(max <= 16, 'Lightnings insgesamt ' + max);
+  assert.ok(a.st === 'gone' || a.st === 'fall', 'Maschine des Admirals stürzt: ' + a.st); assert.ok(b.lost && g.AD.w, 'zweite Maschine auf dem Wasser');
+  fly(g, 110); assert.equal(g.st, 'debrief', JSON.stringify(g.RES)); assert.equal(g.RES.f.m2_warn, 0); assert.ok(!g.al.some(x => x.jagd && x.lost), 'die sechs Zeros kommen heim'); g.render();
+});
+
+test('Mission 2: Warnschuss mit der Kanone, und wer nichts tut, lässt die Angreifer ans Wrack', () => {
+  const g = boot(); g.dif = 1; g.startMissionId('m2'); fly(g, 34, { aim: false }); assert.equal(g.AD.warn, 0); g.P.cf = 1; g.bg(1 / 60); g.sim(1 / 60); g.P.cf = 0; assert.equal(g.AD.warn, 1);
+  for (let k = 0; k < 60 * 170 && g.st === 'play'; k++) { g.P.inv = 9; g.P.tx = 30; g.P.ty = 780; g.P.mg = 0; for (const a of g.al) if (a.wing) { a.wmg = 0; a.wca = 0; } g.bg(1 / 60); g.sim(1 / 60); }
+  assert.equal(g.st, 'debrief'); assert.ok(g.AD.zu > 2, 'durchgekommen: ' + g.AD.zu); assert.equal(g.RES.f.m2_wrack, 0); assert.equal(g.RES.f.m2_warn, 1); assert.equal(g.RES.obs.find(o => o.id === 'n2').st, 'fail');
 });
 
 test('Mission 2: auf den Funkspruch hin gehen die Bomber sichtbar tiefer, die Jäger bleiben oben', () => {
   const g = boot(); g.dif = 1; g.startMissionId('m2');
   const [a, b] = g.al, z = g.al.find(x => x.k === 'zero' && !x.wing);
-  fly(g, 9); assert.ok(a.gs > .97 && b.gs > .97, 'vor dem Funkspruch in Reisehöhe: ' + a.gs);
+  fly(g, 22); assert.ok(a.gs > .97 && b.gs > .97, 'vor dem Funkspruch in Reisehöhe: ' + a.gs);
   fly(g, 6); assert.ok(a.gs < .84 && b.gs < .84, 'nach dem Funkspruch tiefer: ' + a.gs.toFixed(2) + ' ' + b.gs.toFixed(2)); assert.ok(z.gs > .97, 'Begleitjäger bleiben hoch');
 });
 test('Mission 3: Motortreffer, Kōji muss überleben', () => {
   const g = boot(); g.dif = 0; g.startMissionId('m3');
   const k = g.al.find(a => a.who === 'koji'); assert.ok(k.inv);
   fly(g, 62); assert.ok(g.P.slow < 1 && g.P.oil, 'Motor beschädigt'); assert.ok(!k.inv, 'Kōji kann jetzt fallen');
-  fly(g, 70); assert.equal(g.st, 'debrief', 'Leicht zu schaffen: ' + JSON.stringify(g.RES));
+  fly(g, 130); assert.equal(g.st, 'debrief', 'Leicht zu schaffen: ' + JSON.stringify(g.RES));
   const h = boot(); h.startMissionId('m3'); fly(h, 63); h.allyDown(h.al.find(a => a.who === 'koji')); fly(h, 4);
   assert.equal(h.st, 'over'); assert.equal(h.RES.why, 'Kōji abgeschossen');
 });
 
+test('Mission 3: an Kōjis Fläche nach Hause; wer den Platz nicht hält, muss aufs Wasser', () => {
+  const zur = (g, dif) => { g.dif = dif; g.startMissionId('m3'); fly(g, 118); assert.equal(g.st, 'play', JSON.stringify(g.RES)); assert.equal(g.KF.ph, 1); assert.ok(g.akPlatz()); };
+  const g = boot({ v: 1, dif: 1 }); zur(g, 1); const reden = new Set();
+  for (let i = 0; i < 60 * 80 && g.st === 'play'; i++) { fly(g, 1 / 60 + 1e-9); if (g.RAD) reden.add(g.RAD.s); assert.ok(Number.isFinite(g.P.x + g.P.y)); }
+  assert.equal(g.st, 'debrief'); assert.equal(g.RES.f.m3_platz, 1); assert.ok(g.KF.L.reden.every(z => reden.has(z[2])), 'alles gesagt: ' + g.KF.j); assert.equal(g.RES.obs.find(o => o.id === 'n2').st, 'ok'); g.render();
+  const h = boot({ v: 1, dif: 1 }); zur(h, 1); for (let i = 0; i < 60 * 80 && h.st === 'play'; i++) { h.P.tx = 30; h.P.ty = 780; h.bg(1 / 60); h.sim(1 / 60); }
+  assert.equal(h.st, 'over'); assert.equal(h.RES.why, 'Notwasserung'); h.overTap(300, 520); assert.equal(h.SAVE.sto.f.m3, 'down', 'Kōji kreist, bis ein Zerstörer kommt');
+});
+
 test('Nebenziele: Lightning-Abschuss in Mission 2 wird zum Wert der Geschichte, Corsair-Ziel verfällt beim Motortreffer', () => {
-  const g = boot(); g.startMissionId('m2'); fly(g, 18, { aim: false });
-  const e = g.en.find(e => e.ty === 'p38') || (g.spawn('p38', 240), g.en[g.en.length - 1]); e.byP = 1; g.hurt(e, 999);
+  const g = boot(); g.startMissionId('m2'); fly(g, 46, { aim: false });
+  g.spawn('p38v', 240); const e = g.en[g.en.length - 1]; e.y = 300; e.byP = 1; g.hurt(e, 999);
   fly(g, 2, { aim: false }); g.endMission(1); assert.equal(g.RES.obs[0].st, 'ok'); g.action(); assert.equal(g.SAVE.sto.f.m2_n1, 1);
   const h = boot(); h.startMissionId('m3'); h.P.mg = 0; h.P.ca = 0;
   for (let k = 0; k < 60 * 60; k++) { h.P.inv = 9; h.P.tx = 26; h.P.ty = 790; h.sim(1 / 60); } h.endMission(1); // weit weg vom Geschehen: kein eigener Abschuss assert.equal(h.RES.obs[0].st, 'fail');
@@ -547,7 +565,7 @@ test('Geschichte: jeder Weg führt zum Aktende, jede Szene, Zeile und Antwort is
       } else if (o.k === 'scene') return go(o.id, 0, { ...S.f });
       else if (o.k === 'mission') {
         const L = g.LEVELS.find(l => l.id === o.id), f0 = { ...S.f }, ob = L.objs || [], b = L.base || L.id; assert.ok(L.script, 'Mission ohne Drehbuch: ' + o.id);
-        for (const r of ['win', 'lose', 'down']) for (let i = 0; i < 1 << ob.length; i++) { const x = { ...f0, [b]: r, ruf: (+f0.ruf || 0) + (L.still ? 0 : r === 'win' ? 1 : -1) }; ob.forEach((q, j) => { x[b + '_' + q.id] = i >> j & 1; }); if (L.oel && r === 'win') go(L.after, 0, { ...x, [b + '_heim']: 6 }); if (L.oel) x[b + '_heim'] = 3; if (L.schiff) x[b + '_weg'] = r === 'lose' ? 'spaet' : 'heim'; for (const a of L.zwei && r === 'win' ? ['ren', 'er', 'leer'] : [0]) go(L.after, 0, a ? { ...x, [L.zwei.wert]: a } : x); if (L.schwarm && !L.schiff) for (const w of r === 'down' ? ['heim'] : ['heim', 'weiter']) for (const n of [0, 1]) for (const o of [0, 1]) go(L.after, 0, { ...x, [b + '_weg']: w, [b + '_kuri']: w === 'heim' ? 1 : 0, [b + '_natsume']: n, [b + '_iwase']: o }); if (L.kolonne && r === 'win') for (const w of ['kikai', 'flotte']) go(L.after, 0, { ...x, [b + '_weg']: w, [b + '_da']: w === 'kikai' ? 3 : 0 }); if (L.stimme) { const ids = L.stimme.saetze.filter(z => z.id && !z.runde).map(z => z.id); for (const [n, an] of [[0, []], [1, ['haende']], [1, ['meer']], [2, ['suppe', 'angst']], [3, ids.slice(0, 3)], [8, ids]]) for (const k of n > 1 ? [0, 1] : [0]) go(L.after, 0, { ...x, [b + '_n1']: n >= L.stimme.need ? 1 : 0, [b + '_worte']: n, [b + '_kreis']: k, ...Object.fromEntries(ids.map(id => [b + '_' + id, an.includes(id) ? 1 : 0])) }); } if (L.kreuz) for (const w of r === 'win' ? ['schild', 'schuss', 'fern'] : r === 'lose' ? [0, 'kojischuss'] : [0]) for (const n of [0, 2, 5]) for (const u of r === 'win' ? [0, 1] : [0]) go(L.after, 0, { ...x, [b + '_weg']: w, [b + '_tot']: n, [b + '_n1']: n ? 0 : 1, [b + '_asaitot']: n > 2 ? 1 : 0, [b + '_ruhe']: u }); if (L.letzt) for (const w of r === 'win' ? ['flaeche', 'wund', 'selbst'] : r === 'lose' ? ['fort'] : ['down']) go(L.after, 0, { ...x, [b + '_koji']: w }); if (L.zeuge && r === 'win') for (const n of [0, 3]) go(L.after, 0, { ...x, [b + '_an']: n }); if (L.last && r === 'win') for (const z of ['selbst', 'hand', ...(g.dunkel(x) ? ['ende'] : [])]) go(L.after, 0, { ...x, [b + '_zug']: z }); } return;
+        for (const r of ['win', 'lose', 'down']) for (let i = 0; i < 1 << ob.length; i++) { const x = { ...f0, [b]: r, ruf: (+f0.ruf || 0) + (L.still ? 0 : r === 'win' ? 1 : -1) }; ob.forEach((q, j) => { x[b + '_' + q.id] = i >> j & 1; }); if (L.flaeche && r === 'win') { go(L.after, 0, { ...x, [b + '_platz']: 0 }); x[b + '_platz'] = 1; } if (L.adm) { go(L.after, 0, { ...x, [b + '_warn']: 1, [b + '_wrack']: 0 }); x[b + '_warn'] = 0; x[b + '_wrack'] = 1; } if (L.oel && r === 'win') go(L.after, 0, { ...x, [b + '_heim']: 6 }); if (L.oel) x[b + '_heim'] = 3; if (L.schiff) x[b + '_weg'] = r === 'lose' ? 'spaet' : 'heim'; for (const a of L.zwei && r === 'win' ? ['ren', 'er', 'leer'] : [0]) go(L.after, 0, a ? { ...x, [L.zwei.wert]: a } : x); if (L.schwarm && !L.schiff) for (const w of r === 'down' ? ['heim'] : ['heim', 'weiter']) for (const n of [0, 1]) for (const o of [0, 1]) go(L.after, 0, { ...x, [b + '_weg']: w, [b + '_kuri']: w === 'heim' ? 1 : 0, [b + '_natsume']: n, [b + '_iwase']: o }); if (L.kolonne && r === 'win') for (const w of ['kikai', 'flotte']) go(L.after, 0, { ...x, [b + '_weg']: w, [b + '_da']: w === 'kikai' ? 3 : 0 }); if (L.stimme) { const ids = L.stimme.saetze.filter(z => z.id && !z.runde).map(z => z.id); for (const [n, an] of [[0, []], [1, ['haende']], [1, ['meer']], [2, ['suppe', 'angst']], [3, ids.slice(0, 3)], [8, ids]]) for (const k of n > 1 ? [0, 1] : [0]) go(L.after, 0, { ...x, [b + '_n1']: n >= L.stimme.need ? 1 : 0, [b + '_worte']: n, [b + '_kreis']: k, ...Object.fromEntries(ids.map(id => [b + '_' + id, an.includes(id) ? 1 : 0])) }); } if (L.kreuz) for (const w of r === 'win' ? ['schild', 'schuss', 'fern'] : r === 'lose' ? [0, 'kojischuss'] : [0]) for (const n of [0, 2, 5]) for (const u of r === 'win' ? [0, 1] : [0]) go(L.after, 0, { ...x, [b + '_weg']: w, [b + '_tot']: n, [b + '_n1']: n ? 0 : 1, [b + '_asaitot']: n > 2 ? 1 : 0, [b + '_ruhe']: u }); if (L.letzt) for (const w of r === 'win' ? ['flaeche', 'wund', 'selbst'] : r === 'lose' ? ['fort'] : ['down']) go(L.after, 0, { ...x, [b + '_koji']: w }); if (L.zeuge && r === 'win') for (const n of [0, 3]) go(L.after, 0, { ...x, [b + '_an']: n }); if (L.last && r === 'win') for (const z of ['selbst', 'hand', ...(g.dunkel(x) ? ['ende'] : [])]) go(L.after, 0, { ...x, [b + '_zug']: z }); } return;
       } else if (o.k === 'ende') { const E = g.ENDEN[o.id]; assert.ok(E, 'Schlussseite fehlt: ' + o.id); assert.ok(E.ls({ ...S.f }).filter(Boolean).every(t => typeof t === 'string')); if (E.next === 'epilog') { epi++; return; } if (E.next) return go(E.next, 0, { ...S.f }); enden++; return; }
     }
     assert.fail('Sackgasse in ' + id);

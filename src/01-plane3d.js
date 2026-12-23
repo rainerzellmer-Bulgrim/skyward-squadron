@@ -1224,6 +1224,7 @@ const TPAL = {
     fields: [[118, 106, 80], [104, 92, 72], [96, 84, 68], [126, 114, 88], [88, 92, 66], [110, 98, 76], [100, 88, 70], [92, 80, 66], [82, 90, 62], [122, 112, 90], [106, 96, 78], [94, 86, 70]] },
   storm: { sh: [46, 100, 108], sh2: [20, 62, 76], lag: [70, 112, 114], coral: [78, 84, 76], sand: [140, 136, 120], wet: [108, 104, 92], veg: [64, 88, 58], veg2: [44, 64, 44], rock: [92, 96, 100], tree: [34, 56, 38], surf: [196, 206, 210] },
 };
+TPAL.bougain = { ...TPAL.jungle, sh: TPAL.reef.sh, sh2: TPAL.reef.sh2, lag: TPAL.reef.lag, coral: TPAL.reef.coral, surf: [190, 198, 192], sand: [150, 138, 108], wet: [98, 88, 62] }; // Dschungel bis ans Meer (Südküste von Bougainville)
 function coastX(L, d) { // Küstenlinie links (stückweise linear zwischen Stützpunkten)
   const c = L.coast; if (!c || !c.length) return -1e9;
   if (d <= c[0][0]) return c[0][1]; if (d >= c[c.length - 1][0]) return c[c.length - 1][1];
@@ -1292,6 +1293,7 @@ function landH(L, x, d) {
     const q = Math.hypot((x - K.x) / (K.rx || K.r), (d - K.d) / (K.ry || K.r)) * (1 + 0.25 * (vnoise(x * 0.03, d * 0.03, 28) - 0.5));
     if (q < 1.2) h = Math.min(h, mix(-0.5, h, sstep(0.7, 1.15, q)));
   }
+  if (L.coast) h = Math.min(h, (coastX(L, d) + 26 * (vnoise(d * 0.012 + L.seed, 3, 0) - 0.5) + 10 * (vnoise(x * 0.05, d * 0.05, 4) - 0.5) - x) / 110); // Küste am Ende eines Landlevels; ab meer: klares Seewasser statt Flusswasser
   return h;
 }
 /* ---------- Stadt bei Nacht (terrain.stadt, Mission 12) ----------
@@ -1374,7 +1376,7 @@ function terrain(L, d1, w, hgt, k) {
     const fine = vnoise(x * 0.45, d * 0.45, 64) - 0.5; // feines Korn gegen glatte Flächen
     if (L.stadt) { stadtRGB(L, x, d, NS); [r, g, b] = NS; a = 1; }
     else if (h < 0) {
-      if (L.type === 'land') { // Flüsse und Seen: trübes Wasser, deckend; Strömungslinien parallel zu den Ufern, Sandbänke
+      if (L.type === 'land' && !(L.meer && d > L.meer)) { // Flüsse und Seen: trübes Wasser, deckend; Strömungslinien parallel zu den Ufern, Sandbänke
         const W0 = P.water || P.sh2, dep = clamp(-h / 0.55, 0, 1), fl = 0.5 + 0.5 * Math.sin(h * 70 + vnoise(x * 0.04, d * 0.04, 65) * 9);
         const k2 = (1.08 - 0.34 * dep) * (0.95 + 0.06 * fl + 0.08 * fine);
         r = W0[0] * k2; g = W0[1] * k2; b = W0[2] * k2; a = 1;

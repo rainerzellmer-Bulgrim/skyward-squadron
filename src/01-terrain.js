@@ -60,7 +60,7 @@ function terDraw() {
     const key = TER.lv + ':' + i, c = TERC.get(key), y = H + Dg - (i + 1) * TCH; if (y >= H + XB || y + TCH <= -XT) continue;
     const al = c ? Math.min(1, (now - TER.born.get(key)) / 300) : 0;
     if (al < 1) { // Ersatz, bis der Streifen fertig ist: Meer oder Grundfarbe des Landes
-      if (TER.L.base) { g.fillStyle = TER.L.base; g.fillRect(0, y, W, TCH + 0.5); }
+      if (TER.L.base && !TER.L.meer) { g.fillStyle = TER.L.base; g.fillRect(0, y, W, TCH + 0.5); }
       else { g.save(); g.beginPath(); g.rect(0, y, W, TCH); g.clip(); g.translate(0, y); seaBand(g, 1, r0Of(i), TCH, LV.tint); g.restore(); }
     }
     if (c) { g.globalAlpha = al; g.drawImage(c, 0, y, W, TCH + 0.5); g.globalAlpha = 1; }

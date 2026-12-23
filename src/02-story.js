@@ -209,6 +209,13 @@ m2_nach:`
 [rauch]
 {if m2=down} > Ren springt über dem Dschungel ab. Eine Armeepatrouille findet ihn zwei Tage später.
 > Über dem Dschungel bei Buin steht eine Rauchsäule. Vor der Küste treibt ein Flügel im Wasser.
+= 2
+[koji halb müde flugfeld]
+koji: Drei haben sie am Riff herausgezogen. Drei aus zwei Maschinen.
+{if m2_wrack} koji: Am Strand fragen sie, wer da oben gekreist ist. Ich habe gesagt: keine Ahnung. Wir waren ja nicht da.
+[ren nah ernst schatten]
+{if m2_warn} ren (denkt): Ich habe geschossen, bevor sie kamen. Die Sechs haben sich umgedreht. Es hat nichts geändert.
+{if !m2_warn} ren (denkt): Neun Sekunden. So lange habe ich hingesehen, bevor ich es geglaubt habe.
 = 3
 [büro]
 > Rabaul. Ein Offizier vom Flottenstab ist aus Truk gekommen.
@@ -348,7 +355,7 @@ koji: Du und deine Briefe.
 :unten
 = 3
 [meer]
-> Rens Zero schlägt vor den Russell-Inseln auf das Wasser.
+> Rens Zero schlägt auf das Wasser, weit vor Buin.
 [ren cockpit schreck haube]
 ren (denkt): Raus. Raus!
 [zero kurve]
@@ -363,11 +370,12 @@ ren: Wir sind quitt, wenn wir beide alt und grau sind. Vorher nicht.
 -> ende
 :sieg
 = 1
-[zero formation abend]
+[zero paar abend ruhig]
 > Kōji bringt Ren im Formationsflug nach Hause, Flügelspitze an Flügelspitze, eine Stunde über dem Meer.
 = 2
 [koji nah lacht dämmerung]
-koji: Das war knapp. Die Corsair saß dir im Nacken wie ein Hund.
+{if m3_platz} koji: Du hast an meiner Fläche geklebt wie Farbe. Ich habe die Federn an deinem Reiher gezählt.
+{if !m3_platz} koji: Du warst dreimal weg. Dreimal habe ich gebrüllt. Mir tut der Hals weh.
 {if m3_n1} koji: Vier Corsairs, bevor sie dich erwischt haben. In Rabaul reden sie schon über dich.
 {if m3_n1} {ruf+1}
 [ren nah ruhig dämmerung]

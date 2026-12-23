@@ -84,6 +84,8 @@ const EN={
   tac:'weave',rotte:2,app:['front','side','rear'],ret:1,acc:.6,nerve:.8,ev:['break','roll','dive']},  // sechs 12,7 mm, wendig, aber langsamer als die Zero im Steigen
  f4fk:{n:'F4F-4 Wildcat',s:'f4f',r:24,hp:20,sc:1,ai:'folger',rot:0,vy:200,bd:8,ram:0}, // Mission 1: hängt sich an einen stürzenden Bomber (08-oel.js)
  uso:{n:'Tanker',s:'uso',r:40,hp:999,sc:1,ai:'ground',g:1,ship:1,wr:18,wl:98,rot:0,tu:[],rate:2.4,fire:{n:1,sp:0,v:240,at:'ta',k:1,fz:{r:24,sc:50}},acc:.35,bd:7},
+ p38v:{n:'P-38G Lightning',s:'p38',r:32,hp:34,flieht:.42,sc:1,ai:'ftr',rot:0,vy:300,tr:.55,bd:9,ram:12,rate:1.1,burst:{n:3,v:320},rng:420,tgt:0,
+  tac:'bz',rotte:2,app:['high','rear','side','high'],ret:1,acc:.7,nerve:1,ev:['dive']}, // Mission 2: Wer raucht, geht mit Vollgas heim. Es sind 400 Meilen
  f4u:{n:'F4U-1 Corsair',s:'f4u',r:25,hp:26,sc:1,ai:'ftr',rot:0,vy:265,tr:.85,bd:8,ram:10,rate:1.3,burst:{n:3,v:310},rng:400,tgt:.4,
   tac:'bz',rotte:2,app:['high','side','rear','high'],ret:1,acc:.65,nerve:1.1,ev:['dive','dive','roll']}, // schnell im Sturz, taucht vor der Zero ab
  p38:{n:'P-38G Lightning',s:'p38',r:32,hp:30,sc:1,ai:'ftr',rot:0,vy:300,tr:.55,bd:9,ram:12,rate:1.1,burst:{n:3,v:320},rng:420,tgt:.45,
@@ -179,14 +181,16 @@ const TER_M1={type:'coast',pal:'reef',seed:13,open:0,ch:1,
  structs:[{t:'strip',x:240,d:420,w:74,h:1060,a:0},{t:'road',x1:392,d1:40,x2:400,d2:1000,w:6},...town(392,440,300,760,9,17),...town(40,96,420,900,7,23),{t:'road',x1:-14,d1:8950,x2:50,d2:9500,w:7},{t:'road',x1:50,d1:9500,x2:40,d2:10700,w:7},{t:'pier',x:92,d:10250,w:46,h:7,a:0},hz(24,10200,14,9,WALL),hz(44,10240,11,8,RED),hz(20,10300,12,10,WALL)],
  defs:[['aa',50,9600],['aa',34,10050],['aa',60,10500]]};
 // Mission 2: Dschungel im Süden Bougainvilles, braune Flüsse, kein Meer
-const TER_M2={type:'land',pal:'jungle',seed:17,forest:.55,base:'rgb(30,48,26)',
- rivers:[{pts:[[-20,900],[120,1150],[200,1500],[330,1800],[520,2050]],w:30},{pts:[[520,4300],[380,4600],[300,5000],[150,5300],[-20,5600]],w:36},{pts:[[-20,7200],[160,7500],[250,7900],[420,8200],[520,8350]],w:28}],
+const TER_M2={type:'land',pal:'bougain',seed:17,forest:.55,meer:4500,
+ rivers:[{pts:[[-20,900],[120,1150],[200,1500],[330,1800],[520,2050]],w:30},{pts:[[-20,3300],[160,3500],[280,3650],[520,3900]],w:34}],
+ coast:[[0,1200],[4500,900],[4800,470],[5150,190],[5500,96],[6400,70],[7400,20],[8200,-120],[8600,-240],[20000,-240]],
  lakes:[],structs:[],defs:[]};
 
 // Mission 3: Russell-Inseln. Offenes Meer, dann Pavuvu links und Banika rechts mit Riffen und Flak der Amerikaner
 const TER_M3={type:'reef',seed:21,open:1100,
- islands:[{x:40,d:2600,r:40,s:3},{x:120,d:4700,r:110,ry:150,s:5,h:1.2},{x:430,d:5600,r:70,ry:90,s:7},{x:470,d:7600,r:90,ry:110,s:9,h:1.1},{x:60,d:8200,r:60,s:11}],
- structs:[],defs:[['aa',120,4700],['aa',100,4640],['aa',440,5600],['aa',455,7600]]};
+ islands:[{x:40,d:2600,r:40,s:3},{x:120,d:4700,r:110,ry:150,s:5,h:1.2},{x:430,d:5600,r:70,ry:90,s:7},{x:470,d:7600,r:90,ry:110,s:9,h:1.1},{x:60,d:8200,r:60,s:11},
+  {x:20,d:10350,r:150,ry:165,s:4,h:2.7},{x:500,d:9500,r:50,s:6},{x:240,d:13250,rx:330,ry:820,s:2,h:.4,clear:1}],
+ structs:[{t:'strip',x:300,d:13200,w:62,h:900,a:0},...town(392,440,12850,13500,8,19)],defs:[['aa',120,4700],['aa',100,4640],['aa',440,5600],['aa',455,7600]]};
 // Mission 4: Rabaul, 2. November 1943. Von Süden über die Blanche-Bucht in den Simpson-Hafen; links der Vulcan, rechts der rauchende Tavurvur und das Flugfeld Lakunai,
 // am Ende die Stadt. own = eigene Schiffe und Flakstellungen [Verbündeter, x, d, Zusatz], plume = Rauchsäule eines Vulkans [x, d, Stärke]
 const TER_M4={type:'coast',pal:'rabaul',seed:31,open:500,volc:1,dirt:1,
@@ -749,33 +753,49 @@ const M1={id:'m1',after:'m1_nach',before:'m1_vor',name:'Brennendes Wasser',date:
   evt(208,'abend'),evt(219,'mann',{n:'Mori',k:'abe2',sonst:1}),say(225,'koji','Sag mal. Welche Farbe ist das da vorn? Du musst ihr doch etwas schreiben.'),say(230.4,'ren','Rot. Und ganz unten am Rand grün. Das glaubt sie mir nie.'),say(235.8,'koji','Dann schreib, ich hätte es auch gesehen. Zwei Zeugen, Ren.'),evt(242,'end')],
  objs:[{id:'n1',t:'Bring den angeschossenen Bomber heim',kind:'protect',hidden:1}],
  note:'Am 7. April 1943 griffen 67 Sturzkampfbomber und 110 Zeros die Schiffe vor Guadalcanal und Tulagi an, 76 alliierte Jäger stiegen auf. Verloren gingen der Zerstörer Aaron Ward, die Korvette Moa und der brennende Tanker Kanawha. Japan verlor 21 Maschinen, die Alliierten sieben. Tokio meldete weit größere Erfolge. Die sechs Besatzungen sind erfunden.'};
-const LEVELS=[
-M1,
-{id:'m2',after:'m2_nach',before:'m2_vor',name:'Der Admiral',date:'18. April 1943',place:'Bougainville',act:0,layer:'Land: Dschungel',pl:'a6m2',terrain:TER_M2,noSea:1,
- obj:'Hohe Deckung für die Maschinen des Oberbefehlshabers. Komm zurück.',goal:{t:'survive'},
- allies:[{k:'betty',x:200,y:500,inv:1},{k:'betty',x:310,y:575,inv:1},{k:'zero',x:120,y:400,inv:1},{k:'zero',x:165,y:430,inv:1},{k:'zero',x:75,y:430,inv:1},
-  {k:'zero',x:360,y:440,inv:1},{k:'zero',x:405,y:470,inv:1},{k:'zero',x:315,y:470,inv:1},{k:'zero',wing:1,inv:1,who:'koji'}],
- script:[say(4,'koji','Dschungel, so weit man sieht. Da unten will keiner runter.'),say(10,'funk','Buin in Sicht. Die Bomber gehen tiefer.'),evt(10,'alt',{k:'betty',gs:.76}),
-  evt(16,'ambush'),say(16,'koji','Lightnings! Von hinten unten!'),
-  {t:17,ty:'p38',x:170,o:{from:'s',ta:0}},{t:17.5,ty:'p38',x:230,o:{from:'s',ta:0}},{t:18,ty:'p38',x:290,o:{from:'s',ta:1}},{t:18.5,ty:'p38',x:350,o:{from:'s',ta:1}},
-  evt(17,'obj',{id:'n1'}),...grp(20,'p38',2,70,340,.6),evt(22,'doom',{a:0}),say(23,'koji','Die Maschine des Admirals brennt!'),evt(30,'crash',{a:0}),evt(31,'doom',{a:1}),
-  ...grp(33,'p38',2,130,220,.5,{from:'s'}),evt(39,'ditch',{a:1}),say(40,'funk','Die zweite Maschine geht aufs Wasser. Vor der Küste.'),
-  say(47,'koji','Ren! Sie kommen zurück. Bleib bei mir!'),...grp(49,'p38',2,90,300,.4),...grp(58,'p38',3,80,160,.5),...grp(66,'p38',2,140,200,.4,{from:'s'}),
-  ...grp(76,'p38',3,90,150,.4),...grp(84,'p38',2,60,360,.5,{dmin:1}),...grp(92,'p38',2,120,240,.3),...grp(96,'p38',2,100,280,.4,{from:'s',dmin:2}),...grp(102,'p38',3,80,160,.5),
-  say(111,'koji','Sie drehen ab. Sie haben, was sie wollten.'),evt(118,'end')],
- objs:[{id:'n1',t:'Schieß eine Lightning ab',kind:'kills',ty:'p38',n:1,hidden:1}],
- note:'Am 18. April 1943 fingen 16 amerikanische P-38 die beiden G4M über Bougainville ab. Die Amerikaner hatten den Funkspruch mit dem Flugplan entschlüsselt. Admiral Yamamoto starb im Dschungel bei Buin, Vizeadmiral Ugaki überlebte die Notwasserung der zweiten Maschine. Die Amerikaner verloren eine P-38. Von den sechs Begleitpiloten überlebte nur einer den Krieg.'},
-{id:'m3',after:'m3_nach',before:'m3_vor',name:'Die Rechnung',date:'12. Juni 1943',place:'Russell-Inseln',act:0,layer:'Meer mit Inseln',pl:'a6m2',terrain:TER_M3,
+/* Kräfteverhältnis nach der Geschichte (Wikipedia „Operation Vengeance“, Naval History and Heritage Command H-Gram 018, National WWII Museum): 16 P-38, vier davon als Jäger auf die Bomber, zwölf als Deckung darüber,
+   gegen zwei G4M und sechs Zeros der 204. Gruppe. Abfangpunkt 09:34 Ortszeit, 07:34 nach Tokioter Zeit, eine Minute früher als berechnet. Die erste G4M stürzte in den Dschungel, die zweite ging vor Moila Point aufs Wasser,
+   drei Männer überlebten. Die Amerikaner verloren eine P-38, von den Zeros fiel keine. Darum sind es im Spiel nie mehr als 16, und die sechs Zeros kommen heim.
+   Erfunden: Ren und Kōji über dem Verband, der Warnschuss und die Angriffe auf das Wrack. Reale Personen sprechen nicht. */
+const M2={id:'m2',after:'m2_nach',before:'m2_vor',name:'Der Admiral',date:'18. April 1943',place:'Bougainville',act:0,layer:'Land: Dschungel und Küste',pl:'a6m2',terrain:TER_M2,noSea:1,art:['p38'],
+ obj:'Hohe Deckung für die Maschinen des Oberbefehlshabers. Komm zurück.',goal:{t:'survive'},jg:{acc:.35},
+ allies:[{k:'betty',x:200,y:500,inv:1},{k:'betty',x:310,y:575,inv:1},{k:'zero',x:120,y:400,inv:1,jagd:1},{k:'zero',x:165,y:430,inv:1,jagd:1},{k:'zero',x:75,y:430,inv:1,jagd:1},
+  {k:'zero',x:360,y:440,inv:1,jagd:1},{k:'zero',x:405,y:470,inv:1,jagd:1},{k:'zero',x:315,y:470,inv:1,jagd:1},{k:'zero',wing:1,inv:1,who:'koji'}],
+ adm:{uhr:[7,27,10],lauf:10,pool:16,warn:9,wrack:[4,3,3],paesse:10,vorrat:8,sag:{
+  glanz:['ren','Da unten links. Über den Bäumen. Etwas glänzt.'],warn:['koji','Sie haben dich gehört! Die Sechs drehen um!'],stumm:['ren','Ich habe es gesehen. Ich habe es gesehen und nichts getan.'],
+  drei:['ren','Da treibt ein Flügel. Und Köpfe. Eins, zwei … drei. Drei leben.'],zurueck:['koji','Lightnings, sie kommen noch einmal! Sie wollen das Wrack!'],ab:['koji','Sie drehen ab. Sie haben vierhundert Meilen vor sich.'],
+  spaet:['ren','Die drei sind am Riff. Einer zieht den anderen.'],uhr:['koji','Wie spät ist es, Ren?'],antwort:'# Uhr. … Um acht wäre er gelandet. Auf die Minute.'}},
+ script:[say(4,'koji','Dschungel, so weit man sieht. Da unten will keiner runter.'),say(9.4,'ren','Um acht landet er auf Ballale. Nicht eine Minute nach acht.'),say(15,'koji','Die Sechs da unten haben die Funkgeräte ausgebaut. Zu schwer, sagen sie. Die hören uns nicht.'),
+  say(23,'funk','Buin in Sicht. Die Bomber gehen tiefer.'),evt(23,'alt',{k:'betty',gs:.76}),evt(32,'glanz'),
+  evt(41,'ambush'),say(41.2,'koji','Lightnings! Von hinten unten!'),evt(42,'licht',{n:2,from:'s',ta:0,x:170,dx:60}),evt(43,'licht',{n:2,from:'s',ta:1,x:290,dx:60}),evt(42,'obj',{id:'n1'}),evt(45,'licht',{n:2,x:70,dx:340}),
+  evt(48,'doom',{a:0}),say(49.4,'koji','Die Maschine des Admirals brennt!'),evt(51,'licht',{n:2,x:130,dx:220}),evt(56,'crash',{a:0}),say(57.6,'ren','Sie ist in den Bäumen. Man sieht nur den Rauch.'),
+  evt(60,'doom',{a:1}),evt(62,'licht',{n:3,x:90,dx:150}),say(65,'funk','Die zweite Maschine geht aufs Wasser. Vor Moila Point.'),evt(71,'wasser',{a:1}),evt(74,'licht',{n:2,from:'s',x:140,dx:200}),evt(78,'jagdheim'),say(78,'koji','Die Sechs drehen ab nach Buin. Sie haben nichts mehr zu begleiten.'),evt(79,'kreisen')],
+ objs:[{id:'n1',t:'Schieß eine Lightning ab',kind:'kills',ty:'p38v',n:1,hidden:1},{id:'n2',t:'Halte die Lightnings vom Wrack fern',kind:'adm',hidden:1}],
+ note:'Am 18. April 1943 fingen 16 P-38 die beiden G4M über Bougainville ab, um 07:34 Uhr Tokioter Zeit. Der Funkspruch mit dem Flugplan war entschlüsselt. Admiral Yamamoto starb im Dschungel, drei Männer überlebten die Notwasserung der zweiten Maschine. Eine P-38 ging verloren. Rens Flug, der Warnschuss und die Angriffe auf das Wrack sind erfunden.'};
+/* Kräfteverhältnis nach der Geschichte (Offizielle Geschichte der neuseeländischen Luftwaffe, Wikipedia „Operation SE“): 77 Zeros der 204., 251. und 582. Gruppe gegen rund neunzig alliierte Jäger, Wildcats, Corsairs,
+   Lightnings und Warhawks, zwischen halb elf und elf Uhr. Beide Seiten waren also fast gleich stark, aber 25 Zeros kamen nicht zurück, die Alliierten verloren sechs Maschinen.
+   Im Spiel: vier Zeros neben Ren und Kōji, viermal rücken Ketten nach, gegen gut vierzig Jäger; am Ende sind die eigenen weg. Motortreffer, Rückflug und Notwasserung sind erfunden. */
+const MI3={id:'m3',after:'m3_nach',before:'m3_vor',name:'Die Rechnung',date:'12. Juni 1943',place:'Russell-Inseln',act:0,layer:'Meer mit Inseln',pl:'a6m2',terrain:TER_M3,
  obj:'Jagdvorstoß über den Russell-Inseln. Bring Kōji nach Hause.',goal:{t:'protect',who:'koji'},
- allies:[{k:'zero',wing:1,inv:1,who:'koji'},{k:'zero',x:90,y:430,inv:1},{k:'zero',x:150,y:470,inv:1},{k:'zero',x:330,y:470,inv:1},{k:'zero',x:390,y:430,inv:1}],
- script:[say(3,'koji','Russell-Inseln voraus. Sie wissen längst, dass wir kommen.'),...grp(9,'f4u',2,150,180,.5),...grp(14,'f4f',3,90,150,.4),
-  say(20,'koji','Corsairs! Die sind schneller als wir. Nicht geradeaus fliegen!'),...grp(22,'p38',2,120,240,.3),...grp(28,'f4u',3,80,160,.4),...grp(36,'f4f',2,100,280,.4),...grp(38,'f4u',2,160,160,.5,{dmin:1}),
-  ...grp(45,'p38',3,90,150,.4),...grp(52,'f4u',2,120,240,.4),evt(58,'objend',{id:'n1'}),evt(58,'engine'),say(58,'ren','Öldruck fällt … Der Motor zieht eine Fahne.'),
+ allies:[{k:'zero',wing:1,inv:1,who:'koji'},{k:'zero',x:90,y:430,jagd:1},{k:'zero',x:150,y:470,jagd:1},{k:'zero',x:330,y:470,jagd:1},{k:'zero',x:390,y:430,jagd:1}],
+ flaeche:{zeit:62,sinkt:[.022,.032,.042],aus:[15,27,38,47,55],
+  reden:[[1.2,'koji','Motor auf halbe Kraft. Häng dich an meine Fläche.'],[6.4,'koji','Näher, Ren. Ich will deinen Reiher sehen.'],[11.6,'ren','Das Öl ist auf der Scheibe. Ich sehe nur dich.'],[17,'koji','Mehr musst du nicht sehen. Zähl irgendwas. Nicht die Minuten.'],[22,'ren','Was denn?'],
+   [25,'koji','Kartoffeln. Eine Woche Küchendienst an der Fliegerschule. Wegen dir.'],[31,'ren','Vierhundertzwölf. Es waren vierhundertzwölf.'],[36,'koji','Vierhundertdreizehn. Eine hast du nach dem Koch geworfen.'],
+   [42,'ren','Flieg vor, Kōji. Dein Tank reicht nicht für zwei.'],[47.4,'koji','Halt den Mund und halt die Fläche.'],[53,'ren','… vierhundertvierzehn.']],
+  ruf:['Ren! Zurück an die Fläche! Zurück zu mir!','Nicht einschlafen! Wo bist du?','Hoch mit der Nase! Komm, komm, komm!'],sag:{bahn:'Buin. Ich sehe die Bahn. Fahrwerk raus, Ren.',ren:'Kōji. … Es waren wirklich vierhundertzwölf.'}},
+ script:[say(3,'koji','Russell-Inseln voraus. Sie wissen längst, dass wir kommen.'),say(7.6,'ren','Siebzig von uns. Und keiner hat einen Bomber dabei.'),...grp(11,'f4u',2,150,180,.5),...grp(15,'f4f',4,70,110,.4),evt(18,'jagd',{n:2}),
+  say(20,'koji','Corsairs! Die sind schneller als wir. Nicht geradeaus fliegen!'),...grp(22,'p38',2,120,240,.3),...grp(27,'f4u',4,70,110,.4),evt(32,'jagd',{n:3}),...grp(35,'f4f',3,90,150,.4),...grp(38,'f4u',2,160,160,.5,{dmin:1}),
+  say(41,'koji','So viele. Ich zähle nicht mehr, Ren.'),...grp(44,'p38',3,90,150,.4),...grp(50,'f4u',2,120,240,.4),evt(52,'jagd',{n:3}),...grp(54,'f4f',4,70,110,.35),evt(58,'objend',{id:'n1'}),evt(58,'engine'),say(58,'ren','Öldruck fällt … Der Motor zieht eine Fahne.'),
   say(61,'koji','Ich hab dich, Ren. Bleib hinter mir!'),evt(61,'expose',{who:'koji'}),
-  {t:64,ty:'f4u',x:140,o:{ta:0}},{t:64.5,ty:'f4u',x:340,o:{ta:0}},...grp(72,'f4u',2,120,240,.5,{from:'s'}),...grp(80,'f4f',3,100,140,.4),
+  {t:64,ty:'f4u',x:140,o:{ta:0}},{t:64.5,ty:'f4u',x:340,o:{ta:0}},...grp(72,'f4u',2,120,240,.5,{from:'s'}),evt(76,'jagd',{n:2}),...grp(80,'f4f',3,100,140,.4),
   {t:88,ty:'f4u',x:200,o:{ta:0}},{t:88.4,ty:'f4u',x:280,o:{ta:0}},...grp(89,'f4u',1,90,0,0,{dmin:1}),...grp(96,'p38',2,140,200,.4,{from:'s'}),
   {t:104,ty:'f4u',x:160,o:{ta:0}},{t:104.5,ty:'f4u',x:320,o:{ta:0}},...grp(106,'f4u',2,60,360,.4,{dmin:2}),
-  say(112,'koji','Sie lassen ab. Halt durch, Ren. Noch eine Stunde bis Buin.'),evt(118,'end')],
- objs:[{id:'n1',t:'Vier Corsairs vor dem Motortreffer',kind:'kills',ty:'f4u',n:4}],
- note:'Am 12. Juni 1943 fingen rund neunzig alliierte Jäger einen japanischen Jagdvorstoß nordwestlich und östlich der Russell-Inseln ab. 25 japanische Maschinen gingen verloren, die Alliierten verloren fünf amerikanische und eine neuseeländische. Schon am 7. Juni hatte ein ähnlicher Vorstoß über den Inseln schwere Verluste gebracht.'},
+  say(112,'koji','Sie lassen ab. Halt durch, Ren. Noch eine Stunde bis Buin.'),evt(117,'anflaeche')],
+ objs:[{id:'n1',t:'Schieß vier Corsairs ab',kind:'kills',ty:'f4u',n:4},{id:'n2',t:'Halte den Platz an Kōjis Fläche',kind:'fl',hidden:1}],
+ note:'Am 12. Juni 1943 trafen 77 Zeros nordwestlich und östlich der Russell-Inseln auf rund neunzig alliierte Jäger. 25 japanische Maschinen gingen verloren, die Alliierten verloren sechs. Es war ein Vorstoß ohne Bomber, nur um die Gegner in die Luft zu locken. Rens Motortreffer und der Rückflug an Kōjis Fläche sind erfunden.'};
+const LEVELS=[
+M1,
+M2,
+MI3, // M3 heißt schon das Verzeichnis der 3D-Bilder
+
 M4(0),M4(1),M5(0),M5(1),M6(0),M6(1),M7,M8(0),M8(1),M9,M10,M11,M12,M13,M14,M15,M16,M17,M18,M19];
