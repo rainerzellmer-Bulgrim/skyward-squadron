@@ -1,7 +1,7 @@
 /* ===== DREHBUCH: Manga-Szenen mit Entscheidungen =====
    Schreibweise (eine Anweisung pro Zeile):
    = LAYOUT [dunkel]        neue Seite. Layouts: 1, 2, 3, 2v, 1-2, 2-1, 4, s2, s3, w3, 1-3
-   [bild optionen]          neues Panel. Figur (ren, koji, otaka, hirano, akane, shimura, sho, fumi, mitsu, arai, hayase, morita, tom, natsume, iwase, kuri, kuze) mit Bild (nah, augen, halb, profil, rücken, cockpit),
+   [bild optionen]          neues Panel. Figur (ren, koji, otaka, hirano, akane, shimura, sho, fumi, mitsu, arai, hayase, morita, tom, natsume, iwase, kuri, kuze, toda, shiina, kiyo, kenta) mit Bild (nah, augen, halb, profil, rücken, cockpit),
                             Ausdruck (ruhig, ernst, zorn, trauer, schreck, lacht, lächelt, müde, kalt, weint), Seite (links, rechts),
                             Extras (schatten, haube, brille, fokus, linien, regen, silh) und Hintergrund (siehe BG in 06-manga.js).
                             ~klang spielt beim Erscheinen einen Klang aus MX (04-audio.js), z. B. ~siren; der Hintergrund bestimmt die Geräuschkulisse (AMB in 09-ton.js).
@@ -2138,5 +2138,165 @@ koji (denkt): Das ist der Grund. Das ist der ganze Grund.
 [umschlag jacke]
 > Er schiebt den zweiten Brief zu dem ersten. Beide sind ungeöffnet. Beide sind schwerer, als Papier sein sollte.
 @ende m14
+`,
+m15_vor:`
+= 1
+[zweige]
+> Kanoya, 11. April 1945. Bei jedem Start stehen sie am Rand der Piste, eine ganze Schulklasse. Sie waschen hier Wäsche und stopfen Strümpfe. Man hat ihnen gesagt, sie sollen winken.
+= 2-1
+[kanoya]
+> Die Angriffe haben jetzt Nummern und einen schönen Namen: Kikusui. Schwimmende Chrysanthemen. Die erste begann am Tag, bevor die Yamato sank.
+{if m13_natsume} [natsume nah ernst kanoya]
+{if m13_natsume} natsume: Wenn sie etwas nach Blumen nennen, Oberleutnant, zählt besser keiner nach.
+{if !m13_natsume} [ren nah kalt rechts kanoya]
+{if !m13_natsume} ren (denkt): Wenn sie etwas nach Blumen nennen, soll niemand nachzählen.
+[ren nah ernst links baracke]
+> Rens Befehl: vorausfliegen. Die Kolonne bis zu den Vorposten führen. Dort umkehren. Seine Maschine wird noch gebraucht.
+= 1-2
+[toda nah lächelt kanoya]
+toda: Toda, Herr Oberleutnant. Literatur, viertes Semester. Ich fliege morgen hinter Ihnen.
+[ren nah ernst links kanoya]
+ren: Wie viele Stunden haben Sie?
+[toda augen ruhig]
+toda: Zweiundvierzig. Über Wasser keine. Man hat uns gesagt, wir sollen einfach Ihnen nachfliegen.
+= 1
+[toda nah ernst kanoya]
+toda: Man sagt, Sie kommen immer zurück. Da habe ich mir gedacht … Es ist ein Brief an meine Mutter. Der Zensor lässt nur Sätze durch, die man auch an eine Wand schreiben könnte.
+= 2
+[ren nah ernst links kanoya]
+ren: Was steht drin?
+[toda nah lächelt kanoya]
+toda: Dass ich Angst habe. Und dass die Pflaumen dieses Jahr bestimmt wieder zu sauer werden.
+? „Geben Sie her.“ -> nimm {herz+1, set brieftoda}
+? „Das ist verboten, Toda.“ -> verbot {pflicht+1}
+:nimm
+= 1
+[toda nah weint kanoya]
+> Toda verbeugt sich tiefer, als er müsste. Dann bleibt er stehen, weil ihm nichts mehr einfällt, was noch zu erledigen wäre.
+-> dose
+:verbot
+= 1
+[toda nah müde kanoya]
+> Toda nickt, als hätte er nach der Uhrzeit gefragt. Am Abend liegt der Brief in Rens Fliegerhaube. Ren trägt ihn nicht zurück.
+:dose
+= 1-2
+[dose nacht]
+> Kuze bringt eine Keksdose. Er hat den Rand mit Motorenfett abgedichtet.
+{if kuzewahr} [kuze nah müde baracke]
+{if kuzewahr} kuze: Eine Hülse reicht nicht mehr, habe ich mir gedacht. Es werden mehr kommen.
+{if !kuzewahr} [kuze nah lächelt baracke]
+{if !kuzewahr} kuze: Für die Post. Wenn Sie zur Yamato kommen, ich hätte auch einen dabei.
+[ren nah trauer links baracke]
+ren (denkt): Ein einziger Brief. Er rutscht bei jedem Schritt von einer Wand zur anderen.
+= 2
+[kiyo nah lächelt kanoya]
+kiyo: Herr Offizier? Kommen Sie heute wieder?
+[ren nah kalt links kanoya]
+ren: Ich schon.
+= 1
+[kiyo nah trauer kanoya]
+> Sie sieht an ihm vorbei zu den anderen. Sie fragt nicht weiter. Dann bricht sie sich einen Zweig ab, einen mit vielen Blüten.
+@mission m15
+`,
+m15_nach:`
+{if m15=down} -> wasser
+{if m15_weg=kikai} -> kikai
+= 1 dunkel
+[dose voll nacht]
+> Toda. Okabe, Senda, Takeda, Hara, Kubota. Shiina, Kataoka, Nishio, Hamada, Uno. Elf Briefe von vierzehn. Drei wollten niemandem schreiben.
+= 2
+[ren nah kalt links baracke]
+ren (denkt): Dreimal habe ich sie hingebracht. Ich bin ein guter Lotse.
+{if m15_n1} [ren augen müde links]
+{if m15_n1} ren (denkt): Kubota lebt. Weil sein Motor schlecht war. Nicht, weil ich gut war.
+{if !m15_n1} [ren augen trauer links]
+{if !m15_n1} ren (denkt): Kikai lag auf dem Weg. Jedes Mal. Ich hätte nur kreisen müssen.
+-> zweig
+:kikai
+= 1
+[kikaifeld]
+> Kikai. Die Maschinen stehen unter Zweigen neben der Bahn. Jeden Mittag kommen Hellcats und suchen sie. Jeden Abend stehen ein paar weniger da.
+= 2
+[ren nah ernst links baracke]
+> In Kanoya liest der Offizier vom Dienst den Bericht zweimal. „Motorstörung“, sagt er. „Bei allen?“
+[ren augen kalt links]
+> Auf dem Tisch steht ein Glas mit einem Kirschzweig. Das Wasser ist braun.
+? „Bei allen.“ -> luege {set kikailuege}
+? „Nein. Ich habe sie landen lassen.“ -> wahr {herz+1, set kikaiwahr}
+:luege
+= 1
+[meldung]
+> Er sieht Ren lange an. Dann drückt er den Stempel auf das Papier. Der Stempel ist trocken. Man kann nicht lesen, was darauf steht.
+-> rueck
+:wahr
+= 1
+[tuer]
+> Der Offizier steht auf und schließt die Tür. „Das habe ich nicht gehört“, sagt er. Und nach einer Weile: „Sie wissen, dass sie noch einmal starten. Alle. Sobald man sie holt.“
+:rueck
+= 1 dunkel
+[nacht]
+> In der Nacht zum 9. Mai holt ein Transportflugzeug die Männer von Kikai zurück. Ihre Maschinen sind verbrannt. Man hat schon neue für sie.
+= 1-2
+[shiina nah lächelt kanoya laub]
+shiina: Herr Oberleutnant. Sie haben noch einen Brief von mir.
+[ren nah ernst links kanoya laub]
+ren: In der Dose. Zu.
+[shiina augen ruhig]
+shiina: Ich würde ihn gern selbst einwerfen.
+= 1
+[shiina nah lächelt kanoya laub]
+> Er geht damit zum Briefkasten am Bahnhof, wie jeder andere Mensch. Auf dem Rückweg kauft er sich ein Reisgebäck und isst es sehr langsam.
+= 2
+[brett]
+> Zwei Tage später steht sein Name wieder angeschlagen.
+[ren augen trauer links]
+ren (denkt): Dreizehn Tage. Ich habe ihm dreizehn Tage gegeben. Ist das viel?
+-> zweig
+:wasser
+= 1
+[meer]
+> Ein Wachboot zieht ihn aus dem Wasser. Hinter ihm ist niemand mehr. Die nächsten Kolonnen führt ein anderer.
+= 2
+[kuze nah müde baracke]
+kuze: Sie sind trotzdem gekommen, jeden Abend. Sie haben gefragt, wo der mit der Dose liegt.
+[dose voll]
+> Er stellt sie auf die Bettdecke. Sie klappert nicht mehr.
+:zweig
+= 2
+[zweige laub]
+> Im Mai haben sie nur noch grüne Zweige.
+[kiyo nah ernst kanoya laub]
+kiyo: Ich fahre am Sonntag zu meiner Tante nach Kagoshima. Dort liest niemand, was man einwirft. Haben Sie noch den von Herrn Toda?
+= 2
+[ren nah schreck links kanoya laub]
+ren: Wissen Sie, was passiert, wenn man ihn bei Ihnen findet?
+[kiyo nah kalt kanoya laub]
+kiyo: Ich habe ihm gewinkt. Ich habe gelacht dabei. Jetzt möchte ich auch einmal etwas Richtiges tun.
+? Ihr Todas Brief geben. -> post {herz+1, set todapost}
+? „Nein. Nicht auch noch Sie.“ -> behalt {set todadose}
+:post
+= 1
+[kiyo nah lächelt kanoya laub]
+> Sie näht ihn in den Saum ihres Rocks. Am Montag steht sie wieder am Rand der Piste und nickt, ein einziges Mal.
+= 1
+[pflaume]
+> Eine Woche später liegt in der Post ein Päckchen, „an den Herrn mit der Dose“. Darin eine eingelegte Pflaume, sonst nichts. Sie ist so sauer, dass ihm die Augen tränen.
+-> schluss
+:behalt
+= 2
+[ren nah trauer links kanoya laub]
+ren: Nach dem Krieg bringe ich ihn selbst hin. Alle.
+[kiyo nah weint kanoya laub]
+kiyo: Dann müssen Sie aber übrig bleiben, Herr Offizier.
+:schluss
+= 1
+[brett]
+> Mitte Mai hängt eine neue Liste aus. Der letzte Name ist mit dickerer Tusche nachgezogen, als hätte jemand Angst, man könnte ihn übersehen.
+= 2
+[kenta nah lacht kanoya laub]
+kenta: Arai Kenta, achtzehn! Man sagt, Sie nehmen Briefe an, Herr Oberleutnant. Ich habe keinen. Ich kann nur reden.
+[ren augen schreck links]
+ren (denkt): Arai. So hieß schon einmal einer.
+@ende m15
 `,
 };

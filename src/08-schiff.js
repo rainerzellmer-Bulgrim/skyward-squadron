@@ -13,7 +13,7 @@ const siTank=()=>SI.ph===3?Math.max(0,SI.tk-(SI.weg==='spaet'?SI.tk*Math.min(1,S
 const siUhr=()=>SI.ph===3?siKurve([[0,SI.uh],[17,SI.L.knall]],SI.hq):siKurve(SI.L.uhr,lt);
 const siZeit=m=>String(m/60|0).padStart(2,'0')+':'+String(Math.floor(m%60)).padStart(2,'0');
 /* Funkspruch: der erste Sprecher der Liste, der noch da ist; Ren und die Funkstelle immer */
-const siSag=z=>{const w=z.find(([w])=>{const a=al.find(a=>a.sw&&a.who===w);return ['ren','funk'].includes(w)||a&&flying(a)});if(w)radio(w[0],w[1])};
+const siSag=z=>{const w=z.find(([w])=>{const a=al.find(a=>(a.sw||KO&&a.jagd)&&a.who===w);return ['ren','funk'].includes(w)||a&&flying(a)});if(w)radio(w[0],w[1])};
 /* Platz im Verband: gemeinsame Kursänderungen, beim Heimflug bleiben die Schiffe zurück */
 function siFahrt(a,dt){const p=a.hx*.7,q=a.k==='yamato'?1:.82,ox=a.x;a.x=a.hx+SI.kx*q+Math.sin(lt*.23+p)*4;a.y=a.hy+SI.ay+SI.ky*q+Math.sin(lt*.17+p*2)*5;if(dt>0){const w=cl2((a.x-ox)/dt*.011,-.17,.17);a.yaw=(a.yaw||0)+(w-(a.yaw||0))*Math.min(1,dt*1.5)}}
 /* Treffer: Leuchtspur und Bomben zeigen Wirkung, das Schicksal der Schiffe steht im Drehbuch */

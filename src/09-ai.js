@@ -18,7 +18,7 @@ function joinGrp(e,o){const d=e.d;let G=o.gid!=null?GRPS.get('g'+o.gid):null;
 const lead=e=>{const G=e.grp;if(!G)return e;for(const m of G.m)if(aliveFtr(m))return m;return e};
 const mate=e=>{const G=e.grp;if(!G)return null;let b=null,m=1e12;for(const q of G.m)if(q!==e&&aliveFtr(q)){const k=(q.x-e.x)**2+(q.y-e.y)**2;if(k<m){m=k;b=q}}return b};
 /* Ziele für den Begleitschutz: alle fliegenden, verwundbaren Verbündeten */
-const escortees=()=>al.filter(a=>flying(a)&&!a.inv&&a.st!=='dive'); // Maschinen, die das Drehbuch schützt, sind kein Ziel der Angreifer
+const escortees=()=>al.filter(a=>flying(a)&&!a.inv&&!a.deckg&&a.st!=='dive'); // Maschinen, die das Drehbuch schützt, sind kein Ziel der Angreifer
 /* Aufgabe einer Rotte: binden (den Spieler beschäftigen) oder angreifen (die Verbündeten). In Schwärmen teilt sich das: die erste Rotte so, die zweite anders */
 function roleOf(e,o){const G=e.grp,d=e.d;if(o.tg||o.ta!=null)return'strike';
  if(!G.role)G.role=escortees().length&&R()<d.tgt?'strike':'bind';

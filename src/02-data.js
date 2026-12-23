@@ -134,6 +134,7 @@ const AL={
  suisei:{n:'D4Y1 Suisei',s:'suisei',hp:12,r:25,bom:1,gun:{rate:1.2,rng:180,v:560}},    // Sturzkampfbomber, schnell, aber ohne Schutz für Tanks und Besatzung
  zerob:{n:'A6M5 mit Bombe',s:'zerob',hp:15,r:22,last:1},  // 250 kg unter dem Rumpf: träge, unbewaffnet im Verband, Ziel des Begleitschutzes (Mission 8)
  zerobb:{n:'A6M5 mit Bombe',s:'zerobb',hp:15,r:22,last:1}, // mit dem weißen Rumpfband von Arai
+ valb:{n:'D3A mit Bombe',s:'val',hp:18,r:26,last:1}, // Sturzkampfbomber aus einem Schulverband, langsam, ohne Schützen (Mission 15)
  schul:{n:'A6M2-K',s:'a6m2k',hp:40,r:22}, // Flugschüler in Formation (Mission 6)
  betty:{n:'G4M1',s:'betty',hp:80,r:52,gun:{rate:.9,rng:230,v:560}},      // Heckstand mit 20 mm, Rumpfstände mit 7,7 mm
  ...AL_OWN,
@@ -526,6 +527,64 @@ const M14={id:'m14',after:'m14_nach',before:'m14_vor',name:'Das letzte Schiff',d
  note:'Am 7. April 1945 sank die Yamato auf dem Weg nach Okinawa, angegriffen von 386 Trägerflugzeugen. Von 3.332 Mann überlebten rund 270. Auch die Yahagi und vier der acht Zerstörer gingen verloren, die Amerikaner verloren zehn Flugzeuge. Jagdschutz gab es nur bis etwa zehn Uhr, mittags war kein japanischer Jäger mehr da: Rens Schwarm, die Hülse und die Lampe sind erfunden. Ob das Öl nur für einen Weg reichte, ist umstritten.'};
 /* ===== KAMPAGNE: 19 Missionen in vier Akten (siehe Story-Dokument). script fehlt = in Vorbereitung ===== */
 const ACTS=['Akt I · Weißer Reiher · 1943','Akt II · Akane · 1944','Akt III · Feuersturm · 1944/45','Akt IV · Kikusui · 1945'];
+/* Mission 15: dreimal derselbe Weg. Flugfeld Kanoya auf der Hochebene von Ōsumi, Küste, offene See, das flache Kikai mit seinem Notlandeplatz, dann die Vorposten.
+   Kartenbild frei nach der Lage der Orte; jeder Flug beginnt bei D. rand = x der Schülerinnen, ton = Kirschbäume (1 Blüte, 2 letzte Blüten, 3 Laub) */
+const F15=[0,7600,15200],K15=[62,214,262];
+const kanoya15=(D,ton)=>({
+ coast:[[D-700,-240],[D-420,640],[D+1120,640],[D+1420,420],[D+1700,190],[D+2050,96],[D+2400,-240]],
+ structs:[{t:'strip',x:240,d:D+360,w:84,h:1240,a:0},{t:'road',x1:392,d1:D-300,x2:398,d2:D+1120,w:7},{t:'road',x1:398,d1:D+940,x2:60,d2:D+1050,w:6},
+  ...[[436,120],[440,300],[434,520]].map(([x,d])=>hz(x,D+d,54,34,ROOF,0)),...town(420,462,D+620,D+1000,9,D+5),...town(20,86,D+90,D+420,8,D+7),...dorf(120,D+1160,9,D+9,60),...dorf(60,D+1640,8,D+11,44)],
+ kirsch:[[330,D+460,13,330,ton],[150,D+560,11,300,ton],[372,D+1010,40,9,ton]]});
+const kikai15=(D,x)=>({isl:{x,d:D+3410,rx:x<100?96:132,ry:330,s:5,h:.75,clear:1},structs:[{t:'strip',x,d:D+3410,w:34,h:420,a:0},{t:'road',x1:x+30,d1:D+3230,x2:x+44,d2:D+3590,w:5},...dorf(x+(x<100?58:72),D+3330,7,D+13,34)]});
+const platz15=D=>({x:240,d:D+330,rx:236,ry:930,s:2,h:.36,clear:1});
+const TER_M15=(()=>{const A=F15.map((D,i)=>kanoya15(D,i+1)),B=F15.map((D,i)=>kikai15(D,K15[i]));return{type:'coast',pal:'kyushu',seed:415,open:0,ch:1,coast:A.flatMap(a=>a.coast),islands:[...F15.map(platz15),...B.map(b=>b.isl)],structs:[...A.flatMap(a=>a.structs),...B.flatMap(b=>b.structs)],kirsch:A.flatMap(a=>a.kirsch),defs:[]}})();
+/* Kräfteverhältnis nach der Geschichte (NHHC H-Gram 45 „Okinawa“, Wikipedia „Operation Kikusui“, „USS Laffey (DD-724)“, „343rd Naval Air Group“): Kikusui Nr. 2 (12./13. April) brachte rund 185 Tokkō-Maschinen,
+   Nr. 3 (15./16. April) rund 165 und noch einmal etwa so viele Jäger und Bomber (andere Quellen nennen höhere Zahlen), Nr. 4 fiel auf den 27./28. April. Davor lag ein Ring aus Vorposten, Zerstörer mit kleinen Begleitschiffen
+   und Radar, darüber ständig Hellcats und Corsairs. Am 12. April stiegen von der 343. Gruppe 34 Jäger auf, zwölf kamen nicht zurück. Am 16. April trafen fünf oder sechs Maschinen den Zerstörer Laffey, der nicht sank; die Pringle sank.
+   Im Spiel: je Flug vier bis fünf Bombenträger und drei bis fünf Shiden-Kai gegen 20 bis 23 Jäger in Rotten, am Ende ein Zerstörer mit zwei Begleitern. Die Maschinen werden von Flug zu Flug älter:
+   Zeros mit 250-kg-Bombe, dann Sturzkampfbomber D3A aus den Schulverbänden. Der Weg über Kikai stimmt (Notlandeplatz der Marine), Rens Flüge und die Namen sind erfunden. */
+const s15=(t0,...S)=>S.flat().map(s=>({...s,t:s.t+t0})),T2=73,T3=160;
+// Angriff auf die Kolonne: von hinten unten, von links, von rechts, von vorn
+const KS={tg:'kol',from:'s'},KL={tg:'kol',x:-46,y:330},KR={tg:'kol',x:526,y:330},KV={tg:'kol'};
+const M15={id:'m15',after:'m15_nach',before:'m15_vor',name:'Kirschblütenzweige',date:'12. bis 28. April 1945',place:'vor Okinawa',act:3,layer:'Meer',pl:'n1k2',terrain:TER_M15,v:84,still:1,zelle:2,jgk:'shiden',jg:{dm:.1,acc:.3},titel:'DREI FLÜGE',wort:'Zurückgekehrt',
+ art:['zerob','val','shiden','usdd','usde'],obj:'Führ sie bis zu den Vorposten. Sie fliegen dir nach, egal wohin.',goal:{t:'kolonne'},allies:[],
+ kolonne:{v:84,hp:.45,halt:170,warte:9,deckung:[{k:'shiden',x:80,y:300,jagd:1,inv:1,who:'kuri',wenn:'m13_kuri'},{k:'shiden',x:150,y:250,jagd:1,inv:1,who:'natsume',wenn:'m13_natsume'},{k:'shiden',x:330,y:250,jagd:1,inv:1,who:'iwase',wenn:'m13_iwase'},{k:'shiden',x:400,y:300,jagd:1}],
+  sag:{leer:[['natsume','Hinter Ihnen ist niemand mehr, Oberleutnant.'],['ren','Ich sehe mich um. Da ist nur noch Himmel.']],
+   motor:[['iwase','Der Letzte raucht! Kubota, sein Motor stottert!'],['ren','Kubota. Sein Motor stottert. Kikai ist nicht mehr weit.']],
+   kreis1:[['natsume','Der Notlandeplatz! Kreisen Sie, dann sieht er ihn!'],['ren','Da ist der Platz. Wenn ich kreise, sieht er ihn.']],
+   runter:[['iwase','Er geht runter. Er steht! Er steht auf dem Flügel und winkt!'],['ren','Er rollt aus. Einer steht. Einer.']],
+   wasser:[['iwase','Er schafft es nicht. Er geht aufs Wasser …'],['ren','Er kommt nicht mehr hinüber. Ich hätte kreisen müssen.']],
+   kreis2:[['natsume','Kikai, Oberleutnant. … Diesmal raucht keiner.'],['ren','Kikai. Diesmal raucht keiner.']],
+   weiter:[['ren','Kurs halten. Sie halten ihn auch.']],
+   frage:[['natsume','Oberleutnant? Der Auftrag liegt weiter südlich.'],['iwase','Oberleutnant? Die landen alle!'],['kuri','Herr Oberleutnant? Die landen ja alle.'],['funk','Kanoya an Begleitschutz. Warum halten Sie?']],antwort1:'Motorstörung.',
+   frage2:[['natsume','Bei wem?'],['iwase','Bei welcher Maschine?'],['kuri','Bei wem denn?'],['funk','Bei welcher Maschine?']],antwort2:'Bei allen.'},
+  fluege:[
+   {D:F15[0],tag:'12. April',briefe:1,bluete:1,zahl:17,rand:298,kikai:[K15[0],F15[0]+3410],leute:[['zerob','Toda',{inv:1}],['zerob','Nemoto'],['zerob','Ishii'],['zerob','Kubo']],
+    gruss:[['ren','Toda fliegt an mir vorbei. Er winkt, als stiege er in einen Zug.']],karte:()=>['12. April. Vier folgten mir.','Zurück kam ich.','Am Abend standen fünf vor der Baracke.','Jeder hatte einen Brief.']},
+   {D:F15[1],tag:'16. April',briefe:6,bluete:2,zahl:14,rand:296,kikai:[K15[1],F15[1]+3410],leute:[['zerob','Okabe'],['zerob','Senda'],['valb','Takeda'],['valb','Hara'],['zerob','Kubota',{inv:1,pid:'n1'}]],
+    gruss:[['ren','Okabes Haube steht offen. Er wollte die Luft riechen, hat er gesagt.','Okabe'],['ren','Sie ziehen vorbei. Keiner sieht her.']],karte:I=>['16. April. Fünf folgten mir.',I.notl?'Kubota liegt auf Kikai. Zurück kam ich.':'Zurück kam ich.','Dann kamen die Nächsten.','Einer fragte, ob in der Dose noch Platz ist.']},
+   {D:F15[2],tag:'28. April',briefe:11,bluete:3,zahl:11,rand:296,kikai:[K15[2],F15[2]+3410],leute:[['valb','Shiina',{inv:1}],['valb','Kataoka'],['zerob','Nishio'],['valb','Hamada'],['valb','Uno']],
+    gruss:[['ren','Shiina wackelt mit den Flügeln. Das hat er von mir.']],karte:I=>I.weg==='kikai'?['28. April. Fünf folgten mir.',I.da>1?['','','Zwei','Drei','Vier','Fünf'][I.da]+' stehen auf Kikai.':'Einer steht auf Kikai.','Im Bericht steht: Motorstörung.']:['28. April. Fünf folgten mir.','Zurück kam ich.','In der Dose liegen elf Briefe.']}]},
+ script:[...s15(0,evt(0,'flug',{n:0}),say(1.2,'ren','Da stehen sie wieder, am Rand der Piste. Eine ganze Schulklasse. Mit Kirschzweigen.'),evt(5.5,'abschirm'),
+   ...grp(11.5,'f6f5',3,110,120,0.4),...grp(16.5,'f4ud',2,90,300,0.4,KS),...grp(21,'f6f5',3,80,150,0.3,KL),...grp(25.5,'f4ud',2,130,220,0.4,{from:'s'}),...grp(28,'f6f5',2,170,140,0.4,{...KS,dmin:1}),...grp(31.5,'f4ud',3,90,150,0.35,KS),...grp(36.5,'f6f5',2,120,240,0.4,KS),...grp(39,'f6f5',2,150,180,0.4),...grp(43,'f4ud',3,90,150,0.35,KR),
+   say(7.5,'ren','Sie haben kein Funkgerät. Den Kompass hat ihnen gestern jemand erklärt. Sie haben nur mich.'),
+   er(14,['natsume','Zieh nach links, und sie ziehen nach links. Wie Entenküken, Oberleutnant.'],['iwase','Sehen Sie sich um! Die fliegen jeden Bogen nach!'],['ren','Ich weiche aus, und sie weichen aus. Einer nach dem andern, wie an einer Schnur.']),
+   evt(20,'schauer',{s:[[330,92],[250,70,210]]}),er(21.5,['natsume','Schauer voraus. Da drin findet uns keiner.'],['iwase','Regen voraus! Durch den Regen, da sehen die nichts!'],['ren','Regen voraus. Im Regen findet uns keiner.']),
+   er(29.5,['iwase','Links die flache Insel, das ist Kikai. Notlandeplatz der Marine. Nur dass Sie es wissen.'],['kuri','Links, Kikai! Da ist ein Notlandeplatz, steht auf der Karte!'],['ren','Links Kikai, ganz flach. Notlandeplatz der Marine. Das merke ich mir.']),
+   evt(38,'schauer',{s:[[140,88]]}),
+   say(47,'ren','Rauch am Horizont. Die Vorposten. Ab hier brauchen sie mich nicht mehr.'),evt(48.5,'flotte',{s:[['usde',118,96],['usdd',248,34],['usde',376,112]]}),evt(56,'linie')),
+  ...s15(T2,evt(0,'flug',{n:1}),say(1.4,'ren','Vier Tage. Auf den Zweigen sind mehr Blätter als Blüten. Sie winken trotzdem.'),evt(5.5,'abschirm'),
+   ...grp(10.5,'f4ud',3,110,130,0.35,KV),...grp(15,'f6f5',3,90,150,0.4),...grp(18.5,'f6f5',2,130,220,0.3,KS),...grp(22.5,'f4ud',2,130,220,0.4,KS),...grp(26,'f6f5',2,160,160,0.4,{...KS,dmin:1}),...grp(46,'f6f5',4,80,110,0.35,KL),...grp(51,'f4ud',2,120,240,0.5,{from:'s'}),...grp(54,'f6f5',3,90,150,0.4,KS),...grp(58.5,'f4ud',2,150,180,0.4,KR),
+   say(7.5,'funk','Kanoya an Begleitschutz. Feindjäger über Amami. Führen Sie bis zu den Vorposten, dann umkehren.'),evt(13,'schauer',{s:[[150,88],[214,64,200]]}),
+   evt(20.5,'motor',{id:'n1'}),evt(29,'kreis',{}),evt(49,'schauer',{s:[[330,90]]}),
+   say(61,'ren','Es stehen mehr Rauchsäulen da als beim letzten Mal.'),evt(61.5,'flotte',{s:[['usde',92,112],['usdd',230,40],['usde',364,88]]}),evt(69,'linie')),
+  ...s15(T3,evt(0,'flug',{n:2}),say(1.4,'ren','Keine einzige Blüte mehr. Sie haben grüne Zweige abgebrochen.'),evt(5.5,'abschirm'),
+   ...grp(10.5,'f6f5',3,90,150,0.35,KV),...grp(15,'f4ud',2,100,280,0.4,KS),...grp(18.5,'f6f5',3,140,100,0.4,KS),...grp(22.5,'f4ud',2,120,240,0.4),...grp(25.5,'f6f5',2,150,180,0.4,{...KS,dmin:1}),...grp(46,'f4ud',4,80,110,0.35,KL),...grp(51,'f6f5',3,100,140,0.4,KS),...grp(55.5,'f4ud',2,130,220,0.4,KS),...grp(58.5,'f6f5',2,150,180,0.4,KR),
+   say(7.5,'ren','Maschinen aus der Flugschule. In Shiinas Bordbuch stehen neununddreißig Stunden.'),evt(13.5,'schauer',{s:[[320,90],[240,66,190]]}),
+   evt(29,'kreis',{alle:1}),evt(49,'schauer',{s:[[170,90]]}),
+   say(60,'ren','Die Linie. Ich kenne sie jetzt wie eine Haustür.'),evt(60.5,'flotte',{s:[['usde',126,96],['usdd',262,36],['usde',396,112]]}),evt(68,'linie'))],
+ objs:[{id:'n1',t:'Kubota landet auf Kikai',kind:'kolonne',hidden:1}],
+ note:'Kikusui, „schwimmende Chrysanthemen“, hießen die zehn Massenangriffe auf die Flotte vor Okinawa. Allein im April 1945 waren es vier. Viele Flieger fielen, bevor sie ein Schiff erreichten; viele waren Studenten und Schüler der Marine. Schülerinnen, die mit Zweigen winkten und Briefe an der Zensur vorbeitrugen, sind aus Chiran belegt, dem Platz des Heeres. Belegt ist auch, dass ein Notgelandeter wenige Tage später noch einmal starten musste. Rens Flüge, die Namen und die Landung auf Kikai sind erfunden.'};
 const LEVELS=[
 {id:'m1',after:'m1_nach',before:'m1_vor',name:'Brennendes Wasser',date:'7. April 1943',place:'Guadalcanal',act:0,layer:'Meer mit Inseln',pl:'a6m2',terrain:TER_M1,
  obj:'Bring die Sturzkampfbomber zu den Schiffen vor Guadalcanal.',goal:{t:'escort',ally:'val',need:[2,3,3]},
@@ -571,6 +630,6 @@ const LEVELS=[
   say(112,'koji','Sie lassen ab. Halt durch, Ren. Noch eine Stunde bis Buin.'),evt(118,'end')],
  objs:[{id:'n1',t:'Vier Corsairs vor dem Motortreffer',kind:'kills',ty:'f4u',n:4}],
  note:'Am 12. Juni 1943 fingen rund neunzig alliierte Jäger einen japanischen Jagdvorstoß nordwestlich und östlich der Russell-Inseln ab. 25 japanische Maschinen gingen verloren, die Alliierten verloren fünf amerikanische und eine neuseeländische. Schon am 7. Juni hatte ein ähnlicher Vorstoß über den Inseln schwere Verluste gebracht.'},
-M4(0),M4(1),M5(0),M5(1),M6(0),M6(1),M7,M8(0),M8(1),M9,M10,M11,M12,M13,M14,
-...[['Kirschblütenzweige','April 1945','vor Okinawa',3,'Meer'],['Kentas Flug','Mai 1945','vor Okinawa',3,'Meer'],['Mustangs','Juli 1945','Kantō-Ebene',3,'Land: Bahnknoten'],
- ['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+15),name,date,place,act,layer,terrain:TER_M1}))];
+M4(0),M4(1),M5(0),M5(1),M6(0),M6(1),M7,M8(0),M8(1),M9,M10,M11,M12,M13,M14,M15,
+...[['Kentas Flug','Mai 1945','vor Okinawa',3,'Meer'],['Mustangs','Juli 1945','Kantō-Ebene',3,'Land: Bahnknoten'],
+ ['Grüne Kreuze','19. August 1945','Kisarazu',3,'Meer und Wolken'],['Letzter Flug','22. August 1945','Sagami-Bucht',3,'Wolken und Meer']].map(([name,date,place,act,layer],i)=>({id:'m'+(i+16),name,date,place,act,layer,terrain:TER_M1}))];

@@ -29,7 +29,7 @@ function boot(save, ih = 800) {
     get st(){return st}, get P(){return P}, get en(){return en}, get pb(){return pb}, get eb(){return eb}, get al(){return al}, get SAVE(){return SAVE}, get RES(){return RES},
     get lvl(){return lvl}, get TER(){return TER}, get V(){return V}, get lt(){return lt}, get cy(){return cy}, set dif(v){dif=v}, get dif(){return dif}, get MG(){return MG}, get fx(){return fx}, DIF, GRPS, eraOf, datum, get ERA(){return ERA},
     PL, EN, AL, GUNS, LEVELS, SCENES, CH, BG, MPL, MPOSE, EXB, LAY, mComp, story, mTap, newCampaign, resume, startMissionId, afterMission, startLevel, action,
-    openLog, campTap, campDown, campMove, campUp, titleTap, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3, MX, ownShips, shipHit, signal, sigOpen, sigTS, KPRIO, TONP, tonFrame, tonBtn, get Klang(){return Klang}, mCond, mEff, replayM, pauseTap, get XT(){return XT}, get XB(){return XB}, get RPL(){return RPL}, appBack, appPause, appResume, get FN(){return FN}, get S(){return S}, feZiel, riOrt, RMOT, feGlut, get SIGO(){return SIGO}, ENDEN, film, get UEB(){return UEB}, get ZW(){return ZW}, get ZG(){return ZG}, get LZ(){return LZ}, get RI(){return RI}, get BZ(){return BZ}, zugHit, brueckeHit, zugHalt, bzWagen, get OBS(){return OBS}, riTrifft, windO, dunkel, MEV, objSet, get SW(){return SW}, swM, swWeg, klappen, get SI(){return SI}, siHeim, siTank, siUhr, siHit, siY, get JST(){return JST}, lastAll, zgText, set st(v){st=v},
+    openLog, campTap, campDown, campMove, campUp, titleTap, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3, MX, ownShips, shipHit, signal, sigOpen, sigTS, KPRIO, TONP, tonFrame, tonBtn, get Klang(){return Klang}, mCond, mEff, replayM, pauseTap, get XT(){return XT}, get XB(){return XB}, get RPL(){return RPL}, appBack, appPause, appResume, get FN(){return FN}, get S(){return S}, feZiel, riOrt, RMOT, feGlut, get SIGO(){return SIGO}, ENDEN, film, get UEB(){return UEB}, get ZW(){return ZW}, get ZG(){return ZG}, get LZ(){return LZ}, get RI(){return RI}, get BZ(){return BZ}, zugHit, brueckeHit, zugHalt, bzWagen, get OBS(){return OBS}, riTrifft, windO, dunkel, MEV, objSet, get SW(){return SW}, swM, swWeg, klappen, get SI(){return SI}, get KO(){return KO}, koDa, koLeute, siHeim, siTank, siUhr, siHit, siY, get JST(){return JST}, lastAll, zgText, set st(v){st=v},
   };`;
   const fn = new Function(...Object.keys(env), bundleJs() + '\n' + api);
   return fn(...Object.values(env));
@@ -70,7 +70,7 @@ test('Drehbuch: Szenen, Sprünge, Figuren, Bilder, Seiten und Missionen stimmen'
     for (const o of ops) {
       if (o.k === 'page') { page(); assert.ok(g.LAY[o.lay], `${id}: Layout ${o.lay}`); slots = g.LAY[o.lay].length; }
       if (o.k === 'pan') { const t = o.toks[0]; assert.ok(g.CH[t] || g.BG[t] || g.MPL[t], `${id}: Bild ${t}`); if (o.c) cond = 1; else used++;
-        for (const k of o.toks.slice(1)) assert.ok(g.BG[k] || g.EXB[k] || g.MPOSE[k] || k[0] === '#' || (k[0] === '~' && g.MX[k.slice(1)]) || ['nah', 'augen', 'halb', 'profil', 'rücken', 'cockpit', 'links', 'rechts', 'schatten', 'haube', 'brille', 'fokus', 'linien', 'regen', 'silh', 'formation', 'brennt', 'dunkel', 'spiegel', 'ruhig', 'strich', 'liste', 'jacke', 'voll', 'gerade'].includes(k), `${id}: Zusatz ${k}`); }
+        for (const k of o.toks.slice(1)) assert.ok(g.BG[k] || g.EXB[k] || g.MPOSE[k] || k[0] === '#' || (k[0] === '~' && g.MX[k.slice(1)]) || ['nah', 'augen', 'halb', 'profil', 'rücken', 'cockpit', 'links', 'rechts', 'schatten', 'haube', 'brille', 'fokus', 'linien', 'regen', 'silh', 'formation', 'brennt', 'dunkel', 'spiegel', 'ruhig', 'strich', 'liste', 'jacke', 'voll', 'gerade', 'laub'].includes(k), `${id}: Zusatz ${k}`); }
       if (o.k === 'say' && o.w) assert.ok(g.CH[o.w], `${id}: Figur ${o.w}`);
       if (o.k === 'jump') { assert.ok(o.to in lab, `${id}: Marke ${o.to}`); if (!o.c) [used, slots] = atCh; } // nächster Zweig beginnt beim Stand der Entscheidung
       if (o.k === 'choice') atCh = [used, slots];
@@ -115,6 +115,7 @@ test('Akt II: alte Spielstände am Ende von Akt I gehen mit Mission 6 weiter, be
     g.mTap(240, 400); assert.equal(g.MG.id, 'm12_vor', 'nach Mission 11 kommt Mission 12'); assert.equal(play(g, o => heim ? o.length - 1 : 0, () => heim ? 'down' : 'win'), 'ende'); assert.equal(g.MG.endp, 'm12'); assert.ok(heim ? g.SAVE.sto.f.tomdavor : g.SAVE.sto.f.tomschuss);
     g.mTap(240, 400); assert.equal(g.MG.id, 'm13_vor', 'nach Mission 12 kommt Mission 13'); assert.equal(play(g, o => heim ? o.length - 1 : 0, () => heim ? 'down' : 'win'), 'ende'); assert.equal(g.MG.endp, 'm13'); assert.ok(heim ? g.SAVE.sto.f.zurmaschine : g.SAVE.sto.f.amtisch);
     g.mTap(240, 400); assert.equal(g.MG.id, 'm14_vor', 'nach Mission 13 beginnt Akt IV'); assert.equal(play(g, o => heim ? o.length - 1 : 0, () => heim ? 'down' : 'win'), 'ende'); assert.equal(g.MG.endp, 'm14'); assert.ok(heim ? g.SAVE.sto.f.kuzestumm && g.SAVE.sto.f.kuzenein : g.SAVE.sto.f.kuzewahr && g.SAVE.sto.f.kuzeja);
+    g.mTap(240, 400); assert.equal(g.MG.id, 'm15_vor', 'nach Mission 14 kommt Mission 15'); assert.equal(play(g, o => heim ? o.length - 1 : 0, () => heim ? 'down' : 'win'), 'ende'); assert.equal(g.MG.endp, 'm15'); assert.ok(heim ? g.SAVE.sto.f.todadose : g.SAVE.sto.f.brieftoda && g.SAVE.sto.f.todapost);
     g.mTap(240, 400); assert.equal(g.st, 'log'); g.render(); g.st = 'title'; g.render(); g.titleTap(240, 580); assert.equal(g.st, 'log', 'hier endet die Geschichte bisher');
   }
 });
@@ -522,7 +523,7 @@ test('Geschichte: jeder Weg führt zum Aktende, jede Szene, Zeile und Antwort is
       } else if (o.k === 'scene') return go(o.id, 0, { ...S.f });
       else if (o.k === 'mission') {
         const L = g.LEVELS.find(l => l.id === o.id), f0 = { ...S.f }, ob = L.objs || [], b = L.base || L.id; assert.ok(L.script, 'Mission ohne Drehbuch: ' + o.id);
-        for (const r of ['win', 'lose', 'down']) for (let i = 0; i < 1 << ob.length; i++) { const x = { ...f0, [b]: r, ruf: (+f0.ruf || 0) + (L.still ? 0 : r === 'win' ? 1 : -1) }; ob.forEach((q, j) => { x[b + '_' + q.id] = i >> j & 1; }); if (L.schiff) x[b + '_weg'] = r === 'lose' ? 'spaet' : 'heim'; for (const a of L.zwei && r === 'win' ? ['ren', 'er', 'leer'] : [0]) go(L.after, 0, a ? { ...x, [L.zwei.wert]: a } : x); if (L.schwarm && !L.schiff) for (const w of r === 'down' ? ['heim'] : ['heim', 'weiter']) for (const n of [0, 1]) for (const o of [0, 1]) go(L.after, 0, { ...x, [b + '_weg']: w, [b + '_kuri']: w === 'heim' ? 1 : 0, [b + '_natsume']: n, [b + '_iwase']: o }); if (L.zeuge && r === 'win') for (const n of [0, 3]) go(L.after, 0, { ...x, [b + '_an']: n }); if (L.last && r === 'win') for (const z of ['selbst', 'hand', ...(g.dunkel(x) ? ['ende'] : [])]) go(L.after, 0, { ...x, [b + '_zug']: z }); } return;
+        for (const r of ['win', 'lose', 'down']) for (let i = 0; i < 1 << ob.length; i++) { const x = { ...f0, [b]: r, ruf: (+f0.ruf || 0) + (L.still ? 0 : r === 'win' ? 1 : -1) }; ob.forEach((q, j) => { x[b + '_' + q.id] = i >> j & 1; }); if (L.schiff) x[b + '_weg'] = r === 'lose' ? 'spaet' : 'heim'; for (const a of L.zwei && r === 'win' ? ['ren', 'er', 'leer'] : [0]) go(L.after, 0, a ? { ...x, [L.zwei.wert]: a } : x); if (L.schwarm && !L.schiff) for (const w of r === 'down' ? ['heim'] : ['heim', 'weiter']) for (const n of [0, 1]) for (const o of [0, 1]) go(L.after, 0, { ...x, [b + '_weg']: w, [b + '_kuri']: w === 'heim' ? 1 : 0, [b + '_natsume']: n, [b + '_iwase']: o }); if (L.kolonne && r === 'win') for (const w of ['kikai', 'flotte']) go(L.after, 0, { ...x, [b + '_weg']: w, [b + '_da']: w === 'kikai' ? 3 : 0 }); if (L.zeuge && r === 'win') for (const n of [0, 3]) go(L.after, 0, { ...x, [b + '_an']: n }); if (L.last && r === 'win') for (const z of ['selbst', 'hand', ...(g.dunkel(x) ? ['ende'] : [])]) go(L.after, 0, { ...x, [b + '_zug']: z }); } return;
       } else if (o.k === 'ende') { const E = g.ENDEN[o.id]; assert.ok(E, 'Schlussseite fehlt: ' + o.id); assert.ok(E.ls({ ...S.f }).filter(Boolean).every(t => typeof t === 'string')); if (E.next) return go(E.next, 0, { ...S.f }); enden++; return; }
     }
     assert.fail('Sackgasse in ' + id);
@@ -787,4 +788,42 @@ test('Drehbuch: kein Ereignisname ist zweimal vergeben (sonst überschreibt eine
   const js = bundleJs(), n = {}; let teile = 0;
   for (const m of js.matchAll(/(?:const MEV=\{|Object\.assign\(MEV,\{)([\s\S]*?)\n\}/g)) { teile++; for (const e of m[1].matchAll(/^ (\w+)(?:\(|:)/gm)) if (!/^(if|for|while)$/.test(e[1])) (n[e[1]] ??= []).push(teile); }
   assert.ok(teile >= 8, 'Teile: ' + teile); assert.ok(n.boe && n.regenwand && n.riesen); const doppelt = Object.entries(n).filter(e => e[1].length > 1).map(e => e[0]); assert.deepEqual(doppelt, []);
+});
+
+/* Mission 15: führt die Kolonne; kreis bestimmt, über welchem Kreis Ren bleibt (1 = Kubota, 2 = alle) */
+function kolonne(g, kreis, bis = 1e9) {
+  const log = { linie: [], starts: 0, max: 0, dose: [] }; let ph = 0, n = -1;
+  for (let k = 0; k < 60 * 270 && g.st === 'play' && g.lt < bis; k++) {
+    const K = g.KO, P = g.P; P.inv = 9; const t = g.en.filter(e => !e.d.g && e.y > 0 && e.y < 560).sort((a, b) => b.y - a.y)[0];
+    P.tx = t ? t.x : 240; P.ty = 600; if (K.kr && K.kr.st === 'offen' && K.kr.y > 100 && kreis.includes(K.kr.alle ? 2 : 1)) { P.tx = K.kr.x; P.ty = K.kr.y; }
+    P.cf = t && Math.abs(t.x - P.x) < 24 ? 1 : 0; g.bg(1 / 60); g.sim(1 / 60); if (k % 20 === 0) g.render();
+    if (K.n !== n) { n = K.n; log.starts++; log.dose.push(K.F.briefe); assert.equal(P.hp, P.hpm, 'jeder Flug beginnt mit heiler Maschine'); }
+    if (K.ph === 1 && ph !== 1) log.linie.push(g.koLeute().filter(a => a.st === 'vor').length); ph = K.ph;
+    for (const a of g.koLeute()) assert.ok(Number.isFinite(a.x + a.y + a.rot + a.gs), a.name);
+  }
+  return log;
+}
+test('Mission 15: drei Flüge, die Kolonne fliegt Rens Spur nach, keiner der Anflüge wird gezeigt oder belohnt', () => {
+  const g = boot(); g.dif = 1; g.startMissionId('m15'); const k0 = g.SAVE.sto.f.ruf; const log = kolonne(g, [1]);
+  assert.equal(g.st, 'debrief'); assert.equal(log.starts, 3); assert.deepEqual(log.dose, [1, 6, 11]); assert.equal(log.linie.length, 3); assert.equal(g.RES.f.m15_weg, 'flotte'); assert.equal(g.RES.f.m15_da, 0);
+  assert.ok(g.RES.obs.some(o => o.id === 'n1' && o.st === 'ok'), 'Kubota steht auf Kikai'); assert.equal(g.SAVE.sto.f.ruf, k0); g.render();
+  assert.equal(Object.fromEntries(g.RES.rows)['Dir gefolgt'], 14); const r = Object.fromEntries(g.RES.rows); assert.equal(r['Bis zu den Vorposten'] + r['Auf Kikai gelandet'] + r['Unterwegs gefallen'], 14, 'jeder ist gezählt');
+});
+test('Mission 15: wer über Kikai kreist, lässt alle landen; wer weiterfliegt, führt sie zur Flotte; ohne Kreis geht Kubota aufs Wasser', () => {
+  const g = boot(); g.dif = 1; g.startMissionId('m15'); kolonne(g, [2]); assert.equal(g.st, 'debrief'); assert.equal(g.RES.f.m15_weg, 'kikai'); assert.ok(g.RES.f.m15_da >= 1, 'mindestens Shiina'); assert.equal(g.koLeute().filter(a => a.st === 'steht').length, g.RES.f.m15_da);
+  assert.ok(g.RES.obs.some(o => o.id === 'n1' && o.st === 'fail'));
+  for (const F of g.LEVELS.find(l => l.id === 'm15').kolonne.fluege) for (const z of F.gruss) for (const [, n, x] of F.leute) if (z[1].includes(n)) assert.ok(z[2] === n || x?.inv, n + ' wird nur erwähnt, wenn er noch fliegt');
+});
+test('Mission 15: die Spur stimmt, im Schauer verliert der Jäger sein Ziel, Abschuss endet ohne Entscheidung', () => {
+  const g = boot(); g.dif = 1; g.startMissionId('m15');
+  for (let k = 0; k < 60 * 9; k++) { g.P.inv = 9; g.P.tx = 100; g.P.ty = 600; g.bg(1 / 60); g.sim(1 / 60); }
+  const L = g.koDa(), x = L.map(a => a.x); assert.equal(L.length, 4); for (let k = 0; k < 14; k++) { g.P.tx = 380; g.bg(1 / 60); g.sim(1 / 60); }
+  assert.ok(g.P.x > 250, 'Ren ist schon drüben'); assert.ok(L.slice(2).every((a, i) => Math.abs(a.x - x[i + 2]) < 40), 'die Hinteren sind noch auf der alten Spur');
+  for (let k = 0; k < 90; k++) { g.P.inv = 9; g.bg(1 / 60); g.sim(1 / 60); } assert.ok(g.koDa().every(a => a.x > 300), 'dann folgen sie'); assert.ok(g.P.ty <= 800 - 172);
+  g.KO.sch.push({ x: g.P.x, y: g.P.y + 60, r: 160, p: 1 }); for (let k = 0; k < 30; k++) { g.P.inv = 9; g.bg(1 / 60); g.sim(1 / 60); assert.ok(!g.en.some(e => e.tg && e.tg.deckg && (e.st === 'run' || e.st === 'warn')), 'kein Angriff im Regen'); }
+  g.endMission(0, 'Abgeschossen'); assert.equal(g.st, 'over'); assert.equal(g.RES.f.m15_weg, 'flotte'); g.render();
+});
+test('Alter Spielstand am Ende von Mission 14 geht mit Mission 15 weiter', () => {
+  const g = boot({ v: 1, sto: { at: 's:ende', done: 'm14', f: { ruf: 1, m14: 'win', kuzewahr: 1, m13_kuri: 0 }, log: [{ m: 'm14', r: 'win' }] } });
+  g.render(); g.titleTap(240, 580); assert.equal(g.st, 'manga'); assert.equal(g.MG.id, 'm15_vor'); g.startMissionId('m15'); kolonne(g, [], 8); const w = g.al.filter(a => a.jagd).map(a => a.who); assert.ok(!w.includes('kuri') && w.includes('natsume'), 'wer gefallen ist, fliegt nicht mit');
 });

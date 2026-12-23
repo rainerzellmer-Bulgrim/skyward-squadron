@@ -1177,6 +1177,8 @@ const TPAL = {
     fields: [[56, 80, 42], [48, 72, 38], [62, 84, 46], [44, 66, 34]] },
   // Seto-Inlandsee im März: graugrünes Wasser, heller Granitsand, Kiefern, Mandarinenterrassen an den Hängen (stufe = Höhenstufen)
   seto: { sh: [66, 100, 100], sh2: [30, 62, 72], lag: [84, 112, 106], coral: [84, 88, 76], sand: [150, 138, 114], wet: [116, 106, 86], veg: [92, 92, 62], veg2: [58, 70, 46], rock: [118, 110, 98], tree: [34, 54, 38], tree2: [54, 70, 42], surf: [176, 182, 178], stufe: 13 },
+  // Süd-Kyūshū im April: helle Schirasu-Asche unter dünnem Gras, frisches Grün, Kiefern; laub = Kirschbäume nach der Blüte
+  kyushu: { sh: [58, 108, 112], sh2: [24, 66, 82], lag: [92, 134, 126], coral: [94, 98, 80], sand: [156, 146, 122], wet: [122, 112, 92], veg: [96, 104, 66], veg2: [66, 82, 50], rock: [122, 114, 100], tree: [38, 60, 38], tree2: [58, 78, 44], bl: [186, 154, 156], bl2: [206, 186, 182], laub: [92, 106, 54], laub2: [76, 94, 48], surf: [186, 192, 188] },
   // Rabaul: Caldera mit Simpson-Hafen, Aschehänge der Vulkane, Plantagen und Stadt
   rabaul: { sh: [56, 112, 112], sh2: [24, 70, 84], lag: [88, 132, 124], coral: [90, 92, 76], sand: [120, 112, 96], wet: [92, 86, 74], veg: [86, 100, 60], veg2: [50, 72, 44], rock: [96, 92, 86], tree: [36, 62, 36], tree2: [58, 76, 42], palm: 1, surf: [190, 194, 190], ash: [92, 88, 82], ash2: [54, 51, 48] },
   // Kantō-Ebene im April: Winterweizen und Gerste, umgebrochene Reisfelder, geflutete Saatbeete, etwas Raps, Zedernwäldchen, Kirschbäume am Ufer
@@ -1228,6 +1230,7 @@ function clearAt(L, x, d) {
 }
 /* Kirschbäume: Reihen auf der Böschung der Flüsse mit ch:1 */
 function cherryAt(L, x, d) {
+  for (const K of L.kirsch || []) if (Math.abs(x - K[0]) < K[2] && Math.abs(d - K[1]) < K[3]) return K[4]; // feste Baumreihen am Flugfeld: 1 Blüte, 2 letzte Blüten, 3 frisches Laub
   for (const R of L.rivers || []) { if (!R.ch || d < R.lo || d > R.hi) continue; const p = R.pts, xs = x + 34 * (vnoise(d * 0.005 + L.seed, x * 0.004, 27) - 0.5); let dm = 1e9;
     for (let i = 0; i < p.length - 1; i++) dm = Math.min(dm, segDist(xs, d, p[i][0], p[i][1], p[i + 1][0], p[i + 1][1]));
     if (dm > R.w * 1.55 && dm < R.w * 1.55 + 17) return true; }
@@ -1403,7 +1406,7 @@ function terrain(L, d1, w, hgt, k) {
           if (T === undefined) { // Baum dieser Zelle einmal je Streifen auswürfeln (Dichte, Lage, Größe, steht er an Land?)
             const dn = L.type === 'land' ? 0.9 * sstep(0.6, 0.68, vnoise(qi * cs * 0.006 + 3, qj * cs * 0.006, 23) + waldAt(L, (qi + 0.5) * cs, (qj + 0.5) * cs)) + 0.025 : 0.62 * sstep(0.3, 0.6, vnoise(qi * cs * 0.012, qj * cs * 0.012, 12)) + 0.02;
             const ch = L.ch && cherryAt(L, (qi + 0.5) * cs, (qj + 0.5) * cs); T = 0; if (hash3(qi, qj, 11) <= (ch ? 0.85 : dn)) { const hs = hash3(qi, qj, 15), em = jg && hs > 0.93, tx = (qi + 0.2 + 0.6 * hash3(qi, qj, 13)) * cs, td = (qj + 0.2 + 0.6 * hash3(qi, qj, 14)) * cs;
-              if (terrainH(L, tx, td) >= (jg ? 0.07 : ch ? 0.05 : 0.14) && !(L.volc && ashAt(L, tx, td) > 0.35) && !(L.islands && clearAt(L, tx, td) > 0.5)) T = { hs, em, tx, td, ch, rad: ch ? 4 + 2 * hs : (jg ? 3.8 + 3 * hs : 2.6 + 2 * hs) * (em ? 1.5 : 1) }; }
+              if (terrainH(L, tx, td) >= (jg ? 0.07 : ch ? 0.05 : 0.14) && !(L.volc && ashAt(L, tx, td) > 0.35) && (ch || !(L.islands && clearAt(L, tx, td) > 0.5))) T = { hs, em, tx, td, ch, rad: ch ? 4 + 2 * hs : (jg ? 3.8 + 3 * hs : 2.6 + 2 * hs) * (em ? 1.5 : 1) }; }
             TOK.set(ck, T); }
           if (!T) continue; const { hs, em, tx, td, rad } = T;
           const dx = x - tx, dd = d - td, q = Math.hypot(dx, dd) / rad;
@@ -1414,7 +1417,7 @@ function terrain(L, d1, w, hgt, k) {
         }
         if (tc) { const lump = vnoise(x * 0.75 + tc.hs * 50, d * 0.75, 81), dome = Math.max(0, -tc.dx * 0.5 + tc.dd * 0.42 + 0.45 * Math.sqrt(Math.max(0, 1 - tc.q * tc.q))); // Krone aus Laubballen statt glatter Kugel
           const l = (0.6 + 0.42 * dome) * (0.8 + 0.34 * lump), tv = 0.88 + 0.24 * tc.hs, edge = 1 - 0.38 * sstep(0.68, 1, tc.q);
-          const T0 = tc.ch ? P.bl : P.tree, T1 = tc.ch ? P.bl2 : P.tree2 || P.tree, m2 = hash3(Math.floor(tc.hs * 977), 3, 79); r = mix(T0[0], T1[0], m2) * l * tv * edge; g = mix(T0[1], T1[1], m2) * l * tv * edge; b = mix(T0[2], T1[2], m2) * l * tv * edge;
+          const bl = tc.ch && !(tc.ch === 3 || tc.ch === 2 && tc.hs > 0.35), T0 = bl ? P.bl : tc.ch ? P.laub : P.tree, T1 = bl ? P.bl2 : tc.ch ? P.laub2 : P.tree2 || P.tree, m2 = hash3(Math.floor(tc.hs * 977), 3, 79); r = mix(T0[0], T1[0], m2) * l * tv * edge; g = mix(T0[1], T1[1], m2) * l * tv * edge; b = mix(T0[2], T1[2], m2) * l * tv * edge;
           const lf = 1 + 0.12 * (vnoise(x * 0.9, d * 0.9, 80) - 0.5); r *= lf; g *= lf; b *= lf; } // Laubstruktur
         else if (shd) { r *= 0.58; g *= 0.6; b *= 0.64; }
         else if (jg) { r *= 0.62; g *= 0.64; b *= 0.66; } // Boden unter dem Kronendach liegt im Schatten
