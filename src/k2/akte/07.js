@@ -413,6 +413,17 @@ sa: Seine Großmutter ist Jüdin.
 :flug
 > Er bleibt fünf Stunden oben. Alle stehen unten und sehen hinauf, auch der Neue.
 ` },
+{ id: 'zeuge_41', ort: 'Berlin', art: 'fest', zeit: '1935-04..1936-05', wenn: 'april_zeuge & !bei.haft & !bei.fern & !bei.ausland', t: `
+@ buero +schreibtisch | herr ml barhaupt +buch | du r barhaupt
+> Ein Herr von einem Verlag macht ein Jugendbuch über Richthofen. Achtzig Luftsiege, eine Seite für jeden. Vor ihm liegt ein altes Formular vom 13. April 1917. Unten links steht dein Name.
+herr: Nummer einundvierzig. Sie waren der Zeuge! Wie war das, so ein Ringen Mann gegen Mann?
+? „Sechs Fotografen ohne Begleitschutz. Es hat fünf Minuten gedauert.“ {wissen +1, nerven -1, ruf_partei -1}
+?> Er schreibt es auf, liest es noch einmal und streicht es durch. Im Buch steht später: „ein heißer Kampf gegen sechs“. Das stimmt sogar, wenn man nicht nachfragt.
+? „Schreiben Sie, was Sie brauchen. Unterschrieben habe ich ja schon.“ {ruf_presse +1, nerven +1}
+?> Im Buch kämpft ihr zwanzig Minuten lang. Es gibt auch ein Bild dazu, in Farbe. Du bist das kleine Flugzeug rechts oben, das nichts tut.
+{wenn april_falsch}? „Ich habe es gar nicht gesehen. Ich hatte zu tun.“ {nerven -2, ruf_truppe +1}
+?> Er lacht und legt den Stift hin. „Wissen Sie, wie viele mir das schon gesagt haben?“ Dann nimmt er den Stift wieder auf und schreibt weiter.
+` },
 { id: 'plakat', ort: 'Berlin', art: 'fest', zeit: '1935-03..1936-07', wenn: 'siege >= 5', t: `
 @ klasse | pimpf l | pimpf ml | herr m weit barhaupt | du r
 > Die alte Siegesliste hängt jetzt in den Schulen, frisch gedruckt. Dein Name steht darauf, daneben ein Gesicht, das dir ähnlich sieht, nur ohne die Müdigkeit.

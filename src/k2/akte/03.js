@@ -1,9 +1,97 @@
-/* Akt III: Blut im April, 1917. Zeitraffer-Fassung. */
+/* Akt III: Blut im April, 1917. Fünf Wege durch das Jahr: Jagdflieger, Englandgeschwader, Marinejagd, Lazarett und Schule, Schlachtflieger, dazu das Lager in England. */
 K2.akt({ nr: 3, titel: 'Blut im April', zeit: '1917', frage: 'Auszeichnungen',
 fakten: {
   poplar: 'Du warst am 13. Juni 1917 über Poplar, als die Bombe die Schule traf.', poplar_weiss: 'Du hast gelesen, was in Poplar geschehen ist.', poplar_weg: 'Du hast die englische Zeitung nicht geöffnet.',
   april_zeuge: 'Du hast Richthofens einundvierzigsten Luftsieg bezeugt.', marcel_geschuetzt: 'Du hast einen französischen Gefangenen vor Schlägen bewahrt.', freigabe: 'Du hast einen Schüler zu früh an die Front freigegeben.', freigabe_nein: 'Du hast einem Schüler den Freigabestempel verweigert.',
   morphium_erst: 'Martha hat dir zum ersten Mal Morphium gegeben.', flucht17: 'Du bist aus einem englischen Lager geflohen.', viktor_nacht: 'Du hast mit Viktor eine Nacht lang geredet und nicht nur geredet.', flucht17_heim: 'Du hast es 1917 aus England bis nach Berlin geschafft.',
+  riss_fluegel: 'Dir ist im Januar 1917 im Sturzflug eine Tragfläche eingerissen, und du bist damit nach Hause gekommen.', riss_gesehen: 'Du hast im Januar 1917 gesehen, wie dem Leutnant Tolle im Sturzflug die Tragfläche brach. Niemand hatte auf ihn geschossen.', holm_gemeldet: 'Du hast im Januar 1917 gemeldet, dass die Fläche der neuen Albatros falsch gebaut ist.', holm_geschwiegen: 'Du hast im Januar 1917 „Feindeinwirkung“ in eine Meldung geschrieben. Es war aber die Fläche.',
+  robinson_zettel: 'Du wolltest den Engländern melden, dass ihr Captain Robinson lebt. Der Zettel blieb in einer Mappe liegen.', april_falsch: 'Du hast den einundvierzigsten Luftsieg von Richthofen bezeugt, ohne ihn gesehen zu haben.',
+  folkestone: 'Du warst am 25. Mai 1917 beim Angriff auf Folkestone dabei.', kreide_gruss: 'In der Illustrierten war ein Bild, auf dem du „Gruß aus Treptow“ auf eine Bombe schreibst.', poplar_behalten: 'Du hast am 13. Juni 1917 über London den Hebel nicht gezogen und gesagt, er sei eingefroren.', gotha_einmotor: 'Du hast im Oktober 1917 eine Gotha mit einem einzigen Motor über die Nordsee nach Hause gebracht.', kolbe_arzt: 'Du hast den Schützen Kolbe mit erfrorenen Händen zum Arzt gebracht, gegen seinen Willen.', kolbe_bleibt: 'Du hast verschwiegen, dass dein Schütze Kolbe erfrorene Hände hatte, weil er dich darum gebeten hat.',
+  rote_nase: 'Du hast am 23. September 1917 Werner Voss geholfen, solange dein Kühler hielt. Deine Albatros hatte eine rote Nase.', voss_gesehen: 'Du hast gesehen, wie Werner Voss fiel.', voss_erzaehlt: 'Du hast den Brüdern von Werner Voss erzählt, wie er gekämpft hat.',
+  seenot_gerettet: 'Du hast im Juni 1917 ein Torpedoboot zu zwei Seefliegern geführt, die auf einem Schwimmer trieben.', seenot_england: 'Du hast im Juni 1917 zugelassen, dass ein englisches Boot zwei deutsche Seeflieger aus dem Wasser holt.', taube: 'Du hast ein Jahr lang Zettel mit einer Brieftaube geschickt, die Hindenburg hieß.',
+  tuch_recht: 'Du hast im April 1917 verhindert, dass die eigene Artillerie auf eine eingeschlossene Kompanie schoss.', tuch_spaet: 'Im April 1917 hat die eigene Artillerie auf eine eingeschlossene Kompanie geschossen. Deine Meldung kam zu spät.', tuch: 'Ein Leutnant hat dir das zerschossene weiße Tuch geschenkt, an dem du seine Leute erkannt hast.', tuch_luege: 'Du hast einem Batteriechef gesagt, sein Feuer habe gut gelegen. Es lag auf den eigenen Leuten.',
+  batterie_gewarnt: 'Du hast am 20. November 1917 bei Cambrai eine Batterie vor den Tanks in ihrem Rücken gewarnt.', tank_gemeldet: 'Du hast am 20. November 1917 dem Stab gemeldet, dass die Tanks schon an der Kanalbrücke stehen.',
+  nase_ich: 'Du hast in ein englisches Buch neben die Albatros mit der roten Nase geschrieben: „Ich.“',
+  schueler_allein: 'Dein Schüler Kadow ist allein gelandet, weil du ihn gelassen hast.', freigabe_gut: 'Du hast einen Schüler zu früh an die Front freigegeben. Er hat überlebt.',
+},
+einsaetze: { // Schreibweise wie in akte/02.js: meldet = was der Einsatz in die Akte schreiben kann, raffer = wie er ausgeht, wenn man ihn nur erzählt bekommt
+  riss: { modul: 'flug', n: 'Der Riss', art: 'Flug', wahl: ['Einsteigen. Die neue Maschine wartet.', 'Den Vormittag nur erzählen lassen.'], laedt: 'Der Wart dreht den kalten Motor durch …', probe: { stn: 'boel', kennt: '' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Vormittag im Januar 1917, wenn er zur Jagdstaffel Boelcke gegangen ist.', meldet: 'riss_fluegel riss_gesehen', raffer: [
+    { g: 3, aus: 'heim', w: 'riss_fluegel', zahl: {}, t: 'Drei Engländer mit Druckpropellern, und einer stellt sich auf die Nase. Du stürzt ihm nach. Bei zweihundertvierzig hörst du ein Geräusch, das nicht der Motor ist. Rechts unten ist kein Stoff mehr. Du nimmst das Gas weg und fliegst nach Hause wie jemand, der ein volles Glas trägt.' },
+    { g: 3, aus: 'tolle', w: 'riss_gesehen', zahl: {}, t: 'Drei Engländer mit Druckpropellern, und einer stellt sich auf die Nase. Du lässt ihn. Tolle nicht. Er ist fast an ihm dran, da klappt seine untere Fläche nach hinten.' },
+    { g: 1, aus: 'heim', w: 'riss_fluegel', zahl: { siege: 1 }, t: 'Du stürzt dem Engländer nach und triffst ihn, bevor du das Geräusch hörst. Dann seid ihr zwei, die langsam nach unten wollen. Du kommst mit drei Rippen weniger an.' },
+    { g: .5, aus: 'bruch', w: 'riss_fluegel', zahl: { wunde: 1 }, t: 'Rechts unten ist kein Stoff mehr, dann ist da keine Rippe mehr. Bis auf dreißig Meter hält sie noch zusammen. Darunter liegt Schnee.' },
+    { g: .3, aus: 'gefangen', w: 'riss_fluegel', zahl: {}, t: 'Du bist weit drüben, als die Fläche reißt. Mit dem, was übrig ist, kommt man nur geradeaus, und geradeaus liegt England.' } ] },
+  rot: { modul: 'flug', n: 'Rot', art: 'Flug', wahl: ['Einsteigen und hinter der roten Maschine bleiben.', 'Den Kampf nur erzählen lassen.'], laedt: 'Fünf Motoren laufen, der sechste ist deiner …', probe: { stn: 'richt', kennt: '' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Vormittag am 5. April 1917, wenn er zu Richthofens Staffel gegangen ist.', meldet: '', raffer: [
+    { g: 4, aus: 'heim', w: '', zahl: { ruecken_frei: 1 }, t: 'Sechs Engländer in einer Form, die du nicht kennst. Richthofen nimmt den Letzten. Hinter ihm dreht ein anderer ein, ganz ruhig, und den nimmst du, mit langen, schlechten Stößen, bis er abdreht. Du hast nichts abgeschossen. Du hast nach hinten gesehen.' },
+    { g: 2, aus: 'heim', w: '', zahl: {}, t: 'Sechs Engländer in einer Form, die du nicht kennst. Du hast einen vor dir, ganz nah, und vergisst alles andere. Als du dich umsiehst, hat sich Richthofen selbst geholfen und sieht zu dir herüber.' },
+    { g: 1, aus: 'heim', w: '', zahl: { ruecken_frei: 1, siege: 1 }, t: 'Sechs Engländer in einer Form, die du nicht kennst. Der hinter Richthofen sieht dich nicht kommen. Er fällt in ein Wäldchen bei Lewarde, und die rote Maschine wackelt einmal mit den Flächen.' },
+    { g: .7, aus: 'not', w: '', zahl: {}, t: 'Der Beobachter im letzten Bristol schießt sehr ruhig und sehr gut. Dein Motor bleibt über Douai stehen, und du suchst dir einen Acker mit Aussicht.' },
+    { g: .3, aus: 'bruch', w: '', zahl: { wunde: 1 }, t: 'Du siehst nach hinten, wie befohlen. Vorn steht eine Pappel.' },
+    { g: .2, aus: 'gefangen', w: '', zahl: {}, t: 'Einer entkommt nach Westen, und du gehst mit. Es dauert drei Minuten zu lange, bis dir auffällt, dass die Gräben hinter dir liegen.' } ] },
+  einundvierzig: { modul: 'flug', n: 'Einundvierzig', art: 'Flug', wahl: ['Einsteigen. Alle anderen sitzen schon.', 'Den Morgen nur erzählen lassen.'], laedt: 'Eine Kaffeetasse bleibt auf dem Tisch stehen …', probe: { stn: 'richt', kennt: '' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Morgen am 13. April 1917, wenn er bei Richthofen oder bei der Jagdstaffel Boelcke fliegt.', meldet: '', raffer: [
+    { g: 3, aus: 'heim', w: '', zahl: { rot_gesehen: 1, re8_gelassen: 1 }, t: 'Sechs R.E.8 fliegen wie an einer Schnur gezogen, der vorn hat die Kamera. Du siehst die rote Maschine, ganz nah an einem dran, zwei kurze Stöße. Der Letzte wäre für dich gewesen. Du sitzt hinter ihm und siehst, wie der Beobachter eine Platte wechselt, und schießt nicht. Ein anderer schon.' },
+    { g: 3, aus: 'heim', w: '', zahl: { re8_sieg: 1 }, t: 'Sechs R.E.8 fliegen wie an einer Schnur gezogen, der vorn hat die Kamera. Der Letzte ist für dich. Er ist so langsam, dass du das Gas wegnehmen musst. Hinter dir fallen die anderen, einer nach dem anderen, und du hast keinen davon gesehen.' },
+    { g: 1, aus: 'heim', w: '', zahl: { rot_gesehen: 1, re8_sieg: 1 }, t: 'Sechs R.E.8 fliegen wie an einer Schnur gezogen, der vorn hat die Kamera. Der Letzte ist für dich. Als du hochziehst, siehst du links die rote Maschine, ganz nah an einem dran. Zwei kurze Stöße. Dann ist der Himmel leer.' },
+    { g: .5, aus: 'not', w: '', zahl: {}, t: 'Der letzte Beobachter hat eine Platte in der einen Hand und das Gewehr in der anderen. Er trifft mit der falschen. Du landest zwischen zwei Rauchsäulen auf einem Acker.' },
+    { g: .2, aus: 'bruch', w: '', zahl: { wunde: 1 }, t: 'Du bist viel schneller als er. Das merkst du erst, als er schon hinter dir ist und die Erde vor dir.' },
+    { g: .1, aus: 'gefangen', w: '', zahl: {}, t: 'Der Letzte flieht nach Westen, und du willst sein Gesicht sehen. Dann steht dein Motor.' } ] },
+  folkestone: { modul: 'flug', n: 'Über die Nordsee', art: 'Flug', wahl: ['Einsteigen. Zwei Stunden Meer, dann England.', 'Den Tag nur erzählen lassen.'], laedt: 'Kolbe zieht das zweite Paar Handschuhe an …', probe: { stn: 'gotha', kennt: 'egon' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Tag am 25. Mai 1917, wenn er zum Englandgeschwader nach Gent gegangen ist.', meldet: 'folkestone', raffer: [
+    { g: 6, aus: 'heim', w: 'folkestone', zahl: {}, t: 'London liegt unter einer weißen Decke. Also biegt der Verband nach Süden, über Hopfengärten und kleine Kirchen, bis zu einem Hafen mit einem Bahnhof. Auf das Zeichen fallen die Bomben. Von oben ist es, als hätte jemand Mehl verschüttet. Ein einzelner Jäger hängt sich an euch und lässt wieder los. Über dem Wasser kommen die nächsten, und die Maschine neben euch geht einfach hinunter.' },
+    { g: .5, aus: 'bruch', w: 'folkestone', zahl: { wunde: 1 }, t: 'London liegt unter einer weißen Decke, also nehmt ihr einen Hafen im Süden. Zurück über dem Platz sind die Tanks leer, und die Gotha fliegt ohne Benzin wie ein Schrank.' },
+    { g: .4, aus: 'see', w: 'folkestone', zahl: {}, t: 'Der Hafen im Süden liegt schon hinter euch, da spuckt der linke Motor, und dann der rechte. Kolbe ruft die Wellen aus, eine nach der anderen.' },
+    { g: .3, aus: 'gefangen', w: 'folkestone', zahl: {}, t: 'Ein einzelner Jäger hängt sich an euch und lässt nicht mehr los. Der Kühler ist leer, bevor ihr die Küste seht. Es ist die falsche Küste.' } ] },
+  poplar: { modul: 'flug', n: 'Poplar', art: 'Flug', wahl: ['Weiterfliegen. Die Themse aufwärts.', 'Den Mittag nur erzählen lassen.'], laedt: 'Unter euch wird das Meer zum Fluss …', probe: { stn: 'gotha', kennt: 'egon' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Mittag am 13. Juni 1917, wenn er beim Englandgeschwader ist. Eine Woche später liegt eine Zeitung auf dem Tisch.', meldet: 'poplar_behalten', raffer: [
+    { g: 4, aus: 'los', w: '', zahl: {}, t: 'Keine Sirene, kein Mensch läuft. Sie stehen auf der Straße und sehen herauf, manche winken. Euer Abzug vorn ist festgefroren, der zweite Hebel ist bei dir. Über den Docks hebt der Beobachter den Arm. Du ziehst.' },
+    { g: 3, aus: 'spaet', w: '', zahl: {}, t: 'Keine Sirene, kein Mensch läuft. Sie stehen auf der Straße und sehen herauf, manche winken. Euer Abzug vorn ist festgefroren, der zweite Hebel ist bei dir. Der Beobachter hebt den Arm. Du wartest, drei Sekunden, vier. Dann ziehst du. Vielleicht war da nur der Fluss.' },
+    { g: 1.5, aus: 'nicht', w: 'poplar_behalten', zahl: {}, t: 'Keine Sirene, kein Mensch läuft. Sie stehen auf der Straße und sehen herauf, manche winken. Euer Abzug vorn ist festgefroren, der zweite Hebel ist bei dir. Der Beobachter hebt den Arm, und noch einmal. Du sagst, auch dieser Hebel sei eingefroren.' },
+    { g: .3, aus: 'see', w: '', zahl: {}, t: 'Über Ilford hängt sich ein Zweisitzer an euch. Kolbe schießt, bis er abdreht. Aber der linke Motor zieht eine schwarze Fahne, und bis Ostende reicht es nicht.' },
+    { g: .2, aus: 'gefangen', w: '', zahl: {}, t: 'Über Ilford hängt sich ein Zweisitzer an euch. Als beide Motoren stehen, ist unter euch Essex, sehr grün.' } ] },
+  mondschein: { modul: 'flug', n: 'Mondscheinflug', art: 'Flug', wahl: ['Einsteigen. Der Mond ist voll.', 'Die Nacht nur erzählen lassen.'], laedt: 'Zwei Reihen Lampen gehen an …', probe: { stn: 'gotha', kennt: 'egon' },
+    schluss: 'Im Leben von Hannes Wieland kommt diese Nacht am 31. Oktober 1917, wenn er beim Englandgeschwader ist.', meldet: 'gotha_einmotor', raffer: [
+    { g: 5, aus: 'heim', w: 'gotha_einmotor', zahl: {}, t: 'Scheinwerfer greifen nach euch wie Finger, und dann steht ihr im Licht, dass man Zeitung lesen könnte. Der rechte Motor verliert sein Öl. Achtzig Kilometer See, auf einem Motor. Kolbe wirft alles hinaus, zuletzt sein eigenes Gewehr. In Gent liegt Nebel, und zwischen zwei Lampenreihen setzt ihr auf.' },
+    { g: 1, aus: 'bruch', w: '', zahl: { wunde: 1 }, t: 'Auf einem Motor über die See, und alles über Bord bis auf die Mützen. In Gent liegt Nebel. Du siehst zwei Reihen Lampen und landest neben beiden.' },
+    { g: .7, aus: 'see', w: '', zahl: {}, t: 'Der rechte Motor verliert sein Öl. Ihr werft alles hinaus, was sich losschrauben lässt. Es fehlen am Ende vier Kilometer.' },
+    { g: .3, aus: 'gefangen', w: '', zahl: {}, t: 'Ihr steht im Licht von sechs Scheinwerfern, und keiner davon lässt los. Mit zwei toten Motoren hört man zum ersten Mal, wie still England bei Nacht ist.' } ] },
+  voss: { modul: 'flug', n: 'Voss allein', art: 'Flug', wahl: ['Einsteigen. Ihm nach.', 'Den Abend nur erzählen lassen.'], laedt: 'Über Ypern steht der Dunst bis dreitausend Meter …', probe: { stn: 'jasta', kennt: '' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Abend am 23. September 1917, wenn er Jagdflieger ist. Voss fällt an diesem Abend in jedem Fall.', meldet: 'rote_nase voss_gesehen', raffer: [
+    { g: 3, aus: 'nase', w: 'rote_nase, voss_gesehen', zahl: {}, t: 'Ein Dreidecker, blau und silbern, allein zwischen fünf Engländern, dann sieben. Er dreht auf der Stelle und schießt auf alle zugleich. Du stürzt dazwischen, und einer lässt von ihm ab. Eine Minute lang seid ihr zwei. Dann hast du heißes Wasser im Gesicht. Als du wieder sehen kannst, fliegt er geradeaus.' },
+    { g: 2, aus: 'heim', w: 'voss_gesehen', zahl: {}, t: 'Ein Dreidecker, blau und silbern, allein zwischen sieben Engländern. Zwei andere lassen dich nicht heran. Zehn Minuten lang siehst du ihm zu, aus einem Kilometer Entfernung. Dann fliegt er geradeaus.' },
+    { g: 1, aus: 'not', w: 'rote_nase', zahl: {}, t: 'Du stürzt zwischen einen Dreidecker und sieben Engländer. Eine Minute lang seid ihr zwei. Dann ist dein Kühler leer, und du suchst eine Wiese, mit dem Rücken zu allem, was dort oben geschieht.' },
+    { g: .4, aus: 'bruch', w: 'rote_nase', zahl: { wunde: 1 }, t: 'Du stürzt zwischen einen Dreidecker und sieben Engländer. Heißes Wasser im Gesicht. Den Rest des Weges fliegst du nach Gefühl, und das Gefühl täuscht sich um zwei Meter.' },
+    { g: .2, aus: 'gefangen', w: 'rote_nase', zahl: {}, t: 'Du stürzt zwischen einen Dreidecker und sieben Engländer, und dann kocht dein Motor. Der Wind kommt von Osten. Das ist heute die falsche Richtung.' } ] },
+  seenot: { modul: 'flug', n: 'Zwei im Wasser', art: 'Flug', wahl: ['Einsteigen und die beiden suchen.', 'Den Morgen nur erzählen lassen.'], laedt: 'Die Taube bekommt ein Handtuch und du eine Karte …', probe: { stn: 'mjs', kennt: '' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Morgen im Juni 1917, wenn er zu den Marine-Jagdfliegern gegangen ist.', meldet: 'seenot_gerettet seenot_england', raffer: [
+    { g: 3, aus: 'gerettet', w: 'seenot_gerettet', zahl: {}, t: 'Hinter der zweiten Tonne treibt ein Schwimmer, und darauf stehen zwei Mann. Einer winkt mit der Mütze. Zwei Camels kommen, und du bist lästig, bis sie gehen. Dann fliegst du dreimal über das Torpedoboot und dann auf die beiden zu, bis es begreift und dir nachfährt.' },
+    { g: 1, aus: 'gerettet', w: 'seenot_gerettet', zahl: { see_geschossen: 1 }, t: 'Hinter der zweiten Tonne treibt ein Schwimmer mit zwei Mann. Du vertreibst zwei Camels. Dann kommt von Westen ein englisches Schnellboot, und es ist näher als eures. Du schießt ihm vor den Bug, bis es stoppt. Euer Boot braucht noch zehn Minuten. Es sind lange zehn Minuten.' },
+    { g: 2, aus: 'england', w: 'seenot_england', zahl: {}, t: 'Hinter der zweiten Tonne treibt ein Schwimmer mit zwei Mann. Du vertreibst zwei Camels. Dann kommt von Westen ein englisches Schnellboot. Euer Boot sucht noch immer an der falschen Stelle. Du könntest schießen. Du siehst zu, wie sie erst den einen hochziehen und dann den anderen.' },
+    { g: .4, aus: 'see', w: '', zahl: { wund_: 1 }, t: 'Eine von zwei Camels trifft deinen Motor. Du setzt neben den beiden auf, so nah es geht. Jetzt seid ihr zu dritt.' },
+    { g: .3, aus: 'bruch', w: '', zahl: { wunde: 1 }, t: 'Eine von zwei Camels trifft deinen Motor, und du kommst noch bis zum Strand. Nicht ganz bis auf den Strand.' } ] },
+  tuecher: { modul: 'flug', n: 'Weiße Tücher', art: 'Flug', wahl: ['Einsteigen und die eigene Linie suchen.', 'Den Flug nur erzählen lassen.'], laedt: 'Zwölf Leuchtkugeln, zwei Meldebeutel …', probe: { stn: 'schl', kennt: 'egon' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Nachmittag im April 1917, wenn er zu den Schlachtfliegern gegangen ist.', meldet: 'tuch_recht tuch_spaet', raffer: [
+    { g: 4, aus: 'recht', w: 'tuch_recht', zahl: {}, t: 'Zweimal legt jemand unten weiße Tücher aus, und dein Beobachter macht zwei Kreuze auf die Karte. Dann liegen auch drüben Tücher, wo keine liegen dürften: zwanzig Mann von euch, rundherum Engländer. In zwei Minuten schießt die eigene Artillerie genau dorthin. Du fliegst zur Batterie und wirfst die Meldung vor die Geschütze. Die Kanoniere setzen sich hin.' },
+    { g: 1.5, aus: 'spaet', w: 'tuch_spaet', zahl: {}, t: 'Dann liegen auch drüben Tücher, wo keine liegen dürften: zwanzig Mann von euch, rundherum Engländer. In zwei Minuten schießt die eigene Artillerie genau dorthin. Ein englischer Jäger drängt dich ab, und der Meldebeutel fällt in die Hecke. Um halb fünf schießen sie.' },
+    { g: 1, aus: 'heim', w: '', zahl: {}, t: 'Zweimal legt jemand unten weiße Tücher aus, und dein Beobachter macht zwei Kreuze auf die Karte. Drüben liegt auch etwas Weißes. Der Rauch ist zu dicht. Ihr meldet, was ihr habt.' },
+    { g: .4, aus: 'not', w: '', zahl: {}, t: 'Ihr fliegt so tief, dass euch keiner verfehlen kann, und es verfehlt euch auch keiner. Mit stehendem Motor kommt ihr über die eigenen Batterien.' },
+    { g: .3, aus: 'bruch', w: '', zahl: { wunde: 1 }, t: 'Ihr fliegt so tief, dass man Gesichter sieht. Dann seht ihr Stacheldraht, einzeln.' },
+    { g: .2, aus: 'gefangen', w: '', zahl: {}, t: 'Ihr sucht die eigene Linie und findet die andere.' } ] },
+  cambrai: { modul: 'flug', n: 'Cambrai', art: 'Flug', wahl: ['Einsteigen. Unter dem Nebel ist noch Platz.', 'Den Morgen nur erzählen lassen.'], laedt: 'Tausend Geschütze, und kein Telefon …', probe: { stn: 'schl', kennt: 'egon' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Morgen am 20. November 1917, wenn er Schlachtflieger ist oder bei einer gewöhnlichen Jagdstaffel.', meldet: 'batterie_gewarnt tank_gemeldet', raffer: [
+    { g: 4, aus: 'heim', w: 'batterie_gewarnt, tank_gemeldet', zahl: { warnbar_: 1 }, t: 'Der Draht ist weg, plattgewalzt wie Gras. Auf der Höhe von Flesquières brennen fünf Tanks. Fünf andere sind unten herumgefahren und rollen der Batterie in den Rücken. Du fliegst so dicht über die Kanoniere, dass sie sich ducken, und schießt rot. Dann die Brücke, dann der Stab, dann der Meldebeutel.' },
+    { g: 2, aus: 'heim', w: 'tank_gemeldet', zahl: { warnbar_: 1 }, t: 'Der Draht ist weg, plattgewalzt wie Gras. Auf der Höhe von Flesquières brennen fünf Tanks. Fünf andere rollen der Batterie dort in den Rücken. Du fliegst weiter, denn hinten weiß noch niemand, dass sie schon an der Brücke stehen. Der Beutel fällt genau auf das weiße Kreuz.' },
+    { g: 1, aus: 'heim', w: 'batterie_gewarnt', zahl: { warnbar_: 1 }, t: 'Du warnst die Batterie, die von hinten überrollt werden soll, und dann hängt eine Camel hinter dir im Nebel. Als du endlich über dem Stab bist, wirfst du zu früh und dann zu spät.' },
+    { g: .5, aus: 'not', w: '', zahl: {}, t: 'Der Draht ist weg, plattgewalzt wie Gras. Dann ist dein Motor auch weg. Du landest im Nebel, und in dem Nebel fährt etwas.' },
+    { g: .3, aus: 'bruch', w: '', zahl: { wunde: 1 }, t: 'Unter dem Nebel sind dreißig Meter Platz. Die Telegrafenmasten brauchen davon zehn.' },
+    { g: .2, aus: 'gefangen', w: '', zahl: {}, t: 'Du suchst die Engländer. Du findest sie, und dann findet eine Kugel deinen Kühler.' } ] },
+  lehrer: { modul: 'flug', n: 'Fluglehrer', art: 'Flug', wahl: ['Einsteigen und die Hände in den Schoß legen.', 'Den Morgen nur erzählen lassen.'], laedt: 'Kadow prüft zum dritten Mal seinen Gurt …', probe: { stn: 'laz', kennt: '' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Morgen im Sommer 1917, wenn er aus dem Lazarett entlassen ist und die Neuen ausbildet.', meldet: 'schueler_allein', raffer: [
+    { g: 4, aus: 'allein', w: 'schueler_allein', zahl: { griffe: 1 }, t: 'Er zieht viel zu steil hoch. Du wartest, und er merkt es selbst. In der zweiten Kurve erstarrt er, und da greifst du zu, einmal, und gibst sie ihm wieder. Bei der Landung fängt er vier Meter zu hoch ab, gibt Gas, wie er es vorhin gelernt hat, und setzt sie hin.' },
+    { g: 3, aus: 'heim', w: '', zahl: { griffe: 3 }, t: 'Er zieht viel zu steil hoch, und du greifst zu. In der zweiten Kurve greifst du wieder zu. Zur Landung lässt du die Hand gleich am Knüppel. Es ist ein sehr sicherer Flug. Er lernt dabei nur, dass du da bist.' },
+    { g: .7, aus: 'bruch', w: '', zahl: { wunde: 1 }, t: 'In der zweiten Kurve erstarrt er. Du wartest, ob er es selbst merkt. Du wartest eine Sekunde zu lange.' } ] },
 },
 stationen: {
 boel: { n: 'Jagdstaffel Boelcke', zeit: '1917-01..1917-12-20', ort: 'Lagnicourt', bei: 'front1 jagd1 flug soldat', tuer: 'Zur Jagdstaffel Boelcke.', ruf: 'Boelcke ist tot, aber seine Regeln hängen dort an der Wand. Die beste Schule für Jagdflieger.', dann: 'ruf_truppe +1', weiter: 'jg1 jas18 adl lag18', zuege: 3, t: `
@@ -75,42 +163,317 @@ offizier: Im Frühjahr kommt die große Offensive. Dann fliegen wir vor den eige
 ?? Bleibst du unten?` },
 },
 szenen: [
+{ id: 'riss', ort: 'Lagnicourt', art: 'fest', zeit: '1917-01-20..1917-01-25', bei: 'boel', t: `
+# Der Riss
+@ flugplatz schnee | doppel 62 64 s120 boden steht | tolle l lacht leder haube | du r leder haube
+> Januar 1917, achtzehn Grad unter null. Das Öl steht über Nacht auf dem Küchenherd, sonst läuft es nicht. Seit ein paar Tagen habt ihr die neue Albatros. Zwei Gewehre wie die alte, aber die untere Fläche ist so schmal, dass man nach unten endlich etwas sieht.
+tolle (froh): Endlich eine, die steigt. Und schön ist sie auch!
+held: Unten hat sie nur einen Holm.
+tolle: Was ist ein Holm?
+> Leutnant Tolle ist einundzwanzig und fliegt besser, als er fragt. Der Holm ist die Leiste, die eine Fläche von innen trägt. Zwei sind üblich. Hier hat jemand einen gespart.
+! riss
+:heim
+@ flugplatz schnee | doppel 62 66 s120 boden steht kaputt | meister l kniet | tolle ml ernst leder haube | du r leder haube muede
+> Rechts unten fehlt der Stoff, und wo er fehlt, fehlen auch Rippen. Der Werkmeister geht einmal um die Maschine herum und fasst nichts an.
+> Tolle ist den ganzen Weg neben dir geflogen und hat auf deine Fläche gezeigt, als wüsstest du es nicht. Jetzt lacht er nicht mehr.
+tolle: Ich bin genauso gestürzt wie du. Dieselbe Maschine, dieselbe Fahrt. Warum du und nicht ich?
+-> frage
+:tolle
+{dann nerven +2}
+@ wald schnee | bruch 62 86 s110 | soldat l | du mr leder barhaupt traurig
+> Tolle liegt hinter der Straße nach Bapaume im Schnee. Die Kanoniere haben ihn fallen hören. Es habe geklungen, sagen sie, wie wenn man ein Bettlaken zerreißt. Auf ihn geschossen hat niemand.
+{wenn hier.riss_gesehen}> Du hast es gesehen. Die untere Fläche ist nach hinten geklappt wie ein Buchdeckel. Er hat noch zu dir herübergeschaut.
+{wenn hier.riss_fluegel}> Bei dir ist sie nur eingerissen. Du bist flacher gestürzt als er, sonst nichts.
+-> frage
+:frage
+@ halle +werkbank | offizier l +brief | meister ml | du r barhaupt
+> Am nächsten Morgen will der Staffelführer wissen, was in die Meldung kommt. Auf dem Formular gibt es dafür zwei Kästchen: „Feindeinwirkung“ und „Fehler des Flugzeugführers“.
+offizier: Ein drittes Kästchen habe ich nicht, Wieland. Welches nehmen wir?
+? Keines. „Der Holm sitzt zu weit hinten. Die Fläche verdreht sich von selbst.“ {holm_gemeldet #meldung, motor +1, wissen +1}
+?> Du zeichnest es auf die Rückseite, wie dein Vater es aufzeichnen würde: einen Pfeil für die Luft, einen für den Holm, dazwischen eine Handbreit. Drei Tage später darf keine Albatros dieser Bauart mehr fliegen. Dann klebt das Werk überall eine Leiste auf. Im März fliegt ihr wieder, und im April reißt die nächste.
+? „Feindeinwirkung.“ Das glaubt jeder, und keiner fragt nach. {holm_geschwiegen, ruf_truppe +1}
+?> Er macht das Kreuz und ist froh. Drei Tage später darf keine Albatros dieser Bauart mehr fliegen. Bei zwei anderen Staffeln sind auch Flächen gerissen, und dort hat es einer aufgeschrieben.
+-> nachwort
+:bruch
+{dann nerven +1}
+@ land schnee | bruch 60 80 s100 | soldat l | du mr verband muede
+> Der Schnee war tief genug. Der Arzt sagt, man müsse dich zweimal gegen denselben Baum werfen, um das noch einmal so gut hinzubekommen. Tolle sitzt am Bett und isst deinen Pudding.
+-> nachwort
+:gefangen
+{dann nerven +1, nach lager17}
+@ front schnee | tommy l +gewehr | tommy ml | du mr leder haube
+> Sie heben dich aus dem Sitz, und einer klopft neugierig an deine untere Fläche. Er drückt mit dem Daumen, und eine Rippe bricht. Er sieht dich an, als täte es ihm leid.
+:nachwort
+{wenn hier.siege}{dann siege +1, gemeldet +1}
+{wenn hier.wunde}{dann verwundet +1}
+= druck
+# Was davon stimmt
+> Im Januar 1917 brachen an der neuen Albatros D.III mehrere untere Flächen, am 24. Januar riss auch die an Richthofens Maschine. Vom 27. Januar bis zum 19. Februar durfte das Muster nicht fliegen. Der einzige Holm saß zu weit hinten, darum verdrehte sich die Fläche, wenn die Maschine schnell wurde. Verstärkungen halfen nur zum Teil, die Flächen brachen bis 1918. Leutnant Tolle, dieser Flug und das Formular sind erfunden.
+` },
+{ id: 'rot', ort: 'Douai', art: 'fest', zeit: '1917-04-05', bei: 'richt', t: `
+# Rot
+@ flugplatz | doppel 62 64 s120 boden steht | richthofen l leder barhaupt verschraenkt | du r leder haube
+> 5. April 1917. Vor den Hallen von Douai steht eine Reihe Albatros, und an jeder ist etwas rot, ein Rad, eine Nase, ein Ruder. So weiß die eigene Flak, wer da fliegt, und die Engländer wissen es auch. Ganz rot ist nur eine.
+richthofen: Sie fliegen hinter mir, Wieland. Ich sehe nach vorn, Sie sehen nach hinten.
+held: Und wenn ich selbst einen vor mir habe?
+richthofen: Dann sieht niemand nach hinten.
+! rot
+:heim
+@ flugplatz | doppel 74 60 s110 boden steht | richthofen l nah leder barhaupt | du mr nah leder haube
+{wenn hier.ruecken_frei}{dann ruf_truppe +1}
+{wenn hier.ruecken_frei}richthofen: Sie waren da.
+{wenn hier.ruecken_frei}> Mehr sagt er nicht. Die anderen erklären dir am Abend, dass das von ihm eine Rede ist.
+{wenn !hier.ruecken_frei}{dann nerven +1}
+{wenn !hier.ruecken_frei}richthofen: Hinter mir war einer.
+{wenn !hier.ruecken_frei}> Er sagt es ohne Ärger, wie man sagt, dass es regnet. Du hättest lieber, er würde schreien.
+-> robinson
+:not
+{dann nerven +1}
+@ land | doppel 66 68 s120 boden steht kaputt | bauer l | du r leder haube
+> Du stehst mit weichen Knien neben einem Acker. Am Nachmittag bringt dich ein Fuhrwerk nach Douai zurück, zusammen mit vierzig Köpfen Kohl. Richthofen zählt die Maschinen auf dem Platz und nickt, als du vom Wagen steigst.
+:robinson
+@ messe | robinson ml nah ernst | hauptmann l barhaupt +brief | du r nah barhaupt
+> Sechs neue englische Zweisitzer sind heute gekommen, vier davon liegen zwischen Douai und der Front. Einer der Piloten sitzt jetzt mit einem frischen Verband in eurer Messe, vor einem Glas, das er nicht anrührt. Er nennt Namen und Dienstgrad. Captain Robinson.
+> Der Nachrichtenoffizier nimmt die Brille ab. Den Namen kennt bei euch jeder Luftschiffer. Robinson hat im September über London das erste Luftschiff abgeschossen, mit sechzehn Mann darin.
+hauptmann: Drüben wird man ihn für tot halten. Es muss nicht unsere Sorge sein, das zu ändern.
+?? Oft werfen Flieger einen Zettel über der Front ab, wenn drüben einer lebt. Verboten ist es nicht, hier ist es nur nicht erwünscht. Was tust du?
+? Den Zettel schreiben und dem Nachrichtenoffizier hinlegen. {robinson_zettel, ruf_truppe +1}
+?> Er liest ihn, lobt dein Englisch und legt ihn in eine Mappe. In England steht Robinson zwei Monate lang auf der Liste der Toten, bis von ihm selbst ein Brief kommt. Deinen Zettel findest du beim Umzug im Sommer. Er liegt noch in der Mappe.
+? Nichts. Es ist nicht deine Sorge. {nerven +1}
+?> Als sie ihn hinausführen, grüßt er in die Runde. Drei von euch stehen auf, bevor sie merken, dass sie aufgestanden sind. Du bist einer davon.
+-> nachwort
+:bruch
+{dann nerven +1}
+@ land | bruch 60 80 s100 | soldat l | du mr verband muede
+> Im Feldlazarett liegt neben dir ein englischer Beobachter. Ihr habt beide den linken Arm in der Schlinge und schenkt euch gegenseitig ein, jeder mit der Hand, die noch geht. Vier von sechs, sagt er auf Englisch. Das verstehst du auch so.
+-> nachwort
+:gefangen
+{dann nerven +1, nach lager17}
+@ front | tommy l | du mr leder haube muede | tommy r
+> Du bist einem nachgeflogen, der nach Westen wollte. Er ist angekommen, und du auch.
+> Im englischen Stab warten sie auf sechs neue Zweisitzer. Zwei sind zurück. Einer der Offiziere fragt dich nach den anderen, sehr höflich, und du sagst, du wüsstest es nicht.
+:nachwort
+{wenn hier.siege}{dann siege +1, gemeldet +1}
+{wenn hier.wunde}{dann verwundet +1}
+= druck
+# Was davon stimmt
+> Am 5. April 1917 flogen sechs Bristol der 48. Squadron unter Captain William Leefe Robinson zum ersten Mal über die Front und trafen bei Douai auf fünf Albatros der Jagdstaffel 11. Vier Bristol gingen verloren. Richthofen schoss zwei ab, Robinson fiel Vizefeldwebel Festner zum Opfer und kam verwundet in Gefangenschaft. In England galt er zwei Monate lang als tot. Nach mehreren Fluchtversuchen und Einzelhaft kehrte er krank zurück und starb am 31. Dezember 1918 an der Grippe. Hannes als sechster Mann, der Abend in der Messe und der Zettel sind erfunden.
+` },
 { id: 'frankl', art: 'fest', zeit: '1917-04-09..1917-04-20', wenn: 'jonas.lebt', t: `
 = brief
 @ zelt nacht | jonas ml +brief traurig | bett 80 94 s80
 ~ Frankl ist gefallen. Jude, Pour le Mérite, zwanzig Siege. Ich hatte sein Bild über dem Bett. Jetzt überlege ich, was sie über ihn schreiben werden.
 ~ Jonas
+{wenn holm_gemeldet}> Er flog eine Albatros wie die, die im Januar gerissen ist. Im Kampf mit den neuen Bristols ist seine untere Fläche weggebrochen. Du hast es damals auf die Rückseite eines Formulars gezeichnet, mit zwei Pfeilen.
+{wenn holm_geschwiegen}> Er flog eine Albatros wie die, die im Januar gerissen ist. Im Kampf mit den neuen Bristols ist seine untere Fläche weggebrochen. In deiner Meldung vom Januar steht „Feindeinwirkung“.
 ?? Was schreibst du Jonas zurück?
 ? „Sie werden schreiben, dass er der Beste war.“ {jonas.bez +1}
 ?> Er antwortet nicht darauf. Zwanzig Jahre später streichen sie Frankls Namen aus den Büchern, als hätte es ihn nie gegeben.
 ? „Pass auf dich auf.“ {jonas.bez +1, jonas.vorsichtig = 1}
 ?> Er schreibt zurück: „Das sagst ausgerechnet du.“
+{wenn holm_gemeldet | holm_geschwiegen}? „Es war die Fläche. Kein Engländer, eine Leiste aus Holz.“ {jonas.bez +2, nerven +1}
+?> [holm_gemeldet ? Er antwortet mit einer einzigen Zeile: „Dann schreib es noch einmal.“ Du schreibst es noch einmal. Diesmal kommt eine Eingangsbestätigung. | Er fragt, woher du das weißt. Du brauchst drei Anläufe für die Antwort und schickst keinen davon ab.]
 ` },
-{ id: 'einundvierzig', art: 'tag', zeit: '1917-04-13', bei: 'richt boel', wahl: 'Mitfliegen und hinsehen.', t: `
-@ amt +schreibtisch | richthofen ml verschraenkt | offizier l +buch | du r barhaupt
-> Heute überholt Richthofen Boelckes vierzig Siege. Du hast den Gegner fallen sehen, aber nicht, wer geschossen hat. Das Formular braucht einen Zeugen.
-?? Der Feldwebel hält dir den Stift hin. Bezeugst du Richthofens Sieg?
-? Ja. Alle wissen, dass er es war. {april_zeuge #formular, ruf_presse +1}
-?> Das Formular ist in fünf Minuten ausgefüllt. Am Abend stoßen sie auf einundvierzig an, und dein Name steht unten links.
-? Du schreibst nur, was du gesehen hast: einen, der fällt. {ruf_truppe +1, meldung_ehrlich #meldung}
-?> Der Feldwebel liest es zweimal und sucht sich einen anderen Zeugen. Er findet schnell einen.
+{ id: 'einundvierzig', art: 'tag', zeit: '1917-04-13', bei: 'richt boel', wahl: 'Mit Richthofens Staffel aufsteigen, als es klingelt.', t: `
+# Einundvierzig
+@ flugplatz | doppel 66 62 s120 boden steht | richthofen l leder barhaupt | du r leder haube
+> 13. April 1917, ein Freitag. [stn = boel ? Deine Staffel hat dich für drei Tage nach Douai ausgeliehen, weil dort Leute fehlen. | Seit Ostermontag greifen die Engländer bei Arras an, und ihr startet dreimal am Tag.] In der Messe hängt eine Tafel. Hinter Richthofens Namen steht seit vorgestern eine Vierzig. Vierzig hatte auch Boelcke, als er fiel.
+> Alle haben die Zahl gesehen. Keiner sagt etwas dazu. Um halb neun klingelt das Telefon: sechs Engländer bei Vitry, tief, langsam, ohne Begleitung.
+richthofen: Sechs. Wir sind auch sechs.
+! einundvierzig
+:heim
+@ messe +glaeser | flieger l lacht +glas barhaupt | tafel 52 60 s90 | flieger mr lacht barhaupt | du r ernst barhaupt
+> Der Kaffee ist noch warm. Sechs Maschinen, zwölf Mann, keine drei Minuten. Jemand holt die Kreide und wischt die Vierzig weg. Jetzt hat Richthofen einen mehr als Boelcke.
+{wenn hier.re8_sieg}{dann siege +1, gemeldet +1, nerven +1}
+{wenn hier.re8_sieg}> Dann schreibt er auch hinter deinen Namen eine neue Zahl. Er drückt so fest auf, dass die Kreide bricht.
+{wenn hier.re8_gelassen}> Den Letzten hättest du haben können. Ein anderer hat ihn genommen. Er sagt dir im Vorbeigehen, dass seine Gewehre auch manchmal klemmen.
+@ amt +schreibtisch | schreiber l +buch | du r barhaupt
+> Für jeden Luftsieg gibt es ein Formular mit Uhrzeit, Ort und Art der Maschine. Und es braucht einen Zeugen, der gesehen hat, wer geschossen hat.
+{wenn hier.rot_gesehen}> Du hast es gesehen. Die rote Maschine war so nah hinter dem Engländer, dass es aussah wie ein Schleppseil. Zwei kurze Stöße.
+{wenn !hier.rot_gesehen}> Du hast einen fallen sehen. Wer geschossen hat, hast du nicht gesehen. Du hattest zu tun.
+schreiber: Nummer einundvierzig, Herr Leutnant. Sie waren doch dabei?
+{wenn hier.rot_gesehen}? „Ja. Ich habe ihn gesehen.“ {april_zeuge #formular, ruf_presse +1}
+{wenn hier.rot_gesehen}?> Das Formular ist in fünf Minuten ausgefüllt. Am Abend stoßen sie auf einundvierzig an, und dein Name steht unten links.
+{wenn hier.rot_gesehen}? „Ja. Und schreiben Sie dazu, dass die sechs keinen Schutz hatten.“ {april_zeuge #formular, meldung_ehrlich #meldung, wissen +1}
+{wenn hier.rot_gesehen}?> „Dafür gibt es keine Spalte“, sagt er. Du schreibst es an den Rand. Am Abend ist der Rand abgeschnitten, ganz gerade, mit einem Lineal.
+{wenn !hier.rot_gesehen}? „Ja. Alle wissen, dass er es war.“ {april_zeuge #formular, april_falsch, ruf_presse +1}
+{wenn !hier.rot_gesehen}?> Das Formular ist in fünf Minuten ausgefüllt. Am Abend stoßen sie auf einundvierzig an, und dein Name steht unten links. Es stimmt ja auch. Du hast es nur nicht gesehen.
+{wenn !hier.rot_gesehen}? „Ich habe einen fallen sehen. Mehr nicht.“ {ruf_truppe +1, meldung_ehrlich #meldung}
+{wenn !hier.rot_gesehen}?> Der Schreiber liest es zweimal und sucht sich einen anderen Zeugen. Er findet schnell einen.
+-> nachwort
+:not
+{dann nerven +1}
+@ land | doppel 66 68 s120 boden steht kaputt | soldat l | du r leder haube
+> Auf dem Acker neben dir liegt einer der sechs. Der Beobachter hat noch eine Fotoplatte in der Hand, die letzte, die er wechseln wollte. Sie ist heil geblieben.
+> Am Abend erfährst du, dass Richthofen jetzt einen mehr hat als Boelcke.
+-> nachwort
+:bruch
+{dann nerven +1}
+@ land | bruch 60 80 s100 | soldat l | du mr verband muede
+> Die Sanitäter laden dich auf denselben Wagen wie die Engländer. Es sind viele Engländer. Du bist der Einzige, der noch fragt, wohin es geht.
+-> nachwort
+:gefangen
+{dann nerven +1, nach lager17}
+@ front | tommy l +gewehr | du mr leder haube muede | englaender r ernst
+> Der englische Offizier wartet an der Straße auf sechs Maschinen mit Fotografien. Er sieht auf die Uhr, dann auf dich, dann wieder auf die Uhr.
+englaender: Sie sind zu früh. Und Sie sind der Falsche.
+:nachwort
+{wenn hier.wunde}{dann verwundet +1}
+= druck
+# Was davon stimmt
+> Am Morgen des 13. April 1917 flogen sechs R.E.8 der 59. Squadron, um die Drocourt-Quéant-Linie zu fotografieren. Der versprochene Begleitschutz verfehlte sie. Alle sechs wurden in wenigen Minuten abgeschossen, die meisten der zwölf Männer fielen. Einer der sechs Abschüsse gilt als Richthofens einundvierzigster Luftsieg. Im April 1917 verloren die Briten rund 250 Flugzeuge, die Deutschen 66. In England heißt dieser Monat seither „Bloody April“. Hannes, sein Flug und das Formular mit dem abgeschnittenen Rand sind erfunden.
+` },
+{ id: 'tuecher', ort: 'Vor Arras', art: 'fest', zeit: '1917-04-14..1917-04-22', bei: 'schl', t: `
+# Weiße Tücher
+@ zelt +tisch | [egon.da & !nl_beinab ? egon | hauptmann] l leder barhaupt +brief | du r leder barhaupt
+> Mitte April 1917. Seit Ostermontag greifen die Engländer bei Arras an. Die Drähte der Fernsprecher sind zerschossen, und die Läufer kommen nicht durch. Hinten weiß niemand, wo vorn ist. Darum soll einer hinfliegen und nachsehen.
+{wenn egon.da & !nl_beinab}egon: Es ist ganz einfach. Sie fliegen so tief, dass uns keiner verfehlen kann. Ich schieße eine weiße Leuchtkugel. Wer da unten zu uns gehört, legt weiße Tücher aus.
+{wenn !egon.da | nl_beinab}hauptmann: Es ist ganz einfach. Sie fliegen so tief, dass uns keiner verfehlen kann. Ich schieße eine weiße Leuchtkugel. Wer da unten zu uns gehört, legt weiße Tücher aus.
+held: Und wer nicht zu uns gehört?
+{wenn egon.da & !nl_beinab}egon: Der legt keine Tücher aus. Der legt an.
+{wenn !egon.da | nl_beinab}hauptmann: Der legt keine Tücher aus. Der legt an.
+! tuecher
+:recht
+{dann ruf_truppe +2, nerven -1}
+@ zelt abend | leutnant l nah verband muede barhaupt | soldat ml muede | du r barhaupt
+> Zwei Tage später steht ein Leutnant vor deinem Zelt, mit Lehm bis zum Gürtel. In der Nacht haben sie sich herausgeschlagen, neunzehn von zwanzig. Über der Schulter trägt er ein graues Tuch mit vielen Löchern. Es war einmal weiß.
+leutnant: Ich wollte sehen, wie Sie aussehen. Von unten kennt man ja nur den Bauch.
+?? Er hält dir das Tuch hin. Nimmst du es?
+? Ja. {tuch #tuch}
+?> Du hängst es an die Zeltstange. Dein Wart fragt, ob er es waschen soll. Es wird nie gewaschen.
+? „Das brauchen Sie doch noch.“ {ruf_truppe +1}
+?> Er denkt darüber nach. Dann faltet er es zusammen, sehr klein, und man sieht ihm an, dass ihm das erst jetzt eingefallen ist.
+-> nachwort
+:spaet
+{dann nerven +3, schuld +1}
+@ zelt nacht +tisch | [egon.da & !nl_beinab ? egon | hauptmann] ml muede barhaupt | du r muede barhaupt
+> Die Artillerie hat um halb fünf geschossen, auf die Minute und sehr genau. Am Abend klingelt das Telefon. Es ist der Hauptmann von der Batterie. Er will nur wissen, ob das Feuer gut gelegen hat.
+?? Er weiß nicht, wer dort lag. Du weißt es. Was sagst du ihm?
+? „Es waren unsere.“ {meldung_ehrlich, nerven -1}
+?> Am anderen Ende ist es lange still. Dann fragt er, wie viele. Dann fragt er nach deinem Namen, und du hörst, wie er ihn aufschreibt, Buchstabe für Buchstabe. Am nächsten Morgen lässt er bei euch vier Kisten weiße Tücher abgeben.
+? „Es hat gut gelegen.“ {tuch_luege, schuld +1}
+?> „Danke“, sagt er. „Meine Leute freuen sich, wenn sie auch einmal etwas hören.“
+-> nachwort
+:heim
+@ zelt abend +tisch | offizier l +buch | du r leder barhaupt
+> Zwei Punkte sind auf der Karte eingetragen. Dort ist also vorn. Der Hauptmann zieht mit dem Rotstift eine Linie hindurch und atmet zum ersten Mal an diesem Tag aus.
+> „Und hier oben?“, fragt er. Dort lagen auch Tücher, jenseits der Linie. Ihr habt nicht erkannt, wer das war. Er macht ein kleines Fragezeichen auf die Karte, genau dorthin, wo um halb fünf die eigene Artillerie hingeschossen hat.
+-> nachwort
+:not
+{dann nerven +1}
+@ land | doppel 66 68 s120 boden steht kaputt | soldat l | du r leder haube muede
+> Ihr steht zwischen zwei Batterien im Klee. Dein Beobachter läuft los, die Karte in der Hand, quer über das Feld, und ruft schon von Weitem Zahlen.
+-> nachwort
+:bruch
+{dann nerven +1}
+@ front | bruch 60 82 s110 | sani l | du mr verband muede
+> Die Männer, die euch herausziehen, haben weiße Tücher um den Hals, gegen den Staub. Du bittest einen, es auszubreiten. Er tut es, weil er denkt, du hast Fieber.
+-> nachwort
+:gefangen
+{dann nerven +1, nach lager17}
+@ front | tommy l +gewehr | tommy ml | du mr leder haube muede
+> Du liegst zwischen zwei Gräben, und es kommt niemand mit einem weißen Tuch. Es kommen zwei Männer mit flachen Helmen. Sie haben Tee dabei.
+:nachwort
+{wenn hier.siege}{dann siege +1, gemeldet +1}
+{wenn hier.wunde}{dann verwundet +1}
+= druck
+# Was davon stimmt
+> Im Großkampf rissen 1917 alle Verbindungen nach vorn ab. Beide Seiten schickten darum Flieger dicht über die Gräben, die mit Leuchtkugeln oder Hupen nach der eigenen Infanterie fragten, und diese antwortete mit Leuchtzeichen und ausgelegten Tüchern. Die Meldungen warfen die Flieger über den Stäben ab. Dass Artillerie dabei die eigenen Leute traf, kam in allen Heeren vor. Dieser Flug und die eingeschlossene Kompanie sind erfunden.
+` },
+{ id: 'folkestone', ort: 'Gent', art: 'fest', zeit: '1917-05-25', bei: 'gotha', t: `
+# Über die Nordsee
+@ flugplatz | gotha 64 60 s170 boden steht | kolbe l lacht leder haube | [egon.da & !nl_beinab ? egon | hauptmann] ml leder haube +brief | du r leder haube
+> 25. Mai 1917, zwei Uhr nachmittags. Dreiundzwanzig Gothas rollen an den Start. Drei Mann in jeder, sechs Bomben darunter, zwei Motoren und dazwischen du. Zum ersten Mal steht auf dem Befehl ein Ort, den jeder kennt: London.
+{wenn egon.da & !nl_beinab}egon: Ich sitze vorn im Bug, mit der Karte und den Bomben. Sie fliegen, Kolbe schießt nach hinten. Wenn wir ins Wasser fallen, schwimmt jeder für sich.
+{wenn !egon.da | nl_beinab}hauptmann: Ich sitze vorn im Bug, mit der Karte und den Bomben. Sie fliegen, Kolbe schießt nach hinten. Fragen?
+kolbe: Kann einer von den Herren schwimmen?
+> Vizefeldwebel Kolbe ist Dachdecker aus Erfurt. Die Höhe mache ihm nichts aus, sagt er. Nur was darunter ist.
+! folkestone
+:heim
+{dann folkestone, orden +1}
+@ messe abend +glaeser | kolbe l lacht +glas barhaupt | flieger ml lacht +glas barhaupt | du r muede barhaupt
+> London lag unter Wolken, also habt ihr eine andere Stadt genommen. Beim Sekt streiten zwei darüber, wie man sie ausspricht. Volkstohn. Fohkston.
+> Zwei Stühle sind leer. Eine Maschine ist vor der Küste ins Meer gestürzt, eine andere fast schon zu Hause auf einem belgischen Acker zerschellt.
+@ flugplatz | kamera 24 92 s90 | gotha 66 58 s140 boden steht | herr l zeigt | kolbe mr leder barhaupt | du r leder barhaupt
+> Am nächsten Morgen steht ein Herr aus Berlin mit einem Stativ auf dem Platz. Er braucht ein Bild für die Zeitungen. Er lässt eine Bombe vor euch hinrollen und drückt dir ein Stück Kreide in die Hand.
+herr: Schreiben Sie etwas Lustiges darauf!
+?? Was schreibst du auf die Bombe?
+? „Gruß aus Treptow.“ {ruf_presse +2, kreide_gruss #foto}
+?> Das Bild kommt in die Illustrierte. Deine Mutter schneidet es aus. Lene sieht es lange an und fragt dann mit den Händen: Wer bekommt den Gruß?
+? Nichts. Du gibst die Kreide an Kolbe weiter. {ruf_truppe +1}
+?> Kolbe malt ein Haus mit einem Dach und Ziegeln, jeden einzeln. Er ist ja Dachdecker. Dann steht er davor und wischt es mit dem Ärmel wieder weg. Der Herr aus Berlin packt ein.
+-> nachwort
+:bruch
+{dann folkestone, nerven +1}
+@ land abend | bruch 60 80 s110 | kolbe l verband lacht | du mr verband muede
+> Fünf Stunden in der Luft, und der Acker hinter dem Platz ist euch zu kurz. Kolbe hängt kopfüber im Gurt und fragt, ob ihr schon da seid.
+-> nachwort
+:see
+{dann nerven +2}
+@ meer | gotha 60 76 s150 kaputt | kolbe l nah muede leder barhaupt | du r nah muede leder barhaupt
+> Holz schwimmt. Ihr sitzt zu dritt auf der oberen Fläche und singt, damit keiner einschläft. Kolbe kennt elf Strophen von einem Lied, das vier hat. Nach sieben Stunden kommt ein Torpedoboot.
+-> nachwort
+:gefangen
+{dann nerven +1, nach lager17}
+@ land | bruch 76 84 s80 | polizist l | alte ml ernst | du r leder haube muede
+> Sie stehen in einem Halbkreis um euch herum, mit Mistgabeln, und keiner sagt etwas. Dann drängt sich eine alte Frau nach vorn. Sie sieht jedem von euch ins Gesicht, der Reihe nach, sehr genau.
+> Der Schutzmann stellt sich vor euch. Du verstehst erst später, dass er euch beschützt hat.
+{wenn egon.da & !nl_beinab}> Egon kommt in ein anderes Lager. Er hat eine Kugel in der Schulter und wird im Winter über die Schweiz ausgetauscht. Von dort schreibt er dir eine Karte mit einer Kuh darauf.
+:nachwort
+{wenn hier.wunde}{dann verwundet +1}
+= druck
+# Was davon stimmt
+> Am 25. Mai 1917 starteten dreiundzwanzig Gothas zum ersten großen Tagesangriff auf London. Wegen der Wolken drehten sie nach Süden ab und warfen ihre Bomben auf das Lager Shorncliffe und auf den Hafen Folkestone. Eine einzige Bombe fiel gegen zwanzig nach sechs in die Tontine Street. Dort drängten sich am Freitag vor Pfingsten die Leute, vor dem Gemüsehändler standen viele nach Kartoffeln an. Zehn Männer, achtundzwanzig Frauen und fünfundzwanzig Kinder starben in dieser Straße. Insgesamt gab es 95 Tote. Hannes und seine Besatzung sind erfunden.
 ` },
 { id: 'poplar', art: 'fest', zeit: '1917-06-13', bei: 'gotha', dann: 'folge poplar_zeitung 1917-06-20..1917-08', t: `
-@ land | london 50 88 s110 | gotha 54 34 s190 g-24
-> Mittag über London, klare Sicht. Menschen stehen auf der Straße und sehen herauf, manche winken.
-@ luft | offizier l nah hebt haube seite | du r nah leder haube
-> Der Beobachter hebt den Arm. Das ist das Zeichen für die Bomben.
-?? Du hast den Griff in der Hand. Wann löst du aus?
-? Jetzt, auf das Zeichen. {poplar @London #foto, orden +1, schuld +2} -> los
-? Drei Sekunden zu spät. Vielleicht ist da nur der Fluss. {poplar @London #foto, schuld +1} -> spaet
+# Poplar
+@ flugplatz | gotha 64 60 s170 boden steht | kolbe l leder haube | [egon.da & !nl_beinab ? egon | hauptmann] ml leder haube +brief | du r leder haube
+> 13. Juni 1917. Heute steht keine Wolke am Himmel. Zwanzig von euch sind um zehn gestartet, und um elf sind noch siebzehn da. Unter euch wird das Meer schmal und dann ein Fluss.
+{wenn egon.da & !nl_beinab}egon: Docks, Speicher, Bahnhöfe. Von oben sieht alles aus wie Docks, Speicher und Bahnhöfe.
+{wenn !egon.da | nl_beinab}hauptmann: Docks, Speicher, Bahnhöfe. Etwas anderes ist nicht befohlen.
+! poplar
 :los
-{wenn !nl_beinab}{dann poplar ~egon}
-@ messe +glaeser | offizier l lacht +glas barhaupt | flieger ml lacht barhaupt | du r ernst barhaupt
-> Vierzehn Maschinen, vierzehn Bombenreihen, von den Docks bis nach Poplar. Ihr kommt alle zurück. Es gibt Sekt.
--> ende
+{dann orden +1, schuld +2}
+{wenn egon.da & !nl_beinab}{dann poplar @London ~egon #foto}
+{wenn !egon.da | nl_beinab}{dann poplar @London #foto}
+@ messe +glaeser | [egon.da & !nl_beinab ? egon | hauptmann] l lacht +glas barhaupt | kolbe ml lacht barhaupt | du r ernst barhaupt
+> Vierzehn Maschinen über der Stadt, vierzehn Bombenreihen, von den Bahnhöfen bis nach Poplar. Ihr kommt alle zurück. Es gibt Sekt.
+-> nachwort
 :spaet
-{wenn !nl_beinab}{dann poplar ~egon}
-> Du sagst dir, dass deine Bomben in den Fluss gefallen sind. Aus dieser Höhe kann das keiner wissen.
+{dann schuld +1}
+{wenn egon.da & !nl_beinab}{dann poplar @London ~egon #foto}
+{wenn !egon.da | nl_beinab}{dann poplar @London #foto}
+@ messe +glaeser | [egon.da & !nl_beinab ? egon | hauptmann] l ernst +glas barhaupt | kolbe ml lacht barhaupt | du r ernst barhaupt
+> Du sagst dir, dass deine Bomben in den Fluss gefallen sind. Aus dieser Höhe kann das keiner wissen. Es gibt Sekt, und du trinkst ihn, weil du gefragt wirst, ob du krank bist.
+-> nachwort
+:nicht
+{dann nerven +1}
+@ flugplatz | gotha 66 58 s160 boden steht | [egon.da & !nl_beinab ? egon | hauptmann] l nah ernst leder haube | du r nah ernst leder haube
+> Nach der Landung klettert er zu dir herauf und legt die Hand auf den Hebel. Er geht ganz leicht. Unter dem Rumpf hängen noch alle sechs.
+{wenn egon.da & !nl_beinab}{dann egon.bez +1}
+{wenn egon.da & !nl_beinab}egon: Eingefroren.
+{wenn egon.da & !nl_beinab}held: Eingefroren.
+{wenn egon.da & !nl_beinab}> Er sieht dich an. Dann holt er sich vom Wart die Ölkanne und ölt den Hebel, so umständlich, dass es der halbe Platz sieht. So steht es am Abend auch im Bordbuch.
+{wenn !egon.da | nl_beinab}{dann ruf_truppe -1}
+{wenn !egon.da | nl_beinab}hauptmann: Und das ist also eingefroren.
+{wenn !egon.da | nl_beinab}> Er bewegt ihn dreimal hin und her. Er schreibt es genau so in das Bordbuch, wie du es gesagt hast. Dahinter setzt er ein Fragezeichen, sehr klein, mit spitzem Bleistift.
+> Kolbe klopft auf eine der Bomben, wie man ein Pferd klopft. Morgen fliegen sie mit jemand anderem.
+-> nachwort
+:see
+{dann nerven +2}
+@ meer | gotha 60 76 s150 kaputt | kolbe l nah muede leder barhaupt | du r nah muede leder barhaupt
+> Bis zum Abend sitzt ihr auf der Fläche, und das Wasser steigt an den Streben hoch. Ein Torpedoboot aus Ostende holt euch. Der Maat fragt, ob ihr London gesehen habt. Kolbe sagt: Ja, und London uns.
+-> nachwort
+:gefangen
+{dann nerven +1, nach lager17}
+@ land | bruch 76 84 s80 | polizist l | tommy ml +gewehr | du r leder haube muede
+> Es ist ein heißer, stiller Mittag. Von Westen läuten Feuerglocken. Der Soldat, der dir die Hände bindet, hört hin, und dann zieht er den Knoten noch einmal nach.
+{wenn egon.da & !nl_beinab}> Egon kommt in ein anderes Lager. Er hat eine Kugel in der Schulter und wird im Winter über die Schweiz ausgetauscht. Von dort schreibt er dir eine Karte mit einer Kuh darauf.
+:nachwort
+{wenn hier.wunde}{dann verwundet +1}
+= druck
+# Was davon stimmt
+> Am 13. Juni 1917 griffen vierzehn Gothas London am hellen Mittag an. Es gab keine Warnung, viele Menschen standen auf der Straße und sahen zu. 162 starben, mehr als bei jedem anderen Fliegerangriff auf England in diesem Krieg. Alle Gothas kamen zurück. Hannes, seine Besatzung und der Hebel sind erfunden. Was in Poplar geschah, steht eine Woche später in einer Zeitung.
 ` },
 { id: 'poplar_zeitung', art: 'folge', zeit: '1917-06-20..1917-12', t: `
 = zeitung
@@ -122,9 +485,64 @@ szenen: [
 :lies
 @ ruinen flach | du 50 weit hinten
 > Upper North Street School, Poplar. Achtzehn Kinder, die meisten fünf Jahre alt. Die Bombe ging durch drei Stockwerke. Es war der 13. Juni, es war Mittag, und ihr wart dort.
+{wenn poplar_behalten}> Deine sechs Bomben hingen da noch unter dem Rumpf. Du sagst es dir auf dem ganzen Weg zurück zum Zelt. Es hilft nicht so sehr, wie du gedacht hast.
+{wenn poplar}> Es waren vierzehn Maschinen. Welche es war, weiß niemand. Du weißt nur, welche es nicht gewesen sein müssen: dreizehn.
 -> ende
 :weg
 > [bei.haft ? Der Wachsoldat | Der Gefangene] nimmt sie dir aus der Hand und faltet sie zusammen, sorgfältig, wie etwas, das ihm gehört.
+` },
+{ id: 'seenot', ort: 'Jabbeke', art: 'fest', zeit: '1917-06-12..1917-06-28', bei: 'mjs', t: `
+# Zwei im Wasser
+@ flugplatz | doppel 66 62 s120 boden steht | matrose l +brief | du r hemd barhaupt
+> Juni 1917, kurz nach fünf Uhr früh. In Zeebrugge saß bei Sonnenaufgang eine Brieftaube auf dem Dach, halb erfroren. Vier Wörter hingen an ihrem Bein: „Motor tot. Zweite Tonne.“
+{wenn war.kompass}> Du kennst die Schrift. So fest drückt nur einer den Bleistift auf. Obermaat Carstens ist der Mann, der dir vor zwei Jahren beigebracht hat, wie man auf dem Meer etwas findet. Er sitzt seit gestern Mittag darin.
+{wenn !war.kompass}> Zwei Mann von den Seefliegern, seit gestern Mittag im Wasser. Du kennst sie nicht. Einer heißt Carstens, sagt der Matrose, und er kommt von der Insel Föhr.
+matrose: Ein Torpedoboot ist schon draußen. Aber es sucht an der ersten Tonne.
+! seenot
+:gerettet
+{dann ruf_truppe +1, nerven -1}
+@ hafen | carstens l nah lacht barhaupt | matrose ml nah muede barhaupt | du r leder barhaupt
+{wenn war.kompass}carstens (froh): Ich habe zu dem Kleinen gesagt: Der Wieland findet Feuerschiffe. Der findet auch uns.
+{wenn !war.kompass}carstens (froh): Achtzehn Stunden. Wir haben gezählt, immer abwechselnd bis hundert, damit keiner einschläft.
+{wenn hier.see_geschossen}> Von dem englischen Boot redet er auch. Die hätten schon die Leiter draußen gehabt, sagt er, und dann hast du ihnen vor den Bug geschossen. Sie seien wahrscheinlich beleidigt.
+{wenn hier.wund_}{dann verwundet +1}
+{wenn hier.wund_}> Dein Ärmel ist steif und braun. Carstens sieht es, holt sein Halstuch heraus und bindet dir den Arm ab, ohne aufzuhören zu reden.
+> Dann hält er dir einen kleinen Korb hin. Darin sitzt die Taube und sieht dich an.
+carstens: Hindenburg. Er kennt nur einen Weg, den nach Zeebrugge. Aber den immer. Wollen Sie ihn haben?
+?? Eine Brieftaube, die immer zu ihm zurückfliegt. Nimmst du sie?
+? Ja. {taube #taube}
+?> Du lässt sie noch am selben Abend mit einem Zettel fliegen. Eine Woche später kommt sie mit dem Lastwagen wieder zu dir, im Korb. So geht es bis in den Winter. Meist steht auf den Zetteln das Wetter. Einmal steht darauf: „Lebe noch. Und Sie?“
+? „Behalten Sie ihn. Er weiß ja, wer Sie sucht.“ {ruf_truppe +1}
+?> Er nickt sehr ernst und steckt den Finger in den Korb. „Haben Sie gehört, Herr Feldmarschall“, sagt er.
+-> nachwort
+:england
+@ hafen regen | offizier l +brief | matrose ml weit | du r leder barhaupt
+{wenn hier.wund_}{dann verwundet +1}
+> Ein englisches Schnellboot hat sie aufgenommen. Du hast gesehen, wie einer eine Decke bekam. Jetzt sind sie Gefangene, und sie sind trocken.
+offizier: Ihre Gewehre waren voll, Wieland. Das Boot lag still. Warum haben Sie nicht geschossen?
+? „Weil unsere beiden dann ertrunken wären.“ {wissen +1, ruf_truppe +1}
+?> Er sieht lange aus dem Fenster. Ins Formular schreibt er: „Ladehemmung.“
+? „Ladehemmung, Herr Kapitänleutnant.“ {ruf_truppe -1}
+?> Er schreibt es auf und klopft mit dem Stift auf das Papier. „Die häufen sich“, sagt er.
+> Vier Wochen später kommt über das Rote Kreuz eine Karte aus Schottland. „Essen schlecht. Betten trocken. Ist Hindenburg gut angekommen? Carstens.“
+-> nachwort
+:see
+{dann nerven +2}
+@ meer | bruch 70 80 s70 | carstens l nah lacht muede barhaupt | du r nah muede leder barhaupt
+> Du schwimmst die letzten zwanzig Meter, und eine Hand zieht dich auf den Schwimmer.
+carstens: Willkommen. Wir haben gerade überlegt, ob uns noch einer fehlt.
+> Zu dritt zählt es sich leichter. Gegen Mittag findet euch das Torpedoboot, weil es immer noch sucht.
+-> nachwort
+:bruch
+{dann nerven +1}
+@ meer | bruch 60 80 s110 | matrose l | du mr verband muede
+> Am Strand von Middelkerke ziehen dich zwei Matrosen aus dem, was übrig ist. Du sagst immer wieder: zweite Tonne. Der eine rennt zum Telefon, noch bevor der andere dich losgelassen hat. Am Nachmittag haben sie die beiden.
+:nachwort
+{wenn hier.siege}{dann siege +1, gemeldet +1}
+{wenn hier.wunde}{dann verwundet +1}
+= druck
+# Was davon stimmt
+> Seit dem 1. Februar 1917 hatten die Marineflieger in Flandern eigene Jagdstaffeln auf Rädern, geführt von Gotthard Sachsenberg. Ihre Gegner waren die englischen Marineflieger aus Dünkirchen, wo auch Schnellboote lagen. Seeflugzeuge nahmen Brieftauben mit, weil sie auf dem Wasser oft tagelang niemand fand. Carstens, seine Taube und diese Rettung sind erfunden.
 ` },
 { id: 'martha', art: 'fest', zeit: '1917-02..1917-11', bei: 'laz', rolle: { schwester: 'neu: martha' }, dann: 'trifft schwester', t: `
 @ lazarett nacht | schwester ml +spritze | du 78 80 halb liegt muede hemd barhaupt
@@ -177,28 +595,196 @@ maler: Was soll hin? Ein Tier? Ein Totenkopf? Oder etwas, das stimmt?
 > Er wischt sich das Blut ab und zeigt auf deinen Motor.
 gefangener: Votre magnéto. Écoutez. Ihr Magnet ist krank.
 ` },
-{ id: 'voss', art: 'tag', zeit: '1917-09-23', bei: 'jagd1', wahl: 'Aufsteigen, obwohl der Dunst steht.', t: `
-@ luft | dreidecker 50 44 s130 r30 | brite 16 24 s70 g-20 | brite 80 22 s70 g200 | brite 24 78 s80 g-30 | brite 82 74 s80 g210
-> Hoch über dir kreist ein einzelner Dreidecker zwischen sieben Engländern. Zehn Minuten kämpft er allein gegen alle. Du kommst nicht heran. Es ist Werner Voss. Er ist zwanzig, wie du bald. Dann kreist er nicht mehr.
-?? Von eurem Platz hat es außer dir niemand gesehen. Was machst du damit?
-? Es am Abend in der Messe erzählen. {ruf_truppe +1}
-?> Keiner sagt etwas. Dann stellt einer ein volles Glas vor einen leeren Stuhl, obwohl Voss nie bei euch gesessen hat.
-? Es niemandem erzählen, weil du nicht helfen konntest. {nerven +1}
-?> Nachts fliegst du es noch einmal: sieben gegen einen, zehn Minuten. Du kommst jedes Mal zu spät.
+{ id: 'lehrer', ort: 'Johannisthal', art: 'fest', zeit: '1917-06-18..1917-07-08', bei: 'laz', t: `
+# Fluglehrer
+@ flugplatz | doppel 64 62 s130 boden steht | kadow l nah angst leder haube | du r leder haube
+> Sommer 1917, sechs Uhr früh. An die Front darfst du noch nicht, aber fliegen kannst du wieder. Also lehrst du, auf dem Platz, an dessen Zaun du als Junge gestanden hast. Das Loch darin ist noch da.
+> Die Schulmaschine hat zwei Knüppel. Was der Schüler hinten tut, spürst du vorn. Du kannst jederzeit zugreifen. Die Kunst ist, es nicht zu tun.
+kadow: Flieger Kadow, Herr Leutnant. Neunzehn Jahre, elf Flüge, zwei Landungen. Eine davon zählt nicht.
+held: Welche?
+kadow: Beide, eigentlich.
+! lehrer
+:allein
+{dann nerven -1, ruf_truppe +1}
+@ flugplatz | doppel 66 62 s120 boden steht | kadow l nah lacht leder barhaupt | du r nah leder haube
+> Er läuft dreimal um die Maschine herum und fasst sie überall an, als könnte sie es sich noch anders überlegen. Du hast nur einmal zugegriffen. Alles andere war er.
+kadow (froh): War das gut, Herr Leutnant?
+held: Das war zwei Meter zu hoch.
+> Er strahlt. Zwei Meter sind für ihn heute gar nichts.
+-> nachwort
+:heim
+@ flugplatz | doppel 66 62 s120 boden steht | kadow l nah ernst leder barhaupt | du r nah leder haube
+> Er bedankt sich, viel zu oft. Ihr wisst es beide: Er saß hinten, und geflogen bist du. Morgen wird er wieder nicht wissen, was die Maschine tut, wenn du nichts tust.
+-> nachwort
+:bruch
+{dann nerven +1}
+@ flugplatz | bruch 62 80 s110 | sani l | kadow ml nah verband traurig | du r verband muede feldgrau
+> Ihr habt beide Glück gehabt. Er mehr als du, er hatte dich. Die nächsten zwei Wochen putzt Kadow jeden Morgen eine Maschine, in der er nicht fliegen darf, und du siehst ihm dabei vom Fenster aus zu.
+:nachwort
+{wenn hier.wunde}{dann verwundet +1}
+= druck
+# Was davon stimmt
+> Im Ersten Weltkrieg verunglückten in der Heimat fast zweitausend deutsche Flieger tödlich, die allermeisten bei der Ausbildung. An der Front fielen rund viereinhalbtausend. Wer 1917 an die Front kam, hatte oft nur wenige Monate Schule hinter sich. Johannisthal, der alte Flugplatz im Südosten Berlins, war im Krieg voller Werkhallen, Abnahmeflieger und Schüler. Kadow ist erfunden.
 ` },
-{ id: 'stempel', zeit: '1917-05..1917-12', bei: 'laz', gew: 1, t: `
-@ buero +schreibtisch | du ml | schueler r angst feldgrau barhaupt
-> Du bildest jetzt aus. Vier Schüler, ein Stempel: Wer ihn bekommt, geht an die Front. Der Vierte braucht noch zwei Wochen. Die Front hat dreimal angerufen.
-schueler: Bitte, Herr Leutnant. Die anderen fahren morgen.
-?? Er hält dir sein Heft hin. Stempelst du?
-? Ja. Er will es ja selbst. {freigabe #flugbuch, schuld +1} -> ja
-? Nein. Noch zwei Wochen. {freigabe_nein} -> nein
+{ id: 'stempel', art: 'fest', zeit: '1917-07-20..1917-11-30', bei: 'laz', t: `
+@ buero +schreibtisch | du ml feldgrau barhaupt | kadow r angst feldgrau barhaupt
+> Vier Schüler, ein Stempel: Wer ihn ins Flugbuch bekommt, geht an die Front. Drei haben ihn. Der Vierte ist Kadow. [schueler_allein ? Er landet jetzt allein, an den meisten Tagen. | Er landet immer noch nur, wenn er deine Hand am Knüppel spürt.] Er braucht noch zwei Wochen. Die Front hat dreimal angerufen.
+kadow: Bitte, Herr Leutnant. Die anderen fahren morgen.
+?? Er hält dir sein Flugbuch hin. Stempelst du?
+? Ja. Er will es ja selbst. {schuld +1} -> ja
+? Nein. Noch zwei Wochen. {freigabe_nein, folge kadow_flug 1926-05-01..1932-09-30} -> nein
 :ja
-@ buero | koffer 60 88 s150 | du l traurig
+% karte 5 schueler_allein, koffer 5
+:koffer
+{dann freigabe #flugbuch, nerven +1}
+@ buero | koffer 60 88 s150 | du l traurig feldgrau barhaupt
 > Elf Tage später kommt sein Koffer zurück. Jemand hat die Schuhe geputzt.
+-> ende
+:karte
+{dann freigabe_gut, folge kadow_flug 1926-05-01..1932-09-30}
+= brief
+@ buero | du ml +brief feldgrau barhaupt
+> Elf Tage später kommt Post. Du drehst den Umschlag zweimal um, bevor du ihn aufmachst.
+~ Herr Leutnant! Heute zwei Meter tiefer abgefangen. Mein Wart sagt, man hat es kaum gehört. K.
+> Von den drei anderen kommt nichts.
 -> ende
 :nein
 > Er redet kein Wort mehr mit dir. Er ist wütend, und er lebt.
+> Von den drei anderen kommt nach fünf Wochen der erste Koffer zurück. Kadow trägt ihn vom Bahnhof herauf. Danach redet er wieder mit dir.
+` },
+{ id: 'voss', art: 'tag', zeit: '1917-09-23', bei: 'jagd1', wahl: 'Am Abend noch einmal aufsteigen, obwohl der Dunst steht.', t: `
+# Voss allein
+@ flugplatz abend | doppel 62 64 s120 boden steht | meister l +pinsel | du r leder haube
+> 23. September 1917, ein Sonntag. [stn = richt ? Seit dem Sommer liegt ihr bei Kortrijk in Flandern, vier Plätze nebeneinander. | Vor Ypern greifen die Engländer an, und man holt jeden nach Flandern, der irgendwo zu entbehren ist. Für diese Woche seid ihr Gäste auf einem Platz bei Kortrijk.]
+> Die Nase deiner Albatros ist rot. [stn = richt ? Bei euch ist an jeder Maschine etwas rot. | Der Werkmeister hatte noch einen halben Eimer übrig und sagt, Rost sei schlimmer als Auffallen.]
+> Vom Platz nebenan ist eben einer allein gestartet, in einem kleinen Dreidecker, blau und silbern. Leutnant Voss ist zwanzig und hat achtundvierzig Luftsiege. Heute sind seine Brüder zu Besuch. Sie stehen noch am Zaun und sehen ihm nach.
+! voss
+:nase
+{dann nerven +1, folge mccudden_buch 1930-09-01..1937-06-30}
+@ flugplatz abend | doppel 62 66 s120 boden steht kaputt | du l nah muede wunde leder haube | meister r
+> Aus dem Kühler tropft es noch. Dein Gesicht ist verbrüht und so rot wie die Nase deiner Maschine. Eine Minute lang wart ihr zwei. Er hat herübergesehen. Dann bist du gefallen wie ein nasser Sack, und er war wieder allein.
+-> bruder
+:heim
+{dann nerven +1}
+@ flugplatz abend | doppel 62 64 s120 boden steht | du l muede leder haube | meister r
+> Zehn Minuten hat es gedauert. Du hast es gesehen wie durch ein Fenster, das sich nicht öffnen lässt. Einer gegen sieben, und alle sieben kamen mit Löchern heim.
+-> bruder
+:not
+{dann nerven +1}
+@ land abend | doppel 66 68 s120 boden steht kaputt | soldat l | du r leder haube muede
+> Du stehst auf einer Wiese bei Roeselare und schöpfst Wasser aus einem Graben, weil die Maschine Durst hat und du auch. Im Westen wird es rot, dann grau. Es kommt keiner mehr von dort.
+:bruder
+@ halle nacht | leutnant l ernst barhaupt | soldat ml ernst barhaupt | du r leder barhaupt
+> Nebenan steht bis Mitternacht das Hallentor offen. Davor warten zwei Männer. Man sieht ihnen an, wessen Brüder sie sind.
+?? Auf dieser Seite der Front hat es außer dir kaum einer gesehen. Was sagst du ihnen?
+? Alles. „Es waren sieben. Er hätte wegfliegen können, und er ist geblieben.“ {voss_erzaehlt, nerven -1}
+?> Sie hören zu, ohne dich zu unterbrechen. Am Ende gibt dir jeder die Hand. Dann schieben sie zusammen das Tor zu, und das dauert lange, weil es klemmt.
+? Nichts. Dafür gibt es Leute, die zuständig sind. {nerven +1}
+?> Am Morgen steht im Bericht „vermisst“. Nachts fliegst du es noch einmal: sieben gegen einen, zehn Minuten. Du kommst jedes Mal zu spät.
+-> nachwort
+:bruch
+{dann nerven +1}
+@ land abend | bruch 60 80 s100 | soldat l | du mr verband muede
+> Die Träger wollen wissen, wer dich abgeschossen hat. Du sagst: der Boden. Sie wollen auch wissen, ob ihr gewonnen habt. Im Westen kreisen noch sechs kleine Punkte über einer Stelle, an der nichts mehr ist.
+-> nachwort
+:gefangen
+{dann nerven +1, nach lager17}
+@ messe abend +glaeser | englaender l ernst barhaupt | tommy ml traurig barhaupt | du r leder barhaupt muede
+> Sie bringen dich nicht gleich ins Lager. Sie setzen dich in ihre Messe, geben dir ein Glas und fragen, wer das war, in dem Dreidecker. Voss, sagst du.
+> Es wird still. Einer, kaum älter als du, stellt sein Glas hin. Er hat ihn abgeschossen. Er sagt, er wünschte, er hätte ihn lebend heruntergeholt. Dann stehen sie auf, alle, und du stehst auch auf.
+:nachwort
+{wenn hier.siege}{dann siege +1, gemeldet +1}
+{wenn hier.wunde}{dann verwundet +1}
+= druck
+# Was davon stimmt
+> Werner Voss kämpfte am 23. September 1917 gegen halb sieben Uhr abends rund zehn Minuten lang allein gegen mindestens sieben Flieger der 56. Squadron, die besten, die England hatte. Er traf fast jede ihrer Maschinen, bevor er bei Frezenberg fiel. Arthur Rhys-Davids, der ihn abschoss, hat wirklich gesagt, er hätte ihn lieber lebend heruntergebracht. Mehrere Engländer berichteten von einer Albatros mit roter Nase, die Voss kurz zu Hilfe kam und nach einem Treffer im Motor abdrehen musste. Wer darin saß, weiß bis heute niemand. Dass es Hannes war, ist erfunden, und auch das Gespräch am Hallentor.
+` },
+{ id: 'mondschein', ort: 'Gent', art: 'fest', zeit: '1917-10-31', bei: 'gotha', t: `
+# Mondscheinflug
+@ flugplatz nacht | gotha 64 60 s170 boden steht | soldat ml weit +lampe | kolbe l leder haube | du r leder haube
+> 31. Oktober 1917. Bei Tag kommt keine Gotha mehr nach London durch, seit dem September fliegt ihr bei Nacht. Zweiundzwanzig stehen auf dem Platz. Der Mond ist voll, und man sieht jeden Grashalm.
+{wenn poplar}> Im Bordbuch steht immer noch „Poplar“, vier Seiten weiter vorn. Du blätterst nicht zurück.
+kolbe: Heute haben wir Brandbomben. Sechzig Stück, so groß wie Bierflaschen. Mein Schwager hat eine Brauerei. Dem dürfte ich das nicht erzählen.
+> Er zieht das dritte Paar Handschuhe über das zweite. Oben sind es zwanzig Grad unter null.
+! mondschein
+:heim
+@ flugplatz nacht | bruch 80 82 s70 | gotha 52 60 s140 boden steht | kolbe l nah leder barhaupt muede | du r nah leder haube muede
+{wenn gotha_einmotor}{dann ruf_truppe +2, mehrmot +1}
+{wenn gotha_einmotor}> Achtzig Kilometer See auf einem Motor. Unterwegs habt ihr alles hinausgeworfen, was nicht angeschraubt war, und dann einiges, was angeschraubt war. Jetzt steht ihr zwischen zwei Lampenreihen im Nebel, und es ist still.
+{wenn !gotha_einmotor}> Ihr steht zwischen zwei Lampenreihen im Nebel, und es ist still.
+> Rechts und links liegen die, die weniger Glück hatten, auf der Nase oder auf dem Rücken. Fünf von zweiundzwanzig, alle beim Landen. Auf keine davon hat hier jemand geschossen.
+@ zelt nacht +tisch | kolbe l nah ernst barhaupt | du r nah barhaupt
+> Im Zelt zieht Kolbe die Handschuhe aus. Seine Finger sind weiß bis zum zweiten Glied. Er sieht sie an, als gehörten sie jemand anderem.
+kolbe: Nicht zum Arzt. Sonst sitzt hinter Ihnen morgen einer, der auf den Mond schießt.
+?? Er meint es ernst. Was tust du?
+? Ihn zum Arzt bringen, auch gegen seinen Willen. {kolbe_arzt, ruf_truppe +1}
+?> Zwei Finger nehmen sie ihm ab. Für einen Dachdecker reichen acht, sagt er, die anderen seien nur zum Zeigen gewesen. Er fährt nach Hause, schimpfend, und erlebt so das Ende des Krieges.
+? Ihm die Hände einreiben und den Mund halten. {kolbe_bleibt, nerven +1}
+?> Vierzehn Tage lang knöpfst du ihm morgens die Jacke zu. Dann geht es wieder, sagt er. Schießen könne er. Er merke nur nicht mehr, wann er damit anfängt.
+-> nachwort
+:bruch
+{dann nerven +2}
+@ flugplatz nacht | bruch 60 80 s120 brennt | soldat l +lampe | kolbe ml verband | du r verband muede
+> Du hast die Lampen gesehen, aber es waren die falschen. Zwei Mann ziehen dich heraus und stellen dich neben eine andere Besatzung, die auch gerade herausgezogen wurde. Ihr nickt euch zu wie Leute an einer Haltestelle.
+-> nachwort
+:see
+{dann nerven +2}
+@ meer nacht | gotha 60 76 s150 kaputt | kolbe l nah muede leder barhaupt | du r nah muede leder barhaupt
+> Der Mond ist so hell, dass ihr einander beim Frieren zusehen könnt. Gegen Morgen nimmt euch ein Fischer aus Ostende auf. Er spricht kein Wort Deutsch, und er verlangt nichts. Er zeigt nur auf euer Kreuz und spuckt über Bord.
+-> nachwort
+:gefangen
+{dann nerven +1, nach lager17}
+@ land nacht | bruch 76 84 s80 | polizist l +lampe | tommy ml +gewehr | du r leder haube muede
+> Ein Garten, ein Hühnerstall, ein Schutzmann mit einer Lampe. Er leuchtet euch einem nach dem anderen ins Gesicht und zählt laut: eins, zwei, drei. Dann fragt er nach dem Vierten. Kolbe erklärt ihm mit den Händen, dass es keinen Vierten gibt.
+{wenn egon.da & !nl_beinab}> Egon kommt in ein anderes Lager. Er hat eine Kugel in der Schulter und wird bald über die Schweiz ausgetauscht. Von dort schreibt er dir eine Karte mit einer Kuh darauf.
+:nachwort
+{wenn hier.wunde}{dann verwundet +1}
+= druck
+# Was davon stimmt
+> Seit September 1917 griffen die Gothas London nur noch bei Nacht an. In der Nacht zum 1. November starteten zweiundzwanzig. Viele ihrer neuen Brandbomben zündeten nicht. Bei der Landung im Nebel gingen fünf Maschinen zu Bruch. Drei Viertel aller Verluste der Gothas geschahen bei der Landung und nicht über England. Eine unbeladene Gotha konnte sich mit einem Motor kaum in der Luft halten. Hannes, Kolbe und dieser Flug sind erfunden.
+` },
+{ id: 'cambrai', ort: 'Vor Cambrai', art: 'fest', zeit: '1917-11-20', bei: 'schl jasta', t: `
+# Cambrai
+@ flugplatz | doppel 66 62 s120 boden steht | offizier l ruft | du r leder haube
+> 20. November 1917. Um halb sieben klirrt zuerst das Geschirr, dann kommt der Ton. Tausend Geschütze auf einmal, ohne jede Warnung. Jetzt ist es neun. Kein Regiment hat sich gemeldet, und auf dem Platz liegt der Nebel wie nasse Wäsche.
+offizier: Irgendetwas kommt da durch die Siegfriedstellung. Da ist noch nie etwas durchgekommen.
+held: Und was?
+offizier: Das sollen Sie mir sagen.
+! cambrai
+:heim
+@ amt +schreibtisch | major l ernst | offizier ml +buch | du r leder barhaupt
+{wenn tank_gemeldet}{dann orden +1, ruf_truppe +1}
+{wenn tank_gemeldet}> Deine Meldung lag um halb zehn auf dem Tisch. Bis dahin steckten auf der Karte die Fähnchen von gestern. Jetzt steckt der Major sie um, und mit jedem Fähnchen wird es stiller im Zimmer.
+{wenn !tank_gemeldet}> Deine Meldung ist in einen Teich gefallen. Du sagst sie auf, auswendig, und der Major steckt dazu die Fähnchen auf der Karte um. Mit jedem wird es stiller im Zimmer.
+{wenn batterie_gewarnt}> In der Tür steht ein Wachtmeister mit verbrannten Händen. Er sucht den Flieger mit der roten Leuchtkugel. Sie haben die Rohre noch herumgebracht, sagt er. Von der Batterie sind neun Mann übrig, sonst wäre es keiner.
+{wenn !batterie_gewarnt & hier.warnbar_}> Von der Batterie hinter Flesquières meldet sich niemand mehr. Du hast gesehen, was da von hinten auf sie zurollte. Du sagst es nicht. Es fragt auch keiner.
+major: Sie waren zwanzig Meter darüber. Wie hält man so etwas auf?
+? „Mit Geduld. Der Motor ist zu schwach für so viel Eisen. Viele bleiben von selbst stehen.“ {motor +1, wissen +1}
+?> Er hält das für einen Scherz. Am Abend stehen hundertneunundsiebzig Tanks still, und nur jeder dritte davon ist getroffen.
+? „Gar nicht. Wir sollten selber welche bauen.“ {ruf_truppe +1}
+?> „Womit denn?“, sagt er. Vor dem Fenster flickt ein Fahrer einen Lastwagenreifen mit Bindfaden.
+-> nachwort
+:not
+{dann nerven +1}
+@ land | doppel 66 68 s120 boden steht kaputt | tank 26 84 s60 | du r leder haube
+> Du hörst sie, bevor du sie siehst. Drei Stück kommen aus dem Nebel und fahren in dreißig Metern an dir vorbei. Aus einer Klappe sieht ein Mann mit schwarzem Gesicht zu dir herüber. Er sieht aus, als wäre ihm schlecht. Dann ist der Nebel wieder zu.
+> Du brauchst bis zum Nachmittag, um die eigenen Leute zu finden. Sie sind jetzt acht Kilometer weiter hinten.
+-> nachwort
+:bruch
+{dann nerven +1}
+@ land | bruch 60 82 s110 | sani l | du mr verband muede
+> Der Verbandsplatz packt schon ein, als sie dich bringen. „Die Engländer kommen mit Eisenbahnen“, sagt ein Verwundeter, „ohne Schienen.“ Man gibt ihm Morphium. Du sagst, er hat recht, und bekommst auch welches.
+-> nachwort
+:gefangen
+{dann nerven +1, nach lager17}
+@ front | tank 66 84 s120 | tommy l lacht | tommy ml | du mr leder haube muede
+> Sie nehmen dich auf dem Tank mit zurück, oben auf dem Dach, weil unten kein Platz ist. Es ist heiß wie auf einem Herd. Du hörst den Motor und kannst nicht anders: Zylinder vier läuft nicht mit. Du zeigst es dem Fahrer. Er schenkt dir ein Stück Schokolade.
+:nachwort
+{wenn hier.siege}{dann siege +1, gemeldet +1}
+{wenn hier.wunde}{dann verwundet +1}
+= druck
+# Was davon stimmt
+> Am 20. November 1917 griffen bei Cambrai 476 Tanks an, ohne das übliche tagelange Vorfeuer. Bis zum Abend kamen die Engländer bis zu acht Kilometer weit, so weit wie vorher in Monaten nicht. Bei Flesquières schoss die deutsche Artillerie fast vierzig Tanks ab. In Masnières brach unter einem Tank die Brücke über den Kanal, und die Reiterei blieb davor stehen. In London läuteten die Glocken. Zehn Tage später nahmen die Deutschen fast alles wieder zurück. Hannes' Flug und die gewarnte Batterie sind erfunden.
 ` },
 { id: 'tunnel', art: 'fest', zeit: '1917-05..1917-10', bei: 'lager17', t: `
 @ keller | du ml +lampe kniet weit | offizier r zeigt barhaupt

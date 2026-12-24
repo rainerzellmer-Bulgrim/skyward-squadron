@@ -190,7 +190,7 @@ function einsatz(M, id, ab) {
 }
 function raus() { B.probe = 0; B.nachher = null; B.sagt = ''; b_lies(); menue(); } // zurück ins Menü, das Leben steht wieder dort, wo es gespeichert ist
 /* Alle Einsätze der gebauten Akte, der Reihe nach: { id, akt, d, n Name, art }. B.pakt ist der aufgeschlagene Akt */
-const PROBEN_AKTE = 2, einsatzSzene = id => Object.values(SZ).find(s => new RegExp(`^! ${id}$`, 'm').test(s.t));
+const PROBEN_AKTE = 3, einsatzSzene = id => Object.values(SZ).find(s => new RegExp(`^! ${id}$`, 'm').test(s.t));
 function proben() {
   B.m = 'warten'; Promise.all(Array.from({ length: PROBEN_AKTE + 1 }, (_, i) => k2Lade(i))).then(() => { if (B.m !== 'warten') return; B.proben = Object.entries(EINS).map(([id, E]) => ({ id, akt: einsatzSzene(id).akt, d: E.probe?.d || einsatzSzene(id).z[0], n: E.n, art: E.art })).sort((a, b) => a.d < b.d ? -1 : 1); B.m = 'proben'; }, () => fehler('Die Akten ließen sich nicht laden. Bitte die Verbindung prüfen.', proben));
 }
@@ -203,11 +203,11 @@ function probe(id = 'niemandsland', nochmal = 0) {
 }
 function probeEnde() { const id = B.probe; B.m = 'blatt'; neuesBlatt('formular'); setzeZeile({ k: 'amt', t: 'Ende der Probe' }); setzeZeile({ k: 'text', t: EINS[id].schluss }); for (const z of B.z) z.s = z.n; B.wahl = ['Noch einmal', 'Eine andere Probe', 'Zurück zum Menü']; B.danach = i => { B.wahl = null; if (!i) return probe(id, 1); raus(); if (i === 1) proben(); }; }
 /* Liste der Proben: oben ein Reiter je Akt, darunter zwei Spalten mit einer Karte je Einsatz */
-const probenReiter = () => Array.from({ length: PROBEN_AKTE }, (_, i) => ({ nr: i + 1, x: 28 + i * 424 / PROBEN_AKTE, b: 424 / PROBEN_AKTE - 6 }));
+const probenReiter = () => { const auf = B.pakt || PROBEN_AKTE, eng = PROBEN_AKTE > 2 ? Math.min(84, 270 / (PROBEN_AKTE - 1)) : 212; let x = 28; return Array.from({ length: PROBEN_AKTE }, (_, i) => { const b = i + 1 === auf ? 424 - eng * (PROBEN_AKTE - 1) : eng, k = { nr: i + 1, an: i + 1 === auf, x, b: b - 6 }; x += b; return k; }); }; // offen ist ein Reiter mit Titel, die anderen zeigen nur ihre Nummer
 const probenKarten = () => { const l = B.proben.filter(p => p.akt === (B.pakt ||= PROBEN_AKTE)), h = Math.min(66, 640 / Math.ceil(l.length / 2) - 7); return l.map((p, i) => ({ ...p, x: i % 2 ? 243 : 28, b: 209, y: 140 + (i >> 1) * (h + 7), h })); };
 function zeigProben() {
   g.drawImage(tisch(), 0, -XT, W, H + XT + XB); schreib('‹', 24, 33, 36, 'jost', CREME, 'center'); schreib('Proben', 240, 30, 22, 'jost', CREME, 'center', 800); schreib('Einzelne Tage aus einem Leben. Nichts davon wird gespeichert.', 240, 62, 15, 'jost', '#b8a888', 'center');
-  for (const k of probenReiter()) { const an = B.pakt === k.nr || !B.pakt && k.nr === PROBEN_AKTE; rahmen(k.x, 82, k.b, 42, an ? 'rgba(143,58,38,.95)' : undefined); schreib(`Akt ${ROEM[k.nr]}  ${AKTE[k.nr].titel}`, k.x + k.b / 2, 109, 17, 'jost', an ? CREME : '#b8a888', 'center', 800); }
+  for (const k of probenReiter()) { rahmen(k.x, 82, k.b, 42, k.an ? 'rgba(143,58,38,.95)' : undefined); schreib(k.an || k.b > 200 ? `Akt ${ROEM[k.nr]}  ${AKTE[k.nr].titel}` : k.b > 60 ? `Akt ${ROEM[k.nr]}` : ROEM[k.nr], k.x + k.b / 2, 109, 17, 'jost', k.an ? CREME : '#b8a888', 'center', 800); }
   for (const k of probenKarten()) { rahmen(k.x, k.y, k.b, k.h); let s = 17.5; for (; s > 12 && (schrift(s, 'jost', 800), g.measureText(k.n).width > k.b - 22); s -= .5); schreib(k.n, k.x + 11, k.y + k.h / 2 - 3, s, 'jost', CREME, 'left', 800); schreib(monatText(k.d), k.x + 11, k.y + k.h / 2 + 18, 14, 'jost', '#b8a888'); schreib(k.art, k.x + k.b - 11, k.y + k.h / 2 + 18, 14, 'jost', '#c98d6a', 'right', 800); }
 }
 
@@ -271,7 +271,7 @@ function zeigMenue(dt) {
   B.titel.druck(); g.fillStyle = '#5a6265'; g.fillRect(0, -XT, W, H + XT + XB); const s = 1 + XT / H; B.titel.zeig(g, W * (1 - s) / 2, -XT, W * s); B.ein = Math.min(1, (B.ein || 0) + dt * 4); g.globalAlpha = B.ein;
   const q = g.createLinearGradient(0, 470, 0, 640); q.addColorStop(0, 'rgba(20,24,26,0)'); q.addColorStop(1, 'rgba(20,24,26,.9)'); g.globalAlpha = 1; g.fillStyle = q; g.fillRect(0, 470, W, H + XB - 470); g.globalAlpha = B.ein;
   for (const { 0: t, 2: u, y, h } of TASTE.menue()) { rahmen(70, y, 340, h); schreib(t, 240, u ? y + 26 : y + h / 2 + 7, h < 50 ? 17 : 20, 'jost', CREME, 'center', 800); if (u) schreib(u, 240, y + 45, 14.5, 'jost', '#b8a888', 'center'); }
-  schreib('Im Bau: Akt I und II sind spielbar, danach geht es im Zeitraffer weiter.', 240, 792, 14, 'jost', '#a9a08c', 'center'); g.globalAlpha = 1;
+  schreib('Im Bau: Akt I bis III sind spielbar, danach geht es im Zeitraffer weiter.', 240, 792, 14, 'jost', '#a9a08c', 'center'); g.globalAlpha = 1;
 }
 /* ----- Logbuch: Lebenslauf, Notizen (Tatsachen) und Menschen des jetzigen Lebens, dazu die früheren Leben.
    Offen aus dem Menü und mitten im Leben. Ein früheres Leben klappt beim Antippen seine Stationen auf. ----- */

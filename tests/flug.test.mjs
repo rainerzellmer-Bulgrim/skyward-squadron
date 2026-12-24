@@ -26,7 +26,7 @@ test('Flüge: Drehbücher kennen ihre Schritte, Figuren und Orte', () => {
 });
 
 test('Karten: Kein Weg, keine Bahn und kein Graben läuft über einen Flugplatz', () => {
-  for (const id of ['flandern', 'artois', 'cambrai', 'masuren', 'verdun', 'kurland']) { const K_ = new F.Landkarte({ zeit: 'sommer', ...F.KARTEN[id] }); for (const [art, ...p] of F.KARTEN[id].flaechen.filter(f => f[0] === 'gras')) { const X = p.filter((_, i) => i % 2 === 0), Y = p.filter((_, i) => i % 2); for (let x = Math.min(...X) + 50; x < Math.max(...X) - 50; x += 9) for (let y = Math.min(...Y) + 50; y < Math.max(...Y) - 50; y += 9) { const l = K_.linie(x, y, 0); assert.ok(!l, `${id}: ${l?.art} bei ${x} ${y}`); } } }
+  for (const id of ['flandern', 'artois', 'cambrai', 'masuren', 'verdun', 'kurland', 'arras5', 'arras13', 'cambrai17', 'flandern17', 'gent']) { const K_ = new F.Landkarte({ zeit: 'sommer', ...F.KARTEN[id] }); for (const [art, ...p] of F.KARTEN[id].flaechen.filter(f => f[0] === 'gras')) { const X = p.filter((_, i) => i % 2 === 0), Y = p.filter((_, i) => i % 2); for (let x = Math.min(...X) + 50; x < Math.max(...X) - 50; x += 9) for (let y = Math.min(...Y) + 50; y < Math.max(...Y) - 50; y += 9) { const l = K_.linie(x, y, 0); assert.ok(!l, `${id}: ${l?.art} bei ${x} ${y}`); } } }
 });
 
 test('Flüge: Der Probepilot kommt auf jedem Weg ans Ziel', () => {

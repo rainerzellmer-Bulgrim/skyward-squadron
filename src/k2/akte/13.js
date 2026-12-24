@@ -134,6 +134,22 @@ ${LUEGE('dorf')}` },
 > Der Vorsitzende sagt, das wisse er. Er wartet, und der Stift bleibt in der Luft.
 -> ende
 ${LUEGE('poplar').replace(/:leer[^]*$/, '')}` },
+{ id: 'bogen_hebel', ort: 'Vor der Kammer', art: 'fest', zeit: '1946-03..1950', bei: 'bogen', wenn: 'poplar_behalten & !poplar', t: `
+= druck
+@ amt +schreibtisch | beamter ml barhaupt | du r mantel barhaupt
+# Haben Sie an Angriffen auf nichtmilitärische Ziele teilgenommen? Wann und wo?
+? „London, 13. Juni 1917. Ich habe den Hebel nicht gezogen.“ -> hebel
+? „Nein.“ {nerven +1}
+?> Es stimmt, beinahe. Der Vorsitzende hakt es ab wie die Antworten aller anderen, die an diesem Vormittag „Nein“ gesagt haben. Es waren schon elf.
+-> ende
+:hebel
+> „Hier steht: eingefroren“, sagt der Beisitzer. Er hat wirklich das alte Bordbuch. „Was stimmt denn nun?“
+?? Du hast damals gelogen, damit es dir keiner nachweisen kann. Was sagst du jetzt?
+? „Der Hebel ging. Ich nicht.“ {nerven -2, ruf_truppe +1}
+?> Der Beisitzer schreibt es auf. Die Frau, die das Protokoll führt, hört einen Moment lang auf zu tippen. Dann fragt der Vorsitzende nach der nächsten Zeile.
+? „Eingefroren. Es war sehr kalt da oben.“ {luegen +1, nerven +1}
+?> Er sieht dich lange an. Du hast das Einzige geleugnet, das dir hier jemand angerechnet hätte.
+` },
 { id: 'bogen_guernica', ort: 'Vor der Kammer', art: 'fest', zeit: '1946-03..1950', bei: 'bogen', held: 'alle', wenn: 'guernica | guernica_frueh', t: `
 = druck
 @ ruinen brand flach

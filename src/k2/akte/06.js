@@ -146,6 +146,41 @@ arbeiter: Wenn die drankommen, holen sie uns der Reihe nach. Wir müssen vorher 
 ?? Was tust du, wenn sie an die Macht kommen?` },
 },
 szenen: [
+{ id: 'kadow_flug', ort: 'Berlin-Tempelhof', art: 'folge', zeit: '1926-05..1932-09', wenn: '!bei.haft & !bei.ausland & !bei.fern', t: `
+@ flugplatz | f13 66 62 s130 boden steht | kadow26 l nah lacht barhaupt | du r mantel
+> Auf dem Flughafen Tempelhof steigt ein Flugzeugführer der Lufthansa aus einer Junkers, sieht dich und bleibt stehen. Dann nimmt er mitten unter den Reisenden Haltung an.
+kadow26 (froh): Flieger Kadow. Zwei Meter zu hoch, Herr Leutnant!
+{wenn freigabe_nein}> Vierzehn Tage hast du ihn 1917 auf den Stempel warten lassen, als alle anderen an die Front durften. Er hat drei Jahre lang schlecht von dir geredet, sagt er. Dann hat er zusammengezählt, wer aus seinem Kurs noch da ist, und aufgehört.
+{wenn freigabe_gut}> Du hast ihm 1917 den Stempel für die Front gegeben, zwei Wochen zu früh. Er sei dann eben unterwegs fertig geworden, sagt er. Von den drei anderen aus seinem Kurs erzählt er nichts. Du fragst auch nicht.
+kadow26: Ich muss gleich nach Königsberg, vier Reisende. Der Platz neben mir ist frei. Kommen Sie mit?
+? Einsteigen und die Hände in den Schoß legen. {nerven -2}
+?> Er fliegt so ruhig, dass ein Reisender beim Essen einschläft. In Königsberg hört man das Aufsetzen kaum. „Einen halben Meter zu hoch“, sagst du. Er strahlt den ganzen Abend.
+? „Danke. Ich weiß ja, wie Sie fliegen.“ {nerven -1}
+?> Er lacht und drückt dir eine Tüte in die Hand, Brötchen vom Onkel. Bevor er einsteigt, geht er dreimal um die Maschine und fasst sie überall an.
+` },
+{ id: 'kolbe_dach', ort: 'Berlin', zeit: '1924-04..1932-10', wenn: 'kolbe_arzt & !bei.haft & !bei.ausland & !bei.fern', gew: 1, t: `
+@ strasse | kolbe l nah lacht hemd schieber | du r mantel
+> Vom Dach eines Mietshauses fliegt ein Ziegel und zerspringt vor deinen Füßen. Oben sitzt ein Mann rittlings auf dem First.
+kolbe (lacht): Zwei Meter zu kurz! Mit zehn Fingern hätte ich Sie getroffen, Herr Leutnant!
+> Vizefeldwebel Kolbe, Dachdecker aus Erfurt, zurzeit in Berlin, wegen der vielen neuen Dächer. Er klettert herunter und gibt dir die Hand mit den acht Fingern. Genauer: die mit den dreien.
+kolbe: Im Mai achtzehn ist mein Nachfolger mit der ganzen Besatzung vor London geblieben. Ich war da gerade im Lazarett und habe auf Sie geschimpft.
+?? Er sieht dich an, als wäre das noch nicht erledigt. Was antwortest du?
+? „Schimpfen Sie ruhig weiter.“ {nerven -2, ruf_truppe +1}
+?> „Jeden Winter“, sagt er. Dann zeigt er dir sein Dach. Man sieht von dort bis zu den Hallen von Johannisthal, und er kennt jeden Ziegel dazwischen.
+? Ihn auf ein Bier einladen. {nerven -1, geld -1}
+?> Beim dritten erzählt er den Nachbartischen, wie ihr eine Gotha auf einem Motor nach Hause getragen habt. Beim fünften war es ohne.
+` },
+{ id: 'mccudden_buch', art: 'folge', zeit: '1930-09..1932-12', wenn: '!bei.haft', t: `
+@ stube +tisch | du ml nah +buch hemd barhaupt
+> [harlow.lebt & harlow.kennt ? Harlow hat dir ein Buch geschickt, ohne Brief, nur mit einem Lesezeichen darin. | Auf einem Bücherkarren liegt ein englisches Buch, auf dem Umschlag kämpfen Doppeldecker. Du nimmst es mit, weil es nichts kostet.] Der Verfasser heißt James McCudden. Er war dreiundzwanzig, als er es schrieb, und tot, bevor es im Laden lag.
+> Du suchst den 23. September 1917. Er war einer von den sieben. „Solange ich lebe, werde ich meine Bewunderung für diesen deutschen Flieger nicht vergessen, der ganz allein zehn Minuten lang gegen sieben von uns gekämpft hat.“ So schreibt er über Voss.
+> Daneben steht mit Bleistift, in einer kleinen englischen Schrift: „Nicht ganz allein. Da war noch eine Albatros mit roter Nase. Keiner weiß, wer.“
+?? Neben dem Satz ist noch Platz. Schreibst du etwas dazu?
+? Ein Wort: „Ich.“ {nerven -1, nase_ich #buch}
+?> Es ist das kleinste Wort auf der Seite. Du bläst den Staub vom Bleistift weg und stellst das Buch ins Regal, mit dem Rücken zur Wand.
+? Nichts. {nerven +1}
+?> Voss war zwanzig. Du bist jetzt $alter, und bei Kälte spannt dir immer noch die Haut im Gesicht. Eine Minute lang wart ihr zwei. Das muss keiner wissen.
+` },
 { id: 'beese_grab', ort: 'Berlin', art: 'fest', zeit: '1925-12-27..1926-01-10', bei: 'berlin', t: `
 @ friedhof schnee | pfarrer 24 weit seite | kaethe ml traurig hinten | sarg 52 78 s80 | du 72
 > Melli Beese hat sich erschossen, vier Tage vor Weihnachten. Auf dem Friedhof stehen neun Leute. Einer liest vor, was sie zuletzt geschrieben hat: Fliegen ist notwendig, leben nicht.

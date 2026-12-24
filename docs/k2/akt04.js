@@ -119,6 +119,18 @@ herr: Sie waren im Lager? Dann haben Sie ja nichts verpasst. Und auch noch nicht
 ?? Mit wem gehst du mit?` },
 },
 szenen: [
+{ id: 'kolbe_brief', art: 'fest', zeit: '1918-05-28..1918-08', wenn: 'kolbe_bleibt & !bei.haft', t: `
+= brief
+@ kueche +tisch | frau ml nah traurig +brief
+~ Geehrter Herr Wieland, mein Mann hat gesagt, wenn etwas ist, soll ich Ihnen schreiben. Nun ist etwas. Er ist in der Nacht zum 20. Mai nicht aus London zurückgekommen.
+{wenn stn = nacht18}> Du weißt es. Kolbe flog an diesem Abend mit einer anderen Besatzung, und du hast auf dem Rückflug noch das Feuer gesehen.
+~ Eine Frage habe ich noch. Im Januar im Urlaub hat er dreimal seine Tasse fallen lassen. Er sagte, die Hände seien müde. War er krank? Martha Kolbe
+?? Er hatte erfrorene Finger und hat dich gebeten, es keinem zu sagen. Was schreibst du ihr?
+? „Er war gesund. Und er war der beste Schütze, den ich hatte.“ {nerven +2}
+?> Sie dankt dir in einem langen Brief. Die Tasse, schreibt sie, habe sie geklebt.
+? Die Wahrheit. {nerven +1, wissen +1}
+?> Die Antwort kommt nach sechs Wochen. „Das sieht ihm ähnlich“, steht da. Und eine Zeile tiefer: „Ihnen leider auch.“
+` },
 { id: 'vergleich', zeit: '1918-01..1918-06', bei: 'adl jg1 jas18', t: `
 @ flugplatz | herr l nah reicht froh | du r leder
 > Vergleichsfliegen: Die Fronttruppe sucht sich ihr nächstes Jagdflugzeug aus, und was in deinem Bericht steht, zählt. Ein Fabrikant legt dir einen Umschlag auf den Flügel. Seine Maschine soll nur „wendig“ heißen, mehr will er nicht.

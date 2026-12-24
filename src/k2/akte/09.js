@@ -264,6 +264,15 @@ szenen: [
 ? Hochziehen und melden, die Straße sei leer. {landstrasse_nein, akte +1, ruf_grund +1}
 ?> „Leer?“, fragt der Kommandeur. Dein Rottenflieger sieht dich an. „Leer“, sagt er. In deiner Akte steht ein Fragezeichen dahinter.
 ` },
+{ id: 'folkestone40', ort: 'Wissant', art: 'fest', zeit: '1940-07-15..1940-09', bei: 'kanal', wenn: 'folkestone', t: `
+@ meer | leutnant l zeigt | du r leder barhaupt
+> Am Abend ist die Luft so klar, dass man von den Dünen aus England sieht. Ein weißer Strich, und links davon, wo er aufhört, ein paar Dächer. Der junge Leutnant neben dir hat eine Karte auf den Knien.
+leutnant: Folkestone. Wie spricht man das eigentlich aus? Waren Sie da schon einmal?
+? „Ja. Am 25. Mai 1917, gegen zwanzig nach sechs.“ {wissen +1, nerven +1}
+?> Er rechnet nach, wie alt er da war: noch gar nicht auf der Welt. „Und? Getroffen?“ „Sie standen nach Kartoffeln an“, sagst du. Er faltet die Karte zusammen, obwohl er noch nicht fertig war.
+? „Keine Ahnung, wie man das ausspricht.“ {nerven +2}
+?> Darüber habt ihr euch schon einmal gestritten, beim Sekt, vor dreiundzwanzig Jahren. Er probiert es selbst, dreimal. Beim dritten Mal ist es richtig.
+` },
 { id: 'david', zeit: '1940-08..1941-04', bei: 'kanal', gew: 2, wenn: 'harlow.kennt | harlow_tot', t: `
 @ luft | fallschirm 64 60 s130 | du l nah haube leder
 > Ein Fallschirm neben dir, zwanzig Meter. Der Mann daran ist zwanzig und hat ein Gesicht, das du schon einmal gesehen hast, unter einer Lederhaube, mit leeren Händen. [harlow_tot ? Du hast es auf einem Papier gesehen, am Abend, neben deinem Orden. Er könnte sein Neffe sein. | Auf seinem Fliegeranzug steht: Harlow. Es ist der Sohn.]

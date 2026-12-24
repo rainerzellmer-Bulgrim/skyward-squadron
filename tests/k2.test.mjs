@@ -131,7 +131,7 @@ test('K2: Kaputter Spielstand und fehlende Dateien bringen nichts zum Absturz', 
 test('K2: Die Probe „Niemandsland“ läuft aus dem Menü bis zur Meldung und rührt den Spielstand nicht an', async () => {
   const leben = JSON.stringify({ v: 1, L: { ...K.neuesLeben(5), d: '1913-04-02' }, alben: [] }), ls = new Map([['sq_k2', leben]]), { spiel, geladen } = boot(ls); await auf2(spiel); const Z = globalThis.K2, U = Z.buehne, B = U.B; U.zeig(.016);
   const bis = async (wahl = 0) => { for (let i = 0; i < 200 && B.m === 'blatt'; i++) { for (const z of B.z) z.s = z.n; B.auf = 1; if (B.wahl) { U.zeig(.016); B.auf = 1; const kn = B.wahl.kn; U.tipp(240, kn[Math.min(wahl, kn.length - 1)].y + 10); if (B.sagt) return; } else U.tipp(240, 400); } };
-  const probe = async n => { U.tipp(240, 630); await ruhe(); assert.equal(B.m, 'proben'); U.zeig(.016); const k = U.probenKarten().find(p => p.n === n); assert.ok(k.y > 130 && k.y + k.h <= 800); U.tipp(k.x + 40, k.y + k.h / 2); await ruhe(); };
+  const probe = async n => { U.tipp(240, 630); await ruhe(); assert.equal(B.m, 'proben'); U.zeig(.016); B.pakt = B.proben.find(p => p.n === n).akt; U.zeig(.016); const k = U.probenKarten().find(p => p.n === n); assert.ok(k.y > 130 && k.y + k.h <= 800); U.tipp(k.x + 40, k.y + k.h / 2); await ruhe(); };
   assert.ok(!geladen.includes('boden'), 'kommt erst bei Bedarf'); await probe('Niemandsland'); assert.ok(!geladen.includes('boden')); assert.equal(B.m, 'blatt'); await bis(); await ruhe(); assert.ok(geladen.includes('boden')); await warte(); assert.equal(B.m, 'einsatz');
   const F = Z.boden, S = () => F.lauf.S, bild = n => { for (let i = 0; i < n; i++) U.zeig(1 / 40); }; bild(20); assert.equal(S().aus, '');
   /* zwei Daumen: links gehen, rechts zielen und loslassen */

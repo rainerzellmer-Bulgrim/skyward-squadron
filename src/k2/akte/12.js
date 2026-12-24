@@ -163,6 +163,8 @@ szenen: [
 > Auf der Chaussee stehen feindliche Panzer. Sehen sie bis vier Uhr ein weißes Laken, schießen sie nicht. Von der anderen Seite kommt ein Wagen mit einem Standgericht, drei Mann und ein Strick, für jeden, der eines heraushängt. Es ist zehn vor vier.
 ?? In zehn Minuten schießen die einen, und die anderen sind gleich da. Was tust du?
 ? Das Laken selbst hinaushängen, am Kirchturm. {weisse_fahne ~willi, gerettet +3, nerven +1} -> los
+{wenn tuch}? Das graue Tuch aus dem Koffer hinaushängen, das aus dem April 1917. {weisse_fahne ~willi, gerettet +3, nerven -1} -> los
+{wenn tuch}?> Es war einmal weiß, und es ist voller Löcher. Du hast es achtundzwanzig Jahre lang mitgenommen, von einem Koffer in den nächsten, und nie gewusst, wozu.
 ? Dem Wagen entgegengehen und das Standgericht in das falsche Dorf schicken. {weisse_fahne, gerettet +2, schuld +1}
 ?> „Links“, sagst du, „immer links.“ Um vier hängt hier aus jedem Fenster ein Laken. Aus dem falschen Dorf hoffentlich keines.
 -> ende
