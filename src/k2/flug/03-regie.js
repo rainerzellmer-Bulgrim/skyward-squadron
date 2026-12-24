@@ -10,7 +10,9 @@
      tu:   sag wer Text · ziel Text · tipp Name oder Text · punkt (hier geht es nach einem Fehler weiter) · blatt name · merk x · knopf name TEXT · knopf weg · zeig ort Text · zeig weg · auto … · motor aus|an|stirbt|spuckt 3 · wind w a boe · zahl name 1
            sprung x y h k Text (Schnitt: schwarz, dann dort) · rein name (fremde Maschine) · anderauto name … · geh name x y [Tempo] · ton name · umlauf (Runden neu zählen) · schau name|weg (Hannes dreht den Kopf dorthin, zu Fuß) · sicht m (Dunst, 0 wie am Anfang) · ohnegas [weg] · figurbei name bei dx dy · kurs 25|weg (Messingmarke am Kompass) · hell .7 (Dämmerung) · besatzung raus|rein (die Sitze sind leer) · kamera 200 .6 .8|weg (um so viele Grad herum, so viel näher, so viel flacher) · lampen an|aus (nur wenn am Flug lampenaus steht) · aus name
      Luftkampf, Abwehrfeuer, Bomben, Beobachten: Wörter und Felder oben in 04-kampf.js
-     auto (wer sonst fliegt): weg x y h x y h … · kreis x y r h · land x y kurs · halt · los (Hannes hat das Steuer) · sturz · kunst x y h */
+     karte name (andere Landkarte, gleich danach ein sprung; am Flug karten { name: { karte, zeit, dazu, … } }) · sieht wer feld wert (Aussehen ändert sich, etwa: sieht du riss 1) · trimm grad (sie hängt zur Seite) · lahm .5 (Querruder greift nur noch so weit)
+     auto (wer sonst fliegt): weg x y h x y h … · kreis x y r h · land x y kurs · halt · los (Hannes hat das Steuer) · sturz · kunst x y h · schueler (fliegt, wie schueler(S, p, a) am Flug es sagt)
+   Am Flug dazu: wolken [[x, y, h, r, n], …] Wolkenhaufen (n Ballen) */
 const ZAHL_ = /^-?\d/;
 function ortVon(S, n) { const o = S.D.orte?.[n]; if (o) return o; if (n === 'du') return [S.p.x, S.p.y]; const a = S.andere[n]?.p || S.figuren[n]; if (a) return [a.x, a.y]; if (S.D.figuren?.[n] || S.D.andere?.[n]) return [1e6, 1e6]; throw new Error('Ort unbekannt: ' + n); }
 const weg_ = (a, b, x, y) => Math.hypot(a - x, b - y);
@@ -39,6 +41,7 @@ function mach(S, a) {
     case 'sprung': { S.schnitt = { t: rest.split(' ').slice(4).join(' ') }; const o = neueMaschine(p.id, { x: n[0], y: n[1], h: n[2], k: n[3] * RAD, saat: p.saat, trimm: p.trimm, kraft: p.bruch ? 1 : p.kraft }); if (n[2] > 0) { o.boden = 0; o.v = o.m.vs * 1.45; o.dreh = 1; } else o.v = 0; S.p = o; S.gas = n[2] > 0 ? 1 : 0; S.rufe = []; S.blick = [0, 0]; S.kehr = 0; S.spuckt = 0; binde(S); break; }
     case 'rein': rein(S, rest); break; case 'raus': delete S.andere[rest]; break; case 'anderauto': { const q = S.andere[r[0]]; q.auto = liesAuto(r.slice(1)); q.p.hier = undefined; break; } case 'geh': { const f = S.figuren[r[0]]; f.zu = ZAHL_.test(r[1]) ? [n[1], n[2]] : r[1]; f.tempo = (ZAHL_.test(r[1]) ? n[3] : n[2]) || f.tempo || 1.5; break; }
     case 'figur': { const q = S.D.figuren[r[0]]; S.figuren[r[0]] = { ...q, x: q.x ?? p.x, y: q.y ?? p.y, k: (q.k || 0) * RAD, n: r[0] }; break; } case 'figurweg': delete S.figuren[r[0]]; break;
+    case 'karte': S.kn = r[0]; S.K = karteVon(S.D, S.kn); break; case 'sieht': { const o = r[0] === 'du' ? S : S.andere[r[0]]; o.look = { ...o.look, [r[1]]: r[2] === undefined ? 1 : ZAHL_.test(r[2]) ? n[2] : r[2] }; break; } case 'trimm': p.trimm = n[0] * RAD; break; case 'lahm': p.lahm = n[0]; break;
     default: if (!kampfMach(S, w, r, n, rest)) throw new Error('Anweisung unbekannt: ' + a);
   }
 }
@@ -55,11 +58,12 @@ function neuerFlug(D, saat = 1, L = null) {
   if (D.init) D.init(S, reihe_(saat)); if (D.kolonne) { S.kol = D.kolonne.teile(S).map((a, i, l) => ({ a, s: l.slice(0, i).reduce((q, b) => q + KOL[b], 0) })); S.kols = D.kolonne.von; } return S;
 }
 const KARTEN_ = new Map(); // fertige Karten bleiben liegen, sie zu bauen dauert einen Moment
-function karteFuer(D) { const k = D.karte + '|' + D.zeit + '|' + JSON.stringify([D.dazu, D.kalk, D.flaechen]); let K = KARTEN_.get(k); if (!K) { KARTEN_.clear(); const Q = KARTEN[D.karte]; KARTEN_.set(k, K = new Landkarte({ ...Q, zeit: D.zeit || Q.zeit, dinge: [...Q.dinge, ...(D.dazu || [])], flaechen: [...Q.flaechen, ...(D.flaechen || [])], kalk: [...(Q.kalk || []), ...(D.kalk || [])] })); } return K; }
+function karteFuer(D) { const k = D.karte + '|' + D.zeit + '|' + JSON.stringify([D.dazu, D.kalk, D.flaechen]); let K = KARTEN_.get(k); if (!K) { if (KARTEN_.size > 2) KARTEN_.clear(); const Q = KARTEN[D.karte]; KARTEN_.set(k, K = new Landkarte({ ...Q, zeit: D.zeit || Q.zeit, dinge: [...Q.dinge, ...(D.dazu || [])], flaechen: [...Q.flaechen, ...(D.flaechen || [])], kalk: [...(Q.kalk || []), ...(D.kalk || [])] })); } return K; }
+const karteVon = (D, kn) => karteFuer(kn && D.karten?.[kn] ? { zeit: D.zeit, ...D.karten[kn] } : D);
 const binde = S => { if (!S.p.zufuss) S.p.er = was => er(S, was); };
 /* Zwischenstand: Karte und Daten entstehen neu, Maschinen bekommen ihr Datenblatt zurück */
 const sichere = S => JSON.stringify({ ...S, D: 0, K: 0, fx: [], punkt: 0 }, (k, v) => k === 'm' && v && v.vs ? undefined : v);
-function lade(D, K, txt) { const S = { ...JSON.parse(txt), D, K }; for (const q of [S.p, ...Object.values(S.andere).map(a => a.p)]) if (!q.zufuss) q.m = MASCHINEN[q.id]; binde(S); return S; }
+function lade(D, K, txt) { const S = { ...JSON.parse(txt), D, K }; S.K = karteVon(D, S.kn); for (const q of [S.p, ...Object.values(S.andere).map(a => a.p)]) if (!q.zufuss) q.m = MASCHINEN[q.id]; binde(S); return S; }
 
 /* Wer nicht selbst fliegt: die Hilfe, die andern */
 function steuere(S, p, a) {
@@ -67,6 +71,7 @@ function steuere(S, p, a) {
   if (a.art === 'kreis') { const [x, y, r, h] = a.n, dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy) || 1, s = Math.sign(r) || 1, R = Math.abs(r); return autopilot(p, { kurs: Math.atan2(dx, dy) + s * (Math.PI / 2 + lage((d - R) / R, -1, 1) * 1.1), h }); }
   if (a.art === 'land') { const E = landepilot(p, a.n[0], a.n[1], a.n[2] * RAD); if (p.boden && p.rollt < .5) a.fertig = 1; return E; }
   if (a.art === 'sturz') { a.t = (a.t || 0) + .02; if (a.t > .9 && p.h > 0 && !p.boden) { p.riss = .5; p.rissq = 1.15; } return { x: .4, y: a.t < .9 ? 1 : -.2, gas: a.t < 1.2 ? 1 : 0 }; } // zieht zu steil, reißt ab, trudelt
+  if (a.art === 'schueler') return S.D.schueler(S, p, a);
   return { x: 0, y: p.boden ? .6 : 0, gas: 0 };
 }
 /* Kunstflug wird nicht gerechnet, sondern gezogen: Looping auf der Stelle, dazwischen Kreise */
