@@ -20,8 +20,8 @@ einsaetze: { // Flüge (src/k2/flug): meldet = was er in die Akte schreiben kann
     schluss: 'Im Leben von Hannes Wieland kommt dieser Morgen im Frühjahr 1912, wenn er zu Beese, zu Fokker oder zu Rumpler geht. Je nachdem steht ein anderer Lehrer neben einer anderen Maschine.', meldet: '', raffer: [
     { g: 3, aus: 'heil', w: '', zahl: { heil: 3 }, t: 'Der erste Sprung ist kürzer als ein Kirchenschiff. Beim dritten fliegst du eine ganze Runde und merkst erst unten, dass du die Luft angehalten hast.' },
     { g: 2, aus: 'bruch', w: '', zahl: {}, t: 'Beim zweiten Sprung ziehst du zu früh. Sie wird weich, kippt über den linken Flügel, und dann hörst du Holz.' } ] },
-  zylinder: { modul: 'flug', n: 'Einer von sieben', art: 'Handwerk', wahl: ['Hinhören. Du findest den Zylinder selbst.', 'Den Sonntag nur erzählen lassen.'], laedt: 'Der Motor wird angeworfen …', probe: { stn: 'werk' },
-    schluss: 'Im Leben von Hannes Wieland kommt dieser Sonntag im Mai 1910. Er ist zwölf. Was er dabei lernt, hilft ihm drei Jahre später über den Feldern von Altglienicke.', meldet: 'motor_gehoert', raffer: [
+  zylinder: { modul: 'flug', n: 'Einer von sieben', art: 'Handwerk', wahl: ['Hinhören. Du findest den Zylinder selbst.', 'Den Abend nur erzählen lassen.'], laedt: 'Der Motor wird angeworfen …', probe: { stn: 'werk' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Abend im Mai 1910. Er ist zwölf. Was er dabei lernt, hilft ihm drei Jahre später über den Feldern von Altglienicke.', meldet: 'motor_gehoert', raffer: [
     { g: 2, aus: 'gehoert', w: 'motor_gehoert', zahl: {}, t: 'Zuerst hörst du nur Lärm. Dann hörst du in dem Lärm eine Lücke, immer an derselben Stelle. Es ist der dritte.' },
     { g: 3, aus: 'gefunden', w: '', zahl: {}, t: 'Du zeigst auf den fünften, dann auf den zweiten. Beim dritten Versuch nickt er. Ein gebrochener Kolbenring, nicht größer als ein Armreif.' } ] },
   mitflug: { modul: 'flug', n: 'Der erste Flug', art: 'Flug', wahl: ['Einsteigen.', 'Den Flug nur erzählen lassen.'], laedt: 'Die Mütze nach hinten, gegen den Wind …', probe: { stn: 'werk' },
@@ -113,7 +113,7 @@ unteroffizier: Du siehst auf die Motoren. Nicht auf die Häuser.` },
 szenen: [
 { id: 'zylinder', ort: 'Berlin', art: 'fest', zeit: '1910-05-16..1910-05-31', t: `
 @ werkstatt | august ml seite ohr | du r +lampe hemd | motor 60 74 s75
-> Sonntag in der Werkstatt. Auf dem Bock sitzt ein Umlaufmotor aus Frankreich, sieben Zylinder im Kreis. Wenn er läuft, dreht sich der ganze Motor mit. Dein Vater hat den Fehler längst gehört. Er sagt ihn dir nicht.
+> Feierabend in der Werkstatt. Auf dem Bock sitzt ein Umlaufmotor aus Frankreich, sieben Zylinder im Kreis. Wenn er läuft, dreht sich der ganze Motor mit. Dein Vater hat den Fehler längst gehört. Er sagt ihn dir nicht.
 august: Einer von den sieben lügt. Welcher?
 ! zylinder
 :gehoert
@@ -133,7 +133,7 @@ august: Nächstes Mal fragst du zuerst den Motor und dann mich.
 > Umlaufmotoren mit sieben Zylindern trieben damals viele Flugzeuge an, der bekannteste hieß Gnome und kam aus Frankreich. Die Kurbelwelle steht, der Motor dreht sich um sie herum, und gezündet wird jeder zweite Zylinder: eins, drei, fünf, sieben, zwei, vier, sechs. Die Werkstatt Wieland ist erfunden.
 ` },
 { id: 'erster_flug', ort: 'Johannisthal', art: 'fest', zeit: '1910-06..1910-09', t: `
-@ flugplatz abend | flieger l zeigt | august m | du r hemd | farman 78 70 s80 boden steht
+@ flugplatz abend | flieger l zeigt | august 37 | du r hemd | farman 62 62 s95 g-28 boden steht
 > Dein Vater hat einem Piloten den Motor gerichtet und will kein Geld dafür. Er will mitfliegen, mit dir. Du bekommst den Platz in der Mitte, auf einem Brett zwischen Drähten.
 august: Deine Mutter weiß Bescheid. Um halb sieben steht sie auf dem Hof und winkt.
 ! mitflug
@@ -447,14 +447,14 @@ leutnant: Die Vorschrift sagt, nicht unter hundert Meter. Und eine Batterie hat 
 ! meldung
 :richtig
 {dann ruf_truppe +1}
-@ zelt | oberst l +brief | leutnant ml | du r leder haube
-oberst: §§gz Geschütze. Alle anderen haben sechs gemeldet. Wer hat gezählt?
+@ zelt | major l +brief | leutnant ml | du r leder haube
+major: §§gz Geschütze. Alle anderen haben sechs gemeldet. Wer hat gezählt?
 > Der Leutnant sieht dich an. Es dauert einen Augenblick zu lange, dann sagt er deinen Namen.
 -> ende_
 :falsch
-@ zelt | oberst l +brief zorn | leutnant ml traurig | du r leder haube
-oberst (zorn): Es waren §§gz. Im Ernstfall hätten Sie mir ein ganzes Regiment an die falsche Stelle geschickt.
-leutnant: Im Ernstfall hätten wir genauer hingesehen, Herr Oberst.
+@ zelt | major l +brief zorn | leutnant ml traurig | du r leder haube
+major (zorn): Es waren §§gz. Im Ernstfall hätten Sie mir ein ganzes Regiment an die falsche Stelle geschickt.
+leutnant: Im Ernstfall hätten wir genauer hingesehen, Herr Major.
 -> ende_
 :bruch
 {dann nerven +1}

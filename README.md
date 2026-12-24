@@ -60,11 +60,23 @@ Die frühere Arcade-Fassung (Upgrades, Drohnen, Ultima-Waffen) liegt im Branch `
 
 ## Kampagne II „Bleihimmel“ (im Bau)
 
-Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1910 neben dem Flugplatz Johannisthal auf. In der Auswahl die untere Hälfte antippen, das öffnet die Rohfassung: ein ganzes Leben bis 1955 im Zeitraffer, noch ohne Flug, mit 177 Stationen, rund 260 Szenen und einem Fragebogen am Ende, der sich an alles erinnert. Jede Szene ist eine Tuschezeichnung mit den Beteiligten, gesprochen wird in Sprechblasen; die Zeichnungen entstehen auf dem Handy selbst, aus einer Zeile Bildangabe je Szene. Stirbt Hannes, führt jemand aus der Familie die Akte weiter. Geflogen wird, sobald die Akte einzeln gebaut sind; Konzept und Bauplan stehen im [Konzeptdokument](https://claude.ai/artifact/6e9osEGSBh2sXVH1Cd7yyA).
+Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1910 neben dem Flugplatz Johannisthal auf. In der Auswahl die untere Hälfte antippen. Akt I ist spielbar, danach geht das ganze Leben bis 1955 im Zeitraffer weiter, mit 177 Stationen, rund 270 Szenen und einem Fragebogen am Ende, der sich an alles erinnert. Jede Szene ist eine Tuschezeichnung mit den Beteiligten, gesprochen wird in Sprechblasen; die Zeichnungen entstehen auf dem Handy selbst, aus einer Zeile Bildangabe je Szene. Stirbt Hannes, führt jemand aus der Familie die Akte weiter. Die übrigen Akte werden nach und nach gebaut; Konzept und Bauplan stehen im [Konzeptdokument](https://claude.ai/artifact/6e9osEGSBh2sXVH1Cd7yyA).
+
+### Akt I: Johannisthal (fliegen)
+
+1910 bis 1914, von der ersten Mitfahrt auf einem Brett zwischen Drähten bis zur Meldung in Döberitz: neun Einsätze und zwei Handwerksspiele am Motor und an den Spanndrähten. Je nach Leben kommen andere davon vor. Jeden kann man selbst spielen oder sich erzählen lassen; einzeln stehen sie im Menü unter „Proben“, dort ändert sich am eigenen Leben nichts. Geflogen wird mit echten Mustern der Zeit (Farman-Doppeldecker, Rumpler-Taube, Fokker-Spinne, Gleiter) über Johannisthal, den Müggelbergen, dem Land bis Beeskow und Döberitz im Maßstab 1:1. Gas gibt es nicht: Der Motor läuft oder steht, gelandet wird im Gleitflug.
+
+| Aktion | Touch | Tastatur |
+| --- | --- | --- |
+| Lenken | Daumen aufsetzen und ziehen: seitlich legt quer, nach oben steigt (im Pausenmenü umkehrbar) | Pfeile oder WASD |
+| Motor an und aus | Knopf rechts unten | Leertaste |
+| Säcke werfen, Benzin pumpen | Knopf | F |
+| Umsehen als Fluggast, laufen | Daumen ziehen | Pfeile |
+| Pause | oben rechts oder Zurück-Taste | Esc |
 
 ### Niemandsland (zu Fuß)
 
-Nacht an der Ancre, 16. November 1916. Der erste Einsatz zu Fuß gehört zum Leben von Hannes: Er kommt, wenn man im Herbst 1916 an der Westfront fliegt und Egon kennt (in etwa zwei von drei Leben). Man führt Hannes selbst oder lässt sich die Nacht erzählen. Im Menü gibt es ihn auch einzeln, unter „Probe: Niemandsland“. Hannes und sein Beobachter Egon sind abgeschossen, Egon ist am Bein verwundet, der eigene Graben liegt 130 Meter nördlich. Echtzeit-Taktik von oben: schleichen, in Trichtern liegen, wenn eine Leuchtkugel steigt, Egon ziehen oder Feuerschutz geben lassen, schießen, wenn es sein muss. Ein Durchgang dauert etwa drei bis fünf Minuten. Was in dieser Nacht geschieht, steht danach in der Akte und kommt wieder, manches erst 1932 oder nach dem Krieg; die Probe aus dem Menü ändert am eigenen Leben nichts.
+Nacht an der Ancre, 16. November 1916. Der erste Einsatz zu Fuß gehört zum Leben von Hannes: Er kommt, wenn man im Herbst 1916 an der Westfront fliegt und Egon kennt (in etwa zwei von drei Leben). Man führt Hannes selbst oder lässt sich die Nacht erzählen. Im Menü gibt es ihn auch einzeln, unter „Proben“. Hannes und sein Beobachter Egon sind abgeschossen, Egon ist am Bein verwundet, der eigene Graben liegt 130 Meter nördlich. Echtzeit-Taktik von oben: schleichen, in Trichtern liegen, wenn eine Leuchtkugel steigt, Egon ziehen oder Feuerschutz geben lassen, schießen, wenn es sein muss. Ein Durchgang dauert etwa drei bis fünf Minuten. Was in dieser Nacht geschieht, steht danach in der Akte und kommt wieder, manches erst 1932 oder nach dem Krieg; die Probe aus dem Menü ändert am eigenen Leben nichts.
 
 | Aktion | Touch | Tastatur und Maus |
 | --- | --- | --- |
@@ -83,6 +95,7 @@ Voraussetzung: Node.js 20 oder neuer, keine weiteren Abhängigkeiten.
 npm run build   # baut docs/index.html und docs/k2/ aus src/
 npm test        # Rauchtests ohne Browser
 npm run fuss    # Einsatz zu Fuß: Probespieler in sechs Spielweisen (-- leise 77 druckt einen Versuch)
+npm run flug    # Akt I: Probepilot fliegt jeden Einsatz auf jedem Weg
 npm run sim     # Kampagne II: 10.000 Zufallsleben durchspielen (-- 500 für weniger, -- --leben 4711 druckt eines)
 ```
 
