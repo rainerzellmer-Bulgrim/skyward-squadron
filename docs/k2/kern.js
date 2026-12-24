@@ -39,9 +39,10 @@ function ziehe(L, liste) {
    Bedingung ('wenn'): Wörter mit & | ! ( ) und Vergleichen >= <= > < = !=
      luege_datum            Tatsache steht im Faktenbuch       luege_datum.zeuge   ein Zeuge lebt noch
      luege_datum.beleg      es gibt ein Beweisstück            luege_datum.jahre   Jahre seither
-     harlow.lebt            harlow.tot, .kennt, .alter, .bez (Beziehung -5 bis 5), .schuld, .weg (Wort) und alles, was Wirkungen setzen
+     harlow.lebt            harlow.tot, .kennt, .partner (verheiratet mit dem Helden), .alter, .bez (Beziehung -5 bis 5), .schuld, .weg (Wort) und alles, was Wirkungen setzen
      siege >= 5             Werte aus WERTE                    wahr.grossvater = musiker   verborgene Wahrheit
-     jahr, alter, akt, datum >= 1935-09-15, stn = werk, bei.front (Merkmal der Station), kann.haft (Nachfolger mit Merkmal)
+     jahr, alter, akt, datum >= 1935-09-15, stn = werk, bei.front (Merkmal der Station), kann.haft (Nachfolger mit Merkmal),
+     kann.gefangen (auf diese Station folgt ein Lager), bei.fern (Haft, Exil, Osten: von hier kommt der Held nicht nach Hause)
      held = hannes, held.fliegt, held.mann                     war.<szene>, nicht.<szene> (gesehen, versäumt), kam.<station> (war dort)
      frei.<station>         an der Weiche: dieser Weg steht offen (für den Text weg einer Station)
      ehe = dora, ehe.lebt   der Partner als Person             eine Rolle der Szene heißt wie eine Person
@@ -95,8 +96,10 @@ function lese(name, k) {
     if (a === 'war') return L.ges[b] || 0;
     if (a === 'nicht') return !!L.verp[b];
     if (a === 'kam') return L.weg.some(w => w[0] === b);
+    if (a === 'bei' && b === 'fern') return !!L.w.gefangen || FERN.test(STN[L.stn]?.bei);
     if (a === 'bei') return L.w.gefangen ? b === 'haft' : (STN[L.stn]?.bei || '').split(' ').includes(b);
     if (a === 'frei') return wegeVon(L).includes(b) && !!STN[b]?.tuer && !!offen(L, b);
+    if (a === 'kann' && b === 'gefangen') return !!lagerVon(L);
     if (a === 'kann') return wegeVon(L).some(z => z === b || (STN[z]?.bei || '').split(' ').includes(b));
     const p = k.r?.[a] ?? (a === 'held' ? L.held : a === 'ehe' ? L.ehe : LEUTE[a] ? a : null);
     if (p) return eigen(L, p, b);
@@ -214,6 +217,7 @@ function eigen(L, p, k) {
     case 'alter': return alter(L, p);
     case 'mann': return mannVon(L, p);
     case 'da': return lebt(L, p) && !L.leute[p]?.fort && !!(LEUTE[p].nah || L.leute[p]?.kennt); // lebt, ist greifbar, man kennt sich
+    case 'partner': return L.ehe === p; // verheiratet mit dem Helden
     case 'kennt': return !!(LEUTE[p].nah || L.leute[p]?.kennt);
   }
   return L.leute[p]?.[k] ?? LEUTE[p][k] ?? 0;
@@ -274,7 +278,8 @@ function erben(L, d) {
      @ ort | person …    Tuschebild, Schreibweise oben in 11-tuschewerk.js. Rede wird selbst zum Bild mit Sprechblase, vor demselben Ort
      ?? Frage            steht über den Antworten. Vor jeder Wahl muss klar sein, worum es geht: entweder eine ??-Zeile oder jemand hat eben etwas gefragt
      ? Antwort {wirkung} -> marke      aufeinanderfolgende ?-Zeilen gehören zusammen
-     % heil 70, wund 10, gefangen 5 kann.haft      Schicksal: springt gewichtet zu einer Marke, Wort dahinter ist Bedingung
+     ?> Text             gehört zur Antwort darüber: was daraus wird. Nach einer Wahl darf nicht einfach das nächste Blatt kommen
+     % heil 70, wund 10, gefangen 5 kann.gefangen  Schicksal: springt gewichtet zu einer Marke, Wort dahinter ist Bedingung
      {dann wirkung}      :marke        -> marke        -> ende
      ! niemandsland    ein Einsatz zu Fuß (src/k2/boden). Danach geht es bei der Marke weiter, die so heißt wie sein Ausgang (heim, gefangen …).
                        Was er melden kann, steht als einsaetze am Akt; wer ihn nicht spielt, bekommt eine Zeile aus raffer erzählt. §tote und so weiter sind seine Zahlen, §§tote schreibt sie als Wort
@@ -290,6 +295,7 @@ function liesText(t) {
     z = z.trim(); if (!z) continue;
     let c = null, m;
     if (m = z.match(/^\{wenn ([^}]+)\}\s*(.*)$/)) { c = m[1].trim(); z = m[2]; }
+    if (z[0] === '?' && z[1] === '>') { if (!wahl) throw new Error('Folge ohne Antwort: ' + z); (wahl.o.at(-1).f ||= []).push({ t: z.slice(2).trim(), c }); continue; }
     if (z[0] === '?' && z[1] !== '?') {
       m = z.match(/^\?\s*(.*?)\s*(?:\{([^}]*)\})?\s*(?:->\s*(\w+))?$/);
       if (!wahl) ops.push(wahl = { k: 'wahl', o: [] });
@@ -328,14 +334,14 @@ function setze(L, t, r) {
 const EINS = {}; // Einsätze: Name -> { modul, n, art, wahl, laedt, meldet, raffer: [{ g, aus, w, zahl, t }], probe, schluss }, kommen aus den Akten
 const ZAHLWORT = 'null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf'.split(' ');
 function ablauf(L, text, r, danach) {
-  const { ops, marke } = liesText(text), k = { L, r }; let pc = 0, offen = null, n = 0, aus = 0, lauf = null, zahl = {}, vorab = null;
+  const { ops, marke } = liesText(text), k = { L, r }; let pc = 0, offen = null, n = 0, aus = 0, lauf = null, zahl = {}, vorab = [];
   const geh = z => { if (z === 'ende') pc = ops.length; else if (z in marke) pc = marke[z]; else throw new Error('Marke fehlt: ' + z); };
-  const nimm = (ende, z = {}, t) => { lauf = null; zahl = z; geh(ende); vorab = t ? { k: 'text', t: setze(L, t, r) } : null; };
+  const nimm = (ende, z = {}, t) => { lauf = null; zahl = z; geh(ende); vorab = t ? [{ k: 'text', t: setze(L, t, r) }] : []; };
   return {
     weiter() {
       if (offen) throw new Error('Erst wählen');
       if (lauf) { const q = ziehe(L, EINS[lauf].raffer.map(q => [q, q.g])); wirke(L, q.w, r); nimm(q.aus, q.zahl, q.t); }
-      if (vorab) { const z = vorab; vorab = null; return z; }
+      if (vorab.length) return vorab.shift();
       while (pc < ops.length) {
         const o = ops[pc++]; if (++n > 2000) throw new Error('Szene läuft im Kreis');
         if (o.c && !wenn(o.c, k)) continue;
@@ -354,8 +360,8 @@ function ablauf(L, text, r, danach) {
       return null;
     },
     melde({ aus: ende, w = {}, zahl: z }) { for (const f in w) if (w[f] && FAKTEN[f]) merke(L, f); nimm(ende, z); }, // was keinen Satz im Logbuch hat, bleibt im Einsatz
-    bald: () => !vorab && !lauf && (pc >= ops.length || ops[pc].k === 'wahl' || ops[pc].k === 'frage'), leer: () => pc >= ops.length, // kommt als Nächstes eine Frage (oder nichts mehr)?
-    waehle(i) { const q = offen[i]; offen = null; wirke(L, q.e, r); if (q.z) geh(q.z); return q; },
+    bald: () => !vorab.length && !lauf && (pc >= ops.length || ops[pc].k === 'wahl' || ops[pc].k === 'frage'), leer: () => pc >= ops.length, // kommt als Nächstes eine Frage (oder nichts mehr)?
+    waehle(i) { const q = offen[i]; offen = null; wirke(L, q.e, r); if (q.z) geh(q.z); for (const f of q.f || []) if (!f.c || wenn(f.c, k)) { const t = setze(L, f.t, r); if (t) vorab.push({ k: 'text', t }); } return q; },
   };
 }
 /* ===== REGIE: Was geschieht als Nächstes? =====
@@ -381,7 +387,7 @@ function nimmAkt(A) {
   for (const s of A.szenen || []) { s.akt = A.nr; s.z = spanne(s.zeit || A.zeit); s.wo = s.bei ? s.bei.split(' ') : null; if (SZ[s.id]) throw new Error('Szene doppelt: ' + s.id); SZ[s.id] = s; }
   Object.assign(TAGE, A.kalender); A.tage = {}; for (const s of A.szenen || []) if (s.art === 'tag') (A.tage[s.z[0]] ??= []).push(s);
 }
-const FERN = /\b(haft|ausland|england|frankreich|osten)\b/;
+const FERN = /\b(haft|ausland|england|frankreich|osten|befreier|straf)\b/; // von hier kommt der Held nicht nach Hause (bei.fern)
 const hier = (L, wo) => !wo || (L.w.gefangen ? wo.includes('haft') : wo.some(w => w === L.stn || (STN[L.stn].bei || '').split(' ').includes(w))); // wer gerade gefangen wurde, ist nicht mehr dort, wo die Station ist
 /* Szene passt? Liefert die Punktzahl. Ohne Angabe gilt eine Szene nur für Hannes; held: 'alle' oder 'erben'. */
 function passt(L, s) {
@@ -406,13 +412,14 @@ function offen(L, id) {
   return wenn(S.wenn, { L });
 }
 const wegeVon = L => { const S = STN[L.stn]; return !S ? [] : L.held !== 'hannes' && S.erbe ? S.erbe : S.weiter; };
+const lagerVon = L => wegeVon(L).find(id => /gefangen/.test(STN[id].fall) && offen({ ...L, w: { ...L.w, gefangen: 1 } }, id)); // wohin man kommt, wenn man gefangen wird
 function beginneAkt(L, nr) {
   const neu = L.akt < 1 && AKTE[0] ? [...AKTE[0].szenen, ...AKTE[nr].szenen] : AKTE[nr].szenen; L.akt = nr;
   for (const s of neu) if (s.art === 'fest' || s.art === 'still') { const [a, b] = s.z; if (b > L.d) L.zu.push({ d: tagZwischen(L, spaeteres(a, plusTage(L.d, 1)), b), bis: b, s: s.id }); }
 }
 /* Das nächste Ereignis bis zum Datum ziel: Kalendertage zuerst nach Datum, dann Spätfolgen. */
 function ereignis(L, ziel) {
-  for (let n = 0; n < 400; n++) {
+  for (let n = 0; n < 6000; n++) { // jeder Durchgang verbraucht einen Zünder oder einen Tag; im letzten Akt versuchen es zwanzig Szenen zehn Jahre lang alle vierzig Tage
     let z = null; for (const q of L.zu) if (q.d <= ziel && (!z || q.d < z.d)) z = q;
     let tag = null; for (const nr of [L.akt, L.akt + 1]) for (const d in AKTE[nr]?.tage || {}) if (d > L.d && d <= ziel && (!tag || d < tag)) tag = d;
     if (tag && (!z || tag <= z.d)) {
@@ -455,7 +462,7 @@ function schritt(L) {
       const neu = (L.weg.at(-1)?.[2] || 'hannes') !== L.held; L.stn = L.nach; L.nach = null; L.zug = 0; L.bis = spaeteres(S.z[1], plusTage(L.d, 20)); L.weg.push([S.id, L.d, L.held]); L.w.gefangen = 0;
       wirke(L, S.dann); return { art: 'station', id: S.id, ...(neu && { neu: 1 }) };
     }
-    if (L.w.gefangen) { const f = wegeVon(L).find(id => /gefangen/.test(STN[id].fall) && offen(L, id)); if (f) { gehe(L, f); continue; } L.w.gefangen = 0; } // Gefangennahme beendet die Station sofort
+    if (L.w.gefangen) { const f = lagerVon(L); if (f) { gehe(L, f); continue; } L.w.gefangen = 0; } // Gefangennahme beendet die Station sofort
     const S = STN[L.stn], zuege = S.zuege ?? 2, rest = tagNr(L.bis) - tagNr(L.d);
     const ziel = L.zug < zuege ? plusTage(L.d, Math.max(1, rest / (zuege - L.zug + 1) * (.6 + zufall(L) * .6))) : L.bis;
     const e = ereignis(L, spaeteres(L.d, ziel > L.bis ? L.bis : ziel));

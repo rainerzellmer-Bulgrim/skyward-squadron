@@ -8,7 +8,7 @@ fakten: {
 stationen: {
 lh: { n: 'Luft Hansa', zeit: '1924-02..1928', ort: 'Berlin-Tempelhof', bei: 'berlin flug zivil lufthansa', tuer: 'Fahrgäste fliegen, als Linienpilot.', ruf: 'Erst bei einer der kleinen Linien, ab 1926 bei der neuen Luft Hansa. Fahrplan, Krawatte, festes Gehalt.', dann: 'blind +2, geld +2', weiter: 'lhk pol gehr', zuege: 3, t: `
 @ flugplatz | f13 62 62 s170 boden steht | dame l | herr ml zu +hut | du r leder haube
-> Am 6. April 1926 startet die Luft Hansa. Die Fahrgäste bekommen Decken und Schokolade. Einer betet laut bis Zürich. Danach bucht er den Rückflug.`, weg: `
+> Noch gibt es zwei große Linien, die einander die Fahrgäste wegnehmen. 1926 macht man daraus eine einzige, die Luft Hansa. Decken und Schokolade gibt es vorher wie nachher. Ein Fahrgast betet laut bis Zürich. Danach bucht er den Rückflug.`, weg: `
 @ buero | herr l +brief | du mr leder barhaupt | ju52 74 62 s120 boden steht
 > Vier Jahre lang hast du Leute dorthin gebracht, wo sie hinwollten, und fast immer pünktlich. Zu Weihnachten 1928 legt dir der Betriebsleiter eine Karte hin, auf der die Strecken mit roter Tinte eingezeichnet sind.
 herr: Nachtflug nach Königsberg. Wer das kann, wird Flugkapitän.
@@ -88,9 +88,9 @@ herr: Uns kann das gleich sein, Herr Kapitän. Die Leute fliegen unter jedem Kan
 > Ein anderer fragt genauer. Er sucht Piloten für eine Staffel, die Reklame am Himmel fliegen soll, und bezahlt dafür doppelt so viel wie die Luft Hansa. Kein Bier der Welt ist das wert.
 {wenn frei.wid}> Und in deiner Manteltasche steckt ein Flugblatt gegen die Nazis. Du weißt nicht, wer es hineingetan hat. Auf der Rückseite steht eine Uhrzeit.
 ?? Wo willst du stehen, wenn es so kommt?` },
-plei: { n: 'Pleite', zeit: '1929..1932', ort: 'Berlin', bei: 'berlin arm', tuer: 'Ohne fremdes Geld weitermachen.', ruf: 'Du zahlst deine Schulden selbst ab, Rate für Rate. Wenn nichts dazwischenkommt, reicht es.', fall: 'schulden >= 2 & geld <= 1', chance: .5, dann: 'konkurs #gerichtsakte, geld = 0, taxi', weiter: 'tarn werk33 still wid haft', erbe: 'still wid werk33', t: `
+plei: { n: 'Pleite', zeit: '1929..1932', ort: 'Berlin', bei: 'berlin arm', tuer: '[stn = sued ? Die Firma deines Freundes retten. | Ohne fremdes Geld weitermachen.]', ruf: '[stn = sued ? Er hat Schulden gemacht, auch auf deinen Namen. Du zahlst sie | Du zahlst deine Schulden selbst] ab, Rate für Rate. Wenn nichts dazwischenkommt, reicht es.', fall: 'schulden >= 2 & geld <= 1', chance: .5, dann: 'konkurs #gerichtsakte, geld = 0, taxi', weiter: 'tarn werk33 still wid haft', erbe: 'still wid werk33', t: `
 @ halle | f13 66 72 s130 boden steht | beamter l homburg +buch | du ml traurig
-> Es kommt etwas dazwischen. Im Oktober 1929 bricht in New York die Börse zusammen, und im Winter kündigen in Berlin die Banken einen Kredit nach dem anderen. Auch deinen.
+> Zehn Monate lang zahlst du pünktlich. Dann kommt etwas dazwischen: Im Oktober 1929 bricht in New York die Börse zusammen, und im Winter kündigen in Berlin die Banken einen Kredit nach dem anderen. Auch deinen.
 > Der Gerichtsvollzieher klebt einen Vogel aus Papier auf den Propeller, den Kuckuck. [held = hannes ? Du fährst jetzt Taxi. Du kennst jeden Hinterhof in Berlin, und die Leute erzählen dir von hinten ihr Leben. | Du lernst Auto fahren und bekommst eine zu große Mütze und eine Taxe auf Raten.]`, weg: `
 @ strasse abend regen | auto 62 88 s130 | herr l | du mr mantel schieber
 > Vier Jahre fährst du jetzt durch Berlin. Früher wollten die Leute in die Oper, jetzt wollen sie zum Pfandleiher, und seit dem Herbst wollen viele zu Versammlungen. Auf dem Rücksitz bleiben Zeitungen und Flugblätter liegen, von allen Parteien. Im Januar, sagt jeder zweite Fahrgast, kommt Hitler an die Macht.
@@ -150,22 +150,29 @@ szenen: [
 > Melli Beese hat sich erschossen, vier Tage vor Weihnachten. Auf dem Friedhof stehen neun Leute. Einer liest vor, was sie zuletzt geschrieben hat: Fliegen ist notwendig, leben nicht.
 ?? [kam.beese ? Bei ihr hast du fliegen gelernt. | In Johannisthal kannte sie jeder, auch du.] Was kannst du noch für sie tun?
 ? Bis zum Schluss bleiben. {beese_grab ~kaethe, kaethe.bez +1}
+?> Am Ende steht nur noch Käthe neben dir[kaethe.kennt ? . | , ihre alte Flugschülerin.] Sie legt ihre Handschuhe auf die Erde und friert auf dem ganzen Heimweg.
 ? Die Rechnung bezahlen, die sie beim Schlosser offen hat. {beese_grab, geld -1}
+?> Der Schlosser nimmt nur die Hälfte. Für sie, sagt er, habe er gern gearbeitet.
 ` },
 { id: 'nina', art: 'fest', zeit: '1925-08..1928-10', bei: 'lip', rolle: { uebersetzerin: 'neu: nina' }, dann: 'trifft uebersetzerin', t: `
 @ wald birken | uebersetzerin l nah | du r | doppel 60 76 s80 boden steht
 > Die Übersetzerin heißt Nina Sorokina und ist jünger, als ihr Blick behauptet. Sie weiß, dass der Name in deinem Pass falsch ist. Du weißt, dass sie es weiß.
 uebersetzerin: Wie soll ich Sie rufen, wenn ein Flugzeug brennt?
 ? „Hannes.“ {nina.bez +3, nina.weiss = 1}
+?> Im Russischen gibt es kein H. Von da an heißt du bei ihr Gannes.
 ? Den Namen aus dem Pass sagen. {nina.bez +1}
+?> „Gut“, sagt sie. „Dann rufe ich den. Aber drehen Sie sich dann auch um?“
 ? Sie bitten, dir Russisch beizubringen. {nina.bez +2, russisch}
+?> Das erste Wort, das sie dir beibringt, heißt „Vorsicht“. Das zweite heißt „schade“.
 ` },
 { id: 'maschinenteile', zeit: '1926..1928', bei: 'lip', gew: 1, t: `
 @ hafen | kiste 46 92 s150 | alte l traurig | du r
 > Ein Schüler ist abgestürzt. Seine Leiche geht in einer Kiste mit dem Dampfer nach Stettin. Auf dem Frachtbrief steht „Maschinenteile“, denn deutsche Militärflieger darf es nach dem Friedensvertrag nicht geben, auch nicht heimlich in Russland. Du begleitest die Kiste. Seine Mutter fragt, warum der Sarg nach Öl riecht.
 ?? Du hast unterschrieben, dass du schweigst. Was sagst du ihr?
 ? „Er ist auf der Ostsee verunglückt.“ {maschinenteile #frachtbrief, schuld +1}
+?> Sie nickt. Dann legt sie die Hand auf das Holz. „Auf See riecht es nicht nach Öl“, sagt sie.
 ? Du sagst ihr, wo er wirklich gestorben ist. {maschinenteile #frachtbrief, mutter_gesagt, akte +1, ruf_truppe +1}
+?> Sie sagt lange nichts. Dann will sie wissen, ob es dort Bäume gibt. Vier Wochen später fragt in Berlin jemand, wer geredet hat.
 ` },
 { id: 'kalle', art: 'fest', zeit: '1931-06..1932-09', bei: 'segeln segl lhk star', rolle: { junge: 'neu: kalle' }, dann: 'trifft junge', t: `
 @ huegel | fahrrad 40 92 s130 | junge l froh | du r | segler 72 26 s90 g-24
@@ -186,8 +193,9 @@ junge (traurig): Ich komme wieder. Mit Erlaubnis.
 @ huegel | thiepval 56 74 s100 | herr 16 weit hinten barhaupt | dame 24 weit hinten
 > Über der Ancre haben die Engländer ein Tor aus Ziegeln gebaut, fünfundvierzig Meter hoch, für alle, die an der Somme gefallen sind und die man nie gefunden hat. Am 1. August hat es der französische Präsident eingeweiht. Siebzigtausend Namen stehen darauf. Von dort oben sieht man hinunter zu eurem Trichter.
 ?? Es sind zwei Tage mit der Bahn. Was tust du?
-{wenn !bei.haft & !bei.ausland}? Hinfahren und nach ihm suchen. {geld -1, thiepval} -> hin
+? Hinfahren und nach ihm suchen. {geld -1, thiepval} -> hin
 ? Die Zeitung zusammenfalten. Es ist sechzehn Jahre her. {nerven +1}
+?> Am Abend faltest du sie wieder auf und liest die Zahl noch einmal.
 -> ende
 :hin
 @ huegel abend | thiepval 50 92 s190 | du 24 weit hinten barhaupt
@@ -196,7 +204,9 @@ junge (traurig): Ich komme wieder. Mit Erlaubnis.
 > Ein alter Gärtner mit englischer Mütze stellt die Gießkanne ab und fragt, welches Regiment.
 ?? Du hast auf der anderen Seite gelegen. Was antwortest du ihm?
 ? „Das andere.“ {nerven -1, wissen +1}
+?> Er nickt, als käme das öfter vor. Dann gibt er dir die Gießkanne, denn es fehlen noch zwei Reihen.
 ? Den Kopf schütteln und gehen. {nerven +1}
+?> Am Tor drehst du dich um. Er gießt schon weiter.
 ` },
 { id: 'tiedge', zeit: '1926..1932', bei: 'firma lhk star', wenn: '!tiedge.kennt', rolle: { fabrikant: 'neu: tiedge' }, dann: 'trifft fabrikant', t: `
 @ salon +glaeser | fabrikant l lacht | du r
@@ -204,36 +214,43 @@ junge (traurig): Ich komme wieder. Mit Erlaubnis.
 fabrikant (froh): Was könnte Ihr Entwurf tragen? Nur falls einmal jemand fragt.
 ?? Er meint Bomben, sagt es aber nicht. Was antwortest du?
 ? „Zwei Leute und Gepäck.“ {tiedge.bez +1}
+?> Er wiederholt es und schreibt auf die Speisekarte: dreihundert Kilo.
 ? „Mehr, als im Katalog steht.“ {tiedge.bez +2, geld +1, wissen +1}
+?> Er bestellt Cognac. Die Zahl, die er danach nennt, steht in keinem Katalog.
 ` },
 { id: 'entwurf', art: 'fest', zeit: '1926..1929-06', bei: 'firma', wenn: '!entwurf', t: `
 @ flugplatz | cub 62 66 s120 boden steht | beamter l +buch leder haube | du r
 > Dein Entwurf steht auf dem Rollfeld, und der Prüfer der Versuchsanstalt schnallt sich an. [wahr.entwurf = fluegel & motor <= 4 ? Bei hundertachtzig Kilometern in der Stunde zittert der Steuerknüppel. | [wahr.entwurf = motor & motor <= 4 ? Nach zwanzig Minuten riecht es nach heißem Metall. | Er fliegt, wie du ihn gezeichnet hast.]]
 ?? Der Prüfer fragt, ob du etwas anmerken möchtest. Wenn er unterschreibt, darf sie verkauft werden. Was tust du?
 ? Den Flug abbrechen und noch einmal rechnen. {entwurf #zeichnung, schulden +1, motor +1}
+?> Drei Nächte lang rechnest du. [wahr.entwurf = fluegel & motor <= 5 ? Dann findest du es: Ein Holm ist vier Millimeter zu dünn. Bei zweihundert wäre er gebrochen. | [wahr.entwurf = motor & motor <= 5 ? Dann findest du es: Die Ölleitung liegt zu dicht am Auspuff. Eine Stunde länger, und sie hätte gebrannt. | Es stimmt alles. Die Bank will trotzdem ihre Zinsen.]]
 ? Nichts sagen und die Zulassung nehmen. Sie fliegt ja. {entwurf #zeichnung, geld +2, entwurf_durchgewinkt}
+?> Stempel, Unterschrift, Handschlag. Im Herbst sind die ersten drei verkauft, und bei jedem Anruf nach neun Uhr abends stehst du schnell auf.
 ` },
 { id: 'himmelsschrift', zeit: '1928..1932', bei: 'eig film star plei', t: `
 @ buero +schreibtisch | herr l reicht | du r leder
 > Reklame aus Rauch, ein Buchstabe ist einen Kilometer hoch. Bisher war es Waschpulver. Heute will der Kunde, dass du HITLER schreibst, und zahlt das Dreifache.
 ?? Die Rauchkanister sind schon voll. Nimmst du den Auftrag an?
 ? Ja. Buchstaben sind Buchstaben. {himmelswort #zeitung, geld +2, ruf_partei +1}
+?> Das R verweht zuerst. Unten bleiben die Leute stehen und lesen laut mit, auch die Kinder.
 ? Ja, aber nach dem ersten Buchstaben geht dir leider der Rauch aus. {geld -1, ruf_grund +1}
+?> Am Himmel steht ein großes H und sonst nichts. Der Kunde zahlt nicht. Die Leute raten bis zum Abend, wofür es wirbt.
 ? Nein. {}
+?> Es macht ein anderer. Du siehst ihm von unten zu und findest, das L sitzt schief.
 ` },
 { id: 'wahlflug', art: 'fest', zeit: '1932-04..1932-10', bei: 'firma plei lhk', t: `
 @ flugplatz | ju52 60 64 s150 boden steht | sa l | herr ml reicht mantel homburg | du r leder
-> Die NSDAP will ein Flugzeug mieten, vier Wochen, zwanzig Städte. Bezahlt wird bar und im Voraus. Du sollst selbst am Steuer sitzen, und hinter dir sitzt der Kandidat.
+> [stn = plei ? Dein altes Flugzeug steht noch in der Halle, mit dem Kuckuck auf dem Propeller. Die NSDAP will es auslösen und mieten, vier Wochen, zwanzig Städte. | Die NSDAP will ein Flugzeug mieten, vier Wochen, zwanzig Städte.] Bezahlt wird bar und im Voraus. Du sollst selbst am Steuer sitzen, und hinter dir sitzt der Kandidat.
 ?? Der Kandidat heißt Hitler. Übernimmst du den Auftrag?
 ? Ja. {wahlflug ~tiedge #rechnung, geld +4, schulden = 0, ruf_partei +3} -> an
 ? Nein. {wahlflug_nein ~otto, ruf_partei -1, ruf_grund +1} -> ab
 ? Ja. Und unterwegs hast du einen Motorschaden. {wahlflug #rechnung, motorschaden, geld +2, ruf_partei +1, ruf_grund +1, akte +1} -> schaden
 :an
 @ flugplatz | ju52 66 40 s120 g-24 h10 | menge 40 98 s130 vorn | menge 70 99 s130 vorn
-> Hitler grüßt nicht und fliegt nicht gern. In jeder Stadt steht unten dasselbe Meer aus Händen. Die Firma ist gerettet.
+> Hitler grüßt nicht und fliegt nicht gern. In jeder Stadt steht unten dasselbe Meer aus Händen. [stn = lhk ? Am Ende bekommst du einen Umschlag, darin sind drei Monatsgehälter. | [stn = plei ? Der Kuckuck ist ab, und das Flugzeug gehört wieder dir. | Die Firma ist gerettet.]]
 -> ende
 :ab
-> Tiedge nennt dich einen Kindskopf. In der Woche darauf fliegt die Konkurrenz.
+> [tiedge.kennt ? Tiedge | Der Herr von der Partei] nennt dich einen Kindskopf. In der Woche darauf fliegt die Konkurrenz.
 -> ende
 :schaden
 @ land regen | ju52 62 70 s140 boden steht | du l nah leder froh
@@ -244,8 +261,11 @@ fabrikant (froh): Was könnte Ihr Entwurf tragen? Nur falls einmal jemand fragt.
 > Viktor hat ein Atelier in der Motzstraße und eine Ausstellung, über die man streitet. Auf keinem Bild ist ein Flugzeug. Als die Letzten gehen, schließt er nicht ab.
 ?? Du hast den Hut schon in der Hand. Was tust du?
 ? Ihn wieder hinhängen und bis zum Morgen bleiben. {viktor.bez +2, liebe_viktor}
+?> Am Morgen liegt Licht auf allen Bildern. Er sagt, du sollst die Hintertreppe nehmen. Er sagt es wie jemand, der das schon oft gesagt hat.
 ? Ein Bild kaufen und gehen. {viktor.bez +1, geld -1, bild_viktor #bild}
+?> Auf dem Bild ist ein leerer Stuhl am Fenster. Du hängst es so, dass nur du es siehst.
 ? Ihn bitten, dich nie zu malen. Man würde dich erkennen. {viktor.bez -1}
+?> Er sagt, das habe er längst getan, dreimal. Dann dreht er drei Bilder mit dem Gesicht zur Wand.
 ` },
 { id: 'jonas_flug', ort: 'Müggelsee', zeit: '1924..1932', wenn: 'jonas.lebt & jonas.kennt & !bei.ausland', t: `
 @ luft | cub 52 52 s200 g-24
@@ -253,21 +273,27 @@ fabrikant (froh): Was könnte Ihr Entwurf tragen? Nur falls einmal jemand fragt.
 {wenn jonas_versprochen}jonas: Wir haben es uns mit zwölf versprochen. Du schuldest mir noch einen Gleiter.
 ?? Unten beginnt morgen wieder die Woche. Was macht ihr mit der letzten halben Stunde?
 ? Du gibst ihm das Steuer. Er darf landen. {jonas.bez +2}
+?> Er setzt dreimal auf, bevor sie unten bleibt. „Prellungen“, sagt er, „sonst nichts“, und strahlt.
 ? Ihr redet über die Zeitung von heute und darüber, was sie über Juden schreibt. {jonas.bez +1, wissen +1}
+?> Er sagt, das gehe vorüber wie ein Schnupfen. Dann sagt er lange nichts, und das ist seine eigentliche Diagnose.
 ` },
 { id: 'kaethe_flug', ort: 'Berlin', zeit: '1926..1932', wenn: 'kaethe.lebt & kaethe.kennt', t: `
 @ messe +glaeser | kaethe l nah barhaupt | du r
 > Käthe fliegt Reklame, Post und Fallschirmspringer, nur Linie darf sie nicht. „Fahrgäste würden aussteigen“, hat der Direktor gesagt. Gegangen ist dann sie.
 ?? Sie lacht nicht dabei. Was tust du?
 ? Ihr deinen nächsten Auftrag überlassen und dich krankmelden. {kaethe.bez +2, kaethe.schuld +1}
+?> Sie fliegt ihn, bei schlechtem Wetter und ohne einen Kratzer. Der Kunde schreibt, er habe selten einen so guten Piloten gehabt.
 ? Mit ihr ein Glas auf den Direktor trinken. {kaethe.bez +1}
+?> Nach dem zweiten Glas macht sie ihn nach, mit Bauch und Uhrkette. Morgen fliegt sie wieder Waschpulver.
 ` },
 { id: 'kasulke_gruss', zeit: '1924-11..1932', bei: 'berlin', wenn: 'kasulke.kennt', t: `
 @ treppe | kasulke l seite | du r
 > [kasulke.bez >= 1 ? Frau Kasulke nimmt deine Pakete an und stellt sie dir vor die Tür. | Wenn du die Treppe hochgehst, bewegt sich gegenüber die Gardine.]
 ?? Du kommst von einem Flug und hast noch den Koffer in der Hand. Hältst du an?
 ? Ja. Du hast ihr Marzipan aus Königsberg mitgebracht. {kasulke.bez +1}
+?> Sie dreht die Schachtel um, liest den Preis und sagt, das wäre nicht nötig gewesen. Dann macht sie die Tür weiter auf als sonst.
 ? Nein. Du bist müde. {}
+?> Die Gardine bewegt sich noch einmal. Dann ist es im Treppenhaus wieder still.
 ` },
 { id: 'papagei', zeit: '1924-06..1928', bei: 'sued', t: `
 = brief
@@ -276,14 +302,18 @@ fabrikant (froh): Was könnte Ihr Entwurf tragen? Nur falls einmal jemand fragt.
 ~ Mutter
 ?? Der Brief war sechs Wochen unterwegs. Was antwortest du deiner Mutter?
 ? „Zu Weihnachten.“ {mathilde.bez +1, lene.bez +1}
+?> Sie streicht den Tag im Kalender an. Das schreibt dir Lene, mit drei Ausrufezeichen.
 ? „Bald.“ {mathilde.bez -1}
+?> Das hat in jedem deiner Briefe gestanden. Sie schreibt zurück, sie kenne das Wort.
 ` },
 { id: 'schauspieler', zeit: '1924-04..1932', bei: 'film star', t: `
 @ atelier | kamera 74 98 s120 | herr l angst hebt leder haube | du mr verschraenkt
 > Der Hauptdarsteller will wissen, was für ein Gesicht man macht, wenn man abgeschossen wird. Er hat drei Vorschläge und führt sie vor.
 ?? Er wartet auf dein Urteil. Du weißt, wie es wirklich ist. Was sagst du?
 ? „Man macht keins. Man guckt auf den Höhenmesser.“ {ruf_truppe +1}
+?> Er denkt lange darüber nach. Im Film macht er dann doch eines, und das Publikum weint.
 ? „Das zweite war gut.“ {ruf_presse +1, geld +1}
+?> Er macht es noch einmal, mit etwas mehr Schmerz. Du hältst ihm die Lampe.
 ` },
 { id: 'erbe_brief', zeit: '1924..1932', held: 'erben', t: `
 = brief
@@ -291,6 +321,8 @@ fabrikant (froh): Was könnte Ihr Entwurf tragen? Nur falls einmal jemand fragt.
 ~ Ich war mit Hannes Wieland in einer Staffel. Er hat mir einmal den Platz im Unterstand überlassen. Wenn Sie etwas brauchen, schreiben Sie.
 ?? Was machst du mit dem Brief?
 ? Antworten und fragen, wie er war. {ruf_truppe +1, wissen +1}
+?> Die Antwort hat vier Seiten. Auf der dritten steht, dass Hannes im Schlaf Motoren nachgemacht hat.
 ? Den Brief zu den anderen legen. {}
+?> Es werden mit den Jahren mehr. Alle schreiben, er sei ein guter Kamerad gewesen. Keiner schreibt, was das heißt.
 ` },
 ] });

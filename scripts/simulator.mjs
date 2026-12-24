@@ -19,7 +19,7 @@ export function ladeK2(b = bundleK2()) {
 /* ===== Prüfung ohne Spielen: Verweise und Zeitfenster ===== */
 export function pruefeDaten(K) {
   const fehler = [], hinweis = [], sagt = (s, wo) => fehler.push(`${wo}: ${s}`), gesetzt = new Map(), gefragt = new Set(), folgen = new Set();
-  const WISSEN = new Set(K.SPEZ), merkmal = new Set(), attr = new Set(['lebt', 'tot', 'alter', 'mann', 'da', 'kennt', 'bez', 'fort', 'grund']), attrGefragt = new Map(); let weiche = null; // an welcher Weiche gerade geprüft wird
+  const WISSEN = new Set(K.SPEZ), merkmal = new Set(), attr = new Set(['lebt', 'tot', 'alter', 'mann', 'da', 'kennt', 'partner', 'bez', 'fort', 'grund']), attrGefragt = new Map(); let weiche = null; // an welcher Weiche gerade geprüft wird
   for (const S of Object.values(K.STN)) (S.bei || '').split(' ').forEach(m => merkmal.add(m));
   for (const p of Object.values(K.LEUTE)) Object.keys(p).forEach(k => attr.add(k));
   const wort = (w, wo, rollen) => {
@@ -28,9 +28,9 @@ export function pruefeDaten(K) {
       if (a === 'wahr') return K.WAHR[b] || sagt('unbekannte Wahrheit ' + w, wo);
       if (a === 'war' || a === 'nicht') return K.SZ[b] || sagt('unbekannte Szene ' + w, wo);
       if (a === 'kam') return K.STN[b] || sagt('unbekannte Station ' + w, wo);
-      if (a === 'bei') return merkmal.has(b) || sagt('unbekanntes Merkmal ' + w, wo);
+      if (a === 'bei') return b === 'fern' || merkmal.has(b) || sagt('unbekanntes Merkmal ' + w, wo);
       if (a === 'frei') return weiche?.includes(b) || sagt('frei gibt es nur im Text weg, für einen der Nachfolger: ' + w, wo);
-      if (a === 'kann') return merkmal.has(b) || K.STN[b] || sagt('unbekanntes Merkmal ' + w, wo);
+      if (a === 'kann') return b === 'gefangen' || merkmal.has(b) || K.STN[b] || sagt('unbekanntes Merkmal ' + w, wo);
       if (K.LEUTE[a] || rollen.has(a) || a === 'held' || a === 'ehe') return attrGefragt.set(b, wo);
       gefragt.add(a); if (!['zeuge', 'beleg', 'jahre'].includes(b)) sagt('unbekanntes Merkmal ' + w, wo); return;
     }
@@ -69,20 +69,23 @@ export function pruefeDaten(K) {
       if (o.k === 'einsatz') { const E = K.EINS[o.e]; if (!E) { sagt('unbekannter Einsatz ' + o.e, wo); continue; } for (const f of E.meldet.split(' ').filter(Boolean)) gesetzt.set(f, wo);
         for (const q of E.raffer) { wirkung(q.w, wo, rollen); satz(q.t); if (!(q.aus in T.marke)) sagt('Marke fehlt: ' + q.aus, wo); for (const w of K.liesWirkung(q.w)) if (w.a !== 'fakt' || !E.meldet.split(' ').includes(w.n)) sagt('Der Zeitraffer erzählt, was der Einsatz nie meldet: ' + q.w, wo); } }
       if (o.k === 'los') for (const q of o.o) { beding(q.c, wo, rollen); if (!(q.z in T.marke)) sagt('Marke fehlt: ' + q.z, wo); }
-      if (o.k === 'wahl') { if (!o.o.some(q => !q.c)) hinweis.push(`${wo}: Wahl ohne feste Antwort`); for (const q of o.o) { beding(q.c, wo, rollen); satz(q.t); wirkung(q.e, wo, rollen); if (q.z && q.z !== 'ende' && !(q.z in T.marke)) sagt('Marke fehlt: ' + q.z, wo); } }
+      if (o.k === 'wahl') { if (!o.o.some(q => !q.c)) hinweis.push(`${wo}: Wahl ohne feste Antwort`); for (const q of o.o) { beding(q.c, wo, rollen); satz(q.t); for (const f of q.f || []) { beding(f.c, wo, rollen); satz(f.t); } wirkung(q.e, wo, rollen); if (q.z && q.z !== 'ende' && !(q.z in T.marke)) sagt('Marke fehlt: ' + q.z, wo); } }
     }
     if (!bild) hinweis.push(`${wo}: ohne Bild`);
     /* Vor jeder Wahl muss klar sein, worum es geht: eine ??-Zeile, eine gestellte Frage oder die Zeile eines Formulars */
     if (!weiche) T.ops.forEach((o, i) => { if (o.k !== 'wahl') return; let v = i - 1; while (v >= 0 && ['bild', 'dann'].includes(T.ops[v].k)) v--; const q = T.ops[v]; if (!q || !(q.k === 'frage' || q.k === 'amt' || /\?[“\]]*\s*\]*$/.test(q.t || ''))) sagt('Wahl ohne Frage davor: ' + o.o[0].t, wo); });
+    /* Nach jeder Antwort muss etwas kommen, das erzählt, was daraus wird: eine ?>-Zeile oder Text an der Marke */
+    const folgt = i => { for (let n = 0; n < 200 && i < T.ops.length; n++) { const o = T.ops[i]; if (['text', 'rede', 'hand', 'amt', 'einsatz', 'wahl'].includes(o.k)) return true; if (o.k === 'los') return o.o.every(q => folgt(T.marke[q.z])); if (o.k === 'geh' && !o.c) { if (o.z === 'ende') return false; i = T.marke[o.z]; } else i++; } return false; };
+    if (!weiche) T.ops.forEach((o, i) => { if (o.k === 'wahl') for (const q of o.o) if (!q.f?.some(f => !f.c) && (q.z === 'ende' || (!q.z || q.z in T.marke) && !folgt(q.z ? T.marke[q.z] : i + 1))) sagt('Antwort ohne Folge (?>): ' + q.t, wo); });
     if (T.ops.at(-1)?.k === 'frage' && !weiche) sagt('Frage ohne Antworten', wo);
     for (const m in T.marke) if (!T.ops.some(o => o.z === m || o.o?.some(q => q.z === m) || K.EINS[o.e]?.raffer?.some(q => q.aus === m))) sagt('Marke ohne Weg dorthin: ' + m, wo);
   };
   const satz1 = (t, wo) => { for (const [, c] of (t || '').matchAll(/\[([^[\]?|]+)\?/g)) beding(c.trim(), wo); };
-  for (const A of Object.values(K.AKTE)) for (const d in A.tage) if (A.tage[d].length > 1) { const T = K.TAGE[d]; if (!T || !T[0] || !/\?$/.test(T[1] || '')) sagt('Kalendertag ohne Einleitung und Frage (kalender am Akt): ' + d, 'Akt ' + A.nr); }
+  for (const A of Object.values(K.AKTE)) for (const d in A.tage) if (A.tage[d].length > 1) { const T = K.TAGE[d]; if (!T || !T[0] || !/\?$/.test(T[1] || '')) sagt('Kalendertag ohne Einleitung und Frage (kalender am Akt): ' + d, 'Akt ' + A.nr); T?.forEach(t => satz1(t, 'Kalendertag ' + d)); }
   for (const [id, S] of Object.entries(K.STN)) {
     const wo = 'Station ' + id; beding(S.wenn, wo); beding(S.fall, wo); wirkung(S.dann, wo); text(S.t, wo, new Set());
     for (const f of ['n', 'ort']) if (!S[f]) sagt('ohne ' + f, wo); if (!S.tuer && !S.fall && id !== 'start') sagt('ohne Tür', wo);
-    for (const w of [...S.weiter, ...(S.erbe || [])]) { const Z = K.STN[w]; if (!Z) sagt('unbekannter Nachfolger ' + w, wo); else if (Z.z[1] <= S.z[1] && S.z[1] < '1945-06') sagt(`${w} endet vor dieser Station`, wo); }
+    for (const w of [...S.weiter, ...(S.erbe || [])]) { const Z = K.STN[w]; if (!Z) sagt('unbekannter Nachfolger ' + w, wo); else if (!/gefangen/.test(Z.fall) && Z.z[1] <= S.z[1] && S.z[1] < '1945-06') sagt(`${w} endet vor dieser Station`, wo); }
     /* Die Weiche am Ende der Station: erzählt, was geschehen ist, stellt eine Frage, und jeder Weg sagt mit einem Satz, was er bedeutet */
     if (S.tuer && !S.ruf) sagt('Tür ohne ruf (ein Satz, was dieser Weg bedeutet)', wo); if (S.tuer) { satz1(S.tuer, wo); satz1(S.ruf, wo); }
     const wege = [...new Set([...S.weiter, ...(S.erbe || [])])]; if (wege.some(w => K.STN[w]?.tuer) && !S.weg) sagt('Weiche ohne Text (weg)', wo);
@@ -112,7 +115,7 @@ export function pruefeDaten(K) {
 /* ===== Ein Leben spielen ===== */
 const zz = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 export function spieleLeben(K, saat, { sag, seh, laden } = {}) {
-  let L = K.neuesLeben(saat), n = 0, letzt = L.d; const w = zz(saat ^ 0x5bd1e995), rate = k => Math.floor(w() * k), f = s => { throw Object.assign(new Error(s), { L }); };
+  let L = K.neuesLeben(saat), n = 0, letzt = L.d, fest = ''; const w = zz(saat ^ 0x5bd1e995), rate = k => Math.floor(w() * k), f = s => { throw Object.assign(new Error(s), { L }); };
   const merk = id => { if (seh) seh[id] = (seh[id] || 0) + 1; };
   const zeile = (L, z) => z.k === 'rede' ? `   ${K.STATIST[z.w]?.[0] || K.nameVon(L, z.w)}: „${z.t}“` : z.k === 'hand' ? `   ~ ${z.t}` : z.k === 'amt' ? `   # ${z.t}` : z.k === 'frage' ? `   ?? ${z.t}` : `   ${z.t}`;
   const pruefeZeile = (L, z, held = L.held) => {
@@ -134,10 +137,11 @@ export function spieleLeben(K, saat, { sag, seh, laden } = {}) {
       for (let z; z = a.weiter();) { if (z.k === 'frage') frage = z.t; if (z.t && z.k !== 'bild') pruefeZeile(L, z); if (z.k !== 'bild') sag?.(zeile(L, z)); } if (JSON.stringify(L) !== vor) f('Ein Weichentext hat das Leben verändert'); if (!frage && s.wege.length > 1) f('Weiche ohne Frage: ' + L.stn);
       for (const [j, id] of s.wege.entries()) { const t = K.setze(L, K.STN[id].tuer, {}), u = K.setze(L, K.STN[id].ruf || '', {}); if (/[$[\]{}|]|undefined|NaN/.test(t + u)) f('offener Platzhalter: ' + t + u); if (u.length > 150) f(`Erklärung zu lang (${u.length}): ${u}`); sag?.(`   ${j === i ? '>' : ' '} ${t}\n       ${u}`); } K.gehe(L, s.wege[i]); continue; }
     if (s.art === 'erbe') { const i = rate(s.wer.length); merk('erbe:' + s.wer[i]); sag?.(`\n  † ${s.tot[0]}, ${s.tot[1]}, ${s.tot[2]}. Die Akte führt weiter: ${K.nameVon(L, s.wer[i])}`); K.uebernimm(L, s.wer[i]); continue; }
-    if (s.art === 'tag') { const i = rate(s.wahl.length); sag?.(`\n  KALENDER ${K.datumText(s.d)}\n   ${K.TAGE[s.d]?.join('\n   ?? ')}\n` + s.wahl.map((q, j) => `   ${j === i ? '>' : ' '} ${K.SZ[q.id].wahl}`).join('\n')); s = K.amTag(L, s, i); }
+    if (s.art === 'tag') { const i = rate(s.wahl.length); sag?.(`\n  KALENDER ${K.datumText(s.d)}\n   ${K.TAGE[s.d]?.map(t => K.setze(L, t, {})).join('\n   ?? ')}\n` + s.wahl.map((q, j) => `   ${j === i ? '>' : ' '} ${K.setze(L, K.SZ[q.id].wahl, q.r)}`).join('\n')); s = K.amTag(L, s, i); }
     const id = s.id; merk((s.art === 'station' ? 'stn:' : 'sz:') + id);
+    if (s.art === 'station') { if (fest && !/\bhaft\b/.test(K.STN[id].bei)) f(`gefangen in ${fest}, aber danach in ${id}`); fest = ''; }
     if (s.r) for (const p of Object.values(s.r)) if (!K.lebt(L, p)) f(`${p} ist tot oder ungeboren und bekommt eine Rolle in ${id}`);
-    sag?.(`\n--- ${K.datumText(L.d)}, ${K.STN[L.stn].ort} · ${s.art === 'station' ? K.STN[id].n : id} ---`);
+    sag?.(`\n--- ${K.datumText(L.d)}, ${(s.art === 'szene' && K.SZ[id].ort) || K.STN[L.stn].ort} · ${s.art === 'station' ? K.STN[id].n : id} ---`);
     const a = K.spiele(L, s), heldVorher = L.held; let z, zeilen = 0;
     try {
       while (z = a.weiter()) {
@@ -151,6 +155,7 @@ export function spieleLeben(K, saat, { sag, seh, laden } = {}) {
         pruefeZeile(L, z, heldVorher); if (z.t) sag?.(zeile(L, z));
       }
     } catch (e) { e.message = `${id}: ${e.message}`; e.L ??= L; throw e; }
+    fest = L.w.gefangen ? fest || id : '';
     if (JSON.stringify(L).includes('null,null')) f('Lücke im Spielstand');
   }
   merk('ende:' + L.stn); if (L.niemand) merk('ende:niemand');

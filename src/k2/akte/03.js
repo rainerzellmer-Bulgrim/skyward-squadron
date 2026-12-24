@@ -60,7 +60,7 @@ arzt: Kriegsverwendungsfähig. So heißt das Wort. Ich habe es nicht erfunden.
 ?? Wohin gehst du zurück?` },
 lager17: { n: 'Lager und Flucht', zeit: '1917-01..1917-12-20', ort: 'Derbyshire', bei: 'haft england', fall: 'gefangen >= 1 | stn = gefa', chance: .6, dann: 'englisch', weiter: 'lag18 mar18', t: `
 @ zelle +betten | offizier l nah | du mr feldgrau barhaupt | tommy r weit
-> [kam.gefa ? Das Schloss mit den Hirschen ist geräumt. Jetzt wohnt ihr in Baracken aus Wellblech. | Über der Themsemündung bleibt dein Motor stehen. Du landest auf dem Wasser, und ein englisches Boot ist schneller da als die Kälte. Jetzt wohnst du in einer Baracke aus Wellblech.]
+> [kam.gefa ? Das Schloss mit den Hirschen ist geräumt. Jetzt wohnt ihr in Baracken aus Wellblech. | Ein Schiff, ein Zug mit verhängten Fenstern, dann ein Tor. Jetzt wohnst du in einer Baracke aus Wellblech, mit vierzig anderen Offizieren.]
 > Unter Baracke vier ist ein Tunnel, acht Meter lang und voller Wasser. Jeder gräbt eine Stunde und wäscht sich danach sehr gründlich.`, weg: `
 @ hafen nacht | offizier l | du mr hemd schieber
 > Du bist einer von ganz wenigen, die es aus einem englischen Lager bis nach Hause geschafft haben. In Kiel schütteln dir drei Admirale die Hand. Der vierte hat eine Karte dabei.
@@ -81,14 +81,18 @@ szenen: [
 ~ Jonas
 ?? Was schreibst du Jonas zurück?
 ? „Sie werden schreiben, dass er der Beste war.“ {jonas.bez +1}
+?> Er antwortet nicht darauf. Zwanzig Jahre später streichen sie Frankls Namen aus den Büchern, als hätte es ihn nie gegeben.
 ? „Pass auf dich auf.“ {jonas.bez +1, jonas.vorsichtig = 1}
+?> Er schreibt zurück: „Das sagst ausgerechnet du.“
 ` },
 { id: 'einundvierzig', art: 'tag', zeit: '1917-04-13', bei: 'richt boel', wahl: 'Mitfliegen und hinsehen.', t: `
 @ amt +schreibtisch | richthofen ml verschraenkt | offizier l +buch | du r barhaupt
 > Heute überholt Richthofen Boelckes vierzig Siege. Du hast den Gegner fallen sehen, aber nicht, wer geschossen hat. Das Formular braucht einen Zeugen.
 ?? Der Feldwebel hält dir den Stift hin. Bezeugst du Richthofens Sieg?
 ? Ja. Alle wissen, dass er es war. {april_zeuge #formular, ruf_presse +1}
+?> Das Formular ist in fünf Minuten ausgefüllt. Am Abend stoßen sie auf einundvierzig an, und dein Name steht unten links.
 ? Du schreibst nur, was du gesehen hast: einen, der fällt. {ruf_truppe +1, meldung_ehrlich #meldung}
+?> Der Feldwebel liest es zweimal und sucht sich einen anderen Zeugen. Er findet schnell einen.
 ` },
 { id: 'poplar', art: 'fest', zeit: '1917-06-13', bei: 'gotha', dann: 'folge poplar_zeitung 1917-06-20..1917-08', t: `
 @ land | london 50 88 s110 | gotha 54 34 s190 g-24
@@ -110,7 +114,7 @@ szenen: [
 { id: 'poplar_zeitung', art: 'folge', zeit: '1917-06-20..1917-12', t: `
 = zeitung
 @ zelt | tommy l +zeitung barhaupt | du r
-> Ein gefangener Engländer hat eine Zeitung bei sich. Auf der ersten Seite stehen Namen und dahinter Zahlen. Die Zahlen sind klein: 5, 5, 6, 10. Es sind Altersangaben. Die Bombe hat eine Schule getroffen.
+> [bei.haft ? Der Wachsoldat legt dir seine Zeitung hin und bleibt stehen. | Ein gefangener Engländer hat eine Zeitung bei sich.] Auf der ersten Seite stehen Namen und dahinter Zahlen. Die Zahlen sind klein: 5, 5, 6, 10. Es sind Altersangaben. Die Bombe hat eine Schule getroffen.
 ?? Liest du weiter?
 ? Ja, jeden Namen. {poplar_weiss #zeitung, wissen +2, nerven +2} -> lies
 ? Nein. Du drehst die Zeitung um. {poplar_weg} -> weg
@@ -119,7 +123,7 @@ szenen: [
 > Upper North Street School, Poplar. Achtzehn Kinder, die meisten fünf Jahre alt. Die Bombe ging durch drei Stockwerke. Es war der 13. Juni, es war Mittag, und ihr wart dort.
 -> ende
 :weg
-> Der Gefangene nimmt sie dir aus der Hand und faltet sie zusammen, sorgfältig, wie etwas, das ihm gehört.
+> [bei.haft ? Der Wachsoldat | Der Gefangene] nimmt sie dir aus der Hand und faltet sie zusammen, sorgfältig, wie etwas, das ihm gehört.
 ` },
 { id: 'martha', art: 'fest', zeit: '1917-02..1917-11', bei: 'laz', rolle: { schwester: 'neu: martha' }, dann: 'trifft schwester', t: `
 @ lazarett nacht | schwester ml +spritze | du 78 80 halb liegt muede hemd barhaupt
@@ -127,14 +131,18 @@ szenen: [
 schwester: Das nimmt den Schmerz weg. Alles andere bleibt, wo es ist. Und es verlangt am nächsten Abend mehr.
 ?? Es ist Morphium. Nimmst du es?
 ? Ja. {morphium_erst ~martha, morphium +1, martha.bez +2}
+?> Es wird warm und still. Jetzt weißt du, dass es so etwas gibt, und das ist das Gefährliche daran.
 ? „Können Sie sich nicht stattdessen einen Moment setzen?“ {martha.bez +3, nerven -1}
+?> Sie setzt sich und erzählt von einer Ziege, die sie als Kind hatte. Die Ampulle nimmt sie wieder mit.
 ` },
 { id: 'martha_verband', zeit: '1917-03..1917-12', bei: 'front1', wenn: 'verwundet >= 1 & !martha.kennt', gew: 2, rolle: { schwester: 'neu: martha' }, dann: 'trifft schwester', t: `
 @ zelt nacht +tisch | schwester ml seite | du r wunde zu hemd barhaupt | arzt l weit schlaf
 > Im Feldlazarett näht dich eine Schwester, weil der Arzt schläft. Sie heißt Martha und zählt dabei leise die Stiche.
 ?? Es sind noch elf, und es tut weh. Was tust du?
 ? Du zählst mit ihr mit. {martha.bez +2}
+?> Bei elf seid ihr gleichzeitig. Sie schneidet den Faden ab und sagt, so viel Gesellschaft habe sie nachts selten.
 ? Du bittest sie um Morphium. {morphium_erst ~martha, morphium +1, martha.bez +1}
+?> Sie zögert, dann holt sie eine Ampulle. Nach einer Minute zählt sie allein weiter, und du hörst es wie durch eine Wand.
 ` },
 { id: 'viktor', art: 'fest', zeit: '1917-03..1917-10', bei: 'front1', rolle: { maler: 'neu: viktor' }, dann: 'trifft maler', t: `
 @ halle | doppel 68 80 s130 boden steht | maler l +pinsel | du r
@@ -142,13 +150,16 @@ schwester: Das nimmt den Schmerz weg. Alles andere bleibt, wo es ist. Und es ver
 maler: Was soll hin? Ein Tier? Ein Totenkopf? Oder etwas, das stimmt?
 ? „Etwas, das stimmt.“ {viktor.bez +2} -> bleib
 ? „Ein Falke.“ {viktor.bez +1, ruf_presse +1}
+?> Er malt ihn schön und langweilt sich dabei. Man sieht es dem Falken an.
 -> ende
 :bleib
 @ halle nacht | maler ml nah froh | du r nah
 > Er malt einen Schraubenschlüssel, wie ihn dein Vater hat. Ihr redet, bis die Lampe ausgeht. Danach redet ihr weiter.
 ?? Es wird bald hell, und jemand könnte euch sehen. Bleibst du bei ihm?
 ? Ja. {viktor_nacht, viktor.bez +2}
+?> Am Morgen riecht alles nach Farbe. Vor den anderen tut ihr, als wäre er früh aufgestanden, um weiterzumalen.
 ? Nein. Du gehst, bevor es hell wird. {viktor.bez +1}
+?> Draußen ist das Gras nass. Du gehst einen Umweg, damit es aussieht, als kämst du von woanders.
 ` },
 { id: 'marcel', art: 'fest', zeit: '1917-04..1917-11', bei: 'front1', rolle: { gefangener: 'neu: marcel' }, dann: 'trifft gefangener', t: `
 @ flugplatz | lkw 74 90 s80 | soldat l zorn hebt | gefangener m angst wunde | du r
@@ -156,7 +167,9 @@ maler: Was soll hin? Ein Tier? Ein Totenkopf? Oder etwas, das stimmt?
 ?? Was tust du?
 ? Dazwischengehen. {marcel_geschuetzt ~otto, marcel.schuld +2, marcel.bez +2, ruf_truppe -1} -> da
 ? Den Offizier holen. {marcel.bez +1, marcel.schuld +1}
+?> Der Offizier kommt, und die beiden stehen auf einmal stramm. Der Mechaniker hat einen Zahn weniger. Er nickt dir zu.
 ? Weitergehen. {schuld +1}
+?> Hinter dir hörst du es noch zweimal. Am Abend liegt der Schraubenschlüssel an seinem Platz, abgewischt.
 -> ende
 :da
 @ flugplatz | motor 56 76 s110 | gefangener l zeigt wunde | du r
@@ -168,7 +181,9 @@ gefangener: Votre magnéto. Écoutez. Ihr Magnet ist krank.
 > Hoch über dir kreist ein einzelner Dreidecker zwischen sieben Engländern. Zehn Minuten kämpft er allein gegen alle. Du kommst nicht heran. Es ist Werner Voss. Er ist zwanzig, wie du bald. Dann kreist er nicht mehr.
 ?? Von eurem Platz hat es außer dir niemand gesehen. Was machst du damit?
 ? Es am Abend in der Messe erzählen. {ruf_truppe +1}
+?> Keiner sagt etwas. Dann stellt einer ein volles Glas vor einen leeren Stuhl, obwohl Voss nie bei euch gesessen hat.
 ? Es niemandem erzählen, weil du nicht helfen konntest. {nerven +1}
+?> Nachts fliegst du es noch einmal: sieben gegen einen, zehn Minuten. Du kommst jedes Mal zu spät.
 ` },
 { id: 'stempel', zeit: '1917-05..1917-12', bei: 'laz', gew: 1, t: `
 @ buero +schreibtisch | du ml | schueler r angst feldgrau barhaupt
@@ -190,6 +205,7 @@ schueler: Bitte, Herr Leutnant. Die anderen fahren morgen.
 ?? Gehst du als Erster?
 ? Ja. -> geh
 ? Nein. Du gibst deinen Platz dem Nächsten. {ruf_truppe +1}
+?> Er kommt bis ins nächste Dorf. Du hast ihm die Suppe aufgehoben.
 -> ende
 :geh
 {dann flucht17}
@@ -208,6 +224,8 @@ schueler: Bitte, Herr Leutnant. Die anderen fahren morgen.
 > Drei Tage Urlaub. In der Küche gibt es Steckrüben, als Suppe, als Kotelett und als Marmelade. [lene_liest ? Lene liest dir von den Lippen ab, was du dem Vater nicht erzählt hast. | Lene zieht an deinem Ärmel und zeigt auf deine Hände. Sie zittern.]
 ?? Lene sieht dich an und wartet. Was tust du?
 ? Ihr sagen, wovon du nachts träumst. {lene.bez +2, lene.weiss = 1}
+?> Sie sieht dir auf den Mund, bis du fertig bist. Dann legt sie beide Hände auf deine, bis sie stillhalten.
 ? Sie ablenken. Du zeigst ihr mit den Händen, wie sich ein Umlaufmotor dreht. {lene.bez +1}
+?> Sie lacht und macht es nach, mit beiden Armen. Gerade noch rechtzeitig nimmt jemand die Teller vom Tisch.
 ` },
 ] });

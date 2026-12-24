@@ -111,9 +111,9 @@ herr: Krieg, noch diese Woche. Die Luftwaffe übernimmt unsere Maschinen mitsamt
 ?? Was soll er aufschreiben?` },
 ers: { n: 'Erprobung', zeit: '1938-01..1939-08', ort: 'Peenemünde', bei: 'flug geheim erprobung', tuer: 'Zur geheimen Erprobung an die Ostsee.', ruf: 'Raketen und Strahltriebwerke. Man sagt dir, was du fliegen sollst, aber nicht, ob es fliegen kann.', dann: 'motor +1, wissen +2, orden +1', weiter: 'jag ll auf kur', t: `
 @ flugplatz | oberst l kinn | arbeiter ml ohr | du r
-> Am 27. August 1939 fliegt in Rostock ein Flugzeug ohne Propeller, sieben Minuten lang. Es ist das erste Strahlflugzeug der Welt. Fünf Tage später ist Krieg, und niemand fragt mehr danach.`, weg: `
+> Auf dem Prüfstand am Wasser brüllt etwas, das keinen Propeller hat. Die Möwen sind längst weggezogen. Ihr sitzt hinter Beton und schreibt auf, nach wie vielen Sekunden es zerspringt.`, weg: `
 @ halle nacht | offizier l | du mr leder barhaupt | flieger r weit
-> Vier Tage nach dem ersten Strahlflug der Welt sitzt ihr im Kasino, und keiner redet davon. Alle hören Radio. In Polen soll geschossen worden sein, und jeder am Tisch weiß, wer angefangen hat.
+> Am 27. August 1939 ist in Rostock ein Flugzeug ohne Propeller geflogen, sieben Minuten lang, das erste Strahlflugzeug der Welt. Vier Tage später sitzt ihr im Kasino, und keiner redet davon. Alle hören Radio. In Polen soll geschossen worden sein, und jeder am Tisch weiß, wer angefangen hat.
 offizier: Die Zukunft ist gestrichen. Berlin sagt, dieser Krieg wird mit dem gewonnen, was wir schon haben. Wir geben Leute ab. Suchen Sie sich etwas aus, bevor ein Schreiber das tut.
 > Jäger. Fernaufklärer. Oder die Lastensegler, die auch geheim sind, nur billiger. Die Lufthansa behält ein paar Kurierflieger für das Ausland, da müsstest du nicht einmal die Jacke wechseln.
 ?? Was fliegst du im Krieg?` },
@@ -134,10 +134,10 @@ wirt: Ich habe Sie nicht gesehen, mon Boche. Aber lange kann ich Sie nicht nicht
 ?? Fährst du oder bleibst du?` },
 lg39: { n: 'Entlassen oder nicht', zeit: '1938-01..1939-08', ort: 'Sachsenhausen', bei: 'haft kz', fall: 'stn = lg | stn = rep', chance: .7, dann: 'nerven +1, akte +1', weiter: 'bew ug tg', erbe: 'ug', t: `
 @ lager schnee | wache r fern | du ml
-> [kam.rep & !kam.lg ? Als du im Frühjahr 1938 heimlich deine Mutter besuchen willst, haben sie an der Grenze eine Liste. Dein Name steht darauf, richtig geschrieben. Jetzt trägst du in Sachsenhausen Steine. | Ein zweiter Winter in Sachsenhausen. Dein Name steht auf keiner Liste, die nach draußen führt. Ihr klopft die Steine kleiner, die ihr im letzten Jahr getragen habt.]
-> Im April 1939, zu Hitlers Geburtstag, lassen sie einige gehen. Du unterschreibst, dass du nichts gesehen hast und dich jeden Montag meldest. Dein Mantel ist dir zu groß geworden.`, weg: `
+> [kam.rep & !kam.lg ? Als du im Frühjahr 1938 heimlich deine Mutter besuchen willst, haben sie an der Grenze eine Liste. Dein Name steht darauf, richtig geschrieben. Jetzt trägst du in Sachsenhausen Steine. | Ein zweiter Winter in Sachsenhausen. Dein Name steht auf keiner Liste, die nach draußen führt. Ihr klopft die Steine kleiner, die ihr im letzten Jahr getragen habt.]`, weg: `
 @ amt +schreibtisch | beamter l +brief | du mr
-> Ende August 1939 stehst du wie jeden Montag auf dem Revier. Diesmal stempelt der Mann nicht. Er liest.
+> Im April 1939, zu Hitlers Geburtstag, haben sie einige gehen lassen, dich auch. Du hast unterschrieben, dass du nichts gesehen hast und dich jeden Montag meldest. Dein Mantel ist dir zu groß geworden.
+> Ende August stehst du wie jeden Montag auf dem Revier. Diesmal stempelt der Mann nicht. Er liest.
 {wenn frei.bew}beamter: Es gibt Krieg. Leute wie Sie bekommen eine Gelegenheit. Eine Einheit für Vorbestrafte, ganz vorn. Wer da durchhält, bekommt seine Ehre zurück. So steht es hier.
 {wenn frei.tg}> Du bist auch noch Flieger, das hat er im Papier übersehen. Beim Transportgeschwader fehlen Piloten für die Ju 52, und dort fragt einer, den du kennst, nicht nach dem Lager.
 {wenn frei.ug & held = hannes}> Und es gibt eine Tür in Berlin, an der sie nicht nach dir suchen würden. Du müsstest nur am nächsten Montag wieder hier stehen und lügen.
@@ -171,14 +171,19 @@ szenen: [
 @ huegel rauch | explosion 40 80 s70 | ju52 70 26 s100 g-24
 > Deine Bomben reißen einen Hang auf. Es ändert nichts, die Stadt brennt trotzdem. Der Beobachter schreibt „Fehlwurf“ und unterstreicht es.
 ` },
-{ id: 'itziar', art: 'fest', zeit: '1937-05..1937-11', bei: 'spanien', wenn: 'guernica | guernica_frueh | stn = rep', rolle: { lehrerin: 'neu: itziar' }, dann: 'trifft lehrerin', t: `
+{ id: 'itziar', art: 'fest', zeit: '1937-07..1937-11', bei: 'spanien', wenn: 'guernica | guernica_frueh | stn = rep', rolle: { lehrerin: 'neu: itziar' }, dann: 'trifft lehrerin', t: `
 @ lazarett | lehrerin l nah verband traurig | du r
-> In einem Lazarett bei Bilbao liegt eine Lehrerin. Itziar Olabarri hatte an diesem Montag einunddreißig Kinder in der Klasse. Wie viele es jetzt sind, sagt sie nicht.
+> In einem Lazarett [stn = rep ? in Barcelona, in dem Flüchtlinge aus dem Baskenland liegen, | bei Bilbao] triffst du eine Lehrerin. Itziar Olabarri kommt aus Guernica, der Stadt, die im April unter deutschen Bomben verbrannt ist. An diesem Montag hatte sie einunddreißig Kinder in der Klasse. Wie viele es jetzt sind, sagt sie nicht.
 lehrerin: Sie sind Flieger. Dann wissen Sie, wie es von oben aussieht. Sagen Sie es mir.
 ?? Sie hält deinen Blick fest. Was tust du?
 ? Es ihr sagen, so genau du kannst. {itziar.bez +1, itziar.weiss = 1, folge itziar_brief 1946..1950}
-? „Ich war nicht dort.“ {itziar.weiss = 0, schuld +1}
+?> Sie hört zu, bis du fertig bist. „Von unten war es ein Montag“, sagt sie dann. „Es war Markt.“
+{wenn stn != rep}? „Ich war nicht dort.“ {itziar.weiss = 0, schuld +1}
+?> Sie nickt langsam. „Nein“, sagt sie. „Von euch war niemand dort.“
+{wenn stn = rep}? „Ich war nicht dort. Ich fliege gegen die, die es waren.“ {itziar.weiss = 0}
+?> „Dann kennen Sie sie“, sagt sie. Du überlegst, wie viele von ihnen dir einmal ein Bier bezahlt haben.
 ? Aufstehen und gehen. {nerven +1}
+?> An der Tür hörst du, wie sie zu zählen anfängt. Sie kommt nicht bis einunddreißig.
 ` },
 { id: 'willi_madrid', zeit: '1936-11..1937-12', bei: 'rep', wenn: 'willi.lebt & willi.weg = rot', gew: 2, t: `
 @ graben | willi l lacht +gewehr | du r leder
@@ -186,14 +191,18 @@ lehrerin: Sie sind Flieger. Dann wissen Sie, wie es von oben aussieht. Sagen Sie
 willi: Du oben, ich unten. Wie auf dem Rummel.
 ?? Morgen früh musst du zurück auf den Platz und er in den Graben. Was gibst du ihm?
 ? [knopf ? Den Messingknopf von 1914. | Einen Knopf von deiner Jacke.] Er soll ihn dir nach dem Krieg wiederbringen. {willi_madrid, willi.bez +2, willi.knopf = 1}
+?> Er befestigt ihn mit Draht an seiner Mütze. „Rückgabe nach dem Sieg“, sagt er. Wessen Sieg, sagt er nicht.
 ? Deine Zigaretten. Und du bleibst bis zum Morgen. {willi_madrid, willi.bez +2}
+?> Gegen vier schläft er mitten im Satz ein. Du rauchst die letzte allein und passt auf sein Gewehr auf.
 ` },
 { id: 'visum', art: 'fest', zeit: '1936-08..1936-12', bei: 'berlin', wenn: 'arm_unten & held.fliegt', t: `
 @ treppe | dame l homburg froh | du r
 > Dein Antrag auf ein Visum kommt zurück. Kein Grund, nur ein Bleistiftstrich neben deinem Namen. Zwei Tage später steht eine Frau mit Hut im Hausflur. Sie fragt nach einer Straße, und es ist die, in der ihr schon steht. Sie will etwas anderes: Sie hilft Leuten hinaus, die nicht mehr hinausdürfen, und sucht andere, die helfen.
 ?? Die Tür des Hauswarts steht offen. Was antwortest du ihr?
 ? „Ich zeige Ihnen den Weg.“ Draußen, wo keiner zuhört. {visum_verweigert #akte, trifft abbott, ruf_grund +2}
+?> Im Park sagt sie dir ihren Namen, Abbott, und was sie braucht: Adressen, Geld und Leute, die fliegen können und schweigen. Der Hauswart hat euch beiden nachgesehen.
 ? „Fragen Sie den Hauswart.“ {visum_verweigert #akte}
+?> Sie bedankt sich und geht. Der Hauswart schreibt auf, wie ihr Hut aussah.
 ` },
 { id: 'november_taxi', art: 'tag', zeit: '1938-11-09', bei: 'berlin', wahl: 'Mit dem Wagen durch die Stadt fahren.', held: 'alle', t: `
 @ strasse nacht | glut 78 62 s60 | alte 22 weit mantel | herr 34 weit nachthemd barhaupt | kind 43 weit | auto 74 94 s130
@@ -214,14 +223,18 @@ willi: Du oben, ich unten. Wie auf dem Rummel.
 > Die Praxis ist offen, weil es keine Tür mehr gibt. Jonas verbindet jemanden, während hinter ihm einer mit dem Hammer die Instrumente zerschlägt.
 ?? Der mit dem Hammer hat dich noch nicht gesehen. Was tust du?
 ? Die Uniformjacke zuknöpfen und dich neben Jonas stellen. {jonas.bez +3, jonas.schuld +1, akte +2}
+?> Der Mann sieht die Uniform, dann dich, dann lässt er den Hammer sinken. „Falsche Adresse“, sagst du. Beim Gehen schreibt einer deinen Namen auf.
 ? Ihn hinten hinausziehen und zu dir bringen. {jonas.bez +2, versteckt +1, november_geholfen, ruf_grund +1}
+?> Ihr geht über den Hof und durch den Kohlenkeller. Bei dir auf dem Sofa merkt er, dass er noch den Verband in der Hand hält.
 ` },
 { id: 'november_zuhause', art: 'tag', zeit: '1938-11-09', bei: 'berlin', held: 'alle', wahl: 'Zu Hause bleiben und die Vorhänge zuziehen.', t: `
 @ treppe nacht | kasulke l nachthemd | herr ml nachthemd barhaupt | du r
 > Im Treppenhaus stehen alle im Morgenrock und reden vom Wetter. Frau Kasulke sagt, das gehe zu weit, und schließt schnell die Tür.
 ?? Du bist wieder in der Wohnung. Von der Straße kommt Rauch. Was tust du?
 ? Das Fenster öffnen und hinsehen. {november_gesehen, wissen +2, nerven +1}
+?> Über den Dächern brennt die Synagoge. Die Feuerwehr steht daneben und gibt acht, dass die anderen Häuser nichts abbekommen.
 ? [held = lene ? Das Fenster schließen und alle Lampen anmachen. | Das Fenster schließen und das Radio lauter stellen.] {november_gesehen, schuld +1}
+?> [held = lene ? Es ist so hell wie am Weihnachtsabend. Am Rand des Vorhangs flackert es trotzdem. | Es kommt Tanzmusik. In den Pausen klirrt es von unten.]
 ` },
 { id: 'harlow_buergschaft', ort: 'Berlin', art: 'folge', zeit: '1938-11-15..1939-08-20', wenn: 'harlow.lebt & !bei.haft & (dora.da | jonas.lebt | ruth.kennt)', t: `
 = brief
@@ -233,6 +246,7 @@ willi: Du oben, ich unten. Wie auf dem Rummel.
 {wenn jonas.lebt & jonas.kennt & !jonas_draussen}? Jonas. {buergschaft ~harlow #brief, jonas_draussen, gerettet +1, fort jonas, jonas.exil = 1} -> weg
 {wenn ruth.kennt}? Die Kinder Baumann, beide auf einem Namen. {buergschaft ~harlow #brief, kindertransport ~abbott, gerettet +2, fort ruth, fort emil} -> weg
 ? Deinen eigenen. {buergschaft ~harlow #brief, schuld +2, eigenes_visum}
+?> Harlow schickt das Papier nach neun Tagen. Er hat nur eine Zeile dazugeschrieben: „Are you sure?“
 -> ende
 :weg
 @ bahnhof | du r hinten
@@ -257,31 +271,42 @@ willi: Du oben, ich unten. Wie auf dem Rummel.
 > Jonas will nach Amerika. Er hat einen Bürgen und die Wartenummer 41 832, das heißt zwei oder drei Jahre. [zaehlung_verweigert ? Er sagt, er denke manchmal an ein leeres Formular von 1916, das ein Freund nicht ausgefüllt hat. | [judenzaehlung ? Er sagt, die Liste von 1916 liege sicher noch irgendwo. Sie sei ja sehr sauber geschrieben gewesen. | Er sagt, die Praxis gehe noch, wenn man von hinten hereinkomme.]]
 ?? So lange kann er nicht warten. Was tust du?
 {wenn held.fliegt & geld >= 1}? Ihn als deinen Mechaniker verkleidet nach Kopenhagen fliegen. {jonas_draussen, gerettet +1, fort jonas, jonas.exil = 1, akte +1, jonas.schuld +2}
+?> In Kopenhagen zieht er den Overall aus, darunter trägt er seinen besten Anzug. Er winkt erst, als du schon rollst.
 ? Ihm Geld für ein Schiff geben, das keine Nummer verlangt. {geld -2, jonas.bez +1, jonas_karte}
+?> Er zählt es nicht. Er schreibt dir eine Quittung, weil sich das so gehört.
 ? Ihm sagen, dass es sich bis dahin wieder legt. {jonas_geblieben, schuld +1, jonas.bez -1}
+?> „Bestimmt“, sagt er. Denselben Satz hat er heute schon zu elf Patienten gesagt.
 ` },
 { id: 'prag', ort: 'Prag', zeit: '1939-03-14..1939-03-31', bei: 'lh39 retter', t: `
 @ flugplatz schnee | ju52 66 60 s120 boden steht | frau l haelt mantel kopftuch traurig | junge_ ml angst | du r schirm mantel
 > Prag im Schnee, die deutschen Truppen sind eben einmarschiert. Auf dem Flugplatz stehen Leute mit Kindern, und in deiner Maschine ist ein Platz frei. Es ist der letzte Flug, für den man nach London keinen deutschen Stempel braucht.
 ?? Um deine Maschine drängen sich die Leute. Wer bekommt den Platz?
 ? Ein Junge, den seine Mutter dir hinhält. {prag, gerettet +1, akte +1}
+?> Er hat ein Pappschild um den Hals. In London nimmt ihn eine Frau an die Hand, die kein Wort von dem versteht, was er sagt.
 ? Ein Mann, der jede Summe zahlt. {prag, geld +3}
+?> Er sitzt den ganzen Flug über gerade und hält seine Tasche fest. In London gibt er dir noch ein Trinkgeld.
 ? Niemand. Vorschrift ist Vorschrift. {schuld +1}
+?> Der Sitz bleibt leer bis London. Du schnallst den Gurt trotzdem zu, sonst klappert er.
 ` },
 { id: 'protokoll', zeit: '1938-06..1939-08', bei: 'erprobung stab', t: `
 @ flugplatz | me109 60 66 s120 boden steht | oberst l +buch | offizier ml verschraenkt | du r
 > Vorführung für die Führung. Die neue Kanone schießt, das neue Triebwerk läuft, und nichts davon läuft länger als zehn Minuten. Hitler und Göring sind schon weitergegangen und glauben, das alles gebe es bald in Serie. Ein Oberst fragt, ob du etwas anmerken möchtest.
 ?? Es kommt ins Protokoll. Was sagst du?
 ? „Es ist nicht fertig.“ {protokoll #protokoll, ruf_partei -1, ruf_truppe +1}
+?> Der Oberst schreibt: „Kleinere Nacharbeiten.“ In Berlin rechnen sie schon damit.
 ? „Beeindruckend, Herr Oberst.“ {protokoll_schoen #protokoll, ruf_partei +1, orden +1}
+?> Er strahlt. Hinter euch steht das Triebwerk und tropft.
 ` },
 { id: 'egon_krise', ort: 'Berlin', art: 'fest', zeit: '1938-08..1938-10', wenn: 'egon.da & egon.bez >= 2', t: `
 @ salon | egon l nah +glas | du r
 > Egon trinkt den Cognac im Stehen[nl_beinab ? , auf dem einen Bein, das ihm gehört | ]. Es gebe Offiziere, sagt er, die Hitler verhaften wollen, wenn er wegen der Tschechen einen Krieg anfängt. Dann lacht er und sagt, er habe einen Witz erzählt.
 ?? Es war kein Witz. Was sagst du?
 ? „Einen guten.“ {egon.bez +1, egon.weiss = 1, wissen +1}
+?> Er stellt das Glas ab und nennt dir leise zwei Namen. Sobald der Krieg beginne, sagt er, gehe es los. Der Krieg kommt in diesem Herbst nicht.
 ? „Ich habe nichts gehört.“ {}
+?> „Gut“, sagt er. „Dann habe ich auch nichts gesagt.“ Er trinkt aus, und ihr redet über Pferde.
 ? Es melden. {egon.bez -5, ruf_partei +2, schuld +2, egon_gemeldet}
+?> Der Beamte am Telefon lässt sich den Namen buchstabieren. Drei Tage später weiß Egon, dass ihn jemand gemeldet hat. Er weiß auch, wer.
 ` },
 { id: 'nina_weg', art: 'still', zeit: '1937-06..1938-12', chance: .4, held: 'alle', wenn: 'nina.lebt & nina.kennt & wahr.nina = nein', dann: 'fort nina' },
 { id: 'kalle_segler', art: 'still', zeit: '1938-01..1938-12', held: 'alle', wenn: 'kalle_gelehrt & kalle.lebt', dann: 'kalle.weg = segler, folge kalle_dach 1940-05-12..1940-06' },
@@ -290,43 +315,57 @@ willi: Du oben, ich unten. Wie auf dem Rummel.
 > $kind1 kommt in der Uniform der Hitlerjugend an den Tisch, das Halstuch richtig gebunden. [kind1.mann ? Er | Sie] will wissen, warum bei euch keine Fahne aus dem Fenster hängt. Bei allen anderen hängt eine.
 ?? Was antwortest du?
 ? „Dann kaufen wir eben eine.“ {ruf_partei +1, kind1.bez +1, kind1.weg = treu}
+?> Am Sonntag hängt sie. $kind1 grüßt sie, beim Weggehen und beim Heimkommen.
 ? „Weil wir im dritten Stock wohnen.“ {kind1.weg = zweifel}
+?> $kind1 denkt darüber nach. Krügers wohnen im vierten, und bei denen hängt eine.
 ? Du erklärst, was diese Fahne für [jonas.kennt ? Jonas | die Baumanns im Nebenhaus] bedeutet. {kind1.weg = zweifel, kind1.bez +1, kind1.weiss = 1}
+?> $kind1 löst langsam das Halstuch und fragt, ob man das in der Schule sagen darf. Nein, sagst du.
 ` },
 { id: 'kind_segelt', ort: 'Berlin', zeit: '1936-08..1939-08', wenn: 'kind1.alter >= 14 & held.fliegt & !bei.haft & !bei.ausland', t: `
 @ huegel | segler 50 36 s140 g-24 | kind1 l zeigt froh | du r
 > $kind1 will fliegen. Natürlich. Die Hitlerjugend hat dafür eigene Gruppen, umsonst, mit Uniform. Danach kommt die Luftwaffe.
 ?? Was sagst du?
 ? „Dann lernst du es bei mir.“ {kind1.fliegt = 1, kind1.bez +2}
+?> Beim ersten Versuch sind es elf Sekunden. $kind1 strahlt. Der Brief von der Hitlerjugend kommt im Herbst trotzdem.
 ? „Nein. Ich weiß, wozu sie dich brauchen.“ {kind1.bez -1}
+?> „Du durftest“, sagt $kind1. Dann geht die Tür zu.
 ` },
 { id: 'exil_pass', zeit: '1936-08..1939-08', bei: 'exil', held: 'alle', oft: 2, t: `
 @ amt +schreibtisch | beamter ml barhaupt | du r muede
 > [war.exil_pass >= 2 ? Dieselbe Bank, derselbe Beamte, dieselbe Frage. Er kennt inzwischen die Antwort und fragt trotzdem, das ist sein Beruf. | Auf der Präfektur sitzen vierzig Leute auf zwanzig Stühlen. Der Beamte fragt nach deiner Nationalität und hält den Stift schon über das Feld „keine“. Ohne Papiere darfst du nicht arbeiten und nicht bleiben.]
 ?? Was tust du?
 ? Du sagst: „Flieger.“ {ruf_truppe +1}
+?> Er schreibt in das eine Feld „keine“ und in das andere „Flieger“. Du darfst acht Tage bleiben.
 ? Den Stuhl einer Frau mit Kind geben und morgen wiederkommen. {gerettet +1}
+?> Das Kind gibt dir dafür einen Bonbon, halb gelutscht. Morgen sitzt ihr wahrscheinlich alle wieder hier.
 ? Ihm eine Schachtel Zigaretten auf die Akte legen. {geld -1, wissen +1}
+?> Er sieht sie nicht an. Nach einer Weile liegt sie nicht mehr da, und auf deinem Papier ist ein Stempel, gültig bis zum Monatsende.
 ` },
 { id: 'spanien_kasino', art: 'fest', zeit: '1937-01..1937-10', bei: 'condj', t: `
 @ messe +glaeser | kellner 30 weit angst | flieger l zeigt barhaupt | du r
 > In Vitoria serviert ein Kellner, der bei jedem deutschen Wort zusammenzuckt. Ein junger Oberleutnant zeichnet mit dem Fingernagel vier Flugzeuge auf das Tischtuch, wie die Fingerspitzen einer Hand. So müsse man fliegen, sagt er, nicht zu dritt wie bei Paraden.
 ?? Es klingt vernünftig, und der Kellner lässt ein Glas fallen. Wen fragst du?
 ? Den Oberleutnant, ob du morgen in seinem Schwarm mitfliegen kannst. {kunst +1, ruf_truppe +1}
+?> „Um sechs“, sagt er. Nach dem Flug weißt du, dass bei allem, was du über Formationen gelernt hast, immer einer zu viel war.
 ? Den Kellner, warum er bei jedem deutschen Wort zuckt. {wissen +2}
+?> Er sagt, er habe eine Schwester in Durango gehabt. Dann hebt er die Scherben auf, eine nach der anderen.
 ` },
 { id: 'madrid_kinder', art: 'fest', zeit: '1936-11..1937-06', bei: 'rep', t: `
 @ ruinen | junge_ l zeigt | kind ml | du r leder
 > Kinder sammeln Bombensplitter und tauschen sie wie Glanzbilder. Ein Junge hat einen mit deutscher Schrift und will wissen, was darauf steht. „Rheinmetall“, liest du vor. Das ist die Fabrik, die sie gebaut hat. Er fragt, ob das ein Name ist.
 ?? Was sagst du dem Jungen?
 ? „Ja. Ein Familienname.“ {wissen +1}
+?> Er sagt ihn zweimal vor sich hin. Dann tauscht er den Splitter gegen zwei andere, ohne Namen.
 ? Nichts. Du gibst ihm für den Splitter eine Orange. {ruf_truppe +1}
+?> Er schält sie sofort, mit den Zähnen. Den Splitter steckst du ein, und er schneidet dir ein Loch in die Tasche.
 ` },
 { id: 'erbe_38', zeit: '1936-08..1939-08', bei: 'berlin', held: 'erben', t: `
 @ amt fahne +schreibtisch | beamter l | du r
 > Im Amt fragt man nach der Urkunde des gefallenen Fliegers Wieland. Man wolle eine Straße benennen. Dafür brauche man nur noch den Nachweis, dass alle seine Großeltern „arisch“ waren. Du weißt, dass in seinen Papieren an einer Stelle ein Strich steht.
 ?? Der Beamte wartet mit dem Stift. Was tust du?
 ? Danken und sagen, der Name reiche schon für die Familie. {akte +1}
+?> Der Beamte legt den Stift hin. Die Straße bekommt den Namen eines anderen Fliegers, mit vollständigen Großeltern.
 ? Versprechen, dass du den Nachweis bringst, und hoffen, dass der Strich niemandem auffällt. {ruf_partei +1}
+?> Zweimal mahnen sie. Dann kommt der nächste Krieg, und niemand benennt mehr Straßen nach den Toten des letzten.
 ` },
 ] });

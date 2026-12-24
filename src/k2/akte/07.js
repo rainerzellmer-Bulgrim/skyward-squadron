@@ -67,7 +67,7 @@ wid: { n: 'Untergrund', zeit: '1933-01-29..1934-12', ort: 'Berlin-Wedding', bei:
 arbeiter: So geht es nicht weiter. Flugblätter retten keinen. Es gibt Leute, die beschaffen Pässe und bringen Menschen über die Grenze. Eine Engländerin ist dabei. Das ist still, aber es hilft.
 {wenn frei.exil}arbeiter: Oder du gehst selbst. Dein Name steht auf einer Liste, seit Montag. Der Zug nach Prag fährt abends.
 ?? Bleibst du in Berlin?` },
-haft: { n: 'Columbia-Haus', zeit: '1933-07..1934-12', ort: 'Berlin-Tempelhof', bei: 'berlin haft', fall: 'akte >= 1 | ruf_grund >= 2', chance: .4, dann: 'akte +2, nerven +3, columbia_gesehen', weiter: 'lager exil lh35', erbe: 'lager exil', t: `
+haft: { n: 'Columbia-Haus', zeit: '1933-07..1934-12', ort: 'Berlin-Tempelhof', bei: 'haft', fall: 'akte >= 1 | ruf_grund >= 2', chance: .4, dann: 'akte +2, nerven +3, columbia_gesehen', weiter: 'lager exil lh35', erbe: 'lager exil', t: `
 @ treppe nacht | kriminaler l | kriminaler ml | du r
 > Sie kommen um fünf Uhr früh, zu zweit, und klingeln wie der Milchmann. [ruf_grund >= 2 ? Jemand hat eine Adresse verraten, unter der man dich gesehen hat. | Jemand hat gemeldet, was du gesagt hast.] Du darfst dir die Schuhe binden. Sie sagen nicht, wohin es geht, aber die Fahrt ist kurz.
 @ zelle | du m sitzt
@@ -157,13 +157,16 @@ abbott: Wir müssen eine Weile still sein. Niemand trifft niemanden. Sie sollten
 szenen: [
 { id: 'fackeln', art: 'fest', zeit: '1933-01-30..1933-01-30', bei: 'berlin', t: `
 @ strasse nacht | menge 40 88 s90 vorn | menge 66 92 s110 vorn | rauch 60 70 s60 | sa 86 weit
-> Landeanflug auf Tempelhof, oder nur der Blick aus dem Fenster: Unten zieht ein Lichtband durch das Brandenburger Tor. Es sind Fackeln, Hitler ist Kanzler. Von weitem sieht es schön aus. Man hört nichts.
+> [bei.flug ? Beim Landeanflug auf Tempelhof siehst du es zuerst | Aus dem Dachfenster siehst du es zuerst]: Ein Lichtband zieht durch das Brandenburger Tor. Es sind Fackeln, Hitler ist Kanzler. Von weitem sieht es schön aus. Man hört nichts.
 ?? Morgen steht es in allen Zeitungen. Was tust du heute Abend?
-? Hinuntergehen und am Straßenrand zusehen. {wissen +1}
-? Mit dem Vater vor dem Radio sitzen. {august.bez +1}
-? Schlafen, der Flug geht früh. {nerven -1}
+? Hingehen und am Straßenrand zusehen. {wissen +1}
+?> Aus der Nähe riecht es nach Pech. Neben dir hebt ein Vater seinen Jungen auf die Schultern, damit er sich später daran erinnert.
+{wenn august.lebt}? Mit dem Vater vor dem Radio sitzen. {august.bez +1}
+?> Er sagt den ganzen Abend nichts. Als sie zu singen anfangen, dreht er am Knopf, bis es knackt.
+? [bei.flug ? Schlafen, der Flug geht früh. | Das Fenster schließen und schlafen gehen.] {nerven -1}
+?> Am Morgen klebt schwarzes Pech auf der Straße. Es geht schwer ab.
 ` },
-{ id: 'parteibuch', art: 'fest', zeit: '1933-04..1933-04-30', wenn: '!bei.haft & !bei.links', t: `
+{ id: 'parteibuch', art: 'fest', zeit: '1933-04..1933-04-30', wenn: '!bei.fern & !bei.links', t: `
 = formular
 @ buero +schreibtisch | herr l froh reicht barhaupt | du r
 > Ab dem ersten Mai nimmt die NSDAP niemanden mehr auf. Der Kollege hat das Formular schon ausgefüllt, mit deinem Namen, in schöner Schrift. Unten ist eine Linie.
@@ -205,14 +208,18 @@ herr: Dann morgen.
 > Beim Anflug liegt das Gefängnis der Gestapo unter der linken Fläche, das Columbia-Haus. Wer sich vorbeugt, sieht in den Hof. Dein Kopilot stellt die Trimmung ein, sehr lange.
 ?? In zwanzig Sekunden seid ihr vorbei. Wohin siehst du?
 ? Hinunter in den Hof. {columbia_gesehen, wissen +2, nerven +1}
+?> Zwölf Männer gehen im Kreis. Einer fällt hin, und der Kreis geht weiter. Beim nächsten Anflug siehst du wieder hin.
 ? Auf die Instrumente. {}
+?> Höhe, Fahrt, Kurs, alles stimmt. Der Kopilot ist mit der Trimmung fertig und bedankt sich bei dir. Er sagt nicht, wofür.
 ` },
 { id: 'koffer', zeit: '1933-04..1935-12', bei: 'lh33 lh35', gew: 1, t: `
 @ kabine | koffer 54 88 s150 | beamter l zeigt schirm | du r schirm anzug
 > Ein Zahnarzt mit Frau und zwei Söhnen fliegt nach Zürich, nur Handgepäck. Sie kommen nicht wieder, das sieht jeder. Unter Sitz 4 steht danach ein Koffer, der auf keiner Liste ist.
 beamter: Wem gehört der?
 ? „Der gehört mir.“ {koffer, ruf_grund +2, akte +1, gerettet +1}
+?> Er passt nicht zu deiner Uniform, und der Beamte sieht das auch. Zwei Wochen später fragt in Zürich jemand am Schalter nach einem Herrn Wieland.
 ? „Den muss jemand vergessen haben.“ {schuld +1}
+?> Der Beamte öffnet ihn auf dem Tisch. Obenauf liegen die Löffel, einzeln in Seidenpapier.
 ` },
 { id: 'dorf_erpressung', ort: 'Berlin', art: 'folge', zeit: '1934', rolle: { mann: 'dietz' }, t: `
 @ buero +schreibtisch | mann l nah froh | du r
@@ -220,8 +227,11 @@ beamter: Wem gehört der?
 mann (froh): Schöner Himmel, damals. Das gehört doch in ein Album. Oder in eine Akte.
 ?? Er will Geld dafür, dass das Bild in seiner Tasche bleibt. Was tust du?
 ? Zahlen. {dorf_bezahlt ~dietz, geld -2, schulden +1}
+?> Er zählt nicht nach. Beim nächsten Mal, sagt er, bringe er den Rahmen mit.
 ? „Dann häng es auf. Du stehst auch darauf.“ {dorf_akte ~dietz #foto, dietz.bez +1}
+?> Er lacht, steckt das Bild ein und sagt, du hättest dich nicht verändert. Zwei Monate später liegt es in deiner Akte.
 ? Ihm einen Posten im Werk versprechen. {dorf_bezahlt ~dietz, dietz.schuld +1, ruf_partei +1, schuld +1}
+?> Am Ersten sitzt er in der Personalabteilung und liest Akten. Er fängt bei W an.
 ` },
 { id: 'lene_formular', ort: 'Berlin', art: 'fest', zeit: '1934-02..1934-10', held: 'alle', wenn: 'held != lene & lene.lebt', t: `
 = formular
@@ -250,16 +260,21 @@ richter: Nach Krankheit. Vorher gesund.
 > Vorladung für Lene Wieland vor das Erbgesundheitsgericht. Grund: Taubheit. Wer erblich taub ist, wird unfruchtbar gemacht, so will es das neue Gesetz. Du bist es durch eine Krankheit geworden. Sie schreiben es dir auf, in großen Buchstaben, als wärst du ein Kind.
 ?? Verhandelt wird in drei Wochen. Was tust du?
 {wenn arztbrief}? Den alten Arztbrief aus der Blechdose holen. Darin steht: vorher gesund. {lene_gerettet #arztbrief}
+?> Der Richter liest die Zeile zweimal: vorher gesund. Was nicht erblich ist, geht ihn nichts an. Er klappt die Akte zu, und du darfst gehen.
 ? In derselben Nacht aufs Land fahren. {lene_versteckt ~willi, akte +1, ruf_grund +1}
+?> Über einem Stall in der Mark ist eine Kammer frei, und niemand stellt Fragen. Drei Wochen später rufen sie in Berlin deinen Namen auf, und keiner steht auf.
 ? Hingehen und es ihnen selbst erklären. {lene_operiert, nerven +3}
+?> Du sprichst langsam und deutlich. Sie sehen dir zu wie einem Kunststück. Das Urteil ist da schon getippt. Zehn Tage später liegst du im Krankenhaus.
 ` },
 { id: 'arm', ort: 'Berlin', art: 'fest', zeit: '1934-05..1934-09', wenn: '!bei.haft', t: `
 @ menge | fahne 20 74 s110 | fahne 88 74 s110 | herr 7 > gruss | dame 27 > gruss | herr 90 < gruss | du 57 verschraenkt nah
 > Eine Halle, viertausend Leute, das Horst-Wessel-Lied. Alle Arme gehen hoch, wie Halme bei Wind. Deine Nachbarn sehen nach vorn und aus den Augenwinkeln zu dir.
 ?? Es sind nur noch wenige Arme unten. Was tust du?
 ? Den Arm heben. {arm_oben, ruf_partei +1}
+?> Nach der ersten Strophe wird er schwer. Es sind zwei Lieder, und keiner will der Erste sein, der ihn sinken lässt.
 ? Den Arm unten lassen. {arm_unten ~otto #vermerk, akte +1, ruf_partei -2, ruf_grund +1} -> unten
 ? Husten, dich bücken, die Schuhe binden. {}
+?> Als du wieder hochkommst, ist das Lied vorbei. So fest haben die Schuhe noch nie gesessen.
 -> ende
 :unten
 @ strasse | alte ml | du mr | herr l weit +buch
@@ -267,25 +282,32 @@ richter: Nach Krankheit. Vorher gesund.
 ` },
 { id: 'juni30', art: 'tag', zeit: '1934-06-30', bei: 'berlin', wenn: 'willi.lebt & willi.weg = braun', wahl: 'Willi warnen. Er ist bei der SA, und sie räumen auf.', t: `
 @ treppe | willi l sa barhaupt angst | du r
-> Seit Mittag weißt du es aus dem Funkraum: Hitler lässt die Führung der SA erschießen. Willi trägt ihre Uniform und wohnt in Treptow, vierte Etage. Vor dem Haus steht noch kein Wagen.
+> [bei.flug ? Seit Mittag weißt du es aus dem Funkraum | Seit Mittag sagt es einer dem anderen, sehr leise]: Hitler lässt die Führung der SA erschießen. Willi trägt ihre Uniform und wohnt in Treptow, vierte Etage. Vor dem Haus steht noch kein Wagen.
 ?? Wie warnst du ihn?
 ? Hinaufgehen und ihn mitnehmen. {gewarnt34 ~willi, willi.schuld +2, willi.bez +3, akte +1}
+?> Ihr hört unten den Wagen vorfahren und geht über den Dachboden ins Nebenhaus. Willi trägt deinen Mantel über der Uniform.
 ? Unten zweimal hupen, wie früher, und weiterfahren. {gewarnt34, willi.bez +1}
+?> Oben geht das Licht aus. Zehn Minuten später hält dort ein Wagen. Die Männer kommen ohne Willi wieder herunter.
 ` },
 { id: 'juni30b', art: 'tag', zeit: '1934-06-30', bei: 'berlin', wahl: 'An den See fahren. Es ist der heißeste Tag des Jahres.', t: `
 @ meer | boot 28 74 s90 | herr ml froh +glas barhaupt hemd | du r
 > Am Abend heißt es im Radio, der Führer habe in der SA durchgegriffen. Von Toten sagen sie nichts. Am Nebentisch atmet jemand auf: Endlich räumt einer mit den Schlägern auf. Er bestellt eine Runde für alle.
 ?? Vor dir steht ein volles Glas. Was tust du?
 ? Mittrinken. {}
+?> Es ist gutes Bier. Drei Tage später steht im Gesetzblatt, dass alles rechtens war. Das Gesetz hat einen einzigen Satz.
 ? Dein Bier zahlen und gehen. {wissen +1}
+?> Der Wirt zählt dir langsam heraus. „Schon müde?“, sagt der Mann mit der Runde, und alle drehen sich nach dir um.
 ` },
 { id: 'goering_augen', zeit: '1933-06..1935', bei: 'rlm tarn stab', wenn: 'morphium_sucht | morphium_erst', gew: 1, t: `
 @ salon | goering l nah lacht | dame 60 weit | du r
 > Empfang im Ministerium. Göring lacht sehr laut, schwitzt und hat Pupillen wie Stecknadeln. Das ist Morphium, du kennst das. Er sieht, dass du es kennst.
 ?? Wer es weiß, hat etwas in der Hand oder etwas zu fürchten. Was machst du damit?
 ? Ihm einen Arzt nennen, der schweigt. {goering_tuer, goering.merkt = 2, ruf_partei +1}
+?> Er lacht noch lauter und schlägt dir auf die Schulter. Am nächsten Tag hält ein großer Wagen vor dem Haus des Arztes.
 ? Nichts. Du siehst weg. {}
+?> Er sieht dir nach, bis du aus dem Saal bist. Er weiß nicht, was du gesehen hast, und das mag er nicht.
 ? Es Egon erzählen. {goering_tuer, egon.bez +1, akte +1}
+?> Egon pfeift durch die Zähne und sagt, so etwas schreibe man nicht auf. Irgendjemand hat es trotzdem aufgeschrieben.
 ` },
 { id: 'ariernachweis', ort: 'Berlin', art: 'folge', zeit: '1935..1936-07', t: `
 = formular
@@ -310,7 +332,9 @@ beamter: Das andere müssen wir klären.
 > Ein Herr vom Museum hat gehört, es gebe noch eine echte Fokker. Er will sie in einer Halle aufhängen, mit Beleuchtung. Er hat eine Urkunde und einen Fotografen dabei.
 ?? Es ist die Fokker, die du 1918 mit Willi versteckt hast. Was sagst du ihm?
 ? Du zeigst sie ihm und gibst sie her. {scheune_abgegeben #urkunde, ruf_partei +2, ruf_presse +2}
+?> Sie hängt jetzt an Stahlseilen, frisch gestrichen, in den falschen Farben. Auf dem Schild steht dein Name.
 ? „Die Scheune ist leer. Bis auf die Ratten.“ {scheune_leer ~willi, akte +1}
+?> Er sieht auf das Stroh an deinem Ärmel und schreibt etwas in sein Buch. Der Fotograf macht ein Bild von der Scheune, von außen.
 ` },
 { id: 'viktor_p175', ort: 'Berlin', art: 'fest', zeit: '1935-09..1936-05', wenn: 'viktor.da & viktor.bez >= 1', t: `
 @ messe | viktor l nah angst | du r | kellner 56 weit
@@ -337,22 +361,29 @@ beamter: Das andere müssen wir klären.
 dora: Du musst mir nichts versprechen. Du musst es nur wissen, bevor du heimkommst.
 ?? Solange ihr verheiratet seid, ist sie ein wenig geschützt. Was tust du?
 ? Verheiratet bleiben, auch wenn es dich die Stelle kostet. {nuernberg #familienbuch, dora.bez +2, akte +1, ruf_partei -2}
+?> Die Stelle behältst du, vorerst. Die Beförderung nicht. „Dann müssen wir wohl zusammen alt werden“, sagt Dora.
 ? Dich scheiden lassen, „nur auf dem Papier“. {scheidung_dora #urteil, ehe = keine, dora.bez -3, schuld +2, ruf_partei +1}
+?> Das Gericht braucht neun Minuten. Dora packt zwei Koffer. „Nur auf dem Papier“, sagst du an der Tür noch einmal, und sie nickt höflich.
 ` },
 { id: 'dora_beruf', ort: 'Berlin', zeit: '1933-04..1934', wenn: 'dora.da', t: `
 @ stube +schreibtisch | dora ml seite muede
 > Dora darf nicht mehr schreiben. Das neue Schriftleitergesetz verbietet es Juden. Sie sitzt an der Schreibmaschine und tippt den Wetterbericht ab, jeden Tag, damit die Finger es nicht verlernen.
 ?? Du siehst ihr eine Weile zu. Was schlägst du ihr vor?
 ? „Schreib weiter. Wir geben es unter meinem Namen ab.“ {dora.bez +2, ruf_presse +1, wissen +1}
+?> Du lieferst zwei Spalten im Monat ab. Der Redakteur lobt deinen neuen Stil.
 ? „Geh ins Ausland, solange sie dich lassen.“ {dora.bez +1}
+?> „Und wer schreibt dann den Wetterbericht?“, sagt sie. Am Abend liegt der Atlas aufgeschlagen auf dem Tisch.
 ` },
 { id: 'jonas_schild', art: 'fest', zeit: '1933-04-01..1933-04-10', bei: 'berlin', wenn: 'jonas.lebt & jonas.kennt', t: `
 @ strasse | sa l verschraenkt | jonas ml arzt | sa mr verschraenkt | du r mantel
 > Vor Jonas' Praxis stehen zwei SA-Männer mit einem Schild: „Meidet jüdische Ärzte!“ Er hat sich das Eiserne Kreuz angesteckt und steht im weißen Kittel daneben.
 ?? Er hat dich gesehen. Die beiden mit dem Schild auch. Was tust du?
 ? Hineingehen und dir den Rachen ansehen lassen. {jonas.bez +2, akte +1}
+?> Einer der beiden schreibt deinen Namen auf. Jonas sieht dir lange in den Hals und sagt sehr ernst: „Kerngesund.“
 ? Von der anderen Straßenseite grüßen. {jonas.bez -1}
+?> Er hebt die Hand ein wenig, nur bis zum Gürtel, damit es keiner sieht.
 ? Weitergehen und ihn am Abend anrufen. {}
+?> Am Abend ist die Leitung besetzt. Viele haben ihn heute gesehen und rufen lieber an.
 ` },
 { id: 'startverbot', zeit: '1933-06..1936-07', bei: 'dfs still gesch', wenn: 'segel >= 1', t: `
 @ huegel | segler 62 74 s120 boden steht | schueler l angst haube | sa ml zeigt | du r
@@ -362,6 +393,7 @@ sa: Seine Großmutter ist Jüdin.
 ?? Du bist der Lehrer. Was tust du?
 ? Ihn starten lassen. {schueler_verteidigt, akte +1, ruf_grund +1} -> flug
 ? Ihm die Haube abnehmen. {schuld +1}
+?> Er faltet sie zusammen und bedankt sich. Du hast nichts getan, wofür man sich bedanken könnte.
 -> ende
 :flug
 > Er bleibt fünf Stunden oben. Alle stehen unten und sehen hinauf, auch der Neue.
@@ -371,6 +403,7 @@ sa: Seine Großmutter ist Jüdin.
 > Die alte Siegesliste hängt jetzt in den Schulen, frisch gedruckt. Dein Name steht darauf, daneben ein Gesicht, das dir ähnlich sieht, nur ohne die Müdigkeit.
 ?? Eine Schule hat dich eingeladen, zweihundert Jungen warten in der Aula. Was erzählst du ihnen?
 ? Was sie hören wollen. {stauffel_plakat, ruf_presse +2, ruf_partei +2}
+?> Sie klatschen, dass die Fenster zittern. Nach der Stunde melden sich elf Jungen zum Segelfliegen. Danach kommt die Luftwaffe, das wissen alle.
 ? Wie es war. {stauffel_plakat, akte +1, ruf_truppe +1} -> wahr
 -> ende
 :wahr
@@ -384,22 +417,38 @@ sa: Seine Großmutter ist Jüdin.
 > Im Reichsanzeiger steht eine Liste, alphabetisch, mit Geburtsort. Dreizehn Zeilen vor dem Ende: Wieland. Sie haben dir die Staatsbürgerschaft genommen. Von heute an bist du von nirgendwo.
 ?? Was machst du mit der Zeitung?
 ? Die Seite ausschneiden und einrahmen. Du bist in guter Gesellschaft. {ausgebuergert #zeitung, ruf_grund +1}
+?> Ein paar Zeilen über dir steht ein Dichter, den du nie zu Ende gelesen hast. Jetzt kaufst du dir ein Buch von ihm.
 ? Alle Namen lesen und nachsehen, wen du kennst. {ausgebuergert #zeitung, wissen +1}
+?> Du kennst fünf davon. Einem schreibst du eine Karte: „Guten Tag, Landsmann.“
+` },
+{ id: 'juni30_zelle', art: 'fest', zeit: '1934-07-01', bei: 'haft', held: 'alle', wenn: 'stn = haft & held != lene', t: `
+@ zelle nacht | sa l angst | du r
+> In der Nacht bringen sie neue Häftlinge, und sie tragen braune Hemden. Hitler lässt die Führer seiner eigenen Schlägertruppe erschießen. Einer von ihnen kommt in deine Zelle. Er war dabei, als sie im letzten Sommer Leute von der Straße geholt haben. Jetzt fragt er dich, was hier mit einem gemacht wird.
+?? Unten im Hof läuft schon ein Motor. Was antwortest du?
+? Die Wahrheit. Er soll nicht unvorbereitet sein. {wissen +1, nerven +1}
+? „Das weißt du doch.“ {ruf_grund +1}
+? Nichts. Du rückst auf der Pritsche ein Stück zur Seite. {nerven +1}
+> Um vier holen sie ihn. Seine Mütze bleibt liegen, und am Morgen nimmt sie jemand mit, ohne dich anzusehen.
 ` },
 { id: 'appell', zeit: '1934-06..1943-06', bei: 'haft', wenn: '!bei.england & !bei.osten & !bei.frankreich', held: 'alle', oft: 2, t: `
 @ lager schnee | haeftling 16 weit | haeftling 28 weit muede | haeftling 40 weit | haeftling 52 weit zu | ss r nah
 > [war.appell >= 2 ? Heute zählen sie viermal, weil einer fehlt. Er fehlt nicht. Er liegt in der dritten Reihe [monat <= 3 | monat >= 11 ? im Schnee | auf der Erde]. | Sie zählen euch zweimal am Tag, als könntet ihr mehr werden.]
 ?? Es dauert schon drei Stunden, und neben dir schwankt einer. Was tust du?
 ? Den Nebenmann stützen, damit er steht, solange gezählt wird. {ruf_truppe +1, nerven +1}
+?> Er wiegt kaum etwas. Als die Zahl stimmt, lässt du los, und er steht von allein.
 ? Geradeaus sehen. {nerven +1}
+?> Nach vier Stunden stimmt die Zahl. Neben dir ist eine Lücke, und du hast nicht gesehen, seit wann.
 ? Leise mit den Lippen einen Motor nachmachen, bis jemand lächelt. {nerven -1, ruf_grund +1}
+?> Zwei neben dir pressen die Lippen zusammen. Eine Minute lang sind sie woanders.
 ` },
-{ id: 'erbe_33', zeit: '1933-03..1936-07', held: 'erben', t: `
+{ id: 'erbe_33', zeit: '1933-03..1936-07', held: 'erben', wenn: '!bei.fern', t: `
 @ treppe | sa l froh | du r
 > Im Treppenhaus wird gesammelt, für den Winter, für das Volk, für irgendetwas. Ein Mann in SA-Uniform hält dir die Büchse hin und schreibt auf, wer nichts gibt.
 sa (froh): Der Hannes Wieland, der hätte das verstanden.
 ?? Er klappert mit der Büchse. Was tust du?
 ? Einen Groschen geben. {ruf_partei +1}
+?> Er macht einen Haken hinter euren Namen und steckt dir ein Abzeichen an. Es ist aus Blech und wiegt fast nichts.
 ? „Der Hannes Wieland hat Ihnen einmal Geld geliehen.“ {ruf_grund +1, akte +1}
+?> Er blättert in seiner Liste, wird rot und findet nichts. Dann schreibt er etwas auf, und es ist länger als euer Name.
 ` },
 ] });

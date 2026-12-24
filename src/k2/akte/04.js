@@ -9,8 +9,7 @@ fakten: {
 stationen: {
 jg1: { n: 'Jagdgeschwader I', zeit: '1918-01..1918-11-08', ort: 'Cappy', bei: 'front1 jagd1 flug soldat', tuer: 'Zu Richthofens Geschwader.', ruf: 'Fünfzig bunte Maschinen, die Zeitungen nennen es den Fliegenden Zirkus. Ihr seid immer dort, wo es am schlimmsten ist.', wenn: 'siege >= 3 | stn = richt | stn = boel', dann: 'ruf_presse +1', weiter: 'abst zerst verw', zuege: 3, t: `
 @ flugplatz | dreidecker 66 66 s120 boden steht | richthofen l nah schirm | du ml
-> Zelte, bunte Maschinen, Pressefotos. Am 21. April fliegt Richthofen einem Engländer nach, tief über die Somme, und kommt nicht zurück. Danach reden alle leiser, und die Fotografen bleiben weg.
-{wenn andenken_verhindert}> Ein Gefangener erzählt, von der roten Maschine sei nach einer Stunde kaum noch Stoff übrig gewesen. Jeder habe ein Stück gewollt. Du kennst das. Diesmal stand kein Junge im Weg.`, weg: `
+> Zelte, bunte Maschinen, Pressefotos. Richthofen fliegt vorn, und wer dicht hinter ihm bleibt, kommt öfter zurück als andere. Abends redet er über Pferde. Über Siege reden die Fotografen.`, weg: `
 @ flugplatz regen | offizier l +brief | du mr leder barhaupt | doppel 72 64 s100 boden steht
 > Am 9. November dankt der Kaiser ab, am 11. schweigen die Kanonen. Ihr sitzt bei Darmstadt auf einem nassen Platz, und zwischen den Zelten wird es zum ersten Mal still. Dann kommt der Befehl: Alle Fokker D.VII sind dem Feind heil zu übergeben. Kein anderes Flugzeug steht namentlich im Waffenstillstand.
 offizier: Heil, steht hier. Von einer harten Landung steht nichts da.
@@ -25,7 +24,7 @@ jas18: { n: 'Staffelführer', zeit: '1918-01..1918-11-08', ort: 'Laon', bei: 'fr
 offizier: Die Maschinen sollen heil an die Amerikaner gehen. Mit Quittung. Bei der Nachbarstaffel machen sie lieber Kleinholz daraus.
 {wenn frei.rat}flieger: Und in Kiel wählen sie Soldatenräte. Die Leute würden Sie wählen, Herr Leutnant.
 {wenn frei.verw}> Und da ist noch der Lazarettzug. Seit Tagen zittert dir die Hand, wenn niemand hinsieht.
-?? Was sagst du ihnen?` },
+?? Wie geht es für dich weiter?` },
 nacht18: { n: 'Nachtbomber', zeit: '1918-01..1918-11-08', ort: 'Gent', bei: 'front1 bomben1 flug soldat', tuer: 'Bei den Nachtbombern bleiben.', ruf: 'London und Paris im Dunkeln. Gefährlicher als die Flak ist der Weg nach Hause.', dann: 'blind +1', weiter: 'abst rat verw', t: `
 @ luft nacht | gotha 54 54 s210 g-22 | scheinwerfer 78 104
 > Am Tag wäre es Selbstmord. Bei Nacht ist es ein Rechenfehler, der jeden zehnten trifft.`, weg: `
@@ -37,16 +36,16 @@ offizier: Die Bomber gehen an die Belgier. Heil, vollgetankt und mit Unterschrif
 ?? Wie hört der Krieg für dich auf?` },
 sch18: { n: 'Schlachtstaffel', zeit: '1918-01..1918-11-08', ort: 'Saint-Quentin', bei: 'front1 aufkl1 flug soldat', tuer: 'Vor der eigenen Infanterie herfliegen.', ruf: 'Tiefflug in der großen Frühjahrsoffensive. Unten laufen die eigenen Leute, und sie kommen weiter als je zuvor.', dann: 'nerven +1', weiter: 'abst zerst rat verw', zuege: 3, t: `
 @ front | doppel 40 26 s130 g-20 | doppel 74 36 s110 g-20 | soldat 30 weit helm geht | soldat 40 weit helm geht
-> 21. März, Nebel, die große Offensive. Ihr fliegt so tief, dass die eigenen Leute die Köpfe einziehen. Im Sommer fliegt ihr dieselben Straßen in die andere Richtung.`, weg: `
+> Den Winter über übt ihr an alten Gräben. Im März soll sie kommen, die große Offensive, und ihr sollt so tief fliegen, dass die eigenen Leute die Köpfe einziehen.`, weg: `
 @ zelt regen | offizier l | du mr leder barhaupt | landser r weit
-> Im November fliegt ihr nur noch rückwärts. Am 11. um elf Uhr steigt unten jemand aus dem Graben, bleibt aufrecht stehen und wird nicht erschossen. So erfährst du es, aus zehn Metern Höhe.
+> Im März seid ihr den eigenen Leuten vorausgeflogen, im Nebel. Im Sommer habt ihr dieselben Straßen in der anderen Richtung gesehen, und im November fliegt ihr nur noch rückwärts. Am 11. um elf Uhr steigt unten jemand aus dem Graben, bleibt aufrecht stehen und wird nicht erschossen. So erfährst du es, aus zehn Metern Höhe.
 offizier: Maschinen heil abliefern. Befehl. Die Hälfte der Staffel will sie lieber kaputtlanden.
 {wenn frei.rat}> Beim Tross haben sie einen Soldatenrat gewählt. Der ist jetzt zuständig für Brot, Züge und die Frage, wer noch Befehle gibt. Dein Name steht auf dem Zettel.
 {wenn frei.verw}> Und am Bahnhof steht ein Lazarettzug, in dem es warm ist.
 ?? Wie hört der Krieg für dich auf?` },
 mar18: { n: 'Seeflieger 1918', zeit: '1918-01..1918-11-08', ort: 'Borkum', bei: 'front1 aufkl1 flug soldat', tuer: 'Zurück zu den Seefliegern.', ruf: 'Patrouille über der Nordsee, von der Insel Borkum aus. Der Krieg ist hier vor allem Warten.', weiter: 'abst rat verw', t: `
 @ hafen abend | matrose l spricht | matrose ml ernst | du r nah seite
-> Die großen Schiffe liegen im Hafen und rosten. In den Mannschaftskojen wird seit dem Sommer geflüstert. Du hörst es, weil du nicht so tust, als hörtest du nichts. Es geht um Meuterei.`, weg: `
+> Die großen Schiffe liegen im Hafen und rosten. In den Mannschaftskojen wird seit dem letzten Sommer geflüstert. Du hörst es, weil du nicht so tust, als hörtest du nichts. Es geht um Meuterei.`, weg: `
 @ hafen regen fahne | matrose l ruft | du mr leder barhaupt | matrose r
 > Ende Oktober soll die Flotte noch einmal hinaus, zur letzten großen Schlacht. Die Heizer löschen die Feuer unter den Kesseln. Eine Woche später gehört Kiel den Matrosen, und am 11. November ist Waffenstillstand.
 matrose: Die Offiziere haben sich eingeschlossen. Einer muss sagen, was mit den Fliegern wird. Du redest wenigstens mit uns!
@@ -61,17 +60,17 @@ adl: { n: 'Erprobung Adlershof', zeit: '1918-01..1918-11-08', ort: 'Adlershof', 
 august: In Kiel und hier in den Kasernen wählen sie Räte. Ihr habt Schreibmaschinen, Lastwagen und Leute, die rechnen können. Komm mit.
 offizier: Der Leutnant hat hier noch zu tun. Die Kommission will jede Maschine sehen, mit Motor und Papieren.
 > Beide halten es für selbstverständlich, dass du Ja sagst.
-?? Mit wem gehst du?` },
+?? Wem von beiden sagst du Ja?` },
 lag18: { n: 'Gefangen bis 1919', zeit: '1918-01..1918-11-08', ort: 'Lager in Yorkshire', bei: 'haft england', fall: 'gefangen >= 1 | (stn = lager17 & !flucht17_heim)', dann: 'englisch', weiter: 'spaet', t: `
 @ lager | tommy 72 weit helm | du l nah
 {wenn kam.lager17}> Von eurem Tunnel ist eine Delle im Gras geblieben. Man hat euch nach Yorkshire verlegt, dreihundert Offiziere in Baracken, und die Dielen sind jetzt angenagelt.
-{wenn !kam.lager17}> Der Motor war getroffen, und der Wind kam von der falschen Seite. Du bist hinter den englischen Linien gelandet und hast die Hände gehoben. Seitdem sitzt du in einem Lager in Yorkshire, mit dreihundert anderen Offizieren.
+{wenn !kam.lager17}> Ein Schiff, ein Zug mit verhängten Fenstern, dann ein Tor. Seitdem sitzt du in einem Lager in Yorkshire, mit dreihundert anderen Offizieren.
 > Du zeichnest Flugzeuge mit Kohle auf Packpapier. Die Zeitung bringt das Ende des Krieges in einer Schlagzeile, die größer ist als der ganze Rest.`, weg: `
 @ lager regen +zaun | englaender l +zeitung | du mr feldgrau barhaupt
 > Der Krieg ist aus. Ihr habt die Koffer gepackt und auf die Betten gestellt. Da stehen sie nach zwei Wochen immer noch.
 englaender: Tut mir leid. Erst wenn der Friede unterschrieben ist. Bis dahin sind Sie Gefangene.
 > Niemand sagt, wann das sein wird. Du packst den Koffer wieder aus.` },
-abst: { n: 'Maschine abgeliefert', zeit: '1918-11-10..1919-01', ort: 'Darmstadt', bei: 'heimkehr', tuer: 'Sie heil abliefern, wie es im Waffenstillstand steht.', ruf: 'Du übergibst dein Flugzeug den Siegern und bekommst eine Quittung.', dann: 'maschine_abgeliefert #quittung', weiter: 'post balt poli schm arb', t: `
+abst: { n: 'Maschine abgeliefert', zeit: '1918-11-10..1919-01', ort: 'Darmstadt', bei: 'heimkehr', tuer: 'Die Maschine heil abliefern, wie es im Waffenstillstand steht.', ruf: 'Du übergibst dein Flugzeug den Siegern und bekommst eine Quittung.', dann: 'maschine_abgeliefert #quittung', weiter: 'post balt poli schm arb', t: `
 @ flugplatz | doppel 60 66 s120 boden steht | ami l +buch | du r leder barhaupt
 > Ein amerikanischer Leutnant unterschreibt dir den Empfang eines Flugzeugs in gutem Zustand. Er lässt den Motor laufen und nickt.
 ami (froh): Nice engine.`, weg: `
@@ -80,7 +79,7 @@ ami (froh): Nice engine.`, weg: `
 > Auf dem Bahnhof hängen Zettel, einer über dem anderen. Eine neue Firma will Post fliegen und sucht Piloten. Die Polizei stellt eine Fliegerstaffel auf. Ein Freikorps wirbt für das Baltikum und verspricht Land. Und ein Mann ohne Namen fragt leise, ob du auch nachts landen kannst.
 feldwebel: Beruf? Ich muss hier etwas hineinschreiben.
 ?? Was wird aus dir?` },
-zerst: { n: 'Maschine zerstört', zeit: '1918-11-10..1919-01', ort: 'Darmstadt', bei: 'heimkehr', tuer: 'Sie bei der Landung zu Bruch fliegen.', ruf: 'Die halbe Staffel macht es so. Lieber Kleinholz als eine Übergabe an den Feind.', dann: 'ruf_truppe +2, nerven +1', weiter: 'balt poli schm arb', t: `
+zerst: { n: 'Maschine zerstört', zeit: '1918-11-10..1919-01', ort: 'Darmstadt', bei: 'heimkehr', tuer: 'Die Maschine bei der Landung zu Bruch fliegen.', ruf: 'Die halbe Staffel macht es so. Lieber Kleinholz als eine Übergabe an den Feind.', dann: 'ruf_truppe +2, nerven +1', weiter: 'balt poli schm arb', t: `
 @ flugplatz | doppel 64 70 s140 boden steht kaputt n-24 r16 | flieger l lacht | offizier r +buch helm
 > Einer nach dem anderen setzt mit Absicht zu hart auf. Holz, Leinwand, Gelächter, das keines ist. Der französische Offizier schreibt auf, wer es war.`, weg: `
 @ bahnhof regen | herr l zeigt | koffer 60 92 s70 | du mr feldgrau barhaupt | landser r weit
@@ -123,51 +122,77 @@ szenen: [
 > Vergleichsfliegen: Die Fronttruppe sucht sich ihr nächstes Jagdflugzeug aus, und was in deinem Bericht steht, zählt. Ein Fabrikant legt dir einen Umschlag auf den Flügel. Seine Maschine soll nur „wendig“ heißen, mehr will er nicht.
 ?? Du bist sie heute früh geflogen. Was schreibst du?
 ? „Wendig.“ Und du nimmst den Umschlag. {geld +2, bestochen #umschlag}
+?> Die Maschine wird bestellt. Im Sommer reißt bei einer Nachbarstaffel im Sturz eine Bespannung ab. Der Mann war neunzehn.
 ? Was stimmt: Im Sturz reißt ihr die Bespannung ab. {motor +1, ruf_truppe +1}
+?> Der Fabrikant nimmt den Umschlag wieder vom Flügel und streicht ihn glatt. Die Maschine wird nicht bestellt.
+` },
+{ id: 'leerer_stuhl', art: 'fest', zeit: '1918-04-21', bei: 'jg1', t: `
+@ flugplatz abend | flieger 22 weit seite barhaupt | flieger 34 weit traurig barhaupt | herr ml tasche | du r leder
+> Am Vormittag des 21. April fliegt Richthofen einem Engländer nach, tief über die Somme, und kommt nicht zurück. Am Abend ist für ihn gedeckt wie immer. Niemand räumt den Teller weg.
+{wenn andenken_verhindert}> Ein Gefangener erzählt, von der roten Maschine sei nach einer Stunde kaum noch Stoff übrig gewesen. Jeder habe ein Stück gewollt. Du kennst das. Diesmal stand kein Junge im Weg.
+?? Vor dem Zelt wartet ein Fotograf aus Berlin und will wissen, wann er zurückkommt. Was sagst du ihm?
+? „Später.“ {nerven +1, ruf_truppe +1}
+?> Er wartet, bis es dunkel ist. Dann packt er die Kamera ein, ohne ein Bild gemacht zu haben, und zieht den Hut vor euch allen.
+? Du zeigst ihm den Teller. {ruf_presse +1, nerven +1}
+?> Er macht ein einziges Bild. Es erscheint nie. Es sei nicht zuversichtlich genug, schreibt die Redaktion.
 ` },
 { id: 'goering', art: 'fest', zeit: '1918-07-14..1918-08', bei: 'jg1', t: `
 @ flugplatz | goering l nah schirm zorn | doppel 58 66 s100 boden steht | flieger mr barhaupt | du r leder
 > Der neue Kommandeur heißt Göring. Er trägt weiße Handschuhe und Richthofens Stock. Beim ersten Start vor versammelter Mannschaft springt sein Motor nicht an.
 ?? Alle warten, wer sich rührt. Was tust du?
 ? Lachen. {goering_gelacht ~lohmann+egon, goering.merkt = 1, ruf_truppe +1}
+?> Erst lachst nur du, dann die halbe Reihe. Göring dreht sich nicht um. Er merkt sich die Richtung.
 ? Hinübergehen und die Zündung richten. {goering.merkt = 2, goering_geholfen}
+?> Es war nur ein loses Kabel. Er nickt dir zu und fragt den Adjutanten nach deinem Namen.
 ? Geradeaus sehen wie die anderen. {}
+?> Beim vierten Versuch springt der Motor an. Göring hat bis dahin in jedes Gesicht gesehen, auch in deines.
 ` },
 { id: 'morphium18', zeit: '1918-02..1918-10', bei: 'front1', wenn: 'morphium >= 1 | nerven >= 4 | verwundet >= 2', gew: 1, t: `
 @ zelt nacht | arzt l +spritze | du r angst hemd barhaupt
 > Um vier Uhr früh gehorchen dir die Hände nicht. In einer Stunde ist Start. Der Arzt der Nachbarstaffel hat ein Kästchen mit Morphium und stellt keine Fragen.
 ?? Was tust du?
 ? Dir eine Spritze geben lassen und starten. {morphium +2, morphium_sucht ~otto, nerven -2}
+?> Nach fünf Minuten sind die Hände ruhig, als gehörten sie einem anderen. Du fliegst gut an diesem Tag, und genau das merkst du dir.
 ? Dem Kommandeur die Hände zeigen und am Boden bleiben. {ruf_truppe -1, nerven -1, verwundet +1}
+?> Er sieht sie sich lange an und schiebt dann seine eigenen in die Taschen. Du darfst drei Tage unten bleiben.
 ` },
-{ id: 'schwarzer_tag', art: 'fest', zeit: '1918-08-08', bei: 'front1', t: `
+{ id: 'schwarzer_tag', art: 'fest', zeit: '1918-08-08', bei: 'front1', wenn: 'stn != mar18', t: `
 @ front rauch | tank 30 80 s110 | tank 76 68 s70 | doppel 66 22 s90 g-20
 > Vor Amiens fahren Hunderte Tanks aus dem Nebel. Ihr startet viermal. Beim vierten Mal kommst du an einer Straße vorbei, auf der die eigene Infanterie im Gras sitzt, die Gewehre auf einem Haufen. Sie warten darauf, gefangen zu werden.
 ?? Die da unten haben aufgehört. Hörst du auch auf?
 ? Nein. Du fliegst, solange Sprit da ist. {nerven +2, ruf_truppe +1}
+?> Du landest, als man den Boden nicht mehr sieht. Von den Gewehren im Gras steht nichts in der Meldung, die du unterschreibst.
 ? Ja. Nach diesem Flug startest du heute nicht mehr. {nerven +1, schwarzer_tag_nein ~otto}
+?> Du hängst die Haube an den Nagel. Otto legt die Keile vor die Räder und fragt nicht.
 ` },
 { id: 'sprit', zeit: '1918-08-10..1918-11', bei: 'jas18', gew: 1, t: `
 @ flugplatz | flieger l | flieger ml angst | flieger m | du r +buch schirm
 > Der Sprit reicht für fünf von elf Maschinen. Du musst sagen, wer fliegt.
 ?? Wen lässt du starten?
 ? Die fünf Erfahrensten. {sprit_verteilt, ruf_truppe +1}
+?> Fünf starten, vier kommen zurück. Die sechs am Boden sehen dich an, als hättest du ihnen etwas weggenommen.
 ? Wer sich meldet. {sprit_verteilt, nerven +1}
+?> Alle elf melden sich. Am Ende ziehen sie Streichhölzer, und du hältst sie ihnen hin.
 ? Niemanden. Fünf gegen fünfzig ist kein Kampf. {sprit_verteilt, ruf_truppe +1, nerven -1}
+?> Einer wirft seine Haube auf den Boden. Am Abend bringt er dir einen Kaffee und sagt nichts dazu.
 ` },
 { id: 'grippe', zeit: '1918-10', bei: 'front1 adl', t: `
 @ lazarett | schwester l muede | arzt ml muede | du r muede leder
 > Die Grippe nimmt mehr mit als die Engländer. Jemand muss Arznei nach Lille fliegen und Kranke zurück. Du hast selbst neununddreißig Grad.
 ?? Fliegst du trotzdem?
 ? Ja. Sonst tut es keiner. {grippe_geflogen, gerettet +1, nerven +1}
+?> Auf dem Rückweg hustet es hinter dir, und du hustest vorn. Alle kommt ihr an.
 ? Nein. Du bleibst liegen. {nerven -1}
+?> Am Abend fliegt ein anderer. Eine Woche später liegt er neben dir.
 ` },
 { id: 'letzter', art: 'fest', zeit: '1918-10-30..1918-11-08', bei: 'jagd1', t: `
 @ luft abend | brite 60 44 s210 g60 r30 | du l nah haube leder
 > Es ist noch Krieg, aber jeder weiß, dass er in ein paar Tagen vorbei ist. Vor dir dreht einer ab und zeigt dir die ganze Breite seiner Maschine.
 ?? Du hast ihn genau im Visier. Was tust du?
 ? Schießen. {letzter_sieg, siege +1, gemeldet +1, schuld +1}
+?> Er fällt ohne Rauch. Die Bestätigung kommt an, als der Krieg schon vorbei ist.
 ? Winken. {letzter_verschont, nerven -1}
+?> Eine Sekunde lang fliegt er geradeaus, weil er es nicht glaubt. Dann winkt er auch.
 ` },
 { id: 'neunter_november', ort: 'Berlin', art: 'fest', zeit: '1918-11-14..1918-11-24', bei: 'abst zerst rat verw', t: `
 @ strasse | matrose l zeigt | matrose ml +schere | matrose m zorn | du r schirm
@@ -175,14 +200,19 @@ szenen: [
 matrose: Das ist vorbei, Kamerad. Runter damit.
 ?? Um euch bleiben Leute stehen. Wie reagierst du?
 ? Ihm die Schere aus der Hand nehmen und es selbst tun. {achselstuecke}
+?> Es sind nur ein paar Fäden. Der Matrose bekommt seine Schere zurück, und alle gehen weiter, als hätte jemand beim Schneider gewartet.
 ? Stehen bleiben und es geschehen lassen. {achselstuecke_gerissen, nerven +1}
+?> Es klingt wie Leinwand, die im Wind reißt. Einer der Zuschauer klatscht, dann lässt er es.
 {wenn willi.lebt & willi.kennt}? „Fragt Willi Krause, der kennt mich.“ {willi.schuld -1, achselstuecke ~willi}
+?> „Der Krause?“, sagt der mit der Schere und lässt sie sinken. „Dann mach es zu Hause selber ab.“
 ` },
 { id: 'scheune', ort: 'Mark Brandenburg', art: 'fest', zeit: '1918-11-25..1919-01', bei: 'abst zerst rat verw', dann: '', t: `
 @ scheune nacht | doppel 60 74 s150 boden steht | willi l nah +lampe | du mr weit
 > Willis Onkel hat in der Mark eine Scheune. In einer mondlosen Nacht rollt ein Güterwagen auf ein Nebengleis, und auf dem Frachtbrief steht „Landmaschine“. Darin liegt eine Fokker D.VII, zerlegt. Alle Maschinen dieses Typs sollt ihr nach dem Waffenstillstand abliefern. Diese steht auf keiner Liste.
 ?? Willi sieht dich an. Was macht ihr mit ihr?
 ? Sie unter dem Stroh verstecken, bis man sie wieder braucht. {scheune ~willi, folge scheune_reliquie 1935-03..1936-06, folge scheune_flucht 1943-02..1943-06, nerven +1}
+?> Zuletzt seht ihr nur noch eine Radnabe, dann auch die nicht mehr. Willi erklärt seinem Onkel, was er alles nicht gesehen hat.
 ? Sie stehen lassen, den Frachtbrief zerreißen und nach Hause gehen. {}
+?> Am nächsten Morgen fragt der Bahnhofsvorsteher, wem die Landmaschine gehört. Niemandem, sagt Willis Onkel, und so wird es aufgeschrieben.
 ` },
 ] });

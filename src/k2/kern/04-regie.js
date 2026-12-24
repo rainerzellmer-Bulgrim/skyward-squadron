@@ -21,7 +21,7 @@ function nimmAkt(A) {
   for (const s of A.szenen || []) { s.akt = A.nr; s.z = spanne(s.zeit || A.zeit); s.wo = s.bei ? s.bei.split(' ') : null; if (SZ[s.id]) throw new Error('Szene doppelt: ' + s.id); SZ[s.id] = s; }
   Object.assign(TAGE, A.kalender); A.tage = {}; for (const s of A.szenen || []) if (s.art === 'tag') (A.tage[s.z[0]] ??= []).push(s);
 }
-const FERN = /\b(haft|ausland|england|frankreich|osten)\b/;
+const FERN = /\b(haft|ausland|england|frankreich|osten|befreier|straf)\b/; // von hier kommt der Held nicht nach Hause (bei.fern)
 const hier = (L, wo) => !wo || (L.w.gefangen ? wo.includes('haft') : wo.some(w => w === L.stn || (STN[L.stn].bei || '').split(' ').includes(w))); // wer gerade gefangen wurde, ist nicht mehr dort, wo die Station ist
 /* Szene passt? Liefert die Punktzahl. Ohne Angabe gilt eine Szene nur für Hannes; held: 'alle' oder 'erben'. */
 function passt(L, s) {
@@ -46,13 +46,14 @@ function offen(L, id) {
   return wenn(S.wenn, { L });
 }
 const wegeVon = L => { const S = STN[L.stn]; return !S ? [] : L.held !== 'hannes' && S.erbe ? S.erbe : S.weiter; };
+const lagerVon = L => wegeVon(L).find(id => /gefangen/.test(STN[id].fall) && offen({ ...L, w: { ...L.w, gefangen: 1 } }, id)); // wohin man kommt, wenn man gefangen wird
 function beginneAkt(L, nr) {
   const neu = L.akt < 1 && AKTE[0] ? [...AKTE[0].szenen, ...AKTE[nr].szenen] : AKTE[nr].szenen; L.akt = nr;
   for (const s of neu) if (s.art === 'fest' || s.art === 'still') { const [a, b] = s.z; if (b > L.d) L.zu.push({ d: tagZwischen(L, spaeteres(a, plusTage(L.d, 1)), b), bis: b, s: s.id }); }
 }
 /* Das nächste Ereignis bis zum Datum ziel: Kalendertage zuerst nach Datum, dann Spätfolgen. */
 function ereignis(L, ziel) {
-  for (let n = 0; n < 400; n++) {
+  for (let n = 0; n < 6000; n++) { // jeder Durchgang verbraucht einen Zünder oder einen Tag; im letzten Akt versuchen es zwanzig Szenen zehn Jahre lang alle vierzig Tage
     let z = null; for (const q of L.zu) if (q.d <= ziel && (!z || q.d < z.d)) z = q;
     let tag = null; for (const nr of [L.akt, L.akt + 1]) for (const d in AKTE[nr]?.tage || {}) if (d > L.d && d <= ziel && (!tag || d < tag)) tag = d;
     if (tag && (!z || tag <= z.d)) {
@@ -95,7 +96,7 @@ function schritt(L) {
       const neu = (L.weg.at(-1)?.[2] || 'hannes') !== L.held; L.stn = L.nach; L.nach = null; L.zug = 0; L.bis = spaeteres(S.z[1], plusTage(L.d, 20)); L.weg.push([S.id, L.d, L.held]); L.w.gefangen = 0;
       wirke(L, S.dann); return { art: 'station', id: S.id, ...(neu && { neu: 1 }) };
     }
-    if (L.w.gefangen) { const f = wegeVon(L).find(id => /gefangen/.test(STN[id].fall) && offen(L, id)); if (f) { gehe(L, f); continue; } L.w.gefangen = 0; } // Gefangennahme beendet die Station sofort
+    if (L.w.gefangen) { const f = lagerVon(L); if (f) { gehe(L, f); continue; } L.w.gefangen = 0; } // Gefangennahme beendet die Station sofort
     const S = STN[L.stn], zuege = S.zuege ?? 2, rest = tagNr(L.bis) - tagNr(L.d);
     const ziel = L.zug < zuege ? plusTage(L.d, Math.max(1, rest / (zuege - L.zug + 1) * (.6 + zufall(L) * .6))) : L.bis;
     const e = ereignis(L, spaeteres(L.d, ziel > L.bis ? L.bis : ziel));

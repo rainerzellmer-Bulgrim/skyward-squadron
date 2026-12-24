@@ -276,7 +276,9 @@ lehrling (froh): Das vergesse ich dir nicht.
 > Der Arzt schreibt einen Brief für die Schule: Gehör nach Hirnhautentzündung verloren, vorher gesund. Deine Mutter kann ihn nicht ansehen und gibt ihn dir.
 ?? Was machst du mit dem Brief?
 ? Ihn abschreiben lassen und in die Blechdose zu den Urkunden legen. Man weiß nie. {arztbrief ~mathilde #arztbrief}
+?> Auf dem Amt machen sie eine Abschrift mit Stempel. Jetzt liegt sie zwischen Taufschein und Impfschein, und bald denkt niemand mehr daran.
 ? Ihn in der Schule abgeben und nicht weiter daran denken. {arztbrief_weg}
+?> Der Lehrer legt ihn auf einen Stapel. Ein Jahr später weiß dort niemand mehr, dass es ihn gab.
 ` },
 { id: 'huepfer', ort: 'Johannisthal', art: 'fest', zeit: '1912-04..1912-06', bei: 'beese fokker rumpler', t: `
 @ flugplatz | willi l zeigt | du r leder haube | taube 62 66 s110 boden steht
@@ -324,6 +326,7 @@ jonas: Mehr Fläche. Wir brauchen mehr Fläche. Hat deine Mutter noch welche?
 ?? Sie will verstehen, was die Leute reden. Wie hilfst du ihr?
 ? Jeden Abend mit ihr Lippenlesen üben. {lene_liest ~lene, lene.bez +2} -> ueben
 ? Ihr ein Bilderbuch kaufen. {lene.bez +1}
+?> Sie sieht sich jede Seite einmal an. Dann setzt sie sich wieder ans Fenster.
 -> ende
 :ueben
 lene (froh): Du sprichst undeutlich. Noch einmal.
@@ -491,7 +494,9 @@ offizier: Was kann so eine Maschine tragen?
 {wenn feile_gesehen}> In der Schublade findest du später den angefeilten Draht. Sie hat einen Zettel darangehängt, mit dem Datum.
 ?? Die Gendarmen haben es nicht eilig. Was kannst du noch für sie tun?
 ? Ihr die Handschuhe bringen, die auf dem Sitz liegen. {ruf_truppe +1, nerven +1}
+?> Sie zieht sie an, Finger für Finger, als ginge sie zum Start. So lange warten die Gendarmen.
 ? Die Hallentür für sie abschließen. {wissen +1}
+?> Sie sieht zu, bis das Schloss einschnappt, und streckt die Hand nach dem Schlüssel aus. Der Gendarm nimmt ihn.
 ` },
 { id: 'luege', ort: 'Berlin', art: 'fest', zeit: '1914-08-03..1914-08-06', t: `
 = formular
@@ -545,6 +550,8 @@ leutnant: Das melden wir als Feindeinwirkung. Haben Sie Einwände?
 > Auf dem Bahnhof reißt einem Landwehrmann ein Knopf ab, während er seine Frau umarmt. Der Zug fährt an. Der Knopf rollt dir vor die Füße, Messing, 1914.
 ?? Was machst du mit dem Knopf?
 ? Ihn einstecken. {knopf #knopf}
+?> Auf der Rückseite steht, wer ihn gemacht hat. Wem er gehört, steht nirgends.
 ? Ihn der Frau geben. {ruf_truppe +1}
+?> Sie schließt die Faust darum und lässt sie zu. Der Zug ist schon hinter der Kurve.
 ` },
 ] });

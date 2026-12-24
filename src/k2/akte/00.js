@@ -26,12 +26,12 @@ szenen: [
 ? Fliegen, was befohlen ist, und schlafen. -> ruhe
 :jagen
 {dann nerven +2}
-% zwei 14, sieg 34, nichts 30, wund 9, gefangen 5 kann.haft, gefallen 5
+% zwei 14, sieg 34, nichts 30, wund 9, gefangen 5 kann.gefangen, gefallen 5
 :neue
 {dann nerven +1, ruf_truppe +1}
-% sieg 14, neuer 60, verloren 14, wund 6, gefangen 3 kann.haft, gefallen 2
+% sieg 14, neuer 60, verloren 14, wund 6, gefangen 3 kann.gefangen, gefallen 2
 :ruhe
-% nichts 86, sieg 6, wund 5, gefangen 2 kann.haft, gefallen 1
+% nichts 86, sieg 6, wund 5, gefangen 2 kann.gefangen, gefallen 1
 :zwei
 @ luft | brite 70 62 s100 g40 n-30 r40 brennt | brite 24 30 s70 g-60 n-24 r20 brennt | doppel 46 24 s90 g20 r-20
 {dann siege +2, gemeldet +2, ruf_presse +1}
@@ -81,10 +81,10 @@ szenen: [
 :tief
 @ front | doppel 54 32 s170 g-20 r12 | explosion 20 78 s50 | flak 76 40 s70
 {dann nerven +1, ruf_truppe +1}
-% heil 74, wund 12, gefangen 9 kann.haft, gefallen 5
+% heil 74, wund 12, gefangen 9 kann.gefangen, gefallen 5
 :hoch
 @ land | doppel 56 34 s120 g24
-% heil 92, gefangen 5 kann.haft, wund 2, gefallen 1
+% heil 92, gefangen 5 kann.gefangen, wund 2, gefallen 1
 :luecke
 @ amt nacht +schreibtisch | offizier ml zorn haelt | du r muede
 {dann meldung_ehrlich #meldung}
@@ -119,12 +119,12 @@ szenen: [
 :tief
 @ bahnhof nacht | lok 26 90 s80 | gotha 56 26 s120 g-20
 {dann nerven +2}
-% heil 72, wund 12, gefangen 8 kann.haft, gefallen 8
+% heil 72, wund 12, gefangen 8 kann.gefangen, gefallen 8
 :hoch
 @ strasse nacht | explosion 30 86 s80 | glut 60 60 | gotha 60 18 s70
 {dann nerven +1, schuld +1}
 > Neben den Gleisen geht eine Häuserzeile an. Keiner sagt etwas.
-% heil 88, gefangen 6 kann.haft, wund 3, gefallen 3
+% heil 88, gefangen 6 kann.gefangen, wund 3, gefallen 3
 :feld
 @ land nacht | explosion 40 78 s50 | gotha 64 30 s120 g20
 {dann nerven +1}
@@ -151,7 +151,7 @@ szenen: [
 ` },
 { id: 'fz_jagd2', zeit: '1936-11..1945-04', bei: 'jagd2', oft: 5, held: 'alle', t: `
 @ flugplatz | me109 66 62 s130 boden steht g-34 | flieger l nah barhaupt luftwaffe | du mr leder
-> [alter >= 43 ? Du bist $alter. Die Jungen nennen dich hinter deinem Rücken Großvater, und in der Kurve wird dir vor ihnen schwarz vor Augen. | [held = hannes ? Du bist $alter und fliegst mit Leuten, die bei deinem ersten Start noch nicht geboren waren. | Du bist $alter und trägst einen Namen, den hier jeder kennt.]]
+> [war.fz_jagd2 >= 3 ? Auf dem Schwarzen Brett stehen die Namen für morgen. Du liest sie von unten nach oben, weil unten die Jüngsten stehen. | [war.fz_jagd2 >= 2 ? Zwei aus deinem Schwarm sind neu. Du merkst dir zuerst ihre Rufzeichen und erst nach zwei Wochen ihre Namen. | [alter >= 43 ? Du bist $alter. Die Jungen nennen dich hinter deinem Rücken Großvater, und in der Kurve wird dir vor ihnen schwarz vor Augen. | [held = hannes ? Du bist $alter und fliegst mit Leuten, die bei deinem ersten Start noch nicht geboren waren. | Du bist $alter und trägst einen Namen, den hier jeder kennt.]]]]
 ?? Du führst einen Schwarm, vier Maschinen. Wie fliegst du in den nächsten Wochen?
 ? Vorn fliegen. -> jagen
 ? Den Schwarm so führen, dass alle heimkommen. -> neue
@@ -159,11 +159,11 @@ szenen: [
 :jagen
 @ luft | me109 54 46 s190 g-26 r20
 {dann nerven +2}
-% sieg 40, nichts 32, wund 11, gefangen 6 kann.haft, gefallen 9
+% sieg 40, nichts 32, wund 11, gefangen 6 kann.gefangen, gefallen 9
 :neue
 @ luft | me109 28 66 s110 g-20 | me109 50 48 s110 g-20 | me109 74 58 s110 g-20 | me109 70 26 s90 g-20
 {dann nerven +1, ruf_truppe +1}
-% neuer 60, sieg 12, verloren 16, wund 6, gefangen 4 kann.haft, gefallen 4
+% neuer 60, sieg 12, verloren 16, wund 6, gefangen 4 kann.gefangen, gefallen 4
 :ruhe
 % nichts 92, wund 4, gefallen 1
 :sieg
@@ -190,7 +190,8 @@ szenen: [
 > Glassplitter im Gesicht. Der Arzt sagt, das Auge bleibt.
 -> ende
 :gefangen
-@ dorf | fallschirm 54 40 s110 | posten l weit russe helm | posten 30 weit russe helm
+{wenn bei.osten}@ dorf | fallschirm 54 40 s110 | posten l weit russe helm | posten 30 weit russe helm
+{wenn !bei.osten}@ dorf | fallschirm 54 40 s110 | tommy l weit helm | tommy 30 weit helm
 {dann gefangen = 1}
 > Du steigst aus und hängst zehn Minuten in der Stille. Unten warten sie schon.
 -> ende
@@ -199,7 +200,7 @@ szenen: [
 {dann stirbt held Luftkampf}
 > Zu langsam. Früher wärst du schneller gewesen.
 ` },
-{ id: 'fz_bomben2', zeit: '1940-05..1943-06', bei: 'bomben2', oft: 4, held: 'alle', t: `
+{ id: 'fz_bomben2', zeit: '1940-05..1943-06', bei: 'bomben2', oft: 4, held: 'alle', wenn: 'stn != stuka', t: `
 @ kabine nacht | landser l nah haube | du ml haube leder | funker mr haube | landser r haube
 > [war.fz_bomben2 >= 3 ? Zwei der vier in der Kanzel sind neu. Sie atmen schneller. | [war.fz_bomben2 >= 2 ? Dieselbe Heinkel, dieselben vier Mann, eine andere Stadt. Keiner fragt mehr, wie sie heißt. | Vier Mann in der Kanzel einer Heinkel. Jeder kennt den Atem der anderen über die Bordsprechanlage.]] Unter euch liegt eine Stadt, und der Bombenschütze wartet auf dein Zeichen.
 ?? Was sagst du ihm?
@@ -211,12 +212,12 @@ szenen: [
 {dann schuld +2, nerven +1}
 > Unter dir geht eine Stadt an. Von oben hat Feuer keine Geräusche.
 {wenn poplar_weiss}> Du weißt, wie es unten aussieht. Du hast es gelesen, vor langer Zeit, in einer englischen Zeitung.
-% heil 80, wund 6, gefangen 8 kann.haft, gefallen 7
+% heil 80, wund 6, gefangen 8 kann.gefangen, gefallen 7
 :frueh
 @ land nacht | he111 56 40 s180 g-24
 {dann nerven +2}
 > Zehn Sekunden zu früh, dunkles Land. Der Beobachter schaltet die Lampe aus und sagt nichts.
-% heil 84, gemeldet 8, gefangen 5 kann.haft, gefallen 4
+% heil 84, gemeldet 8, gefangen 5 kann.gefangen, gefallen 4
 :um
 @ luft nacht | he111 52 50 s190 g40 r24
 {dann nerven +1}
@@ -236,9 +237,10 @@ szenen: [
 > Der Funker ist tot, und du fliegst mit einer Hand.
 -> ende
 :gefangen
-@ meer | boot 50 78 s130 | schiff 76 50 s50 | du 46 50 weit sitzt | landser 56 50 weit sitzt
+{wenn bei.osten}@ land rauch | he111 66 70 s150 steht kaputt boden | rotarmist l +gewehr | rotarmist 34 weit +gewehr | du r hebt
+{wenn !bei.osten}@ meer | boot 50 78 s130 | schiff 76 50 s50 | du 46 50 weit sitzt | landser 56 50 weit sitzt
 {dann gefangen = 1}
-> Wasser, Schlauchboot, dann ein Kutter mit einem Mann, der euch Tee gibt.
+> [bei.osten ? Ein Rübenfeld, weit hinter der Front. Ihr lauft im Nebel nach Westen, zwei Tage lang. Am dritten Morgen gibt es keinen Nebel. | Wasser, Schlauchboot, dann ein Kutter mit einem Mann, der euch Tee gibt.]
 -> ende
 :gefallen
 @ meer nacht | he111 56 44 s150 n-24 r20 brennt
@@ -255,10 +257,10 @@ szenen: [
 :mehr
 @ kabine | kiste 30 92 s120 | kiste 70 94 s140 | landser m weit
 {dann ruf_truppe +1, nerven +1}
-% heil 78, gefallen 8, wund 8, gefangen 4 kann.haft
+% heil 78, gefallen 8, wund 8, gefangen 4 kann.gefangen
 :recht
 @ flugplatz | kiste 40 92 s80 | feldwebel l +buch | du r | ju52 70 60 s110 boden steht
-% heil 91, gefallen 4, wund 4, gefangen 3 kann.haft
+% heil 91, gefallen 4, wund 4, gefangen 3 kann.gefangen
 :einer
 @ kabine | haeftling l mantel schieber angst | du r seite ernst
 {dann ruf_grund +1, nerven +1}
@@ -283,7 +285,8 @@ szenen: [
 > Bruchlandung. Du ziehst drei heraus und dann niemanden mehr.
 -> ende
 :gefangen
-@ schnee | ju52 70 64 s110 boden steht | rotarmist l nah zeigt | rotarmist ml | du mr hebt
+{wenn bei.osten}@ schnee | ju52 70 64 s110 boden steht | rotarmist l nah zeigt | rotarmist ml | du mr hebt
+{wenn !bei.osten}@ flugplatz | ju52 70 64 s110 boden steht | tommy l nah helm zeigt | tommy ml helm | du mr hebt
 {dann gefangen = 1}
 > Der Platz gehört seit heute früh den anderen.
 -> ende
@@ -334,7 +337,7 @@ szenen: [
 ` },
 { id: 'fz_erde2', zeit: '1941-06-22..1945-04', bei: 'erde2', oft: 3, held: 'alle', t: `
 @ schnee nacht | landser l nah muede | du r nah helm luftwaffe
-> Sie haben dich zur Infanterie geschickt. Kälte, Läuse, Brot mit Eis darin. Was oben fliegt, geht dich nichts mehr an. Neben dir im Loch hockt ein Junge, der seit gestern nichts gegessen hat. Du hast noch einen Kanten Brot.
+> [war.fz_erde2 >= 2 ? Ein anderes Loch, dieselbe Kälte. Zum Wärmen verbrennt ihr die Leitpfosten der Straße. | [bei.straf ? Zwischen den Minen liegt ihr in Löchern, die ihr mit dem Kochgeschirr gegraben habt. Kälte, Läuse, Brot mit Eis darin. | Sie haben dich zur Infanterie geschickt. Kälte, Läuse, Brot mit Eis darin. Was oben fliegt, geht dich nichts mehr an.]] Neben dir im Loch hockt ein Junge, der seit gestern nichts gegessen hat. Du hast noch einen Kanten Brot.
 ?? Was machst du mit dem Brot?
 ? Mit dem Jungen teilen. -> teilen
 ? Es behalten. Morgen gibt es vielleicht keines. -> behalten
@@ -378,6 +381,7 @@ dora: Heiraten wir, oder reden wir weiter davon, dass wir nicht heiraten?
 ?? Ihr kennt euch jetzt lange genug. Was sagst du dem alten Rathen?
 ? Du hältst um ihre Hand an. {ehe = elsbeth, verheiratet ~egon, geld +3, egon.bez +1} -> ja
 ? Nichts. Es bleibt bei Besuchen. {elsbeth.bez -2, egon.bez -1}
+?> Der alte Rathen ist erleichtert und zeigt es. Elsbeth sieht weiter aus dem Fenster, aber sie lächelt nicht mehr.
 -> ende
 :ja
 elsbeth (froh): Fragen Sie nicht ihn. Fragen Sie mich.
@@ -387,7 +391,9 @@ elsbeth (froh): Fragen Sie nicht ihn. Fragen Sie mich.
 martha: Ich habe dich gesehen, als du geschrien hast. Schlimmer wird es nicht. Also kannst du mich auch heiraten.
 ?? Was antwortest du Martha?
 ? „Ja.“ {ehe = martha, verheiratet ~lene+mathilde, nerven -2}
+?> Auf dem Standesamt dauert es elf Minuten. Martha hat Nachtdienst und geht um acht zur Arbeit.
 ? „Noch nicht.“ {martha.bez -2}
+?> Sie nickt und bindet sich die Schürze um. Sie fragt nicht, wie lange „noch“ ist.
 ` },
 { id: 'kind_eins', ort: 'Berlin', zeit: '1919-10..1934', wenn: 'ehe.lebt & !kind1.lebt', gew: 2, t: `
 @ treppe nacht | schwester l haelt froh | du r barhaupt angst
@@ -396,23 +402,31 @@ schwester (froh): Ein Junge.
 > Er schreit wie ein Umlaufmotor, den jemand falsch gedrosselt hat.
 ?? Wie soll dein Sohn heißen?
 ? Karl. {kind m Karl, kind_da}
+?> Karl also. Die Schwester schreibt es auf ein Pflaster und klebt es an das Bett.
 ? August, nach deinem Vater. {kind m August, kind_da, august.bez +1}
+?> [august.lebt ? Dein Vater sagt, das wäre nicht nötig gewesen. Dann muss er dringend in die Werkstatt. | Dein Vater erfährt es nicht mehr. Du sagst es ihm trotzdem, am Sonntag, auf dem Friedhof.]
 ? [jonas.lebt ? Jonas, nach deinem Freund. | Jonas, nach deinem toten Freund.] {kind m Jonas, kind_da, jonas.bez +1}
+?> [jonas.lebt ? Jonas schreibt, er hoffe für das Kind, dass es mit dem Namen weiter kommt als er. | Als du den Namen zum ersten Mal rufst, drehst du dich selbst um.]
 ` },
 { id: 'kind_zwei', ort: 'Berlin', zeit: '1921..1935', wenn: 'ehe.lebt & kind1.alter >= 2 & !kind2.lebt', gew: 1, t: `
 @ lazarett nacht | bett 40 94 s120 | ehe 40 58 halb zu nachthemd barhaupt | schwester r haelt | du l barhaupt
 > Diesmal ein Mädchen. $Ihm(ehe) stehen Schweißperlen auf der Stirn, und alle im Zimmer sind sehr leise, damit das Kind schläft.
 ?? Wie soll deine Tochter heißen?
 ? Anna. {kind w Anna}
+?> Anna, das liest sich von vorn und von hinten gleich. So findet sie immer nach Hause, sagt $ehe.
 ? Mathilde, nach deiner Mutter. {kind w Mathilde, mathilde.bez +1}
+?> [mathilde.lebt ? Deine Mutter sagt, so heiße heute niemand mehr. Dann strickt sie drei Nächte lang. | Deine Mutter hätte gesagt, so heiße heute niemand mehr, und drei Nächte lang gestrickt.]
 ? Ilse. {kind w Ilse}
+?> Ilse verschläft die Taufe, den Fotografen und jedes Gewitter.
 ` },
 { id: 'kind_drei', ort: 'Berlin', zeit: '1924..1935', wenn: 'ehe.lebt & kind2.alter >= 2 & !kind3.lebt & geld >= 1', t: `
 @ lazarett | ehe l haelt froh barhaupt | du mr froh barhaupt
 > Das dritte Kind kommt acht Wochen zu früh und bleibt trotzdem am Leben.
 ?? Was ist es, und wie soll es heißen?
 ? Paul. Es ist ein Junge. {kind m Paul}
+?> Sie legen ihn in eine Zigarrenkiste mit Watte und stellen sie neben den Ofen. Nach sechs Wochen passt er nicht mehr hinein.
 ? Grete. Es ist ein Mädchen. {kind w Grete}
+?> Sie legen sie in eine Zigarrenkiste mit Watte und stellen sie neben den Ofen. Nach sechs Wochen passt sie nicht mehr hinein.
 ` },
 { id: 'viktor_brief', ort: 'Berlin', zeit: '1920..1934', wenn: 'viktor.da & viktor.bez >= 3 & !ehe', gew: 1, t: `
 = brief
@@ -436,7 +450,9 @@ schwester (froh): Ein Junge.
 dora: Setz dich. Du siehst aus wie jemand, der gleich wieder geht.
 ?? Wie lange bleibst du?
 ? Bis zum Schluss bleiben. {dora.bez +1}
+?> Um halb eins stellen die Kellner die Stühle auf die Tische. Eure beiden lassen sie stehen.
 ? Nach einem Kaffee gehen, morgen ist Start. {}
+?> Sie nickt, als hätte sie darauf gewettet. Als du dich an der Tür umdrehst, schreibt sie schon wieder.
 ` },
 { id: 'entzug', ort: 'Berlin', zeit: '1919-02..1932', wenn: 'morphium >= 2', gew: 1, oft: 2, t: `
 @ amt nacht +tisch | arzt l reicht | du r traurig
@@ -444,6 +460,7 @@ dora: Setz dich. Du siehst aus wie jemand, der gleich wieder geht.
 ?? Er schiebt dir die Ampulle hin und wartet. Was tust du?
 ? Sie liegen lassen und aufhören. Eine Woche in einem abgeschlossenen Zimmer. {morphium -2, nerven +1} -> auf
 ? Zahlen. {geld -1, morphium +1}
+?> Er zählt zweimal nach. In dieser Nacht schläfst du. Nächste Woche stehst du wieder hier.
 -> ende
 :auf
 @ stube nacht | bett 58 94 s130 | du 48 74 halb liegt angst hemd barhaupt
@@ -454,36 +471,43 @@ dora: Setz dich. Du siehst aus wie jemand, der gleich wieder geht.
 > Lene ist $jahr nicht mehr das Kind am Fenster. Sie sitzt neben dir im Café, sieht zwei Herren am anderen Ende des Saals beim Reden zu und schreibt mit. Bis hierher dringt kein Wort. Sie braucht auch keines, sie liest ihnen von den Lippen. Dann schiebt sie dir den Zettel hin.
 ?? Was machst du mit dem Zettel?
 ? Lesen, was die Herren gesagt haben. {wissen +1, lene.bez +1, lene.hilft = 1}
+?> Auf dem Zettel steht der Name eines Mannes, der am Montag entlassen wird und es noch nicht weiß. Lene zerreißt ihn in sehr kleine Stücke.
 ? Ihn zurückschieben. Man belauscht keine Fremden. {lene.bez -1}
+?> Lene steckt ihn ein und zuckt die Schultern. Sie belauscht niemanden, soll das heißen. Sie sieht nur hin.
 ` },
 { id: 'harlow_karte', zeit: '1919-12..1932', wenn: 'harlow_verschont & harlow.lebt', t: `
 = brief
-@ dorf schnee | harlow ml froh +propeller | hund 72 92 s120
-~ Merry Christmas from Kent. I still have the propeller. The dog has eaten the rest. E. H.
-> Eine Weihnachtskarte aus England. [wahr.harlow = ja ? Unten steht, klein und auf Deutsch: „Die Hemmung war echt.“ | Er schreibt, als hättet ihr euch auf einer Reise kennengelernt.]
+{wenn monat >= 12}@ dorf schnee | harlow ml froh +propeller | hund 72 92 s120
+{wenn monat < 12}@ dorf | harlow ml froh +propeller | hund 72 92 s120
+~ [monat >= 12 ? Merry Christmas | Greetings] from Kent. I still have the propeller. The dog has eaten the rest. E. H.
+> Eine [monat >= 12 ? Weihnachtskarte | Karte] aus England. [wahr.harlow = ja ? Unten steht, klein und auf Deutsch: „Die Hemmung war echt.“ | Er schreibt, als hättet ihr euch auf einer Reise kennengelernt.]
 ?? Harlow ist der Engländer, den du nicht abgeschossen hast. Schreibst du ihm zurück?
 ? Ja, noch heute Abend. {harlow.schuld +1, harlow.kennt = 1, harlow_post #briefe}
+?> Du brauchst drei Anläufe und ein Wörterbuch. Am Ende sind es vier Sätze, und einer handelt vom Hund.
 ? Nein. Die Karte kommt in die Schublade. {brief_unbeantwortet}
+?> Dort liegt sie obenauf. Jedes Mal, wenn du eine Schere suchst, liest du sie noch einmal.
 ` },
 { id: 'august_stirbt', art: 'still', zeit: '1924..1944', chance: .45, held: 'alle', wenn: 'august.lebt', dann: 'stirbt august Herzschlag, folge nachricht_eltern +30t' },
 { id: 'mathilde_stirbt', art: 'still', zeit: '1927..1945', chance: .5, held: 'alle', wenn: 'mathilde.lebt', dann: 'stirbt mathilde Krankheit, folge nachricht_eltern +30t' },
 { id: 'otto_stirbt', art: 'still', zeit: '1940..1950', chance: .5, held: 'alle', wenn: 'otto.lebt', dann: 'stirbt otto Alter' },
 { id: 'nachricht_eltern', art: 'folge', oft: 2, zeit: '1924-01..1946', held: 'alle', wenn: 'august.tot | mathilde.tot', t: `
 {wenn bei.haft}@ lager | wache 20 weit | du 58 nah traurig +brief
-{wenn !bei.haft & (bei.ausland | bei.england | bei.frankreich)}@ stube nacht | du ml nah traurig +brief
-{wenn !bei.haft & !(bei.ausland | bei.england | bei.frankreich)}@ friedhof regen | pfarrer l seite | lene ml traurig damenmantel damenhut | du mr traurig hinten
+{wenn !bei.haft & bei.fern}@ stube nacht | du ml nah traurig +brief
+{wenn !bei.fern}@ friedhof regen | pfarrer l seite | lene ml traurig damenmantel damenhut | du mr traurig hinten
 {wenn (held = hannes | held = lene) & august.tot & mathilde.tot}> Beide sind jetzt fort, der Vater und die Mutter.
 {wenn (held = hannes | held = lene) & august.tot & !mathilde.tot}> Dein Vater ist tot. Er hat bis zuletzt gehört, ob ein Motor rund läuft.
 {wenn held = hannes & motor_gehoert & august.tot & !mathilde.tot}> In der Werkstatt hat er jahrelang erzählt, dass du mit zwölf beim ersten Hinhören den richtigen Zylinder genannt hast. Dir hat er es nie gesagt.
 {wenn (held = hannes | held = lene) & mathilde.tot & !august.tot}> Deine Mutter ist tot.
 {wenn !(held = hannes | held = lene)}> [august.tot & mathilde.tot ? August und Mathilde Wieland liegen jetzt nebeneinander. | [august.tot ? August Wieland ist tot. Er hat bis zuletzt gehört, ob ein Motor rund läuft. | Mathilde Wieland ist tot. Den Nähkorb will niemand wegstellen.]]
-{wenn held = hannes & mathilde.tot & !grossvater_brief & !grossvater_verbrannt}> [bei.haft ? Man schickt dir, was in ihrem Nähkorb lag: einen verschlossenen Umschlag | In ihrem Nähkorb liegt ein verschlossener Umschlag], auf dem dein Name steht.
+{wenn held = hannes & mathilde.tot & !grossvater_brief & !grossvater_verbrannt}> [bei.fern ? Zur Beerdigung kommst du nicht. Auf Umwegen erreicht dich, was in ihrem Nähkorb lag: ein verschlossener Umschlag | In ihrem Nähkorb liegt ein verschlossener Umschlag], auf dem dein Name steht.
 {wenn held = hannes & mathilde.tot & !grossvater_brief & !grossvater_verbrannt}?? Was machst du mit dem Umschlag?
 {wenn !(held = hannes & mathilde.tot & !grossvater_brief & !grossvater_verbrannt)}?? Was bleibt noch zu tun?
 {wenn mathilde.tot & held = hannes & !grossvater_brief & !grossvater_verbrannt}? Den Umschlag öffnen. {grossvater_brief #brief} -> auf
 {wenn mathilde.tot & held = hannes & !grossvater_brief & !grossvater_verbrannt}? Den Umschlag ungelesen verbrennen. {grossvater_verbrannt} -> zu
 {wenn held = hannes & mathilde.tot & !grossvater_brief & !grossvater_verbrannt}? Nichts. Heute nicht. -> ende
-{wenn !(held = hannes & mathilde.tot & !grossvater_brief & !grossvater_verbrannt)}? [bei.haft | bei.ausland | bei.england | bei.frankreich ? Eine Kerze suchen und sie anzünden. | Am Grab stehen und schweigen.] -> ende
+?> [bei.fern ? Du steckst ihn in die Jacke. Dort bleibt er. | Du legst ihn in den Korb zurück. Der Korb kommt auf den Schrank, wo du ihn jeden Tag siehst.]
+{wenn !(held = hannes & mathilde.tot & !grossvater_brief & !grossvater_verbrannt)}? [bei.fern ? Eine Kerze suchen und sie anzünden. | Am Grab stehen und schweigen.] -> ende
+?> [bei.fern ? Sie brennt eine halbe Stunde. So lange sagst du nichts. | Dann gehen alle nach Hause, und keiner geht voran.]
 :auf
 @ stube nacht | du ml nah +brief
 > [wahr.grossvater = musiker ? „Dein Großvater spielte Geige und hieß Samuel. Sag es keinem.“ | [wahr.grossvater = unbekannt ? Ein leeres Blatt, viermal gefaltet. | [wahr.grossvater = straefling ? „Dein Großvater hat in Moabit gesessen und war ein guter Mensch. Man hätte es dir nur vorgehalten.“ | „Dein Großvater war der Gutsherr. Er hat nie nach uns gefragt.“]]]

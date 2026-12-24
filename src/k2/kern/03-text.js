@@ -7,7 +7,8 @@
      @ ort | person …    Tuschebild, Schreibweise oben in 11-tuschewerk.js. Rede wird selbst zum Bild mit Sprechblase, vor demselben Ort
      ?? Frage            steht über den Antworten. Vor jeder Wahl muss klar sein, worum es geht: entweder eine ??-Zeile oder jemand hat eben etwas gefragt
      ? Antwort {wirkung} -> marke      aufeinanderfolgende ?-Zeilen gehören zusammen
-     % heil 70, wund 10, gefangen 5 kann.haft      Schicksal: springt gewichtet zu einer Marke, Wort dahinter ist Bedingung
+     ?> Text             gehört zur Antwort darüber: was daraus wird. Nach einer Wahl darf nicht einfach das nächste Blatt kommen
+     % heil 70, wund 10, gefangen 5 kann.gefangen  Schicksal: springt gewichtet zu einer Marke, Wort dahinter ist Bedingung
      {dann wirkung}      :marke        -> marke        -> ende
      ! niemandsland    ein Einsatz zu Fuß (src/k2/boden). Danach geht es bei der Marke weiter, die so heißt wie sein Ausgang (heim, gefangen …).
                        Was er melden kann, steht als einsaetze am Akt; wer ihn nicht spielt, bekommt eine Zeile aus raffer erzählt. §tote und so weiter sind seine Zahlen, §§tote schreibt sie als Wort
@@ -23,6 +24,7 @@ function liesText(t) {
     z = z.trim(); if (!z) continue;
     let c = null, m;
     if (m = z.match(/^\{wenn ([^}]+)\}\s*(.*)$/)) { c = m[1].trim(); z = m[2]; }
+    if (z[0] === '?' && z[1] === '>') { if (!wahl) throw new Error('Folge ohne Antwort: ' + z); (wahl.o.at(-1).f ||= []).push({ t: z.slice(2).trim(), c }); continue; }
     if (z[0] === '?' && z[1] !== '?') {
       m = z.match(/^\?\s*(.*?)\s*(?:\{([^}]*)\})?\s*(?:->\s*(\w+))?$/);
       if (!wahl) ops.push(wahl = { k: 'wahl', o: [] });
@@ -61,14 +63,14 @@ function setze(L, t, r) {
 const EINS = {}; // Einsätze: Name -> { modul, n, art, wahl, laedt, meldet, raffer: [{ g, aus, w, zahl, t }], probe, schluss }, kommen aus den Akten
 const ZAHLWORT = 'null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf'.split(' ');
 function ablauf(L, text, r, danach) {
-  const { ops, marke } = liesText(text), k = { L, r }; let pc = 0, offen = null, n = 0, aus = 0, lauf = null, zahl = {}, vorab = null;
+  const { ops, marke } = liesText(text), k = { L, r }; let pc = 0, offen = null, n = 0, aus = 0, lauf = null, zahl = {}, vorab = [];
   const geh = z => { if (z === 'ende') pc = ops.length; else if (z in marke) pc = marke[z]; else throw new Error('Marke fehlt: ' + z); };
-  const nimm = (ende, z = {}, t) => { lauf = null; zahl = z; geh(ende); vorab = t ? { k: 'text', t: setze(L, t, r) } : null; };
+  const nimm = (ende, z = {}, t) => { lauf = null; zahl = z; geh(ende); vorab = t ? [{ k: 'text', t: setze(L, t, r) }] : []; };
   return {
     weiter() {
       if (offen) throw new Error('Erst wählen');
       if (lauf) { const q = ziehe(L, EINS[lauf].raffer.map(q => [q, q.g])); wirke(L, q.w, r); nimm(q.aus, q.zahl, q.t); }
-      if (vorab) { const z = vorab; vorab = null; return z; }
+      if (vorab.length) return vorab.shift();
       while (pc < ops.length) {
         const o = ops[pc++]; if (++n > 2000) throw new Error('Szene läuft im Kreis');
         if (o.c && !wenn(o.c, k)) continue;
@@ -87,7 +89,7 @@ function ablauf(L, text, r, danach) {
       return null;
     },
     melde({ aus: ende, w = {}, zahl: z }) { for (const f in w) if (w[f] && FAKTEN[f]) merke(L, f); nimm(ende, z); }, // was keinen Satz im Logbuch hat, bleibt im Einsatz
-    bald: () => !vorab && !lauf && (pc >= ops.length || ops[pc].k === 'wahl' || ops[pc].k === 'frage'), leer: () => pc >= ops.length, // kommt als Nächstes eine Frage (oder nichts mehr)?
-    waehle(i) { const q = offen[i]; offen = null; wirke(L, q.e, r); if (q.z) geh(q.z); return q; },
+    bald: () => !vorab.length && !lauf && (pc >= ops.length || ops[pc].k === 'wahl' || ops[pc].k === 'frage'), leer: () => pc >= ops.length, // kommt als Nächstes eine Frage (oder nichts mehr)?
+    waehle(i) { const q = offen[i]; offen = null; wirke(L, q.e, r); if (q.z) geh(q.z); for (const f of q.f || []) if (!f.c || wenn(f.c, k)) { const t = setze(L, f.t, r); if (t) vorab.push({ k: 'text', t }); } return q; },
   };
 }

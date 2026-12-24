@@ -3,7 +3,7 @@
 /* Akt II: Die Ritter, 1914–1916. Zeitraffer-Fassung. */
 K2.akt({ nr: 2, titel: 'Die Ritter', zeit: '1914-11..1916-12', frage: 'Haben Sie freiwillig gedient?',
 kalender: { // Tage, an denen man nur an einem Ort sein kann: [was los ist, Frage]
-  '1914-12-24': ['Der erste Heilige Abend im Krieg. An der Front schießt seit Mittag kaum jemand. Einer aus eurer Abteilung sitzt drüben in Gefangenschaft. In der Scheune hat jemand eine Tanne aufgestellt.', 'Wo bist du an diesem Abend?'],
+  '1914-12-24': ['Der erste Heilige Abend im Krieg. An der Front schießt seit Mittag kaum jemand. Einer aus eurer Abteilung sitzt drüben in Gefangenschaft, und ihr habt ein Paket für ihn geschnürt. In der Scheune hat jemand eine Tanne aufgestellt.', 'Wo bist du an diesem Abend?'],
 },
 fakten: {
   weihnachtspaket: 'Du hast an Weihnachten 1914 ein Paket über einem feindlichen Platz abgeworfen.', gas_gesehen: 'Du hast das Gas bei Ypern von oben gesehen und gemeldet.', gas_verschwiegen: 'Du hast das Gas bei Ypern gesehen und „Dunst“ geschrieben.',
@@ -108,7 +108,7 @@ offizier: Bis die nächste fertig ist, vergeht ein halbes Jahr. So lange sitzen 
 ?? Wohin gehst du, solange der Riese steht?` },
 gefa: { n: 'Gefangen in England', zeit: '1915-07..1916-12', ort: 'Donington Hall', bei: 'haft england', fall: 'gefangen >= 1', dann: 'englisch', weiter: 'lager17 mjs jasta', t: `
 @ gut birken +zaun | englaender l | du mr feldgrau barhaupt | offizier r weit
-> Der Motor ist getroffen, unter dir ist die falsche Seite, und du landest dort, wo gerade Platz ist. [kam.seef ? Ein englisches Boot zieht dich aus dem Wasser. | Zwei Engländer helfen dir aus der Maschine.] Einer nimmt dir die Pistole ab und gibt dir dafür eine Zigarette. Für dich ist der Krieg vorerst zu Ende.
+> Man nimmt dir die Pistole ab und gibt dir dafür eine Zigarette. Dann ein Schiff und ein Zug mit verhängten Fenstern. Für dich ist der Krieg vorerst zu Ende.
 > Das Lager ist ein Landschloss mit Hirschen im Park und Stacheldraht davor. Ihr bekommt Tee. Du lernst Englisch aus der Times, die zwei Tage alt ist und mehr weiß als eure Briefe.`, weg: `
 @ zelle nacht | offizier l nah | du mr feldgrau barhaupt | soldat r weit
 > Im Winter wird das Schloss geräumt, ihr sollt in ein Barackenlager weiter im Norden. Auf der Fahrt dorthin hält der Lastwagen in einem Dorf, und der Posten geht um die Ecke. Ein Offizier neben dir sagt nur ein Wort.
@@ -139,25 +139,30 @@ beobachter: Dann vergesse ich jetzt, dass ich gefragt habe.
 alter: Da reißt er. Morgen. Vielleicht übermorgen. Ich höre das.
 ?? In zehn Minuten sollst du starten. Glaubst du ihm?
 ? Ja. Die Maschine bleibt stehen, bis der Zylinder getauscht ist. {otto.bez +2, motor +1}
+?> Beim Ausbauen bricht der Zylinder in Ottos Händen, genau an der Stelle. Er hält dir die beiden Hälften hin und sagt nichts.
 ? Nein. Man sieht ja nichts. Du fliegst. {nerven +1} -> flieg
 -> ende
 :flieg
 @ flugplatz | doppel 60 66 s110 boden steht | alter l +schluessel | du r muede
 > Es hält. Es hält genau bis zum eigenen Platz. Otto hat schon das Ersatzteil in der Hand und sagt nichts.
 ` },
-{ id: 'weihnacht14', art: 'tag', zeit: '1914-12-24', bei: 'ffwest seef lehrw', wahl: 'Das Paket über dem feindlichen Platz abwerfen.', t: `
+{ id: 'weihnacht14', art: 'tag', zeit: '1914-12-24', bei: 'ffwest seef lehrw', wahl: 'Das Paket hinüberfliegen und über dem feindlichen Flugplatz abwerfen.', t: `
 @ front schnee | taube 58 30 s150 g-24 r16 | kiste 44 62 s30
-> Einer von euch sitzt drüben in Gefangenschaft. Ihr schnürt ein Paket: Socken, Tabak, ein Bild. Du wirfst es über ihrem Flugplatz ab und wackelst mit den Flügeln. Niemand schießt.
+> Socken, Tabak, ein Bild von seiner Frau. Du wirfst das Paket für euren Gefangenen über ihrem Flugplatz ab und wackelst mit den Flügeln. Niemand schießt.
 ?? Unten kommen Männer aus den Zelten und sehen herauf. Was tust du?
 ? Noch eine Runde drehen. {weihnachtspaket ~egon, nerven -1}
+?> Einer nimmt die Mütze ab und winkt damit. Egon sagt auf dem ganzen Rückweg kein Wort, und das kommt selten vor.
 ? Schnell nach Hause. {weihnachtspaket ~egon}
+?> Egon sieht sich noch lange um. Sie stehen um das Paket herum und heben es nicht auf, solange ihr zu sehen seid.
 ` },
 { id: 'weihnacht14b', art: 'tag', zeit: '1914-12-24', bei: 'ffwest montf seef lehrw', wahl: 'In der Scheune bleiben und mit den anderen singen.', t: `
 @ scheune nacht | soldat l spricht | flieger ml lacht +glas | soldat mr barhaupt | du r
 > Einer hat eine Mundharmonika, einer hat Rum. Um elf singen alle. Um zwölf hört man von drüben dasselbe Lied mit anderen Worten.
 ?? Was tust du?
 ? Mitsingen. {ruf_truppe +1}
+?> Dein Nachbar singt falsch und weint dabei. Morgen früh wird es der Rum gewesen sein.
 ? Hinausgehen und denen drüben zuhören. {wissen +1}
+?> Drüben singen sie etwas langsamer. Bei der letzten Strophe sind beide Seiten gleich weit.
 ` },
 { id: 'gelbe_wolke', art: 'fest', zeit: '1915-04-22', bei: 'ffwest', t: `
 @ front abend | rauch 20 78 s90 | rauch 44 80 s110 | rauch 70 78 s90 | taube 76 18 s60
@@ -165,7 +170,9 @@ alter: Da reißt er. Morgen. Vielleicht übermorgen. Ich höre das.
 = maschine
 # Meldung, 22. April 1915, 18.40 Uhr:
 ? „Wolke aus eigener Stellung. Keine Bewegung beim Gegner.“ {gas_gesehen ~egon #meldung, wissen +2}
+?> Die Meldung geht nach oben. Zurück kommt nur eine Frage: ob die Wolke auch weit genug gezogen sei.
 ? „Starker Dunst, keine Sicht.“ {gas_verschwiegen ~egon #meldung, wissen +2, schuld +1}
+?> Der Stab ist zufrieden. Nachts riecht deine Jacke nach etwas, das du nicht kennst, und du hängst sie vor das Zelt.
 ` },
 { id: 'harlow', art: 'fest', zeit: '1916-03..1916-10', bei: 'jagd1', wenn: '!harlow.kennt', gew: 3, t: `
 @ luft | brite 66 46 s190 g200 r12 | eindecker 20 74 s90 g-20
@@ -192,6 +199,7 @@ alter: Da reißt er. Morgen. Vielleicht übermorgen. Ich höre das.
 ?? Spielst du mit dem Mann, der dich bewacht?
 ? Du nimmst Weiß. {harlow.kennt = 1, harlow.bez +2, harlow.schuld +1} -> weiss
 ? Nein. {harlow.kennt = 1}
+?> Er stellt die Figuren trotzdem auf und spielt gegen sich selbst. Morgen Abend, sagt er, sei er wieder hier.
 -> ende
 :weiss
 harlow (froh): Gut. Ich verliere ungern gegen jemanden, der nur höflich ist.
@@ -201,7 +209,9 @@ harlow (froh): Gut. Ich verliere ungern gegen jemanden, der nur höflich ist.
 > Immelmann ist gefallen. Die einen sagen, ein Engländer war es. Die anderen sagen, sein eigener Propeller. Dann hat das Maschinengewehr nicht im Takt geschossen, und die eigenen Kugeln haben ihn umgebracht. Im Gras findest du ein Propellerblatt, wie abgesägt.
 ?? Dieselbe Maschine fliegt ihr alle. Was machst du mit dem Blatt?
 ? Es dem Kommandeur zeigen. {wissen +1}
+?> Er fährt mit dem Daumen über die glatte Kante. Am nächsten Tag lässt er an allen Maschinen den Takt der Gewehre neu einstellen. Einen Grund nennt er nicht.
 ? Es liegen lassen. Niemand will das hören. {ruf_truppe +1}
+?> In der Zeitung steht, kein Gegner habe ihn je besiegt. Das stimmt vielleicht sogar.
 ` },
 { id: 'boelcke', art: 'fest', zeit: '1916-09..1916-10-20', bei: 'eind', t: `
 @ messe | boelcke l zeigt | tafel 50 62 s110 | flieger r hinten barhaupt | du mr hinten
@@ -209,7 +219,9 @@ harlow (froh): Gut. Ich verliere ungern gegen jemanden, der nur höflich ist.
 > Am 28. Oktober stößt er in der Luft mit einem seiner besten Freunde zusammen und stirbt.
 ?? Am Abend danach steht das Brett noch da. Was nimmst du von ihm mit?
 ? Das Brett mit seiner Kreideschrift. {boelcke_regeln #kreidetafel}
+?> Du trägst es vorsichtig hinaus, damit die Kreide nicht verwischt. Den Strich unter „Rückweg“ sieht man noch lange.
 ? Die Regeln. Du lernst sie auswendig. {boelcke_regeln}
+?> Es sind acht. Du sagst sie vor jedem Start auf, wie andere das Vaterunser.
 ` },
 { id: 'lohmann', art: 'fest', zeit: '1916-08..1916-12', bei: 'jagd1', rolle: { neuling: 'neu: lohmann' }, dann: 'trifft neuling', t: `
 @ flugplatz | neuling l froh leder haube | du r leder haube | doppel 58 66 s90 boden steht
@@ -217,6 +229,7 @@ harlow (froh): Gut. Ich verliere ungern gegen jemanden, der nur höflich ist.
 neuling: War ich das? Habe ich den?
 ? „Der gehört dir, Lohmann.“ {sieg_verschenkt ~otto, lohmann.bez +3, lohmann.schuld +2} -> gib
 ? Den Sieg für dich eintragen lassen. {sieg_behalten ~lohmann, siege +1, gemeldet +1, lohmann.bez -2}
+?> „Ach so“, sagt er. Dann hilft er den Mechanikern beim Putzen, bis es dunkel ist.
 -> ende
 :gib
 @ zelt nacht +tisch | neuling m +pinsel froh
@@ -227,7 +240,9 @@ neuling: War ich das? Habe ich den?
 > Ohne Beweis wird dir kein Luftsieg anerkannt. Du kriechst nachts zu dem Wrack und schneidest das Blech mit der Nummer heraus. Der Pilot sitzt noch darin.
 ?? Mit dem Blech ist der Sieg deiner. Was tust du?
 ? Ihm die Augen schließen und das Blech mitnehmen. {nummernblech #nummernblech, nerven +1}
+?> Auf dem Rückweg drückt die Kante gegen deine Rippen. Der Sieg wird anerkannt, mit Datum und Stempel.
 ? Das Blech dalassen und zurückkriechen. Dann zählt er nicht. {gemeldet +1}
+?> In der Liste steht: nicht bestätigt. Drüben werden sie ihn noch eine Weile vermisst nennen.
 ` },
 { id: 'judenzaehlung', art: 'fest', zeit: '1916-11-01..1916-11-10', wenn: 'jonas.lebt & !bei.haft', t: `
 = formular
@@ -235,16 +250,20 @@ neuling: War ich das? Habe ich den?
 > Das Kriegsministerium will wissen, wie viele Juden an der Front stehen. Es heißt, sie drückten sich. Du hast eine saubere Handschrift, also legt man dir die Liste hin. Auf deiner Seite steht ein Name, den du kennst: Herzfeld, Jonas.
 ?? Was machst du mit der Liste?
 ? Ausfüllen, wie befohlen. {judenzaehlung ~egon #liste, jonas.bez -2, wissen +1}
+?> Du schreibst seinen Namen so sauber wie die anderen. Das Ergebnis der Zählung wird nie veröffentlicht. Es passt nicht zu dem, was sie beweisen wollten.
 ? Die Liste leer zurückgeben. {zaehlung_verweigert ~egon, jonas.bez +2, jonas.schuld +1}
+?> Der Schreiber fragt, ob du krank bist. Dann legt er sie dem Nächsten hin, und der hat auch eine saubere Handschrift.
 ` },
-{ id: 'jonas_feldpost', zeit: '1915-05..1916-12', wenn: 'jonas.lebt', t: `
+{ id: 'jonas_feldpost', zeit: '1915-05..1916-12', wenn: 'jonas.lebt & !bei.haft', t: `
 = brief
 @ flugplatz | jonas ml froh leder haube | doppel 70 66 s110 boden steht
 ~ Ich fliege jetzt selbst. Beim Vater hängt mein Bild im Wartezimmer, zwischen den Zeugnissen. Er sagt, jetzt kann niemand mehr etwas gegen uns sagen.
 ~ Dein Jonas
 ?? Du hast eine halbe Stunde, bis die Feldpost geht. Was schreibst du ihm?
 ? Einen langen Brief, sechs Seiten. {jonas.bez +1}
+?> Auf Seite vier erklärst du ihm, wie man den Wind an den Kühen abliest. Auf Seite sechs bittest du ihn, niemandem etwas zu beweisen.
 ? Eine Karte: „Pass auf dich auf.“ {brief_kurz}
+?> Es passt alles darauf. Erst als die Post fort ist, fällt dir ein, was gefehlt hat.
 ` },
 /* Zu Fuß. Belegt sind der Tag und der Verlust der drei Zweisitzer (siehe src/k2/boden/20-niemandsland.js), alles andere steht im Nachwort der Szene. */
 { id: 'niemandsland', ort: 'An der Ancre', art: 'fest', zeit: '1916-11-16', bei: 'eind kag', wenn: 'egon.da', t: `

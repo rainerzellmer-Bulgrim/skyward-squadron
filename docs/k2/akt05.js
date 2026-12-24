@@ -87,9 +87,9 @@ regisseur: Können Sie das noch einmal machen, nur näher an der Kamera? Und bei
 ?? Was kommt nach dem Zirkus?` },
 fabr: { n: 'Fabrik und Inflation', zeit: '1920-06..1923', ort: 'Berlin', bei: 'berlin arm links', tuer: 'In die Fabrik, an die Drehbank.', ruf: 'Jeden Morgen um sechs. Der Lohn reicht für die Woche, solange das Geld die Woche übersteht.', dann: 'motor +1, august.bez +1', weiter: 'bau seg lh', erbe: 'bau seg', einstieg: 1, t: `
 @ fabrik | arbeiter l | du ml kittel | arbeiter r weit
-> [held = hannes ? Du drehst Bolzen für Maschinen, die nicht fliegen. | Sie nehmen dich, weil deine Hände schnell sind und du nicht schwatzt.] Im Herbst 1923 wird der Lohn zweimal am Tag gezahlt, in Waschkörben, und du rennst damit zum Bäcker.`, weg: `
+> [held = hannes ? Du drehst Bolzen für Maschinen, die nicht fliegen. | Sie nehmen dich, weil deine Hände schnell sind und du nicht schwatzt.] Am Freitag gibt es die Lohntüte. Sie wird jeden Monat dicker, und was man dafür bekommt, wird jeden Monat weniger.`, weg: `
 @ fabrik abend | arbeiter l | du mr
-> Im November 1923 kostet ein Brot zweihundert Milliarden Mark. Im Dezember kostet es dreißig Pfennig, und in der Fabrik ist es plötzlich ruhig. Wer Arbeit hat, wird gezählt.
+> Im Herbst 1923 wird der Lohn zweimal am Tag gezahlt, in Waschkörben, und du rennst damit zum Bäcker. Im November kostet ein Brot zweihundert Milliarden Mark. Im Dezember kostet es dreißig Pfennig, und in der Fabrik ist es plötzlich ruhig. Wer Arbeit hat, wird gezählt.
 arbeiter: Die Hälfte muss gehen. Zwei Straßen weiter macht eine kleine Flugzeugfabrik auf. Seit letztem Jahr darf man wieder bauen, wenn der Motor klein genug ist.
 {wenn held = hannes}> Sie suchen einen, der zeichnen und rechnen kann. In deiner Schublade liegt ein eigener Entwurf. In der Rhön fliegen Studenten ohne Motor und brauchen einen, der es ihnen zeigt. Und die Linien, die Fahrgäste fliegen, suchen Piloten. Seit drei Jahren hast du nicht mehr am Steuer gesessen.
 {wenn held != hannes}> Dort suchen sie Näherinnen für die Bespannung. Und auf der Wasserkuppe in der Rhön bauen junge Leute Segelflugzeuge. Sie suchen jemanden, der sauber nähen und leimen kann, und dort oben kostet das Leben nichts.
@@ -149,8 +149,11 @@ freikorps (zorn): Ich zähle bis hundert. Dann räumen wir das Haus.
 ~ Willi
 ?? Willi will wissen, zu wem er gehen soll. Was schreibst du ihm?
 ? „Komm zu mir, ich finde etwas.“ {willi.weg = keine, willi.bez +1, willi.schuld +1}
+?> Er antwortet mit einem einzigen Wort: „Wann?“
 ? „Zu denen, die Brot verteilen.“ {willi.weg = rot, willi.bez +1}
+?> Er antwortet, Brot hätten sie beide. Aber die mit den roten Binden würden wenigstens nicht dazu singen.
 ? Nichts. Du kommst nicht dazu. {willi.weg = braun, willi.bez -1}
+?> Im nächsten Brief steht keine Frage mehr. Er habe jetzt Stiefel, schreibt er, neue.
 ` },
 { id: 'dorf', art: 'fest', zeit: '1919-05..1919-11', bei: 'balt', rolle: { fuehrer: 'neu: dietz' }, dann: 'trifft fuehrer', t: `
 @ dorf abend | fuehrer l zeigt | freikorps ml helm | du r
@@ -177,13 +180,16 @@ fuehrer: Dann eben alle Häuser.
 > Eine Reporterin der Vossischen will mitfliegen. Sie heißt Dora Lewin, trägt Männerschuhe und schreibt im Sturzflug weiter.
 reporterin: Was denken Sie da oben?
 ? „Dass der Motor halten soll.“ {dora.bez +2, interview #zeitung}
+?> Am Sonntag steht es in der Vossischen, als Überschrift. Es ist der erste Satz über das Fliegen, den in deiner Straße alle verstehen.
 ? „Schreiben Sie, dass es herrlich ist.“ {dora.bez +1, ruf_presse +1, interview #zeitung}
+?> Sie schreibt es auf und malt ein Fragezeichen dahinter. Gedruckt wird es ohne.
 ? „Nichts für die Zeitung.“ {dora.bez +2}
+?> Sie klappt das Heft zu und steckt sich den Stift hinter das Ohr. „Dann erzählen Sie es eben mir“, sagt sie.
 ` },
 { id: 'egon_zurueck', ort: 'Berlin', art: 'fest', zeit: '1920-02..1923-06', wenn: 'egon.lebt & egon.fort', t: `
 @ strasse regen | egon l mantel barhaupt froh +stock | du r
 {dann egon.fort = 0}
-> Vor dem Haus steht einer in einem englischen Mantel ohne Abzeichen. Du erkennst ihn erst am Lachen. Egon von Rathen hat drei Jahre Lager hinter sich. Das Bein ist noch dran, es biegt sich nur nicht mehr.
+> Vor dem Haus steht einer in einem englischen Mantel ohne Abzeichen. Du erkennst ihn erst am Lachen. Egon von Rathen hat drei Jahre Lager hinter sich[datum >= 1920-07-01 ? , und danach hat es noch gedauert, bis er dich gefunden hat. | .] Das Bein ist noch dran, es biegt sich nur nicht mehr.
 {wenn nl_egonweg}egon: Guten Tag, Wieland. Ich komme zu Fuß. Das letzte Stück kannte ich ja noch nicht.
 {wenn !nl_egonweg}egon (lacht): Sie haben vier Mann getragen, Wieland, mich nur zwei. Das nehme ich Ihnen übel.
 ?? Er steht noch in der Tür. Was antwortest du ihm?
@@ -212,22 +218,29 @@ egon (ernst): Ja. Mein eigener. Das ist ja das Dumme daran.
 {wenn !nl_bein & !nl_beinab & !nl_gefangen & !nl_egonweg}schwester: Sie sind der mit den Händen. Egon sagt, Sie hören einen Motor husten, bevor er krank ist.
 ?? Sie rückt auf dem Sofa ein Stück zur Seite. Egon winkt dich zum Schreibtisch. Zu wem gehst du?
 ? Zu ihr, den ganzen Abend. {elsbeth.bez +3}
+?> Sie gewinnt beim Schach, beim Rauchen und beim Schweigen. Um Mitternacht sagt sie, du dürfest wiederkommen.
 ? Zu Egon. Es geht um Geschäfte. {egon.bez +1, geld +1, elsbeth.bez +1}
+?> Es geht um drei Flugzeuge, die es offiziell nicht gibt. Als ihr fertig seid, ist das Sofa leer. Auf deinem Platz liegt ihr Buch, aufgeschlagen.
 ` },
 { id: 'martha_frieden', ort: 'Berlin', zeit: '1919-02..1923', wenn: 'martha.da & martha.bez >= 1 & !ehe', t: `
 @ strasse | martha ml muede | du mr
 > Martha arbeitet jetzt an der Charité. Ihr esst Brot auf einer Bank, und sie sagt, wie viele diese Woche gestorben sind.
 ?? Sie sieht dich an, zum ersten Mal an diesem Abend. Was tust du?
 ? Sie fragen, ob du sie morgen wieder abholen darfst. {martha.bez +2}
+?> „Um sieben“, sagt sie. „Und bring Brot mit. Meins ist alle.“
 {wenn morphium >= 1}? Sie um ein Rezept für Morphium bitten. {morphium +1, martha.bez -1}
+?> Sie schreibt es aus, auf dem Knie, sehr leserlich. Dann steht sie auf, bevor das Brot gegessen ist.
 ? Zuhören und nichts sagen. {martha.bez +1}
+?> Nach einer Weile redet sie von denen, die leben. Es sind mehr, als man denkt.
 ` },
 { id: 'helme', art: 'fest', zeit: '1920-03-13', bei: 'berlin', t: `
 @ strasse | soldat l helm seite | soldat 32 helm seite | soldat 47 helm seite | du r nah
 > Die Marine-Brigade Ehrhardt marschiert durch das Brandenburger Tor. Auf den Stahlhelmen ist mit weißer Farbe ein Hakenkreuz gemalt. Du hast das Zeichen schon irgendwo gesehen, auf einer Kachel vielleicht. Sie wollen die Regierung stürzen. Die Gewerkschaften rufen zum Generalstreik auf: Keiner arbeitet, bis sie wieder abziehen.
 ?? [august.lebt ? Dein Vater hat die Werkstatt schon abgeschlossen. | Die Straßenbahn fährt schon nicht mehr.] Was tust du?
 ? Stehen bleiben und zusehen. {helm_gesehen}
+?> Nach vier Tagen ziehen sie wieder ab. Das Zeichen auf den Helmen behalten sie.
 {wenn august.lebt}? Mit deinem Vater streiken. {helm_gesehen, august.bez +2, ruf_grund +1}
+?> Vier Tage lang gibt es kein Licht, kein Wasser und keine Bahn. Dann ziehen sie ab. Dein Vater schließt die Werkstatt auf und sagt, so viel habe er noch nie mit Nichtstun erreicht.
 ` },
 { id: 'maass', art: 'fest', zeit: '1921-02..1921-11', bei: 'osth schm werkst zirk', rolle: { kommissar: 'neu: maass' }, dann: 'trifft kommissar', wenn: 'geld >= 2 | scheune', t: `
 @ halle nacht | kommissar ml | kiste 56 92 s110 | du r leder
@@ -235,7 +248,9 @@ egon (ernst): Ja. Mein eigener. Das ist ja das Dumme daran.
 ?? Er weiß, dass etwas in den Kisten war, aber nicht was: Gewehre. Was sagst du ihm?
 ? Nichts. {schmuggel ~maass #akte, maass.weiss = 1} -> still
 ? Den Namen eines anderen. {schmuggel ~maass #akte, schuld +1, maass.weiss = 2}
+?> Er schreibt ihn auf. Er schreibt auch auf, wie lange du gezögert hast.
 ? Die Wahrheit. Du hast geflogen, und du hast es geahnt. {schmuggel ~maass #akte, vorstrafe #strafregister, geld -1}
+?> Er setzt die Brille auf und schreibt mit. Es gibt eine Geldstrafe und einen Eintrag im Strafregister. Zum Abschied gibt er dir die Hand.
 -> ende
 :still
 kommissar: Gut. Dann lege ich das einmal zu den Sachen, die Zeit haben.
@@ -245,22 +260,29 @@ kommissar: Gut. Dann lege ich das einmal zu den Sachen, die Zeit haben.
 > Frau Kasulke von gegenüber steht im Treppenhaus. Sie bittet nicht. Sie sieht nur auf den Sack Kartoffeln, den du die Treppe hochträgst. Ihre Ersparnisse reichen seit letzter Woche noch für ein Brot.
 ?? Was tust du?
 ? Ihr die Hälfte der Kartoffeln geben. {kartoffeln ~kasulke, kasulke.bez +3}
+?> Sie hält die Schürze auf und zählt nicht nach. Am Abend riecht das ganze Treppenhaus nach Bratkartoffeln.
 ? Guten Abend sagen und aufschließen. {kartoffeln_nein ~kasulke, kasulke.bez -2}
+?> Als du dich umdrehst, ist ihre Tür schon zu. Am nächsten Tag grüßt sie nicht.
 ` },
 { id: 'odeonsplatz', ort: 'München', art: 'tag', zeit: '1923-11-09', bei: 'zirk junk', wahl: 'In München sein, wo etwas geschehen soll.', t: `
 @ strasse rauch | goering ml weit sitzt wunde mantel | polizist 62 weit liegt | sa l weit | du r nah angst
 > Vor der Feldherrnhalle fallen Schüsse, eine Minute lang. Hitlers Leute wollten die Macht, die Polizei hat die Straße gesperrt. Ein Mann schleppt sich mit einer Wunde in der Hüfte hinter einen Steinlöwen. Es ist Göring[goering.merkt ? , dein letzter Kommandeur].
 ?? Der Lärm ist vorbei, und niemand kümmert sich um die Verwundeten. Was tust du?
 ? Für Göring einen Arzt holen. {odeonsplatz, goering_geholfen, goering.merkt = 2}
+?> Bis der Arzt kommt, hat ihn die Frau aus dem Haus nebenan schon verbunden. Sie heißt Ballin und ist Jüdin.
 ? Dem jungen Polizisten helfen, der vor dir auf dem Pflaster liegt. {odeonsplatz, ruf_truppe +1}
+?> Er fragt, ob er tot ist. Nein, sagst du. Vier seiner Kameraden sind es.
 ? Weggehen. {odeonsplatz}
+?> Hitler wird zu fünf Jahren verurteilt und ist nach neun Monaten wieder frei. Alle halten die Sache damit für erledigt.
 ` },
 { id: 'november23', art: 'tag', zeit: '1923-11-09', bei: 'zirk junk', wahl: 'Den Lohn abholen, bevor er nichts mehr wert ist.', t: `
 @ strasse | du ml tasche geht weit | koffer 40 92 s110 | koffer 52 92 s110 | frau r
 > Der Lohn füllt zwei Säcke. Jetzt am Mittag reicht er für ein Paar Schuhe, am Abend nur noch für Schnürsenkel.
 ?? Der Händler hat noch zwei Paar. Welches nimmst du?
 ? Das kleine, für Lene. {lene.bez +1}
+?> Es ist zwei Nummern zu groß. Lene stopft Zeitung hinein und zieht es drei Tage lang nicht aus.
 ? Das große, für dich. {}
+?> Auf dem Preiszettel stehen zwölf Nullen. Die Schuhe halten sieben Jahre.
 ` },
 { id: 'fluss', art: 'fest', zeit: '1920-09..1923', bei: 'kol', t: `
 @ fluss | see 66 36 s110 g200 | krokodil 40 90 s100 | fremder 22 weit hemd barhaupt winkt
@@ -268,6 +290,7 @@ kommissar: Gut. Dann lege ich das einmal zu den Sachen, die Zeit haben.
 ?? Du fliegst die Post, und das Wasser treibt voller Holz. Wie hilfst du ihm?
 ? Auf dem Wasser aufsetzen und ihn holen. {gerettet +1, kunst +1} -> ja
 ? Ihm den Postsack hinunterwerfen, damit er sich wehren kann, und Hilfe schicken. {ruf_truppe +1}
+?> Du siehst noch, dass er trifft. Am Abend holt ihn ein Boot. Sieben Briefe haben Bissspuren.
 -> ende
 :ja
 > Er heißt Aurelio, hat Fieber und ein Notizbuch voller Käfer. Einen davon schenkt er dir. Der Käfer sitzt noch heute auf dem Armaturenbrett.
@@ -277,14 +300,18 @@ kommissar: Gut. Dann lege ich das einmal zu den Sachen, die Zeit haben.
 > Der Schmied, von dem du Russisch lernst, hat sieben Wörter für Hunger und eines für Aluminium. Heute bringt er dir das Wort für „morgen“ bei. Er lacht dabei. Er hat heute noch nichts gegessen, das merkst du daran, wie er dein Brot ansieht.
 ?? Was gibst du ihm dafür?
 ? Dein Brot. {ruf_truppe +1, wissen +1}
+?> Er bricht es in zwei Hälften und schiebt dir die größere zurück.
 ? Etwas, das ihm länger hilft: Du zeigst ihm, wie man Flugzeugblech nietet. {motor +1}
+?> Am Abend hat er es heraus. Von Montag an nietet er in der Flugzeughalle, und dort gibt es Mittagessen.
 ` },
-{ id: 'schacher', zeit: '1922-06..1923', wenn: 'geld >= 4', t: `
+{ id: 'schacher', zeit: '1922-06..1923', wenn: 'geld >= 4 & !bei.fern', t: `
 @ stube | alte ml +geige traurig | du r mantel homburg
 > Eine Witwe verkauft dir eine Geige für Butter.
 alte: Werden Sie sie manchmal spielen?
 ? „Ja“, sagen. {geige, schuld +1}
+?> Sie glaubt es und geht. Die Geige hängt von da an an der Wand, und wer fragt, dem sagst du, sie sei verstimmt.
 ? Ihr die Butter schenken. {geld -1, ruf_truppe +1}
+?> Dafür spielt sie dir etwas vor, im Stehen, im Mantel. Dann legt sie die Butter in den Geigenkasten.
 ` },
 ] });
 })();

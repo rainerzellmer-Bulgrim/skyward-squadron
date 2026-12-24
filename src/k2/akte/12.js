@@ -1,7 +1,7 @@
 /* Akt XII: Letzte Runde, 1945. Zeitraffer-Fassung. */
 K2.akt({ nr: 12, titel: 'Letzte Runde', zeit: '1945-01..1945-05', frage: 'Wo befanden Sie sich am 8. Mai 1945?',
 kalender: { // Tage, an denen man nur an einem Ort sein kann: [was los ist, Frage]
-  '1945-02-13': ['Du bist mit der Bahn auf dem Weg nach Westen. In Görlitz teilt sich die Strecke. Ein Zug fährt über Dresden, der andere macht den Umweg über Cottbus nach Leipzig. Beide sind überfüllt.', 'Welchen nimmst du?'],
+  '1945-02-13': ['Auf deinem Zettel mit Stempel steht: [held.fliegt ? eine Kiste Ersatzteile | zwei Koffer mit Akten], von Görlitz nach Leipzig, dringend. Hinter dir ist die Front, um dich herum sind Flüchtlinge. Ein Zug fährt über Dresden, der andere macht den Umweg über Cottbus. Beide sind überfüllt.', 'Welchen nimmst du?'],
 },
 fakten: {
   bodenplatte: 'Du bist am 1. Januar 1945 mit Schülern über Holland geflogen.', dresden: 'Du warst am 13. Februar 1945 in Dresden.', rammen_verhindert: 'Du hast im April 1945 Achtzehnjährige am Boden gehalten.', rammen_erlaubt: 'Du hast im April 1945 Achtzehnjährige starten lassen.', weisse_fahne: 'Du hast ein Dorf übergeben.', ostsee_gerettet: 'Du hast 1945 Flüchtlinge über die Ostsee geflogen.',
@@ -35,7 +35,7 @@ frau: Sie könnten uns drüben gleich dalassen, ja? Irgendwo, wo kein Krieg mehr
 {wenn frei.zeuge}> Ein Engländer hat dich gefragt, was du über die Schiffe weißt, die im Januar gesunken sind, und über alles davor. Er hat gesagt, in Nürnberg werde man Zeugen brauchen.
 > Oder du gehst nach Berlin, wo es im Augenblick gar nichts gibt. Nicht einmal Fragen.
 ?? Wohin nach dem letzten Flug?` },
-berl: { n: 'Berlin zu Fuß', zeit: '1945-01..1945-05', ort: 'Berlin', bei: 'berlin zufuss', tuer: 'Zu Fuß nach Berlin, in die Trümmer.', ruf: 'Dort kämpfen jetzt Jungen und Großväter. Es ist die Stadt, in der du zu Hause bist.', dann: 'nerven +2', weiter: 'sow spr ddr grab', erbe: 'spr ddr grab', einstieg: 1, t: `
+berl: { n: 'Berlin zu Fuß', zeit: '1945-01..1945-05', ort: 'Berlin', bei: 'berlin zufuss', tuer: '[bei.berlin ? In Berlin bleiben, zwischen den Trümmern. | Zu Fuß nach Berlin, in die Trümmer.]', ruf: 'Dort kämpfen jetzt Jungen und Großväter. Es ist die Stadt, in der du zu Hause bist.', dann: 'nerven +2', weiter: 'sow spr ddr grab', erbe: 'spr ddr grab', einstieg: 1, t: `
 @ keller | frau l kopftuch +koffer | du r +lampe
 > Die Keller sind verbunden, durch Löcher in den Brandmauern. Man kann von der Kantstraße bis zum Savignyplatz gehen, ohne den Himmel zu sehen. Dort oben ist nur Rauch.`, weg: `
 @ ruinen rauch | rotarmist l | du mr | frau r weit
@@ -73,7 +73,7 @@ englaender: Ihr Vertrag ist zu Ende, die Einbürgerung wäre eine Formsache. In 
 > Berlin wäre hier. Es soll dort keine Straße mehr geben, die man wiedererkennt.
 {wenn frei.zeuge}englaender: Oder Nürnberg. Da stellen wir die Herren vor Gericht. Wir brauchen Leute, die gesehen haben, was war. Und die Sprache können, in der es befohlen wurde.
 ?? Wo gehörst du hin?` },
-bef: { n: 'Befreit', zeit: '1945-01..1945-05', ort: 'Berlin', bei: 'befreit', tuer: 'Stillhalten, bis das Schießen aufhört.', ruf: 'Die Front kommt jeden Tag näher. Wer jetzt noch entdeckt wird, wird erschossen.', dann: 'nerven +1', weiter: 'zeuge usa ddr bruecke', erbe: 'zeuge usa ddr', einstieg: 1, t: `
+bef: { n: 'Befreit', zeit: '1945-01..1945-05', ort: 'Berlin', bei: 'befreit', tuer: '[bei.kz ? Durchhalten, bis jemand das Tor aufmacht. | Stillhalten, bis das Schießen aufhört.]', ruf: '[bei.kz ? Nachts hört man die Front. Manche wetten ihr Brot darauf, wer zuerst da ist, die Russen oder die Amerikaner. | Die Front kommt jeden Tag näher. Wer jetzt noch entdeckt wird, wird erschossen.]', dann: 'nerven +1', weiter: 'zeuge usa ddr bruecke', erbe: 'zeuge usa ddr', einstieg: 1, t: `
 @ ruinen | rotarmist l +gewehr | du mr
 > [untergetaucht ? Ein sowjetischer Soldat mit Ohrenklappen steht in der Laube und zielt auf dich. Du sagst deinen Namen, den richtigen, zum ersten Mal seit einem Jahr. | [kam.maq ? Du bist noch vor den Panzern in Berlin. Zehn Wochen lang sitzt ihr zu dritt in einem Keller, dann geht die Tür auf, und ein sowjetischer Soldat zielt auf euch. Du hebst die Hände und den Pass, den falschen. | Das Tor steht offen, und keiner geht hinaus. Ein Panzer hält davor. Der Mann darin nimmt die Mütze ab.]]`, weg: `
 @ amt +tisch | dame l +buch | du mr
@@ -106,33 +106,41 @@ russe: Wir bauen hier einen neuen Staat. Es gibt Posten für Leute, die auf der 
 ?? Wo steigst du aus?` },
 },
 szenen: [
-{ id: 'bodenplatte', art: 'fest', zeit: '1945-01-02..1945-01-06', bei: 'bod', t: `
+{ id: 'bodenplatte', art: 'fest', zeit: '1945-01-02', bei: 'bod', t: `
 @ land schnee | me109 30 24 s90 g-24 | me109 62 38 s140 g-24 | flak 84 88 s70
-> Am Neujahrsmorgen fliegt ihr in Baumhöhe nach Holland. Ihr sollt die feindlichen Flugzeuge am Boden zerstören. Die eigene Flak weiß von nichts und schießt gut. Hinter dir waren elf Schüler. Du landest mit vier.
+> Am Neujahrsmorgen seid ihr in Baumhöhe nach Holland geflogen, um die feindlichen Flugzeuge am Boden zu zerstören. Die eigene Flak wusste von nichts und schoss gut. Hinter dir waren elf Schüler. Gelandet bist du mit vier.
 ?? Morgen soll wieder geflogen werden. Was tust du heute Abend?
 ? Den sieben Müttern schreiben. {bodenplatte @Holland, nerven +2, ruf_truppe +1}
+?> Du schreibst siebenmal, dass es schnell ging. Beim vierten Brief glaubst du es nicht mehr.
 ? Den vieren zeigen, wie man einen Motorschaden hat und am Boden bleibt. {bodenplatte @Holland, gerettet +2, akte +1}
+?> Am nächsten Morgen springt bei vieren der Motor nicht an. Der Kommandeur sieht dich an und sagt, das müsse am Frost liegen.
 ` },
-{ id: 'dresden', art: 'tag', zeit: '1945-02-13', bei: 'zufuss ostsee', wahl: 'In Dresden umsteigen. Dort war noch nie etwas.', held: 'alle', t: `
+{ id: 'dresden', ort: 'Dresden', art: 'tag', zeit: '1945-02-13', bei: 'berl ostsee', wahl: 'In Dresden umsteigen. Dort war noch nie etwas.', held: 'alle', t: `
 @ strasse nacht | kind ml froh | kind 40 froh | du r
 > Faschingsdienstag, Kinder mit Papphüten. Um 22.13 Uhr fällt das erste Licht, eine grüne Leuchtbombe. Auf dem Flugplatz draußen sitzen Nachtjäger angeschnallt und warten auf einen Startbefehl, der nicht kommt.
 ?? [held = lene ? Alle rennen. | Die Sirenen heulen.] Wohin läufst du?
 ? In den nächsten Keller, wie alle. {dresden @Dresden, nerven +3}
+?> Um halb zwei kommen sie ein zweites Mal. Gegen Morgen schlagt ihr die Wand zum Nachbarkeller ein und kommt drei Häuser weiter heraus. Viele andere kommen nicht heraus.
 ? Hinunter zur Elbe, auf die offenen Wiesen. {dresden @Dresden, nerven +3, gerettet +1}
+?> Das Gras ist nass und kalt, und das rettet euch. Um halb zwei kommen sie ein zweites Mal. Am Morgen fällt Asche, dazwischen ganze Buchseiten.
 ` },
-{ id: 'dresden_nicht', art: 'tag', zeit: '1945-02-13', bei: 'zufuss ostsee', wahl: 'Den Zug über Leipzig nehmen.', held: 'alle', t: `
+{ id: 'dresden_nicht', ort: 'Vor Leipzig', art: 'tag', zeit: '1945-02-13', bei: 'berl ostsee', wahl: 'Den Zug über Leipzig nehmen.', held: 'alle', t: `
 @ zug nacht | du l nah seite | herr r zu
-> Hinter Leipzig ist der Himmel im Südosten rot, obwohl die Sonne seit fünf Stunden fort ist. Dort liegt Dresden. Im Abteil redet jemand über Kaninchen.
+> Kurz vor Leipzig ist der Himmel im Südosten rot, obwohl die Sonne seit fünf Stunden fort ist. Dort liegt Dresden. Im Abteil redet jemand über Kaninchen.
 ?? In dem anderen Zug hättest du jetzt gesessen. Was tust du?
 ? Aus dem Fenster sehen, bis es nicht mehr zu sehen ist. {wissen +1}
+?> Es verschwindet erst, als der Zug in eine Kurve geht. Ein Sonnenuntergang, sagt einer im Abteil. Niemand widerspricht.
 ? Die Augen zumachen und schlafen. {}
+?> Es ist auch hinter den Lidern rot.
 ` },
 { id: 'rammen', art: 'fest', zeit: '1945-04-05..1945-04-07', bei: 'bod jv', t: `
 @ klasse | pimpf l froh leder haube | pimpf 30 ernst leder haube | pimpf 43 angst leder haube | du r
 > Freiwillige für einen Sondereinsatz, achtzehn Jahre alt, rosige Ohren. Sie sollen Bomber rammen und danach aussteigen, wenn es geht. Man bittet dich, ihnen vorher etwas Aufmunterndes zu sagen.
 ?? Zwanzig Gesichter sehen dich an. Was sagst du?
 ? „Eure Zündkerzen sind heute alle feucht. Ich habe nachgesehen.“ {rammen_verhindert ~otto, gerettet +3, akte +2, ruf_truppe +2}
+?> Es bleibt ganz still. Dann fängt der Erste an zu grinsen. Man droht dir mit dem Kriegsgericht, aber drei Tage später ist die Front da, und keiner fragt mehr nach Kerzen.
 ? Das Aufmunternde. {rammen_erlaubt, schuld +3}
+?> Sie stehen sehr gerade. Am Nachmittag kommen elf zurück.
 ` },
 { id: 'ostsee_flug', art: 'fest', zeit: '1945-02..1945-04', bei: 'ostsee', t: `
 @ hafen schnee | kind l mantel angst | kind 24 mantel | schwester 36 | herr 55 mantel homburg +koffer | du r
@@ -156,6 +164,7 @@ szenen: [
 ?? In zehn Minuten schießen die einen, und die anderen sind gleich da. Was tust du?
 ? Das Laken selbst hinaushängen, am Kirchturm. {weisse_fahne ~willi, gerettet +3, nerven +1} -> los
 ? Dem Wagen entgegengehen und das Standgericht in das falsche Dorf schicken. {weisse_fahne, gerettet +2, schuld +1}
+?> „Links“, sagst du, „immer links.“ Um vier hängt hier aus jedem Fenster ein Laken. Aus dem falschen Dorf hoffentlich keines.
 -> ende
 :los
 % heil 82, wund 10, gefallen 8
@@ -170,25 +179,29 @@ szenen: [
 {dann stirbt held Standgericht}
 > Das Laken hängt. Es hängt noch, als die Panzer kommen.
 ` },
-{ id: 'willi_45', ort: 'Berlin', zeit: '1945-01..1945-05', bei: 'berlin zufuss', wenn: 'willi.lebt & willi.weg != keine & willi.kennt', gew: 2, rolle: { alt: 'willi' }, t: `
+{ id: 'willi_45', ort: 'Berlin', art: 'fest', zeit: '1945-04-23..1945-05-01', bei: 'berlin zufuss', wenn: 'willi.lebt & willi.weg != keine & willi.kennt & !bei.haft', gew: 2, rolle: { alt: 'willi' }, t: `
 @ keller | alt ml sitzt muede | du r
 > [willi.weg = braun ? In einem Keller sitzt ein Volkssturmmann mit einer Armbinde und einem Fahrrad ohne Reifen. | In einem Keller sitzt ein Mann mit einer roten Armbinde, noch feucht von der Farbe.] Er teilt drei Zigaretten in sechs Teile. Es ist Willi.
 {wenn willi_geholt | gewarnt34}alt: Du hast mich mal aus einem Haus geholt. Jetzt zeig ich dir eins, wo keiner drin sucht.
 {wenn willi_gelassen}alt: Bis achtzig hast du gewartet. Ich hab mitgezählt.
 ?? Draußen kämpfen sie um jede Straße. Was gibst du Willi, was nimmst du von ihm?
 ? Du nimmst eine halbe Zigarette und setzt dich zu ihm. {willi_1945 ~willi, willi.bez +1}
+?> Ihr raucht sie, bis sie an den Fingern brennt. „Weißt du noch, der Zaun in Johannisthal“, sagt er, und mehr braucht ihr nicht.
 ? Du gibst ihm deinen Mantel. Mit der Binde am Arm erschießen ihn die einen oder die anderen. {willi_1945 ~willi, willi.bez +2, willi.schuld +1}
+?> Er ist ihm zu lang. Er krempelt die Ärmel hoch, lässt dir die Zigaretten da, alle sechs Teile, und geht durch den Hinterausgang.
 ` },
 { id: 'keller', art: 'fest', zeit: '1945-04-22..1945-05-02', bei: 'berl', held: 'alle', t: `
 @ keller | frau l sitzt kopftuch | alte 34 weit sitzt | du r
 > Von Haus zu Haus. In einem Keller backt jemand Brot. Im nächsten hängen zwei Soldaten an der Heizung, mit Schildern um den Hals: Feigling. Im dritten [kasulke.lebt & kasulke.kennt ? sitzt Frau Kasulke auf ihrem Koffer und sagt: „Sie schon wieder.“ | sitzt eine Frau auf ihrem Koffer und wartet auf die U-Bahn.]
 ?? Die Schilder hat die eigene Seite geschrieben, und sie ist noch in der Nähe. Was tust du?
 ? Hier unten bleiben und helfen, das Wasser zu tragen. {gerettet +1, nerven +1} -> los
+?> Zwölfmal gehst du zur Pumpe und zwölfmal zurück. Dazwischen zählst du die Einschläge.
 ? Weiter, von Keller zu Keller, bis zur eigenen Haustür. {nerven +1} -> los
+?> Du steigst durch Löcher in den Wänden, über Betten, Kohlen und Leute, die nicht aufsehen.
 :los
 % heil 86, wund 8, gefallen 6
 :heil
-> Die Tür steht noch. Nur das Haus darum herum hat sich verändert.
+> Als du deine Haustür wiedersiehst, steht sie noch. Nur das Haus darum herum hat sich verändert.
 -> ende
 :wund
 {dann verwundet +1}
@@ -196,49 +209,62 @@ szenen: [
 -> ende
 :gefallen
 {dann stirbt held Berlin}
-> Auf dem Weg zur Pumpe, mit zwei Eimern.
+> Auf dem Weg über einen Hof, zwanzig Schritte vor dem nächsten Keller.
 ` },
 { id: 'versteck_ende', art: 'fest', zeit: '1945-05-02..1945-05-08', bei: 'berlin befreit', held: 'alle', wenn: 'versteckt >= 1', t: `
 @ treppe | fremder ml seite muede | du r
-> Der Krieg ist hier vorbei. Einer von denen, die ihr versteckt habt, geht zum ersten Mal seit [versteck.jahre >= 3 ? vier | zwei] Jahren bei Tag die Treppe hinunter. Laut, mit Schuhen. Unten bleibt er stehen und kommt wieder herauf, weil es so hell ist.
+> Der Krieg ist hier vorbei. [held = hannes & (kam.kz44 | kam.lag43 | kam.hing) ? Als sie dich geholt haben, hat ein anderer aus dem Haus den Schlüssel genommen und weitergemacht. Wer es war, erfährst du erst heute. | ]Einer von denen, die ihr versteckt habt, geht zum ersten Mal seit [versteck.jahre >= 3 ? vier | zwei] Jahren bei Tag die Treppe hinunter. Laut, mit Schuhen. Unten bleibt er stehen und kommt wieder herauf, weil es so hell ist.
 ?? Unten steht die Haustür offen. Was tust du?
 ? Mit hinuntergehen. {verstecktes_leben ~kasulke, nerven -2}
+?> In der Haustür bleibt ihr beide stehen. Dann geht er den ersten Schritt, und nach zehn Metern zieht er die Jacke aus, so warm ist es.
 ? Am Fenster stehen bleiben und zusehen. {verstecktes_leben ~kasulke, nerven -1}
+?> Er geht bis zur Ecke und wieder zurück. Beim dritten Mal geht er um die Ecke.
 ` },
-{ id: 'marsch', art: 'fest', zeit: '1945-04-10..1945-04-28', bei: 'bef', held: 'alle', wenn: '!untergetaucht & (war.brot | akte >= 5)', t: `
+{ id: 'marsch', ort: 'Auf dem Marsch', art: 'fest', zeit: '1945-04-10..1945-04-28', bei: 'bef', held: 'alle', wenn: '!untergetaucht & (war.brot | akte >= 5)', t: `
 @ wald schnee | haeftling 18 weit geht | haeftling 30 weit geht muede | haeftling 42 weit geht | ss 74 weit helm +gewehr | du r nah
 > Vor der Befreiung kam der Marsch. Die SS räumt das Lager und treibt euch vor der Front her, zu fünft in der Reihe, in Holzschuhen. Wer stehen bleibt, wird erschossen. An einer Kurve steht der Wald drei Schritte neben der Straße, und der Posten sieht gerade nach vorn. Neben dir geht [war.brot ? der | ein] Uhrmacher aus Łódź. Allein kann er nicht mehr.
 ?? Drei Schritte, dann wärst du zwischen den Bäumen. Was tust du?
 ? Die drei Schritte. {todesmarsch, nerven +2}
+?> Ein Schuss fällt, aber da liegst du schon. Im selben Augenblick ist der Uhrmacher gestolpert, und alle haben zu ihm gesehen. Du weißt bis heute nicht, ob das ein Versehen war.
 ? Den Uhrmacher stützen und weitergehen. {gerettet +1, nerven +2, ruf_truppe +1}
+?> Er zählt eure Schritte mit den Lippen, wie Sekunden. Am dritten Morgen ist der Posten fort, und auf der Straße stehen Panzer mit einem Stern, dem richtigen.
 ` },
 { id: 'wiese', art: 'fest', zeit: '1945-04-18..1945-05-06', bei: 'gef45', t: `
 @ lager regen | landser ml kniet weit | du r nah muede
 > Es regnet den neunten Tag. Neben dir gräbt ein Junge. Er hat einen Pilotenschein und ist noch nie allein geflogen. Er will wissen, ob du auch Angst hattest, damals, am Anfang.
 ?? Was sagst du ihm?
 ? „Jedes Mal.“ {ruf_truppe +1, nerven -1}
+?> „Gut“, sagt er und gräbt weiter. Nach einer Weile sagt er: „Dann hätte ich es gekonnt.“
 ? Nichts. Du leihst ihm deine Konservendose, damit gräbt es sich leichter. {ruf_truppe +1}
+?> Am Abend sitzt er bis zu den Schultern in der Erde und lacht zum ersten Mal, weil es dort nicht zieht.
 ` },
 { id: 'laken_aachen', art: 'fest', zeit: '1945-02..1945-04', bei: 'heim45', held: 'alle', t: `
 @ amt | herr l barhaupt angst | du r
 > Du sollst ein Rathaus räumen. Im Vorzimmer hängt an der Wand ein helles Rechteck, wo Hitlers Bild war, am Boden liegt noch der Rahmen, und der Bürgermeister sagt, er sei eigentlich Organist und nie dafür gewesen.
 ?? Draußen warten die Leute darauf, wer hier jetzt etwas zu sagen hat. Was machst du mit ihm?
 ? Du gehst mit ihm in die Kirche und lässt ihn spielen. {wissen +1}
+?> Er spielt Bach, im Mantel, denn das Dach fehlt. Nach und nach kommen Leute herein und setzen sich. Bürgermeister wird ein anderer.
 ? Du drückst ihm den leeren Rahmen in die Hand und zeigst zur Tür. {ruf_grund +1}
+?> Er hält ihn vor sich wie ein Fenster. Draußen wartet schon der Nächste, der nie dafür gewesen ist.
 ` },
 { id: 'major', art: 'fest', zeit: '1945-02..1945-04', bei: 'tribo', t: `
 @ kueche +tisch | rotarmist l offizier schirm sitzt | du r
 > In einem Gutshaus steht noch das Kaffeegeschirr auf dem Tisch, sieben Gedecke. Der Major setzt sich, gießt kalten Kaffee ein und sagt Heine auf, auf Deutsch: „Ich weiß nicht, was soll es bedeuten.“ Aus dem Stall schreit eine Frau.
 ?? Er ist dein Vorgesetzter. Was tust du?
 ? Hinausgehen und dich vor die Stalltür stellen. {gerettet +1, nerven +1, akte +1}
+?> Die Tür geht auf, und zwei Soldaten kommen heraus, ohne dich anzusehen. Die Frau bleibt drin. Du bleibst davor stehen, bis es hell wird.
 ? Den Major ansehen, bis er hinausgeht. {gerettet +1}
+?> Er stellt die Tasse genau auf ihren Ring. Dann geht er hinaus, sagt ein einziges Wort, und es wird still.
 ? Den Kaffee trinken und so tun, als hörtest du nichts. {schuld +2}
+?> Er kann alle sechs Strophen.
 ` },
 { id: 'achter_mai', art: 'fest', zeit: '1945-05-08', held: 'alle', t: `
 @ land | du ml nah zu
 > Der Krieg ist aus. Es ist ein Dienstag, und es ist warm. [bei.haft ? Im Lager klopfen welche mit Löffeln auf Dosen. | [bei.befreier ? In der Messe singen sie, und du bestellst nur Tee. | [held = lene ? Irgendwo hat jemand ein Grammophon ins Fenster gestellt, und die Leute wippen mit den Füßen. | Irgendwo spielt ein Grammophon eine Platte, die einen Sprung hat.]]] [held = lene ? Zum ersten Mal läuft der Schatten eines Flugzeugs über die Straße, und keiner sieht nach oben. | Zum ersten Mal hörst du ein Flugzeug und siehst nicht nach oben.]
 ?? Es ist drei Uhr nachmittags, und niemand schießt. Was tust du mit dem ersten Tag?
 ? Etwas essen. {achter_mai}
+?> Es ist Brot. Du kaust es so langsam, dass es süß wird.
 ? Schlafen. {nerven -1}
+?> Du schläfst vierzehn Stunden. Nichts weckt dich, und davon wachst du auf.
 ` },
 ] });

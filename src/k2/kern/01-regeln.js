@@ -2,9 +2,10 @@
    Bedingung ('wenn'): Wörter mit & | ! ( ) und Vergleichen >= <= > < = !=
      luege_datum            Tatsache steht im Faktenbuch       luege_datum.zeuge   ein Zeuge lebt noch
      luege_datum.beleg      es gibt ein Beweisstück            luege_datum.jahre   Jahre seither
-     harlow.lebt            harlow.tot, .kennt, .alter, .bez (Beziehung -5 bis 5), .schuld, .weg (Wort) und alles, was Wirkungen setzen
+     harlow.lebt            harlow.tot, .kennt, .partner (verheiratet mit dem Helden), .alter, .bez (Beziehung -5 bis 5), .schuld, .weg (Wort) und alles, was Wirkungen setzen
      siege >= 5             Werte aus WERTE                    wahr.grossvater = musiker   verborgene Wahrheit
-     jahr, alter, akt, datum >= 1935-09-15, stn = werk, bei.front (Merkmal der Station), kann.haft (Nachfolger mit Merkmal)
+     jahr, alter, akt, datum >= 1935-09-15, stn = werk, bei.front (Merkmal der Station), kann.haft (Nachfolger mit Merkmal),
+     kann.gefangen (auf diese Station folgt ein Lager), bei.fern (Haft, Exil, Osten: von hier kommt der Held nicht nach Hause)
      held = hannes, held.fliegt, held.mann                     war.<szene>, nicht.<szene> (gesehen, versäumt), kam.<station> (war dort)
      frei.<station>         an der Weiche: dieser Weg steht offen (für den Text weg einer Station)
      ehe = dora, ehe.lebt   der Partner als Person             eine Rolle der Szene heißt wie eine Person
@@ -58,8 +59,10 @@ function lese(name, k) {
     if (a === 'war') return L.ges[b] || 0;
     if (a === 'nicht') return !!L.verp[b];
     if (a === 'kam') return L.weg.some(w => w[0] === b);
+    if (a === 'bei' && b === 'fern') return !!L.w.gefangen || FERN.test(STN[L.stn]?.bei);
     if (a === 'bei') return L.w.gefangen ? b === 'haft' : (STN[L.stn]?.bei || '').split(' ').includes(b);
     if (a === 'frei') return wegeVon(L).includes(b) && !!STN[b]?.tuer && !!offen(L, b);
+    if (a === 'kann' && b === 'gefangen') return !!lagerVon(L);
     if (a === 'kann') return wegeVon(L).some(z => z === b || (STN[z]?.bei || '').split(' ').includes(b));
     const p = k.r?.[a] ?? (a === 'held' ? L.held : a === 'ehe' ? L.ehe : LEUTE[a] ? a : null);
     if (p) return eigen(L, p, b);

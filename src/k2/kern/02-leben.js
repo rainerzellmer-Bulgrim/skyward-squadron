@@ -36,6 +36,7 @@ function eigen(L, p, k) {
     case 'alter': return alter(L, p);
     case 'mann': return mannVon(L, p);
     case 'da': return lebt(L, p) && !L.leute[p]?.fort && !!(LEUTE[p].nah || L.leute[p]?.kennt); // lebt, ist greifbar, man kennt sich
+    case 'partner': return L.ehe === p; // verheiratet mit dem Helden
     case 'kennt': return !!(LEUTE[p].nah || L.leute[p]?.kennt);
   }
   return L.leute[p]?.[k] ?? LEUTE[p][k] ?? 0;

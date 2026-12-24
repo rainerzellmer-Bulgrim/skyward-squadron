@@ -20,6 +20,7 @@ const LUEGE = f => `
 `;
 K2.akt({ nr: 13, titel: 'Der Fragebogen', zeit: '1945-06..1955', frage: 'Bemerkungen',
 fakten: {
+  sow_name: 'Du hast im Lager im Osten einen Kameraden verraten.',
   persilschein: 'Du hast jemandem einen Persilschein geschrieben.', persil_nein: 'Du hast einen Persilschein verweigert.', itziar_antwort: 'Du hast der Lehrerin aus Guernica geantwortet.', luftbruecke: 'Du hast 1948 für Berlin Kohlen geflogen.', prozess: 'Du hast als Zeuge ausgesagt.', erzaehlt: 'Du hast deinem Kind alles erzählt.',
   dora_wieder: 'Du hast Dora wiedergesehen.', jonas_wieder: 'Du hast Jonas wiedergesehen.', harlow_wieder: 'Du hast Harlow wiedergesehen.', bemerkung: 'Du hast unter „Bemerkungen“ etwas geschrieben.', leer_abgegeben: 'Du hast „Bemerkungen“ leer gelassen.',
 },
@@ -29,23 +30,32 @@ spr: { n: 'Spruchkammer', zeit: '1946-03..1955', ort: 'Berlin', bei: 'bogen geri
 @ amt +schreibtisch | beamter ml barhaupt | herr 44 weit | du r
 # Fragebogen. 131 Fragen. Zutreffendes ist auszufüllen, Unzutreffendes ist zu streichen. Falsche Angaben sind strafbar.
 > [held = hannes ? Sechs Seiten, dünnes Papier. Vor dir hat jemand seinen Ellbogen in Tinte gelegt. Du drehst den Bogen um und fängst mit der letzten Frage an. | Der Fragebogen ist auf seinen Namen ausgestellt. Man hat vergessen, dass er tot ist. Du füllst ihn trotzdem aus.]` },
-sow: { n: 'Lager im Osten', zeit: '1945-07..1950', ort: 'Workuta', bei: 'haft osten bogen', tuer: 'Sich bei den Russen melden, wie es verlangt wird.', ruf: 'Wegen der Papiere. Es dauert fünf Minuten, steht auf dem Anschlag.', zuege: 2, dann: 'nerven +2', t: `
+sow: { n: 'Lager im Osten', zeit: '1945-07..1949-09', ort: 'Workuta', bei: 'haft osten', tuer: 'Sich bei den Russen melden, wie es verlangt wird.', ruf: 'Wegen der Papiere. Es dauert fünf Minuten, steht auf dem Anschlag.', zuege: 2, dann: 'nerven +2', weiter: 'spaeth', t: `
 = maschine
 @ schnee | rotarmist r fern | du ml
 > Aus den fünf Minuten werden vier Winter. Hinter der Kommandantur stand ein Lastwagen, und hinter dem Lastwagen ein Zug, und der Zug ist drei Wochen lang nach Norden gefahren.
-> Holz, wieder Holz. Der Fragebogen hier hat nur eine Frage, und sie wird nachts gestellt, von einem Mann, der sehr müde ist. Er will wissen, wer du warst.` },
+> Holz, wieder Holz. Der Fragebogen hier hat nur eine Frage, und sie wird nachts gestellt, von einem Mann, der sehr müde ist. Er will wissen, wer du warst.`, weg: `
+@ lager schnee | rotarmist l +brief | du r
+> Im September 1949 liest einer in der Tür der Baracke Namen vor. Er liest sie falsch, und beim dritten Mal verstehst du, dass es deiner ist. Die anderen sehen dich an. Du siehst auf ihre Schuhe.
+rotarmist: Domoi. Nach Hause.
+?? Darfst du das glauben?` },
+spaeth: { n: 'Spät heimgekehrt', zeit: '1949-10..1955', ort: 'Berlin', bei: 'bogen gericht berlin', tuer: 'In den Zug steigen.', ruf: 'Drei Wochen nach Westen, in einem Güterwagen mit offener Tür. Auf der Hinfahrt war sie zu.', zuege: 3, t: `
+= maschine
+@ bahnhof | frau l mantel +brief | frau 30 weit mantel | du mr muede mantel
+> Auf dem Bahnsteig in Frankfurt an der Oder stehen Frauen und halten Fotos hoch. Sie fragen jeden, der aussteigt, ob er diesen einen gesehen hat. Du sagst vierzigmal Nein.
+> In Berlin bekommst du eine Jacke, fünfzig Mark und einen Fragebogen, 131 Fragen: Wer waren Sie, was haben Sie getan? Die anderen haben ihn vor drei Jahren ausgefüllt und reden schon nicht mehr davon. Für dich holt die Kammer den Stempel noch einmal aus der Schublade.` },
 engl: { n: 'Bleibt in England', zeit: '1946..1955', ort: 'Kent', bei: 'england bogen', tuer: 'Nach England gehen.', ruf: 'Hopfen, Regen und ein Zimmer über dem Pub. Dort kennt dich niemand, und der Krieg ist gewonnen.', zuege: 2, t: `
 = maschine
 @ stube +tisch | polizist l tellerhelm froh reicht +brief | du r
-> Hopfenernte, ein Zimmer über dem Pub. Der Konstabler bringt den Fragebogen aus Deutschland persönlich vorbei und fragt, ob er helfen kann, er habe Erfahrung mit Formularen.` },
+> Hopfenernte, ein Zimmer über dem Pub. Der Konstabler bringt den Fragebogen aus Deutschland persönlich vorbei und fragt, ob er helfen kann, er habe Erfahrung mit Formularen. Verhandelt wird darüber in Deutschland. Du fährst hin, mit dem Schiff und zwei Zügen, öfter, als du wolltest.` },
 usa: { n: 'Neue Welt', zeit: '1946..1955', ort: 'Dayton, Ohio', bei: 'ausland bogen', tuer: 'Nach Amerika.', ruf: 'Dort nehmen sie Leute aus Deutschland, manche wegen ihres Wissens. Es ist sehr weit weg, und das ist der Vorteil.', zuege: 2, t: `
 = maschine
 @ strasse | auto 50 88 s130 | ami l schieber | du r
-> [motor >= 4 | kunst >= 4 ? Ein Schreibtisch, eine Klimaanlage, eine Baracke voller deutscher Zeichnungen. An deinem Namen auf der Liste steckte eine Büroklammer. Das hieß: brauchbar, nicht weiter fragen. | Eine Tankstelle an der Route 40. [held = lene ? Du spürst jeden Lastwagen in den Sohlen, bevor er um die Kurve kommt. | Du hörst jeden Motor, bevor er um die Kurve kommt.]] Für die Papiere fehlt noch ein Fragebogen.` },
+> [motor >= 4 | kunst >= 4 ? Ein Schreibtisch, eine Klimaanlage, eine Baracke voller deutscher Zeichnungen. An deinem Namen auf der Liste steckte eine Büroklammer. Das hieß: brauchbar, nicht weiter fragen. | Eine Tankstelle an der Route 40. [held = lene ? Du spürst jeden Lastwagen in den Sohlen, bevor er um die Kurve kommt. | Du hörst jeden Motor, bevor er um die Kurve kommt.]] Für die Papiere fehlt noch ein Fragebogen, und verhandelt wird darüber in Berlin. Du fährst hin, öfter, als du wolltest.` },
 sued46: { n: 'Südamerika', zeit: '1946-06..1955', ort: 'Córdoba, Argentinien', bei: 'ausland bogen', tuer: 'Über Genua nach Argentinien.', ruf: 'Falscher Pass, echtes Schiff. Auf dem Deck stehen lauter Leute, die nicht sagen, wovor sie fortgehen.', zuege: 2, dann: 'schuld +1', t: `
 = maschine
 @ fabrik | herr l froh barhaupt | herr ml | du r
-> Im Flugzeugwerk von Córdoba sprechen alle Deutsch, und am Sonntag gibt es Kuchen. An der Wand der Kantine ist ein hellerer Fleck, wo zwei Wochen lang Hitlers Bild hing. Im Konsulat liegt ein Fragebogen, falls du je zurückwillst.` },
+> Im Flugzeugwerk von Córdoba sprechen alle Deutsch, und am Sonntag gibt es Kuchen. An der Wand der Kantine ist ein hellerer Fleck, wo zwei Wochen lang Hitlers Bild hing. Im Konsulat liegt ein Fragebogen, falls du je zurückwillst. Verhandelt wird darüber in Berlin. Du willst nicht. Aber du fährst.` },
 ddr: { n: 'Der andere Staat', zeit: '1945-09..1955', ort: 'Berlin-Johannisthal', bei: 'berlin bogen', tuer: 'Nach Johannisthal, das jetzt den Russen gehört.', ruf: 'Der alte Flugplatz liegt im Osten der Stadt. Man verspricht euch dort ein neues, besseres Deutschland.', zuege: 2, t: `
 = maschine
 @ halle | kiste 54 88 s110 | kiste 70 90 s100 | arbeiter l | du r
@@ -63,27 +73,34 @@ grab: { n: 'Die Tochter antwortet', zeit: '1946..1955', ort: 'Berlin-Johannistha
 {wenn niemand}@ stube nacht | koffer 40 92 s140 | frau mr +brief
 {wenn !niemand & held = hannes}@ gut | du ml nah zu | frau r +brief
 {wenn !niemand & held != hannes}@ friedhof | du ml +brief mantel
-> [niemand ? Der Bogen kommt mit dem Vermerk „unbekannt verzogen“ zurück. Eine Angestellte im Amt nimmt ihn mit nach Hause. Sie hat eine Kiste mit deinen Papieren gefunden und fängt vorn an. | [held = hannes ? Du sitzt im Garten und hörst Flugzeuge. Die Fragen liest dir jemand vor, der sie zum ersten Mal hört. | Der Friedhof ist klein. Du hast den Bogen auf den Knien und fragst den Stein, was du schreiben sollst.]]` },
+> [niemand ? Der Bogen kommt mit dem Vermerk „unbekannt verzogen“ zurück. Eine Angestellte im Amt nimmt ihn mit nach Hause. Sie hat eine Kiste mit deinen Papieren gefunden und fängt vorn an. | [held = hannes ? Den Bogen hast du liegen lassen, ein paar Monate lang. Dann kam eine Vorladung, denn an der Kammer kommt keiner vorbei. Jetzt sitzt du im Garten und hörst Flugzeuge, und jemand liest dir die Fragen vor, der sie zum ersten Mal hört. | Der Friedhof ist klein. Du hast den Bogen auf den Knien und fragst den Stein, was du schreiben sollst.]]` },
 },
 szenen: [
 /* Fragen aus dem Leben */
-{ id: 'bogen_datum', art: 'fest', zeit: '1946-03..1949', bei: 'bogen', held: 'alle', wenn: 'luege_datum', t: `
+{ id: 'bogen_datum', ort: 'Vor der Kammer', art: 'fest', zeit: '1946-03..1950', bei: 'bogen', held: 'alle', wenn: 'luege_datum', t: `
 = druck
 @ flugplatz flach | taube 60 60 s120 boden steht | hannes 20 weit
 # Name, Geburtsdatum.
+> [held = hannes ? In deinem Soldbuch bist du zwei Jahre älter, als du bist. So hast du dich 1914 gemeldet, und niemand hat es je berichtigt. | In seinem Soldbuch ist Hannes zwei Jahre älter, als er war. So hat er sich 1914 gemeldet, und niemand hat es je berichtigt.]
+?? Welches Datum schreibst du hin?
 ? 14. Februar 1898. -> ende
+?> Der Vorsitzende vergleicht es mit dem Soldbuch. [held = hannes ? „Dann haben Sie ja schon 1914 gelogen“, sagt er. | „Dann hat er ja schon 1914 gelogen“, sagt er.] Es ist die erste Zeile.
 ? 14. Februar 1896, wie im Soldbuch. -> luege
 ? Die Zeile frei lassen. -> leer
 ${LUEGE('luege_datum')}` },
-{ id: 'bogen_partei', art: 'fest', zeit: '1946-03..1949', bei: 'bogen', held: 'alle', wenn: 'parteibuch', t: `
+{ id: 'bogen_partei', ort: 'Vor der Kammer', art: 'fest', zeit: '1946-03..1950', bei: 'bogen', held: 'alle', wenn: 'parteibuch', t: `
 = druck
 @ buero flach +schreibtisch | herr 34 nah froh barhaupt
 # Waren Sie Mitglied der NSDAP? Seit wann?
 ? Ja. Seit April 1933. -> ende
+?> „Endlich einer“, sagt der Beisitzer. Von den vierzig vor dir war keiner dabei.
 ? Nein. -> luege
-? „Nominell.“ -> leer
-${LUEGE('parteibuch')}` },
-{ id: 'bogen_partei_nein', art: 'fest', zeit: '1946-03..1949', bei: 'bogen', held: 'alle', wenn: 'kein_parteibuch', t: `
+? „Nominell.“ -> nominell
+:nominell
+> „Das heißt: dem Namen nach“, sagt der Beisitzer. Der Vorsitzende streicht das Wort durch und schreibt „Ja“ darüber.
+-> ende
+${LUEGE('parteibuch').replace(/:leer[^]*$/, '')}` },
+{ id: 'bogen_partei_nein', ort: 'Vor der Kammer', art: 'fest', zeit: '1946-03..1950', bei: 'bogen', held: 'alle', wenn: 'kein_parteibuch', t: `
 = druck
 @ gericht flach | richter 40 | beamter 60 barhaupt
 # Waren Sie Mitglied der NSDAP? Seit wann?
@@ -94,41 +111,51 @@ ${LUEGE('parteibuch')}` },
 richter: Das schreiben alle.
 > Er blättert. Er findet nichts. Er blättert noch einmal.
 ` },
-{ id: 'bogen_dorf', art: 'fest', zeit: '1946-03..1949', bei: 'bogen', held: 'alle', wenn: 'dorf', t: `
+{ id: 'bogen_dorf', ort: 'Vor der Kammer', art: 'fest', zeit: '1946-03..1950', bei: 'bogen', held: 'alle', wenn: 'dorf', t: `
 = druck
 @ dorf brand flach
 # Zugehörigkeit zu Freikorps und Wehrverbänden. Besondere Vorkommnisse.
+> 1919, im Baltikum, habt ihr ein Dorf angezündet. Auf dem Bogen ist dafür eine Zeile Platz.
+?? Was schreibst du in die Zeile?
 ? Das Dorf nennen. {schuld -1} -> ende
+?> Der Vorsitzende fragt, wie es hieß. Das weißt du nicht. Es hat damals keiner danach gefragt.
 ? „Keine.“ -> luege
 ? Die Zeile frei lassen. -> leer
 ${LUEGE('dorf')}` },
-{ id: 'bogen_poplar', art: 'fest', zeit: '1946-03..1949', bei: 'bogen', held: 'alle', wenn: 'poplar', t: `
+{ id: 'bogen_poplar', ort: 'Vor der Kammer', art: 'fest', zeit: '1946-03..1950', bei: 'bogen', held: 'alle', wenn: 'poplar', t: `
 = druck
 @ ruinen flach
 # Haben Sie an Angriffen auf nichtmilitärische Ziele teilgenommen? Wann und wo?
 ? Poplar, 13. Juni 1917. Eine Schule. {schuld -1} -> ende
+?> Der Beisitzer fragt, wie viele es waren. Achtzehn Kinder, sagst du. Er schreibt die Zahl als Wort.
 ? „Nein.“ -> luege
-? „Das ist fast dreißig Jahre her.“ -> leer
-${LUEGE('poplar')}` },
-{ id: 'bogen_guernica', art: 'fest', zeit: '1946-03..1949', bei: 'bogen', held: 'alle', wenn: 'guernica | guernica_frueh', t: `
+? „Das ist fast dreißig Jahre her.“ -> lange
+:lange
+> Der Vorsitzende sagt, das wisse er. Er wartet, und der Stift bleibt in der Luft.
+-> ende
+${LUEGE('poplar').replace(/:leer[^]*$/, '')}` },
+{ id: 'bogen_guernica', ort: 'Vor der Kammer', art: 'fest', zeit: '1946-03..1950', bei: 'bogen', held: 'alle', wenn: 'guernica | guernica_frueh', t: `
 = druck
 @ ruinen brand flach
 # Auslandseinsätze vor 1939.
 ? Spanien, 1937. Guernica. {schuld -1} -> ende
+?> Das gehe die Kammer nichts an, sagt der Vorsitzende, das sei ja noch Frieden gewesen. Er lässt es trotzdem stehen.
 ? „Als Tourist.“ -> luege
 ? Die Zeile frei lassen. -> leer
 ${LUEGE('guernica')}` },
-{ id: 'bogen_coventry', art: 'fest', zeit: '1946-03..1949', bei: 'bogen', held: 'alle', wenn: 'coventry | rotterdam | warschau', t: `
+{ id: 'bogen_coventry', ort: 'Vor der Kammer', art: 'fest', zeit: '1946-03..1950', bei: 'bogen', held: 'alle', wenn: 'coventry | rotterdam | warschau', t: `
 = druck
 @ luft nacht flach | glut 50 92 s110 | he111 30 28 s90 g-24 | he111 66 46 s130 g-24
 # Einheiten, Einsatzorte, Dauer.
 ? Alle Städte aufschreiben, der Reihe nach. {schuld -1} -> ende
+?> Der Beisitzer liest sie laut vor. Dann ist es eine Weile still.
 ? Nur die Flugplätze aufschreiben. {luegen +1} -> ende
+?> „Und was lag dazwischen?“, fragt der Beisitzer. Städte. Das sagst du nicht.
 ? „Siehe Bordbuch.“ -> leer
 :leer
 > Das Bordbuch hat [coventry.beleg | rotterdam.beleg ? die Kammer. Man hat es vor dir gelesen. | niemand mehr.]
 ` },
-{ id: 'bogen_wissen', art: 'fest', zeit: '1946-03..1949', bei: 'bogen', held: 'alle', wenn: 'babyn_jar | babyn_jar_weg | kreta_dorf | columbia_gesehen | november_gesehen', t: `
+{ id: 'bogen_wissen', ort: 'Vor der Kammer', art: 'fest', zeit: '1946-03..1950', bei: 'bogen', held: 'alle', wenn: 'babyn_jar | babyn_jar_weg | kreta_dorf | columbia_gesehen | november_gesehen', t: `
 = druck
 @ gericht flach | richter 36 nah | beamter 66 weit barhaupt
 # Hatten Sie Kenntnis von Verbrechen?
@@ -144,7 +171,7 @@ richter: Wollen Sie das wirklich so stehen lassen?
 :nichts
 > Er nickt und schreibt es in die Zeile, in der es bei allen steht. [abgehoert & babyn_jar_gemeldet ? In London liegt eine Schallplatte, auf der du etwas anderes sagst. Es wird fünfzig Jahre dauern, bis sie jemand abspielt. | ]
 ` },
-{ id: 'bogen_widerstand', art: 'fest', zeit: '1946-03..1949', bei: 'bogen', held: 'alle', wenn: 'arm_unten | gewarnt43 | juli20 | verstecktes_leben | koffer | rosenstrasse | rammen_verhindert | babyn_jar_gemeldet', t: `
+{ id: 'bogen_widerstand', ort: 'Vor der Kammer', art: 'fest', zeit: '1946-03..1950', bei: 'bogen', held: 'alle', wenn: 'arm_unten | gewarnt43 | juli20 | verstecktes_leben | koffer | rosenstrasse | rammen_verhindert | babyn_jar_gemeldet', t: `
 = druck
 @ gericht flach | richter 30 | beamter 48 barhaupt | du 84 nah hinten
 # Haben Sie Widerstand geleistet? Belege beifügen.
@@ -162,73 +189,88 @@ beamter: Das ist kein Beleg.
 :nein
 > Du denkst an die, die es getan haben, und schreibst Nein. Es ist die einzige Lüge auf dem Bogen, die niemandem hilft.
 ` },
-{ id: 'bogen_siege', art: 'fest', zeit: '1946-03..1949', bei: 'bogen', held: 'alle', wenn: 'siege >= 1', t: `
+{ id: 'bogen_siege', ort: 'Vor der Kammer', art: 'fest', zeit: '1946-03..1950', bei: 'bogen', held: 'alle', wenn: 'siege >= 1', t: `
 = druck
 @ luft flach | brite 60 48 s140 g30 r24 | rauch 60 40 s60
 # Auszeichnungen. Anzahl der bestätigten Luftsiege.
 > Man reicht dir die alte Liste, die Rückseite nach oben. Dort hat ein britischer Schreiber angefangen, hinter jede Zahl einen Namen zu setzen. [harlow_tot ? Hinter der einen steht: Harlow, E., 20. | Hinter den meisten steht nur: vermisst.]
 ?? Was trägst du in das Feld ein?
 ? Die Namen, so weit du sie weißt. {schuld -1, nerven +1}
+?> Es werden weniger Namen als Striche. Der Vorsitzende sagt, gefragt sei nur nach der Anzahl.
 ? Nur die Zahl. {}
+?> „Sehr ordentlich“, sagt der Beisitzer. Die Rückseite dreht niemand mehr um.
 {wenn sieg_verschenkt}? Die Zahl, und dahinter „weniger einen“. {}
+?> Der Vorsitzende fragt, wie man einen Sieg abziehen könne. Man muss nur sagen, wem er gehört, sagst du.
 ` },
-{ id: 'bogen_versteck', art: 'fest', zeit: '1946-03..1949', bei: 'bogen', held: 'alle', wenn: 'versteck_nein | november_gesehen | ruth_blieb', t: `
+{ id: 'bogen_versteck', ort: 'Vor der Kammer', art: 'fest', zeit: '1946-03..1950', bei: 'bogen', held: 'alle', wenn: 'versteck_nein | november_gesehen | ruth_blieb', t: `
 = druck
 @ treppe nacht flach | fremder 40 weit hinten
 # Haben Sie Verfolgten Hilfe verweigert?
 > Diese Frage steht nicht auf dem Bogen. Du hast sie dazugeschrieben, unten, mit Bleistift.
 ?? Niemand hat sie dir gestellt. Was machst du mit ihr?
 ? Sie beantworten. {schuld -1}
+?> Du brauchst dafür die ganze Rückseite. Niemand hat danach gefragt. Du legst sie trotzdem bei.
 ? Sie wieder ausradieren. {luegen +1}
+?> Hält man das Blatt gegen das Licht, sieht man die Schrift noch.
 ` },
-{ id: 'bogen_p175', art: 'fest', zeit: '1946-03..1949', bei: 'gericht', wenn: 'p175 | viktor_haft', t: `
+{ id: 'bogen_p175', ort: 'Vor der Kammer', art: 'fest', zeit: '1946-03..1950', bei: 'gericht', wenn: 'p175 | viktor_haft', t: `
 = druck
 @ gericht flach | richter 34 | herr 58 muede anzug barhaupt
 # Vorstrafen. Auch solche, die Sie für erledigt halten.
 > Der Paragraf 175 gilt noch, in der Fassung von 1935. Viktor hat dafür im Gefängnis und im Lager gesessen und will entschädigt werden. Du bist sein Zeuge. Der Vorsitzende sagt, das sei keine politische Sache. Viktor bekommt keinen Pfennig, weil er rechtmäßig verurteilt worden sei.
 ?? Der Vorsitzende fragt, ob du noch etwas sagen möchtest. Was tust du?
 ? „Dann verurteilen Sie mich mit.“ {ruf_truppe +1, nerven +1}
+?> Der Vorsitzende sagt, das habe er überhört. Viktor hat es gehört.
 ? Schweigen. {schuld +1, luegen +1}
+?> Viktor setzt den Hut auf. „Danke, dass du da warst“, sagt er. Er meint es nicht böse, und das ist schlimmer.
 ` },
-{ id: 'bogen_vorstrafe', art: 'fest', zeit: '1946-03..1949', bei: 'bogen', held: 'alle', wenn: 'schmuggel', t: `
+{ id: 'bogen_vorstrafe', ort: 'Vor der Kammer', art: 'fest', zeit: '1946-03..1950', bei: 'bogen', held: 'alle', wenn: 'schmuggel', t: `
 = druck
 @ halle nacht flach | kiste 44 92 s110 | kiste 62 92 s90
 # Gerichtliche Verfahren. Vorstrafen.
+> 1921 [held = hannes ? hast du | hat Hannes] Gewehre nach Litauen geflogen. Auf dem Frachtbrief stand „Nähmaschinen“.
+?? Was schreibst du in die Zeile?
 ? 1921, eine Ladung „Nähmaschinen“. {} -> ende
+?> Der Beisitzer fragt, was die Anführungszeichen bedeuten. Dass man damit nicht nähen konnte, sagst du.
 ? „Keine.“ -> luege
 ${LUEGE('schmuggel').replace(/:leer[^]*$/, '')}` },
-{ id: 'bogen_wahl', art: 'fest', zeit: '1946-03..1949', bei: 'bogen', held: 'alle', wenn: 'wahlflug | himmelswort', t: `
+{ id: 'bogen_wahl', ort: 'Vor der Kammer', art: 'fest', zeit: '1946-03..1950', bei: 'bogen', held: 'alle', wenn: 'wahlflug | himmelswort', t: `
 = druck
 @ flugplatz flach | menge 40 99 s130 vorn | ju52 60 34 s110 g-24
 # Haben Sie die NSDAP oder ihre Kandidaten unterstützt, durch Arbeit, Geld oder Sachleistung?
 > [motorschaden ? Vier Wochen Miete, zwanzig Städte, ein Kartoffelacker. | [wahlflug ? Vier Wochen Miete, zwanzig Städte, bar im Voraus. | Ein Name aus Rauch, vier Kilometer lang.]]
 ?? Gemeint ist das Jahr 1932. Was schreibst du?
 ? Den Betrag, auf die Mark genau. {schuld -1} -> ende
+?> Der Beisitzer rechnet nach, wie viele Plakate das gewesen sind. Bei achttausend hört er auf.
 ? „Nur beruflich.“ {luegen +1} -> ende
+?> „Wie alle“, sagt der Vorsitzende. Zum ersten Mal sieht er müde aus.
 {wenn motorschaden}? Dass du mit Absicht auf dem Kartoffelacker gelandet bist. -> acker
 :acker
 > Zum ersten Mal lacht jemand in diesem Raum. Dann fragt der Beisitzer, ob es dafür Zeugen gebe, und du denkst an die Kühe.
 ` },
-{ id: 'bogen_ahnen', art: 'fest', zeit: '1946-03..1949', bei: 'bogen', held: 'alle', wenn: 'ahnen_gefaelscht | ahnen_luecke', t: `
+{ id: 'bogen_ahnen', ort: 'Vor der Kammer', art: 'fest', zeit: '1946-03..1950', bei: 'bogen', held: 'alle', wenn: 'ahnen_gefaelscht | ahnen_luecke', t: `
 = druck
 @ amt flach +schreibtisch | beamter 40 barhaupt
 # Haben Sie jemals falsche Angaben über Ihre Abstammung gemacht?
 > [ahnen_gefaelscht ? Im Ahnenpass steht ein Gutsherr, den es nie gab. | Im Ahnenpass steht ein Strich.] [wahr.grossvater = musiker & grossvater_brief ? [held = hannes ? In deiner Brieftasche steckt der Umschlag deiner Mutter. | In der Blechdose liegt noch Mathildes Umschlag.] | ]
-?? Heute würde dir der Strich helfen. Was schreibst du?
+?? [ahnen_gefaelscht ? 1935 solltest du beweisen, dass keiner deiner Großväter Jude war, und du hast einen erfunden. | 1935 solltest du beweisen, dass keiner deiner Großväter Jude war, und du konntest es nicht.] Was schreibst du heute?
 ? „Einmal. Es hat funktioniert.“ {} -> ende
+?> Der Vorsitzende liest es zweimal und sucht auf dem Bogen das passende Kästchen. Es gibt keines.
 {wenn wahr.grossvater = musiker & grossvater_brief}? Den Namen deines Großvaters: Samuel. {schuld -1} -> samuel
 ? Nichts. Du lässt die Frage aus. {luegen +1} -> ende
+?> Der Vorsitzende blättert weiter. Heute haben schon elf andere diese Zeile ausgelassen.
 :samuel
 > Es ist das erste Mal, dass ihn jemand in ein Formular schreibt. Der Vorsitzende fragt, wie man das buchstabiert.
 ` },
-{ id: 'bogen_lipezk', art: 'fest', zeit: '1946-03..1949', bei: 'bogen', held: 'alle', wenn: 'falscher_name', t: `
+{ id: 'bogen_lipezk', ort: 'Vor der Kammer', art: 'fest', zeit: '1946-03..1950', bei: 'bogen', held: 'alle', wenn: 'falscher_name', t: `
 = druck
 @ wald birken flach | doppel 56 74 s110 boden steht
 # Haben Sie jemals einen anderen Namen geführt? Wo, und zu welchem Zweck?
 ? Lipezk, 1925. Den Namen hinschreiben. {} -> ende
+?> Der Beisitzer fragt, was Deutsche 1925 in Russland zu fliegen hatten. Du sagst es ihm. Er schreibt es nicht auf, weil es ihm keiner glauben würde.
 ? „Nein.“ -> luege
 ${LUEGE('falscher_name').replace(/:leer[^]*$/, '')}` },
-{ id: 'saal_gut', zeit: '1946..1955', bei: 'bogen', held: 'alle', gew: 3, wenn: 'beutefallschirm | ostsee_gerettet | rammen_verhindert | kreta_gewarnt | november_geholfen | freigabe_nein | mutter_gesagt | liste_verbrannt | weisse_fahne | schueler_verteidigt | hat_mitgenommen | grippe_geflogen | bruch_geholfen | nl_wasser & wahr.arthur = ja | (nl_bein | nl_beinab) & elsbeth.da & held != elsbeth & ehe != elsbeth & !egon_verraten & !egon_gemeldet', t: `
+{ id: 'saal_gut', ort: 'Vor der Kammer', zeit: '1946..1955', bei: 'bogen', held: 'alle', gew: 3, wenn: 'beutefallschirm | ostsee_gerettet | rammen_verhindert | kreta_gewarnt | november_geholfen | freigabe_nein | mutter_gesagt | liste_verbrannt | weisse_fahne | schueler_verteidigt | hat_mitgenommen | grippe_geflogen | bruch_geholfen | nl_wasser & wahr.arthur = ja | (nl_bein | nl_beinab) & elsbeth.da & held != elsbeth & ehe != elsbeth & !egon_verraten & !egon_gemeldet', t: `
 @ gericht | herr 24 weit sitzt hinten barhaupt | frau 36 weit sitzt hinten | du r nah
 > Hinten im Raum steht jemand auf und wartet, bis es still ist.
 % flieger 9 beutefallschirm, kind 9 ostsee_gerettet, junge 9 rammen_verhindert, kreta 9 kreta_gewarnt, dame 9 november_geholfen, schueler 6 freigabe_nein, mutter 6 mutter_gesagt, liste 9 liste_verbrannt, dorf 9 weisse_fahne, segler 6 schueler_verteidigt, kiste 6 hat_mitgenommen, serum 3 grippe_geflogen, moor 3 bruch_geholfen, flasche 9 nl_wasser&wahr.arthur=ja, bein 9 (nl_bein|nl_beinab)&elsbeth.da&held!=elsbeth&ehe!=elsbeth&!egon_verraten&!egon_gemeldet
@@ -292,7 +334,7 @@ ${LUEGE('falscher_name').replace(/:leer[^]*$/, '')}` },
 @ gericht | elsbeth l | du r
 > Elsbeth von Rathen. Ihr Bruder, sagt sie, habe in zwei Kriegen kaum jemandem getraut. Einem schon. Der habe ihn hundertdreißig Meter weit gezogen und danach nie davon geredet.
 ` },
-{ id: 'saal_schlecht', zeit: '1946..1955', bei: 'bogen', held: 'alle', gew: 3, wenn: 'mob | rammen_erlaubt | landstrasse | freigabe | egon_verraten | willi_gelassen | dorf_akte | lene_operiert | sieg_behalten | versteck_nein | protokoll_schoen | egon_gemeldet | nl_wehrlos | nl_egonweg & elsbeth.da & held != elsbeth & ehe != elsbeth & egon.bez < 1', t: `
+{ id: 'saal_schlecht', ort: 'Vor der Kammer', zeit: '1946..1955', bei: 'bogen', held: 'alle', gew: 3, wenn: 'mob | rammen_erlaubt | landstrasse | freigabe | egon_verraten | willi_gelassen | dorf_akte | lene_operiert | sieg_behalten | versteck_nein | protokoll_schoen | egon_gemeldet | nl_wehrlos | nl_egonweg & elsbeth.da & held != elsbeth & ehe != elsbeth & egon.bez < 1', t: `
 @ gericht | herr 24 weit sitzt hinten barhaupt | frau 36 weit sitzt hinten | du r nah angst
 > Hinten im Raum steht jemand auf. Du weißt sofort, warum.
 % baum 9 mob, bild 9 rammen_erlaubt, strasse 9 landstrasse, schuhe 6 freigabe, saal 9 egon_verraten&elsbeth.da, achtzig 9 willi_gelassen&willi.da, foto 9 dorf_akte, lene 9 lene_operiert&lene.da&held!=lene, sieg 3 sieg_behalten&lohmann.da, tuer 9 versteck_nein, bericht 5 protokoll_schoen, saal 9 egon_gemeldet&elsbeth.da, haende 9 nl_wehrlos, handschuh 9 nl_egonweg&elsbeth.da&held!=elsbeth&ehe!=elsbeth&egon.bez<1, irrtum 0.01
@@ -353,31 +395,65 @@ ${LUEGE('falscher_name').replace(/:leer[^]*$/, '')}` },
 > Ein Mann ohne Augenbrauen. Er sei der gewesen, der die Kanone nach deinem Bericht bedient habe.
 ` },
 /* Begegnungen danach */
-{ id: 'persil', art: 'fest', zeit: '1946-05..1949', bei: 'bogen', rolle: { bittender: '(tiedge | dietz | maass | lohmann | egon) & da' }, t: `
+{ id: 'sow_verhoer', zeit: '1946..1949-08', bei: 'sow', gew: 2, t: `
+@ buero nacht +schreibtisch | rotarmist l barhaupt muede | du r muede
+> Zwei Uhr nachts. Der Müde schiebt dir ein Glas Tee hin. Er will einen Namen aus deiner Einheit, irgendeinen, der etwas getan hat. Dann dürftest du in die Küche, sagt er. In der Küche ist es warm, und wer dort arbeitet, überlebt den Winter.
+?? Er hält den Stift schon in der Hand. Was sagst du?
+? Den Namen von einem, der längst tot ist. {luegen +1} -> tot
+? Den Namen von einem, der zwei Pritschen neben dir schläft. {sow_name, schuld +3} -> neben
+? Nur deinen eigenen, wie jede Nacht. {nerven +2} -> eigen
+:tot
+> Er schreibt ihn auf. Drei Wochen lang schälst du Kartoffeln, dann hat jemand nachgesehen.
+-> ende
+:neben
+> Am Abend ist die Pritsche leer. Du schälst Kartoffeln bis zum Frühjahr, und niemand setzt sich zu dir.
+-> ende
+:eigen
+> Er schreibt ihn auf, zum neunzigsten Mal, und trinkt den Tee selbst.
+` },
+{ id: 'sow_karte', zeit: '1946-06..1949-08', bei: 'sow', gew: 1, t: `
+@ lager | haeftling 20 weit | haeftling 34 weit | du r +brief
+> Zum ersten Mal dürft ihr schreiben, eine Karte vom Roten Kreuz, fünfundzwanzig Wörter. Der Bleistift geht von Hand zu Hand. Du bist als Vierzehnter dran.
+?? In Berlin weiß seit dem Krieg niemand, ob du noch lebst. Was schreibst du?
+? „Ich lebe. Wartet auf mich.“ {nerven -1}
+?> Vier Monate später kommt eine Antwort, fünfundzwanzig Wörter. Eines davon ist „immer“.
+? „Ich lebe. Wartet nicht.“ {nerven +1}
+?> Es kommt trotzdem eine Antwort. Darin steht: „Das entscheidest nicht du.“
+? Vom Wetter. Der Rest wird doch gestrichen. {luegen +1}
+?> Vierundzwanzig Wörter über Schnee. Das fünfundzwanzigste ist dein Name, und den streicht keiner.
+` },
+{ id: 'persil', ort: 'Berlin', art: 'fest', zeit: '1946-05..1950', bei: 'bogen', rolle: { bittender: '(tiedge | dietz | maass | lohmann | egon) & da' }, t: `
 @ treppe | bittender ml mantel barhaupt | du r
 > $bittender.name steht im Flur, den Hut in beiden Händen. 
 bittender: Nur ein paar Zeilen für die Kammer. Dass ich im Grunde immer dagegen war.
 {wenn bittender = maass & maass_warnung}bittender: Einmal habe ich Sie angerufen. Ein einziges Mal. Das können Sie doch schreiben.
 ?? Mit deiner Unterschrift wäre die Sache erledigt. Was tust du?
 ? Du schreibst, was gewünscht wird. {persilschein ~bittender #persilschein, bittender.bez +2, luegen +1}
+?> $bittender.name liest es noch im Flur und sieht mit jeder Zeile anständiger aus.
 ? Du schreibst, was war, nur das. {persilschein ~bittender, wissen +1}
+?> Es sind vier Zeilen. $bittender.name faltet sie zusammen und sagt, $er(bittender) hätte auf mehr gehofft.
 ? Du schließt die Tür. {persil_nein, bittender.bez -2}
+?> Eine Weile bleibt es draußen still. Dann gehen die Schritte die Treppe hinunter, Stufe für Stufe.
 ` },
 { id: 'itziar_brief', art: 'folge', zeit: '1946..1952', wenn: 'itziar.lebt', t: `
 = brief
 @ klasse | itziar l +brief | kind mr | kind r
-~ Sie erinnern sich vielleicht an das Lazarett bei Bilbao. Ich unterrichte wieder. In der Klasse sind achtzehn. Ein Kind hat gefragt, ob Flieger Namen haben. Ich habe gesagt, ich kenne einen.
+~ Sie erinnern sich vielleicht an das Lazarett [kam.rep ? in Barcelona | bei Bilbao]. Ich unterrichte wieder. In der Klasse sind achtzehn. Ein Kind hat gefragt, ob Flieger Namen haben. Ich habe gesagt, ich kenne einen.
 ~ Itziar Olabarri
 ?? Schreibst du der Lehrerin aus Guernica zurück?
 ? Ja. {itziar_antwort #brief, itziar_brief #brief, schuld -1}
+?> Du schreibst drei Fassungen und schickst die kürzeste. Darunter steht dein voller Name, damit sie ihn der Klasse sagen kann.
 ? Nein. Der Brief kommt in die Kiste zu den anderen. {itziar_brief #brief}
+?> Irgendwo warten achtzehn Kinder auf einen Namen. Du hast einen.
 ` },
-{ id: 'dora_wieder', zeit: '1946..1955', bei: 'bogen', wenn: 'dora.lebt & dora.kennt & dora_draussen', gew: 3, rolle: { reporterin: 'fort: dora' }, t: `
+{ id: 'dora_wieder', ort: 'Berlin', zeit: '1946..1955', bei: 'bogen', wenn: 'dora.lebt & dora.kennt & dora_draussen', gew: 3, rolle: { reporterin: 'fort: dora' }, t: `
 @ ruinen | reporterin l nah froh | du r
 > Sie trägt die Uniform einer britischen Pressekorrespondentin und Männerschuhe. Sie hat kein einziges graues Haar und sagt, das sei gelogen, es sei gefärbt.
 reporterin: Was denken Sie da unten?
 ? „Dass du kommst.“ {dora_wieder ~dora, dora.bez +2, nerven -2}
+?> „Das kann ich nicht drucken“, sagt sie und setzt sich.
 ? „Nichts für die Zeitung.“ {dora_wieder ~dora, dora.bez +1}
+?> Sie klappt das Heft zu. „So hat es schon einmal angefangen“, sagt sie.
 ` },
 { id: 'dora_daheim', zeit: '1946..1955', bei: 'bogen', wenn: 'dora.da & !dora_draussen & dora.bez >= 1', gew: 2, t: `
 @ kueche +tisch | dora l +brief | du r
@@ -385,25 +461,32 @@ reporterin: Was denken Sie da unten?
 dora: Frage 41 ist gelogen. Und Frage 60 glaubt dir keiner, obwohl sie stimmt.
 ?? Sie hält dir den Rotstift hin. Was tust du?
 ? Lachen und alles so lassen. {nerven -2, dora.bez +1}
+?> Sie malt unter die letzte Seite das Zeichen, das in der Redaktion „druckreif“ hieß.
 ? Frage 41 ändern, sodass sie stimmt. {luegen -1, dora.bez +2}
+?> Danach ist die Antwort kürzer. Sie liest sie zweimal und macht einen Haken daran.
 ` },
-{ id: 'jonas_wieder', zeit: '1946..1955', bei: 'bogen', wenn: 'jonas.lebt & jonas.kennt & (jonas_draussen | jonas.versteckt | jonas.weg = schweden)', gew: 3, rolle: { freund: 'fort: jonas' }, t: `
+{ id: 'jonas_wieder', ort: 'Berlin', zeit: '1946..1955', bei: 'bogen', wenn: 'jonas.lebt & jonas.kennt & (jonas_draussen | jonas.versteckt | jonas.weg = schweden)', gew: 3, rolle: { freund: 'fort: jonas' }, t: `
 @ strasse | freund l froh | du r
 > Jonas hat noch immer gute Schuhe. [jonas.exil ? Er ist Arzt in Chicago und besucht nur ein Grab. | Er hat die Praxis wieder aufgemacht, ohne Tür, die kommt nächste Woche.]
 freund: Du schuldest mir einen Gleiter.
 ?? Er lacht, und du weißt nicht, ob du darfst. Was antwortest du?
 ? „Ich habe schon die Bettlaken.“ {jonas_wieder ~jonas, jonas.bez +2, nerven -2}
+?> Er sieht an dir hinunter. „Dann fehlt nur noch der Hügel“, sagt er.
 {wenn judenzaehlung}? Du erzählst ihm von der Liste, die du 1916 ausgefüllt hast. {jonas_wieder ~jonas, schuld -1}
+?> Er hört zu, bis du fertig bist. „Ich weiß“, sagt er. „Ich kenne doch deine Handschrift.“
 ? Nichts. Du gibst ihm die Hand und lässt sie lange nicht los. {jonas_wieder ~jonas, jonas.bez +1}
+?> „Das ist die rechte“, sagt er nach einer Weile. „Die brauche ich noch.“
 ` },
-{ id: 'jonas_fehlt', zeit: '1946..1955', bei: 'bogen', wenn: 'jonas_deportiert | dora_deportiert | ruth_deportiert', gew: 3, held: 'alle', t: `
+{ id: 'jonas_fehlt', ort: 'Berlin', zeit: '1946..1955', bei: 'bogen', wenn: 'jonas_deportiert | dora_deportiert | ruth_deportiert', gew: 3, held: 'alle', t: `
 = formular
 @ amt +schreibtisch | du ml nah traurig
 # Suchdienst. Letzte bekannte Anschrift. Letzter bekannter Zug.
 > Du suchst [jonas_deportiert ? Jonas | [dora_deportiert ? Dora | Ruth]]. Das Formular hat für den Zug eine eigene Zeile, so viele suchen jemanden, der mit einem Zug fortgebracht wurde.
 ?? Niemand im Amt spricht aus, was alle wissen. Was tust du?
 ? Das Formular ausfüllen und abgeben. {wissen +1, nerven +1}
+?> Der Beamte stempelt es und legt es zu den anderen. Der Stapel reicht ihm bis zur Brust.
 ? Es ausfüllen, und von da an jedes Jahr wieder. {nerven +2}
+?> Nach ein paar Jahren kennt man dich an diesem Schalter. Man gibt dir das Formular, bevor du etwas sagst.
 ` },
 { id: 'harlow_wieder', zeit: '1946..1955', bei: 'bogen', wenn: 'harlow.lebt & harlow.kennt', gew: 2, rolle: { gast: 'harlow' }, t: `
 @ stube +tisch | gast l +propeller | du r
@@ -411,21 +494,27 @@ freund: Du schuldest mir einen Gleiter.
 {wenn wahr.harlow = ja}gast: Ich hatte Ihre Nummer. Die ganze Zeit. Man merkt sich den, der nicht schießt, als man wehrlos ist.
 {wenn wahr.harlow = nein}gast: Es soll 1916 einen gegeben haben, der nicht geschossen hat. Kannten Sie den?
 ? „Die Hemmung war echt.“ {harlow_wieder ~harlow, harlow.bez +2, nerven -1}
+?> Er sieht dich lange an. „Of course it was“, sagt er und schiebt dir den Propeller hin.
 ? Ihm die andere Hälfte zeigen. {harlow_wieder ~harlow, harlow.bez +1}
+?> Sie passen zusammen, bis auf einen Splitter, der fehlt. Keiner von euch fragt, wo er geblieben ist.
 ` },
-{ id: 'marcel_wieder', zeit: '1946..1955', bei: 'bogen', wenn: 'marcel.lebt & marcel.kennt', gew: 1, t: `
+{ id: 'marcel_wieder', ort: 'Clermont', zeit: '1946..1955', bei: 'bogen', wenn: 'marcel.lebt & marcel.kennt', gew: 1, t: `
 @ werkstatt +werkbank | motor 56 78 s100 | marcel l | du r
 > Marcel Aubry hat eine Werkstatt in Clermont. Er hebt die Motorhaube deines geliehenen Wagens, hört hin und schüttelt den Kopf. [marcel_geschuetzt ? Bezahlen lässt er dich nicht. | Er macht dir einen ordentlichen Preis.]
 ?? Er hat dich erkannt, bevor du deinen Namen gesagt hast. Was tust du?
 ? Die Jacke ausziehen und ihm den richtigen Schlüssel reichen. {marcel.bez +1, nerven -1}
+?> Er sagt nichts und zeigt mit dem Kinn auf den dritten Zylinder. Nach einer Stunde läuft der Motor, und er gibt dir als Erstem die Seife.
 ? Ihm danken. {marcel.bez +1}
+?> [marcel_geschuetzt ? „Votre magnéto“, sagt er. „Immer noch krank.“ | „Fahren Sie langsam“, sagt er. „Hier ist die Straße schlecht, und Sie haben Zeit.“]
 ` },
-{ id: 'kasulke_danach', zeit: '1946..1955', bei: 'bogen', held: 'alle', wenn: 'kasulke.lebt & kasulke.kennt & (versteck | denunziert)', gew: 1, t: `
+{ id: 'kasulke_danach', ort: 'Berlin', zeit: '1946..1955', bei: 'bogen', held: 'alle', wenn: 'kasulke.lebt & kasulke.kennt & (versteck | denunziert)', gew: 1, t: `
 @ treppe | kasulke l reicht | du r
 > Frau Kasulke bringt dir einen Teller Suppe. [denunziert & wahr.denunziant = kasulke ? Sie stellt ihn ab, bleibt stehen und sagt, sie habe damals etwas geschrieben, und sie habe es richtig geschrieben, mit allen Kommas. | Sie sagt, Schritte habe es bei euch immer viele gegeben, für einen einzigen Menschen.]
 ?? Sie wartet, ob du den Löffel nimmst. Was tust du?
 ? Die Suppe essen. {kasulke.bez +1}
+?> Sie ist dünn und heiß. Frau Kasulke sieht zu, bis der Teller leer ist, und nimmt ihn wieder mit.
 ? Ihr den Teller zurückgeben. {kasulke.bez -1}
+?> Sie trägt ihn mit beiden Händen über den Flur zurück und verschüttet nichts.
 ` },
 { id: 'kind_fragt', art: 'fest', zeit: '1948..1955', bei: 'bogen', wenn: 'kind2.lebt | kind3.lebt | kind1.lebt', rolle: { kind: 'kind & da' }, t: `
 @ stube +tisch | kind l +brief | du r
@@ -433,22 +522,28 @@ freund: Du schuldest mir einen Gleiter.
 kind: Es ist später.
 ?? Was sagst du?
 ? „Setz dich.“ Und du fängst ganz vorn an. {kind.bez +2, schuld -1, erzaehlt}
+?> Als es hell wird, bist du bei 1916. $kind.name schenkt dir nach und fragt weiter.
 ? „Noch nicht.“ {kind.bez -2, luegen +1}
+?> $kind.name legt den Zettel wieder auf den Stapel. „Das steht da schon“, sagt $er(kind) und macht die Kiste zu.
 ` },
-{ id: 'lene_danach', zeit: '1946..1955', bei: 'bogen', wenn: 'lene.da', gew: 1, t: `
+{ id: 'lene_danach', ort: 'Vor der Kammer', zeit: '1946..1955', bei: 'bogen', wenn: 'lene.da', gew: 1, t: `
 @ gericht | lene ml nah | richter 58 weit | du r
 > Lene sitzt hinten im Saal und liest dem Vorsitzenden von den Lippen ab, was er dem Beisitzer zuflüstert. In der Pause schreibt sie es dir auf.
 ~ Er glaubt dir nicht. Aber er mag dich. Rede weniger.
 ?? Gleich geht es weiter. Hältst du dich daran?
 ? Ja. Du redest weniger. {lene.bez +1}
+?> Nach der Pause sagst du drei Sätze. Lene hält hinten den Daumen hoch.
 ? Nein. Du willst, dass er dir glaubt. {lene.bez +1, nerven +1}
+?> Du redest eine halbe Stunde. Hinten im Saal schließt Lene die Augen. Bei ihr heißt das, dass sie dir nicht mehr zuhört.
 ` },
 { id: 'erbe_danach', zeit: '1946..1955', bei: 'bogen', held: 'erben', oft: 2, t: `
 @ stube | koffer 40 92 s140 | du r +brief
 > In der Kiste liegt [war.erbe_danach >= 2 ? eine Fahrkarte nach Lipezk, oder nach Leipzig, die Tinte ist verlaufen. | ein Messingknopf, ein Flugbuch und ein Brief, der nie abgeschickt wurde.] Du legst es neben den Bogen und schreibst nichts hinein.
 ?? Es gehört in die Akte, oder es gehört dir. Was tust du?
 ? Du behältst es und sagst niemandem davon. {wissen +1}
+?> Es kommt zurück in die Kiste. Einmal im Jahr nimmst du es heraus, und jedes Mal weißt du etwas mehr damit anzufangen.
 ? Du legst es bei, ohne Erklärung. {ruf_truppe +1}
+?> Der Schreiber gibt ihm eine Nummer. Jetzt ist es ein Beweis. Nur wofür, das weiß keiner.
 ` },
 /* Die letzte Zeile */
 { id: 'bemerkungen', art: 'schluss', zeit: '1945-06..1956', held: 'alle', bei: 'bogen', t: `
@@ -458,8 +553,12 @@ kind: Es ist später.
 > Ein weißes Feld, neun Zeilen hoch. [luegen >= 3 ? Alles darüber ist sehr ordentlich. | Alles darüber ist voller Durchstreichungen.]
 ?? Es ist die letzte Frage. Was schreibst du hinein?
 ? „Ich bin gern geflogen.“ {bemerkung}
+?> Es ist der einzige Satz auf dem ganzen Bogen, nach dem niemand gefragt hat.
 ? „Es hat jedes Mal eine zweite Möglichkeit gegeben.“ {bemerkung}
+?> Du liest den Bogen noch einmal von vorn. Der Satz passt auf jede Seite.
 {wenn schuld >= 1}? „Die Namen stehen auf der Rückseite.“ {bemerkung}
+?> Es sind mehr, als dort Platz haben.
 ? Das Feld leer lassen. {leer_abgegeben}
+?> Neun Zeilen, weiß. Diese Seite sieht sich der Vorsitzende am längsten an.
 ` },
 ] });

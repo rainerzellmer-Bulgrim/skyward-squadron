@@ -43,7 +43,7 @@ me: { n: 'Erprobungskommando', zeit: '1944-01..1944-12', ort: 'Achmer', bei: 'fr
 {wenn frei.jv}offizier: Galland sammelt die Letzten in München. Kein Befehl, eine Einladung. Er sagt, man müsse der Welt noch zeigen, was dieses Flugzeug kann. Ich weiß nicht, ob man das muss.
 offizier: Sonst werden wir Infanterie, für Berlin. Oder wir werden Bauern. In Mecklenburg fehlen Männer.
 ?? Fliegst du bis zum Schluss?` },
-norm: { n: 'Normandie', zeit: '1943-08..1944-12', ort: 'Lille', bei: 'front2 jagd2 flug soldat', tuer: 'Nach Nordfrankreich, wo die Landung erwartet wird.', ruf: 'Ein gutes Quartier am Meer. Alle wissen, dass die Alliierten kommen, nur nicht, wo.', dann: 'nerven +2', weiter: 'gef45 bod berl', zuege: 3, t: `
+norm: { n: 'Normandie', zeit: '1943-08..1944-12', ort: 'Lille', bei: 'front2 jagd2 flug soldat', tuer: 'Nach Nordfrankreich, wo die Landung erwartet wird.', ruf: 'Ein gutes Quartier am Meer. Alle wissen, dass die Alliierten kommen, nur nicht, wo.', dann: 'nerven +2', weiter: 'abh gef45 bod berl', zuege: 3, t: `
 @ strasse | wirt l schuerze | du r schirm
 > Ein gutes Quartier, ein schlechtes Gewissen beim Bäcker, der trotzdem grüßt. Alle wissen, dass die Landung kommt, und alle zeigen auf Calais.`, weg: `
 @ strasse regen | landser l muede | du mr verband | landser r weit
@@ -70,10 +70,11 @@ russe: In vier Wochen geht es weiter, bis nach Berlin. Ich brauche einen, der ü
 > Er lacht. Du auch. Danach seht ihr beide auf die Panzer.` },
 abh: { n: 'Abgehört', zeit: '1943-07..1944-12', ort: 'Cockfosters', bei: 'haft england', tuer: 'Weiterspielen und nichts sagen.', fall: 'gefangen >= 1', wenn: 'bei.haft', ruf: 'In den Lampen stecken Mikrofone. Du weißt es, die anderen Offiziere wissen es nicht.', dann: 'abgehoert #abhoerprotokoll, wissen +1', weiter: 'gef45', t: `
 @ salon | offizier l +zeitung | offizier ml barhaupt | du r
-{wenn !kam.trent}> In Tunis ist kein Flugzeug mehr übrig, und du stehst mit einer Viertelmillion anderer in der Sonne und wartest, bis jemand Zeit hat, euch gefangen zu nehmen. Weil du Dinge weißt, schickt man dich in ein Herrenhaus bei London. Billard, Rosen, und in den Lampen Mikrofone.
-> Am 21. Juli 1944 bringt der Aufseher die Zeitung persönlich: In Berlin wollten Offiziere Hitler töten. Am Abend sitzen zwei Gruppen an zwei Tischen, und niemand spielt mehr mit dem anderen Tisch.`, weg: `
+{wenn !kam.trent}> [kam.norm ? Ein Landungsboot bringt dich über den Kanal, in die falsche Richtung. | In Tunis stehst du mit einer Viertelmillion anderer Gefangener in der Sonne und wartest, dass jemand Zeit für euch hat.] Weil du Dinge weißt, schickt man dich in ein Herrenhaus bei London. Billard, Rosen, und in den Lampen Mikrofone.
+{wenn datum <= 1944-07-20}> Abends spielt ihr Billard und redet über den Krieg, als hätten ihn andere angefangen. Die Lampe hört zu.
+{wenn datum >= 1944-07-21}> In der Zeitung steht noch jeden Tag etwas vom 20. Juli: In Berlin wollten Offiziere Hitler töten. Seitdem sitzen hier zwei Gruppen an zwei Tischen, und niemand spielt mehr mit dem anderen Tisch.`, weg: `
 @ buero +tisch | englaender l +buch | du mr
-> Im Dezember 1944 zeigt man dir ein Protokoll. Es ist deine eigene Stimme, auf Papier, ein Jahr lang jeden Abend. Du hast weniger gesagt als die meisten. Trotzdem liest du es bis zum Ende im Stehen.
+> Im Dezember 1944 zeigt man dir ein Protokoll. Es ist deine eigene Stimme, auf Papier, [kam.norm ? einen Herbst lang | ein Jahr lang], jeden Abend. Du hast weniger gesagt als die meisten. Trotzdem liest du es bis zum Ende im Stehen.
 englaender: Sie haben gewusst, dass wir zuhören, und es keinem gesagt. Das merken wir uns. Bald sind wir am Rhein, dort brauchen wir jemanden, der mit Gefangenen reden kann.` },
 aeu: { n: 'Befreier', zeit: '1943-07..1944-12', ort: 'Paris', bei: 'befreier', tuer: 'Mit den Alliierten zurück auf den Kontinent.', ruf: 'Dolmetscher in fremder Uniform. Ihr landet in Frankreich, und von da an geht es nach Hause.', dann: 'ruf_truppe +1', weiter: 'heim45', t: `
 @ menge | herr ml froh haelt barhaupt | poilu l lacht | du r
@@ -92,7 +93,7 @@ alte: Die Russen sind bald da, sagen sie. Und bei uns suchen sie jetzt jeden, de
 ?? Bleibst du in der Laube?` },
 maq: { n: 'Vercors', zeit: '1943-07..1944-12', ort: 'Vassieux-en-Vercors', bei: 'frankreich geheim zufuss', tuer: 'Auf der Hochebene bleiben.', ruf: 'Viertausend Leute wollen auf dem Vercors eine freie Republik ausrufen und auf die Alliierten warten.', dann: 'ruf_grund +1', weiter: 'bef heim45', t: `
 @ berg | trikolore 46 78 s90 | poilu l +gewehr schieber froh | poilu 40 weit hebt schieber | du r
-> Am 3. Juli 1944 ruft ihr eine Republik aus, viertausend Leute auf einem Berg. Ihr baut eine Landebahn für die Flugzeuge, die euch helfen werden.`, weg: `
+> Ein Winter mit Schnee bis an die Fenster, vierhundert Leute und ein Radio. Im nächsten Sommer sind es viertausend. Am 3. Juli 1944 ruft ihr auf dem Berg eine Republik aus und baut eine Landebahn für die Flugzeuge, die euch helfen werden.`, weg: `
 @ berg schnee rauch | partisan l muede | du mr baske | kreuz 78 84 s60
 > Auf der Landebahn, die ihr gebaut habt, sind am 21. Juli 1944 deutsche Lastensegler gelandet. Von den viertausend haben sich die meisten durch die Wälder gerettet. Vassieux gibt es nicht mehr. Im Dezember stellt ihr dort Kreuze auf, und niemand sieht dich dabei an.
 partisan: Die Amerikaner nehmen Dolmetscher, bis nach Deutschland hinein. Dann kannst du nach Hause.
@@ -124,22 +125,29 @@ szenen: [
 > Hamburg. Das Radar zeigt tausend Flugzeuge, wo keine sind, Streifen aus Stanniol. Unten entsteht ein Wind, der Bäume in das Feuer zieht. Du riechst es in viertausend Metern. In dieser Stadt sterben gerade Zehntausende.
 ?? Dein Sprit reicht noch für zwanzig Minuten. Was tust du?
 ? Bis zum letzten Tropfen kreisen und schießen. {hamburg @Hamburg, siege +1, gemeldet +1, nerven +3}
+?> Einer fällt in das Feuer, das er geworfen hat. Als du landest, riecht deine Jacke nach der Stadt.
 ? Landen und mit den anderen löschen fahren. {hamburg @Hamburg, gerettet +1, nerven +3}
+?> Ihr kommt bis zum ersten Kanal. Dort zieht ihr Leute aus dem Wasser, bis es Morgen ist. Hell wird es vor lauter Rauch nicht.
 ` },
 { id: 'rumpfname', zeit: '1943-08..1944-12', bei: 'nacht2', gew: 1, t: `
 @ luft nacht | lancaster 54 28 s150 g-20 h-20 | me109 44 80 s110 g-20 n14
 > Ihr fliegt sechzig Meter unter einem Bomber, eure Kanonen zeigen schräg nach oben. Er sieht euch nicht. Im Licht der Stadt liest du, was auf den Rumpf gemalt ist: „Edna May“. Sieben Mann sitzen darin. Der Heckschütze singt, sagt später jemand, der es im Funk gehört hat. Du hast den Daumen am Knopf.
 ?? Eine Salve genügt. Wohin zielst du?
 ? In die Fläche, zwischen die Motoren. Dann brennt sie, und sie können springen. {name_am_rumpf ~otto, siege +1, gemeldet +1, nerven +1}
+?> Sechs Fallschirme. Du zählst weiter, bis die Maschine unten ist, aber es bleiben sechs.
 ? In den Rumpf. Dann ist es sofort vorbei. {name_am_rumpf ~otto, siege +1, gemeldet +1, schuld +2}
+?> Es geht so schnell, dass niemand im Funk etwas sagt. Die Schrift liest du noch einmal, im Fallen.
 ? Nirgendwohin. Du meldest: „Kein Kontakt.“ {akte +1, ruf_grund +1}
+?> Ihr fliegt noch zehn Minuten unter ihnen her. Dann nimmst du das Gas weg. „Kein Kontakt“, sagt auch dein Funker und sieht dabei nach unten.
 ` },
 { id: 'mob', zeit: '1943-12..1944-12', bei: 'rv berlin me wild', gew: 1, held: 'alle', t: `
 @ dorf | fallschirm 58 50 s90 | bauer l zorn hebt | bauer 30 zorn | ami 60 weit angst hebt barhaupt | du r
 > Ein amerikanischer Flieger hängt mit dem Schirm in einem Apfelbaum. Darunter stehen zwanzig Leute mit Schaufeln. Der Mann von der Partei hat gesagt, die Polizei werde nicht kommen. Sie sollen mit ihm machen, was sie wollen.
 ?? Er sieht dich an, weil du keine Schaufel hast. Was tust du?
 ? Dazwischentreten. {beutefallschirm @Deutschland, gerettet +1, akte +1, ruf_grund +1}
+?> „Kriegsgefangener“, sagst du, so dienstlich du kannst. Es ist nur ein Wort. Erst lassen zwei die Schaufel sinken, dann alle. Den Schirm lässt er dir da.
 ? Weitergehen. {mob @Deutschland, schuld +2}
+?> Nach fünfzig Schritten drehst du dich doch um. Er hängt nicht mehr im Baum.
 ` },
 { id: 'invasion', art: 'fest', zeit: '1944-06-06', bei: 'norm', t: `
 @ meer rauch | schiff 24 40 s50 | schiff 46 38 s40 | schiff 72 40 s60 | me109 60 72 s130 g-24
@@ -147,9 +155,10 @@ szenen: [
 ?? Für jeden von euch sind dort hundert andere in der Luft. Was tust du?
 ? Einmal im Tiefflug den Strand hinunter und schießen. {normandie @Normandie, nerven +2, orden +1} -> los
 ? Im Dunst bleiben, die Schiffe zählen und melden. {normandie @Normandie, wissen +1, nerven +1}
+?> Bei achthundert hörst du auf zu zählen. „Unmöglich“, sagt der Stab. Sie sollen aus dem Fenster sehen, sagst du.
 -> ende
 :los
-% heil 72, wund 12, gefangen 10 kann.haft, gefallen 6
+% heil 72, wund 12, gefangen 10 kann.gefangen, gefallen 6
 :heil
 > Vier Sekunden, dann bist du durch. Sie haben nicht einmal alle nach oben gesehen.
 -> ende
@@ -158,9 +167,9 @@ szenen: [
 > Durch die Hand. Du landest auf einer Straße, zwischen Pappeln.
 -> ende
 :gefangen
-@ strasse | tommy l helm froh reicht | du r hebt leder barhaupt
+@ meer +sand | schiff 30 44 s50 | me109 78 78 s110 steht kaputt n-6 | tommy l helm froh reicht | du mr hebt leder barhaupt
 {dann gefangen = 1}
-> Ein Kanadier gibt dir Schokolade und nimmt dir die Uhr ab.
+> Beim zweiten Schiff steht der Motor. Du rutschst auf dem Bauch durch den nassen Sand, zwischen lauter fremde Stiefel. Ein Kanadier gibt dir Schokolade und nimmt dir die Uhr ab.
 -> ende
 :gefallen
 {dann stirbt held Normandie}
@@ -171,10 +180,13 @@ szenen: [
 > Du ahnst, was in Egons Umschlag steht: Befehle für einen Staatsstreich. Du bist zwei Stunden in der Luft und hast keinen Funk. Beim Start heißt es, Hitler sei tot, eine Bombe. Bei der Landung heißt es, er lebe.
 ?? Der Umschlag liegt unter deiner Jacke. Was machst du damit?
 ? Ihn trotzdem abgeben, wie Egon es wollte. {juli20 ~egon, akte +3, ruf_grund +3, egon.bez +2}
+?> Der Oberst liest, wird grau und hält das Papier über eine Kerze. Dich habe er nie gesehen, sagt er.
 ? Ihn auf dem Klo verbrennen. {juli20 ~egon, liste_verbrannt ~egon, ruf_grund +1, gerettet +1, akte +1}
+?> Es brennt schlecht, weil Siegellack daran ist, und du ziehst dreimal. Draußen fragt einer, ob dir schlecht ist. „Ja“, sagst du.
 ? Nichts. Du steigst wieder ein und bringst ihn zurück. {juli20_zuschauer, akte +1}
+?> In Berlin nimmt ihn dir niemand mehr ab. Egons Büro ist leer, und alle Schubladen stehen offen.
 ` },
-{ id: 'juli_haus', art: 'tag', zeit: '1944-07-20', bei: 'berlin', wenn: 'egon.da & egon.bez >= 1', wahl: 'In die Bendlerstraße gehen, wo Egon ist.', t: `
+{ id: 'juli_haus', art: 'tag', zeit: '1944-07-20', bei: 'berlin', wenn: 'egon.da & egon.bez >= 1', wahl: 'In die Bendlerstraße gehen, ins Oberkommando. Dort sitzt Egon.', t: `
 @ buero nacht | egon ml reicht +umschlag | offizier l weit | du r
 > Der Hof ist voller Wagen, die Flure voller Leute, die plötzlich keinen mehr kennen. Hitler hat die Bombe überlebt. Egon steht an einem Panzerschrank und reicht dir ein Bündel Papier.
 egon: Da stehen vierzig Namen. Mach sie zu Asche, ehe das Tor zugeht.
@@ -182,24 +194,30 @@ egon: Da stehen vierzig Namen. Mach sie zu Asche, ehe das Tor zugeht.
 {wenn nl_egonweg}egon (muede): Und dann geh. Diesmal ist es wirklich ein Befehl.
 ?? Unten schließen sie schon das Tor. Was tust du?
 ? Sie verbrennen und durch den Kohlenkeller hinaus. {juli20 ~egon, liste_verbrannt ~egon, gerettet +2, ruf_grund +2, akte +1}
+?> Papier brennt langsam, wenn man es eilig hat. Egon zündet sich am letzten Blatt eine Zigarette an und bleibt am Schrank stehen. Vom Kohlenkeller aus hörst du Schüsse im Hof.
 ? Egon mitnehmen und das Papier liegen lassen. {juli20 ~egon, egon.weg = entkommen, egon.schuld +3, akte +3, schuld +1}
+?> Ihr geht Arm in Arm durch das Tor wie zwei Betrunkene, und der Posten grüßt. Oben liegt das Papier auf dem Tisch, vierzig Namen, sehr leserlich.
 ? Umdrehen und gehen, mit leeren Händen. {juli20_zuschauer, egon.bez -2}
+?> Er nickt, als hätte er damit gerechnet. Hinter dir geht das Tor zu. In der Nacht spricht Hitler im Radio, und du hast Egons Blick noch im Rücken.
 ` },
 { id: 'juli_warten', art: 'tag', zeit: '1944-07-20', bei: 'stab44 berlin', held: 'alle', wahl: 'Am Radio sitzen und warten, wer gewinnt.', t: `
 @ stube nacht +tisch | grammophon 60 92 s90 | du ml nah
 > [held = lene ? Alle sitzen um das Radio, und du liest in ihren Gesichtern: Marschmusik. Um eins in der Nacht sitzen sie auf einmal gerade. Hitler spricht. | Marschmusik. Dann Marschmusik. Um eins in der Nacht spricht Hitler, heiser, aber er ist es.] Der Anschlag ist gescheitert. Im Haus geht irgendwo ein Licht aus.
 ?? Morgen werden sie fragen, wo jeder heute war. Was tust du?
 ? Das Radio ausschalten. {juli20_zuschauer, wissen +1}
+?> Eine Weile sitzen alle noch da, die Hände im Schoß. Dann geht einer nach dem anderen, und keiner sagt, was er gehofft hat.
 ? Sitzen bleiben, bis die Marschmusik wieder anfängt. {juli20_zuschauer, nerven +1}
+?> Gegen Morgen wird es hell wie an jedem anderen Tag. Vor dem Nebenhaus steht ein Wagen, den keiner kennt.
 ` },
-{ id: 'egon_prozess', ort: 'Berlin', art: 'fest', zeit: '1944-08..1944-11', wenn: 'egon.da & !egon.weg & egon.bez > -4 & !bei.haft', t: `
+{ id: 'egon_prozess', ort: 'Berlin', art: 'fest', zeit: '1944-08..1944-11', wenn: 'egon.da & !egon.weg & egon.bez > -4 & !bei.haft & !untergetaucht', t: `
 @ gericht | egon ml anzug barhaupt muede | polizist l | du r
 > [wahr.egon = verschwoerung ? Egon steht vor dem Volksgerichtshof, ohne Gürtel, eine Hand am Hosenbund. | Egon steht vor dem Volksgerichtshof, weil sein Name auf einer falschen Liste stand. Er ruft, er sei immer treu gewesen, und das ist wahr.] Du bist als Zeuge geladen. Retten kannst du ihn nicht mehr, das Urteil steht schon fest. Belasten kannst du ihn noch, oder dich.
 {wenn nl_beinab}> Das Holzbein haben sie ihm gelassen. Den Stock haben sie ihm abgenommen.
 ?? Der Vorsitzende brüllt, was du über den Angeklagten weißt. Was sagst du?
 {wenn nl_bein | nl_beinab}? „Er ist einmal hundertdreißig Meter mit mir gekrochen. Mehr weiß ich nicht.“ {akte +1, egon.bez +1, stirbt egon hingerichtet, egon_tot} -> stumm
 ? „Er hat nie etwas gesagt.“ {akte +1, egon.bez +1, stirbt egon hingerichtet, egon_tot} -> stumm
-? Was er 1938 gesagt hat, über die Offiziere und Hitler. {egon_verraten #protokoll, schuld +3, stirbt egon hingerichtet, egon_tot, ruf_partei +1} -> stumm
+{wenn war.egon_krise}? Was er 1938 gesagt hat, über die Offiziere und Hitler. {egon_verraten #protokoll, schuld +3, stirbt egon hingerichtet, egon_tot, ruf_partei +1} -> stumm
+{wenn !war.egon_krise}? Dass er seit Jahren schlecht über Hitler redet. {egon_verraten #protokoll, schuld +3, stirbt egon hingerichtet, egon_tot, ruf_partei +1} -> stumm
 :stumm
 > Das Urteil fällt nach vierzig Minuten: Tod. Die Rechnung für die Hinrichtung geht an die Familie, mit Porto.
 ` },
@@ -209,27 +227,34 @@ egon: Da stehen vierzig Namen. Mach sie zu Asche, ehe das Tor zugeht.
 > [nl_beinab ? Man hört Egon schon auf der Treppe, einen Schritt aus Leder und einen aus Holz. | [nl_bein | nl_egonweg | nl_gefangen ? Egon hinkt stärker als früher. | Egon ist grau geworden. Früher hat er eine Spur zu lange gelacht, jetzt lacht er gar nicht.]]
 egon: Weißt du noch, wie man eine Maschine ohne Startbefehl startet?
 ? „Das verlernt man nicht.“ {egon.bez +1, wissen +1}
+?> Er nickt und sieht auf den Kalender. Seine Handschuhe lässt er bei dir liegen, und er kommt nicht zurück, um sie zu holen.
 ? „Frag mich nicht, dann muss ich nicht lügen.“ {}
+?> „Gut“, sagt er. „Dann frage ich dich nach dem Wetter.“ Darüber redet ihr, bis der Kaffee kalt ist.
 ` },
 { id: 'nowotny', art: 'fest', zeit: '1944-11-08', bei: 'me', t: `
 @ flugplatz | me262 64 44 s150 g-24 | oberst l | du r
 > Achmer. General Galland steht am Platz. Ihr fliegt die ersten Düsenjäger der Welt, und ihre Triebwerke halten selten länger als zwanzig Stunden. Major Nowotny startet mit einer, die am Vortag gebrannt hat. Nach zwölf Minuten hört man ihn im Funk, dann hört man ein Triebwerk, dann keines mehr. Er stürzt hinter dem Zaun auf.
 ?? Der General sieht auf den Zaun, dann zu euch. Was tust du?
 ? Als Nächster starten. {nowotny ~otto, nerven +2, orden +1}
+?> Dein rechtes Triebwerk hält zwölf Minuten, das linke etwas länger. Als du ausrollst, zählt Otto die Schaufeln. Es fehlen drei.
 ? Dem General sagen, dass die Triebwerke nicht halten. {nowotny ~otto, ruf_truppe +2, wissen +1}
+?> Er nickt. Er weiß es. Ein paar Tage später zieht man den ganzen Verband von der Front ab.
 ` },
 { id: 'agentin', art: 'fest', zeit: '1944-03..1944-10', bei: 'kg200', t: `
 @ kabine nacht | frau ml +koffer mantel | fremder l +koffer mantel | du r leder haube
 > Drei Passagiere, eine Frau darunter. Im Schein der Bordlampe erkennst du sie: Sie hat früher bei Tiedge an der Schreibmaschine gesessen. Unter ihr soll ein Partisanendorf liegen. Sie soll dort Vertrauen erwerben und dann melden, wo die Leute sind.
 ?? Du entscheidest, wann das grüne Licht kommt. Wo setzt du sie ab?
 ? Wo der Punkt auf der Karte ist. {schuld +2, orden +1}
+?> Sie springt, ohne dich anzusehen. Vier Wochen später gibt es das Dorf nicht mehr.
 ? Zwanzig Kilometer daneben, wo niemand ist. Du meldest „Absprung nach Plan“. {agentin #bordbuch, ruf_grund +2, akte +1}
+?> Sie springt in einen leeren Wald. Nach elf Tagen meldet sie sich über Funk: keine Partisanen.
 ` },
 { id: 'vassieux', art: 'fest', zeit: '1944-07-21', bei: 'maq', t: `
 @ berg | segler 30 26 s90 g-24 | segler 62 18 s70 g-24 | segler 84 34 s90 g-24 | poilu 26 weit winkt | poilu 38 weit winkt | du r
 > Ihr habt hier oben eine Landebahn gebaut und wartet seit Wochen auf die Amerikaner. Die ersten Segler tauchen aus den Wolken, und die Leute winken. Du siehst die Form der Flügel. Du kennst sie, [segel >= 2 ? du hast sie geflogen. | man hat sie dir einmal gezeichnet.] Es sind nicht die Amerikaner. Es sind deutsche Lastensegler, und darin sitzt die SS.
 ?? In einer halben Minute sind sie unten. Was tust du?
 ? Die anderen warnen, schreien und mit ihnen ins Unterholz laufen. {vassieux @Vassieux ~marcel, nerven +2, gerettet +1}
+?> Einer winkt noch und lacht. Dann laufen sie alle. Drei Tage liegt ihr im Wald, ohne Wasser. Als ihr zurückkommt, ist das Dorf nicht mehr da.
 ? Stehen bleiben und auf die Segler schießen, bevor die Türen aufgehen. {vassieux @Vassieux ~marcel, nerven +2, ruf_grund +1} -> los
 -> ende
 :los
@@ -252,14 +277,18 @@ egon: Weißt du noch, wie man eine Maschine ohne Startbefehl startet?
 > Du stehst mit einem Lautsprecher vor den deutschen Gräben und sagst ihnen, dass der Krieg verloren ist. Eine Stimme von drüben fragt, ob du der Hannes seist, der den Fokker auf den Rücken gelegt habe. Dann kommt lange nichts. Dann kommt einer herüber, die Hände oben, neunzehn Jahre alt, mit einem Brief von einem, der sich nicht getraut hat.
 ?? Hinter ihm bewegt sich noch etwas im Graben. Was tust du?
 ? Dem Jungen entgegengehen und ihn an der Hand nehmen. {gerettet +1, ruf_grund +1}
+?> Seine Hand ist kalt und voller Lehm. Er fragt, ob er jetzt gefangen ist. Ja, sagst du, und das sei die gute Nachricht.
 ? Weitersprechen, bis der Strom ausgeht. Vielleicht kommt noch einer. {gerettet +2, nerven +2}
+?> Gegen Morgen kommt noch einer, ohne Schuhe. Dann schießt jemand auf den Lautsprecher.
 ` },
 { id: 'brot', art: 'fest', zeit: '1943-08..1944-11', bei: 'kz44', held: 'alle', t: `
 @ lager | haeftling l reicht muede | du r
 > Ein Mann aus dem Nachbarblock teilt sein Brot mit dir, genau in der Mitte. Er hat eine Schnur zum Abmessen. Er war Uhrmacher in Łódź.
 ?? Niemand hier teilt sonst. Was gibst du ihm dafür?
 ? Deinen Namen. Hier haben alle nur Nummern. {brot_geteilt, ruf_truppe +1}
+?> Er spricht ihn zweimal nach, sehr vorsichtig. Dann sagt er dir seinen. Ihr benutzt sie nur, wenn niemand in der Nähe ist.
 ? Beim nächsten Mal das größere Stück. {brot_geteilt, nerven -1}
+?> Er misst nach und schüttelt den Kopf. Genau in der Mitte, zeigt er dir an der Schnur, sonst gilt es nicht.
 ` },
 { id: 'lene_keller', ort: 'Berlin', zeit: '1943-08..1944-12', bei: 'berlin rv wild stab44', held: 'alle', wenn: 'lene.da & held != lene', t: `
 @ treppe brand | du ml hinten
@@ -276,39 +305,49 @@ egon: Weißt du noch, wie man eine Maschine ohne Startbefehl startet?
 ` },
 { id: 'schutzbrief', zeit: '1943-07..1944-12', held: 'alle', bei: 'versteck', wenn: 'versteckt >= 1', gew: 1, t: `
 @ stube nacht | junge_ l sitzt | du r
-> Ein Kohlkopf für drei, eine Glühbirne für zwei Zimmer. Der Junge im Hängeboden hat eine Mundharmonika und darf nicht spielen. Er hält sie an die Lippen und bläst nicht hinein.
+> Ein Kohlkopf für drei, eine Kerze für die ganze Laube. Unter den Dielen ist ein Loch, darin schläft am Tag ein Junge, der hier nicht sein darf. Er hat eine Mundharmonika und darf nicht spielen. Er hält sie an die Lippen und bläst nicht hinein.
 ?? Er hat seit vier Monaten keinen Ton gespielt. Wie hilfst du ihm?
 ? Ihn spielen lassen, während die Bomben fallen. Da hört es niemand. {gerettet +1, ruf_grund +1, nerven -1}
+?> Er spielt ein Kinderlied, während die Flak schießt und die Fensterläden klappern. Du bewegst die Lippen mit.
 ? Ihm Papier geben, damit er aufschreibt, was er spielen wird. {gerettet +1, wissen +1}
+?> Am Ende sind es neunzehn Lieder, der Reihe nach, mit Pausen zum Klatschen.
 ` },
 { id: 'gasse', art: 'fest', zeit: '1944-08-24..1944-09-10', bei: 'aeu', held: 'alle', t: `
 @ strasse | frau ml sitzt traurig | poilu l +schere zorn schieber | ami 72 weit helm | du r
 > Paris feiert. In einer Seitenstraße scheren sie einer Frau den Kopf, weil sie einen Deutschen geliebt hat. Sie sagt etwas, immer wieder. Ein amerikanischer Sergeant fragt dich, ob du das übersetzen kannst.
 ?? Es hören zwanzig Leute zu. Was tust du?
 ? Es übersetzen: „Sie sagt, er hieß Karl und hatte Heimweh.“ {ruf_truppe +1}
+?> Einen Augenblick lang ist es still. Der Sergeant schiebt die Leute auseinander und setzt der Frau seinen Helm auf.
 ? Dem Mann mit der Schere die Hand auf den Arm legen. {gerettet +1, nerven +1}
+?> Er ist so überrascht, dass er aufhört. Sie hat noch auf einer Seite Haare, und sie läuft.
 ` },
 { id: 'billard', art: 'fest', zeit: '1944-07-21..1944-07-30', bei: 'abh', t: `
 @ salon | offizier l salut barhaupt | offizier ml +glas barhaupt | du r
 > Seit dem Anschlag auf Hitler grüßt die eine Hälfte des Hauses mit dem Hitlergruß und die andere mit Guten Morgen. Ein Oberst will wissen, zu welchem Tisch du dich setzt.
 ?? Es ist Frühstück, und alle sehen zu. Zu welchem setzt du dich?
 ? Zu denen, die Guten Morgen sagen. {ruf_grund +1, ruf_partei -2}
+?> Sie rücken zusammen, und einer schiebt dir die Marmelade hin. Am anderen Tisch schreibt jemand deinen Namen in ein Heft, für nach dem Krieg.
 ? Zu keinem. Du frühstückst im Stehen. {nerven +1}
+?> Der Tee ist lauwarm, und beide Tische reden über dich.
 ` },
 { id: 'rueckzug', art: 'fest', zeit: '1944-01..1944-10', bei: 'ost44', t: `
 @ land rauch | lkw 34 74 s60 | soldat 50 weit geht helm | bauer 62 weit geht | pferd 74 84 s70 | rauch 88 60 s60
 > Du sollst die Brücke hinter der letzten Kolonne aus der Luft zerstören. Aber auf der Brücke ist noch die letzte Kolonne, und hinter ihr laufen Bauern mit Kühen.
 ?? Am Horizont stehen schon die russischen Panzer. Was tust du?
 ? Kreisen und warten, bis alle hinüber sind oder der Sprit knapp wird. {gerettet +1, nerven +1, akte +1}
+?> Die letzte Kuh will nicht, ein Soldat schiebt sie. Dann wirfst du und landest mit leerem Tank auf einem Acker. Der Kommandeur schreibt auf, wie lange du gewartet hast.
 ? Jetzt werfen, wie es im Befehl steht. {schuld +2, nerven +1}
+?> Die Brücke fällt beim ersten Mal. Im Bericht steht: Auftrag ausgeführt. Von der Kolonne steht nichts darin.
 ` },
 { id: 'egon_haft', art: 'still', zeit: '1944-08..1944-11', chance: .7, held: 'alle', wenn: 'egon.lebt & !egon.weg & wahr.egon = verschwoerung & (bei.haft | held != hannes)', dann: 'stirbt egon hingerichtet' },
-{ id: 'kind_flak', ort: 'Berlin', zeit: '1943-07..1944-12', held: 'alle', wenn: 'kind2.lebt & held != kind2 & kind2.alter >= 15', t: `
+{ id: 'kind_flak', ort: 'Berlin', zeit: '1943-07..1944-12', held: 'alle', wenn: 'kind2.lebt & held != kind2 & kind2.alter >= 15 & !untergetaucht', t: `
 @ kueche nacht +tisch | kind2 ml schlaf | du r
 > $kind2 kommt für eine Nacht nach Hause, riecht nach Öl und schläft im Sitzen. [kind2.mann ? Er bedient | Sie bedient] einen Scheinwerfer. Man sucht damit nach Leuten, die so alt sind wie [kind2.mann ? er | sie].
 ?? Um fünf geht der Zug zurück. Was kannst du tun?
 ? Die Küchenuhr zurückstellen, damit der Schlaf eine Stunde länger dauert. {kind2.bez +2}
+?> $kind2 merkt es an der Kirchturmuhr und sagt nichts. Der Zug hat ohnehin zwei Stunden Verspätung.
 ? Einen Arzt suchen, der eine Krankheit bescheinigt. {kind2.bez +1, akte +1}
+?> Der dritte findet eine Blinddarmreizung. Sie hält zwei Wochen.
 ` },
 ] });
 })();
