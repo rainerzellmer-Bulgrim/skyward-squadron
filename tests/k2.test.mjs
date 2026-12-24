@@ -57,7 +57,7 @@ function boot(ls = new Map(), fehlt = '') {
   const noop = () => { }, pixel = (w, h) => ({ data: new Uint8ClampedArray(4), width: w, height: h });
   const ctx = new Proxy({}, { get: (_, k) => k === 'createLinearGradient' || k === 'createRadialGradient' ? () => ({ addColorStop: noop }) : k === 'measureText' ? s => ({ width: s.length * 9 }) : k === 'getImageData' ? (x, y, w, h) => pixel(w, h) : k === 'createImageData' ? pixel : k === 'getTransform' ? () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 }) : k === 'canvas' ? { width: 480, height: 800 } : noop, set: () => true });
   const el = () => ({ width: 480, height: 800, getContext: () => ctx, style: {}, addEventListener: noop, setPointerCapture: noop, getBoundingClientRect: () => ({ left: 0, top: 0, width: 480, height: 800 }) });
-  const { kern, akte } = bundleK2(), quelle = { kern, ...Object.fromEntries(Object.entries(akte).map(([n, js]) => ['akt' + n.padStart(2, '0'), js])) }, geladen = [];
+  const { kern, boden, akte } = bundleK2(), quelle = { kern, boden, ...Object.fromEntries(Object.entries(akte).map(([n, js]) => ['akt' + n.padStart(2, '0'), js])) }, geladen = [];
   const env = { window: {}, devicePixelRatio: 1, innerWidth: 480, innerHeight: 800, addEventListener: noop, requestAnimationFrame: noop, Path2D: class { moveTo() { } lineTo() { } closePath() { } rect() { } },
     localStorage: { getItem: k => ls.get(k) ?? null, setItem: (k, v) => ls.set(k, v) } };
   let lauf; // wird unten gesetzt: führt ein nachgeladenes Skript im Bereich des Spiels aus
@@ -79,7 +79,7 @@ test('K2: Auswahl öffnet die zweite Kampagne, Akte kommen erst bei Bedarf, ganz
     await auf2(spiel);
     assert.equal(spiel.st, 'k2'); assert.deepEqual(geladen, ['kern', 'akt00', 'akt01', 'akt02']);
     const U = globalThis.K2.buehne, B = U.B; spiel.k2R(); assert.equal(B.m, 'menue'); assert.equal(B.L, null);
-    const alt = Math.random; Math.random = () => +saat; U.tipp(240, 640); Math.random = alt; await ruhe(); assert.equal(B.m, 'akt');
+    const alt = Math.random; Math.random = () => +saat; U.tipp(240, 570); Math.random = alt; await ruhe(); assert.equal(B.m, 'akt');
     let blatt = 0, heft = 0, letzt = 0;
     for (let n = 0; n < 6000 && B.m !== 'ende'; n++) {
       if (B.m === 'warten') { await ruhe(); continue; }
@@ -116,11 +116,35 @@ test('K2: Leben fortsetzen nach dem Schließen, auch mitten in einem späten Akt
     if (s.art === 'weiche') K.gehe(L, s.wege[w(s.wege.length)]); else if (s.art === 'erbe') K.uebernimm(L, s.wer[0]); else { if (s.art === 'tag') s = K.amTag(L, s, 0); if (s.art === 'szene' || s.art === 'station') { const a = K.spiele(L, s); for (let q; q = a.weiter();) if (q.k === 'wahl') a.waehle(w(q.o.length)); } } }
   const ls = new Map([['sq_k2', JSON.stringify({ v: 1, L, alben: [] })]]), { spiel, geladen } = boot(ls); await auf2(spiel);
   const U = globalThis.K2.buehne; assert.equal(U.B.L.d, L.d); U.tipp(240, 690); await ruhe(); await ruhe(); assert.equal(U.B.heft?.n, 0, 'Logbuch aus dem Menü'); assert.ok(geladen.includes('akt06'), 'mit den Akten bis heute'); assert.equal(U.B.heft.z.length, L.weg.length, 'jede Station steht im Lebenslauf'); assert.ok(U.zurueck());
-  U.tipp(240, 570); await ruhe(); await ruhe();
+  U.tipp(240, 510); await ruhe(); await ruhe();
   assert.ok(['blatt', 'akt'].includes(U.B.m), U.B.m); assert.ok(geladen.includes('akt07'));
 });
 
 test('K2: Kaputter Spielstand und fehlende Dateien bringen nichts zum Absturz', async () => {
   const a = boot(new Map([['sq_k2', '{kaputt']])); await auf2(a.spiel); assert.equal(a.spiel.st, 'k2'); assert.equal(globalThis.K2.buehne.B.L, null);
   const b = boot(new Map(), 'akt02'); await auf2(b.spiel); assert.equal(b.spiel.st, 'wahl'); assert.equal(b.spiel.K2S, 'fehlt'); b.spiel.render(); b.spiel.wahlTap(240, 100); fahr(b.spiel); assert.equal(b.spiel.st, 'title', 'Akanezora geht trotzdem');
+});
+
+test('K2: Die Probe „Niemandsland“ läuft aus dem Menü bis zur Meldung und rührt den Spielstand nicht an', async () => {
+  const leben = JSON.stringify({ v: 1, L: { ...K.neuesLeben(5), d: '1913-04-02' }, alben: [] }), ls = new Map([['sq_k2', leben]]), { spiel, geladen } = boot(ls); await auf2(spiel); const Z = globalThis.K2, U = Z.buehne, B = U.B; U.zeig(.016);
+  const bis = async (wahl = 0) => { for (let i = 0; i < 200 && B.m === 'blatt'; i++) { for (const z of B.z) z.s = z.n; B.auf = 1; if (B.wahl) { U.zeig(.016); B.auf = 1; const kn = B.wahl.kn; U.tipp(240, kn[Math.min(wahl, kn.length - 1)].y + 10); if (B.sagt) return; } else U.tipp(240, 400); } }, warte = () => new Promise(r => setTimeout(r, 160));
+  assert.ok(!geladen.includes('boden'), 'kommt erst bei Bedarf'); U.tipp(240, 630); await ruhe(); assert.ok(geladen.includes('boden')); assert.equal(B.m, 'blatt'); await bis(); await warte(); assert.equal(B.m, 'einsatz');
+  const F = Z.boden, S = () => F.lauf.S, bild = n => { for (let i = 0; i < n; i++) U.zeig(1 / 40); }; bild(20); assert.equal(S().aus, '');
+  /* zwei Daumen: links gehen, rechts zielen und loslassen */
+  U.ab(100, 600, 1, 'touch', 0); U.zieh(100, 540, 1); U.ab(380, 600, 2, 'touch', 0); U.zieh(380, 550, 2); const y = S().held.y; bild(40); assert.ok(S().held.y < y - 3, 'er geht nach Norden'); assert.ok(S().held.zielt > 0, 'und zielt dabei'); U.los(380, 550, 2); bild(3); assert.equal(S().schuesse, 1); U.los(100, 540, 1); bild(20);
+  U.ab(380, 600, 2, 'touch', 0); U.zieh(380, 550, 2); bild(5); U.zieh(382, 604, 2); bild(2); U.los(382, 604, 2); bild(3); assert.equal(S().schuesse, 1, 'zurück in die Mitte bricht ab');
+  /* Zurück-Taste: Pause und weiter */
+  assert.equal(spiel.appBack(), true); assert.equal(F.lauf.pause, 1); bild(3); assert.equal(spiel.appBack(), true); assert.equal(F.lauf.pause, 0);
+  /* Das Blatt im Trichter setzt einen Merker, der Posten auch */
+  S().held.x = 300; S().held.y = 1505; bild(4); assert.equal(B.m, 'blatt'); await bis(0); assert.equal(B.m, 'einsatz'); assert.equal(S().w.nl_wasser, 1);
+  S().leute = S().leute.filter(m => !m.ki); S().held.x = S().egon.x = 250; S().held.y = 440; S().egon.y = 470; bild(4); assert.equal(B.m, 'blatt'); await bis(1); assert.equal(S().w.nl_pfiff, 1);
+  S().held.y = 140; S().egon.y = 170; bild(4); assert.equal(S().aus, 'heim'); for (let i = 0; i < 400 && B.m === 'einsatz'; i++) U.zeig(.05); assert.equal(B.m, 'blatt'); assert.equal(Boolean(B.L.buch.nl_bein), true); await bis(1); assert.equal(B.m, 'menue'); assert.equal(ls.get('sq_k2'), leben); assert.equal(B.L.d, '1913-04-02');
+  /* Gefangen: noch einmal ab dem letzten Punkt */
+  U.tipp(240, 630); await ruhe(); await bis(); await warte(); bild(2); S().held.wunden = 4; S().aus = 'gefangen'; for (let i = 0; i < 40; i++) U.zeig(.05); assert.equal(B.m, 'einsatz'); U.ab(240, 400, 1, 'touch', 0); assert.equal(S().aus, ''); assert.equal(S().held.wunden, 0); spiel.appBack(); U.ab(240, 380 + 3 * 64 + 20, 1, 'touch', 0); assert.equal(B.m, 'menue'); assert.equal(ls.get('sq_k2'), leben);
+});
+
+test('K2: Alle Blätter des Einsatzes lassen sich in jeder Antwort zu Ende spielen', () => {
+  const quelle = {}; new Function('K2', bundleK2().boden)(Object.assign(quelle, globalThis.K2)); let n = 0;
+  for (const D of Object.values(quelle.boden.EINSAETZE)) for (const [name, t] of Object.entries(D.szenen)) for (const vor of [[], ['nl_bein', 'nl_wasser'], ['nl_beinab', 'nl_granaten', 'nl_wehrlos'], ['nl_egonweg', 'nl_keinschuss']]) for (let w = 0; w < 3; w++) { const L = quelle.neuesLeben(3); L.d = D.datum; L.stn = D.stn; for (const k of vor) L.buch[k] = { d: L.d }; const a = quelle.ablauf(L, t.replace(/§\w+/g, '4'), {}); let z = 0; for (let q; q = a.weiter();) { z++; if (q.k === 'wahl') a.waehle(Math.min(w, q.o.length - 1)); } assert.ok(z > 1, name); n++; }
+  assert.ok(n > 60);
 });

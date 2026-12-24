@@ -16,18 +16,18 @@ export function bundleJs() {
     .join('');
 }
 
-/* Kampagne II (src/k2): Kern samt Oberfläche und je Akt eine eigene Datei, das Spiel lädt sie erst bei Bedarf nach.
+/* Kampagne II (src/k2): Kern samt Oberfläche, die Einsätze zu Fuß (boden) und je Akt eine eigene Datei, das Spiel lädt sie erst bei Bedarf nach.
    Jede Datei steckt in einer eigenen Hülle, damit sich ihre Namen nicht mit denen des Spiels beißen. */
 export function bundleK2() {
   const k2 = join(src, 'k2'), lies = o => readdirSync(join(k2, o)).filter(f => /^\d\d.*\.js$/.test(f)).sort().map(f => [f, readFileSync(join(k2, o, f), 'utf8')]);
   const huelle = js => `(() => {\n'use strict';\n${js}})();\n`;
-  return { kern: huelle(lies('kern').map(([, js]) => js).join('')), akte: Object.fromEntries(lies('akte').map(([f, js]) => [+f.slice(0, 2), huelle(js)])) };
+  return { kern: huelle(lies('kern').map(([, js]) => js).join('')), boden: huelle(lies('boden').map(([, js]) => js).join('')), akte: Object.fromEntries(lies('akte').map(([f, js]) => [+f.slice(0, 2), huelle(js)])) };
 }
 
-function buildK2({ kern, akte }) {
-  const ziel = join(root, 'docs', 'k2'); let n = kern.length;
+function buildK2({ kern, boden, akte }) {
+  const ziel = join(root, 'docs', 'k2'); let n = kern.length + boden.length;
   rmSync(ziel, { recursive: true, force: true }); mkdirSync(join(ziel, 'schrift'), { recursive: true });
-  writeFileSync(join(ziel, 'kern.js'), kern);
+  writeFileSync(join(ziel, 'kern.js'), kern); writeFileSync(join(ziel, 'boden.js'), boden);
   for (const [nr, js] of Object.entries(akte)) { writeFileSync(join(ziel, `akt${String(nr).padStart(2, '0')}.js`), js); n += js.length; }
   for (const f of readdirSync(join(src, 'k2', 'schrift'))) copyFileSync(join(src, 'k2', 'schrift', f), join(ziel, 'schrift', f));
   return n;

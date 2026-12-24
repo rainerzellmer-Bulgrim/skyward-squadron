@@ -92,6 +92,7 @@ function neuesBlatt(art) { if (!(art in ART)) art = 'maschine'; B.blatt = art; B
 /* ----- Ablauf ----- */
 const ortVon = L => L.wo || STN[L.stn]?.ort || '';
 function weiter() { // der nächste Schritt im Leben
+  if (B.nachher) { const f = B.nachher; B.nachher = null; return f(); } // Blätter eines Einsatzes: danach geht es dort weiter
   b_sichere(); let s;
   try { s = schritt(B.L); } catch (e) { console.error(e); return fehler('Dieses Leben ist an eine Stelle geraten, die es nicht geben dürfte.'); }
   B.wahl = null; B.danach = null; B.ab = null;
@@ -146,7 +147,7 @@ function fehler(t, nochmal) { B.m = 'blatt'; B.ab = null; neuesBlatt('formular')
 function menue() { B.m = 'menue'; B.wahl = null; B.frage = 0; B.heft = null; if (!B.titel) B.titel = new Plakat(PLAKATE[0]); }
 
 /* ----- Zeichnen ----- */
-const TASTE = { menue: () => { const o = []; if (B.L) o.push(['LEBEN FORTSETZEN', fortsetzen, `${nameVon(B.L, B.L.held)}, ${monatText(B.L.d)}`]); o.push([B.frage ? 'WIRKLICH NEU ANFANGEN?' : 'NEUES LEBEN', neu, B.L ? B.frage ? 'Das jetzige Leben geht verloren.' : '' : 'Berlin-Treptow, Mai 1910']); o.push(['LOGBUCH', logbuch], ['ANDERE KAMPAGNE', k2Zu]); let y = 774; for (const t of [...o].reverse()) { t.h = t[1] === k2Zu ? 42 : 54; y -= t.h; t.y = y; y -= 9; } return o; } };
+const TASTE = { menue: () => { const o = []; if (B.L) o.push(['LEBEN FORTSETZEN', fortsetzen, `${nameVon(B.L, B.L.held)}, ${monatText(B.L.d)}`]); o.push([B.frage ? 'WIRKLICH NEU ANFANGEN?' : 'NEUES LEBEN', neu, B.L ? B.frage ? 'Das jetzige Leben geht verloren.' : '' : 'Berlin-Treptow, Mai 1910']); o.push(['PROBE: NIEMANDSLAND', probe, 'Zu Fuß, November 1916'], ['LOGBUCH', logbuch], ['ANDERE KAMPAGNE', k2Zu]); let y = 774; for (const t of [...o].reverse()) { t.h = t[1] === k2Zu ? 42 : 54; y -= t.h; t.y = y; y -= 9; } return o; } };
 function fortsetzen() {
   const L = B.L; B.fakten = undefined; B.m = 'warten';
   ladeBis(L).then(() => { if (B.m !== 'warten') return; if (L.stn !== 'start' && !STN[L.stn] || L.nach && !STN[L.nach]) fehler('Diese Station gibt es in der neuen Fassung nicht mehr. Bitte ein neues Leben beginnen.'); else weiter(); }, () => fehler('Die Akten ließen sich nicht laden. Bitte die Verbindung prüfen.', fortsetzen));
@@ -161,6 +162,21 @@ function logbuch() {
 /* Ein früheres Leben auf- oder zuklappen; dafür braucht es alle Akte */
 function klappe(i) { if (B.heft.offen === i) return heftAuf(3); Promise.all(Array.from({ length: 14 }, (_, n) => k2Lade(n))).then(() => { if (B.heft?.n === 3) heftAuf(3, i); }, () => { }); }
 function neu() { if (B.L && !B.frage) { B.frage = 1; return; } B.frage = 0; B.L = neuesLeben(Math.random() * 2 ** 31 | 0); B.fakten = undefined; fortsetzen(); }
+
+/* ----- Probe: ein Einsatz zu Fuß (src/k2/boden) -----
+   Läuft mit einem geliehenen Leben, das nie gespeichert wird: Vorspann als Blatt, dann der Einsatz, mittendrin Blätter mit Entscheidungen, am Ende die Meldung. */
+function probe(id = 'niemandsland') {
+  B.m = 'warten'; Promise.all([k2Skript('boden'), k2Lade(0), k2Lade(1), k2Lade(2)]).then(() => { if (B.m !== 'warten') return; const D = K2.boden.EINSAETZE[id], L = B.L = neuesLeben(1116); B.probe = 1; L.d = D.datum; L.stn = D.stn; B.fakten = undefined; blaetter(D.szenen.vor, () => los_(D)); }, () => fehler('Der Einsatz ließ sich nicht laden. Bitte die Verbindung prüfen.', () => probe(id)));
+}
+/* Erst ein Bild lang „Es wird Nacht“, dann das Gelände zeichnen: Das dauert auf alten Handys einen Moment */
+const los_ = D => { B.m = 'warten'; B.sagt = 'Es wird Nacht …'; setTimeout(() => { if (B.m !== 'warten') return; B.sagt = ''; einsatz(D); }, 120); };
+const einsatz = D => { B.m = 'einsatz'; K2.boden.starte(D, { touch: B.touch, szene: (n, zurueck) => blaetter(D.szenen[n], () => { B.m = 'einsatz'; zurueck(Object.fromEntries(Object.keys(B.L.buch).map(k => [k, 1]))); }), fertig: (S, wie) => probeEnde(D, S, wie) }); };
+function blaetter(t, danach) { B.m = 'blatt'; neuesBlatt('maschine'); B.nachher = danach; spielAb(ablauf(B.L, t, {})); }
+function probeEnde(D, S, wie) {
+  if (wie === 'schluss') return probeZu(); const { w, zahl } = K2.boden.bericht(S); for (const k of Object.keys(w)) if (k.startsWith('nl_')) merke(B.L, k); if (wie === 'gefangen') delete B.L.buch.nl_bleibt;
+  blaetter(D.szenen[{ heim: 'heim', allein: 'verlassen', gefangen: 'gefangen' }[wie]].replace(/§(\w+)/g, (_, k) => zahl[k]), () => { B.m = 'blatt'; neuesBlatt('formular'); setzeZeile({ k: 'amt', t: 'Ende der Probe' }); setzeZeile({ k: 'text', t: D.nachwort }); for (const z of B.z) z.s = z.n; B.wahl = ['Noch einmal', 'Zurück zum Menü']; B.danach = i => { B.wahl = null; if (i) probeZu(); else { B.L.buch = {}; los_(D); } }; });
+}
+function probeZu() { B.probe = 0; B.nachher = null; b_lies(); menue(); }
 
 function rahmen(x, y, w, h, c = 'rgba(30,27,23,.95)') { g.fillStyle = c; g.strokeStyle = 'rgba(236,228,207,.55)'; g.lineWidth = 1.2; g.beginPath(); g.roundRect(x, y, w, h, 4); g.fill(); g.stroke(); }
 function schreib(s, x, y, px, f, c, al = 'left', w = 400) { schrift(px, f, w); g.textAlign = al; g.fillStyle = c; g.fillText(s, x, y); }
@@ -206,7 +222,7 @@ function kalender() {
 }
 function kopfzeile() { // zurück, Datum, Logbuch
   const q = g.createLinearGradient(0, -30, 0, 50); q.addColorStop(0, 'rgba(14,11,8,0)'); q.addColorStop(.5, 'rgba(14,11,8,.62)'); q.addColorStop(1, 'rgba(14,11,8,0)'); g.fillStyle = q; g.fillRect(0, -30, W, 80);
-  schreib('‹', 24, 33, 36, 'jost', CREME, 'center'); const t = B.heft ? 'Logbuch' : B.m === 'ende' ? 'Schluss' : monatText(B.L.d); schreib(t, 240, 28, 19, 'jost', CREME, 'center', 800); if (B.heft || B.m === 'ende') return;
+  schreib('‹', 24, 33, 36, 'jost', CREME, 'center'); const t = B.heft ? 'Logbuch' : B.m === 'ende' ? 'Schluss' : monatText(B.L.d); schreib(t, 240, 28, 19, 'jost', CREME, 'center', 800); if (B.heft || B.m === 'ende' || B.probe) return;
   B.neu = Math.max(0, B.neu - FDT_); const n = B.neu > 0 ? .5 + .5 * Math.sin(B.neu * 9) : 0; g.fillStyle = n ? `rgb(${143 + 93 * n | 0},${44 + 160 * n | 0},${28 + 120 * n | 0})` : ROT; g.fillRect(441, 9, 22, 27); g.fillStyle = CREME; g.fillRect(446, 15, 13, 7); g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(441, 9, 3, 27);
 }
 let FDT_ = 0;
@@ -243,31 +259,36 @@ function zeigListe(z, h, reiter) {
   g.save(); g.beginPath(); g.rect(0, y0 - 6, W, sicht + 6); g.clip(); for (const q of z) { const y = y0 + q.y - B.y; if (y > 790 || y < y0 - 200) continue; schreib(q.k, RAND, y + 14, 14.5, 'jost', ROT, 'left', 800); q.l.forEach((t, i) => schreib(t, RAND, y + 38 + i * 24, 18, 'typ', TINTE)); } g.restore();
 }
 function zeig(dt) {
-  dt = Math.min(dt, .1); FDT_ = dt; B.t += dt; g.textBaseline = 'alphabetic';
+  const roh = dt; dt = Math.min(dt, .1); FDT_ = dt; B.t += dt; g.textBaseline = 'alphabetic';
   if (B.heft) { zeigListe(B.heft.z, B.heft.h, 1); return kopfzeile(); }
-  if (B.m === 'menue') return zeigMenue(dt); if (B.m === 'akt') return zeigAkt(dt);
-  if (B.m === 'warten') { g.drawImage(tisch(), 0, -XT, W, H + XT + XB); schreib('Die Akte wird geholt …', 240, 400, 22, 'jost', CREME, 'center'); return; }
+  if (B.m === 'einsatz') return K2.boden.zeig(roh); if (B.m === 'menue') return zeigMenue(dt); if (B.m === 'akt') return zeigAkt(dt);
+  if (B.m === 'warten') { g.drawImage(tisch(), 0, -XT, W, H + XT + XB); schreib(B.sagt || 'Die Akte wird geholt …', 240, 400, 22, 'jost', CREME, 'center'); return; }
   zeigBlatt(dt); kopfzeile();
 }
 /* ----- Eingabe ----- */
 function tipp(x, y) {
+  if (B.m === 'einsatz') return;
   if (y < 52 && x < 70 && (B.heft || B.m !== 'menue')) { snd('klack', { v: .6 }); return zurueck(); }
   if (B.heft) { if (y > 62 && y < 104) { snd('tok', { v: .5 }); B.heft.n = -1; heftAuf(x < 140 ? 0 : x < 247 ? 1 : x < 347 ? 2 : 3); }
     else if (B.heft.n === 3 && B.alben.length) { const i = B.heft.z.reduce((n, q, k) => 112 + q.y - B.y <= y ? k : n, -1); if (i >= 0 && B.alben[i]?.w) { snd('tok', { v: .5 }); klappe(i); } } return; }
   if (B.m === 'menue') { const t = TASTE.menue().find(t => y >= t.y - 3 && y < t.y + t.h + 4); if (x > 60 && x < 420 && t) { snd('klack', { v: .7 }); if (t[1] !== neu) B.frage = 0; t[1](); } else B.frage = 0; return; }
   if (B.m === 'akt') { const p = B.pl; if (!p) return weiter(); if (!p.fertig) return; if (!p.p.riss || p.offen >= 1) { B.pl = null; return weiter(); } B.riss = 1; return; }
   if (B.m !== 'blatt' && B.m !== 'ende') return;
-  if (y < 52 && x > 410 && B.m === 'blatt') { snd('blatt', { v: .7 }); B.neu = 0; return heftAuf(0); }
+  if (y < 52 && x > 410 && B.m === 'blatt' && !B.probe) { snd('blatt', { v: .7 }); B.neu = 0; return heftAuf(0); }
   if (B.wahl && (fertigGetippt() || B.m === 'ende')) { knoepfe(); const i = B.wahl.kn.findIndex(k => y >= k.y - 4 && y < k.y + k.h + 5); if (i >= 0 && x > 16 && x < 464 && B.auf > .5) { const f = B.danach; B.wahl = null; B.danach = null; B.frei = 0; B.auf = 0; snd('klack', { v: .7 }); f(i); } return; }
   B.frei = 0; tippe();
 }
-function ab(x, y) { B.zieh = { x, y, y0: B.y, weit: 0 }; }
-function zieh(x, y) { const z = B.zieh; if (!z) return; if (Math.abs(y - z.y) > 9) z.weit = 1; if (z.weit && (B.max > 0 || B.y > 0)) { B.y = B.yz = Math.max(0, Math.min(B.max || 0, z.y0 + z.y - y)); B.frei = 1; } }
-function los(x, y) { const z = B.zieh; B.zieh = null; if (z && !z.weit) tipp(x, y); }
+/* Im Einsatz gehen die Finger einzeln an den Boden (id, art und Maustaste), sonst zählt nur einer */
+function ab(x, y, ...r) { if (B.m === 'einsatz') return K2.boden.ab(x, y, ...r); B.touch = r[1] !== 'mouse'; B.zieh = { x, y, y0: B.y, weit: 0 }; }
+function zieh(x, y, id) { if (B.m === 'einsatz') return K2.boden.zieh(x, y, id); const z = B.zieh; if (!z) return; if (Math.abs(y - z.y) > 9) z.weit = 1; if (z.weit && (B.max > 0 || B.y > 0)) { B.y = B.yz = Math.max(0, Math.min(B.max || 0, z.y0 + z.y - y)); B.frei = 1; } }
+function los(x, y, id) { if (B.m === 'einsatz') return K2.boden.los(x, y, id); const z = B.zieh; B.zieh = null; if (z && !z.weit) tipp(x, y); }
 /* Zurück: Heft zu, sonst ins Menü, von dort zur Auswahl der Kampagne */
-function zurueck() { if (B.heft) { B.heft = null; B.frei = 0; B.y = B.yz = 0; return true; } if (B.m === 'menue') { k2Zu(); return true; } b_lies(); menue(); return true; }
+function zurueck() { if (B.m === 'einsatz' && K2.boden.zurueck()) return true; if (B.probe) { probeZu(); return true; } if (B.heft) { B.heft = null; B.frei = 0; B.y = B.yz = 0; return true; } if (B.m === 'menue') { k2Zu(); return true; } b_lies(); menue(); return true; }
 function auf() { b_lies(); menue(); B.ein = 0; return schriften(); }
 /* Für die Auswahl der Kampagne: das Titelplakat drucken, sobald seine Schriften da sind, und sagen, wo das Leben steht */
 function vor() { return schriften(SCHRIFTEN.filter(([, f]) => ['jost', 'jost-fett', 'league-gothic'].includes(f))).then(() => { if (!B.titel) B.titel = new Plakat(PLAKATE[0]); }); }
 function stand() { b_lies(); return B.L ? `${nameVon(B.L, B.L.held)}, ${monatText(B.L.d)}` : B.alben.length ? `${B.alben.length === 1 ? 'Ein Leben' : B.alben.length + ' Leben'} im Logbuch` : ''; }
-Object.assign(K2, { pruefeBild, liesBild, tuBild, buehne: { B, auf, vor, stand, zeig, ab, zieh, los, tipp, zurueck, abbruch() { B.zieh = null; } }, PLAKATE, Plakat });
+/* Werkzeug für die Einsätze zu Fuß (src/k2/boden): derselbe Zufall, dieselben Pinsel. malen(saat, maß, f) stellt den Pinsel ein und danach zurück */
+function malen(saat, mass, f) { const R0 = RR, M0 = MS; RR = wuerfler(saat); MS = mass; try { return f(); } finally { RR = R0; MS = M0; } }
+K2.werk = { wuerfler, leinwand, stift, kacheln, malen, strich, umriss, flaeche, lasur, koerper, rund, strichlage, spritzer, blase, linie, eck, SW, PAP, GR, schreib, schrift, umbruch, rahmen, papier, TINTE, ROT, CREME, GRAU };
+Object.assign(K2, { ablauf, pruefeBild, liesBild, tuBild, buehne: { B, auf, vor, stand, zeig, ab, zieh, los, tipp, zurueck, taste(c) { if (B.m === 'einsatz') K2.boden.taste(c); }, abbruch(id) { B.zieh = null; if (B.m === 'einsatz') K2.boden.abbruch(id); } }, PLAKATE, Plakat });

@@ -62,7 +62,18 @@ Die frühere Arcade-Fassung (Upgrades, Drohnen, Ultima-Waffen) liegt im Branch `
 
 Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1910 neben dem Flugplatz Johannisthal auf. In der Auswahl die untere Hälfte antippen, das öffnet die Rohfassung: ein ganzes Leben bis 1955 im Zeitraffer, noch ohne Flug, mit 177 Stationen, rund 260 Szenen und einem Fragebogen am Ende, der sich an alles erinnert. Jede Szene ist eine Tuschezeichnung mit den Beteiligten, gesprochen wird in Sprechblasen; die Zeichnungen entstehen auf dem Handy selbst, aus einer Zeile Bildangabe je Szene. Stirbt Hannes, führt jemand aus der Familie die Akte weiter. Geflogen wird, sobald die Akte einzeln gebaut sind; Konzept und Bauplan stehen im [Konzeptdokument](https://claude.ai/artifact/6e9osEGSBh2sXVH1Cd7yyA).
 
-Die Dateien liegen in `src/k2/` (Kern, Akte, Schriften) und werden nach `docs/k2/` gebaut; die Auswahl lädt nur den Kern (er druckt das Plakat), die Akte kommen, wenn man die Kampagne öffnet. Die Schriften stehen unter der SIL Open Font License und der Apache License 2.0 (`src/k2/schrift/LIZENZEN.txt`).
+### Probe: Niemandsland (zu Fuß)
+
+Im Menü von Bleihimmel unter „Probe: Niemandsland“: Nacht an der Ancre, 16. November 1916. Hannes und sein Beobachter Egon sind abgeschossen, Egon ist am Bein verwundet, der eigene Graben liegt 130 Meter nördlich. Echtzeit-Taktik von oben: schleichen, in Trichtern liegen, wenn eine Leuchtkugel steigt, Egon ziehen oder Feuerschutz geben lassen, schießen, wenn es sein muss. Ein Durchgang dauert etwa drei bis fünf Minuten und ändert am eigenen Leben nichts.
+
+| Aktion | Touch | Tastatur und Maus |
+| --- | --- | --- |
+| Gehen, laufen | linker Daumen, weit ziehen heißt laufen (das hört man) | WASD, Umschalt zum Laufen |
+| Zielen und schießen | rechter Daumen ziehen, loslassen schießt, zurück zur Mitte bricht ab | Maus halten und loslassen |
+| Hinlegen, Egon ziehen, Feuerschutz, Verbinden, Granate | Knöpfe unten (Granate aufs Ziel ziehen) | Leertaste, E, F, V, G |
+| Pause | oben rechts oder Zurück-Taste | Esc |
+
+Die Dateien liegen in `src/k2/` (Kern, Akte, Einsätze zu Fuß, Schriften) und werden nach `docs/k2/` gebaut; die Auswahl lädt nur den Kern (er druckt das Plakat), die Akte kommen, wenn man die Kampagne öffnet. Die Schriften stehen unter der SIL Open Font License und der Apache License 2.0 (`src/k2/schrift/LIZENZEN.txt`).
 
 ## Entwicklung
 
@@ -71,6 +82,7 @@ Voraussetzung: Node.js 20 oder neuer, keine weiteren Abhängigkeiten.
 ```sh
 npm run build   # baut docs/index.html und docs/k2/ aus src/
 npm test        # Rauchtests ohne Browser
+npm run fuss    # Einsatz zu Fuß: Probespieler in sechs Spielweisen (-- leise 77 druckt einen Versuch)
 npm run sim     # Kampagne II: 10.000 Zufallsleben durchspielen (-- 500 für weniger, -- --leben 4711 druckt eines)
 ```
 

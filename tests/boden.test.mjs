@@ -1,0 +1,42 @@
+// Einsätze zu Fuß (src/k2/boden): Karte und Drehbuch prüfen, ohne Bild durchspielen, Zwischenstand laden.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { ladeBoden, versuch, WEISEN } from '../scripts/probespieler.mjs';
+
+const K = ladeBoden(), F = K.boden, LEER = { sx: 0, sy: 0 };
+
+test('Zu Fuß: Drehbuch, Funde und Wege sind in sich stimmig', () => {
+  for (const D of Object.values(F.EINSAETZE)) {
+    const S = F.neuerEinsatz(D, 1), k = S.karte, frei = (x, y, was) => assert.ok(!k.fest(x, y) && k.stoff(x, y) !== F.STOFF.draht, `${was} liegt frei (${x}, ${y})`), marken = new Set(D.ablauf.map(q => q.id)), geben = new Set();
+    for (const [n, t] of Object.entries(D.szenen)) for (const o of K.liesText(t.replace(/§\w+/g, '1')).ops) { if (o.k === 'wahl') for (const q of o.o) for (const w of (q.e || '').split(',')) if (w.trim()) geben.add(w.trim()); if (o.k === 'dann') geben.add(o.e.trim()); if (o.k === 'bild') assert.deepEqual(K.pruefeBild(o.t), [], n); }
+    frei(D.held.x, D.held.y, 'Hannes'); frei(D.egon.x, D.egon.y, 'Egon'); for (const q of D.dinge) { frei(q.x, q.y, q.art); if (q.wenn) assert.ok(geben.has(q.wenn.split(' ')[1]), q.wenn); }
+    for (const [n, l] of Object.entries(D.trupps)) for (const m of l) { assert.ok(F.WAFFE[m.waffe], m.waffe); if (m.y < k.h - 20 && m.x < k.w - 20) frei(m.x, m.y, n); for (const [x, y] of m.pfad || []) frei(x, y, n); }
+    for (const q of D.ablauf) { for (const c of q.wann) { const [w, a] = c.split(' '); if (w === 'seit') assert.ok(marken.has(a), c); if (w === 'merk') assert.ok(geben.has(a), c); }
+      for (const t of q.tu) { const [w, a] = t.split(' '); if (w === 'rein') assert.ok(D.trupps[a], t); if (w === 'blatt') assert.ok(D.szenen[a], t); if (w === 'tipp' && !t.includes(' ', 5)) assert.equal(D.tipps[a]?.length, 2, t); } }
+    /* Jede Bedingung und jede Anweisung ist dem Drehbuch bekannt: einmal alles auslösen */
+    const alles = { ...D, ablauf: D.ablauf.map(q => ({ ...q, tu: q.tu.filter(t => !/^(blatt|aus)/.test(t)) })) }, T = F.neuerEinsatz(alles, 1); F.tick(T, LEER, .02); for (const q of alles.ablauf) q.wann = []; F.tick(T, LEER, .02); assert.equal(Object.keys(T.war).length, D.ablauf.length);
+  }
+});
+
+test('Zu Fuß: Vom Wrack zum Graben führt ein Weg ohne Drahtschere, und er führt durch die Gassen', () => {
+  const D = F.EINSAETZE.niemandsland, weg = zu => { const k = new F.Karte(D.karte), n = k.nx, da = new Uint8Array(k.Z.length), o = [k.zelle(D.held.x, D.held.y)]; da[o[0]] = 1; for (const [x, y, r] of zu) k.kreis(x, y, r, i => { k.F[i] = 1; });
+    while (o.length) { const p = o.pop(); if (p < n * 40) return true; for (const q of [p - 1, p + 1, p - n, p + n]) if (q >= 0 && q < da.length && !da[q] && !k.F[q] && k.M[q] !== F.STOFF.draht) { da[q] = 1; o.push(q); } } return false; };
+  assert.ok(weg([])); for (const q of D.karte.draht) for (const [x, r] of q.luecke) { const y = q.p.reduce((a, p) => a + p[1], 0) / q.p.length; assert.ok(!weg([[x, y, r + 22]]), 'Gasse bei ' + x); }
+});
+
+test('Zu Fuß: Niemandsland ist leise und kämpfend zu schaffen, stur geradeaus nicht', () => {
+  const lauf = n => Array.from({ length: 6 }, (_, i) => versuch(F, { ...WEISEN[n], saat: 311 * (i + 1) })), heim = l => l.filter(r => r.aus === 'heim');
+  for (const n of ['leise', 'vorsichtig', 'mg']) { const l = lauf(n), h = heim(l); assert.ok(h.length >= 4, `${n}: ${h.length} von 6 kommen heim (${l.map(r => r.aus)})`); for (const r of h) assert.ok(r.zeit > 90 && r.zeit < 420, `${n}: ${r.zeit | 0} s`); }
+  assert.ok(lauf('leise').every(r => r.schuesse === 0)); assert.equal(heim(lauf('stur')).length, 0, 'wer nie in Deckung geht, wird gefangen');
+});
+
+test('Zu Fuß: Ein Zwischenstand geht genauso weiter wie der laufende Einsatz', () => {
+  let txt = '', gleich = 0; const { S } = versuch(F, { ...WEISEN.mg, saat: 5, bis: 130 }); S.szene = ''; txt = F.sichere(S); const T = F.lade(S.D, txt); assert.equal(F.sichere(T), txt); assert.ok(S.neu.length > 0, 'Einschläge gehören dazu');
+  for (let i = 0; i < S.karte.Z.length; i += 7) if (Math.abs(S.karte.Z[i] - T.karte.Z[i]) < 1e-4) gleich++; assert.equal(gleich, Math.ceil(S.karte.Z.length / 7), 'dasselbe Gelände');
+  for (let i = 0; i < 300; i++) for (const q of [S, T]) F.tick(q, { sx: .2, sy: -.4, zielt: i % 90 > 40, za: -1, schuss: i % 90 === 80 }, 1 / 30); assert.equal(F.sichere(T), F.sichere(S));
+});
+
+test('Zu Fuß: Im Trichter ist man sicher, auf dem Feld nicht', () => {
+  const D = F.EINSAETZE.niemandsland, k = new F.Karte(D.karte), [x, y] = D.karte.trichter.find(t => t[1] === 1500), auge = k.z(x, y - 190) + 22;
+  assert.ok(!k.frei(x, y - 190, auge, x, y, k.z(x, y) + F.HOCH.liegt), 'liegend im Trichter verdeckt'); assert.ok(k.frei(x, y - 190, auge, x, y - 90, k.z(x, y - 90) + F.HOCH.steht), 'stehend davor zu sehen');
+});
