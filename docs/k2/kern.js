@@ -55,6 +55,7 @@ function ziehe(L, liste) {
      trifft dora · stirbt jonas Grund · stirbt held Grund · fort nina
      kind m Karl            ein Kind kommt zur Welt
      nach gefa              sofort in diese Station, mitten in der jetzigen
+     station endet          hier geschieht nichts mehr, als Nächstes kommt die Weiche
      folge szene 1935..1936 Spätfolge, auch: folge szene +2j, folge szene +30t */
 const WERTE = {}; // Name -> Klartext, siehe 04-figuren.js
 const LEUTE = {}; // Personen, siehe 04-figuren.js
@@ -148,7 +149,7 @@ function liesWirkung(s) {
     if (m = x.match(/^trifft (\S+)$/)) return { a: 'trifft', p: m[1] };
     if (m = x.match(/^stirbt (\S+)(?: (.+))?$/)) return { a: 'stirbt', p: m[1], g: m[2] };
     if (m = x.match(/^fort (\S+)$/)) return { a: 'fort', p: m[1] };
-    if (m = x.match(/^nach (\S+)$/)) return { a: 'nach', s: m[1] };
+    if (m = x.match(/^nach (\S+)$/)) return { a: 'nach', s: m[1] }; if (x === 'station endet') return { a: 'endet' };
     if (m = x.match(/^kind ([mw]) (\S+)$/)) return { a: 'kind', g: m[1], n: m[2] };
     if (m = x.match(/^folge (\S+) (\S+)$/)) return { a: 'folge', s: m[1], z: m[2] };
     if (m = x.match(/^([\wäöüß.]+)\s*([+-])\s*(\d+)$/)) return { a: '+', n: m[1], v: (m[2] === '-' ? -1 : 1) * m[3] };
@@ -171,6 +172,7 @@ function wirke(L, s, r) {
     case 'fort': person(L, wer(e.p)).fort = 1; break;
     case 'stirbt': stirbt(L, wer(e.p), e.g); break;
     case 'nach': gehe(L, e.s); break;
+    case 'endet': L.zug = 99; L.bis = L.d; break;
     case 'kind': kindKommt(L, e.g, e.n); break;
     case 'folge': spaeter(L, e.s, e.z, r); break;
     case '+': case '=': {
@@ -585,11 +587,12 @@ Object.assign(WAHR, {
   kasulke: { f: 'Hat Frau Kasulke selbst jemanden versteckt?', a: { ja: [1, 'Ja. Ihren Neffen, zwei Jahre lang, über deiner Decke.'], nein: [2, 'Nein.'] } },
   tiedge: { f: 'Hat Tiedge beide Seiten bezahlt?', a: { ja: [1, 'Ja, 1932 und auch noch 1933.'], nein: [1, 'Nein. Er hat früh gewusst, auf wen er setzt.'] } },
 });
-/* Statisten: Leute ohne Namen, die in Bildern stehen und einen Satz sagen dürfen (schreiber: Text). [Name in der Blase, Kleid Hut w kind jung alt] */
+/* Statisten: Leute ohne Namen, die in Bildern stehen und einen Satz sagen dürfen (schreiber: Text). [Name in der Blase, Kleid Hut w kind jung alt bart, Gesicht: wer in mehreren Jahren vorkommt, bekommt hier ein Wort und sieht dann immer gleich aus] */
 const STATIST = {
   leutnant: ['Leutnant', 'offizier schirm jung'], major: ['Major', 'offizier schirm alt'], soldat: ['Soldat', 'feldgrau feld jung'], landser: ['Soldat', 'luftwaffe helm jung'], unteroffizier: ['Unteroffizier', 'feldgrau feld'], feldwebel: ['Feldwebel', 'luftwaffe schirm'], offizier: ['Offizier', 'offizier schirm'], oberst: ['Oberst', 'luftwaffe schirm'], schreiber: ['Schreiber', 'offizier'], arzt: ['Arzt', 'arzt'], schwester: ['Schwester', 'schwester schwester w'], matrose: ['Matrose', 'matrose jung'], funker: ['Funker', 'luftwaffe jung'], flieger: ['Flieger', 'leder haube jung'], schueler: ['Schüler', 'pullover jung'], junge_: ['Junge', 'hemd jung'], pimpf: ['Hitlerjunge', 'sa schiff kind'],
   herr: ['Ein Herr', 'anzug homburg'], dame: ['Eine Dame', 'damenmantel damenhut w'], zylinder: ['Ein Herr', 'frack zylinder'], beamter: ['Beamter', 'anzug'], richter: ['Richter', 'talar'], pfarrer: ['Pfarrer', 'talar'], gendarm: ['Gendarm', 'polizei pickel'], polizist: ['Polizist', 'polizei schirm'], kriminaler: ['Beamter', 'mantel homburg'], arbeiter: ['Arbeiter', 'kittel schieber'], meister: ['Meister', 'kittel'], wirt: ['Wirt', 'weste'], kellner: ['Kellner', 'frack'], regisseur: ['Regisseur', 'pullover schieber'], bauer: ['Bauer', 'kittel schieber'], baeuerin: ['Bäuerin', 'kuechenkleid kopftuch w'], frau: ['Frau', 'kleid w'], alte: ['Alte Frau', 'damenmantel kopftuch w alt'], alter_: ['Alter Mann', 'mantel schieber alt'], kind: ['Kind', 'matrosenkind kind'], maedchen: ['Mädchen', 'kinderkleid kind w'], fremder: ['Fremder', 'mantel schieber'],
   sani: ['Krankenträger', 'feldgrau feld'], mertens: ['Mertens', 'feldgrau jung'], mertens_amt: ['Mertens', 'anzug'], carstens: ['Carstens', 'matrose'], krahl: ['Krahl', 'kittel schieber'], krahl25: ['Krahl', 'mantel schieber'], ames: ['Ames', 'brite jung'], doyle: ['Doyle', 'brite jung'], ames39: ['Ames', 'anzug alt'], doyle39: ['Doyle', 'mantel homburg alt'],
+  tiedens: ['Tiedens', 'mantel schirm bart', 'tiedens'], tiedens22: ['Tiedens', 'mantel schieber bart', 'tiedens'], tiedens38: ['Tiedens', 'luftwaffe schirm alt bart', 'tiedens'], hafenfrau: ['Frau mit Kerze', 'damenmantel kopftuch w'], bobby: ['Schutzmann', 'polizei schirm'], koch: ['Schiffskoch', 'schuerze'], bremser: ['Bremser', 'kittel schieber'], monteur: ['Mechaniker', 'kittel schieber jung'], hauptmann: ['Hauptmann', 'offizier schirm'],
   tommy: ['Engländer', 'brite tellerhelm jung'], englaender: ['Englischer Offizier', 'brite schirm'], poilu: ['Franzose', 'feldgrau adrian'], ami: ['Amerikaner', 'ami schiff jung'], russe: ['Sowjetischer Offizier', 'russe schirm'], rotarmist: ['Rotarmist', 'russe helm jung'], partisan: ['Partisan', 'lumpen baske'], sa: ['SA-Mann', 'sa schirm'], ss: ['SS-Mann', 'ss schirm'], freikorps: ['Freikorpsmann', 'freikorps feld jung'], haeftling: ['Häftling', 'haeftling'], wache: ['Posten', 'feldgrau helm jung'], posten: ['Posten', 'luftwaffe helm jung'],
 };
 /* ===== SCHNITTSTELLE ===== */
@@ -1422,7 +1425,7 @@ function duKleid(L, p, j, a) {
 const saatVon = t => { let q = 7; for (const c of t) q = Math.imul(q, 31) + c.charCodeAt(0) | 0; return q; };
 /* Alles, was der Zeichner über eine Person wissen muss */
 function aussehen(L, p, d, nr = 0) {
-  const j = +d.slice(0, 4), st = STATIST[p]; if (st) { const RR = wuerfler(saatVon(p + d + (nr || ''))), q = st[1].split(' '), w = q.includes('w'), kl = q.includes('kind') ? .8 : 0; return { g: { haar: w ? 'dutt' : ['scheitel', 'platt', 'rasur', 'wirbel', 'kurz'][RR() * 5 | 0], hf: RR(), kn: RR(), na: .85 + RR() * .4, b: .94 + RR() * .16, lg: .92 + RR() * .14, au: .85 + RR() * .2, bart: w || kl || q.includes('jung') ? 0 : j < 1920 && RR() < .55 ? ['schnauz', 'strich', 'walross'][RR() * 3 | 0] : RR() < .12 ? 'strich' : 0 }, w, kl, alt: q.includes('alt') ? .85 : kl ? 0 : q.includes('jung') ? RR() * .14 : .12 + RR() * .4, jahr: j, kleid: q[0], hut: q.slice(1).find(x => HUETE.includes(x)) || 0 }; }
+  const j = +d.slice(0, 4), st = STATIST[p]; if (st) { const RR = wuerfler(saatVon(st[2] || p + d + (nr || ''))), q = st[1].split(' '), w = q.includes('w'), kl = q.includes('kind') ? .8 : 0; return { g: { haar: w ? 'dutt' : ['scheitel', 'platt', 'rasur', 'wirbel', 'kurz'][RR() * 5 | 0], hf: RR(), kn: RR(), na: .85 + RR() * .4, b: .94 + RR() * .16, lg: .92 + RR() * .14, au: .85 + RR() * .2, bart: q.includes('bart') ? 'schnauz' : w || kl || q.includes('jung') ? 0 : j < 1920 && RR() < .55 ? ['schnauz', 'strich', 'walross'][RR() * 3 | 0] : RR() < .12 ? 'strich' : 0 }, w, kl, alt: q.includes('alt') ? .85 : kl ? 0 : q.includes('jung') ? RR() * .14 : .12 + RR() * .4, jahr: j, kleid: q[0], hut: q.slice(1).find(x => HUETE.includes(x)) || 0 }; }
   const geb = L?.leute[p]?.geb || LEUTE[p]?.geb || '1890-01-01', a = j - +geb.slice(0, 4) + (d.slice(5) >= geb.slice(5) ? 0 : -1), w = !mannVon(L, p), m = MODE[p] || [[1960, w ? 'kleid' : 'anzug']], q = (L && p === L.held ? duKleid(L, p, j, a) : p === 'hannes' ? 'leder' : (m.find(z => j <= z[0]) || m.at(-1))[1]).split(' ');
   return { g: AUSSEHEN[p] || AUSSEHEN.hannes, w, kl: Math.max(0, Math.min(1, (16.5 - a) / 8)), alt: Math.max(0, Math.min(1, (a - 22) / 46)), jahr: j, kleid: a < 13 && p !== 'hannes' ? w ? 'kinderkleid' : 'matrosenkind' : q[0], hut: a < 12 ? 0 : q[1] || 0, jungbart: a < 21, orden: orden_(L, p), zeichen: 1 };
 }
@@ -1697,10 +1700,10 @@ function einsatz(M, id, ab) {
   if (!A) blatt(() => { setzeZeile({ k: 'klein', t: 'Dieses Gerät kann das Flugbild nicht zeichnen. Der Flug wird erzählt.' }); B.ab = ab; hole(); });
 }
 function raus() { B.probe = 0; B.nachher = null; B.sagt = ''; b_lies(); menue(); } // zurück ins Menü, das Leben steht wieder dort, wo es gespeichert ist
-/* Alle Einsätze der gebauten Akte, der Reihe nach: { id, szene, d, n Name, art } */
+/* Alle Einsätze der gebauten Akte, der Reihe nach: { id, akt, d, n Name, art }. B.pakt ist der aufgeschlagene Akt */
 const PROBEN_AKTE = 2, einsatzSzene = id => Object.values(SZ).find(s => new RegExp(`^! ${id}$`, 'm').test(s.t));
 function proben() {
-  B.m = 'warten'; Promise.all(Array.from({ length: PROBEN_AKTE + 1 }, (_, i) => k2Lade(i))).then(() => { if (B.m !== 'warten') return; B.proben = Object.entries(EINS).map(([id, E]) => ({ id, d: E.probe?.d || einsatzSzene(id).z[0], n: E.n, art: E.art })).sort((a, b) => a.d < b.d ? -1 : 1); B.m = 'proben'; }, () => fehler('Die Akten ließen sich nicht laden. Bitte die Verbindung prüfen.', proben));
+  B.m = 'warten'; Promise.all(Array.from({ length: PROBEN_AKTE + 1 }, (_, i) => k2Lade(i))).then(() => { if (B.m !== 'warten') return; B.proben = Object.entries(EINS).map(([id, E]) => ({ id, akt: einsatzSzene(id).akt, d: E.probe?.d || einsatzSzene(id).z[0], n: E.n, art: E.art })).sort((a, b) => a.d < b.d ? -1 : 1); B.m = 'proben'; }, () => fehler('Die Akten ließen sich nicht laden. Bitte die Verbindung prüfen.', proben));
 }
 function probe(id = 'niemandsland', nochmal = 0) {
   B.m = 'warten'; Promise.all([0, 1, 2].map(k2Lade)).then(() => { if (B.m !== 'warten') return;
@@ -1710,11 +1713,13 @@ function probe(id = 'niemandsland', nochmal = 0) {
   }, () => fehler('Der Einsatz ließ sich nicht laden. Bitte die Verbindung prüfen.', () => probe(id)));
 }
 function probeEnde() { const id = B.probe; B.m = 'blatt'; neuesBlatt('formular'); setzeZeile({ k: 'amt', t: 'Ende der Probe' }); setzeZeile({ k: 'text', t: EINS[id].schluss }); for (const z of B.z) z.s = z.n; B.wahl = ['Noch einmal', 'Eine andere Probe', 'Zurück zum Menü']; B.danach = i => { B.wahl = null; if (!i) return probe(id, 1); raus(); if (i === 1) proben(); }; }
-/* Liste der Proben: eine Karte je Einsatz */
-const probenKarten = () => { const n = B.proben.length, h = Math.min(62, 660 / n - 7); return B.proben.map((p, i) => ({ ...p, y: 92 + i * (h + 7), h })); };
+/* Liste der Proben: oben ein Reiter je Akt, darunter zwei Spalten mit einer Karte je Einsatz */
+const probenReiter = () => Array.from({ length: PROBEN_AKTE }, (_, i) => ({ nr: i + 1, x: 28 + i * 424 / PROBEN_AKTE, b: 424 / PROBEN_AKTE - 6 }));
+const probenKarten = () => { const l = B.proben.filter(p => p.akt === (B.pakt ||= PROBEN_AKTE)), h = Math.min(66, 640 / Math.ceil(l.length / 2) - 7); return l.map((p, i) => ({ ...p, x: i % 2 ? 243 : 28, b: 209, y: 140 + (i >> 1) * (h + 7), h })); };
 function zeigProben() {
   g.drawImage(tisch(), 0, -XT, W, H + XT + XB); schreib('‹', 24, 33, 36, 'jost', CREME, 'center'); schreib('Proben', 240, 30, 22, 'jost', CREME, 'center', 800); schreib('Einzelne Tage aus einem Leben. Nichts davon wird gespeichert.', 240, 62, 15, 'jost', '#b8a888', 'center');
-  for (const k of probenKarten()) { rahmen(36, k.y, 408, k.h); schreib(k.n, 52, k.y + k.h / 2 - 1, 18.5, 'jost', CREME, 'left', 800); schreib(monatText(k.d), 52, k.y + k.h / 2 + 18, 14.5, 'jost', '#b8a888'); schreib(k.art, 430, k.y + k.h / 2 + 5, 14.5, 'jost', '#c98d6a', 'right', 800); }
+  for (const k of probenReiter()) { const an = B.pakt === k.nr || !B.pakt && k.nr === PROBEN_AKTE; rahmen(k.x, 82, k.b, 42, an ? 'rgba(143,58,38,.95)' : undefined); schreib(`Akt ${ROEM[k.nr]}  ${AKTE[k.nr].titel}`, k.x + k.b / 2, 109, 17, 'jost', an ? CREME : '#b8a888', 'center', 800); }
+  for (const k of probenKarten()) { rahmen(k.x, k.y, k.b, k.h); let s = 17.5; for (; s > 12 && (schrift(s, 'jost', 800), g.measureText(k.n).width > k.b - 22); s -= .5); schreib(k.n, k.x + 11, k.y + k.h / 2 - 3, s, 'jost', CREME, 'left', 800); schreib(monatText(k.d), k.x + 11, k.y + k.h / 2 + 18, 14, 'jost', '#b8a888'); schreib(k.art, k.x + k.b - 11, k.y + k.h / 2 + 18, 14, 'jost', '#c98d6a', 'right', 800); }
 }
 
 function rahmen(x, y, w, h, c = 'rgba(30,27,23,.95)') { g.fillStyle = c; g.strokeStyle = 'rgba(236,228,207,.55)'; g.lineWidth = 1.2; g.beginPath(); g.roundRect(x, y, w, h, 4); g.fill(); g.stroke(); }
@@ -1777,7 +1782,7 @@ function zeigMenue(dt) {
   B.titel.druck(); g.fillStyle = '#5a6265'; g.fillRect(0, -XT, W, H + XT + XB); const s = 1 + XT / H; B.titel.zeig(g, W * (1 - s) / 2, -XT, W * s); B.ein = Math.min(1, (B.ein || 0) + dt * 4); g.globalAlpha = B.ein;
   const q = g.createLinearGradient(0, 470, 0, 640); q.addColorStop(0, 'rgba(20,24,26,0)'); q.addColorStop(1, 'rgba(20,24,26,.9)'); g.globalAlpha = 1; g.fillStyle = q; g.fillRect(0, 470, W, H + XB - 470); g.globalAlpha = B.ein;
   for (const { 0: t, 2: u, y, h } of TASTE.menue()) { rahmen(70, y, 340, h); schreib(t, 240, u ? y + 26 : y + h / 2 + 7, h < 50 ? 17 : 20, 'jost', CREME, 'center', 800); if (u) schreib(u, 240, y + 45, 14.5, 'jost', '#b8a888', 'center'); }
-  schreib('Im Bau: Akt I ist spielbar, danach geht es im Zeitraffer weiter.', 240, 792, 14, 'jost', '#a9a08c', 'center'); g.globalAlpha = 1;
+  schreib('Im Bau: Akt I und II sind spielbar, danach geht es im Zeitraffer weiter.', 240, 792, 14, 'jost', '#a9a08c', 'center'); g.globalAlpha = 1;
 }
 /* ----- Logbuch: Lebenslauf, Notizen (Tatsachen) und Menschen des jetzigen Lebens, dazu die früheren Leben.
    Offen aus dem Menü und mitten im Leben. Ein früheres Leben klappt beim Antippen seine Stationen auf. ----- */
@@ -1813,7 +1818,7 @@ function tipp(x, y) {
   if (B.heft) { if (y > 62 && y < 104) { snd('tok', { v: .5 }); B.heft.n = -1; heftAuf(x < 140 ? 0 : x < 247 ? 1 : x < 347 ? 2 : 3); }
     else if (B.heft.n === 3 && B.alben.length) { const i = B.heft.z.reduce((n, q, k) => 112 + q.y - B.y <= y ? k : n, -1); if (i >= 0 && B.alben[i]?.w) { snd('tok', { v: .5 }); klappe(i); } } return; }
   if (B.m === 'menue') { const t = TASTE.menue().find(t => y >= t.y - 3 && y < t.y + t.h + 4); if (x > 60 && x < 420 && t) { snd('klack', { v: .7 }); if (t[1] !== neu) B.frage = 0; t[1](); } else B.frage = 0; return; }
-  if (B.m === 'proben') { const k = probenKarten().find(k => y >= k.y - 3 && y < k.y + k.h + 3); if (k && x > 30 && x < 450) { snd('klack', { v: .7 }); probe(k.id); } return; }
+  if (B.m === 'proben') { const auf = k => x >= k.x - 3 && x < k.x + k.b + 3, r = y > 76 && y < 130 && probenReiter().find(auf), k = probenKarten().find(k => auf(k) && y >= k.y - 3 && y < k.y + k.h + 3); if (r) { snd('blatt', { v: .7 }); B.pakt = r.nr; } else if (k) { snd('klack', { v: .7 }); probe(k.id); } return; }
   if (B.m === 'akt') { const p = B.pl; if (!p) return weiter(); if (!p.fertig) return; if (!p.p.riss || p.offen >= 1) { B.pl = null; return weiter(); } B.riss = 1; return; }
   if (B.m !== 'blatt' && B.m !== 'ende') return;
   if (y < 52 && x > 410 && B.m === 'blatt' && !B.probe) { snd('blatt', { v: .7 }); B.neu = 0; return heftAuf(0); }
@@ -1833,5 +1838,5 @@ function stand() { const { L, alben } = gespeichert(); return L ? `${nameVon(L, 
 /* Werkzeug für die Einsätze zu Fuß (src/k2/boden): derselbe Zufall, dieselben Pinsel. malen(saat, maß, f) stellt den Pinsel ein und danach zurück */
 function malen(saat, mass, f) { const R0 = RR, M0 = MS; RR = wuerfler(saat); MS = mass; try { return f(); } finally { RR = R0; MS = M0; } }
 K2.werk = { wuerfler, leinwand, stift, kacheln, malen, strich, umriss, flaeche, lasur, koerper, rund, strichlage, spritzer, blase, linie, eck, SW, PAP, GR, schreib, schrift, umbruch, rahmen, papier, TINTE, ROT, CREME, GRAU };
-Object.assign(K2, { ablauf, pruefeBild, liesBild, tuBild, buehne: { B, auf, vor, stand, zeig, ab, zieh, los, tipp, zurueck, taste(c) { if (B.m === 'einsatz') B.mod.taste(c); }, abbruch(id) { B.zieh = null; if (B.m === 'einsatz') B.mod.abbruch(id); } }, PLAKATE, Plakat });
+Object.assign(K2, { ablauf, pruefeBild, liesBild, tuBild, buehne: { B, probenKarten, auf, vor, stand, zeig, ab, zieh, los, tipp, zurueck, taste(c) { if (B.m === 'einsatz') B.mod.taste(c); }, abbruch(id) { B.zieh = null; if (B.m === 'einsatz') B.mod.abbruch(id); } }, PLAKATE, Plakat });
 })();

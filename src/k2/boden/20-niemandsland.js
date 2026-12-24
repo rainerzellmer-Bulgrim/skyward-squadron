@@ -65,6 +65,9 @@ const NML = {
     laut: ['Kreise am Boden: Dort hörst du jemanden, den du nicht siehst.', 'Kreise am Boden: Dort hörst du jemanden, den du nicht siehst.'],
     zielen: ['Rechter Daumen: zielen und halten, bis die Hand ruhig ist. Loslassen schießt. In die Mitte zurück: doch nicht.', 'Maustaste halten: zielen. Loslassen schießt. Rechte Taste: doch nicht.'],
   },
+  ausgaenge: ['heim', 'allein', 'gefangen'], tafel: { gefangen: ['Gefangen', 'Vier Kugeln sind genug. Sie holen dich mit einer Trage.'] }, ende: { y: 120, t: 'am Graben' },
+  /* heim heißt mit Egon. Eine Minute im Spiel steht in der Meldung für sechs */
+  bericht(S, w, aus) { const e = S.egon; if (aus === 'heim') w[e.blut >= 40 ? 'nl_bein' : 'nl_beinab'] = 1; if (aus === 'allein') w.nl_egonweg = 1; if (S.w.wehrlos) w.nl_wehrlos = 1; if (!S.schuesse) w.nl_keinschuss = 1; if (S.held.wunden > 1) w.nl_wunden = 1; },
   rufe: {
     zieht: ['egon: Vorsicht. Das ist mein Lieblingsbein.'], komm: ['egon: Ich komme schon. Langsam, aber ich komme.'], bleib: ['egon: Ich laufe nicht weg.'],
     wund: ['egon: Wieland? Wieland!', 'egon: Bluten Sie woanders, das ist mein Mantel.'], egonwund: ['egon: Nicht schlimm. Dasselbe Bein.', 'egon: Jetzt wird es unhöflich.'],
@@ -120,4 +123,4 @@ soldat: Zwei Mann, hieß es.
 ? In den Graben springen. {nl_bleibt}`,
   },
 };
-const EINSAETZE = { niemandsland: NML };
+const EINSAETZE = { niemandsland: NML }; // die anderen tragen sich in ihren Dateien ein

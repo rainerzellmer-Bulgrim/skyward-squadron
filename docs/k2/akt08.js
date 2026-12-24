@@ -6,6 +6,7 @@ kalender: { // Tage, an denen man nur an einem Ort sein kann: [was los ist, Frag
   '1938-11-09': ['In Paris hat ein jüdischer Junge auf einen deutschen Diplomaten geschossen. Am Abend ist der Diplomat tot. Nach Mitternacht fahren in Berlin Männer mit Äxten und Benzinkanistern los, zu den Synagogen, den Geschäften und den Wohnungen der Juden.', 'Was tust du in dieser Nacht?'],
 },
 fakten: {
+  goole_spaet: 'Du hast dem Luftschiffer Tiedens erst nach über zwanzig Jahren gesagt, dass seine Bomben Goole getroffen haben. Er plante da schon den nächsten Krieg.', goole_prost: 'Du hast vor dem Krieg mit Tiedens auf Hull angestoßen, obwohl du wusstest, dass es Goole war.',
   guernica: 'Du warst am 26. April 1937 über Guernica.', guernica_frueh: 'Du hast am 26. April 1937 vor der Brücke ausgelöst.', itziar_brief: 'Eine Lehrerin aus Guernica hat dir geschrieben.', buergschaft: 'Harlow hat für einen Flüchtling gebürgt.',
   november_geholfen: 'Du hast am 9. November 1938 fünf Menschen durch Berlin gefahren.', november_gesehen: 'Du hast am 9. November 1938 zugesehen.', kindertransport: 'Ruth und Emil sind 1939 mit dem Zug nach England gekommen.', ruth_blieb: 'Ruth und Emil sind 1939 in Berlin geblieben.',
   jonas_draussen: 'Jonas ist entkommen.', jonas_geblieben: 'Jonas ist in Berlin geblieben.', wien: 'Du warst im März 1938 in Wien.', prag: 'Du hast im März 1939 jemanden aus Prag hinausgeflogen.', visum_verweigert: 'Man hat dir 1936 das Visum verweigert.', protokoll: 'Du hast 1939 geschrieben, dass die neue Waffe nicht fertig ist.', protokoll_schoen: 'Du hast 1939 einen Testbericht geschönt.',
@@ -289,6 +290,21 @@ willi: Du oben, ich unten. Wie auf dem Rummel.
 ?> Er sitzt den ganzen Flug über gerade und hält seine Tasche fest. In London gibt er dir noch ein Trinkgeld.
 ? Niemand. Vorschrift ist Vorschrift. {schuld +1}
 ?> Der Sitz bleibt leer bis London. Du schnallst den Gurt trotzdem zu, sonst klappert er.
+` },
+{ id: 'goole_nadel', ort: 'Berlin', art: 'fest', zeit: '1938-04..1939-07', wenn: 'goole_verschwiegen & held = hannes & !bei.fern & !bei.haft', t: `
+@ strasse | tiedens38 l nah lacht reicht | du r
+> Am Potsdamer Platz ruft jemand deinen Namen. Es ist Tiedens, grau geworden, in der Uniform eines Majors der Luftwaffe. Er zieht dich in die nächste Wirtschaft und bestellt, bevor du etwas sagen kannst.
+@ messe abend +tisch | tiedens38 l froh | du r
+{wenn flucht_heim}> Vom Koch auf der „Zeemeeuw“ will er reden, der nicht wusste, wo er in jener Nacht gestanden hatte. Dann rückt er näher.
+{wenn !flucht_heim}> Vom Schutzmann in Goole will er reden, der euch Tee gekocht hat. Dann rückt er näher.
+tiedens38: Und raten Sie, was ich jetzt mache. Karten! Die ganze englische Ostküste. Falls es einmal so weit kommt.
+> Er zeichnet mit dem nassen Finger einen Fluss auf den Tisch, der sich zum Meer hin öffnet.
+tiedens38 (froh): Die Nadel für Hull habe ich selbst gesteckt. Ich bin ja der Einzige im Haus, der schon dort war.
+?? Mehr als zwanzig Jahre lang hast du ihm nicht gesagt, dass es Goole war. Sagst du es ihm jetzt?
+? „Es war nie Hull. Es war Goole. Es waren sechzehn Leute, die geschlafen haben.“ {goole_spaet, wissen +1}
+?> Er lacht noch einen Augenblick weiter, weil sein Gesicht es später merkt als er. Dann wischt er den Tisch trocken. Wochen danach erfährst du, dass er eine Nadel aus der Karte gezogen hat. Er hat sie nicht weggelegt. Er hat sie ein Stück weiter westlich wieder hineingesteckt.
+? Mit ihm anstoßen. {goole_prost, nerven +1}
+?> Er zahlt alles. Auf dem Tisch trocknet der Fluss, zuerst an der Mündung.
 ` },
 { id: 'protokoll', zeit: '1938-06..1939-08', bei: 'erprobung stab', t: `
 @ flugplatz | me109 60 66 s120 boden steht | oberst l +buch | offizier ml verschraenkt | du r

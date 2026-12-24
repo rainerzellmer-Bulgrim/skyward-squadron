@@ -4,7 +4,7 @@
 K2.akt({ nr: 9, titel: 'Blitz', zeit: '1939-09..1941-06-21', frage: 'Einheiten und Einsatzorte',
 fakten: {
   ames_buerge: 'Der Engländer Ames, den du 1916 abgeschossen und aus dem Meer geholt hast, hat 1939 in London für dich gebürgt.',
-  warschau: 'Du warst im September 1939 über Warschau.', fornebu: 'Du bist am 9. April 1940 in Norwegen gelandet.', landstrasse: 'Du hast 1940 auf eine Straße voller Flüchtlinge geschossen.', landstrasse_nein: 'Du hast 1940 eine Straße voller Flüchtlinge nicht angegriffen.',
+  hull: 'Du hast im Mai 1941 Hull brennen sehen. Diesmal war es wirklich Hull.', warschau: 'Du warst im September 1939 über Warschau.', fornebu: 'Du bist am 9. April 1940 in Norwegen gelandet.', landstrasse: 'Du hast 1940 auf eine Straße voller Flüchtlinge geschossen.', landstrasse_nein: 'Du hast 1940 eine Straße voller Flüchtlinge nicht angegriffen.',
   rotterdam: 'Du warst am 14. Mai 1940 über Rotterdam.', rotterdam_gedreht: 'Du hast am 14. Mai 1940 die roten Leuchtkugeln gesehen und abgedreht.', coventry: 'Du warst am 14. November 1940 über Coventry.', coventry_gehoert: 'Du hast den Angriff auf Coventry aus England miterlebt.',
   eben_emael: 'Du kennst den Hergang von Eben-Emael aus erster Hand.', kalle_tot: 'Kalle Jessen ist gefallen.', kreta_dorf: 'Du warst dabei, als auf Kreta ein Dorf bestraft wurde.', kreta_gewarnt: 'Du hast auf Kreta ein Dorf gewarnt.',
   harlow_verhoer: 'George Harlow hat dich nach seinem Bruder gefragt.', harlow_wahrheit: 'Du hast George Harlow gesagt, wie sein Bruder gestorben ist.', versteck: 'In deiner Wohnung haben Menschen gelebt, die nicht gemeldet waren.', versteck_nein: 'Du hast 1941 jemanden an der Tür abgewiesen.',
@@ -297,6 +297,21 @@ captain: Danke. Meine Mutter wird das gern hören.
 ?> Das Flugzeug macht einen Satz nach oben, als wäre es froh. Der Bordschütze sieht noch eine halbe Stunde lang das Licht.
 ? Weiter draußen, wo es noch dunkel ist. {coventry @Coventry #bordbuch, schuld +1, nerven +2}
 ?> Es fällt auf Felder, hoffst du. Im Bordbuch steht: Stadtmitte.
+` },
+{ id: 'hull', ort: 'Über dem Humber', art: 'fest', zeit: '1941-05-09..1941-05-12', bei: 'ata41', wenn: 'held = hannes & held.fliegt & (goole_gesagt | goole_verschwiegen)', dann: 'hull', t: `
+@ luft rauch | spitfire 38 34 s130 g-6 | rauch 74 90 s150
+> Mai 1941. Du bringst eine Spitfire nach Yorkshire. Das Wetter ist klar, und trotzdem siehst du den Humber nicht. Er liegt unter Rauch. Zwei Nächte hintereinander waren die deutschen Bomber da. Die Docks brennen, der Bahnhof, die Innenstadt.
+> Du fliegst einen Bogen nach Westen. Hinter dem Rand der Wolke liegt eine kleine Stadt an einer Flussschleife, mit einem Hafen mitten darin. Von hier oben ist sie ein dunkler Fleck an einem Fluss. Sie ist heil.
+{wenn goole_stellt}> Tiedens hat gesagt, von oben sehe man nur einen Fleck. Er hatte recht. Man muss schon unten gewesen sein.
+{wenn goole_spaet}> Irgendwo in Berlin steckt eine Nadel. Du fragst dich, wie viele Leute sie wohl von einer Karte auf die nächste übertragen haben.
+{wenn goole_prost}> Du denkst an einen nassen Finger auf einem Wirtshaustisch und an den Fluss, den er gezeichnet hat.
+@ flugplatz | englaender l +zeitung | du r leder barhaupt
+> Am Platz liegt die Zeitung. Den Namen darf sie nicht drucken. Schwere Angriffe, steht da, auf „eine Stadt an der Nordostküste“. Darunter, klein: Berlin behaupte, es sei Hull gewesen.
+> Diesmal stimmt es.
+englaender: Sie kennen die Gegend?
+held: Nur bei Nacht.
+= druck
+> In den Nächten vom 7. auf den 8. und vom 8. auf den 9. Mai 1941 starben in Hull rund vierhundert Menschen. Die Zeitungen durften den Namen zunächst nicht nennen und schrieben „eine Stadt an der Nordostküste“, wie bei anderen Städten auch.
 ` },
 { id: 'coventry_boden', ort: 'Coventry', art: 'fest', zeit: '1940-11-14', bei: 'england', wenn: 'held.fliegt & !bei.haft', t: `
 @ strasse nacht | scheinwerfer 24 90 | tommy l helm ohr | du r

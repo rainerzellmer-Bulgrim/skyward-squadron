@@ -189,10 +189,10 @@ function einsatz(M, id, ab) {
   if (!A) blatt(() => { setzeZeile({ k: 'klein', t: 'Dieses Gerät kann das Flugbild nicht zeichnen. Der Flug wird erzählt.' }); B.ab = ab; hole(); });
 }
 function raus() { B.probe = 0; B.nachher = null; B.sagt = ''; b_lies(); menue(); } // zurück ins Menü, das Leben steht wieder dort, wo es gespeichert ist
-/* Alle Einsätze der gebauten Akte, der Reihe nach: { id, szene, d, n Name, art } */
+/* Alle Einsätze der gebauten Akte, der Reihe nach: { id, akt, d, n Name, art }. B.pakt ist der aufgeschlagene Akt */
 const PROBEN_AKTE = 2, einsatzSzene = id => Object.values(SZ).find(s => new RegExp(`^! ${id}$`, 'm').test(s.t));
 function proben() {
-  B.m = 'warten'; Promise.all(Array.from({ length: PROBEN_AKTE + 1 }, (_, i) => k2Lade(i))).then(() => { if (B.m !== 'warten') return; B.proben = Object.entries(EINS).map(([id, E]) => ({ id, d: E.probe?.d || einsatzSzene(id).z[0], n: E.n, art: E.art })).sort((a, b) => a.d < b.d ? -1 : 1); B.m = 'proben'; }, () => fehler('Die Akten ließen sich nicht laden. Bitte die Verbindung prüfen.', proben));
+  B.m = 'warten'; Promise.all(Array.from({ length: PROBEN_AKTE + 1 }, (_, i) => k2Lade(i))).then(() => { if (B.m !== 'warten') return; B.proben = Object.entries(EINS).map(([id, E]) => ({ id, akt: einsatzSzene(id).akt, d: E.probe?.d || einsatzSzene(id).z[0], n: E.n, art: E.art })).sort((a, b) => a.d < b.d ? -1 : 1); B.m = 'proben'; }, () => fehler('Die Akten ließen sich nicht laden. Bitte die Verbindung prüfen.', proben));
 }
 function probe(id = 'niemandsland', nochmal = 0) {
   B.m = 'warten'; Promise.all([0, 1, 2].map(k2Lade)).then(() => { if (B.m !== 'warten') return;
@@ -202,11 +202,13 @@ function probe(id = 'niemandsland', nochmal = 0) {
   }, () => fehler('Der Einsatz ließ sich nicht laden. Bitte die Verbindung prüfen.', () => probe(id)));
 }
 function probeEnde() { const id = B.probe; B.m = 'blatt'; neuesBlatt('formular'); setzeZeile({ k: 'amt', t: 'Ende der Probe' }); setzeZeile({ k: 'text', t: EINS[id].schluss }); for (const z of B.z) z.s = z.n; B.wahl = ['Noch einmal', 'Eine andere Probe', 'Zurück zum Menü']; B.danach = i => { B.wahl = null; if (!i) return probe(id, 1); raus(); if (i === 1) proben(); }; }
-/* Liste der Proben: eine Karte je Einsatz */
-const probenKarten = () => { const n = B.proben.length, h = Math.min(62, 660 / n - 7); return B.proben.map((p, i) => ({ ...p, y: 92 + i * (h + 7), h })); };
+/* Liste der Proben: oben ein Reiter je Akt, darunter zwei Spalten mit einer Karte je Einsatz */
+const probenReiter = () => Array.from({ length: PROBEN_AKTE }, (_, i) => ({ nr: i + 1, x: 28 + i * 424 / PROBEN_AKTE, b: 424 / PROBEN_AKTE - 6 }));
+const probenKarten = () => { const l = B.proben.filter(p => p.akt === (B.pakt ||= PROBEN_AKTE)), h = Math.min(66, 640 / Math.ceil(l.length / 2) - 7); return l.map((p, i) => ({ ...p, x: i % 2 ? 243 : 28, b: 209, y: 140 + (i >> 1) * (h + 7), h })); };
 function zeigProben() {
   g.drawImage(tisch(), 0, -XT, W, H + XT + XB); schreib('‹', 24, 33, 36, 'jost', CREME, 'center'); schreib('Proben', 240, 30, 22, 'jost', CREME, 'center', 800); schreib('Einzelne Tage aus einem Leben. Nichts davon wird gespeichert.', 240, 62, 15, 'jost', '#b8a888', 'center');
-  for (const k of probenKarten()) { rahmen(36, k.y, 408, k.h); schreib(k.n, 52, k.y + k.h / 2 - 1, 18.5, 'jost', CREME, 'left', 800); schreib(monatText(k.d), 52, k.y + k.h / 2 + 18, 14.5, 'jost', '#b8a888'); schreib(k.art, 430, k.y + k.h / 2 + 5, 14.5, 'jost', '#c98d6a', 'right', 800); }
+  for (const k of probenReiter()) { const an = B.pakt === k.nr || !B.pakt && k.nr === PROBEN_AKTE; rahmen(k.x, 82, k.b, 42, an ? 'rgba(143,58,38,.95)' : undefined); schreib(`Akt ${ROEM[k.nr]}  ${AKTE[k.nr].titel}`, k.x + k.b / 2, 109, 17, 'jost', an ? CREME : '#b8a888', 'center', 800); }
+  for (const k of probenKarten()) { rahmen(k.x, k.y, k.b, k.h); let s = 17.5; for (; s > 12 && (schrift(s, 'jost', 800), g.measureText(k.n).width > k.b - 22); s -= .5); schreib(k.n, k.x + 11, k.y + k.h / 2 - 3, s, 'jost', CREME, 'left', 800); schreib(monatText(k.d), k.x + 11, k.y + k.h / 2 + 18, 14, 'jost', '#b8a888'); schreib(k.art, k.x + k.b - 11, k.y + k.h / 2 + 18, 14, 'jost', '#c98d6a', 'right', 800); }
 }
 
 function rahmen(x, y, w, h, c = 'rgba(30,27,23,.95)') { g.fillStyle = c; g.strokeStyle = 'rgba(236,228,207,.55)'; g.lineWidth = 1.2; g.beginPath(); g.roundRect(x, y, w, h, 4); g.fill(); g.stroke(); }
@@ -269,7 +271,7 @@ function zeigMenue(dt) {
   B.titel.druck(); g.fillStyle = '#5a6265'; g.fillRect(0, -XT, W, H + XT + XB); const s = 1 + XT / H; B.titel.zeig(g, W * (1 - s) / 2, -XT, W * s); B.ein = Math.min(1, (B.ein || 0) + dt * 4); g.globalAlpha = B.ein;
   const q = g.createLinearGradient(0, 470, 0, 640); q.addColorStop(0, 'rgba(20,24,26,0)'); q.addColorStop(1, 'rgba(20,24,26,.9)'); g.globalAlpha = 1; g.fillStyle = q; g.fillRect(0, 470, W, H + XB - 470); g.globalAlpha = B.ein;
   for (const { 0: t, 2: u, y, h } of TASTE.menue()) { rahmen(70, y, 340, h); schreib(t, 240, u ? y + 26 : y + h / 2 + 7, h < 50 ? 17 : 20, 'jost', CREME, 'center', 800); if (u) schreib(u, 240, y + 45, 14.5, 'jost', '#b8a888', 'center'); }
-  schreib('Im Bau: Akt I ist spielbar, danach geht es im Zeitraffer weiter.', 240, 792, 14, 'jost', '#a9a08c', 'center'); g.globalAlpha = 1;
+  schreib('Im Bau: Akt I und II sind spielbar, danach geht es im Zeitraffer weiter.', 240, 792, 14, 'jost', '#a9a08c', 'center'); g.globalAlpha = 1;
 }
 /* ----- Logbuch: Lebenslauf, Notizen (Tatsachen) und Menschen des jetzigen Lebens, dazu die früheren Leben.
    Offen aus dem Menü und mitten im Leben. Ein früheres Leben klappt beim Antippen seine Stationen auf. ----- */
@@ -305,7 +307,7 @@ function tipp(x, y) {
   if (B.heft) { if (y > 62 && y < 104) { snd('tok', { v: .5 }); B.heft.n = -1; heftAuf(x < 140 ? 0 : x < 247 ? 1 : x < 347 ? 2 : 3); }
     else if (B.heft.n === 3 && B.alben.length) { const i = B.heft.z.reduce((n, q, k) => 112 + q.y - B.y <= y ? k : n, -1); if (i >= 0 && B.alben[i]?.w) { snd('tok', { v: .5 }); klappe(i); } } return; }
   if (B.m === 'menue') { const t = TASTE.menue().find(t => y >= t.y - 3 && y < t.y + t.h + 4); if (x > 60 && x < 420 && t) { snd('klack', { v: .7 }); if (t[1] !== neu) B.frage = 0; t[1](); } else B.frage = 0; return; }
-  if (B.m === 'proben') { const k = probenKarten().find(k => y >= k.y - 3 && y < k.y + k.h + 3); if (k && x > 30 && x < 450) { snd('klack', { v: .7 }); probe(k.id); } return; }
+  if (B.m === 'proben') { const auf = k => x >= k.x - 3 && x < k.x + k.b + 3, r = y > 76 && y < 130 && probenReiter().find(auf), k = probenKarten().find(k => auf(k) && y >= k.y - 3 && y < k.y + k.h + 3); if (r) { snd('blatt', { v: .7 }); B.pakt = r.nr; } else if (k) { snd('klack', { v: .7 }); probe(k.id); } return; }
   if (B.m === 'akt') { const p = B.pl; if (!p) return weiter(); if (!p.fertig) return; if (!p.p.riss || p.offen >= 1) { B.pl = null; return weiter(); } B.riss = 1; return; }
   if (B.m !== 'blatt' && B.m !== 'ende') return;
   if (y < 52 && x > 410 && B.m === 'blatt' && !B.probe) { snd('blatt', { v: .7 }); B.neu = 0; return heftAuf(0); }
@@ -325,4 +327,4 @@ function stand() { const { L, alben } = gespeichert(); return L ? `${nameVon(L, 
 /* Werkzeug für die Einsätze zu Fuß (src/k2/boden): derselbe Zufall, dieselben Pinsel. malen(saat, maß, f) stellt den Pinsel ein und danach zurück */
 function malen(saat, mass, f) { const R0 = RR, M0 = MS; RR = wuerfler(saat); MS = mass; try { return f(); } finally { RR = R0; MS = M0; } }
 K2.werk = { wuerfler, leinwand, stift, kacheln, malen, strich, umriss, flaeche, lasur, koerper, rund, strichlage, spritzer, blase, linie, eck, SW, PAP, GR, schreib, schrift, umbruch, rahmen, papier, TINTE, ROT, CREME, GRAU };
-Object.assign(K2, { ablauf, pruefeBild, liesBild, tuBild, buehne: { B, auf, vor, stand, zeig, ab, zieh, los, tipp, zurueck, taste(c) { if (B.m === 'einsatz') B.mod.taste(c); }, abbruch(id) { B.zieh = null; if (B.m === 'einsatz') B.mod.abbruch(id); } }, PLAKATE, Plakat });
+Object.assign(K2, { ablauf, pruefeBild, liesBild, tuBild, buehne: { B, probenKarten, auf, vor, stand, zeig, ab, zieh, los, tipp, zurueck, taste(c) { if (B.m === 'einsatz') B.mod.taste(c); }, abbruch(id) { B.zieh = null; if (B.m === 'einsatz') B.mod.abbruch(id); } }, PLAKATE, Plakat });

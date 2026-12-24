@@ -7,6 +7,7 @@ kalender: { // Tage, an denen man nur an einem Ort sein kann: [was los ist, Frag
   '1923-11-09': ['Ein Brot kostet heute zweihundert Milliarden Mark, und morgen kostet es mehr. In München haben Hitler und seine Leute in der Nacht die Regierung für abgesetzt erklärt. Mittags wollen sie durch die Stadt marschieren.', 'Was tust du an diesem Freitag?'],
 },
 fakten: {
+  tiedens_besuch: 'Der Luftschiffer Tiedens war 1922 an dem Stein für die sechzehn Toten von Goole und danach bei dir in Berlin.', tiedens_ohne: 'Der Luftschiffer Tiedens hat dir 1922 vom Stein in Goole geschrieben, und du hast nicht geantwortet.',
   becher_brot: 'Du hast 1923 deinen silbernen Siegesbecher gegen zwei Brote getauscht.',
   dorf: 'Du warst dabei, als im Baltikum ein Dorf angezündet wurde.', dorf_gegangen: 'Du bist im Baltikum desertiert, als ein Dorf brennen sollte.', schmuggel: 'Du hast 1921 geschmuggelt.', kartoffeln: 'Du hast im Winter 1923 deine Kartoffeln mit Frau Kasulke geteilt.', kartoffeln_nein: 'Du hast im Winter 1923 Frau Kasulke vor der Tür stehen lassen.',
   willi_geholt: 'Du hast Willi 1919 aus einem umstellten Haus geholt.', willi_gelassen: 'Du hast Willi 1919 in einem umstellten Haus gelassen.', spanisch: 'Du hast in Kolumbien Spanisch gelernt.', interview: 'Dora Lewin hat über dich geschrieben.',
@@ -186,6 +187,22 @@ reporterin: Was denken Sie da oben?
 ?> Sie schreibt es auf und malt ein Fragezeichen dahinter. Gedruckt wird es ohne.
 ? „Nichts für die Zeitung.“ {dora.bez +2}
 ?> Sie klappt das Heft zu und steckt sich den Stift hinter das Ohr. „Dann erzählen Sie es eben mir“, sagt sie.
+` },
+{ id: 'goole_stein', art: 'fest', zeit: '1922-02-25..1922-08', wenn: 'goole_stellt & held = hannes', t: `
+= brief
+@ hafen | tiedens22 l +brief | schiff 70 60 s90
+> Ein Brief aus Hamburg, in der Schrift eines Mannes, der Logbücher geführt hat. Es ist Tiedens. Seit Goole hast du nichts mehr von ihm gehört.
+~ Lieber Wieland, ich fahre jetzt als Steuermann auf einem Holzdampfer. Im Februar lagen wir in Goole. Ich hatte mir den Hafen nicht ausgesucht, aber ich habe auch nicht widersprochen.
+@ friedhof regen | tiedens22 l weit hinten | hafenfrau mr | alter_ r weit
+~ Auf dem Friedhof haben sie einen Stein enthüllt, ein aufgeschlagenes Buch aus weißem Marmor, mit sechzehn Namen. Ich habe mich ganz hinten hingestellt. Eine Frau hat mich lange angesehen und gesagt: „Sie sind der, der sich damals gemeldet hat.“ Ich habe Ja gesagt, auf Englisch. Das kann ich jetzt.
+~ Sie hat mir nicht die Hand gegeben. Sie ist einen Schritt zur Seite gegangen, damit ich besser sehe.
+?? Er schreibt nicht, ob er eine Antwort erwartet. Was tust du?
+? Ihm schreiben: „Kommen Sie vorbei, wenn Sie in Berlin sind. Es gibt Kaffee mit Milch.“ {nerven -1, tiedens_besuch}
+?> Er kommt im Herbst, in einem Mantel, der nach Teer riecht. Ihr redet über das Wetter und über Holzpreise. Beim Gehen gibt er dir die Hand, wie damals am Kai.
+? Den Brief zu deinen Papieren legen und nicht antworten. {tiedens_ohne}
+?> Du liest ihn noch zweimal in diesem Jahr. Im nächsten steht der Name des Holzdampfers in der Zeitung, unter „Vermisst“.
+= druck
+> Den Stein gibt es wirklich. Er wurde am 12. Februar 1922 auf dem Friedhof von Goole enthüllt. Tiedens und sein Brief sind erfunden.
 ` },
 { id: 'egon_zurueck', ort: 'Berlin', art: 'fest', zeit: '1920-02..1923-06', wenn: 'egon.lebt & egon.fort', t: `
 @ strasse regen | egon l mantel barhaupt froh +stock | du r

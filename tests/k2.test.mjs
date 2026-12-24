@@ -85,7 +85,7 @@ test('K2: Auswahl öffnet die zweite Kampagne, Akte kommen erst bei Bedarf, ganz
     let blatt = 0, heft = 0, letzt = 0;
     for (let n = 0; n < 6000 && B.m !== 'ende'; n++) {
       if (B.m === 'warten') { await ruhe(); if (B.sagt) await warte(); continue; }
-      if (B.m === 'einsatz') { const q = B.mod.lauf.S; q.aus = q.D?.werk ? { motor: ['gehoert', 'gefunden'], draehte: ['gut', 'schief'] }[q.D.werk][n % 2] : n % 2 ? 'heim' : 'allein'; for (let i = 0; i < 90 && B.m === 'einsatz'; i++) U.zeig(.05); assert.equal(B.m, 'blatt'); continue; } // eine Nacht zu Fuß oder ein Abend an der Werkbank, hier im Zeitraffer; Flüge werden ohne WebGL erzählt
+      if (B.m === 'einsatz') { const q = B.mod.lauf.S; q.aus = q.D?.werk ? { motor: ['gehoert', 'gefunden'], draehte: ['gut', 'schief'], takt: ['gut', 'knapp', 'schief'] }[q.D.werk][n % 2] : q.D.ausgaenge[n % 2]; for (let i = 0; i < 90 && B.m === 'einsatz'; i++) U.zeig(.05); assert.equal(B.m, 'blatt'); continue; } // eine Nacht zu Fuß oder ein Abend an der Werkbank, hier im Zeitraffer; Flüge werden ohne WebGL erzählt
       if (B.m === 'akt') { B.pl = null; U.tipp(240, 300); continue; } // Drucken dauert ohne Grafikkarte zu lang
       for (const z of B.z) z.s = z.n; B.auf = 1;
       if (n % 40 === 0) { spiel.k2R(); B.auf = 1; }
@@ -131,7 +131,7 @@ test('K2: Kaputter Spielstand und fehlende Dateien bringen nichts zum Absturz', 
 test('K2: Die Probe „Niemandsland“ läuft aus dem Menü bis zur Meldung und rührt den Spielstand nicht an', async () => {
   const leben = JSON.stringify({ v: 1, L: { ...K.neuesLeben(5), d: '1913-04-02' }, alben: [] }), ls = new Map([['sq_k2', leben]]), { spiel, geladen } = boot(ls); await auf2(spiel); const Z = globalThis.K2, U = Z.buehne, B = U.B; U.zeig(.016);
   const bis = async (wahl = 0) => { for (let i = 0; i < 200 && B.m === 'blatt'; i++) { for (const z of B.z) z.s = z.n; B.auf = 1; if (B.wahl) { U.zeig(.016); B.auf = 1; const kn = B.wahl.kn; U.tipp(240, kn[Math.min(wahl, kn.length - 1)].y + 10); if (B.sagt) return; } else U.tipp(240, 400); } };
-  const probe = async n => { U.tipp(240, 630); await ruhe(); assert.equal(B.m, 'proben'); U.zeig(.016); const i = B.proben.findIndex(p => p.n === n), h = Math.min(62, 660 / B.proben.length - 7); U.tipp(240, 92 + i * (h + 7) + h / 2); await ruhe(); };
+  const probe = async n => { U.tipp(240, 630); await ruhe(); assert.equal(B.m, 'proben'); U.zeig(.016); const k = U.probenKarten().find(p => p.n === n); assert.ok(k.y > 130 && k.y + k.h <= 800); U.tipp(k.x + 40, k.y + k.h / 2); await ruhe(); };
   assert.ok(!geladen.includes('boden'), 'kommt erst bei Bedarf'); await probe('Niemandsland'); assert.ok(!geladen.includes('boden')); assert.equal(B.m, 'blatt'); await bis(); await ruhe(); assert.ok(geladen.includes('boden')); await warte(); assert.equal(B.m, 'einsatz');
   const F = Z.boden, S = () => F.lauf.S, bild = n => { for (let i = 0; i < n; i++) U.zeig(1 / 40); }; bild(20); assert.equal(S().aus, '');
   /* zwei Daumen: links gehen, rechts zielen und loslassen */
@@ -150,9 +150,11 @@ test('K2: Die Probe „Niemandsland“ läuft aus dem Menü bis zur Meldung und 
 test('K2: Alle Blätter des Einsatzes lassen sich in jeder Antwort zu Ende spielen, auch die davor und danach', () => {
   const Z = {}; new Function('K2', bundleK2().boden)(Object.assign(Z, K)); let n = 0;
   for (const id in Z.boden.EINSAETZE) {
-    const D = Z.boden.EINSAETZE[id], leben = vor => { const L = K.neuesLeben(3); L.akt = 2; L.d = K.SZ[id].z[0]; L.stn = 'kag'; L.leute.egon = { kennt: 1 }; for (const k of vor) L.buch[k] = { d: L.d }; return L; };
+    const D = Z.boden.EINSAETZE[id], leben = vor => { const L = K.neuesLeben(3); L.akt = 2; L.d = K.SZ[id].z[0]; L.stn = id === 'goole' ? 'gefa' : 'kag'; L.leute.egon = { kennt: 1 }; for (const k of vor) L.buch[k] = { d: L.d }; return L; };
     const spiel = (a, w, m) => { let z = 0; for (let q; q = a.weiter();) { z++; if (q.t && q.k !== 'bild') assert.doesNotMatch(q.t, /[§$[\]{}|]|undefined/); if (q.k === 'wahl') a.waehle(Math.min(w, q.o.length - 1)); if (q.k === 'einsatz' && m) a.melde(m); } n++; return z; };
-    for (const [name, t] of Object.entries(D.szenen)) for (const vor of [[], ['nl_egonweg'], ['bruch_geholfen']]) for (let w = 0; w < 3; w++) assert.ok(spiel(K.ablauf(leben(vor), t, {}), w) > 1, name);
+    for (const [name, t] of Object.entries(D.szenen)) for (const vor of id === 'goole' ? [[], ['goole_gesagt'], ['goole_verschwiegen']] : [[], ['nl_egonweg'], ['bruch_geholfen']]) for (let w = 0; w < 3; w++) assert.ok(spiel(K.ablauf(leben(vor), t, {}), w) > 1, name);
+    if (id === 'goole') { for (const aus of D.ausgaenge) for (const w of [{ goole_gesagt: 1, goole_stellt: 1, goole_hand: 1 }, { goole_gesagt: 1, goole_stellt: 1, goole_ungesehen: 1 }, { goole_verschwiegen: 1, goole_rutsche: 1 }, {}]) for (const i of [0, 1]) { const L = leben(['feuerschiff']); assert.ok(spiel(K.spiele(L, { art: 'szene', id, r: {} }), i, { aus, w, zahl: {} }) > 8, aus); assert.equal(Boolean(L.buch.flucht_heim), aus === 'heim'); assert.equal(L.bis, L.d, 'danach geht es weiter'); assert.equal(Boolean(L.buch.goole_hand), false); }
+      for (let i = 0; i < 20; i++) { const L = leben([]); L.r = i * 7919; spiel(K.spiele(L, { art: 'szene', id, r: {} }), i % 2); assert.ok(L.buch.flucht_heim || L.buch.flucht_gefasst); } continue; }
     for (const aus of ['heim', 'allein', 'gefangen']) for (const w of [{ nl_bein: 1, nl_wasser: 1 }, { nl_beinab: 1, nl_granaten: 1, nl_wehrlos: 1, nl_wunden: 1 }, { nl_egonweg: 1, nl_keinschuss: 1 }]) for (const i of [0, 1]) assert.ok(spiel(K.spiele(leben([]), { art: 'szene', id, r: {} }), i, { aus, w, zahl: { zeit: 40 } }) > 8, aus);
     for (let i = 0; i < 20; i++) { const L = leben([]); L.r = i * 7919; spiel(K.spiele(L, { art: 'szene', id, r: {} }), i % 2); assert.ok(['nl_bein', 'nl_beinab', 'nl_egonweg', 'nl_gefangen'].some(f => L.buch[f]), 'auch erzählt hat die Nacht einen Ausgang'); }
   }
@@ -177,4 +179,11 @@ test('K2: Die Nacht im Niemandsland gehört zum Leben: spielen, abbrechen, erzä
   assert.equal(B.m, 'blatt'); for (let i = 0; i < 40 && B.L.stn !== 'gefa'; i++) { for (const z of B.z) z.s = z.n; U.tipp(240, 400); } assert.equal(B.L.stn, 'gefa'); assert.equal(B.L.d, '1916-11-16'); assert.equal(B.L.leute.egon.fort, 1); assert.ok(B.L.buch.nl_gefangen);
   /* erzählen lassen */
   ls.set('sq_k2', alt); U.zurueck(); await auf(); const zeilen = B.z.length; waehle(1); assert.equal(B.m, 'blatt'); assert.ok(B.z.length > zeilen); await bis(/^nichts$/); assert.ok(['nl_bein', 'nl_beinab', 'nl_egonweg', 'nl_gefangen'].some(f => B.L.buch[f]));
+});
+
+test('K2: Aus England kommt nur nach Hause, wer durch den Hafen gekommen ist', () => {
+  for (const [f, da] of [['flucht_heim', 'mjs jasta'], ['flucht_gefasst', ''], ['', '']]) {
+    const L = K.neuesLeben(9); Object.assign(L, { akt: 2, d: '1916-12-31', stn: 'gefa', bis: '1916-12-31', zug: 99, zu: [] }); L.leute.hannes = { ...L.leute.hannes, fliegt: 1 }; if (f) L.buch[f] = { d: L.d };
+    let s = K.schritt(L); while (s.art === 'tag' || s.art === 'szene' || s.art === 'akt') s = K.schritt(L); if (da) { assert.equal(s.art, 'weiche'); assert.deepEqual([...s.wege].sort(), da.split(' ').sort()); } else assert.equal(s.id, 'lager17', f || 'ohne Flucht');
+  }
 });

@@ -60,7 +60,7 @@ Die frühere Arcade-Fassung (Upgrades, Drohnen, Ultima-Waffen) liegt im Branch `
 
 ## Kampagne II „Bleihimmel“ (im Bau)
 
-Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1910 neben dem Flugplatz Johannisthal auf. In der Auswahl die untere Hälfte antippen. Akt I ist spielbar, danach geht das ganze Leben bis 1955 im Zeitraffer weiter, mit 178 Stationen, rund 280 Szenen und einem Fragebogen am Ende, der sich an alles erinnert. Jede Szene ist eine Tuschezeichnung mit den Beteiligten, gesprochen wird in Sprechblasen; die Zeichnungen entstehen auf dem Handy selbst, aus einer Zeile Bildangabe je Szene. Stirbt Hannes, führt jemand aus der Familie die Akte weiter. Die übrigen Akte werden nach und nach gebaut; Konzept und Bauplan stehen im [Konzeptdokument](https://claude.ai/artifact/6e9osEGSBh2sXVH1Cd7yyA).
+Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1910 neben dem Flugplatz Johannisthal auf. In der Auswahl die untere Hälfte antippen. Akt I und II sind spielbar, danach geht das ganze Leben bis 1955 im Zeitraffer weiter, mit 178 Stationen, rund 300 Szenen und einem Fragebogen am Ende, der sich an alles erinnert. Jede Szene ist eine Tuschezeichnung mit den Beteiligten, gesprochen wird in Sprechblasen; die Zeichnungen entstehen auf dem Handy selbst, aus einer Zeile Bildangabe je Szene. Stirbt Hannes, führt jemand aus der Familie die Akte weiter. Die übrigen Akte werden nach und nach gebaut; Konzept und Bauplan stehen im [Konzeptdokument](https://claude.ai/artifact/6e9osEGSBh2sXVH1Cd7yyA).
 
 ### Akt I: Johannisthal (fliegen)
 
@@ -70,9 +70,14 @@ Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1
 | --- | --- | --- |
 | Lenken | Daumen aufsetzen und ziehen: seitlich legt quer, nach oben steigt (im Pausenmenü umkehrbar) | Pfeile oder WASD |
 | Motor an und aus | Knopf rechts unten | Leertaste |
+| Schießen, Hemmung lösen (Akt II) | runder Knopf rechts unten halten, bei Hemmung mehrmals tippen | Leertaste, der Motor liegt dann auf M |
 | Säcke werfen, Benzin pumpen | Knopf | F |
 | Umsehen als Fluggast, laufen | Daumen ziehen | Pfeile |
 | Pause | oben rechts oder Zurück-Taste | Esc |
+
+### Akt II: Die Ritter (fliegen, 1914 bis 1916)
+
+Fünfzehn Flüge vom ersten Winter, in dem Aufklärer einander noch zuwinken, bis zu Boelckes Staffel: ein Weihnachtspaket über dem feindlichen Platz, die Gaswolke von Ypern, der Franzose, der durch den eigenen Propeller schießt, Masuren im Schnee und nach Kompass, der Fokker-Eindecker, eine Hemmung im falschen Augenblick, ein Nachtflug die Maas entlang, ein Riesenflugzeug und Seenot vor Flandern. Dazu ein Handwerksspiel, „Der Takt“: das Gewehr so einstellen, dass jede Kugel zwischen den Propellerblättern hindurchgeht. Welche davon vorkommen, hängt davon ab, wohin das Leben führt. Geschossen wird mit dem Knopf rechts unten, gezielt mit der ganzen Maschine; bis zum Sommer 1915 schießt nur der Beobachter. Die Karten stehen im Maßstab 1:1, jede Szene endet mit „Was davon stimmt“.
 
 ### Niemandsland (zu Fuß)
 
@@ -85,6 +90,10 @@ Nacht an der Ancre, 16. November 1916. Der erste Einsatz zu Fuß gehört zum Leb
 | Hinlegen, Egon ziehen, Feuerschutz, Verbinden, Granate | Knöpfe unten (Granate aufs Ziel ziehen) | Leertaste, E, F, V, G |
 | Pause | oben rechts oder Zurück-Taste | Esc |
 
+### Sechzehn Namen (zu Fuß)
+
+Hafen von Goole, Dezember 1916. Diese Nacht erlebt nur, wer in englische Gefangenschaft gerät. Mit dem Marineoffizier Tiedens geht es ohne Waffen zwischen Laternen, Streifen und Kohlenwaggons hindurch zu einem holländischen Dampfer. Der rechte Daumen wirft hier Kohle, um Wächter wegzulocken; läuft eine Winde, hört man keine Schritte. Unterwegs liegt eine zerstörte Häuserreihe, und Hannes kann seinem Begleiter sagen, was dort geschehen ist, oder es lassen.
+
 Die Dateien liegen in `src/k2/` (Kern, Akte, Einsätze zu Fuß, Schriften) und werden nach `docs/k2/` gebaut; die Auswahl lädt nur den Kern (er druckt das Plakat), die Akte kommen, wenn man die Kampagne öffnet. Die Schriften stehen unter der SIL Open Font License und der Apache License 2.0 (`src/k2/schrift/LIZENZEN.txt`).
 
 ## Entwicklung
@@ -94,8 +103,8 @@ Voraussetzung: Node.js 20 oder neuer, keine weiteren Abhängigkeiten.
 ```sh
 npm run build   # baut docs/index.html und docs/k2/ aus src/
 npm test        # Rauchtests ohne Browser
-npm run fuss    # Einsatz zu Fuß: Probespieler in sechs Spielweisen (-- leise 77 druckt einen Versuch)
-npm run flug    # Akt I: Probepilot fliegt jeden Einsatz auf jedem Weg
+npm run fuss    # Einsätze zu Fuß: Probespieler in elf Spielweisen (-- leise 77 druckt einen Versuch)
+npm run flug    # Akt I und II: Probepilot fliegt jeden Einsatz auf jedem Weg
 npm run sim     # Kampagne II: 10.000 Zufallsleben durchspielen (-- 500 für weniger, -- --leben 4711 druckt eines)
 ```
 

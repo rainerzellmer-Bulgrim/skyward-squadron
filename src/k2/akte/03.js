@@ -25,7 +25,7 @@ richthofen: Wie viele Meter? Dann waren Sie zu weit weg. Morgen um sechs, hinter
 richthofen: Sie können bei mir bleiben. Oder Sie führen eine eigene Staffel. Ich empfehle niemanden zweimal.
 {wenn frei.adl}richthofen: Oder Adlershof. Dort suchen sie das Flugzeug, das wir im Frühjahr brauchen. Einer, der hört, wenn ein Motor lügt, wäre dort nützlich.
 ?? Was antwortest du ihm?` },
-jasta: { n: 'Andere Jagdstaffel', zeit: '1917-01..1917-12-20', ort: 'Cambrai', bei: 'front1 jagd1 flug soldat', tuer: 'Zu einer gewöhnlichen Jagdstaffel.', ruf: 'Keine Fotografen, keine Orden zum Frühstück. Ihr fliegt dreimal am Tag und passt aufeinander auf.', weiter: 'jg1 jas18 sch18 lag18', zuege: 3, t: `
+jasta: { n: 'Andere Jagdstaffel', zeit: '1917-01..1917-12-20', ort: 'Cambrai', bei: 'front1 jagd1 flug soldat', wenn: 'stn != gefa | flucht_heim', tuer: 'Zu einer gewöhnlichen Jagdstaffel.', ruf: 'Keine Fotografen, keine Orden zum Frühstück. Ihr fliegt dreimal am Tag und passt aufeinander auf.', weiter: 'jg1 jas18 sch18 lag18', zuege: 3, t: `
 @ flugplatz | flieger l froh barhaupt | hund 48 92 s90 | grammophon 70 92 s80 | du r kinn
 > Zwölf Maschinen, ein Grammophon, ein Hund. Der Hund gehört dem, der gerade am längsten da ist. Im März bist das du.`, weg: `
 @ messe abend +tisch | offizier l muede | du mr feldgrau barhaupt | hund 78 88 s30
@@ -42,7 +42,7 @@ offizier: Dem Fluss nach. Dann können Sie es nicht verfehlen.`, weg: `
 offizier: Wir machen weiter, solange noch eine startet. Wer bleibt, bleibt freiwillig.
 {wenn frei.adl}offizier: Für Sie habe ich sonst nur eins: Adlershof bei Berlin. Die erproben neue Maschinen und suchen jemanden, der zwei Motoren auf einmal versteht.
 ?? Bleibst du bei den Nachtbombern?` },
-mjs: { n: 'Marinejagd Flandern', zeit: '1917-01..1917-12-20', ort: 'Jabbeke', bei: 'front1 jagd1 flug soldat', tuer: 'Zu den Marine-Jagdfliegern nach Flandern.', ruf: 'Räder statt Schwimmer. Ihr fliegt über den Dünen, gegen die Engländer aus Dünkirchen.', weiter: 'mar18 jas18 lag18', zuege: 3, t: `
+mjs: { n: 'Marinejagd Flandern', zeit: '1917-01..1917-12-20', ort: 'Jabbeke', bei: 'front1 jagd1 flug soldat', wenn: 'stn != gefa | flucht_heim', tuer: 'Zu den Marine-Jagdfliegern nach Flandern.', ruf: 'Räder statt Schwimmer. Ihr fliegt über den Dünen, gegen die Engländer aus Dünkirchen.', weiter: 'mar18 jas18 lag18', zuege: 3, t: `
 @ meer | doppel 30 58 s120 g-20 | doppel 58 40 s120 g-20 | doppel 84 26 s90 g-20
 > Links das Meer, rechts der Schlamm. Leutnant Osterkamp führt die Nachbarstaffel und fliegt, als habe er dafür noch dreißig Jahre Zeit.`, weg: `
 @ meer abend | offizier l | du mr leder barhaupt
@@ -59,9 +59,9 @@ arzt: Kriegsverwendungsfähig. So heißt das Wort. Ich habe es nicht erfunden.
 > Die Front braucht einen Staffelführer und Leute für die Schlachtflieger, die ganz tief fliegen.
 {wenn frei.adl}> Und Adlershof, zwei Stationen von zu Hause, sucht jemanden, der neue Maschinen erprobt.
 ?? Wohin gehst du zurück?` },
-lager17: { n: 'Lager und Flucht', zeit: '1917-01..1917-12-20', ort: 'Derbyshire', bei: 'haft england', fall: 'gefangen >= 1 | stn = gefa', chance: .6, dann: 'englisch', weiter: 'lag18 mar18', t: `
+lager17: { n: 'Lager und Flucht', zeit: '1917-01..1917-12-20', ort: 'Derbyshire', bei: 'haft england', fall: 'gefangen >= 1 | (stn = gefa & !flucht_heim)', dann: 'englisch', weiter: 'lag18 mar18', t: `
 @ zelle +betten | offizier l nah | du mr feldgrau barhaupt | tommy r weit
-> [kam.gefa ? Das Schloss mit den Hirschen ist geräumt. Jetzt wohnt ihr in Baracken aus Wellblech. | Ein Schiff, ein Zug mit verhängten Fenstern, dann ein Tor. Jetzt wohnst du in einer Baracke aus Wellblech, mit vierzig anderen Offizieren.]
+> [kam.gefa ? Mit dem Schloss und den Hirschen ist es vorbei. Jetzt wohnt ihr in Baracken aus Wellblech. | Ein Schiff, ein Zug mit verhängten Fenstern, dann ein Tor. Jetzt wohnst du in einer Baracke aus Wellblech, mit vierzig anderen Offizieren.]
 > Unter Baracke vier ist ein Tunnel, acht Meter lang und voller Wasser. Jeder gräbt eine Stunde und wäscht sich danach sehr gründlich.`, weg: `
 @ hafen nacht | offizier l | du mr hemd schieber
 > Du bist einer von ganz wenigen, die es aus einem englischen Lager bis nach Hause geschafft haben. In Kiel schütteln dir drei Admirale die Hand. Der vierte hat eine Karte dabei.
@@ -203,6 +203,7 @@ schueler: Bitte, Herr Leutnant. Die anderen fahren morgen.
 { id: 'tunnel', art: 'fest', zeit: '1917-05..1917-10', bei: 'lager17', t: `
 @ keller | du ml +lampe kniet weit | offizier r zeigt barhaupt
 > Das Los trifft dich für den ersten Mann im Tunnel. Draußen ist England, und bis zur Küste sind es sechzig Kilometer. Du hast eine selbst gezeichnete Karte und den Anzug eines Zahnarztes.
+{wenn flucht_gefasst}> Im Dezember bist du bis Goole gekommen, bis zu einem Schutzmann mit einer Teekanne. Von dort weißt du, was du diesmal nicht tust: antworten.
 ?? Gehst du als Erster?
 ? Ja. -> geh
 ? Nein. Du gibst deinen Platz dem Nächsten. {ruf_truppe +1}

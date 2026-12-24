@@ -4,14 +4,14 @@
    und was der Held gerade überblickt. Ohne WebGL bleibt ein einfacheres Bild mit Mondlicht und einem hellen Kreis unter der Leuchtkugel. */
 const W2 = K2.werk, ZB = 1.5; // Bildpunkte je Spielpunkt in der Tuscheebene
 const MOND = [.86, -.5, .42]; // Richtung zum Mond: tief im Osten
-const FRAG = `precision highp float;varying vec2 uv;uniform vec2 K,S,N,G;uniform sampler2D tH,tB,tS,tV,tK;uniform vec4 L[3];uniform float Lk[3];uniform vec3 H;uniform float mond,zeit;
+const FRAG = `precision highp float;varying vec2 uv;uniform vec2 K,S,N,G;uniform sampler2D tH,tB,tS,tV,tK;uniform vec4 L[4];uniform float Lk[4];uniform vec3 H;uniform float mond,zeit;
 float hoehe(vec2 p){return texture2D(tH,(p/3.+.5)/N).b*108.-44.;}
 void main(){
  vec2 p=K+uv*S,q=(p/3.+.5)/N;vec4 h=texture2D(tH,q),b=texture2D(tB,q),k=texture2D(tK,p/256.),k2=texture2D(tK,p/71.);
  vec3 n;n.xy=h.rg*2.-1.;n.z=sqrt(max(.02,1.-dot(n.xy,n.xy)));float z=h.b*108.-44.,eis=smoothstep(.4,.62,h.a+(k.r-.5)*.25);
  n.xy+=(k2.rg-.5)*.34*(1.-eis);n=normalize(n);
  float l=mond*(.2+1.75*b.r)*(.5+.5*b.g),warm=0.,gl=mond*eis*pow(max(0.,dot(n,normalize(vec3(.62,-.36,1.)))),18.)*.5;
- for(int i=0;i<3;i++){if(Lk[i]<.01)continue;vec3 d=vec3(L[i].xy-p,L[i].z-z);float D=length(d);if(D>L[i].w)continue;
+ for(int i=0;i<4;i++){if(Lk[i]<.01)continue;vec3 d=vec3(L[i].xy-p,L[i].z-z);float D=length(d);if(D>L[i].w)continue;
   float f=Lk[i]*pow(1.-D/L[i].w,1.2),w=length(d.xy),st=d.z/max(w,1.),s=1.,t=3.+k.r*4.;vec2 r=d.xy/max(w,1.);
   for(int m=0;m<13;m++){if(t>w)break;s=min(s,1.-smoothstep(-1.5,2.5,hoehe(p+r*t)-(z+1.6+st*t)));t=t*1.17+3.;}
   vec3 dn=d/D;f*=mix(.05,1.,s);l+=f*(.04+1.05*pow(max(0.,dot(n,dn)),1.6))*(.55+.45*b.g);warm+=f;gl+=eis*s*Lk[i]*pow(max(0.,dot(n,normalize(dn+vec3(0.,0.,1.)))),40.)*.9;}
@@ -47,7 +47,7 @@ class Gelaende {
     const P = (i, j) => Z[klemm(j, 0, m - 1) * n + klemm(i, 0, n - 1)];
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
       const p = j * n + i, q = p * 4, z = Z[p], gx = (P(i + 1, j) - P(i - 1, j)) / 6, gy = (P(i, j + 1) - P(i, j - 1)) / 6, l = Math.sqrt(1 + gx * gx + gy * gy);
-      H[q] = 127.5 - gx / l * 127.5; H[q + 1] = 127.5 - gy / l * 127.5; H[q + 2] = klemm((z + 44) / 108 * 255, 0, 255); H[q + 3] = K.M[p] === STOFF.eis ? 255 : 0;
+      H[q] = 127.5 - gx / l * 127.5; H[q + 1] = 127.5 - gy / l * 127.5; H[q + 2] = klemm((z + 44) / 108 * 255, 0, 255); H[q + 3] = K.M[p] === STOFF.eis ? 255 : K.M[p] === STOFF.wasser && z < -15 ? 235 : 0;
       let s = 1; for (let t = 1.4; t < 26; t = t * 1.22 + .5) { const v = P(Math.round(i + mx / w * t), Math.round(j + my / w * t)) - (z + 1 + mz / w * t * 3); if (v > 0) { s = Math.max(0, 1 - v / 3); if (!s) break; } }
       let o = 0; for (const [a, b] of [[3, 0], [-3, 0], [0, 3], [0, -3], [6, 5], [-6, 5], [6, -5], [-6, -5]]) o += Math.max(0, P(i + a, j + b) - z); o /= 8;
       B[q] = klemm((-gx * mx - gy * my + mz) / l * s, 0, 1) * 255; B[q + 1] = 255 * klemm(1.05 - o / 13, 0, 1); B[q + 2] = klemm(.5 + (z - (P(i + 7, j) + P(i - 7, j) + P(i, j + 7) + P(i, j - 7)) / 4) / 9, 0, 1) * 255; B[q + 3] = 255;
@@ -87,8 +87,8 @@ class Gelaende {
     this.blick(S); while (this.nk < S.neu.length) this.einschlag(S.neu[this.nk++]); while (this.ns < S.schnitte.length) this.schnitt(S.schnitte[this.ns++]);
     if (!this.gl || this.weg) return this.zeig2d(k, S, kx, ky, w, h, bw, bh);
     const gl = this.gl, c = this.c, m = Math.min(DPR, 1.5) * this.masse, W_ = Math.round(bw * m), H_ = Math.round(bh * m), u = this.u; if (c.width !== W_ || c.height !== H_) { c.width = W_; c.height = H_; } gl.viewport(0, 0, W_, H_);
-    this.bind(3); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 256, 64, gl.LUMINANCE, gl.UNSIGNED_BYTE, this.V); const q = [...S.lichter].filter(l => l.k > .01).sort((a, b) => b.k * b.r - a.k * a.r).slice(0, 3), L = new Float32Array(12), Lk = new Float32Array(3); q.forEach((l, i) => { L.set([l.x, l.y, l.z, l.r * 1.12], i * 4); Lk[i] = l.k * (l.art === 'leucht' ? .8 : 1.05); });
-    gl.uniform2f(u.K, kx, ky); gl.uniform2f(u.S, w, h); gl.uniform3f(u.H, S.held.x, S.held.y, this.R); gl.uniform1f(u.mond, .06 + S.mond * 1.1); gl.uniform1f(u.zeit, S.t); gl.uniform4fv(u.L, L); gl.uniform1fv(u.Lk, Lk); gl.drawArrays(gl.TRIANGLES, 0, 3); k.drawImage(c, 0, 0, bw, bh);
+    const mx_ = kx + w / 2, my_ = ky + h / 2, nah_ = S.D.ohne ? l => 1 + (Math.max(0, Math.hypot(l.x - mx_, (l.y - my_) * .7) - 130) / 90) ** 2 : () => 1; this.bind(3); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 256, 64, gl.LUMINANCE, gl.UNSIGNED_BYTE, this.V); const q = [...S.lichter].filter(l => l.k > .01).sort((a, b) => b.k * b.r / nah_(b) - a.k * a.r / nah_(a)).slice(0, 4), L = new Float32Array(16), Lk = new Float32Array(4); q.forEach((l, i) => { L.set([l.x, l.y, l.z, l.r * 1.12], i * 4); Lk[i] = l.k * (l.art === 'leucht' ? .8 : l.art === 'blitz' ? 1.05 : .95); });
+    gl.uniform2f(u.K, kx, ky); gl.uniform2f(u.S, w, h); gl.uniform3f(u.H, S.held.x, S.held.y, this.R); gl.uniform1f(u.mond, .06 + S.mond * 1.1 + (S.D.ohne ? .07 : 0)); gl.uniform1f(u.zeit, S.t); gl.uniform4fv(u.L, L); gl.uniform1fv(u.Lk, Lk); gl.drawArrays(gl.TRIANGLES, 0, 3); k.drawImage(c, 0, 0, bw, bh);
   }
   /* Ohne WebGL: das Mondbild einmal vorgerechnet, dazu ein heller Kreis */
   ersatz(i0 = 0, j0 = 0, w = this.k.nx, h = this.k.ny) {
@@ -108,9 +108,10 @@ function zeichneDinge(k, S, zb) {
   const K = S.karte, D = K.D; W2.malen(D.saat, zb, () => {
     const R = wuerfler(D.saat + 5), { strich, flaeche, umriss, rund, linie, koerper } = W2, HELL = '#b9b19c', HOLZ = '#7d6f5a', BRETT = '#8d7f67', EISEN = '#5d5a55', entlang = (p, schritt, f) => { let rest = 0, n = 0; for (let i = 1; i < p.length; i++) { const [ax, ay] = p[i - 1], [bx, by] = p[i], l = Math.hypot(bx - ax, by - ay), a = Math.atan2(by - ay, bx - ax); let t = rest; for (; t < l; t += schritt) f(ax + (bx - ax) * t / l, ay + (by - ay) * t / l, a, n++); rest = t - l; } };
     /* Steine, dürres Gras, Splitter */
-    for (let i = 0; i < K.w * K.h / 1500; i++) { const x = R() * K.w, y = R() * K.h, s = K.stoff(x, y); if (s === STOFF.eis || s === STOFF.diele || K.fest(x, y)) continue; if (R() < .55) { const n = 2 + R() * 3 | 0; for (let j = 0; j < n; j++) { const a = -1.9 + R() * 1.1, l = 4 + R() * 6; strich(k, [[x + j * 1.6, y], [x + j * 1.6 + Math.cos(a) * l * .6, y + Math.sin(a) * l * .7], [x + j * 1.6 + Math.cos(a) * l * 1.3, y + Math.sin(a) * l]], 1.3, 'an', R() < .4 ? '#a39c89' : '#2a2824'); } } else { const r = 1 + R() * 1.8; flaeche(k, rund(x, y, r + .7, r, 6), '#211f1c'); flaeche(k, rund(x - .4, y - .5, r * .7, r * .6, 5), '#8a8475'); } }
+    for (let i = 0; i < K.w * K.h / 1500; i++) { const x = R() * K.w, y = R() * K.h, s = K.stoff(x, y); if (s === STOFF.eis || s === STOFF.diele || K.fest(x, y) || s === STOFF.kohle || s === STOFF.pflaster && R() < .85) continue; if (R() < .55) { const n = 2 + R() * 3 | 0; for (let j = 0; j < n; j++) { const a = -1.9 + R() * 1.1, l = 4 + R() * 6; strich(k, [[x + j * 1.6, y], [x + j * 1.6 + Math.cos(a) * l * .6, y + Math.sin(a) * l * .7], [x + j * 1.6 + Math.cos(a) * l * 1.3, y + Math.sin(a) * l]], 1.3, 'an', R() < .4 ? '#a39c89' : '#2a2824'); } } else { const r = 1 + R() * 1.8; flaeche(k, rund(x, y, r + .7, r, 6), '#211f1c'); flaeche(k, rund(x - .4, y - .5, r * .7, r * .6, 5), '#8a8475'); } }
     /* Risse im Eis */
     for (const [x, y, r, t, e] of K.trichter) if (e) for (let i = 0; i < 9; i++) { const a = R() * 6.28, b = a + 1.4 + R() * 1.6, q = r * .5; strich(k, [[x + Math.cos(a) * q * R(), y + Math.sin(a) * q * R()], [x + (R() - .5) * q, y + (R() - .5) * q], [x + Math.cos(b) * q, y + Math.sin(b) * q]].map(v => K.stoff(...v) === STOFF.eis ? v : [x + (R() - .5) * 10, y + (R() - .5) * 10]), 1, 'spitz', R() < .5 ? '#cfd2cd' : '#3b434a'); }
+    if (D.kasten) zeichneHafen(k, S, R);
     /* Gräben: Laufbretter, Verschalung, Sandsäcke auf der Brustwehr */
     for (const G of D.graben || []) { const flach = G.t < 20, s = G.b / 2; entlang(G.p, flach ? 13 : 8.5, (x, y, a) => { if (flach && R() < .45) return; const c = Math.cos(a), q = Math.sin(a), b = flach ? 6 + R() * 4 : 10, d = (R() - .5) * .14, X = x + (R() - .5) * 2, Y = y + (R() - .5) * 2, u = -Math.sin(a + d), v = Math.cos(a + d), p = [[X + u * b - c * 2.6, Y + v * b - q * 2.6], [X + u * b + c * 2.6, Y + v * b + q * 2.6], [X - u * b + c * 2.6, Y - v * b + q * 2.6], [X - u * b - c * 2.6, Y - v * b - q * 2.6]]; k.beginPath(); p.forEach(z => k.lineTo(...z)); k.closePath(); k.fillStyle = '#1d1a17'; k.fill(); k.beginPath(); p.map(([A, B]) => [X + (A - X) * .86, Y + (B - Y) * .82]).forEach(z => k.lineTo(...z)); k.closePath(); k.fillStyle = R() < .5 ? HOLZ : BRETT; k.fill(); });
       if (!flach) for (const o of [-1, 1]) { entlang(G.p, 15, (x, y, a) => { const X = x - Math.sin(a) * (s + 6) * o, Y = y + Math.cos(a) * (s + 6) * o; sack(k, X + (R() - .5) * 3, Y + (R() - .5) * 3, a + (R() - .5) * .3, R); }); entlang(G.p, 22, (x, y, a) => flaeche(k, rund(x - Math.sin(a) * (s - 5) * o, y + Math.cos(a) * (s - 5) * o, 2.3, 2.3, 6), '#1c1916')); } }
@@ -125,7 +126,7 @@ function zeichneDinge(k, S, zb) {
       for (const [x, y] of pf) if (drin(x, y)) { const a = R() * 3; for (const w of [a, a + 1.5]) { const c = Math.cos(w) * 7, q = Math.sin(w) * 7; strich(k, [[x - c, y - q], [x, y], [x + c, y + q]], 4.6, 'gleich', '#171411'); strich(k, [[x - c, y - q - .7], [x, y - .7], [x + c, y + q - .7]], 2, 'gleich', HOLZ); } } }
       for (const [x, r] of G.luecke || []) { let y = 0, m = 1e9; entlang(G.p, 4, (X, Y) => { if (Math.abs(X - x) < m) { m = Math.abs(X - x); y = Y; } }); for (const s of [-1, 1]) { const X = x + s * (r + 2), Y = y + s * 4; strich(k, [[X, Y + 8], [X + 1, Y], [X, Y - 9]], 5.4, 'gleich', '#171411'); strich(k, [[X - .6, Y + 7], [X + .4, Y], [X - .6, Y - 8]], 2.6, 'gleich', BRETT); if (s > 0) { flaeche(k, [[X, Y - 9], [X + 9, Y - 13], [X + 15, Y - 8], [X + 8, Y - 5]], '#1c1916'); flaeche(k, [[X + 1, Y - 9.4], [X + 8.4, Y - 12], [X + 13.4, Y - 8.2], [X + 7.6, Y - 6]], '#d8d0bb'); } } } }
     /* Kisten, Kartuschen, verlorene Spaten */
-    for (let i = 0; i < 26; i++) { const x = 40 + R() * (K.w - 80), y = 160 + R() * (K.h - 300), a = R() * 6.28; if (K.stoff(x, y) || K.fest(x, y)) continue; const c = Math.cos(a), q = Math.sin(a); if (R() < .5) { strich(k, [[x, y], [x + c * 10, y + q * 10], [x + c * 20, y + q * 20]], 5, 'gleich', '#1b1815'); strich(k, [[x, y - .6], [x + c * 19, y + q * 19 - .6]], 2.4, 'gleich', '#94835f'); } else { strich(k, [[x, y], [x + c * 22, y + q * 22]], 3.4, 'gleich', '#1b1815'); strich(k, [[x, y - .4], [x + c * 21, y + q * 21 - .4]], 1.5, 'gleich', BRETT); flaeche(k, rund(x + c * 26, y + q * 26, 6, 5, 7), '#1b1815'); flaeche(k, rund(x + c * 26 - .5, y + q * 26 - .6, 4.4, 3.4, 7), EISEN); } }
+    for (let i = 0; i < (D.kasten ? 0 : 26); i++) { const x = 40 + R() * (K.w - 80), y = 160 + R() * (K.h - 300), a = R() * 6.28; if (K.stoff(x, y) || K.fest(x, y)) continue; const c = Math.cos(a), q = Math.sin(a); if (R() < .5) { strich(k, [[x, y], [x + c * 10, y + q * 10], [x + c * 20, y + q * 20]], 5, 'gleich', '#1b1815'); strich(k, [[x, y - .6], [x + c * 19, y + q * 19 - .6]], 2.4, 'gleich', '#94835f'); } else { strich(k, [[x, y], [x + c * 22, y + q * 22]], 3.4, 'gleich', '#1b1815'); strich(k, [[x, y - .4], [x + c * 21, y + q * 21 - .4]], 1.5, 'gleich', BRETT); flaeche(k, rund(x + c * 26, y + q * 26, 6, 5, 7), '#1b1815'); flaeche(k, rund(x + c * 26 - .5, y + q * 26 - .6, 4.4, 3.4, 7), EISEN); } }
     if (S.D.wrack) wrack(k, S.D.wrack, R);
   });
 }

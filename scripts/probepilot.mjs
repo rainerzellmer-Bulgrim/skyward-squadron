@@ -5,7 +5,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const D = fileURLToPath(new URL('../src/k2/flug/', import.meta.url));
-export function ladeFlug() { const js = readdirSync(D).filter(f => /^(0|2)|^30/.test(f)).sort().map(f => readFileSync(D + f, 'utf8')).join('\n'), K2 = {}; new Function('K2', js + ';function bericht(S) { return { w: S.w, zahl: S.zahl }; } K2.flug = { FLUEGE, MASCHINEN, neuerFlug, tick, sichere, lade, bericht, autopilot, landepilot, kursZu, ortVon, KARTEN, Landkarte, gilt, GRUND, kolOrt, werkNeu, werkTick, FOLGE, abstand, jagt, raum, lebt, gegner, vorhalt, peilung, WAFFEN };')(K2); return K2.flug; }
+export function ladeFlug() { const js = readdirSync(D).filter(f => /^(0|2|3)/.test(f)).sort().map(f => readFileSync(D + f, 'utf8')).join('\n'), K2 = {}; new Function('K2', js + ';function bericht(S) { return { w: S.w, zahl: S.zahl }; } K2.flug = { FLUEGE, MASCHINEN, neuerFlug, tick, sichere, lade, bericht, autopilot, landepilot, kursZu, ortVon, KARTEN, Landkarte, gilt, GRUND, kolOrt, werkNeu, werkTick, FOLGE, abstand, jagt, raum, lebt, gegner, vorhalt, peilung, WAFFEN };')(K2); return K2.flug; }
 const F = ladeFlug(), RAD = Math.PI / 180, weit = (p, o) => Math.hypot(p.x - o[0], p.y - o[1]);
 const gas = (S, an, E = {}) => { if (!!S.gas !== !!an) E.gas = 1; return E; };
 const zu = (S, x, y, h) => { const a = F.autopilot(S.p, { kurs: F.kursZu(S.p, x, y), h }); return gas(S, 1, { x: a.x, y: a.y }); };
@@ -67,6 +67,7 @@ export const WEGE = {
 };
 export const HAND = {
   zylinder: { hören: { soll: ['gehoert'], w: ['motor_gehoert'], f: S => S.ph === 'hoer' && S.t > 8 ? { nr: S.luegt } : S.ph === 'sehen' ? S.sicht === S.teil ? { tausch: 1 } : { sieh: S.teil } : S.ph === 'bau' ? { rein: F.FOLGE[S.drin] } : S.ph === 'wurf' ? { wurf: 1 } : {} }, raten: { soll: ['gefunden', 'gehoert'], f: S => S.ph === 'hoer' ? { nr: (S.t / 3 | 0) % 7 } : S.ph === 'sehen' ? S.t % 2 < 1 ? { sieh: ['kerze', 'feder', 'ring'][(S.t / 2 | 0) % 3] } : { tausch: 1 } : S.ph === 'bau' ? { rein: F.FOLGE[(S.t * 2 | 0) % 6] } : { wurf: 1 } } },
+  takt: { sorgfalt: { soll: ['gut'], w: ['takt_gut'], f: S => { if (S.t < 6 || S.lauf || S.endet) return {}; if (!S.loecher.some(q => q.art === 'voll') && !S.alt) return { schuss: 'voll' }; if (S.teil) return S.sicht === S.teil ? { tausch: 1 } : { sieh: S.teil }; const d = 72 - S.nocke; return Math.abs(d) > 2 ? { dreh: Math.max(-4, Math.min(4, d)) } : { fertig: 1 }; } }, eilig: { soll: ['schief', 'knapp'], f: S => S.t > 5 ? { fertig: 1 } : {} } },
   draehte: { stimmen: { soll: ['gut'], w: ['draehte_gut'], f: S => { if (S.kerbe >= 0) return S.wahl === S.kerbe ? { neu: 1 } : { waehl: S.kerbe }; const i = [0, 1, 2, 3].find(i => F.abstand(S, i) > .005); return i === undefined ? { fertig: 1 } : S.wahl !== i ? { waehl: i } : { dreh: Math.max(-.01, Math.min(.01, 1 - S.s[i])) }; } }, lassen: { soll: ['schief'], w: ['draehte_schief'], f: S => S.t > 5 ? { fertig: 1 } : {} } },
 };
 function werke(id, weg, saat) { const S = F.werkNeu(F.FLUEGE[id], saat, { stn: ['beese', 'rumpler'][saat % 2] }); while (!S.aus && S.t < 600) { F.werkTick(S, weg.f(S), .05); S.fx.length = 0; } return { aus: S.aus || 'NIE', t: S.t, S }; }

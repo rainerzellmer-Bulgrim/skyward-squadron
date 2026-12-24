@@ -24,6 +24,9 @@ fakten: {
   nl_bein: 'Du hast Egon von Rathen 1916 durch das Niemandsland getragen, und er hat sein Bein behalten.', nl_beinab: 'Du hast Egon von Rathen 1916 durch das Niemandsland getragen. Sein Bein war nicht zu retten.',
   nl_egonweg: 'Egon von Rathen ist am 16. November 1916 im Niemandsland geblieben, und du bist ohne ihn heimgekommen.', nl_gefangen: 'Du bist am 16. November 1916 zwischen den Gräben gefangen genommen worden.',
   nl_wasser: 'Du hast einem Engländer im Trichter dein Wasser gegeben. Er hieß Arthur.', nl_granaten: 'Du hast einem Engländer im Trichter die Handgranaten genommen und das Wasser behalten.',
+  takt_gut: 'Du hast im Winter 1915 den Takt eines Maschinengewehrs so eingestellt, dass jede Kugel zwischen den Propellerblättern durchging.', takt_schief: 'Du hast im Winter 1915 beim Einstellen den letzten Propeller im Schuppen zerschossen.', takt_maschine: 'Du hast einen Mechaniker vor der Infanterie bewahrt, weil du gesagt hast, dass das Teil schuld war und nicht er.', takt_mann: 'Ein Mechaniker kam im Winter 1915 zur Infanterie, weil du gesagt hast, er hätte den Fehler hören müssen.',
+  flucht_heim: 'Du bist im Dezember 1916 aus englischer Gefangenschaft geflohen, durch den Hafen von Goole und in den Kohlen eines holländischen Dampfers.', flucht_gefasst: 'Du bist im Dezember 1916 aus englischer Gefangenschaft geflohen und im Hafen von Goole gefasst worden.', goole_ungesehen: 'Du bist durch den ganzen Hafen von Goole gekommen, ohne dass dich jemand gesehen hat.',
+  goole_gesagt: 'Du hast dem Luftschiffer Tiedens gesagt, dass seine Bomben 1915 nicht Hull getroffen haben, sondern Goole. Sechzehn Menschen sind dort gestorben.', goole_verschwiegen: 'Der Luftschiffer Tiedens glaubt, dass er 1915 Hull getroffen hat. Du weißt, dass es Goole war, und hast es ihm nicht gesagt.', goole_stellt: 'Der Luftschiffer Tiedens hat sich in Goole einem Schutzmann gestellt, damit du an Bord gehen konntest.', goole_bericht: 'Du hast nach deiner Flucht geschrieben, dass die Marine 1915 nicht Hull getroffen hat, sondern Goole. Man hat es durchgestrichen.', goole_strich: 'Du hast nach deiner Flucht im Bericht über Goole einen Strich gemacht.',
   nl_wehrlos: 'Du hast im Niemandsland auf einen Mann geschossen, der die Hände oben hatte.', nl_keinschuss: 'Du hast im Niemandsland keinen einzigen Schuss abgegeben.', nl_wunden: 'Du hast im Niemandsland selbst mehr als eine Kugel abbekommen.',
 },
 einsaetze: { // Flüge (src/k2/flug) und Nächte zu Fuß (src/k2/boden): meldet = was er in die Akte schreiben kann, raffer = wie er ausgeht, wenn man ihn nur erzählt bekommt (g Gewicht, aus Marke)
@@ -139,6 +142,20 @@ einsaetze: { // Flüge (src/k2/flug) und Nächte zu Fuß (src/k2/boden): meldet 
     { g: .5, aus: 'not', w: 'schlok', zahl: {}, t: 'Der Bahnhof brennt, und auf dem Heimweg bleibt erst der linke Motor stehen und dann der rechte. Mit einem kann man nur noch aussuchen, wo.' },
     { g: .3, aus: 'bruch', w: 'schlok', zahl: { wunde: 1 }, t: 'Ihr kommt bis über den eigenen Platz. Der Riese fängt langsamer ab, als du denkst.' },
     { g: .3, aus: 'drueben', w: '', zahl: {}, t: 'Der linke Motor brennt, der rechte hat Splitter. Ihr kommt nicht mehr bis an die eigenen Gräben. Unten ist Sumpf, und der ist weich.' } ] },
+  takt: { modul: 'flug', n: 'Der Takt', art: 'Handwerk', wahl: ['An die Werkbank. Du stellst den Takt selbst ein.', 'Die Nacht im Schuppen nur erzählen lassen.'], laedt: 'Jemand malt Propellerblätter auf eine Holzscheibe …', probe: { stn: 'eind', kennt: 'otto' },
+    schluss: 'Im Leben von Hannes Wieland kommt diese Nacht im Winter 1915, wenn er in Douai den Eindecker fliegt.', meldet: 'takt_gut takt_schief', raffer: [
+    { g: 3, aus: 'gut', w: 'takt_gut', zahl: {}, t: 'Ihr schießt auf eine Holzscheibe, erst langsam, dann mit Vollgas. Die Löcher liegen durcheinander, und du suchst, bis du das kaputte Teil hast. Danach sitzt jedes Loch genau zwischen den Blättern.' },
+    { g: 3, aus: 'knapp', w: '', zahl: {}, t: 'Ihr schießt auf eine Holzscheibe, erst langsam, dann mit Vollgas. Um drei Uhr früh sitzt jedes Loch zwischen den Blättern. Manche sitzen sehr knapp. Ihr seid müde und lasst es gut sein.' },
+    { g: 1.5, aus: 'schief', w: 'takt_schief', zahl: {}, t: 'Ihr schießt auf eine Holzscheibe, und langsam stimmt alles. Mit Vollgas probiert ihr es gleich am richtigen Propeller. Es klingt, als klopfe jemand an.' } ] },
+  goole: { modul: 'boden', n: 'Sechzehn Namen', art: 'zu Fuß', wahl: ['Losgehen. Du führst Hannes selbst, ohne Waffe.', 'Die Nacht nur erzählen lassen.'], laedt: 'Irgendwo läuft eine Kohlenwinde …', probe: { stn: 'gefa' },
+    schluss: 'Im Leben von Hannes Wieland kommt diese Nacht im Dezember 1916, wenn er in englischer Gefangenschaft ist. Was du Tiedens dabei gesagt hast, begegnet dir Jahre später noch einmal.', meldet: 'goole_gesagt goole_verschwiegen goole_stellt goole_ungesehen', raffer: [
+    { g: 3, aus: 'heim', w: 'goole_gesagt, goole_stellt', zahl: { goole_hand: 1 }, t: 'In einer Straße fehlt eine ganze Häuserreihe. Eine Frau mit einer Kerze erzählt dir, wer dort gewohnt hat und dass es ein Zeppelin war, der nach Hull wollte. Du übersetzt es Tiedens, Wort für Wort. Er sagt lange nichts. Am Kai rückt er seine Jacke zurecht, geht zu dem Schutzmann vor dem Schiff und stellt sich vor.' },
+    { g: 1.5, aus: 'heim', w: 'goole_gesagt, goole_stellt, goole_ungesehen', zahl: {}, t: 'Ihr geht von Schatten zu Schatten, und niemand dreht sich um. Vor dem Schiff hängt eine Tafel mit sechzehn Namen. Tiedens will wissen, was darauf steht, und du sagst es ihm. „Einer muss doch einmal hingehen und klingeln“, sagt er. Dann geht er zu dem Schutzmann unter der Laterne.' },
+    { g: 3, aus: 'heim', w: 'goole_verschwiegen', zahl: { goole_rutsche: 1 }, t: 'In einer Straße fehlt eine ganze Häuserreihe. Eine Frau mit einer Kerze erzählt dir, wer dort gewohnt hat und dass es ein Zeppelin war, der nach Hull wollte. Tiedens fragt, was sie gesagt hat. Dass es kalt ist, sagst du. Dann lauft ihr über die Schleuse und durch das Holzlager, und am Schiff rutscht ihr mit der Kohle in den Bunker.' },
+    { g: 1.5, aus: 'heim', w: 'goole_verschwiegen, goole_ungesehen', zahl: {}, t: 'Ihr geht von Schatten zu Schatten, und niemand dreht sich um. Vor dem Schiff hängt eine Tafel mit sechzehn Namen. Tiedens will wissen, was darauf steht. Dass man nicht in den Hafen spucken soll, sagst du. Er findet das vernünftig.' },
+    { g: 2.5, aus: 'gefasst', w: 'goole_verschwiegen', zahl: { gesehen: 3 }, t: 'Eine Frau mit einer Kerze erzählt dir, warum hier eine ganze Häuserreihe fehlt. Du sagst Tiedens nicht, was sie gesagt hat. Auf der Brücke stoßt ihr mit einem Mann zusammen, der eine Laterne trägt und eine Pfeife.' },
+    { g: 2, aus: 'gefasst', w: 'goole_gesagt', zahl: { gesehen: 2 }, t: 'Eine Frau mit einer Kerze erzählt dir, warum hier eine ganze Häuserreihe fehlt. Du übersetzt es Tiedens. Danach geht er nicht mehr im Schatten, sondern mitten auf der Straße. Weit kommt ihr so nicht.' },
+    { g: 1.5, aus: 'gefasst', w: '', zahl: { gesehen: 1 }, t: 'Ihr kommt bis zu den Güterwagen. Du trittst auf ein Stück Kohle, und jemand sagt: „Who’s there?“ Tiedens antwortet, bevor du ihn festhalten kannst. Auf Deutsch.' } ] },
   niemandsland: { modul: 'boden', n: 'Niemandsland', art: 'zu Fuß', wahl: ['Losgehen. Du führst Hannes selbst, zu Fuß.', 'Die Nacht nur erzählen lassen.'], laedt: 'Es wird Nacht …', probe: { kennt: 'egon' },
     schluss: 'Im Leben von Hannes Wieland kommt diese Nacht, wenn er im November 1916 an der Westfront fliegt und Egon kennt. Was in ihr geschieht, steht danach in seiner Akte, bis 1955.',
     meldet: 'nl_bein nl_beinab nl_egonweg nl_wasser nl_granaten nl_wehrlos nl_keinschuss nl_wunden', raffer: [
@@ -237,12 +254,9 @@ gefa: { n: 'Gefangen in England', zeit: '1915-07..1916-12', ort: 'Donington Hall
 @ gut birken +zaun | englaender l | du mr feldgrau barhaupt | offizier r weit
 > Man nimmt dir die Pistole ab und gibt dir dafür eine Zigarette. Dann ein Schiff und ein Zug mit verhängten Fenstern. Für dich ist der Krieg vorerst zu Ende.
 > Das Lager ist ein Landschloss mit Hirschen im Park und Stacheldraht davor. Ihr bekommt Tee. Du lernst Englisch aus der Times, die zwei Tage alt ist und mehr weiß als eure Briefe.`, weg: `
-@ zelle nacht | offizier l nah | du mr feldgrau barhaupt | soldat r weit
-> Im Winter wird das Schloss geräumt, ihr sollt in ein Barackenlager weiter im Norden. Auf der Fahrt dorthin hält der Lastwagen in einem Dorf, und der Posten geht um die Ecke. Ein Offizier neben dir sagt nur ein Wort.
-offizier: Jetzt.
-> Aus diesem Lager ist bisher ein Einziger bis nach Hause gekommen, ein Marineflieger namens Plüschow. Ihr macht es wie er: zwei Nächte zu Fuß, dann ein holländischer Dampfer. Der Koch fragt nicht, wen er in den Kohlen findet. Zu Weihnachten stehst du wieder in Deutschland.
-{wenn feuerschiff}> Mitten in der Nacht tutet draußen ein Schiff, das sich nicht bewegt. Schouwenbank, sagt der Koch. Er versteht nicht, warum du lachst, und bringt dir Kaffee.
-> Man klopft dir auf die Schulter. Dann fragt man, wo du weiterfliegen willst.
+@ messe abend +tisch | offizier l +brief | du mr feldgrau barhaupt | flieger r froh
+> Zu Weihnachten sitzt du in einer warmen Messe in Berlin, und alle wollen hören, wie es drüben war. Du erzählst von den Kohlen und vom Koch. Nach Goole fragt keiner.
+offizier: Nach England lassen wir Sie so schnell nicht wieder. Aber fliegen müssen Sie. Die Marine sucht Jagdflieger, die Armee auch.
 ?? Wo fliegst du nach der Flucht?` },
 },
 szenen: [
@@ -587,6 +601,41 @@ harlow: Harlow.
 :weiss
 harlow (froh): Gut. Ich verliere ungern gegen jemanden, der nur höflich ist.
 ` },
+{ id: 'takt', ort: 'Douai', art: 'fest', zeit: '1915-12-01..1916-02-20', bei: 'eind', t: `
+# Der Takt
+@ flugplatz schnee | eindecker 60 66 s120 boden steht kaputt | leutnant l zorn | monteur ml traurig | hauptmann r
+> Heute Morgen hat sich ein Leutnant beim Probeschießen den eigenen Propeller zerschossen, über dem eigenen Platz. Er ist im Schnee gelandet und schreit seitdem seinen Mechaniker an.
+> Euer Gewehr schießt durch den laufenden Propeller. Eine Nocke am Motor stößt eine Stange an, und die Stange drückt den Abzug, immer dann, wenn kein Blatt vor dem Lauf steht. Das nennt ihr den Takt. Nach jedem neuen Propeller muss man ihn neu einstellen.
+hauptmann: Wieland, Sie sind doch vom Fach. Stellen Sie das bis morgen richtig. Und dann will ich wissen, ob es der Mann war oder die Maschine.
+@ halle nacht | eindecker 58 66 s120 boden steht | [otto.kennt ? otto | monteur] l +lampe | du r kittel barhaupt
+{wenn otto.kennt}otto: Hier drin sage ich du. Draußen sind Sie dann wieder der Herr Flieger.
+{wenn !otto.kennt}monteur: Ich habe alles dreimal nachgesehen, Ehrenwort. Ich lese dir vor, und du schraubst.
+! takt
+:gut
+{dann motor +1, ruf_truppe +1}
+@ flugplatz | eindecker 60 66 s120 boden steht | leutnant l | hauptmann ml | du r leder barhaupt
+> Am Morgen schießt du hundert Schuss in den Sandhügel. Der Hauptmann geht danach selbst um den Propeller herum und fährt mit dem Handschuh über jedes Blatt. Am Mittag stehen noch vier Maschinen vor eurem Schuppen.
+-> frage
+:knapp
+@ flugplatz | eindecker 60 66 s120 boden steht | leutnant l | hauptmann ml | du r leder barhaupt
+> Am Morgen schießt du hundert Schuss in den Sandhügel. Es geht gut. An einem Blatt findest du danach eine Rinne, so lang wie ein Finger. Du legst deinen hinein. Er passt.
+-> frage
+:schief
+{dann nerven +1, motor +1}
+@ halle | leutnant l verschraenkt | hauptmann ml | monteur mr traurig +propeller | du r kittel barhaupt
+> Drei Löcher in einem Propeller aus sieben Lagen Holz, und es war der letzte im Schuppen. Jemand nagelt ihn über die Tür und schreibt das Datum darunter. Eine Woche lang fliegt hier gar nichts.
+:frage
+hauptmann: Und? War es der Mann oder die Maschine?
+> Der Mechaniker steht an der Wand und dreht die Mütze in den Händen. Ein Teil in der Steuerung war kaputt. Hören konnte man das nicht. Oder nur, wenn man sehr gut hört.
+?? Wer war schuld? Was sagst du dem Hauptmann?
+? „Die Maschine. Das Teil war kaputt, das sieht man von außen nicht.“ {ruf_truppe +1, takt_maschine}
+?> Der Hauptmann schreibt einen Brief an das Werk. Der Leutnant sieht dich eine Woche lang nicht an. Der Mechaniker putzt am nächsten Morgen deine Maschine, obwohl sie nicht seine ist.
+? „Der Mann. Er hätte es hören müssen.“ {nerven +1, schuld +1, takt_mann}
+?> Der Mechaniker packt noch am selben Abend. Er kommt zur Infanterie, vor Arras. Beim Einsteigen nickt er dir zu, als hättest du ihm etwas erklärt.
+= druck
+# Was davon stimmt
+> Fokkers Steuerung von 1915 arbeitete mit Nocke und Stange, und nach jedem Wechsel des Propellers musste sie neu eingestellt werden. Dazu setzte man eine Holzscheibe vor den Motor und sah nach, wo die Kugeln trafen. Saß der Takt falsch, zerschoss das Gewehr den eigenen Propeller. Max Immelmann ist das am 31. Mai 1916 geschehen, und vielleicht noch einmal achtzehn Tage später. Der Leutnant, der Mechaniker und die Nacht im Schuppen sind erfunden.
+` },
 { id: 'immelmann', art: 'tag', zeit: '1916-06-18', bei: 'eind', wahl: 'Am Abend noch einmal starten, mit Immelmann.', t: `
 # Der Adler von Lille
 @ flugplatz abend | eindecker 60 66 s120 boden steht | immelmann l haube seite | du r leder haube
@@ -623,6 +672,8 @@ tommy: Who was that? The other one?
 > Am Morgen fährst du hinaus. Die einen sagen, ein Engländer war es. Die anderen sagen, die eigene Flak. Und einer sagt leise: der Takt. Dann haben ihn die eigenen Kugeln umgebracht.
 > Im Gras liegt ein Propellerblatt, wie abgesägt.
 {wenn immelmann_blatt}> Du musst niemanden fragen. Du hast gesehen, was zuerst gebrochen ist.
+{wenn takt_schief}> Im Winter hast du selbst einen Propeller zerschossen, im Schuppen, mit beiden Füßen auf dem Boden. Die Bruchstelle sah genauso aus.
+{wenn takt_gut}> Im Winter haben sie dir ihre Maschinen vor den Schuppen gestellt, damit du den Takt prüfst. Immelmanns war nicht dabei. Er hatte seine eigenen Leute.
 ?? Dieselbe Maschine fliegt ihr alle. Was machst du mit dem Blatt?
 ? Es dem Kommandeur zeigen. {takt_gemeldet, wissen +1}
 ?> Er fährt mit dem Daumen über die glatte Kante. Am nächsten Tag lässt er an allen Maschinen den Takt der Gewehre neu einstellen. Einen Grund nennt er nicht.
@@ -1172,6 +1223,85 @@ offizier: Gut. Ich ziehe das Wort „vorsichtig“ zurück.
 = druck
 # Was davon stimmt
 > Das Riesenflugzeug V.G.O. II lag im Sommer 1916 in Alt-Auz in Kurland und flog im August seine ersten Angriffe gegen Bahnanlagen hinter der russischen Front, darunter Schlok. Es hatte drei Motoren zu 240 PS, 42 Meter Spannweite und in jeder Gondel einen Wart, der die Motoren im Flug abhörte und flickte. Verständigt hat man sich mit Glocken, Zeichen und Zetteln. Krahl, der Zettel und dieser Flug sind erfunden.
+` },
+{ id: 'goole', ort: 'Goole', art: 'fest', zeit: '1916-12-08..1916-12-14', bei: 'gefa', t: `
+# Sechzehn Namen
+@ salon abend +tisch | tiedens l +zeitung | du r feldgrau barhaupt
+> In eurem Zimmer wohnt ein Oberleutnant zur See. Er heißt Tiedens, kann nach den Sternen steuern und kein Wort Englisch. Jeden Abend hält er dir die Times hin, und du übersetzt, was du kannst.
+> Im August 1915 ist er auf dem Luftschiff L 9 mitgefahren. Wenn er davon erzählt, rückt immer jemand seinen Stuhl heran.
+tiedens (froh): Die Docks von Hull, Wieland. Mitten hinein. Den Brand hat man noch von See aus gesehen.
+> Von seinem alten Kommandanten erzählt er nur einmal. Da war Tiedens schon bei den U-Booten. Das neue Luftschiff trieb in der Nordsee, sechzehn Mann saßen oben auf der Hülle. Ein englischer Fischdampfer kam heran, sah sie sich an und fuhr weiter.
+tiedens (zorn): Sechzehn. Mit jedem habe ich am selben Tisch gegessen.
+@ dorf nacht | lkw 64 78 s110 | tiedens l nah | du mr nah feldgrau barhaupt
+> Im Dezember werden zwanzig von euch verlegt, in ein Barackenlager weiter im Norden. Unterwegs hält der Lastwagen in einem Dorf, und der Posten geht um die Ecke. Tiedens sieht dich an.
+tiedens: Jetzt.
+@ land nacht | tiedens ml mantel schieber | du mr mantel schieber
+> Von einer Leine nehmt ihr zwei Arbeitsjacken. Tiedens hängt seinen Uniformrock dafür hin, ordentlich, mit denselben Klammern.
+> Aus diesem Lager ist bisher ein Einziger bis nach Hause gekommen, ein Marineflieger namens Plüschow. Er ging in London an Bord eines Holländers, und seitdem durchsuchen sie dort jedes Schiff. Ihr geht nach Osten, zu einem Hafen, an den hoffentlich keiner denkt. Zwei Nächte lang, immer neben den Gleisen her.
+@ bahnhof nacht | bremser l +lampe zeigt | du mr mantel schieber | tiedens r weit mantel schieber
+> In der dritten Nacht riecht es nach Kohle und Wasser. Du fragst einen Bremser nach dem Weg. Ganz hinten am Kai, sagt er, liegt ein Holländer, die „Zeemeeuw“. Sie läuft mit der Morgenflut aus. Er sagt auch, dass du redest wie die Zeitung.
+> Zwischen euch und dem Schiff liegt der ganze Hafen, mit Wächtern, Laternen und einer Streife. Waffen habt ihr keine. Wer gesehen wird, muss laufen.
+! goole
+:heim
+{dann flucht_heim, ruf_presse +1, station endet}
+@ keller | du m sitzt nah mantel schieber muede
+{wenn hier.goole_rutsche}> Die Rutsche wirft dich in den Bunker. Ein halber Kasten Kohle kommt hinterher. Danach bist du so schwarz, dass man dich nur noch am Husten findet.
+{wenn !hier.goole_rutsche}> Du gehst die Planke hinauf wie einer, der hier arbeitet. Im Kohlenbunker ziehst du dir die Kohle über die Beine wie eine Decke.
+{wenn goole_ungesehen}> Im ganzen Hafen hat euch niemand gesehen. Du hättest es gern jemandem erzählt.
+{wenn goole_stellt}-> einer
+{wenn !goole_verschwiegen}-> see
+@ keller | tiedens ml sitzt nah mantel schieber froh | koch r +lampe
+> Tiedens liegt neben dir. Es ist eng und eiskalt, und er ist so vergnügt wie noch nie. Dem Koch, der euch am Morgen findet, erzählt er als Erstes von den Docks von Hull.
+koch: Hull? Da war ich, in jenem August. Da hat nichts gebrannt.
+> Der Koch spricht Deutsch. Tiedens lacht, klopft ihm auf die Schulter und erklärt ihm, wo er damals gestanden haben muss.
+-> see
+:einer
+@ hafen nacht | bobby 60 weit hinten +lampe | tiedens 74 weit hinten mantel schieber
+> Durch ein Loch in der Bordwand siehst du eine Laterne, die den Kai hinuntergeht. Daneben geht ein Schutzmann, und daneben geht Tiedens. Keiner hält den anderen fest.
+{wenn hier.goole_hand}> Ihr habt euch die Hand gegeben. Gesagt habt ihr nichts, auch nicht Auf Wiedersehen.
+{wenn !hier.goole_hand}> „Damit wird keiner wieder lebendig“, hast du zu ihm gesagt. Es war richtig, und du hättest gern etwas anderes gesagt.
+:see
+@ kabine | koch l +kanne | du r muede mantel schieber
+{wenn goole_verschwiegen}> Als die Küste weg ist, holt euch der Koch trotzdem aus den Kohlen und stellt zwei Becher Kaffee hin. Er will von Hull nichts mehr hören. Er fragt nur: Milch?
+{wenn !goole_verschwiegen}> Als die Küste weg ist, findet dich der Koch und stellt einen Becher Kaffee auf die Kohlen. Er fragt nicht, wen er da vor sich hat. Er fragt: Milch?
+{wenn feuerschiff}> In der Nacht tutet draußen ein Schiff, das sich nicht bewegt. Schouwenbank, sagt der Koch. Er versteht nicht, warum du lachst.
+@ bahnhof schnee | offizier l reicht froh | du mr mantel schieber | herr r weit +zeitung
+> Eine Woche später stehst du in Berlin auf dem Bahnsteig. Einer von der Zeitung schreibt mit. Ein Offizier gibt dir die Hand und danach ein Formular.
+offizier: Nur noch der Bericht. Hier unten: Haben Sie drüben Schäden gesehen, von unseren Luftschiffen?
+{wenn !goole_gesagt & !goole_verschwiegen}held: Nein.
+{wenn !goole_gesagt & !goole_verschwiegen}-> nachwort
+?? Die Marine hat Hull gemeldet. Du warst in Goole. Was schreibst du in die Zeile?
+? „Goole: eine Häuserreihe, sechzehn Tote. Es war nicht Hull.“ {goole_bericht, wissen +1}
+?> Der Offizier liest es zweimal. Dann streicht er alles durch bis auf das letzte Wort und schreibt dahinter: Docks zerstört.
+? Einen Strich. {goole_strich, nerven +1}
+?> Der Offizier nickt. Ein Strich, sagt er, sei in dieser Spalte das Übliche.
+-> nachwort
+:gefasst
+{dann flucht_gefasst, nerven +1, station endet}
+@ amt nacht | bobby l | tiedens m mantel schieber | du r mantel schieber
+> Der Schutzmann ist so alt wie dein Vater. Er hält dich am Ärmel wie einen, der Äpfel gestohlen hat.
+bobby: And where might you be from, lad?
+held: Donington Hall, sir.
+> Er überlegt, ob das ein Witz ist. Dann setzt er Wasser auf. Es gibt Tee mit Milch, für alle drei.
+{wenn goole_gesagt}> An der Wand hängt ein Zettel mit sechzehn Namen. Tiedens stellt sich davor und nimmt die Mütze ab. Der Schutzmann sieht ihm eine Weile zu, dann trägt er ihm den Tee dorthin.
+{wenn goole_verschwiegen}tiedens: Fragen Sie ihn, wie weit es von hier nach Hull ist.
+{wenn goole_verschwiegen}> Du fragst ihn. Der Schutzmann sieht an die Wand, dort hängt ein Zettel mit sechzehn Namen. Dann sieht er Tiedens an und stellt die Kanne sehr leise hin.
+{wenn goole_gesagt | goole_verschwiegen}-> zurueck
+> An der Wand hängt ein Zettel. Sechzehn Namen und ein Datum, der neunte August 1915. Darunter steht, dass die Deutschen in jener Nacht nach Hull wollten.
+tiedens: Was steht da?
+?? Er kann kein Englisch, und in jener Nacht saß er in dem Luftschiff. Was sagst du ihm?
+? Die Wahrheit: Es war nicht Hull. Es war hier. {goole_gesagt}
+?> „Wie viele?“, fragt er. Du sagst es ihm. Er stellt sich vor den Zettel und liest jeden Namen mit dem Finger, bis der Lastwagen kommt.
+? „Entlaufene Hunde.“ {goole_verschwiegen}
+?> „So viele“, sagt er und schüttelt den Kopf.
+:zurueck
+@ lager | tommy l nah tellerhelm | du mr nah feldgrau barhaupt
+> Im neuen Lager bekommt ihr für die Flucht vier Wochen Einzelzelle. Durch die Wand klopft jemand das Alphabet. Du klopfst zurück, dass du es schon kannst.
+:nachwort
+= druck
+# Was davon stimmt
+> In der Nacht zum 10. August 1915 warf das Marineluftschiff L 9 unter Odo Loewe seine Bomben auf Goole und meldete Hull. Sechzehn Menschen starben, darunter eine Witwe mit zwei Töchtern. Seit 1922 liegt auf dem Friedhof ein steinernes Buch mit ihren Namen. Loewe trieb im Februar 1916 mit dem Wrack von L 19 in der Nordsee, sechzehn Mann. Der Fischdampfer King Stephen nahm sie nicht auf, und alle ertranken.
+> Gunther Plüschow gilt als der Einzige, der in diesem Krieg aus England bis nach Hause entkam. Hannes und seine Flucht, Tiedens, die Frau mit der Kerze, die Tafel und die „Zeemeeuw“ sind erfunden.
 ` },
 { id: 'niemandsland', ort: 'An der Ancre', art: 'fest', zeit: '1916-11-16', bei: 'eind kag', wenn: 'egon.da', t: `
 # Niemandsland
