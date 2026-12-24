@@ -14,9 +14,22 @@ fakten: {
   tuch_recht: 'Du hast im April 1917 verhindert, dass die eigene Artillerie auf eine eingeschlossene Kompanie schoss.', tuch_spaet: 'Im April 1917 hat die eigene Artillerie auf eine eingeschlossene Kompanie geschossen. Deine Meldung kam zu spät.', tuch: 'Ein Leutnant hat dir das zerschossene weiße Tuch geschenkt, an dem du seine Leute erkannt hast.', tuch_luege: 'Du hast einem Batteriechef gesagt, sein Feuer habe gut gelegen. Es lag auf den eigenen Leuten.',
   batterie_gewarnt: 'Du hast am 20. November 1917 bei Cambrai eine Batterie vor den Tanks in ihrem Rücken gewarnt.', tank_gemeldet: 'Du hast am 20. November 1917 dem Stab gemeldet, dass die Tanks schon an der Kanalbrücke stehen.',
   nase_ich: 'Du hast in ein englisches Buch neben die Albatros mit der roten Nase geschrieben: „Ich.“',
+  nummer: 'Du bist im Juni 1917 nachts zwischen die Gräben gekrochen und hast die Nummer von einem englischen Flugzeug geholt.', nummer_hilfe: 'Du hast 1917 zwischen den Gräben einem englischen Flieger geholfen, seinen toten Freund Pryce aus dem Wrack zu heben.', nummer_lassen: 'Du hast 1917 einen englischen Flieger im Niemandsland bei seinem toten Freund zurückgelassen und ihm nicht geholfen.', nummer_fang: 'Du hast 1917 einen unbewaffneten englischen Flieger gefangen nehmen lassen, der nur seinen toten Freund holen wollte.',
+  nummer_verzicht: 'Du hast 1917 auf den Beweis für einen Luftsieg verzichtet und ihn dem Freund des Toten mitgegeben.', nummer_splitter: 'Du hast im Motor des Nieuport vom 20. Juni 1917 einen Splitter der Flak gefunden. Dein Luftsieg war es nicht.', nummer_ehrlich: 'Du hast der Flak einen Luftsieg überlassen, den dir jeder geglaubt hätte.', nummer_behalten: 'Du hast dir 1917 einen Luftsieg anerkennen lassen, der der Flak gehörte.', nummer_ungesehen: 'Du warst im Juni 1917 eine Nacht lang zwischen den Gräben, und niemand hat dich bemerkt.', nummer_zettel: 'Du hast 1917 über den englischen Gräben einen Zettel abgeworfen, damit sie dort wissen, was aus Pryce und Garland geworden ist.', garland_brief: 'Ein englischer Flieger hat dir 1917 einen Dankbrief über dem Platz abgeworfen, in einem Strumpf.',
   schueler_allein: 'Dein Schüler Kadow ist allein gelandet, weil du ihn gelassen hast.', freigabe_gut: 'Du hast einen Schüler zu früh an die Front freigegeben. Er hat überlebt.',
 },
 einsaetze: { // Schreibweise wie in akte/02.js: meldet = was der Einsatz in die Akte schreiben kann, raffer = wie er ausgeht, wenn man ihn nur erzählt bekommt
+  nummer: { modul: 'boden', n: 'Die Nummer am Wrack', art: 'zu Fuß', wahl: ['Losgehen. Du führst Hannes selbst, zu Fuß.', 'Die Nacht nur erzählen lassen.'], laedt: 'Rieck schwärzt dir das Gesicht mit Ruß …', probe: { stn: 'boel', kennt: '' },
+    schluss: 'Im Leben von Hannes Wieland kommt diese Nacht im Juni 1917, wenn er an der Westfront in einer Jagdstaffel fliegt.', meldet: 'nummer nummer_hilfe nummer_lassen nummer_fang nummer_verzicht nummer_splitter nummer_ungesehen', raffer: [
+    { g: 3, aus: 'heim', w: 'nummer, nummer_hilfe', zahl: { zeit: 32 }, t: 'Am Wrack kniet ein englischer Flieger ohne Helm und ohne Gewehr. Er heißt Garland und will seinen toten Freund holen. Du hilfst ihm, den Mann aus dem Sitz zu heben, immer dann, wenn die Batterie schießt. Danach schneidet er selbst die Nummer aus dem Tuch und hält sie dir hin. Du nimmst sie.' },
+    { g: 2.5, aus: 'leer', w: 'nummer_hilfe, nummer_verzicht', zahl: { zeit: 34 }, t: 'Am Wrack kniet ein englischer Flieger ohne Helm und ohne Gewehr. Er heißt Garland und will seinen toten Freund holen. Ihr hebt ihn zu dritt heraus. Garland schneidet die Nummer aus dem Tuch und hält sie dir hin. Du schüttelst den Kopf, und er legt sie dem Toten unter die Jacke.' },
+    { g: 1.5, aus: 'heim', w: 'nummer, nummer_hilfe, nummer_splitter', zahl: { zeit: 38 }, t: 'Am Wrack kniet ein englischer Flieger, der seinen toten Freund holen will. Du hilfst ihm, und er gibt dir dafür die Nummer. Vorher hast du mit der Taschenlampe in den Motor gesehen. Dort steckt ein Splitter, und der ist nicht von dir.' },
+    { g: 2, aus: 'heim', w: 'nummer, nummer_lassen, nummer_splitter', zahl: { zeit: 30 }, t: 'Am Wrack kniet ein englischer Flieger und zieht an seinem toten Freund, der sich nicht bewegt. Du lässt ihn ziehen und schneidest die Nummer aus dem Seitenruder. Im Schein der Taschenlampe siehst du noch etwas: Im Motor steckt ein Splitter der Flak.' },
+    { g: 2, aus: 'heim', w: 'nummer, nummer_lassen, nummer_ungesehen', zahl: { zeit: 28 }, t: 'Am Wrack kniet ein englischer Flieger und zieht an seinem toten Freund, der sich nicht bewegt. Er bittet dich nicht um Hilfe. Du schneidest die Nummer aus dem Seitenruder und gehst.' },
+    { g: 2.5, aus: 'heim', w: 'nummer, nummer_fang', zahl: { zeit: 33 }, t: 'Am Wrack kniet ein englischer Flieger, der seinen toten Freund holen will. Er hat keine Waffe. Rieck nimmt ihn mit, dafür gibt es drei Tage Urlaub. Du schneidest die Nummer aus dem Seitenruder und kriechst allein zurück.' },
+    { g: 1, aus: 'leer', w: 'nummer_lassen', zahl: { zeit: 25, gesehen: 2 }, t: 'Am Wrack kniet ein englischer Flieger bei seinem toten Freund. Du hast das Messer schon am Seitenruder, da kommt die Streife. Ihr lauft, und die Leinwand bleibt, wo sie ist.' },
+    { g: 1, aus: 'gefangen', w: 'nummer_lassen', zahl: { gesehen: 3 }, t: 'Du setzt das Messer an und schneidest. Die Batterie hat in diesem Augenblick aufgehört zu schießen. Es ist das lauteste Stück Leinwand der Welt.' },
+  ] },
   riss: { modul: 'flug', n: 'Der Riss', art: 'Flug', wahl: ['Einsteigen. Die neue Maschine wartet.', 'Den Vormittag nur erzählen lassen.'], laedt: 'Der Wart dreht den kalten Motor durch …', probe: { stn: 'boel', kennt: '' },
     schluss: 'Im Leben von Hannes Wieland kommt dieser Vormittag im Januar 1917, wenn er zur Jagdstaffel Boelcke gegangen ist.', meldet: 'riss_fluegel riss_gesehen', raffer: [
     { g: 3, aus: 'heim', w: 'riss_fluegel', zahl: {}, t: 'Drei Engländer mit Druckpropellern, und einer stellt sich auf die Nase. Du stürzt ihm nach. Bei zweihundertvierzig hörst du ein Geräusch, das nicht der Motor ist. Rechts unten ist kein Stoff mehr. Du nimmst das Gas weg und fliegst nach Hause wie jemand, der ein volles Glas trägt.' },
@@ -653,6 +666,122 @@ kadow: Bitte, Herr Leutnant. Die anderen fahren morgen.
 :nein
 > Er redet kein Wort mehr mit dir. Er ist wütend, und er lebt.
 > Von den drei anderen kommt nach fünf Wochen der erste Koffer zurück. Kadow trägt ihn vom Bahnhof herauf. Danach redet er wieder mit dir.
+` },
+{ id: 'nummer', ort: 'Bei Bullecourt', art: 'fest', zeit: '1917-06-21', bei: 'boel richt jasta', t: `
+# Die Nummer am Wrack
+@ luft abend | doppel 30 54 s130 g-14 | brite 76 34 s80 g20 | flak 58 26 s50 | flak 88 60 s40
+> 20. Juni 1917, kurz vor Sonnenuntergang, südlich von Arras. [stn = richt ? Deine Staffel ist schon nach Flandern verlegt. Dich haben sie für zwei Wochen zurückgelassen, weil hier Leute fehlen. | Bei Bullecourt liegen die Gräben so nah beieinander, dass man von oben kaum sieht, wo der eine aufhört und der andere anfängt.]
+> Ein Nieuport, allein. Du kommst aus der Sonne und schießt aus dreißig Metern. Ringsum platzt die eigene Flak. Er geht hinunter, erst steil, dann flach, und bleibt genau zwischen den Gräben liegen.
+@ graben abend | flakleutnant l nah zeigt | du r nah leder barhaupt
+> Eine Stunde später stehst du im vordersten Graben. Ein Leutnant der Flak ist auch da. Er hat ihn ebenfalls abgeschossen.
+flakleutnant: Vier Schuss, und der vierte saß. Meine Leute haben es gesehen.
+held: Ich war dreißig Meter hinter ihm.
+flakleutnant: Das haben meine Leute auch gesehen. Sie waren im Weg.
+> So geht das seit Wochen: ein Abschuss und zwei, die ihn haben wollen. Ohne Beweis bekommt ihn, wer lauter schreit. Der Beweis ist die Nummer des Flugzeugs. Sie ist auf das Seitenruder gemalt, und das liegt da draußen.
+@ graben nacht | rieck l nah | du r nah feldgrau feld
+> Im Unterstand schneidet einer Brot. Das ist Gefreiter Rieck, im Frieden Schornsteinfeger. Er geht jede zweite Nacht hinaus und ist noch jedes Mal zurückgekommen.
+rieck: Siebzig Meter hin, siebzig zurück. Kein Gewehr, das klappert nur. Ein Messer, eine Taschenlampe und ein Beutel leere Dosen.
+held: Wozu Dosen?
+rieck: Die werfen wir dahin, wo wir nicht sind.
+?? Er hält dir ein zweites Messer hin, mit dem Griff zu dir. Für ein Stück bemalte Leinwand sollst du zwischen die Gräben kriechen. Was sagst du?
+? „Er gehört mir. Gehen wir.“ {ruf_presse +1}
+?> „Der gehört jetzt den Ratten“, sagt Rieck. „Aber gehen wir.“
+? „Ich will sehen, wer es war.“ {wissen +1}
+?> „Das ist der schlechteste Grund“, sagt Rieck. „Aber die Leute, die ihn haben, sind wenigstens leise.“
+? „Für eine Nummer geht mir keiner da hinaus. Soll die Flak ihn haben.“ {ruf_truppe +1} -> bleibt
+! nummer
+:heim
+@ graben | rieck l nah muede | soldat ml weit helm | du r nah feldgrau feld muede
+> Halb fünf Uhr früh. Ihr sitzt auf dem Grabenboden und atmet. Über euch singt wirklich eine Lerche. In deiner Jacke steckt ein Stück Leinwand mit einem B und drei Zahlen. Die vierte hat das Messer erwischt.
+{wenn !nummer_fang}rieck: Die ganze Nacht für ein Stück Stoff. Meine Frau kriegt das auf dem Markt für zwei Mark.
+{wenn nummer_fang}rieck: Drei Tage Urlaub, Herr Flieger. Ihr Engländer hat sich auf dem Rückweg bei mir bedankt. Können Sie mir sagen, wofür?
+{wenn nummer_ungesehen}> Kein einziger Ruf, kein Schuss. Drüben wissen sie bis heute nicht, dass ihr da wart.
+@ graben | flakleutnant l nah | du r nah feldgrau feld
+> Der Leutnant der Flak hat auch nicht geschlafen. Er hält die Leinwand gegen das Licht.
+{wenn !hier.nummer_splitter}{dann siege +1, gemeldet +1}
+{wenn !hier.nummer_splitter}flakleutnant: Dann ist es Ihrer. Haben Sie wenigstens in den Motor gesehen? Meine Splitter machen andere Löcher als Ihre Kugeln.
+{wenn !hier.nummer_splitter}held: Nein.
+{wenn !hier.nummer_splitter}flakleutnant: Dann wissen Sie es nicht. Ich auch nicht. Gratuliere.
+{wenn !hier.nummer_splitter}-> meldung
+flakleutnant: Dann ist es wohl Ihrer. Haben Sie in den Motor gesehen? Meine Splitter machen andere Löcher als Ihre Kugeln.
+?? Du hast hineingesehen. Im Motorblech steckt ein Splitter seiner Granate. Das weißt nur du. Was antwortest du?
+? „Ihr vierter Schuss. Ich habe den Splitter gesehen.“ {nummer_ehrlich #meldung, ruf_truppe +1, nerven -1}
+?> Er sieht dich an, als wäre das eine Falle. Dann schreibt er es auf. Am Abend steht eine Kiste Bier vor eurer Messe, von einer Batterie, die du noch nie gesehen hast.
+? „Nein.“ {nummer_behalten #formular, siege +1, gemeldet +1, nerven +1}
+?> Er nickt und gibt dir die Hand. Rieck sieht erst dich an, dann seine Taschenlampe, und sagt nichts. Der Luftsieg wird nach drei Wochen anerkannt.
+:meldung
+= formular
+# Meldung
+> 21. Juni 1917, Gang zum Wrack bei Bullecourt, mit einem Mann. Dauer §zeit Minuten. Eigene Wunden: §wunden. Nummer des Flugzeugs geborgen.
+{wenn nummer_fang}-> messe
+-> post
+:leer
+@ graben | flakleutnant l nah | du r nah feldgrau feld muede
+> Halb fünf Uhr früh. Der Leutnant der Flak hat auch nicht geschlafen.
+flakleutnant: Und? Die Nummer?
+{wenn hier.nummer_verzicht}{dann nerven -1}
+{wenn hier.nummer_verzicht}held: Die hat sein Freund mitgenommen.
+{wenn hier.nummer_verzicht}> Er wartet, ob da noch etwas kommt. Rieck macht sich mit dem Messer die Fingernägel sauber.
+{wenn !hier.nummer_verzicht}{dann nerven +1}
+{wenn !hier.nummer_verzicht}held: Ich habe sie nicht.
+{wenn !hier.nummer_verzicht}> Um sechs schießt die englische Artillerie zehn Minuten lang auf die Stelle. Danach liegt dort kein Flugzeug mehr, nur noch Holz.
+{wenn hier.nummer_splitter}{dann nummer_ehrlich #meldung, ruf_truppe +1}
+{wenn hier.nummer_splitter}held: Er ist sowieso Ihrer. Im Motor steckt ein Splitter von Ihnen.
+{wenn hier.nummer_splitter}flakleutnant: Das hätten Sie mir nicht sagen müssen.
+{wenn !hier.nummer_splitter}flakleutnant: Dann ist es meiner. Nehmen Sie es nicht schwer. Mir glaubt bei der Division sonst auch keiner.
+{wenn nummer_fang}-> messe
+-> post
+:messe
+@ messe abend +glaeser | flieger l barhaupt +glas | garland ml nah traurig | du r nah barhaupt
+> Es ist Sitte, einen gefangenen Flieger einmal in die Messe zu holen, bevor man ihn wegbringt. Garland bekommt Cognac und den besten Stuhl. Er rührt beides kaum an.
+garland: He’s still out there. David Pryce. P, R, Y, C, E.
+?? Sein Freund liegt noch im Wrack, und drüben weiß niemand, was aus den beiden geworden ist. Was tust du?
+? Einen Zettel schreiben und ihn morgen über den englischen Gräben abwerfen. {nummer_zettel, nerven -1}
+?> „Pryce gefallen, Garland gefangen und gesund.“ Garland verbessert dein Englisch. Am Morgen wirfst du den Beutel ab, mit einem langen weißen Band daran. Keiner schießt, bis er unten ist.
+? Nichts. Es ist Krieg. {nerven +1}
+?> Er nickt, als hätte er es nicht anders erwartet. Dann trinkt er doch, in einem Zug.
+-> nachwort
+:post
+{wenn nummer_hilfe}{dann folge nummer_post 1917-07-01..1917-09-15}
+-> nachwort
+:bleibt
+@ graben | rieck l nah lacht | du r nah feldgrau feld
+> Rieck steckt das zweite Messer weg. „Der erste Flieger mit Verstand“, sagt er und gibt dir vom Brot.
+> In der Nacht hört der Posten, dass am Wrack jemand arbeitet, leise und lange. Am Morgen ist der Sitz leer. Bei der Flak malen sie einen weißen Ring auf ein Geschützrohr.
+-> nachwort
+:gefangen
+{dann nerven +1, nach lager17}
+@ graben nacht | tommy l nah | du 50 nah muede feldgrau barhaupt | tommy r nah
+> Ihre Keulen sind mit Hufnägeln beschlagen. Einer hebt seine schon, da sagt ein anderer: „Alive, I said.“ So viel Glück muss man haben.
+@ keller | englaender l nah | du r nah feldgrau barhaupt
+{wenn nummer_hilfe}> Im Unterstand sitzt der Flieger vom Wrack, mit einer Decke um die Schultern. Er sagt drei Sätze zu dem Offizier. Danach bekommst du Tee mit Milch, und keiner stößt dich mehr.
+{wenn nummer_fang}englaender: One of our pilots went out tonight and didn’t come back. Do you know anything about that?
+{wenn nummer_fang}held: Er lebt. Er sitzt bei uns und bekommt Kaffee.
+{wenn nummer_fang}> Der Offizier schreibt es auf. Einer gegen einen, denkst du. Rieck bekommt drei Tage Urlaub, und irgendein Tommy bekommt sie jetzt auch.
+{wenn !nummer_hilfe & !nummer_fang}englaender: A pilot? Out there? What on earth for?
+{wenn !nummer_hilfe & !nummer_fang}held: Für eine Nummer.
+{wenn !nummer_hilfe & !nummer_fang}> Er lässt es sich zweimal übersetzen. Dann gibt er dir eine Zigarette, wie einem Kranken.
+:nachwort
+{wenn hier.wunden}{dann verwundet +1}
+= druck
+# Was davon stimmt
+> Ein Luftsieg zählte bei den Deutschen nur, wenn das Flugzeug hinter den eigenen Linien lag oder jemand am Boden den Absturz bezeugte. Flieger und Flak stritten oft um denselben Abschuss. Die Nummer vom Seitenruder war Beweis und Andenken. Vor Bullecourt standen seit dem 11. April 1917 zerschossene englische Tanks zwischen den Gräben. Nächtliche Streifen gingen mit Keulen und Messern, weil jeder Schuss sie verraten hätte. Und beide Seiten warfen einander Nachrichten über tote und gefangene Flieger ab.
+> Erfunden sind Hannes, Rieck, Garland, Pryce, der Streit mit der Flak und diese Nacht.
+` },
+{ id: 'nummer_post', art: 'folge', zeit: '1917-07..1917-09', bei: 'front1', wenn: 'nummer_hilfe', t: `
+@ flugplatz | brite 62 30 s100 g-8 | soldat l zeigt | du r leder barhaupt
+> Ein einzelner Engländer fliegt in zehn Metern Höhe über euren Platz. Alle liegen auf dem Bauch und warten auf die Bomben. Es fällt ein Strumpf.
+> Darin steckt ein Stein, damit er gerade fällt, und ein Brief mit deinem Namen.
+= brief
+~ An den Flieger Wieland. Ich schreibe mit einem Wörterbuch. David liegt jetzt in richtiger Erde, mit Pfarrer und Trompete. [nummer_verzicht ? Die Nummer liegt bei ihm. | Die Nummer haben wir auf sein Kreuz gemalt, aus dem Kopf.] Danke für Ihre Hände. Ich hoffe, dass wir uns nicht treffen. Garland
+@ flugplatz | flieger l barhaupt | flieger ml barhaupt | du r leder barhaupt +brief
+?? Post vom Feind muss man abgeben, das ist Vorschrift. Die ganze Staffel sieht dich an. Was tust du?
+? Den Brief abgeben. {ruf_truppe -1}
+?> Ein Nachrichtenoffizier sucht zwei Tage lang nach Geheimtinte. Dann bekommst du ihn zurück. Er hat ihn über einer Kerze gehalten, und das Wort „Hände“ ist braun.
+? Ihn einstecken. {garland_brief}
+?> Keiner fragt danach. Nur der Koch will wissen, was mit dem Strumpf wird. Es ist gute Wolle.
+? Den Strumpf zurückbringen, mit einer Antwort. {garland_brief, nerven -1, ruf_truppe +1}
+?> „Ich hoffe es auch“, schreibst du. Der Koch steckt statt des Steins eine Dauerwurst hinein. Sie fällt gerader als jeder Stein.
 ` },
 { id: 'voss', art: 'tag', zeit: '1917-09-23', bei: 'jagd1', wahl: 'Am Abend noch einmal aufsteigen, obwohl der Dunst steht.', t: `
 # Voss allein

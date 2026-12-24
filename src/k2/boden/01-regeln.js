@@ -9,7 +9,7 @@ const WAFFE = {
   mg14: { n: 'Parabellum MG 14', takt: .09, salve: [4, 6], pause: .8, streu: .07, weite: 620, laut: 800, w: 2, ton: 'mg' }, // das MG des Beobachters
   enfield: { n: 'Lee-Enfield', takt: 1.5, ziel: .75, streu: .085, weite: 640, laut: 720, w: 2, ton: 'gewehr', lang: 1 },
   webley: { n: 'Webley-Revolver', takt: .7, ziel: .5, streu: .13, weite: 260, laut: 520, w: 1, ton: 'pistole' },
-  laterne: { n: 'Laterne', mag: 0, weite: 0, laut: 0, w: 0 }, knueppel: { n: 'Knüppel', mag: 0, weite: 0, laut: 0, w: 0 }, // Wächter im Hafen: Sie laufen, statt zu schießen
+  laterne: { n: 'Laterne', mag: 0, weite: 0, laut: 0, w: 0 }, knueppel: { n: 'Knüppel', mag: 0, weite: 0, laut: 0, w: 0 }, keule: { n: 'Grabenkeule', mag: 0, weite: 0, laut: 0, w: 0 }, // Wächter im Hafen: Sie laufen, statt zu schießen
   lewis: { n: 'Lewis-Gewehr', takt: .11, salve: [5, 9], pause: 1.1, mag: 47, laden: 4.6, ziel: .5, streu: .085, weite: 760, laut: 800, w: 2, ton: 'lewis', lang: 1 }, // 47 Schuss im Teller, dann braucht der zweite Mann Zeit
 };
 const V0 = 980; // Geschwindigkeit der Geschosse, langsamer als in Wirklichkeit, damit Vorbeischüsse zu sehen sind
@@ -24,7 +24,7 @@ const auge = (S, m) => boden(S, m) + m.hoch - 2;
 
 /* ----- Licht: Nacht, Mond und alles, was brennt. Schatten wirft das Gelände ----- */
 function hell(S, x, y, z) {
-  let l = S.mond;
+  let l = S.mond + (S.glimm || 0);
   for (const q of S.lichter) { if (!(q.k > 0)) continue; const dx = q.x - x, dy = q.y - y, d = Math.hypot(dx, dy, q.z - z); if (d > q.r) continue; let k = q.k * (1 - d / q.r) ** 1.2; if (k < .02) continue; const h = Math.hypot(dx, dy), s = Math.min(1, 80 / (h || 1)); if (h > 14 && !S.karte.frei(x, y, z, x + dx * s, y + dy * s, z + (q.z - z) * s, 5)) k *= .1; l += k; }
   return Math.min(1, l);
 }
@@ -49,9 +49,9 @@ function laerm(S, x, y, r, von, art = 'schritt') {
   for (const e of S.leute) if (e.ki && da(e) && e.seite !== von?.seite) { const d = Math.hypot(e.x - x, e.y - y); if (d < r) hoert(S, e, x, y, art, 1 - d / r); }
 }
 
-/* Läuft hier gerade eine Winde? Dann hört man Schritte kaum. winden: [[x, y, Reichweite, Ruhe, Lauf], …] in Sekunden */
+/* Läuft hier gerade eine Winde? Dann hört man Schritte kaum. winden: [[x, y, Reichweite, Ruhe, Lauf, batterie?], …] in Sekunden. batterie: Es ist keine Winde, sondern eine Batterie, die über einen hinweg schießt */
 const getoese = (S, x, y) => !!S.wi && S.wi.some((w, i) => w.an && Math.hypot(S.D.winden[i][0] - x, S.D.winden[i][1] - y) < S.D.winden[i][2]);
-function windeTick(S, dt) { S.wi.forEach((w, i) => { w.t -= dt; if (w.t <= 0) { const [x, y, , r, l] = S.D.winden[i]; w.an = w.an ? 0 : 1; w.t = w.an ? l : r; fx(S, w.an ? 'windean' : 'windeaus', x, y); } if (w.an && (w.r = (w.r || 0) - dt) < 0) { w.r = .5; const [x, y] = S.D.winden[i]; S.laut.push({ x, y, r: 60, t: 0, art: 'winde' }); } }); }
+function windeTick(S, dt) { S.glimm = Math.max(0, (S.glimm || 0) - dt * .4); S.wi.forEach((w, i) => { if (w.zu) return; w.t -= dt; if (w.t <= 0) { const [x, y, , r, l] = S.D.winden[i]; w.an = w.an ? 0 : 1; w.t = w.an ? l : r; fx(S, S.D.winden[i][5] ? w.an ? 'lage' : 'lageaus' : w.an ? 'windean' : 'windeaus', x, y); } if (w.an && (w.r = (w.r || 0) - dt) < 0) { if (S.D.winden[i][5]) { w.r = .28 + zuf(S) * .4; S.glimm = .05 + zuf(S) * .06; fx(S, 'lagefern', S.held.x + zuf2(S) * 500, 0); return; } w.r = .5; const [x, y] = S.D.winden[i]; S.laut.push({ x, y, r: 60, t: 0, art: 'winde' }); } }); }
 
 /* ----- Bewegen ----- */
 function bewege(S, m, vx, vy, dt) {
@@ -145,12 +145,21 @@ function heldTick(S, E, dt) {
   else if (E.schuss && !z && h.takt <= 0 && !(h.laedt > 0)) { if (h.mag > 0) { const q = zielpunkt(S, h, h.a); h.mag--; h.takt = W.takt; feuer(S, h, 'p08', winkel(q.a + zuf2(S) * h.streu), q.x, q.y, q.z); h.zielt = Math.min(h.zielt, .25); if (!h.mag && h.vorrat) { h.laedt = W.laden; fx(S, 'laden', h.x, h.y); } } else fx(S, 'leer', h.x, h.y); }
   if (E.wurf && h.granaten > 0 && !z) { h.granaten--; h.wurf = S.t; wirf(S, h, E.wurf.x, E.wurf.y); }
   if (E.verband && h.verband > 0) { const g = verbandFuer(S); if (g) { h.verband--; if (g === h) h.wunden--; else { g.blut = Math.min(100, g.blut + 30); g.verbunden = 1; } fx(S, 'verband', g.x, g.y); regie(S, 'verband', g); } }
-  if (E.egon) egonRuf(S);
+  if (E.egon) egonRuf(S); if (S.D.arbeit) arbeitTick(S, E, m, dt);
   if (E.feuer && S.egon.mg > 0) { S.egon.feuert = !S.egon.feuert; S.egon.folgt = 0; if (h.zieht) laessLos(S); regie(S, S.egon.feuert ? 'feuer' : 'feueraus'); }
   /* Drahtschere: Wer im Draht liegt oder steht, schneidet sich durch */
   if (h.schere && K.stoff(h.x + Math.cos(a) * 9, h.y + Math.sin(a) * 9) === STOFF.draht && m > .2) { h.schneidet = (h.schneidet || 0) + dt; if (h.schneidet > .85) { const x = h.x + Math.cos(a) * 12, y = h.y + Math.sin(a) * 12; K.schneide(x, y, 16); S.schnitte.push([x, y, 16]); h.schneidet = 0; fx(S, 'schnitt', x, y); laerm(S, x, y, 60, h, 'schnitt'); } } else h.schneidet = 0;
   if (h.v < 4 && h.lage === 'liegt') h.still = (h.still || 0) + dt; else h.still = 0;
   h.licht = hell(S, h.x, h.y, boden(S, h) + h.hoch * .8); h.auffaellig = auffaellig(S, h);
+}
+/* Arbeit mit den Händen: schneiden, heben, nachsehen. arbeit: [{ id, x, y, r, dauer, takt, laut, knopf, wenn, licht }]. Alle takt Sekunden macht sie ein Geräusch, das laut weit reicht;
+   licht heißt, dass dabei eine Taschenlampe brennt. Wer geht, wirft oder sich hinlegt, hört auf und fängt später dort wieder an */
+const arbeitHier = S => (S.D.arbeit || []).find(q => !S.getan[q.id] && Math.hypot(q.x - S.held.x, q.y - S.held.y) < q.r && (!q.wenn || wahrheit(S, q.wenn)));
+function arbeitTick(S, E, m, dt) {
+  const h = S.held, q = arbeitHier(S); if (E.arbeit) { S.tut = S.tut || !q ? '' : q.id; if (S.tut) h.liegt = 0; } if (!S.tut) return; if (!q || q.id !== S.tut || m > .3 || h.liegt || h.zielt) { S.tut = ''; return; }
+  const a = S.werk[q.id] = (S.werk[q.id] || 0) + dt, n = Math.floor(a / q.takt); drehe(h, Math.atan2(q.y - h.y, q.x - h.x), dt, 8); if (n > Math.floor((a - dt) / q.takt)) { fx(S, q.licht ? 'kleid' : 'schnitt', q.x, q.y); if (q.laut) laerm(S, h.x, h.y, q.laut, h, 'schnitt'); }
+  if (q.licht && !S.lichter.some(l => l.wer === 'lampe')) S.lichter.push({ art: 'blitz', wer: 'lampe', x: q.x, y: q.y, z: S.karte.z(q.x, q.y) + 16, k: .5, k0: .5, r: 90, t: 0, dauer: .6 });
+  if (a >= q.dauer) { S.getan[q.id] = S.t; S.tut = ''; fx(S, 'fund', q.x, q.y); }
 }
 /* Wie sehr jemand auffällt: Licht, Haltung, Bewegung */
 /* Im Hafen (tarn) trägt er eine Arbeitsjacke: Wer aufrecht geht, fällt von Weitem kaum auf, wer rennt oder im Licht kriecht, schon */

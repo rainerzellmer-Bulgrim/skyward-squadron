@@ -1,7 +1,7 @@
 // Einsätze zu Fuß (src/k2/boden): Karte und Drehbuch prüfen, ohne Bild durchspielen, Zwischenstand laden.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ladeBoden, versuch, schleiche, WEISEN, SCHLEICHEN } from '../scripts/probespieler.mjs';
+import { ladeBoden, versuch, schleiche, wrackgang, WEISEN, SCHLEICHEN, WRACK } from '../scripts/probespieler.mjs';
 
 const K = ladeBoden(), F = K.boden, LEER = { sx: 0, sy: 0 };
 
@@ -11,6 +11,7 @@ test('Zu Fuß: Drehbuch, Funde und Wege sind in sich stimmig', () => {
     for (const [n, t] of Object.entries(D.szenen)) for (const o of K.liesText(t.replace(/§\w+/g, '1')).ops) { if (o.k === 'wahl') for (const q of o.o) for (const w of (q.e || '').split(',')) if (w.trim()) geben.add(w.trim()); if (o.k === 'dann') geben.add(o.e.trim()); if (o.k === 'bild') assert.deepEqual(K.pruefeBild(o.t), [], n); }
     frei(D.held.x, D.held.y, 'Hannes'); for (const q of [D.egon, D.mit]) if (q) frei(q.x, q.y, 'Begleiter'); for (const q of D.dinge) { frei(q.x, q.y, q.art); if (q.wenn) assert.ok(geben.has(q.wenn.split(' ')[1]), q.wenn); }
     for (const [n, l] of Object.entries(D.trupps)) for (const m of l) { assert.ok(F.WAFFE[m.waffe], m.waffe); if (m.y < k.h - 20 && m.x < k.w - 20) frei(m.x, m.y, n); for (const [x, y] of m.pfad || []) frei(x, y, n); }
+    for (const q of D.ablauf) for (const t of q.tu) if (t.startsWith('merk ')) geben.add(t.split(' ')[1]);
     for (const q of D.ablauf) { for (const c of q.wann) { const [w, a] = c.split(' '); if (w === 'seit') assert.ok(marken.has(a), c); if (w === 'merk') assert.ok(geben.has(a), c); }
       for (const t of q.tu) { const [w, a] = t.split(' '); if (w === 'rein') assert.ok(D.trupps[a], t); if (w === 'blatt') assert.ok(D.szenen[a], t); if (w === 'tipp' && !t.includes(' ', 5)) assert.equal(D.tipps[a]?.length, 2, t); } }
     /* Jede Bedingung und jede Anweisung ist dem Drehbuch bekannt: einmal alles auslösen */
@@ -60,4 +61,10 @@ test('Zu Fuß: Die Wächter im Hafen finden ihre Wege, und geschossen wird dort 
   const D = F.EINSAETZE.goole, k = new F.Karte(D.karte);
   for (const [n, l] of Object.entries(D.trupps)) for (const m of l) if (m.pfad) m.pfad.forEach(([x, y], i) => { const [a, b] = m.pfad[(i + 1) % m.pfad.length], z = Math.ceil(Math.hypot(a - x, b - y) / 6); for (let j = 0; j <= z; j++) { const X = x + (a - x) * j / z, Y = y + (b - y) * j / z; assert.ok(!k.fest(X, Y), `${n}: Weg versperrt bei ${X | 0}, ${Y | 0}`); } });
   const S = schleiche(F, { ...SCHLEICHEN.stur, saat: 3 }).S; assert.equal(S.schuesse, 0); assert.equal(S.held.wunden, 0);
+});
+
+test('Zu Fuß: Zum Wrack und zurück kommt, wer liegt, wenn es hell wird, und arbeitet, wenn die Batterie schießt', () => {
+  const lauf = n => Array.from({ length: 5 }, (_, i) => wrackgang(F, { ...WRACK[n], saat: 211 * (i + 1) }));
+  for (const [n, merk, nicht] of [['hilfe', 'nummer_hilfe', 'nummer_fang'], ['selbst', 'nummer_lassen', 'nummer_hilfe'], ['fang', 'nummer_fang', 'nummer_hilfe'], ['ansehen', 'nummer_splitter', 'nummer_fang']]) { const l = lauf(n), h = l.filter(r => r.aus === 'heim'); assert.ok(h.length >= 4, `${n}: ${l.map(r => r.aus)}`); for (const r of h) { assert.ok(r.zeit > 90 && r.zeit < 420, `${n}: ${r.zeit | 0} s`); const w = F.bericht(r.S, 'heim').w; assert.ok(w.nummer && w[merk] && !w[nicht], n); } }
+  assert.equal(lauf('laut').filter(r => r.aus === 'heim').length, 0, 'wer nur rennt und schneidet, wird gefangen');
 });

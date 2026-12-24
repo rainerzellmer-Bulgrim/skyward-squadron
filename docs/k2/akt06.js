@@ -4,6 +4,7 @@
 K2.akt({ nr: 6, titel: 'Linienverkehr', zeit: '1924..1932', frage: 'Mitgliedschaften',
 fakten: {
   krahl_ohr: 'Du hast dem Motorenwart Krahl Arbeit am Prüfstand besorgt, wo man Ohren braucht und keine Hände.',
+  arras: 'Du hast 1932 in Arras vor der Wand mit den Namen der Flieger gestanden, die kein Grab haben.', splitter_gesagt: 'Du hast Garland 1932 gesagt, dass nicht du seinen Freund abgeschossen hast, sondern die Flak.',
   lipezk: 'Du warst in der geheimen Fliegerschule in Lipezk.', falscher_name: 'In Moskau liegt eine Akte mit deinem falschen Namen.', maschinenteile: 'Du hast einen Sarg als „Maschinenteile“ nach Hause begleitet.', mutter_gesagt: 'Du hast einer Mutter gesagt, wo ihr Sohn wirklich gestorben ist.',
   kalle_gelehrt: 'Du hast Kalle Jessen das Fliegen beigebracht.', kalle_verantwortung: 'Du hast Kalle gesagt, dass man für das haftet, was man fliegt.', kalle_gehorsam: 'Du hast Kalle gesagt, dass ein guter Flieger nicht fragt.', wahlflug: 'Deine Firma hat 1932 ein Flugzeug für den Wahlkampf der NSDAP vermietet.', wahlflug_nein: 'Du hast 1932 den Wahlflug abgelehnt.',
   tiedge_teilhaber: 'Hermann Tiedge ist dein Teilhaber.', entwurf: 'Du hast ein eigenes Flugzeug entworfen.', motorschaden: 'Du hast 1932 über einem Kartoffelacker einen Motorschaden vorgetäuscht.', himmelswort: 'Du hast ein politisches Wort in den Himmel geschrieben.', thiepval: 'Du hast 1932 an der Somme unter siebzigtausend Namen einen gesucht.', beese_grab: 'Du warst 1925 an Melli Beeses Grab.', konkurs: 'Deine Firma ist pleitegegangen.', taxi: 'Du fährst Taxi in Berlin.', entwurf_durchgewinkt: 'Du hast deinen Entwurf durchwinken lassen, obwohl etwas zitterte.', bild_viktor: 'In deinem Flur hängt ein Bild von Viktor Sand.',
@@ -266,6 +267,56 @@ junge (traurig): Ich komme wieder. Mit Erlaubnis.
 ?> Er nickt, als käme das öfter vor. Dann gibt er dir die Gießkanne, denn es fehlen noch zwei Reihen.
 ? Den Kopf schütteln und gehen. {nerven +1}
 ?> Am Tor drehst du dich um. Er gießt schon weiter.
+` },
+{ id: 'arras32', art: 'fest', zeit: '1932-08-10..1932-12', wenn: '(nummer_hilfe | nummer_lassen | nummer_fang) & !bei.haft & !bei.fern & !bei.ausland', t: `
+{wenn nummer_hilfe}-> brief
+= zeitung
+@ stube +tisch | du ml nah +zeitung hemd barhaupt
+> In Arras haben die Engländer eine Wand eingeweiht. Darauf stehen die Namen der Flieger, die in Frankreich gefallen sind und kein Grab haben. Es sind neunhunderteinundneunzig.
+> Einen von ihnen hast du liegen sehen, in der Nacht vor Bullecourt, mit einer Lederjacke über dem Gesicht. Pryce.
+?? Mit der Bahn ist es ein Tag. Fährst du hin, um nachzusehen, ob er daraufsteht?
+? Hinfahren. {geld -1, arras} -> hin
+? Nicht fahren. Du weißt, was daraufsteht. {nerven +1}
+?> Du schneidest den Artikel aus und legst ihn in ein Buch. In welches, weißt du bald nicht mehr. Dass er da ist, weißt du.
+-> ende
+:hin
+@ friedhof abend | tafel 60 78 s170 | du 26 nah hinten barhaupt
+> Die Namen sind nach Buchstaben geordnet. Unter P, ziemlich weit unten: PRYCE D. Es hat ihn also nie jemand herausgeholt. Im Sommer 1917 ging der Krieg noch ein Dutzend Mal über diese Stelle.
+{wenn nummer_fang}-> mann
+> Allein hat Garland ihn damals nicht aus dem Sitz bekommen. Es haben zwei Hände gefehlt. Du hattest zwei.
+?? Neben der Wand liegt ein Buch, in das Besucher ihren Namen schreiben. Schreibst du deinen hinein?
+? Ja. Und dahinter: „21. Juni 1917.“ {nerven -1}
+?> Im Frühjahr kommt ein Brief aus England, eine einzige Zeile. „Jetzt weiß ich, wen ich fragen könnte. Garland.“ Er fragt nie.
+? Nein. Du blätterst nur zurück. {nerven +1}
+?> Auf der ersten Seite steht in kleiner Schrift: „Sorry it took so long, Davy. R. G.“
+-> ende
+:mann
+@ friedhof abend | tafel 60 78 s130 | garland32 34 nah +hut | du 74 nah barhaupt mantel
+> Neben dir steht ein Mann mit dem Hut in der Hand. Er sieht erst die Wand an, dann dich, dann noch einmal dich.
+garland32: Anderthalb Jahre war ich bei euch hinter Draht. Daher mein Deutsch. Ihr Kamerad hat drei Tage Urlaub für mich bekommen. Ich habe mich oft gefragt, ob sie schön waren.
+{wenn nummer_zettel}garland32: Ihr Zettel ist angekommen. Davys Mutter hat ihn noch. Sie hat meine Rechtschreibung erkannt.
+?? Er wartet. Was sagst du ihm?
+? „Ich hätte Ihnen helfen sollen.“ {nerven -2}
+?> „Ja“, sagt er. Mehr nicht. Aber er bleibt neben dir stehen, bis der Wärter das Tor schließt.
+{wenn nummer_splitter}? „Ich war es nicht. In seinem Motor steckte ein Splitter der Flak.“ {splitter_gesagt, nerven -1}
+?> [nummer_behalten ? „Und das haben Sie damals gemeldet?“, fragt er. Du schüttelst den Kopf. „Dann haben Sie ihn also doch noch behalten“, sagt er und setzt den Hut auf. | „Fünfzehn Jahre habe ich Sie gehasst“, sagt er. „Das war ziemlich viel Arbeit.“ Dann hält er dir die Hand hin.]
+? „Rieck ist im März 1918 gefallen.“
+?> Er überlegt, wer das war. Dann nimmt er den Hut wieder ab, den er gerade aufsetzen wollte.
+-> ende
+:brief
+= brief
+@ stube +tisch | du ml nah +brief hemd barhaupt
+> Aus England kommt ein Brief mit einem Zeitungsbild. Man sieht eine Wand voller Namen, in Arras. [garland_brief ? Den Strumpf von damals hast du noch. | Es ist fünfzehn Jahre her, aber du erkennst die Schrift.]
+~ Lieber Herr Wieland, das Wörterbuch habe ich noch. Sie haben jetzt eine Wand für die Flieger, die kein Grab haben, neunhunderteinundneunzig. Ich bin hingefahren und habe unter P gesucht. David steht nicht darauf. Er hat ja eins. Ich habe laut gelacht, und eine Dame hat mich angesehen.
+~ Garland
+> Du liest es zweimal. Zum ersten Mal freust du dich über einen Namen, der fehlt.
+?? Er hat seine Adresse dazugeschrieben. Was antwortest du ihm?
+? „Kommen Sie nach Berlin. Ich zeige Ihnen einen Himmel ohne Flak.“ {nerven -1}
+?> Er will im Frühjahr kommen. Im Frühjahr 1933 schreibt er, er warte lieber noch ein Jahr.
+{wenn nummer_splitter}? „Ich war es nicht. In seinem Motor steckte ein Splitter der Flak.“ {splitter_gesagt, nerven -2}
+?> Die Antwort kommt mit der nächsten Post. „Ich weiß“, schreibt er. „Ich hatte auch eine Taschenlampe.“
+? Nichts. Du weißt nicht, wie man so einen Brief beantwortet. {nerven +1}
+?> Er liegt bei den anderen, die man beantworten müsste. Es werden mehr.
 ` },
 { id: 'tiedge', zeit: '1926..1932', bei: 'firma lhk star', wenn: '!tiedge.kennt', rolle: { fabrikant: 'neu: tiedge' }, dann: 'trifft fabrikant', t: `
 @ salon +glaeser | fabrikant l lacht | du r

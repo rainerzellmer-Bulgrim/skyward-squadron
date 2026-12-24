@@ -8,7 +8,7 @@
    Karte als Daten:
      { w, h, saat, wellen: [[Länge, Höhe], …], frei: [[x, y, r], …] keine Zufallstrichter,
        trichter: [[x, y, r, tiefe, eis?], …], streu: [[y0, y1, Anzahl, rmin, rmax], …],
-       graben: [{ p: [[x, y], …], b Breite, t Tiefe, wall }], damm: [{ p, b, h }] Sandsäcke, fest: [[x, y, r, h], …] Trümmer, wald: [[x0, y0, x1, y1, Anzahl]] Baumstümpfe,
+       graben: [{ p: [[x, y], …], b Breite, t Tiefe, wall }], damm: [{ p, b, h }] Sandsäcke, fest: [[x, y, r, h], …] Trümmer, klotz: [[x, y, Länge, Breite, Winkel, h], …] schräg liegende Kästen (Rumpf, Tank), wald: [[x0, y0, x1, y1, Anzahl]] Baumstümpfe,
        draht: [{ p, b, luecke: [[x, r], …] }],
        Stadt und Hafen (alles Rechtecke x0 y0 x1 y1): wasser: [[…]], steg: [[…]] Übergang über Wasser, pflaster: [[…]], schutt: [[…, Anzahl]] Trümmer eines Hauses,
        kasten: [[…, Höhe, art]] Häuser, Schuppen, Wagen, Mauern, Stapel, Schiffe (art bestimmt nur das Bild, haus hat ein Satteldach), kohle: [[x, y, r, h]] Haufen, gleis: [[[x, y], …], …] } */
@@ -38,6 +38,7 @@ class Karte {
     for (const g of D.damm || []) this.linie(g.p, g.b / 2 + 2, (i, d) => { if (d < g.b / 2) { this.Z[i] += g.h * (1 - .3 * sanft(g.b * .25, g.b / 2, d)); this.F[i] = 1; } });
     this.staemme = []; for (const [x0, y0, x1, y1, n] of D.wald || []) for (let i = 0, v = 0; i < n && v < n * 9; v++) { const x = x0 + R() * (x1 - x0), y = y0 + R() * (y1 - y0), r = 4.5 + R() * 4; if (!frei(x, y, 12) || this.M[this.zelle(x, y)] || this.staemme.some(s => Math.hypot(s[0] - x, s[1] - y) < 40)) continue; i++; this.staemme.push([x, y, r, 14 + R() * 40]); }
     for (const [x, y, r, h] of [...this.staemme, ...D.fest || []]) this.kreis(x, y, r + 1, (i, d) => { if (d < r) { this.Z[i] += h; this.F[i] = 1; } });
+    for (const [x, y, l, b, a, h] of D.klotz || []) { const c = Math.cos(a), s = Math.sin(a); this.kreis(x, y, Math.hypot(l, b) / 2, (i, d, X, Y) => { const u = Math.abs((X - x) * c + (Y - y) * s), v = Math.abs((Y - y) * c - (X - x) * s); if (u < l / 2 && v < b / 2) { this.Z[i] = Math.max(this.Z[i], 0) + h * (1 - .35 * sanft(l * .3, l / 2, u)); this.F[i] = 1; } }); }
     for (const g of D.draht || []) this.linie(g.p, g.b / 2, (i, d, x) => { if (!this.F[i] && !(g.luecke || []).some(([a, r]) => Math.abs(x - a) < r)) this.M[i] = STOFF.draht; });
   }
   /* Stadt und Hafen: erst der Boden, dann was darauf steht */
