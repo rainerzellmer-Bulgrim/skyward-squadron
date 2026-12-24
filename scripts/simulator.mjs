@@ -58,12 +58,17 @@ export function pruefeDaten(K) {
     let T; try { T = K.liesText(t); } catch (e) { return sagt(e.message, wo); }
     const satz = s => { for (let v = null; v !== s;) { v = s; s = s.replace(/\[([^[\]?]+)\?([^[\]|]*)(?:\|([^[\]]*))?\]/g, (_, c, a, b) => { beding(c.trim(), wo, rollen); return a + (b || ''); }); } if (/[[\]{}|]/.test(s)) sagt('offene Klammer: ' + s, wo);
       for (const [, p] of s.matchAll(/\$(?:[A-Za-z]+\()?(\w+)/g)) if (!['datum', 'jahr', 'alter', 'ort'].includes(p)) mensch(p, wo, rollen); };
-    for (const o of T.ops) {
-      beding(o.c, wo, rollen); if (o.t) satz(o.t); if (o.k === 'dann') wirkung(o.e, wo, rollen); if (o.k === 'rede') mensch(o.w, wo, rollen);
+    let bild = 0; for (const o of T.ops) {
+      if (o.k === 'bild') { bild = 1; beding(o.c, wo, rollen); for (const q of K.pruefeBild(o.t, [...rollen])) sagt('Bild: ' + q, wo); continue; }
+      if (o.k === 'rede' && /^„[^“]*“$/.test(o.t)) sagt('Rede steht schon in einer Blase, Anführungszeichen weg: ' + o.t, wo);
+      if (o.k === 'text') for (const [, p] of o.t.matchAll(/(?:^|[.!?“] )([a-z_]+)(?: \([a-z]+\))?: /g)) if (K.LEUTE[p] || K.STATIST[p] || rollen.has(p) || p === 'held') sagt('Rede steht mitten im Satz: ' + p, wo);
+      if (o.k === 'rede' && o.m) for (const q of K.pruefeBild('leer | held ' + o.m)) sagt('Rede: ' + q, wo);
+      beding(o.c, wo, rollen); if (o.t) satz(o.t); if (o.k === 'dann') wirkung(o.e, wo, rollen); if (o.k === 'rede' && !K.STATIST[o.w]) mensch(o.w, wo, rollen);
       if (o.k === 'geh' && o.z !== 'ende' && !(o.z in T.marke)) sagt('Marke fehlt: ' + o.z, wo);
       if (o.k === 'los') for (const q of o.o) { beding(q.c, wo, rollen); if (!(q.z in T.marke)) sagt('Marke fehlt: ' + q.z, wo); }
       if (o.k === 'wahl') { if (!o.o.some(q => !q.c)) hinweis.push(`${wo}: Wahl ohne feste Antwort`); for (const q of o.o) { beding(q.c, wo, rollen); satz(q.t); wirkung(q.e, wo, rollen); if (q.z && q.z !== 'ende' && !(q.z in T.marke)) sagt('Marke fehlt: ' + q.z, wo); } }
     }
+    if (!bild) hinweis.push(`${wo}: ohne Bild`);
     for (const m in T.marke) if (!T.ops.some(o => o.z === m || o.o?.some(q => q.z === m))) sagt('Marke ohne Weg dorthin: ' + m, wo);
   };
   for (const [id, S] of Object.entries(K.STN)) {
@@ -116,11 +121,12 @@ export function spieleLeben(K, saat, { sag, seh, laden } = {}) {
     const a = K.spiele(L, s), heldVorher = L.held; let z, zeilen = 0;
     try {
       while (z = a.weiter()) {
-        if (++zeilen > 60) f('Szene ohne Ende');
+        if (++zeilen > 90) f('Szene ohne Ende');
+        if (z.k === 'bild') continue;
         if (z.k === 'wahl') { const i = rate(z.o.length); const q = a.waehle(i); merk('wahl:' + id + ':' + q.t); if (z.o.some(t => /\$|\[|\]|undefined|NaN/.test(t))) f('offener Platzhalter: ' + z.o.join(' / ')); sag?.(z.o.map((t, j) => `   ${j === i ? '>' : ' '} ${t}`).join('\n')); continue; }
         if (z.t && /[$[\]{}|]|undefined|NaN/.test(z.t)) f('offener Platzhalter: ' + z.t);
-        if (z.k === 'rede') { if (z.w === heldVorher) f('Der Held spricht mit sich selbst: ' + z.t); const tot = L.leute[z.w]?.tot; if (!K.lebt(L, z.w) && !(tot === L.d)) f(`${z.w} spricht, ist aber tot oder ungeboren`); }
-        if (z.t) sag?.(z.k === 'rede' ? `   ${K.nameVon(L, z.w)}: „${z.t}“` : z.k === 'hand' ? `   ~ ${z.t}` : z.k === 'amt' ? `   # ${z.t}` : `   ${z.t}`);
+        if (z.k === 'rede' && !K.STATIST[z.w]) { if (z.w === heldVorher && !z.ich) f('Der Held spricht mit sich selbst: ' + z.t); const tot = L.leute[z.w]?.tot; if (!K.lebt(L, z.w) && !(tot === L.d)) f(`${z.w} spricht, ist aber tot oder ungeboren`); }
+        if (z.t) sag?.(z.k === 'rede' ? `   ${K.STATIST[z.w]?.[0] || K.nameVon(L, z.w)}: „${z.t}“` : z.k === 'hand' ? `   ~ ${z.t}` : z.k === 'amt' ? `   # ${z.t}` : `   ${z.t}`);
       }
     } catch (e) { e.message = `${id}: ${e.message}`; e.L ??= L; throw e; }
     if (JSON.stringify(L).includes('null,null')) f('Lücke im Spielstand');

@@ -60,7 +60,7 @@ Die frühere Arcade-Fassung (Upgrades, Drohnen, Ultima-Waffen) liegt im Branch `
 
 ## Kampagne II „Bleihimmel“ (im Bau)
 
-Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1910 neben dem Flugplatz Johannisthal auf. In der Auswahl die untere Hälfte antippen, das öffnet die Rohfassung: ein ganzes Leben bis 1955 im Zeitraffer, noch ohne Flug, mit 177 Stationen, rund 260 Szenen und einem Fragebogen am Ende, der sich an alles erinnert. Stirbt Hannes, führt jemand aus der Familie die Akte weiter. Geflogen wird, sobald die Akte einzeln gebaut sind; Konzept und Bauplan stehen im [Konzeptdokument](https://claude.ai/artifact/6e9osEGSBh2sXVH1Cd7yyA).
+Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1910 neben dem Flugplatz Johannisthal auf. In der Auswahl die untere Hälfte antippen, das öffnet die Rohfassung: ein ganzes Leben bis 1955 im Zeitraffer, noch ohne Flug, mit 177 Stationen, rund 260 Szenen und einem Fragebogen am Ende, der sich an alles erinnert. Jede Szene ist eine Tuschezeichnung mit den Beteiligten, gesprochen wird in Sprechblasen; die Zeichnungen entstehen auf dem Handy selbst, aus einer Zeile Bildangabe je Szene. Stirbt Hannes, führt jemand aus der Familie die Akte weiter. Geflogen wird, sobald die Akte einzeln gebaut sind; Konzept und Bauplan stehen im [Konzeptdokument](https://claude.ai/artifact/6e9osEGSBh2sXVH1Cd7yyA).
 
 Die Dateien liegen in `src/k2/` (Kern, Akte, Schriften) und werden nach `docs/k2/` gebaut; die Auswahl lädt nur den Kern (er druckt das Plakat), die Akte kommen, wenn man die Kampagne öffnet. Die Schriften stehen unter der SIL Open Font License und der Apache License 2.0 (`src/k2/schrift/LIZENZEN.txt`).
 

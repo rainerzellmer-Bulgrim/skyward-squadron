@@ -55,10 +55,10 @@ test('K2: Jeder Akt hat ein Plakat, jede Schrift ihre Lizenz', () => {
 /* Spiel und Kampagne II zusammen, Canvas und DOM als Attrappen */
 function boot(ls = new Map(), fehlt = '') {
   const noop = () => { }, pixel = (w, h) => ({ data: new Uint8ClampedArray(4), width: w, height: h });
-  const ctx = new Proxy({}, { get: (_, k) => k === 'createLinearGradient' || k === 'createRadialGradient' ? () => ({ addColorStop: noop }) : k === 'measureText' ? s => ({ width: s.length * 9 }) : k === 'getImageData' ? (x, y, w, h) => pixel(w, h) : k === 'createImageData' ? pixel : noop, set: () => true });
+  const ctx = new Proxy({}, { get: (_, k) => k === 'createLinearGradient' || k === 'createRadialGradient' ? () => ({ addColorStop: noop }) : k === 'measureText' ? s => ({ width: s.length * 9 }) : k === 'getImageData' ? (x, y, w, h) => pixel(w, h) : k === 'createImageData' ? pixel : k === 'getTransform' ? () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 }) : k === 'canvas' ? { width: 480, height: 800 } : noop, set: () => true });
   const el = () => ({ width: 480, height: 800, getContext: () => ctx, style: {}, addEventListener: noop, setPointerCapture: noop, getBoundingClientRect: () => ({ left: 0, top: 0, width: 480, height: 800 }) });
   const { kern, akte } = bundleK2(), quelle = { kern, ...Object.fromEntries(Object.entries(akte).map(([n, js]) => ['akt' + n.padStart(2, '0'), js])) }, geladen = [];
-  const env = { window: {}, devicePixelRatio: 1, innerWidth: 480, innerHeight: 800, addEventListener: noop, requestAnimationFrame: noop, Path2D: class { moveTo() { } lineTo() { } closePath() { } },
+  const env = { window: {}, devicePixelRatio: 1, innerWidth: 480, innerHeight: 800, addEventListener: noop, requestAnimationFrame: noop, Path2D: class { moveTo() { } lineTo() { } closePath() { } rect() { } },
     localStorage: { getItem: k => ls.get(k) ?? null, setItem: (k, v) => ls.set(k, v) } };
   let lauf; // wird unten gesetzt: führt ein nachgeladenes Skript im Bereich des Spiels aus
   env.document = { getElementById: el, createElement: t => t === 'script' ? { remove: noop } : { width: 0, height: 0, getContext: () => ctx },
@@ -97,6 +97,17 @@ test('K2: Auswahl öffnet die zweite Kampagne, Akte kommen erst bei Bedarf, ganz
     assert.ok([...ls.keys()].every(k => k === 'sq_k2' || k === 'sq_save'), 'Kampagne I behält ihren eigenen Spielstand');
     assert.equal(spiel.appBack(), true); assert.equal(spiel.st, 'wahl'); fahr(spiel); assert.equal(spiel.WA.q, 0); assert.match(spiel.WA.sag, /Logbuch/); assert.equal(spiel.appBack(), false, 'nur aus der Auswahl verlässt man die App'); spiel.render();
   }
+});
+
+test('K2: Jede Station und jede Szene hat ein Tuschebild, und jedes lässt sich zeichnen', async () => {
+  const { spiel } = boot(); await auf2(spiel); const Z = globalThis.K2, L = K.neuesLeben(7); let n = 0;
+  for (const s of [...Object.values(K.STN), ...Object.values(K.SZ)]) {
+    if (!s.t) continue;
+    const bilder = K.liesText(s.t).ops.filter(o => o.k === 'bild'), r = Object.fromEntries(Object.keys(s.rolle || {}).map(k => [k, 'willi'])), d = (s.z[0] + '-06-15').slice(0, 10);
+    assert.ok(bilder.length || s.id === 'start', 'ohne Bild: ' + s.id); // vor dem Anfang steht nur die erste Frage, ihr Bild kommt aus der Bühne
+    for (const o of bilder) { const b = Z.liesBild(o.t, p => r[p] ?? p); assert.deepEqual(b.fehler, [], s.id); const c = Z.tuBild(b, L, d, { saat: ++n, s: 1 }); assert.ok(c.width > 400, s.id); }
+  }
+  assert.ok(n > 500, n + ' Bilder');
 });
 
 test('K2: Leben fortsetzen nach dem Schließen, auch mitten in einem späten Akt', async () => {

@@ -11,7 +11,7 @@ const ART = { // Papierfarbe und Schrift je Blattsorte: [Papier, Text, Amtliches
   formular: ['#dcdccb', 'typ', 'jost'], kalender: ['#ebe3d0', 'jost', 'jost'], trauer: ['#e9e5da', 'jost', 'jost'],
 };
 const STIL = { // Größe, Zeilenhöhe, Farbe, Zeichen je Sekunde
-  text: [20, 28, TINTE, 75], rede: [20, 28, TINTE, 65], hand: [27, 31, BLAU, 48], amt: [22, 28, TINTE, 90], ich: [25, 30, ROT, 0], klein: [15, 21, GRAU, 0], gross: [34, 38, TINTE, 0],
+  text: [20, 28, TINTE, 75], rede: [24, 26, '#191512', 55], bild: [0, 0, TINTE, 0], hand: [27, 31, BLAU, 48], amt: [22, 28, TINTE, 90], ich: [25, 30, ROT, 0], klein: [15, 21, GRAU, 0], gross: [34, 38, TINTE, 0],
 };
 const ROEM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII'];
 const B = { m: 'menue', L: null, alben: [], blaetter: 0, z: [], y: 0, yz: 0, wahl: null, warten: 0, t: 0, neu: 0, heft: null, frage: 0, zieh: null };
@@ -57,6 +57,25 @@ function tisch() {
 /* ----- Zeilen setzen ----- */
 const schrift = (px, f, w = 400) => { g.font = `${w} ${px}px ${SCHRIFT[f]}`; };
 function umbruch(s, w) { const o = []; let l = ''; for (const t of s.split(' ')) { if (l && g.measureText(l + ' ' + t).width > w) { o.push(l); l = t; } else l = l ? l + ' ' + t : t; } o.push(l); return o; }
+/* Bilder werden erst gezeichnet, wenn das Blatt liegt, und dann eins je Durchlauf (zeigBlatt); bis dahin steht nur der Platz */
+const BILDX = (W_ => (W_ - BB) / 2)(480), BLASE = { x: 148, w: 262, t: 222 };
+function setzeBild(t, r) { // Bild zu einer @-Zeile
+  const L = B.L, wer = p => r?.[p] ?? p, b = liesBild(t, wer), h = b.hoch > 0 ? 300 : b.hoch < 0 ? 176 : 240, d = L.d; if (b.fehler.length) console.warn('Bild:', b.fehler.join(', '));
+  B.szene = b; B.seite = {}; b.leute.forEach((a, i) => { const x = a.x ?? (b.leute.length === 1 ? 50 : 18 + i * 64 / (b.leute.length - 1)); B.seite[a.p === 'du' ? L.held : a.p] = x < 50; });
+  const z = { k: 'bild', l: [], n: 0, s: 0, a: 0, h: h + 12, male: s => tuBild(b, L, d, { saat: saatVon(t + d), s }) }; z.y = platz(); B.z.push(z); return z;
+}
+const platz = () => B.z.length ? B.z.at(-1).y + B.z.at(-1).h : B.blatt === 'druck' || B.blatt === 'trauer' ? 22 : 10;
+/* Rede: Sprecher in Nahaufnahme vor dem Ort des letzten Bildes, daneben die Blase. Links oder rechts, wie er im Bild stand */
+function setzeRede(p, t, art = '') {
+  const L = B.L, d = L.d, ich = p === L.held; B.seite ??= {}; let links = B.seite[p]; if (links === undefined) links = B.seite[p] = ich ? B.redete === undefined ? false : !B.redete : B.redete !== undefined && B.redner !== p ? !B.redete : true; B.redete = links; B.redner = p;
+  schrift(24, 'hand', 600); const l = umbruch(t, BLASE.t), bh = l.length * 26 + 26, h = Math.max(146, bh + 26), by = Math.max(13, (h - bh) / 2 - 6), bx = links ? BLASE.x : BB - BLASE.x - BLASE.w, b = liesBild(`leer | ${p} ${art}`, q => q); b.ort = B.szene?.ort || 'leer'; b.t = B.szene?.t || {}; const a = b.leute[0]; a.x = links ? 19 : 81; a.blick = links ? '>' : '<'; a.mimik ??= 'spricht';
+  const alt = B.szene?.leute.find(q => (q.p === 'du' ? L.held : q.p) === p); if (alt) { a.kleid ??= alt.kleid; if (a.hut === undefined && alt.hut !== undefined) a.hut = alt.hut; }
+  const rede = { h, links, bx, by, bw: BLASE.w, bh, zx: links ? 119 : BB - 119, zy: h - 73 - (h - 146) * .4 + 20 }, z = { k: 'rede', name: (STATIST[p]?.[0] || nameVon(L, p)).toUpperCase(), links, l, n: l.reduce((q, x) => q + x.length, 0), s: 0, a: 0, h: h + 12, lh: 26, px: 24, f: 'hand', w: 600, c: STIL.rede[2], cps: STIL.rede[3], tx: BILDX + bx + BLASE.w / 2, ty: by + 13 + (l.length === 1 ? 0 : 0), male: s => tuBild(b, L, d, { saat: saatVon(p + t), s, rede }) };
+  z.y = platz(); B.z.push(z); return z;
+}
+/* Ohne eigene Bildangabe: der Ort der Station, dazu alle, die in der Szene eine Rolle haben */
+const hatBild = t => liesText(t).ops.some(o => o.k === 'bild');
+function notbild(r) { const o = liesText(STN[B.L.stn]?.t || '').ops.find(q => q.k === 'bild'), ort = o ? liesBild(o.t).ort : 'leer', w = Object.values(r || {}).filter(p => LEUTE[p]).slice(0, 2); setzeBild([ort, 'du', ...w].join(' | ')); }
 function setzeZeile(z) {
   const A = ART[B.blatt], [px, lh, c, cps] = STIL[z.k]; z.lh = lh; z.c = c; z.cps = cps; z.px = px; z.w = 400; z.kopf = 0;
   z.f = z.k === 'hand' || z.k === 'ich' ? 'hand' : z.k === 'amt' || z.k === 'gross' ? A[2] : z.k === 'klein' ? 'jost' : A[1];
@@ -64,12 +83,11 @@ function setzeZeile(z) {
   if (z.k === 'gross') { z.w = 800; if (z.f === 'fraktur') z.f = 'jost'; }
   if (z.f === 'jost' && z.k === 'text') z.px = 19.5;
   if (z.k === 'hand' || z.k === 'ich') z.w = 600;
-  if (z.k === 'rede') { z.name = z.wer; z.kopf = 20; z.t = `„${z.t}“`; }
   if (z.k === 'ich') z.t = '– ' + z.t;
   schrift(z.px, z.f, z.w); z.l = umbruch(z.t, BREIT); z.n = z.l.reduce((a, l) => a + l.length, 0); z.h = z.kopf + z.l.length * z.lh + (z.k === 'klein' ? 6 : 13); z.s = z.cps ? 0 : z.n; z.a = 0;
-  z.y = B.z.length ? B.z.at(-1).y + B.z.at(-1).h : B.blatt === 'druck' || B.blatt === 'trauer' ? 22 : 10; B.z.push(z); return z;
+  z.y = platz(); B.z.push(z); return z;
 }
-function neuesBlatt(art) { if (!(art in ART)) art = 'maschine'; B.blatt = art; B.z = []; B.y = B.yz = 0; B.kippe = [(B.blaetter * 37 % 11 - 5) * .0025, (B.blaetter * 53 % 9 - 4) * .8]; B.blaetter++; B.fall = 0; snd('blatt', { v: .8 }); }
+function neuesBlatt(art) { if (!(art in ART)) art = 'maschine'; B.blatt = art; B.z = []; B.y = B.yz = 0; B.szene = null; B.seite = null; B.redete = B.redner = undefined; B.kippe = [(B.blaetter * 37 % 11 - 5) * .0025, (B.blaetter * 53 % 9 - 4) * .8]; B.blaetter++; B.fall = 0; snd('blatt', { v: .8 }); }
 
 /* ----- Ablauf ----- */
 const ortVon = L => L.wo || STN[L.stn]?.ort || '';
@@ -80,13 +98,13 @@ function weiter() { // der nächste Schritt im Leben
   switch (s.art) {
     case 'lade': B.m = 'warten'; k2Lade(s.akt).then(() => { if (B.m === 'warten') weiter(); }, () => fehler('Der nächste Akt ließ sich nicht laden. Bitte die Verbindung prüfen.', weiter)); return;
     case 'akt': B.m = 'akt'; B.akt = s.nr; B.pl = PLAKATE[s.nr] ? new Plakat(PLAKATE[s.nr]) : null; B.riss = 0; return;
-    case 'station': B.m = 'blatt'; neuesBlatt('maschine'); setzeZeile({ k: 'amt', t: STN[s.id].n }); setzeZeile({ k: 'klein', t: [ortVon(B.L), datumText(B.L.d)].filter(Boolean).join(', ') }); return spielAb(spiele(B.L, s));
+    case 'station': B.m = 'blatt'; neuesBlatt('maschine'); setzeZeile({ k: 'amt', t: STN[s.id].n }); setzeZeile({ k: 'klein', t: [ortVon(B.L), datumText(B.L.d)].filter(Boolean).join(', ') }); if (!hatBild(STN[s.id].t)) notbild(); return spielAb(spiele(B.L, s));
     case 'szene': return szene(s);
     case 'tag': { B.m = 'blatt'; neuesBlatt('kalender'); B.kal = B.L.d; setzeZeile({ k: 'text', t: s.wahl.length > 2 ? 'Du kannst nur an einem Ort sein. Alles andere wirst du versäumen.' : 'Du kannst nur an einem Ort sein. Das andere wirst du versäumen.' });
       B.wahl = s.wahl.map(w => setze(B.L, SZ[w.id].wahl, w.r)); B.danach = i => szene(amTag(B.L, s, i)); return; }
-    case 'weiche': B.m = 'blatt'; neuesBlatt('maschine'); setzeZeile({ k: 'klein', t: [ortVon(B.L), monatText(B.L.d)].filter(Boolean).join(', ') }); setzeZeile({ k: 'amt', t: B.L.stn === 'start' ? 'Womit alles anfängt' : 'Wohin jetzt?' }); setzeZeile({ k: 'text', t: B.L.stn === 'start' ? 'Dein Vater hat ein Flugzeug gesehen und kann nicht mehr schlafen.' : `Du bist ${alter(B.L, B.L.held)}. Es gibt ${s.wege.length === 2 ? 'zwei Wege' : ['', '', '', 'drei', 'vier', 'fünf', 'sechs'][s.wege.length] + ' Wege'}, und keiner führt zurück.` });
+    case 'weiche': B.m = 'blatt'; neuesBlatt('maschine'); setzeZeile({ k: 'klein', t: [ortVon(B.L), monatText(B.L.d)].filter(Boolean).join(', ') }); setzeZeile({ k: 'amt', t: B.L.stn === 'start' ? 'Womit alles anfängt' : 'Wohin jetzt?' }); setzeBild(B.L.stn === 'start' ? 'kueche nacht +tisch | august ml kinn | du mr hemd barhaupt | mathilde r zu' : `wege ${JAHRZEIT[+B.L.d.slice(5, 7) - 1]} | du 50 weit hinten geht${mannVon(B.L, B.L.held) ? ' tasche' : ''}`); setzeZeile({ k: 'text', t: B.L.stn === 'start' ? 'Dein Vater hat ein Flugzeug gesehen und kann nicht mehr schlafen.' : `Du bist ${alter(B.L, B.L.held)}. Es gibt ${s.wege.length === 2 ? 'zwei Wege' : ['', '', '', 'drei', 'vier', 'fünf', 'sechs'][s.wege.length] + ' Wege'}, und keiner führt zurück.` });
       B.wahl = s.wege.map(id => setze(B.L, STN[id].tuer || STN[id].n, {})); B.danach = i => { gehe(B.L, s.wege[i]); weiter(); }; return;
-    case 'erbe': { B.m = 'blatt'; neuesBlatt('trauer'); const [p, d, grund] = s.tot; anzeige(p, d, grund); const LW = B.L;
+    case 'erbe': { B.m = 'blatt'; neuesBlatt('trauer'); const [p, d, grund] = s.tot; anzeige(p, d, grund); const LW = B.L; { const z = setzeBild(`leer flach | ${p} nah ernst`); B.z.splice(B.z.indexOf(z), 1); z.h += 6; B.z.splice(1, 0, z); let y = B.z[0].y; for (const q of B.z) { q.y = y; y += q.h; } }
       B.wahl = s.wer.map(w => `${nameVon(LW, w)}, ${verwandt(LW, w, p)}`); setzeZeile({ k: 'text', t: s.wer.length > 1 ? 'Jemand muss die Akte weiterführen. Wer?' : 'Eine Person ist noch da, die die Akte weiterführt.' }); B.danach = i => { uebernimm(LW, s.wer[i]); weiter(); }; return; }
     case 'ende': return schluss();
     default: return fehler('Hier geht es nicht weiter: ' + (STN[s.stn]?.n || s.stn));
@@ -94,18 +112,22 @@ function weiter() { // der nächste Schritt im Leben
 }
 function anzeige(p, d, grund) { setzeZeile({ k: 'gross', t: nameVon(B.L, p) }); setzeZeile({ k: 'text', t: `* ${datumText(B.L.leute[p]?.geb || LEUTE[p].geb)}   † ${datumText(d)}` }); if (grund) setzeZeile({ k: 'klein', t: GRUND[grund] || grund }); }
 const GRUND = { Absturz: 'Abgestürzt', Berlin: 'Gefallen in Berlin', Feindflug: 'Vom Feindflug nicht zurückgekehrt', Flakfeuer: 'Im Flakfeuer gefallen', Luftkampf: 'Im Luftkampf gefallen', Nachtjagd: 'Bei der Nachtjagd gefallen', Normandie: 'Gefallen in der Normandie', Osten: 'Gefallen im Osten', Stalingrad: 'Vermisst in Stalingrad', Standgericht: 'Vom Standgericht zum Tode verurteilt', Transportflug: 'Auf einem Transportflug gefallen', Vercors: 'Gefallen im Vercors' };
+const JAHRZEIT = ['schnee', 'schnee', 'regen', '', '', '', '', '', 'abend', 'abend', 'regen', 'schnee'];
 const verwandt = (L, w, p) => KINDER.includes(w) ? mannVon(L, w) ? 'der Sohn' : 'die Tochter' : w === 'lene' ? 'die Schwester' : w === L.ehe || p === L.ehe ? mannVon(L, w) ? 'der Mann' : 'die Frau' : 'die Nächste';
-function szene(s) { B.m = 'blatt'; neuesBlatt('maschine'); const ab = spiele(B.L, s); setzeZeile({ k: 'klein', t: [ortVon(B.L), SZ[s.id].art === 'tag' || SZ[s.id].art === 'fest' ? datumText(B.L.d) : monatText(B.L.d)].filter(Boolean).join(', ') }); spielAb(ab); }
+function szene(s) { B.m = 'blatt'; neuesBlatt('maschine'); const ab = spiele(B.L, s); setzeZeile({ k: 'klein', t: [ortVon(B.L), SZ[s.id].art === 'tag' || SZ[s.id].art === 'fest' ? datumText(B.L.d) : monatText(B.L.d)].filter(Boolean).join(', ') }); if (!hatBild(SZ[s.id].t)) notbild(s.r); spielAb(ab); }
 function spielAb(ab) { B.ab = ab; B.vor = undefined; hole(); }
 /* Die nächste Zeile holen: Neue Blätter und Fragen kommen sofort, Text wartet auf das Tippen */
 function hole() {
   B.vor = undefined; const z = B.ab.weiter(), n = Object.keys(B.L.buch).length; if (n > (B.fakten || 0) && B.fakten !== undefined) B.neu = 2.5; B.fakten = n;
   if (!z) { B.ab = null; return; }
   if (z.k === 'blatt') { if (B.z.some(q => q.k !== 'klein')) neuesBlatt(z.b); else { B.blatt = z.b in ART ? z.b : 'maschine'; const alt = B.z; B.z = []; alt.forEach(q => setzeZeile({ k: q.k, t: q.t })); } return hole(); }
-  if (z.k === 'wahl') { B.wahl = z.o; B.danach = i => { const t = z.o[i]; B.ab.waehle(i); setzeZeile({ k: 'ich', t }); hole(); }; return; }
+  if (z.k === 'bild') { setzeBild(z.t, z.r); return hole(); } // das Bild kommt zusammen mit der nächsten Zeile
+  if (z.k === 'wahl') { B.wahl = z.o; B.danach = i => { const t = z.o[i]; B.ab.waehle(i); antwort(t); hole(); }; return; }
   zeile(z);
 }
-function zeile(z) { setzeZeile({ k: z.k, t: z.t, wer: z.w && nameVon(B.L, z.w) }); B.vorgeholt = 0; }
+function zeile(z) { if (z.k === 'rede') setzeRede(z.w, z.t, z.m); else setzeZeile({ k: z.k, t: z.t }); }
+/* Steht die Antwort in Anführungszeichen, sagt sie der Held im Bild; was danach kommt, bleibt Handschrift */
+function antwort(t) { const m = t.match(/^„([^“]+)“[,.]?\s*(.*)$/); if (!m) return setzeZeile({ k: 'ich', t }); setzeRede(B.L.held, /[.!?…]$/.test(m[1]) ? m[1] : m[1] + '.'); if (!/^(sagen|fragen|antworten)?\.?$/.test(m[2])) setzeZeile({ k: 'ich', t: m[2] }); }
 const fertigGetippt = () => B.z.every(z => z.s >= z.n); // getippt wird immer nur eine Zeile, die nächste wartet
 function tippe() { // Tippen auf das Blatt
   if (!fertigGetippt()) { for (const z of B.z) z.s = z.n; return; }
@@ -156,12 +178,17 @@ function zeigBlatt(dt) {
   g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(-222, -366, 452, 1000); g.drawImage(papier(B.blatt), -226, -372, 452, 1000); g.restore(); g.globalAlpha = 1;
   /* Text */
   let oben = OBEN; if (B.blatt === 'kalender') { kalender(); oben = 330; }
-  const l = B.z.at(-1), ende = l ? l.y + l.h : 0, sicht = unten - oben - 6; const tz = B.z.find(z => z.s < z.n); if (tz && B.fall > .6) tz.s = Math.min(tz.n, tz.s + tz.cps * dt);
+  if (B.fall >= 1) { const o = B.z.find(z => z.male); if (o) { const m = o.male; o.male = null; try { o.bild = m(Math.max(1.3, Math.min(2, DPR * .9))); } catch (f) { console.error(f); } } }
+  const l = B.z.at(-1), ende = l ? l.y + l.h : 0, sicht = unten - oben - 6; const tz = B.z.find(z => z.s < z.n); if (tz && B.fall > .6 && !(B.z.some(z => z.y <= tz.y && (z.male || z.bild && z.a < .7)))) tz.s = Math.min(tz.n, tz.s + tz.cps * dt);
   if (!B.zieh) { if (B.m !== 'ende' && !B.frei) B.yz = Math.max(0, ende - sicht); B.y += (B.yz - B.y) * Math.min(1, dt * 9); } B.max = Math.max(0, ende - sicht);
   g.save(); g.beginPath(); g.rect(0, oben - 14, W, sicht + 20); g.clip(); g.textBaseline = 'alphabetic';
   for (const z of B.z) {
     let y = oben + z.y - B.y; if (y > oben + sicht + 10 || y + z.h < oben - 20) continue; if (tz && z.y > tz.y) break; z.a = Math.min(1, z.a + dt * 5); g.globalAlpha = e * (z.cps ? 1 : z.a);
-    if (z.name) { schreib(z.name.toUpperCase(), RAND, y + 14, 14, 'jost', ROT, 'left', 800); y += z.kopf; }
+    if (z.k === 'bild' || z.k === 'rede') {
+      if (!z.bild) { z.a = 0; continue; } g.globalAlpha = e * z.a; g.drawImage(z.bild, BILDX, y, BB, z.bild.h); if (z.k === 'bild') continue;
+      schrift(11.5, 'jost', 800); const w_ = g.measureText(z.name).width + 14, X = z.links ? BILDX + 7 : BILDX + BB - 7 - w_, Y = y + z.h - 12 - 24; g.fillStyle = '#191512'; g.fillRect(X, Y, w_, 18); g.fillStyle = '#f1e9d7'; g.textAlign = 'left'; g.fillText(z.name, X + 7, Y + 13);
+      let n = z.s, Z = y + z.ty; schrift(z.px, z.f, z.w); g.fillStyle = z.c; for (const t of z.l) { if (n <= 0) break; const x = z.tx - g.measureText(t).width / 2; g.fillText(n >= t.length ? t : t.slice(0, Math.floor(n)), x, Z + z.px * .82); n -= t.length; Z += z.lh; } continue;
+    }
     let n = z.s; schrift(z.px, z.f, z.w); g.textAlign = 'left'; g.fillStyle = z.c; for (const t of z.l) { if (n <= 0) break; g.fillText(n >= t.length ? t : t.slice(0, Math.floor(n)), RAND, y + z.px * .92); n -= t.length; y += z.lh; }
     if (z.k === 'amt' && B.blatt === 'formular') { g.fillStyle = 'rgba(34,29,24,.5)'; g.fillRect(RAND, y - 1, BREIT, 1); }
   }
@@ -243,4 +270,4 @@ function auf() { b_lies(); menue(); B.ein = 0; return schriften(); }
 /* Für die Auswahl der Kampagne: das Titelplakat drucken, sobald seine Schriften da sind, und sagen, wo das Leben steht */
 function vor() { return schriften(SCHRIFTEN.filter(([, f]) => ['jost', 'jost-fett', 'league-gothic'].includes(f))).then(() => { if (!B.titel) B.titel = new Plakat(PLAKATE[0]); }); }
 function stand() { b_lies(); return B.L ? `${nameVon(B.L, B.L.held)}, ${monatText(B.L.d)}` : B.alben.length ? `${B.alben.length === 1 ? 'Ein Leben' : B.alben.length + ' Leben'} im Logbuch` : ''; }
-Object.assign(K2, { buehne: { B, auf, vor, stand, zeig, ab, zieh, los, tipp, zurueck, abbruch() { B.zieh = null; } }, PLAKATE, Plakat });
+Object.assign(K2, { pruefeBild, liesBild, tuBild, buehne: { B, auf, vor, stand, zeig, ab, zieh, los, tipp, zurueck, abbruch() { B.zieh = null; } }, PLAKATE, Plakat });

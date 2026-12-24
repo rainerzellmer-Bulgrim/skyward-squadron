@@ -3,7 +3,8 @@
      = maschine|druck|brief|zeitung|formular|kalender   neues Blatt (ohne Angabe: maschine)
      > Text              Erzähltext, immer in Du-Form, damit er für jeden passt, der die Akte führt
      ~ Text              Handschrift              # Text    Überschrift oder amtliche Zeile
-     jonas: Text         jemand spricht (nur Lebende; Briefe Toter als ~)
+     jonas: Text         jemand spricht (nur Lebende; Briefe Toter als ~); Miene in Klammern: jonas (froh): Text
+     @ ort | person …    Tuschebild, Schreibweise oben in 11-tuschewerk.js. Rede wird selbst zum Bild mit Sprechblase, vor demselben Ort
      ? Antwort {wirkung} -> marke      aufeinanderfolgende ?-Zeilen gehören zusammen
      % heil 70, wund 10, gefangen 5 kann.haft      Schicksal: springt gewichtet zu einer Marke, Wort dahinter ist Bedingung
      {dann wirkung}      :marke        -> marke        -> ende
@@ -33,7 +34,8 @@ function liesText(t) {
     else if (z[0] === '>') ops.push({ k: 'text', t: z.slice(1).trim(), c });
     else if (z[0] === '~') ops.push({ k: 'hand', t: z.slice(1).trim(), c });
     else if (z[0] === '#') ops.push({ k: 'amt', t: z.slice(1).trim(), c });
-    else if (m = z.match(/^([a-z_]\w*):\s*(.+)$/)) ops.push({ k: 'rede', w: m[1], t: m[2], c });
+    else if (z[0] === '@') ops.push({ k: 'bild', t: z.slice(1).trim(), c });
+    else if (m = z.match(/^([a-z_]\w*)(?: \(([a-z ]+)\))?:\s*(.+)$/)) ops.push({ k: 'rede', w: m[1], m: m[2], t: m[3], c });
     else throw new Error('Zeile unlesbar: ' + z);
   }
   TEXTE.set(t, T0 = { ops, marke }); return T0;
@@ -65,7 +67,8 @@ function ablauf(L, text, r, danach) {
           case 'los': { const l = o.o.filter(q => !q.c || wenn(q.c, k)).map(q => [q.z, q.g]); geh(ziehe(L, l)); break; }
           case 'wahl': offen = o.o.filter(q => !q.c || wenn(q.c, k)); if (!offen.length) throw new Error('Wahl ohne Antwort'); return { k: 'wahl', o: offen.map(q => setze(L, q.t, r)) };
           case 'blatt': return { k: 'blatt', b: o.b };
-          default: { const t = setze(L, o.t, r); if (t) return { k: o.k, w: o.w && (r?.[o.w] ?? (o.w === 'held' ? L.held : o.w === 'ehe' ? L.ehe : o.w)), t }; }
+          case 'bild': return { k: 'bild', t: o.t, r };
+          default: { const t = setze(L, o.t, r); if (t) return { k: o.k, w: o.w && (r?.[o.w] ?? (o.w === 'held' ? L.held : o.w === 'ehe' ? L.ehe : o.w)), m: o.m, t, ...(o.w === 'held' && { ich: 1 }) }; }
         }
       }
       if (!aus) { aus = 1; danach?.(); }
