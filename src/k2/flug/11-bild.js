@@ -14,7 +14,8 @@ precision highp float;` + FKOPF.replace('precision mediump float;', '') + `varyi
 void main(){vec4 k=texture2D(tK,p/41.),k2=texture2D(tK,p/173.);vec2 q=p+(k.rg-.5)*2.6+(k2.rg-.5)*1.4;vec3 c=texture2D(tF,clamp((q-F.xy)/F.zw,.001,.999)).rgb;if(nah>.5)c=texture2D(tN,(q-N.xy)/N.zw).rgb;
  vec2 e=abs((p-F.xy)/F.zw-.5);float aus=smoothstep(.47,.5,max(e.x,e.y));c=mix(c,dunst*.86,aus*.7);
  vec3 u=c-wasser;float w=1.-smoothstep(.004,.02,dot(u,u));float nahe=1./(1.+d*d/90000.);
- if(w>.0){float r=texture2D(tK,vec2(p.x*.0035+zeit*.004,p.y*.02+zeit*.011)).g,s=texture2D(tK,vec2(p.x*.0045-zeit*.005,p.y*.03)).r;c=mix(c,c*1.16+.03,w*smoothstep(.56,.62,r*.6+s*.4)*.8);c=mix(c,c*.8,w*smoothstep(.40,.34,r*.6+s*.4)*.7);}
+ if(w>.0){float r=texture2D(tK,vec2(p.x*.0035+zeit*.004,p.y*.02+zeit*.011)).g,s=texture2D(tK,vec2(p.x*.0045-zeit*.005,p.y*.03)).r;c=mix(c,c*1.16+.03,w*smoothstep(.56,.62,r*.6+s*.4)*.8);c=mix(c,c*.8,w*smoothstep(.40,.34,r*.6+s*.4)*.7);
+  float la=dot(p,wind.xy),qu=dot(p,vec2(-wind.y,wind.x)),st=texture2D(tK,vec2(la*.0016-zeit*.004,qu*.031+sin(la*.006)*.03)).b*.58+texture2D(tK,vec2(la*.009-zeit*.012,qu*.12)).b*.42;c=mix(c,vec3(.88,.94,.92)*mix(vec3(1.),licht,.5),w*smoothstep(3.,5.,wind.z)*smoothstep(.60,.70,st+(k.r-.5)*.09)*(.34+.3*k2.r)/(1.+d*d/1200000.));}
  else{float b=texture2D(tK,vec2(dot(p,wind.xy)*.004-zeit*.02*wind.z,dot(p,vec2(-wind.y,wind.x))*.002)).b;c*=1.+(k.r-.5)*.26*nahe+(k2.g-.5)*.12;float dicht=1./(1.+d*d/500.);if(dicht>.04)c*=1.+((texture2D(tK,p.yx/4.3).r-.5)*.34+(texture2D(tK,p/1.9).r-.5)*.22*dicht)*dicht;c*=1.+(b-.5)*.10*wind.w;}
  float l=dot(normalize(n),sonne);c*=mix(schatten,licht,smoothstep(.1,.5,l+(k.r-.5)*.1))*1.02;gl_FragColor=vec4(druck(c,d),1.);}`],
   netz: [VKOPF + `attribute vec3 a;attribute vec4 no,f;uniform mat4 M;uniform vec3 kam;uniform float verw,zeit,jubel;varying vec3 n,c;varying float d;

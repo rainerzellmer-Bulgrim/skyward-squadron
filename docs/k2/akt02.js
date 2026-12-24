@@ -16,6 +16,11 @@ fakten: {
   erster_sieg: 'Du hast im Herbst 1915 über Lens deinen ersten Gegner abgeschossen.', gegner_hand: 'Du bist 1915 neben deinem ersten Gegner gelandet und hast ihm den Arm verbunden.', brief_drueben: 'Du hast den Brief eines toten Engländers über seinem eigenen Flugplatz abgeworfen.', brief_stab: 'Du hast den Brief eines toten Engländers beim Stab abgegeben.',
   eindecker_drueben: 'Dein Fokker mit dem geheimen Gewehr ist den Engländern in die Hände gefallen.', immelmann_blatt: 'Du hast gesehen, wie Immelmanns Propeller brach, bevor er fiel.', fe_sieg: 'Du hast an Immelmanns letztem Abend einen englischen Zweisitzer abgeschossen.', takt_gemeldet: 'Du hast gemeldet, dass Immelmann sich wohl selbst den Propeller zerschossen hat.', takt_verschwiegen: 'Du hast über Immelmanns Propeller den Mund gehalten.',
   marcoing_sieg: 'Du hast am 17. September 1916 über Marcoing unter Boelckes Augen einen Engländer abgeschossen.', zu_frueh: 'Du bist über Marcoing losgeflogen, bevor Boelcke das Zeichen gab.', becher: 'Du hast dir für einen Luftsieg einen silbernen Becher machen lassen.',
+  junge_mit: 'Du hast im Februar 1915 einen verwundeten Musketier aus der Champagne herausgeflogen. Er hieß Mertens und hat sein Bein behalten.', platten_mit: 'Du hast im Februar 1915 die Bilder von den französischen Batterien aus der Champagne herausgeflogen.', platten_geholt: 'Du bist nachts zu Fuß zurückgegangen und hast die Fotoplatten geholt.',
+  feuerschiff: 'Du hast 1915 mitten in der Nordsee ein holländisches Feuerschiff gefunden, nur nach Kompass und Uhr.', hindenburg: 'Eine Brieftaube namens Hindenburg hat dich 1915 aus der Nordsee gerettet.', motor_see: 'Du hast 1915 mitten in der Nordsee auf dem Schwimmer gestanden und den Motor repariert.',
+  see_sieg: 'Du hast im September 1916 vor Zeebrugge ein englisches Seeflugzeug abgeschossen.', geborgen: 'Du bist neben zwei abgeschossenen Engländern gewassert und hast sie auf deinen Schwimmern in den Hafen gebracht.', see_liegen: 'Du hast zwei Engländer auf einem sinkenden Flugzeug stehen sehen und bist weitergeflogen.', ames_zettel: 'Du hast über Dünkirchen einen Zettel abgeworfen: Ames und Doyle leben.',
+  bahnhof_getroffen: 'Du hast im Mai 1916 bei Verdun nachts einen Bahnhof voller Granaten getroffen.', lazarett_getroffen: 'Du hast im Mai 1916 bei Verdun nachts Bomben auf ein Lazarett geworfen.', bomben_mit: 'Du hast im Mai 1916 vier Bomben wieder mit nach Hause gebracht, weil neben dem Bahnhof ein Lazarett stand.', lazarett_karte: 'Du hast dafür gesorgt, dass ein französisches Lazarett auf eure Karte kam.', lazarett_gesagt: 'Du hast gemeldet, dass du ein Lazarett getroffen hast. Aufgeschrieben hat es niemand.', lazarett_verschwiegen: 'Du hast ein Lazarett getroffen und „Zielraum“ gemeldet.',
+  schlok: 'Du hast im August 1916 mit dem Riesenflugzeug den Bahnhof Schlok getroffen.', motor_flug: 'Du bist 1916 im Flug auf den Flügel eines Riesenflugzeugs geklettert und hast den Motor repariert.', krahl_haende: 'Der Motorenwart Krahl hat sich 1916 die Hände verbrannt, weil du den heißen Motor nicht abgestellt hast.', krahl_ehrlich: 'Du hast Krahl gesagt, dass du seinen Zettel gelesen hattest.', krahl_gelogen: 'Du hast Krahl gesagt, man habe seinen Zettel nicht lesen können.',
   nl_bein: 'Du hast Egon von Rathen 1916 durch das Niemandsland getragen, und er hat sein Bein behalten.', nl_beinab: 'Du hast Egon von Rathen 1916 durch das Niemandsland getragen. Sein Bein war nicht zu retten.',
   nl_egonweg: 'Egon von Rathen ist am 16. November 1916 im Niemandsland geblieben, und du bist ohne ihn heimgekommen.', nl_gefangen: 'Du bist am 16. November 1916 zwischen den Gräben gefangen genommen worden.',
   nl_wasser: 'Du hast einem Engländer im Trichter dein Wasser gegeben. Er hieß Arthur.', nl_granaten: 'Du hast einem Engländer im Trichter die Handgranaten genommen und das Wasser behalten.',
@@ -94,6 +99,46 @@ einsaetze: { // Flüge (src/k2/flug) und Nächte zu Fuß (src/k2/boden): meldet 
     { g: 1, aus: 'not', w: '', zahl: { wunde: 1 }, t: 'Vierzehn Engländer über dem Bahnhof von Marcoing. Du siehst den vor dir und nicht den daneben. Der Motor fängt an zu klopfen, und du suchst dir ein Stoppelfeld.' },
     { g: .4, aus: 'gefangen', w: '', zahl: {}, t: 'Du jagst den letzten nach Westen, immer noch ein Stück. Boelcke hat gesagt: der Rückweg. Es fällt dir ein, als der Motor steht.' },
     { g: .3, aus: 'bruch', w: 'zu_frueh', zahl: { wunde: 1 }, t: 'Vierzehn Engländer über dem Bahnhof von Marcoing, und Boelcke fliegt im Kreis. Du hältst es nicht aus. Einer von vierzehn sieht dich kommen, das genügt.' } ] },
+  bergung: { modul: 'flug', n: 'Hinter dem Wäldchen', art: 'Flug', wahl: ['Einsteigen. Du bist Monteur, aber du kannst es.', 'Den Morgen nur erzählen lassen.'], laedt: 'Im Osten wird es grau …', probe: { stn: 'montf', kennt: 'otto' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Morgen im Februar 1915, wenn er als Monteur in die Champagne gegangen ist.', meldet: 'junge_mit platten_mit', raffer: [
+    { g: 3, aus: 'heim', w: 'junge_mit', zahl: {}, t: 'Vor dem Start bringen Krankenträger einen Jungen aus dem Graben, Mertens, achtzehn, das Bein abgebunden. Für ihn und die Kamera zugleich ist die Maschine zu schwach. Du hebst die Kamera hinaus. Hinter euch schlagen Granaten ein, und eine halbe Stunde später geht vor dem Lazarett von Vouziers die Sonne auf.' },
+    { g: 3, aus: 'heim', w: 'platten_mit', zahl: {}, t: 'Vor dem Start bringen Krankenträger einen Jungen aus dem Graben, Mertens, achtzehn, das Bein abgebunden. Für ihn und die Kamera zugleich ist die Maschine zu schwach. Er wartet auf den Wagen. Du fliegst mit achtzehn Fotoplatten.' },
+    { g: 1.5, aus: 'heim', w: 'junge_mit, platten_mit', zahl: {}, t: 'Vor dem Start bringen Krankenträger einen Jungen aus dem Graben, Mertens, achtzehn, das Bein abgebunden. Du nimmst ihn mit und die Kamera auch. Die Maschine braucht den ganzen Acker und dann noch den Graben. Sie fliegt.' },
+    { g: .5, aus: 'graben', w: '', zahl: {}, t: 'Du gibst Gas, und die Kreide klebt an den Rädern. Der Acker hört früher auf, als du dachtest.' },
+    { g: .5, aus: 'bruch', w: 'platten_mit', zahl: {}, t: 'Ein Voisin hängt sich an dich, mit einem Maschinengewehr, so groß wie eine Nähmaschine. Du siehst nach hinten. Vorn steht eine Kiefer.' } ] },
+  kompass: { modul: 'flug', n: 'Nach Kompass', art: 'Flug', wahl: ['Einsteigen und das Schiff suchen.', 'Den Tag nur erzählen lassen.'], laedt: 'Carstens prüft den Korb mit der Taube …', probe: { stn: 'seef' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Tag im Frühjahr 1915, wenn er zu den Seefliegern nach Zeebrugge gegangen ist.', meldet: 'feuerschiff hindenburg motor_see', raffer: [
+    { g: 3, aus: 'heim', w: 'feuerschiff, motor_see', zahl: { genau: 2 }, t: 'Der Wind schiebt euch nach Osten, und du hältst dagegen, bis aus dem Dunst ein rotes Schiff kommt. Die Holländer halten eine Tafel hoch: „Koffie?“ Auf dem Heimweg stirbt der Motor. Du kletterst hinaus auf den Schwimmer und wechselst die Kerzen, und Carstens hält dich am Gürtel.' },
+    { g: 1.5, aus: 'taube', w: 'feuerschiff, hindenburg', zahl: { genau: 2 }, t: 'Aus dem Dunst kommt das rote Schiff, genau dort, wo es sein soll. Auf dem Heimweg stirbt der Motor. Ihr sitzt auf dem Wasser, und Carstens lässt Hindenburg fliegen. Er fliegt in die falsche Richtung.' },
+    { g: 1.5, aus: 'taube', w: 'hindenburg', zahl: { genau: 1 }, t: 'Ihr sucht das Feuerschiff, bis es das Benzin nicht mehr erlaubt. Dann stirbt der Motor. Ihr sitzt auf dem Wasser, und Carstens lässt Hindenburg fliegen. Er fliegt in die falsche Richtung.' },
+    { g: 1.5, aus: 'schiff', w: 'feuerschiff', zahl: { genau: 1 }, t: 'Aus dem Dunst kommt das rote Schiff, ein Stück weiter rechts als gedacht. Auf dem Heimweg stirbt der Motor. Ihr sitzt auf dem Wasser, und im Westen raucht etwas. Du schießt Rot, zweimal.' },
+    { g: .4, aus: 'kiel', w: 'feuerschiff, hindenburg', zahl: {}, t: 'Auf dem Heimweg stirbt der Motor. Du setzt sie aufs Wasser, quer zur Welle, und dann hängt ihr kopfüber in den Gurten, und alles ist grün.' },
+    { g: .3, aus: 'bruch', w: 'feuerschiff', zahl: {}, t: 'Ihr findet das Schiff und ihr findet auch zurück. Nur die letzten zwanzig Meter vor der Mole findet ihr schlecht.' } ] },
+  seekampf: { modul: 'flug', n: 'Der dritte Zylinder', art: 'Flug', wahl: ['Zur Maschine laufen und starten.', 'Den Morgen nur erzählen lassen.'], laedt: 'Zwei Mann schieben dich von der Rampe …', probe: { stn: 'seej' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Morgen im September 1916, wenn er in Zeebrugge ein Jagdflugzeug auf Schwimmern fliegt.', meldet: 'see_sieg geborgen see_liegen', raffer: [
+    { g: 3, aus: 'geborgen', w: 'see_sieg, geborgen', zahl: { siege: 1 }, t: 'Du kommst von unten, wo der Beobachter nicht hinschießen kann. Der Propeller bleibt stehen, und die Short gleitet aufs Wasser und fängt an zu sinken. Zwei Männer stehen auf dem Rumpf. Du landest daneben. Jeder bekommt einen Schwimmer, und ihr rollt zur Mole.' },
+    { g: 2, aus: 'heim', w: 'see_sieg, see_liegen', zahl: { siege: 1 }, t: 'Du kommst von unten, wo der Beobachter nicht hinschießen kann. Der Propeller bleibt stehen, und die Short gleitet aufs Wasser und fängt an zu sinken. Zwei Männer stehen auf dem Rumpf. Einer winkt. Du fliegst einen Kreis und dann nach Hause.' },
+    { g: 2, aus: 'heim', w: '', zahl: { mole: 1 }, t: 'Der Beobachter schießt gut, und du kommst nicht nah genug heran. Drei Bomben fallen auf die Mole. Dann sind sie im Dunst.' },
+    { g: 1, aus: 'heim', w: '', zahl: {}, t: 'Sie sehen dich kommen und werfen ihre Bomben ins Wasser. Dann sind sie im Dunst.' },
+    { g: 1, aus: 'not', w: '', zahl: { wunde: 1 }, t: 'Der Beobachter schießt gut. Dein Motor steht zuerst, und dann sitzt du auf dem Wasser.' },
+    { g: .3, aus: 'bruch', w: '', zahl: { wunde: 1 }, t: 'Du siehst nur noch die Short. Die Welle siehst du nicht.' } ] },
+  nachtflug: { modul: 'flug', n: 'Dem Fluss nach', art: 'Flug', wahl: ['Einsteigen. Vier Bomben, kein Licht.', 'Die Nacht nur erzählen lassen.'], laedt: 'Die Lampen brennen nur, bis ihr in der Luft seid …', probe: { stn: 'kag', kennt: 'egon' },
+    schluss: 'Im Leben von Hannes Wieland kommt diese Nacht im Mai 1916, wenn er bei einer Kampfstaffel vor Verdun fliegt.', meldet: 'bahnhof_getroffen lazarett_getroffen bomben_mit', raffer: [
+    { g: 3, aus: 'heim', w: 'bahnhof_getroffen', zahl: {}, t: 'Ihr fliegt die Maas hinauf, und unten blinkt die Front. Vor den Scheinwerfern stellst du den Motor ab und gleitest. Neben dem Bahnhof stehen Zelte, und im Gras liegt ein weißes Kreuz. Du wirfst sehr genau. Hinter euch fliegt ein Munitionszug in die Luft, einen Wagen nach dem anderen.' },
+    { g: 2, aus: 'heim', w: 'bomben_mit', zahl: {}, t: 'Ihr fliegt die Maas hinauf, und unten blinkt die Front. Vor den Scheinwerfern stellst du den Motor ab und gleitest. Neben dem Bahnhof stehen Zelte, und im Gras liegt ein weißes Kreuz. Du nimmst die Hand vom Bombenhebel und fliegst nach Hause.' },
+    { g: 1.5, aus: 'heim', w: 'lazarett_getroffen', zahl: {}, t: 'Ihr fliegt die Maas hinauf, und unten blinkt die Front. Dann hat euch der Scheinwerfer. Du siehst nichts mehr und wirfst trotzdem. Als es dunkel wird, siehst du die Zelte und das weiße Kreuz davor.' },
+    { g: 1, aus: 'heim', w: '', zahl: {}, t: 'Ihr fliegt die Maas hinauf, und unten blinkt die Front. Vor den Scheinwerfern stellst du den Motor ab und gleitest. Neben dem Bahnhof stehen Zelte mit einem weißen Kreuz davor. Du wirfst früh, weil du an die Zelte denkst, und triffst einen Acker.' },
+    { g: .4, aus: 'bruch', w: 'bahnhof_getroffen', zahl: { wunde: 1 }, t: 'Der Bahnhof brennt hinter euch bis nach Hause. Vor euch ist es dunkel. Du nimmst eine Wiese für den Platz.' },
+    { g: .3, aus: 'drueben', w: '', zahl: { wunde: 1 }, t: 'Der Scheinwerfer hält euch fest, und du drückst, um herauszukommen. Du drückst zu lange.' } ] },
+  riese: { modul: 'flug', n: 'Der Riese', art: 'Flug', wahl: ['Einsteigen. Du sitzt am Steuer.', 'Die Nacht nur erzählen lassen.'], laedt: 'Drei Motoren laufen warm, einer nach dem anderen …', probe: { stn: 'ries' },
+    schluss: 'Im Leben von Hannes Wieland kommt diese Nacht im August 1916, wenn er zu den Riesenflugzeugen gegangen ist.', meldet: 'schlok motor_flug krahl_haende', raffer: [
+    { g: 2, aus: 'heim', w: 'schlok, motor_flug', zahl: {}, t: 'Kurz vor der Front läutet Krahl zweimal. Der linke Motor läuft heiß. Du gibst dem zweiten Piloten das Steuer und kletterst hinaus auf den Flügel, dreihundert Meter über Kurland. Es ist die Ölleitung. Krahl klopft, du gießt nach. Eine halbe Stunde später fallen acht Bomben auf Schlok.' },
+    { g: 2, aus: 'heim', w: 'schlok', zahl: {}, t: 'Kurz vor der Front läutet Krahl zweimal. Der linke Motor läuft heiß. Du stellst ihn ab und fliegst mit zweien weiter, bis er wieder anspringt. Er klingt beleidigt. Acht Bomben fallen auf Schlok.' },
+    { g: 1.5, aus: 'heim', w: 'schlok, krahl_haende', zahl: {}, t: 'Kurz vor der Front läutet Krahl zweimal. Der linke Motor läuft heiß. Ihr fliegt weiter, denn es sind nur noch zwölf Minuten. Nach den Bomben brennt das Lager. Krahl löscht es, bevor jemand fragt, womit.' },
+    { g: 2, aus: 'umkehr', w: '', zahl: {}, t: 'Kurz vor der Front läutet Krahl zweimal. Der linke Motor läuft heiß. Der Kommandant sieht dich an, und du drehst um.' },
+    { g: .5, aus: 'not', w: 'schlok', zahl: {}, t: 'Der Bahnhof brennt, und auf dem Heimweg bleibt erst der linke Motor stehen und dann der rechte. Mit einem kann man nur noch aussuchen, wo.' },
+    { g: .3, aus: 'bruch', w: 'schlok', zahl: { wunde: 1 }, t: 'Ihr kommt bis über den eigenen Platz. Der Riese fängt langsamer ab, als du denkst.' },
+    { g: .3, aus: 'drueben', w: '', zahl: {}, t: 'Der linke Motor brennt, der rechte hat Splitter. Ihr kommt nicht mehr bis an die eigenen Gräben. Unten ist Sumpf, und der ist weich.' } ] },
   niemandsland: { modul: 'boden', n: 'Niemandsland', art: 'zu Fuß', wahl: ['Losgehen. Du führst Hannes selbst, zu Fuß.', 'Die Nacht nur erzählen lassen.'], laedt: 'Es wird Nacht …', probe: { kennt: 'egon' },
     schluss: 'Im Leben von Hannes Wieland kommt diese Nacht, wenn er im November 1916 an der Westfront fliegt und Egon kennt. Was in ihr geschieht, steht danach in seiner Akte, bis 1955.',
     meldet: 'nl_bein nl_beinab nl_egonweg nl_wasser nl_granaten nl_wehrlos nl_keinschuss nl_wunden', raffer: [
@@ -196,6 +241,7 @@ gefa: { n: 'Gefangen in England', zeit: '1915-07..1916-12', ort: 'Donington Hall
 > Im Winter wird das Schloss geräumt, ihr sollt in ein Barackenlager weiter im Norden. Auf der Fahrt dorthin hält der Lastwagen in einem Dorf, und der Posten geht um die Ecke. Ein Offizier neben dir sagt nur ein Wort.
 offizier: Jetzt.
 > Aus diesem Lager ist bisher ein Einziger bis nach Hause gekommen, ein Marineflieger namens Plüschow. Ihr macht es wie er: zwei Nächte zu Fuß, dann ein holländischer Dampfer. Der Koch fragt nicht, wen er in den Kohlen findet. Zu Weihnachten stehst du wieder in Deutschland.
+{wenn feuerschiff}> Mitten in der Nacht tutet draußen ein Schiff, das sich nicht bewegt. Schouwenbank, sagt der Koch. Er versteht nicht, warum du lachst, und bringt dir Kaffee.
 > Man klopft dir auf die Schulter. Dann fragt man, wo du weiterfliegen willst.
 ?? Wo fliegst du nach der Flucht?` },
 },
@@ -827,6 +873,306 @@ neuling: War ich das? Habe ich den?
 ?> Es passt alles darauf. Erst als die Post fort ist, fällt dir ein, was gefehlt hat.
 ` },
 /* Zu Fuß. Belegt sind der Tag und der Verlust der drei Zweisitzer (siehe src/k2/boden/20-niemandsland.js), alles andere steht im Nachwort der Szene. */
+/* Hinter dem Wäldchen (montf), Nach Kompass (seef), Der dritte Zylinder (seej), Dem Fluss nach (kag), Der Riese (ries) */
+{ id: 'bergung', ort: 'Tahure', art: 'fest', zeit: '1915-02-18..1915-02-28', bei: 'montf', t: `
+# Hinter dem Wäldchen
+@ land nacht regen | doppel 62 70 s120 boden steht kaputt | du l kittel +schluessel | flieger r muede leder haube
+> Februar 1915, in der Champagne. Gestern Mittag ist der Pilot, dessen Maschine du wartest, hinter einem Wäldchen bei Tahure notgelandet, tausend Meter vor den französischen Gräben. Sein Beobachter ist mit einem Streifschuss ins Lazarett gefahren. Die Kamera steht noch im Rumpf.
+> Du hast die ganze Nacht geschraubt, unter einer Zeltbahn, mit der Taschenlampe zwischen den Zähnen. Der Boden ist Kreide und klebt wie Teig. Im Tank ist ein Loch, darin steckt jetzt ein Holzpfropfen. Der Motor läuft.
+> Bald wird es hell. Dann sieht man euch von drüben.
+flieger (muede): Ich kann nicht, Wieland. Ich sehe den Graben da vorn und kann nicht. Flieg du.
+held: Ich bin Monteur.
+flieger: Das weiß die Maschine nicht.
+! bergung
+:heim
+{wenn hier.junge_mit & hier.platten_mit}-> beides
+{wenn hier.junge_mit}-> junge
+@ zelt | offizier l +brief | du mr kittel barhaupt
+> Der Hauptmann hält die Platten gegen das Licht, eine nach der anderen. Am Nachmittag schießt die eigene Artillerie, und man hört bis hierher, dass sie jetzt weiß, wohin.
+@ dorf regen | lkw 50 78 s110 | sani l | du r kittel barhaupt
+> Der Wagen mit Mertens kommt um ein Uhr. Du hilfst beim Ausladen. Er lebt. Das Bein hat nicht so lange gewartet.
+mertens (muede): Haben die Bilder was genützt?
+? „Ja.“ {nerven +1}
+?> Er denkt darüber nach. „Dann ist es ja gut“, sagt er und meint es auch noch so.
+? „Ich weiß es nicht.“ {wissen +1}
+?> „Sagen Sie es mir, wenn Sie es wissen“, sagt er. Du hast es ihm nie gesagt, weil es dir auch keiner gesagt hat.
+-> nachwort
+:junge
+@ lazarett | arzt l | mertens m liegt | du r kittel barhaupt
+arzt: Eine Stunde später, und ich hätte nur noch sägen können.
+mertens (froh): Ich habe heute als Erster die Sonne gesehen. Vor allen in Köln. Das glaubt mir keiner.
+@ zelt | offizier l zorn | du mr kittel barhaupt
+> Dem Hauptmann ist es gleich, wer die Sonne gesehen hat.
+offizier (zorn): Achtzehn Platten, Wieland. Die liegen jetzt hinter einem Wäldchen im Dreck. Wissen Sie, was die wert sind?
+? „Nein, Herr Hauptmann. Was ist ein Bein wert?“ {ruf_truppe +1}
+?> Er sieht dich lange an. Du bekommst drei Tage Arrest, und am ersten Abend steht eine Flasche Rotwein vor der Tür. Es ist die Marke, die der Hauptmann trinkt.
+? „Jawohl. Ich hole sie heute Nacht.“ {motor +1, nerven +1, platten_geholt}
+?> Du gehst zu Fuß, mit einem Krankenträger, der den Weg kennt. Drei Platten sind heil. Auf der dritten sieht man die Batterie, die auf euch geschossen hat.
+-> nachwort
+:beides
+{dann ruf_truppe +1}
+@ lazarett | arzt l | mertens m liegt | du r kittel barhaupt +kamera
+> Es dauert eine Weile, bis man ihn von der Kamera löst. Er hat sie den ganzen Weg mit beiden Armen festgehalten.
+mertens (froh): Mir hat einer gesagt, die ist mehr wert als ich. Da hab ich aufgepasst.
+arzt: Eine Stunde später, und ich hätte nur noch sägen können.
+> Der Hauptmann schreibt ins Dienstbuch, die Maschine sei überladen gewesen. Dann streicht er es wieder durch.
+-> nachwort
+:graben
+{dann nerven +1}
+@ land rauch | bruch 58 80 s110 | flieger l | du mr verband muede
+> Die Maschine steht mit der Nase im eigenen Graben. Elf Stunden Arbeit, und dann vierzig Meter zu wenig Acker.
+{wenn hier.junge_mit}> Mertens liegt schon wieder auf der Trage. „Beinahe“, sagt er. Der Wagen bringt ihn weg, und das Bein hält gerade so lange.
+flieger: Ich hätte es auch nicht geschafft.
+> Er sagt es, damit es dir besser geht. Ein bisschen hilft es.
+-> nachwort
+:bruch
+{dann nerven +1}
+@ land rauch | bruch 58 80 s110 | sani l | du mr verband muede
+{wenn hier.junge_mit}> Mertens ist weich gefallen, nämlich auf dich. Die Sanitäter ziehen euch auseinander und fragen, wer von euch beiden der Verwundete ist.
+{wenn !hier.junge_mit}> Zwei Sanitäter ziehen dich heraus. Die Kamera ist heil. Der Hauptmann kommt selbst, um sie abzuholen.
+:nachwort
+= druck
+# Was davon stimmt
+> Die Winterschlacht in der Champagne dauerte vom 16. Februar bis zum 20. März 1915. Gekämpft wurde auf nassem Kreideboden um ein paar Hügel zwischen Perthes und Beauséjour, und verschoben wurde die Front dabei kaum. Flugzeuge, die zwischen Front und Artillerie notgelandet waren, holte man oft bei Nacht heraus. Dass ein Verwundeter mitflog, war 1915 eine seltene Ausnahme. Mertens, die Platten und dieser Flug sind erfunden.
+` },
+{ id: 'kompass', art: 'fest', zeit: '1915-04-06..1915-05-28', bei: 'seef', t: `
+# Nach Kompass
+@ hafen | see 50 72 s110 boden steht | carstens l leder haube +brief | du r leder haube
+{wenn egon.kennt}> Frühjahr 1915. Egon von Rathen kann Pferde zählen, aber keine Wellen. Für die weiten Flüge gibt man dir Obermaat Carstens mit. Er kommt von der Insel Föhr und ist auf einem Krabbenkutter groß geworden.
+{wenn !egon.kennt}> Frühjahr 1915. Für die weiten Flüge gibt man dir Obermaat Carstens mit. Er kommt von der Insel Föhr und ist auf einem Krabbenkutter groß geworden.
+carstens: Hier sind wir. Und hier liegt ein holländisches Feuerschiff. Dazwischen sind fünfzig Kilometer Wasser, zwei Tonnen und kein einziges Wirtshaus.
+held: Und was machen wir dort?
+carstens: Finden. Mehr nicht. Wer das Schiff findet, findet auch zurück. Erst danach schicken sie Sie dahin, wo einer schießt.
+> Funk habt ihr keinen. Ihr habt einen Kompass, eine Uhr, eine Karte und im Korb die Brieftaube Hindenburg.
+! kompass
+:heim
+@ hafen abend | offizier l +brief | carstens ml lacht leder barhaupt | du r leder barhaupt
+> Ihr seid zwei Stunden überfällig. An der Mole steht der Kapitänleutnant mit der Uhr in der Hand und tut, als stünde er immer dort.
+{wenn hier.genau >= 2}carstens (froh): Auf den Strich, Herr Kapitänleutnant. Beide Male. Ich habe es mit Tinte eingetragen.
+{wenn hier.genau < 2}carstens: Wir haben es gefunden, Herr Kapitänleutnant. Es lag nur nicht da, wo wir zuerst waren.
+offizier: Und die zwei Stunden?
+held: Die waren wir auf dem Wasser. Obendrauf.
+> Er sieht deine schwarzen Hände an, dann den Motor. Dann zieht er seine Handschuhe aus und gibt sie dir. Er sagt nichts dazu, und du sollst offenbar auch nichts sagen.
+-> nachwort
+:taube
+@ meer abend | see 56 62 s150 | carstens l nah muede leder haube | du r nah leder haube
+> Danach gibt es nichts mehr zu tun als zu schöpfen. Carstens erzählt von Föhr, vom Walfang und von seiner Frau, und nach der dritten Stunde von allen dreien gleichzeitig.
+{wenn hier.genau >= 2}> Nach fünf Stunden kommt ein Torpedoboot, genau auf euch zu. Das Kreuz auf der Karte war auf eine halbe Meile richtig.
+{wenn hier.genau < 2}> Nach elf Stunden kommt ein Torpedoboot. Es hat euch sechs davon dort gesucht, wo auf der Karte das Kreuz war.
+@ hafen nacht | matrose l +lampe | carstens mr leder barhaupt | du r leder barhaupt
+> Im Taubenschlag sitzt Hindenburg mit dickem Hals und tut, als wäre nichts gewesen.
+matrose: Er war erst in Ostende. Da haben sie ihn weitergeschickt.
+-> nachwort
+:schiff
+% holland 3, trawler 1 kann.gefangen
+:holland
+@ meer | schiff 66 60 s130 | matrose l weit | carstens ml leder haube | du r leder haube
+> Das Schiff dreht bei. Am Heck steht in weißen Buchstaben „Vlissingen“. Der Kapitän beugt sich über die Reling und sieht erst das Kreuz auf eurem Flügel an und dann, sehr lange, den Himmel.
+fremder: Ik heb niemand gezien.
+> Holland ist neutral. Eigentlich müsste er euch mitnehmen, und ihr säßet dort bis zum Ende des Krieges hinter Draht. Stattdessen lässt er eine Kanne Kaffee am Seil herunter und schleppt euch bis vor die Küste. Dann wirft er die Leine los und fährt weiter. Er hat ja niemanden gesehen.
+-> nachwort
+:trawler
+{dann nerven +1, nach gefa}
+@ meer | boot 58 60 s120 | tommy l +gewehr | carstens mr leder barhaupt | du r leder barhaupt
+> Erst auf hundert Meter siehst du die Flagge und die kleine Kanone am Bug. Es ist ein Fischdampfer, aber er fischt nicht mehr.
+englaender: Morning, gentlemen. Any luck?
+> Sie holen euch an Bord. Carstens hat nur eine Bitte: Er möchte den Vogel fliegen lassen. Die Engländer beraten. Dann schreibt der Kapitän selbst etwas auf den Zettel am Bein. „Both well.“ Zwei Tage später weiß man in Zeebrugge, dass ihr lebt.
+-> nachwort
+:kiel
+{dann nerven +1}
+@ meer abend | see 58 66 s140 kaputt | carstens l nah muede leder barhaupt | du r nah muede leder barhaupt
+> Die Maschine schwimmt auf dem Rücken, und ihr sitzt darauf. Carstens hat Hindenburg losgelassen, bevor er sich selbst festgehalten hat. In der ersten Stunde redet ihr. In der vierten zählt ihr abwechselnd bis hundert, damit keiner einschläft.
+> Das Torpedoboot kommt kurz vor der Dunkelheit. Der Bootsmann fragt, wer von euch „hundert“ gerufen hat.
+-> nachwort
+:bruch
+{dann nerven +1}
+@ hafen regen | matrose l +lampe | carstens ml verband muede | du r verband
+> Man holt euch mit dem Bootshaken heraus, einen nach dem anderen, dann den Korb. Der Taubenwart nimmt nur den Korb.
+:nachwort
+= druck
+# Was davon stimmt
+> Von der Mole in Zeebrugge aus flog die Marine seit Dezember 1914 mit Schwimmerflugzeugen über die südliche Nordsee, nach Kompass, Uhr und Schaumstreifen. Das holländische Feuerschiff Schouwenbank lag dort als neutraler Punkt auf See. Funk hatten 1915 erst wenige Maschinen, darum flogen Brieftauben mit. Wer mit totem Motor aufs Wasser musste, konnte nur warten, wer ihn zuerst fand. Carstens, die Taube Hindenburg und dieser Flug sind erfunden.
+` },
+{ id: 'seekampf', art: 'fest', zeit: '1916-09-04..1916-09-28', bei: 'seej', t: `
+# Der dritte Zylinder
+@ hafen | see 50 72 s110 boden steht | matrose l zeigt | du r leder haube +glas
+> September 1916. Seit dem Sommer habt ihr eigene Jagdmaschinen auf Schwimmern. Die Engländer kommen trotzdem und werfen ihre Bomben auf die Mole, hinter der die U-Boote ein- und auslaufen.
+> Du sitzt auf einer Kiste und frühstückst. Da läutet am Molenkopf die Glocke.
+matrose (ruft): Zwei! Von Norden! Dick wie Milchkannen!
+! seekampf
+:geborgen
+{dann ruf_truppe +1, nerven -1}
+@ hafen | ames l barhaupt | doyle ml barhaupt | matrose m weit | du r leder barhaupt
+> Auf der Mole stehen vierzig Matrosen und klatschen. Man weiß nicht genau, für wen. Ames, der Pilot, ist aus Norwich und friert. Doyle, der Beobachter, hat schon eine Zigarette.
+ames: You fly rather well, you know. For a man in a wardrobe.
+doyle (lacht): Er sagt, Sie fliegen gut. Den Rest übersetze ich nicht.
+offizier: Sie haben mit einer Maschine, die dem Kaiser gehört, auf offener See gehalten, Wieland. Dafür kann ich Sie einsperren oder vorschlagen.
+> Er entscheidet sich für keins von beidem. Bevor man die zwei fortbringt, dreht Ames sich noch einmal um. Seine Frau wird heute Abend ein Telegramm bekommen, sagt Doyle. Darin wird „vermisst“ stehen.
+?? Was tust du für die beiden?
+? Morgen früh über Dünkirchen fliegen und einen Zettel abwerfen: „Ames und Doyle leben.“ {ames_zettel, ruf_truppe +1}
+?> Du gehst auf hundert Meter hinunter. Keiner schießt. Ein Mann hebt die Hülse auf, liest und schwenkt die Mütze. Der Kapitänleutnant erfährt es aus einer englischen Zeitung und streicht dich von einer Liste.
+? Den Zettel dem Roten Kreuz mitgeben. {wissen +1}
+?> Es geht über die Schweiz und braucht fünf Wochen. In diesen fünf Wochen hat Frau Ames ihr Haus in Norwich zum Vermieten angezeigt.
+-> nachwort
+:heim
+{wenn hier.see_liegen}-> liegen
+@ hafen | matrose l | offizier ml +brief | du r leder barhaupt
+{wenn hier.mole}> Auf der Mole räumen sie Steine beiseite. Zwei Mann liegen unter einer Plane, und der Obermaat bindet die Ecken fest.
+{wenn !hier.mole}> Auf der Mole ist nichts zu sehen als drei neue Krater im Wasser, und die sind schon wieder glatt.
+offizier: Weg?
+held: Weg, Herr Kapitänleutnant.
+> Er schreibt es auf. „Weg“ ist ein kurzes Wort. In die Spalte passt es gerade so.
+-> nachwort
+:liegen
+% gefunden 2, leer 2
+:gefunden
+@ hafen | matrose l | ames ml barhaupt muede | doyle m barhaupt | du r leder haube
+> Nach zwei Stunden läuft das Torpedoboot ein. Unter den Decken sitzen zwei Männer. Einer hebt den Arm, genau so, wie er es auf dem sinkenden Rumpf getan hat. Du bist nicht sicher, ob es ein Gruß ist.
+-> nachwort
+:leer
+{dann nerven +2, schuld +1}
+@ hafen regen | matrose l +hut | du mr leder barhaupt
+> Das Torpedoboot findet einen Schwimmer, einen Ölfleck und eine Lederkappe. Der Bootsmann legt sie dir hin, denn es ist ja dein Luftsieg. Innen steht mit Tinte ein Name: Ames.
+-> nachwort
+:not
+@ hafen | boot 50 72 s100 | matrose l lacht | du r leder barhaupt
+> Ein Boot schleppt dich herein. Der Obermaat steht am Bug und erklärt dir den ganzen Weg, was eine Möwe besser gemacht hätte.
+-> nachwort
+:bruch
+{dann nerven +1}
+@ hafen regen | matrose l | du mr verband muede
+> Dich holen sie mit dem Haken heraus. Die Maschine holt keiner.
+:nachwort
+{wenn hier.wunde}{dann verwundet +1}
+= druck
+# Was davon stimmt
+> Ab dem Sommer 1916 schützten einsitzige Rumpler-Seeflugzeuge die deutschen Stationen in Zeebrugge und Ostende. Am 31. August 1916 schoss ein Flieger der Station damit eine englische Short ab. Dass Seeflieger neben ihren Gegnern wasserten und sie bargen, kam auf beiden Seiten vor, ebenso Zettel über dem feindlichen Hafen, wer noch lebt. Ames, Doyle und dieser Kampf sind erfunden.
+` },
+{ id: 'nachtflug', ort: 'Stenay', art: 'fest', zeit: '1916-05-06..1916-05-30', bei: 'kag', t: `
+# Dem Fluss nach
+@ zelt nacht +tisch | offizier l zeigt +lampe | [egon.kennt ? egon | flieger] ml leder haube | du r leder haube
+> Mai 1916. Seit Februar wird um Verdun gekämpft. Alles, was die Franzosen dort brauchen, kommt über eine Straße und eine schmale Bahn.
+offizier: Bahnhof Baleycourt, westlich der Stadt. Dort laden sie nachts Granaten aus. Vier Bomben. Kein Licht an Bord. Und wenn Sie heimkommen, schießen Sie Grün, sonst schießen wir.
+{wenn egon.kennt}egon: Was steht neben dem Bahnhof?
+{wenn !egon.kennt}flieger: Was steht neben dem Bahnhof?
+offizier: Auf meiner Karte steht da nichts.
+! nachtflug
+:heim
+{wenn hier.lazarett_getroffen}-> zelte
+{wenn hier.bomben_mit}-> mit
+{wenn hier.bahnhof_getroffen}-> zuege
+@ zelt | offizier l +brief | du mr leder barhaupt
+> Vier Löcher in einem Rübenacker. In eurem Bericht werden daraus „Einschläge im Zielraum“, denn ein Rübenacker ist ja auch ein Raum. In der nächsten Nacht fliegen andere.
+-> nachwort
+:zuege
+@ zelt | offizier l +kamera | du mr leder barhaupt
+> Am Mittag steht der Rauch noch immer über den Hügeln. Ein Aufklärer bringt ein Bild mit. Wo der Bahnhof war, ist ein Loch. Daneben stehen, sauber in vier Reihen, die Zelte. Mit der Lupe erkennt man das Kreuz.
+offizier (froh): Saubere Arbeit. Was sind das für Zelte?
+? „Ein Lazarett. Es gehört auf die Karte, Herr Hauptmann.“ {lazarett_karte, wissen +1}
+?> Er malt ein kleines Kreuz auf die Karte und bläst die Tinte trocken. Danach fliegt eure Staffel den Bahnhof nicht mehr an. Eine andere Staffel hat eine andere Karte.
+? „Zelte eben.“ {nerven +1}
+?> Er klebt das Bild ins Buch. Dein Beobachter hat dir zugehört und schraubt sehr langsam seine Feldflasche zu.
+-> nachwort
+:mit
+@ zelt | offizier l +brief | du mr leder barhaupt
+offizier: Vier Bomben hin, vier Bomben zurück. Was war?
+? „Nebel über dem Ziel.“ {nerven -1}
+?> Er schlägt die Zeltbahn zurück. Man sieht jeden Hügel bis Verdun. „Nebel“, schreibt er. [weihnacht_nebel ? Es ist nicht das erste Mal, dass du ihn siehst. | Er hat eine sehr ordentliche Schrift.]
+? „Neben dem Bahnhof steht ein Lazarett.“ {lazarett_karte, wissen +1}
+?> „Dann muss man eben genauer werfen.“ Zwei Nächte später fliegt eine andere Besatzung hin. Beim Frühstück fragst du, ob sie die Zelte gesehen haben. Einer fragt zurück: Welche Zelte?
+-> nachwort
+:zelte
+{dann nerven +3, schuld +2}
+@ flugplatz abend | doppel 64 70 s120 boden steht | [egon.kennt ? egon | flieger] ml leder haube muede | du mr leder haube muede
+> Der Motor steht seit einer halben Stunde, und keiner von euch ist ausgestiegen. Der Wart klopft an den Rumpf und fragt, ob jemand verletzt ist.
+@ zelt | offizier l +brief | du mr leder barhaupt
+offizier: Hier steht, Sie haben getroffen. Was haben Sie getroffen?
+? „Zelte. Davor lag ein weißes Kreuz.“ {lazarett_gesagt, folge zelte_zeitung 1916-06-10..1916-10-30}
+?> Er legt den Stift hin. „Das können Sie bei Nacht nicht gesehen haben“, sagt er. Es ist kein Vorwurf. Es ist ein Angebot. Du nimmst es nicht an, und er schreibt es trotzdem so auf.
+? „Den Zielraum.“ {lazarett_verschwiegen, folge zelte_zeitung 1916-06-10..1916-10-30}
+?> Er nickt sofort. Dein Beobachter steht auf und geht hinaus. Zum Essen kommt er nicht.
+-> nachwort
+:bruch
+{dann nerven +1}
+@ land nacht | bruch 60 80 s110 | soldat l +lampe | du mr verband muede
+> Eine Feldküche findet euch. Der Koch leuchtet erst auf das Kreuz am Rumpf, dann auf euch, und stellt den Kaffee auf den Flügel.
+-> nachwort
+:drueben
+{dann nerven +2, ruf_truppe +1}
+@ front nacht | [egon.kennt ? egon | flieger] l muede barhaupt | du mr muede barhaupt
+> Es sind drei Kilometer, und ihr braucht zwei Nächte. Am Tag liegt ihr in einem Keller ohne Haus. In der zweiten Nacht fragt euch jemand auf Deutsch nach der Parole. Ihr kennt sie nicht. Dein Beobachter sagt ihm so lange, was er von ihm hält, bis der Posten überzeugt ist.
+:nachwort
+{wenn hier.wunde}{dann verwundet +1}
+= druck
+# Was davon stimmt
+> Vor Verdun lagen 1916 zeitweise vier deutsche Kampfgeschwader. Sie bombardierten Bahnhöfe, Lager und Straßen hinter der Front, bei Tag und immer öfter bei Nacht. In Baleycourt nahmen die Franzosen täglich bis zu zweitausend Verwundete auf, der Schriftsteller Georges Duhamel hat dort operiert. Dass das Lager dicht am Bahnhof lag, war gewollt: Von dort fuhren die Lazarettzüge ab. Das Lazarett im nahen Vadelaincourt wurde im August 1917 wirklich von deutschen Fliegern getroffen. Der Angriff in dieser Szene ist erfunden.
+` },
+{ id: 'zelte_zeitung', art: 'folge', zeit: '1916-06-10..1916-10-30', bei: 'kag', wenn: 'lazarett_gesagt | lazarett_verschwiegen', t: `
+@ messe +tisch | flieger l lacht +glas | [egon.da ? egon | offizier] ml barhaupt +zeitung | du r barhaupt
+> In der Messe liegt eine Schweizer Zeitung, zwei Wochen alt. Dein Beobachter hat eine Seite nach außen gefaltet und sie neben deinen Teller gelegt. Sechs Zeilen. „Fliegerangriff auf ein Lazarett bei Verdun.“ Darunter steht eine Zahl.
+?? Was machst du mit dem Blatt?
+? Die Zahl lesen. {nerven +1, wissen +1}
+?> Du liest sie einmal. Danach weißt du sie, und du wirst sie noch wissen, wenn du die Namen der Bahnhöfe längst vergessen hast.
+? Den Teller daraufstellen. {nerven +2}
+?> Der Teller hat einen nassen Rand. Als du aufstehst, klebt das Blatt daran, mit der Zahl nach oben.
+` },
+{ id: 'riese', ort: 'Alt-Auz', art: 'fest', zeit: '1916-08-08..1916-08-30', bei: 'ries', t: `
+# Der Riese
+@ flugplatz nacht | gotha 62 62 s190 boden steht | krahl l +kanne | offizier ml | du r leder haube
+> August 1916, in Kurland. Das Riesenflugzeug ist so breit wie ein Mietshaus und hat drei Motoren. In den Gondeln zwischen den Flügeln sitzt die ganze Nacht je ein Wart neben seinem Motor und hört zu. Reden kann man bei dem Lärm nicht. Darum gibt es eine Glocke und Zettel.
+krahl (froh): Einmal Glocke heißt: gut. Zweimal heißt: nicht gut. Dreimal habe ich noch nie gebraucht, Herr Wieland.
+offizier: Bahnhof Schlok, hinter der russischen Front. Acht Bomben. Es ist unser erster Einsatz mit dem Ding. Bringen Sie es bitte wieder mit.
+! riese
+:heim
+{wenn hier.schlok}> Drei Tage lang fährt durch Schlok kein Zug. Am vierten fährt wieder einer.
+{wenn !hier.schlok}> Von den acht Bomben sind die meisten im Fluss gelandet. In Schlok gibt es am nächsten Tag vermutlich viel Fisch.
+{wenn hier.krahl_haende}-> haende
+{wenn hier.motor_flug}-> motor
+@ flugplatz abend | krahl l lacht +kanne | du mr leder barhaupt
+> Krahl tätschelt den linken Motor wie eine Kuh.
+krahl: Man muss sie abkühlen lassen, wenn sie sich aufregen. Meine Frau macht das mit mir auch so.
+-> nachwort
+:motor
+{dann ruf_truppe +1}
+@ flugplatz abend | krahl l lacht +flasche | offizier ml | du mr leder barhaupt
+> Der Kommandant erzählt es in der Messe, und mit jedem Mal wird der Flügel länger, auf dem du gestanden hast. Krahl erzählt nichts. Er stellt dir ein Bier hin und läutet dreimal mit dem Löffel ans Glas.
+krahl: Dreimal. Das ist jetzt Ihres.
+-> nachwort
+:haende
+{dann nerven +1, schuld +1}
+@ lazarett | krahl l sitzt verband muede | du mr leder barhaupt
+> Krahl hat beide Hände in Verbänden, so dick wie Boxhandschuhe. Der Arzt sagt, sie heilen. Er sagt nicht, wozu man sie danach noch brauchen kann.
+krahl: Zehn Minuten oder gar nicht mehr. Das habe ich doch geschrieben, oder?
+? „Ja. Ich habe es gelesen.“ {krahl_ehrlich, ruf_truppe +1}
+?> Er nickt. „Dann war es wenigstens leserlich“, sagt er. Du bleibst, bis es dunkel ist, und hältst ihm die Zigarette.
+? „Man konnte es kaum lesen.“ {krahl_gelogen, nerven +1}
+?> Er sieht auf seine Verbände. „Ölfinger“, sagt er. „Tut mir leid.“
+-> nachwort
+:umkehr
+@ flugplatz abend | offizier l | krahl ml lacht | du mr leder barhaupt
+> Sieben Mann und acht Bomben sind wieder da. Am Morgen baut Krahl das Lager aus und legt es dem Kommandanten auf den Frühstückstisch. Es ist in drei Teilen.
+offizier: Gut. Ich ziehe das Wort „vorsichtig“ zurück.
+-> nachwort
+:not
+{dann nerven +1}
+@ land nacht | bruch 60 78 s130 | krahl l +lampe | du mr muede leder haube
+> Der Riese steht in einem Haferfeld und ist höher als das Bauernhaus. Der Bauer nimmt die Mütze ab. Dann fragt er, wer den Hafer bezahlt.
+-> nachwort
+:bruch
+{dann nerven +1}
+@ land nacht | bruch 60 80 s140 | krahl l +lampe verband | du mr verband muede
+> Der Kommandant weiß, was ein Riesenflugzeug kostet. Er rechnet es laut vor, auf dem Weg zum Verbandplatz, Zylinder für Zylinder. Es scheint ihn zu beruhigen.
+-> nachwort
+:drueben
+{dann nerven +2, ruf_truppe +1}
+@ land nacht regen birken | krahl l muede +lampe | offizier ml muede | du r muede leder haube
+> Zwischen euch und den eigenen Gräben liegt der Tirulsumpf. Man geht ihn in einer Reihe und tritt genau dahin, wo der Vordermann gestanden hat. Krahl geht als Erster. Er hat die Glocke abgeschraubt und mitgenommen. Einmal heißt: gut.
+:nachwort
+{wenn hier.wunde}{dann verwundet +1}
+= druck
+# Was davon stimmt
+> Das Riesenflugzeug V.G.O. II lag im Sommer 1916 in Alt-Auz in Kurland und flog im August seine ersten Angriffe gegen Bahnanlagen hinter der russischen Front, darunter Schlok. Es hatte drei Motoren zu 240 PS, 42 Meter Spannweite und in jeder Gondel einen Wart, der die Motoren im Flug abhörte und flickte. Verständigt hat man sich mit Glocken, Zeichen und Zetteln. Krahl, der Zettel und dieser Flug sind erfunden.
+` },
 { id: 'niemandsland', ort: 'An der Ancre', art: 'fest', zeit: '1916-11-16', bei: 'eind kag', wenn: 'egon.da', t: `
 # Niemandsland
 @ luft abend | doppel 36 56 s120 g-24 | brite 80 22 s76 g-30 | brite 92 44 s56 g-30

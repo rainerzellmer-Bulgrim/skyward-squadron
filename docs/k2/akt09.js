@@ -3,6 +3,7 @@
 /* Akt IX: Blitz, 1939–1941. Zeitraffer-Fassung. */
 K2.akt({ nr: 9, titel: 'Blitz', zeit: '1939-09..1941-06-21', frage: 'Einheiten und Einsatzorte',
 fakten: {
+  ames_buerge: 'Der Engländer Ames, den du 1916 abgeschossen und aus dem Meer geholt hast, hat 1939 in London für dich gebürgt.',
   warschau: 'Du warst im September 1939 über Warschau.', fornebu: 'Du bist am 9. April 1940 in Norwegen gelandet.', landstrasse: 'Du hast 1940 auf eine Straße voller Flüchtlinge geschossen.', landstrasse_nein: 'Du hast 1940 eine Straße voller Flüchtlinge nicht angegriffen.',
   rotterdam: 'Du warst am 14. Mai 1940 über Rotterdam.', rotterdam_gedreht: 'Du hast am 14. Mai 1940 die roten Leuchtkugeln gesehen und abgedreht.', coventry: 'Du warst am 14. November 1940 über Coventry.', coventry_gehoert: 'Du hast den Angriff auf Coventry aus England miterlebt.',
   eben_emael: 'Du kennst den Hergang von Eben-Emael aus erster Hand.', kalle_tot: 'Kalle Jessen ist gefallen.', kreta_dorf: 'Du warst dabei, als auf Kreta ein Dorf bestraft wurde.', kreta_gewarnt: 'Du hast auf Kreta ein Dorf gewarnt.',
@@ -419,6 +420,22 @@ udet: Bleiben Sie noch. Der Kaffee ist echt.
 :aus
 @ flugplatz | me109 60 66 s120 boden steht | meister l kinn | du r
 > Der Wart sieht dich an, sieht die Zündkerzen an und schreibt „Feuchtigkeit“. Um Mittag springt der Motor wieder an.
+` },
+{ id: 'ames_zeuge', art: 'fest', zeit: '1939-10-10..1939-12-15', bei: 'ata', wenn: 'geborgen', t: `
+@ amt | herr l barhaupt | herr ml kinn barhaupt | tommy m weit schirm | du r
+> Der Ausschuss will dich noch einmal sehen. In deinen Papieren steht, dass du im letzten Krieg auf Engländer geschossen hast. Ob es jemanden gebe, einen Engländer am besten, der trotzdem für dich spricht?
+> Du hast einen Namen aufgeschrieben und nicht geglaubt, dass es ihn noch gibt. Dann geht die Tür auf.
+ames39: This man shot me down in September 1916.
+> Der Schreiber hört auf zu schreiben.
+ames39: Then he came down and fetched us out of the sea. He still had breakfast on his sleeve.
+doyle39 (lacht): Und sein dritter Zylinder klopfte.
+{wenn ames_zettel}ames39: And he dropped a note over Dunkirk. My wife had it framed.
+> Die drei Herren stecken die Köpfe zusammen. Es dauert nicht einmal eine Minute. Auf der Treppe setzt Ames den Hut auf und sieht dabei auf seine Schuhe. In Norwich hat er ein Haus mit einem leeren Zimmer. Sein Sohn ist seit September bei den Fliegern.
+?? Nimmst du das Zimmer an, für die Sonntage?
+? Ja. {ames_buerge, nerven -2}
+?> Es gibt Tee und einen Kuchen, der nach nichts schmeckt und nach allem riecht. [ames_zettel ? Über dem Kamin hängt dein Zettel, hinter Glas. Die Schrift ist die eines Achtzehnjährigen. | Über dem Kamin hängt ein Stück Schwimmer. Es ist von deiner Maschine, und du fragst nicht, wie er daran gekommen ist.]
+? „Danke. Sie haben genug getan.“ {ames_buerge, nerven +1}
+?> Er nickt. „So did you“, sagt er. Doyle übersetzt es nicht. Er zieht nur den Hut.
 ` },
 { id: 'isle_of_man', art: 'fest', zeit: '1940-05-20..1940-06', bei: 'ata', held: 'alle', t: `
 @ lager | herr l hebt zorn mantel barhaupt | alter_ 40 weit lacht | herr 52 weit lacht | tommy 72 weit helm lacht | du r

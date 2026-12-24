@@ -5,6 +5,7 @@ kalender: { // Tage, an denen man nur an einem Ort sein kann: [was los ist, Frag
   '1934-06-30': ['Hitlers eigene Schlägertruppe, die SA, ist ihm zu mächtig geworden. Seit dem Morgen werden ihre Führer verhaftet und erschossen. In Berlin ist es heiß, und die Leute packen die Badesachen ein.', 'Was tust du an diesem Samstag?'],
 },
 fakten: {
+  akte_gelesen: 'Du hast deine eigene Akte gelesen, weil ein Beamter für fünf Minuten Wasser holen ging.',
   parteibuch: 'Du bist in die NSDAP eingetreten.', kein_parteibuch: 'Du hast den Aufnahmeantrag der NSDAP nicht unterschrieben.', arm_oben: 'Du hast 1934 den Arm gehoben.', arm_unten: 'Du hast 1934 als Einziger in der Reihe den Arm nicht gehoben.',
   columbia_gesehen: 'Du hast vom Flugzeug aus in den Hof des Columbia-Hauses gesehen.', august_haft: 'Dein Vater war 1933 in Haft.', august_geholfen: 'Du hast für deinen Vater 1933 bei einem alten Kommandeur vorgesprochen.', lene_gerettet: 'Der alte Arztbrief hat Lene 1934 vor der Zwangssterilisation bewahrt.', lene_operiert: 'Lene wurde 1934 zwangssterilisiert.',
   lene_versteckt: 'Du hast Lene 1934 aus Berlin fortgebracht, bevor der Bescheid kam.', dorf_bezahlt: 'Du hast 1934 für das Foto aus dem Baltikum bezahlt.', dorf_akte: 'Das Foto aus dem Baltikum liegt bei deiner Personalakte.', datum_entdeckt: 'Ein Beamter hat 1935 dein falsches Geburtsdatum entdeckt.', ahnen_sauber: 'Dein Ahnenpass ist vollständig.', ahnen_gefaelscht: 'In deinem Ahnenpass steht ein erfundener Großvater.', ahnen_luecke: 'In deinem Ahnenpass fehlt ein Großvater.',
@@ -265,6 +266,20 @@ richter: Nach Krankheit. Vorher gesund.
 ?> Über einem Stall in der Mark ist eine Kammer frei, und niemand stellt Fragen. Drei Wochen später rufen sie in Berlin deinen Namen auf, und keiner steht auf.
 ? Hingehen und es ihnen selbst erklären. {lene_operiert, nerven +3}
 ?> Du sprichst langsam und deutlich. Sie sehen dir zu wie einem Kunststück. Das Urteil ist da schon getippt. Zehn Tage später liegst du im Krankenhaus.
+` },
+{ id: 'mertens_amt', ort: 'Berlin', art: 'fest', zeit: '1934-10..1936-05', wenn: 'junge_mit & !bei.fern & !bei.haft', t: `
+@ amt fahne | mertens_amt l +stock | du mr
+> Du brauchst einen Stempel. Der Beamte hinter dem Schalter liest deinen Namen, dann noch einmal, und steht auf. Er zieht das rechte Bein nach.
+mertens_amt: Musketier Mertens. Sie haben mir einmal die Sonne gezeigt.
+> Er schließt die Tür. Dann nimmt er eine Mappe aus einem Schrank, der nicht zu diesem Schalter gehört, und legt sie vor dich hin. Auf dem Deckel steht dein Name.
+mertens_amt: Ich hole mir jetzt ein Glas Wasser. Mit dem Bein dauert das fünf Minuten.
+?? Du bist allein mit deiner Akte. Was tust du?
+? Lesen. {akte_gelesen, wissen +1}
+?> Drei Blätter. Auf dem zweiten steht, wen du besuchst und wie lange du bleibst. Die Uhrzeiten stimmen auf die Minute. Von heute an gehst du zu verschiedenen Zeiten nach Hause.
+? Das oberste Blatt herausnehmen und einstecken. {akte -1, nerven +1}
+?> Mertens kommt zurück und zählt nach. Es fehlt eins. „Vollständig“, schreibt er unten auf den Deckel und drückt den Stempel darauf.
+? Nichts anfassen. Es könnte eine Falle sein.
+?> Er kommt mit einem vollen Glas zurück und sieht, dass die Mappe noch genauso liegt. „Dann eben so“, sagt er und schließt sie weg. Das Wasser hat er dir mitgebracht.
 ` },
 { id: 'arm', ort: 'Berlin', art: 'fest', zeit: '1934-05..1934-09', wenn: '!bei.haft', t: `
 @ menge | fahne 20 74 s110 | fahne 88 74 s110 | herr 7 > gruss | dame 27 > gruss | herr 90 < gruss | du 57 verschraenkt nah

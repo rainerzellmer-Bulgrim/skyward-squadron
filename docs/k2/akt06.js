@@ -3,6 +3,7 @@
 /* Akt VI: Linienverkehr, 1924–1932. Zeitraffer-Fassung. */
 K2.akt({ nr: 6, titel: 'Linienverkehr', zeit: '1924..1932', frage: 'Mitgliedschaften',
 fakten: {
+  krahl_ohr: 'Du hast dem Motorenwart Krahl Arbeit am Prüfstand besorgt, wo man Ohren braucht und keine Hände.',
   lipezk: 'Du warst in der geheimen Fliegerschule in Lipezk.', falscher_name: 'In Moskau liegt eine Akte mit deinem falschen Namen.', maschinenteile: 'Du hast einen Sarg als „Maschinenteile“ nach Hause begleitet.', mutter_gesagt: 'Du hast einer Mutter gesagt, wo ihr Sohn wirklich gestorben ist.',
   kalle_gelehrt: 'Du hast Kalle Jessen das Fliegen beigebracht.', kalle_verantwortung: 'Du hast Kalle gesagt, dass man für das haftet, was man fliegt.', kalle_gehorsam: 'Du hast Kalle gesagt, dass ein guter Flieger nicht fragt.', wahlflug: 'Deine Firma hat 1932 ein Flugzeug für den Wahlkampf der NSDAP vermietet.', wahlflug_nein: 'Du hast 1932 den Wahlflug abgelehnt.',
   tiedge_teilhaber: 'Hermann Tiedge ist dein Teilhaber.', entwurf: 'Du hast ein eigenes Flugzeug entworfen.', motorschaden: 'Du hast 1932 über einem Kartoffelacker einen Motorschaden vorgetäuscht.', himmelswort: 'Du hast ein politisches Wort in den Himmel geschrieben.', thiepval: 'Du hast 1932 an der Somme unter siebzigtausend Namen einen gesucht.', beese_grab: 'Du warst 1925 an Melli Beeses Grab.', konkurs: 'Deine Firma ist pleitegegangen.', taxi: 'Du fährst Taxi in Berlin.', entwurf_durchgewinkt: 'Du hast deinen Entwurf durchwinken lassen, obwohl etwas zitterte.', bild_viktor: 'In deinem Flur hängt ein Bild von Viktor Sand.',
@@ -155,6 +156,27 @@ szenen: [
 ?> Am Ende steht nur noch Käthe neben dir[kaethe.kennt ? . | , ihre alte Flugschülerin.] Sie legt ihre Handschuhe auf die Erde und friert auf dem ganzen Heimweg.
 ? Die Rechnung bezahlen, die sie beim Schlosser offen hat. {beese_grab, geld -1}
 ?> Der Schlosser nimmt nur die Hälfte. Für sie, sagt er, habe er gern gearbeitet.
+` },
+{ id: 'hindenburg25', art: 'fest', zeit: '1925-04-27..1925-05-12', wenn: 'hindenburg & !bei.fern & !bei.ausland', t: `
+@ strasse | herr l homburg | dame ml | du mr barhaupt lacht
+> Hindenburg ist Reichspräsident geworden. An jeder Litfaßsäule hängt der viereckige Kopf. In der ganzen Schlange an der Haltestelle bist du der Einzige, der lachen muss.
+herr (zorn): Was gibt es da zu lachen?
+? „Ich verdanke ihm mein Leben. Er war grau und hatte rote Füße.“ {nerven -1}
+?> Der Herr stellt sich an das andere Ende der Schlange. Die Dame rückt einen Schritt näher und fragt, ob er auch gegurrt habe.
+? „Nichts. Ein alter Bekannter.“
+?> Der Herr nimmt vor dir den Hut ab. Auf dem Haltestellenschild sitzt eine Taube und sieht in die falsche Richtung.
+` },
+{ id: 'krahl25', art: 'fest', zeit: '1925-06..1928-09', wenn: 'krahl_haende & !bei.fern & !bei.ausland', t: `
+@ bahnhof | krahl25 l sitzt +koffer | du mr
+> Vor dem Bahnhof verkauft ein Mann Streichhölzer und Schnürsenkel aus einem Bauchladen. Er trägt Handschuhe, obwohl es warm ist. Du bist schon vorbei, als dir einfällt, woher du ihn kennst.
+krahl25: Nehmen Sie die Schnürsenkel, Herr Wieland. Die Streichhölzer taugen nichts.
+{wenn krahl_ehrlich}krahl25: Alle haben mir gesagt, es war der Motor. Sie haben gesagt, dass Sie es gelesen haben. Das habe ich mir gemerkt.
+{wenn krahl_gelogen}krahl25: Ich übe seitdem schreiben, wissen Sie. Mit den Handschuhen. Damit man es lesen kann.
+?? Was machst du?
+? Ihm eine Stelle am Prüfstand besorgen. Dort braucht man Ohren und keine Hände. {krahl_ohr, nerven -1}
+?> Er sitzt jetzt auf einem Stuhl neben den Motoren und hört zu. Neben ihm steht eine Glocke. Einmal heißt: gut.
+? Alle Schnürsenkel kaufen, die er hat. {geld -1}
+?> Es sind vierzig Paar. Er zählt sie dir einzeln vor, mit zwei Fingern, und es dauert eine halbe Stunde. Du hast nie wieder welche kaufen müssen.
 ` },
 { id: 'nina', art: 'fest', zeit: '1925-08..1928-10', bei: 'lip', rolle: { uebersetzerin: 'neu: nina' }, dann: 'trifft uebersetzerin', t: `
 @ wald birken | uebersetzerin l nah | du r | doppel 60 76 s80 boden steht

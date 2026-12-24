@@ -7,6 +7,7 @@ kalender: { // Tage, an denen man nur an einem Ort sein kann: [was los ist, Frag
   '1923-11-09': ['Ein Brot kostet heute zweihundert Milliarden Mark, und morgen kostet es mehr. In München haben Hitler und seine Leute in der Nacht die Regierung für abgesetzt erklärt. Mittags wollen sie durch die Stadt marschieren.', 'Was tust du an diesem Freitag?'],
 },
 fakten: {
+  becher_brot: 'Du hast 1923 deinen silbernen Siegesbecher gegen zwei Brote getauscht.',
   dorf: 'Du warst dabei, als im Baltikum ein Dorf angezündet wurde.', dorf_gegangen: 'Du bist im Baltikum desertiert, als ein Dorf brennen sollte.', schmuggel: 'Du hast 1921 geschmuggelt.', kartoffeln: 'Du hast im Winter 1923 deine Kartoffeln mit Frau Kasulke geteilt.', kartoffeln_nein: 'Du hast im Winter 1923 Frau Kasulke vor der Tür stehen lassen.',
   willi_geholt: 'Du hast Willi 1919 aus einem umstellten Haus geholt.', willi_gelassen: 'Du hast Willi 1919 in einem umstellten Haus gelassen.', spanisch: 'Du hast in Kolumbien Spanisch gelernt.', interview: 'Dora Lewin hat über dich geschrieben.',
   odeonsplatz: 'Du warst am 9. November 1923 am Odeonsplatz.', vorstrafe: 'Du bist wegen Schmuggels vorbestraft.', helm_gesehen: 'Du hast 1920 zum ersten Mal das Zeichen auf den Helmen gesehen.', russisch: 'Du hast in Moskau Russisch gelernt.', geige: 'Du hast ein Wohnzimmer voller Sachen, die andere 1923 verkaufen mussten.',
@@ -274,6 +275,16 @@ kommissar: Gut. Dann lege ich das einmal zu den Sachen, die Zeit haben.
 ?> Er fragt, ob er tot ist. Nein, sagst du. Vier seiner Kameraden sind es.
 ? Weggehen. {odeonsplatz}
 ?> Hitler wird zu fünf Jahren verurteilt und ist nach neun Monaten wieder frei. Alle halten die Sache damit für erledigt.
+` },
+{ id: 'becher23', art: 'fest', zeit: '1923-08-20..1923-11-05', wenn: 'becher & !bei.fern & !bei.haft', t: `
+@ stube +tisch | herr l barhaupt +glas | du mr
+> Der silberne Becher für deinen Luftsieg hat einmal ein halbes Monatsgehalt gekostet. Der Pfandleiher stellt ihn auf die Waage und dreht ihn zum Licht. Die Gravur drückt den Preis, sagt er. Namen will niemand kaufen.
+herr: Zwei Brote. Morgen sind es anderthalb.
+?? Gibst du ihn her?
+? Ja. Zwei Brote sind zwei Brote. {becher_brot}
+?> Er schabt vor deinen Augen den Namen heraus. Es dauert keine Minute. Das Datum lässt er stehen, das stört nicht.
+? Nein. Du nimmst ihn wieder mit. {nerven +1}
+?> Zu Hause trinkst du Wasser daraus, denn sonst ist nichts da. Es schmeckt nach Silber.
 ` },
 { id: 'november23', art: 'tag', zeit: '1923-11-09', bei: 'zirk junk', wahl: 'Den Lohn abholen, bevor er nichts mehr wert ist.', t: `
 @ strasse | du ml tasche geht weit | koffer 40 92 s110 | koffer 52 92 s110 | frau r
