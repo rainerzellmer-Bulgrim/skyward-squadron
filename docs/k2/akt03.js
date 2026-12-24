@@ -16,10 +16,12 @@ fakten: {
   nase_ich: 'Du hast in ein englisches Buch neben die Albatros mit der roten Nase geschrieben: „Ich.“',
   nummer: 'Du bist im Juni 1917 nachts zwischen die Gräben gekrochen und hast die Nummer von einem englischen Flugzeug geholt.', nummer_hilfe: 'Du hast 1917 zwischen den Gräben einem englischen Flieger geholfen, seinen toten Freund Pryce aus dem Wrack zu heben.', nummer_lassen: 'Du hast 1917 einen englischen Flieger im Niemandsland bei seinem toten Freund zurückgelassen und ihm nicht geholfen.', nummer_fang: 'Du hast 1917 einen unbewaffneten englischen Flieger gefangen nehmen lassen, der nur seinen toten Freund holen wollte.',
   nummer_verzicht: 'Du hast 1917 auf den Beweis für einen Luftsieg verzichtet und ihn dem Freund des Toten mitgegeben.', nummer_splitter: 'Du hast im Motor des Nieuport vom 20. Juni 1917 einen Splitter der Flak gefunden. Dein Luftsieg war es nicht.', nummer_ehrlich: 'Du hast der Flak einen Luftsieg überlassen, den dir jeder geglaubt hätte.', nummer_behalten: 'Du hast dir 1917 einen Luftsieg anerkennen lassen, der der Flak gehörte.', nummer_ungesehen: 'Du warst im Juni 1917 eine Nacht lang zwischen den Gräben, und niemand hat dich bemerkt.', nummer_zettel: 'Du hast 1917 über den englischen Gräben einen Zettel abgeworfen, damit sie dort wissen, was aus Pryce und Garland geworden ist.', garland_brief: 'Ein englischer Flieger hat dir 1917 einen Dankbrief über dem Platz abgeworfen, in einem Strumpf.',
+  wappen_schluessel: 'Auf dem Rumpf deiner Maschine war 1917 ein Schraubenschlüssel, wie ihn dein Vater hat.', wappen_falke: 'Auf dem Rumpf deiner Maschine war 1917 ein Falke.', wappen_sauber: 'Du hast dein Zeichen selbst gemalt, und man erkannte es auf tausend Meter.', wappen_krumm: 'Du hast dein Zeichen selbst gemalt. Es war schief, und jeder kannte es.', wappen_gelb: 'Dein Zeichen war gelb.', wappen_rot: 'Dein Zeichen war rot.',
+  tunnel_still: 'Du hast im September 1917 in einem englischen Lager die letzten zehn Meter eines Tunnels gegraben, und niemand hat dich gehört.', tunnel_verschuettet: 'Du warst im September 1917 in einem Tunnel in England verschüttet. An einem Seil haben sie dich herausgezogen.', tunnel_entdeckt: 'Im September 1917 hat ein Posten dich in einem Tunnel in England graben gehört. Du bekamst einundzwanzig Tage Einzelhaft.',
   schueler_allein: 'Dein Schüler Kadow ist allein gelandet, weil du ihn gelassen hast.', freigabe_gut: 'Du hast einen Schüler zu früh an die Front freigegeben. Er hat überlebt.',
 },
 einsaetze: { // Schreibweise wie in akte/02.js: meldet = was der Einsatz in die Akte schreiben kann, raffer = wie er ausgeht, wenn man ihn nur erzählt bekommt
-  nummer: { modul: 'boden', n: 'Die Nummer am Wrack', art: 'zu Fuß', wahl: ['Losgehen. Du führst Hannes selbst, zu Fuß.', 'Die Nacht nur erzählen lassen.'], laedt: 'Rieck schwärzt dir das Gesicht mit Ruß …', probe: { stn: 'boel', kennt: '' },
+  nummer: { modul: 'boden', n: 'Die Nummer am Wrack', art: 'zu Fuß', wahl: ['Losgehen. Du führst Hannes selbst, zu Fuß.', 'Die Nacht nur erzählen lassen.'], laedt: 'Rieck schwärzt dir das Gesicht mit Ruß …', probe: { stn: 'boel', kennt: 'viktor', r: { maler: 'viktor' } },
     schluss: 'Im Leben von Hannes Wieland kommt diese Nacht im Juni 1917, wenn er an der Westfront in einer Jagdstaffel fliegt.', meldet: 'nummer nummer_hilfe nummer_lassen nummer_fang nummer_verzicht nummer_splitter nummer_ungesehen', raffer: [
     { g: 3, aus: 'heim', w: 'nummer, nummer_hilfe', zahl: { zeit: 32 }, t: 'Am Wrack kniet ein englischer Flieger ohne Helm und ohne Gewehr. Er heißt Garland und will seinen toten Freund holen. Du hilfst ihm, den Mann aus dem Sitz zu heben, immer dann, wenn die Batterie schießt. Danach schneidet er selbst die Nummer aus dem Tuch und hält sie dir hin. Du nimmst sie.' },
     { g: 2.5, aus: 'leer', w: 'nummer_hilfe, nummer_verzicht', zahl: { zeit: 34 }, t: 'Am Wrack kniet ein englischer Flieger ohne Helm und ohne Gewehr. Er heißt Garland und will seinen toten Freund holen. Ihr hebt ihn zu dritt heraus. Garland schneidet die Nummer aus dem Tuch und hält sie dir hin. Du schüttelst den Kopf, und er legt sie dem Toten unter die Jacke.' },
@@ -30,7 +32,19 @@ einsaetze: { // Schreibweise wie in akte/02.js: meldet = was der Einsatz in die 
     { g: 1, aus: 'leer', w: 'nummer_lassen', zahl: { zeit: 25, gesehen: 2 }, t: 'Am Wrack kniet ein englischer Flieger bei seinem toten Freund. Du hast das Messer schon am Seitenruder, da kommt die Streife. Ihr lauft, und die Leinwand bleibt, wo sie ist.' },
     { g: 1, aus: 'gefangen', w: 'nummer_lassen', zahl: { gesehen: 3 }, t: 'Du setzt das Messer an und schneidest. Die Batterie hat in diesem Augenblick aufgehört zu schießen. Es ist das lauteste Stück Leinwand der Welt.' },
   ] },
-  riss: { modul: 'flug', n: 'Der Riss', art: 'Flug', wahl: ['Einsteigen. Die neue Maschine wartet.', 'Den Vormittag nur erzählen lassen.'], laedt: 'Der Wart dreht den kalten Motor durch …', probe: { stn: 'boel', kennt: '' },
+  farbe: { modul: 'flug', n: 'Das Wappen', art: 'Handwerk', wahl: ['Den Pinsel nehmen. Du malst selbst, mit dem Finger.', 'Den Abend in der Halle nur erzählen lassen.'], laedt: 'Viktor rührt die Farbe um …', probe: { stn: 'boel', kennt: 'viktor', r: { maler: 'viktor' } },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Abend im Jahr 1917, wenn er an der Front fliegt. Was er malt, trägt seine Maschine danach auch in der Luft.', meldet: 'wappen_sauber wappen_krumm wappen_gelb wappen_rot', raffer: [
+    { g: 3, aus: 'sauber', w: 'wappen_sauber', zahl: {}, t: 'Du malst, und er hält die Lampe. Einmal führt er dir die Hand, ein kurzes Stück. Als die Lampe flackert, seid ihr fertig, und kein Tropfen ist daneben.' },
+    { g: 2, aus: 'sauber', w: 'wappen_sauber, wappen_gelb', zahl: {}, t: 'Du nimmst Gelb. Das sehe man von hier bis Paris, sagt er. Du malst langsam und wischst zweimal etwas weg. Am Ende stimmt jede Kante.' },
+    { g: 2.5, aus: 'krumm', w: 'wappen_krumm, wappen_rot', zahl: {}, t: 'Du nimmst Rot und zu viel davon. Es läuft dir über die Kreide, und je mehr du wischst, desto größer wird es. Er sagt, du sollst es so lassen. Gerade kann jeder.' },
+    { g: 1, aus: 'halb', w: '', zahl: {}, t: 'Ihr redet mehr, als ihr malt. Dann geht die Lampe aus.' } ] },
+  tunnel: { modul: 'flug', n: 'Zweiundzwanzig', art: 'Handwerk', wahl: ['Hineinkriechen. Du gräbst selbst.', 'Die Nacht im Tunnel nur erzählen lassen.'], laedt: 'Jemand hebt drei Dielen hoch …', probe: { stn: 'lager17', kennt: '' },
+    schluss: 'Im Leben von Hannes Wieland kommt diese Nacht im September 1917, wenn er in englischer Gefangenschaft ist.', meldet: 'tunnel_still tunnel_verschuettet', raffer: [
+    { g: 3, aus: 'durch', w: 'tunnel_still', zahl: { naechte: 1 }, t: 'Du liegst auf dem Bauch und kratzt. Wenn oben die Nagelschuhe kommen, hältst du still und zählst. Gegen Mitternacht riecht es auf einmal nach Gras.' },
+    { g: 2.5, aus: 'durch', w: 'tunnel_verschuettet', zahl: { naechte: 2 }, t: 'Es rieselt, und du gräbst weiter, nur noch eine Handbreit. Dann ist es dunkel und still, und jemand zieht an deinem Fuß. In der nächsten Nacht stellst du ein Brett mehr.' },
+    { g: 1.5, aus: 'durch', w: '', zahl: { naechte: 2 }, t: 'Zweimal geht dir die Luft aus, einmal bleibt der Posten stehen und horcht. Dann greift deine Hand ins Leere, und das Leere ist kalt.' },
+    { g: 2, aus: 'entdeckt', w: '', zahl: { naechte: 1 }, t: 'Eine Wurzel, so dick wie ein Arm. Du sägst mit dem Messer daran, und sie singt wie eine Geige. Oben bleibt jemand stehen.' } ] },
+  riss: { modul: 'flug', n: 'Der Riss', art: 'Flug', wahl: ['Einsteigen. Die neue Maschine wartet.', 'Den Vormittag nur erzählen lassen.'], laedt: 'Der Wart dreht den kalten Motor durch …', probe: { stn: 'boel', kennt: 'viktor', r: { maler: 'viktor' } },
     schluss: 'Im Leben von Hannes Wieland kommt dieser Vormittag im Januar 1917, wenn er zur Jagdstaffel Boelcke gegangen ist.', meldet: 'riss_fluegel riss_gesehen', raffer: [
     { g: 3, aus: 'heim', w: 'riss_fluegel', zahl: {}, t: 'Drei Engländer mit Druckpropellern, und einer stellt sich auf die Nase. Du stürzt ihm nach. Bei zweihundertvierzig hörst du ein Geräusch, das nicht der Motor ist. Rechts unten ist kein Stoff mehr. Du nimmst das Gas weg und fliegst nach Hause wie jemand, der ein volles Glas trägt.' },
     { g: 3, aus: 'tolle', w: 'riss_gesehen', zahl: {}, t: 'Drei Engländer mit Druckpropellern, und einer stellt sich auf die Nase. Du lässt ihn. Tolle nicht. Er ist fast an ihm dran, da klappt seine untere Fläche nach hinten.' },
@@ -580,20 +594,49 @@ schwester: Das nimmt den Schmerz weg. Alles andere bleibt, wo es ist. Und es ver
 ` },
 { id: 'viktor', art: 'fest', zeit: '1917-03..1917-10', bei: 'front1', rolle: { maler: 'neu: viktor' }, dann: 'trifft maler', t: `
 @ halle | doppel 68 80 s130 boden steht | maler l +pinsel | du r
-> Leutnant Viktor Sand malt den Kameraden Wappen auf die Rümpfe. Auf deinem ist noch Platz.
+> In diesem Frühjahr malt jeder etwas auf seine Maschine, damit die Kameraden ihn in der Luft erkennen. Leutnant Viktor Sand macht das für die ganze Staffel. Auf deinem Rumpf ist noch Platz.
 maler: Was soll hin? Ein Tier? Ein Totenkopf? Oder etwas, das stimmt?
-? „Etwas, das stimmt.“ {viktor.bez +2} -> bleib
-? „Ein Falke.“ {viktor.bez +1, ruf_presse +1}
-?> Er malt ihn schön und langweilt sich dabei. Man sieht es dem Falken an.
+? „Etwas, das stimmt.“ {viktor.bez +2, wappen_schluessel} -> schluessel
+? „Ein Falke.“ {viktor.bez +1, ruf_presse +1, wappen_falke} -> falke
+? „Gar nichts. Mich soll keiner erkennen.“ {viktor.bez +1} -> nichts
+:nichts
+> „Das ist auch ein Wappen“, sagt er. Am nächsten Tag findest du innen im Rumpf, wo es nur der Wart sieht, ein kleines V aus weißer Farbe.
 -> ende
-:bleib
+:schluessel
+> Du denkst nach, länger als er erwartet hat. Dann beschreibst du ihm den Schraubenschlüssel, den dein Vater in der Werkstatt immer in der Hand hat. Er zieht ihn mit Kreide auf das Holz, beim ersten Mal richtig.
+-> malen
+:falke
+> Er zieht ihn mit Kreide auf das Holz, in fünf Strichen. Man sieht, dass er das nicht zum ersten Mal macht.
+:malen
+maler: Ausmalen müssen Sie ihn selbst. Wer damit fliegt, soll auch Farbe an den Händen haben.
+! farbe
+:sauber
+{dann ruf_truppe +1}
+@ halle nacht | doppel 60 80 s130 boden steht | maler l froh +pinsel | du r
+> Die Farbe glänzt noch. Ihr geht zusammen bis ans Hallentor zurück, um zu sehen, ob man es von dort erkennt. Man erkennt es.
+-> spaet
+:krumm
+{dann viktor.bez +1}
+@ halle nacht | doppel 60 80 s130 boden steht | maler l lacht +pinsel | du r
+> Aus der Nähe sieht es aus, als hätte es geregnet. Ihr geht zusammen bis ans Hallentor zurück. Von dort sieht es aus, als gehöre es so.
+-> spaet
+:halb
+@ halle nacht | doppel 60 80 s130 boden steht | maler l muede +pinsel | du r
+> Die Lampe ist leer, und euer Bild hat ein Loch. Am nächsten Tag malt er es fertig, während du in der Luft bist. Er sagt es dir nicht. Du riechst es.
+:spaet
+{wenn wappen_falke}> Er wäscht die Pinsel aus und wünscht dir eine gute Nacht. Höflich, wie einem Kunden.
+{wenn wappen_falke}-> nachwort
 @ halle nacht | maler ml nah froh | du r nah
-> Er malt einen Schraubenschlüssel, wie ihn dein Vater hat. Ihr redet, bis die Lampe ausgeht. Danach redet ihr weiter.
+> Er wäscht die Pinsel aus, und ihr redet, bis die Lampe ausgeht. Danach redet ihr weiter.
 ?? Es wird bald hell, und jemand könnte euch sehen. Bleibst du bei ihm?
 ? Ja. {viktor_nacht, viktor.bez +2}
 ?> Am Morgen riecht alles nach Farbe. Vor den anderen tut ihr, als wäre er früh aufgestanden, um weiterzumalen.
 ? Nein. Du gehst, bevor es hell wird. {viktor.bez +1}
 ?> Draußen ist das Gras nass. Du gehst einen Umweg, damit es aussieht, als kämst du von woanders.
+:nachwort
+= druck
+# Was davon stimmt
+> Ab dem Frühjahr 1917 trugen deutsche Jagdflieger persönliche Zeichen und Farben, damit sie einander im Kampf erkannten: Buchstaben, Sterne, Tiere, die Farbe des alten Regiments. Gemalt wurde in den Hallen, meist von Mechanikern oder einem Kameraden, der es konnte. Viktor Sand und dein Zeichen sind erfunden.
 ` },
 { id: 'marcel', art: 'fest', zeit: '1917-04..1917-11', bei: 'front1', rolle: { gefangener: 'neu: marcel' }, dann: 'trifft gefangener', t: `
 @ flugplatz | lkw 74 90 s80 | soldat l zorn hebt | gefangener m angst wunde | du r
@@ -917,26 +960,53 @@ major: Sie waren zwanzig Meter darüber. Wie hält man so etwas auf?
 # Was davon stimmt
 > Am 20. November 1917 griffen bei Cambrai 476 Tanks an, ohne das übliche tagelange Vorfeuer. Bis zum Abend kamen die Engländer bis zu acht Kilometer weit, so weit wie vorher in Monaten nicht. Bei Flesquières schoss die deutsche Artillerie fast vierzig Tanks ab. In Masnières brach unter einem Tank die Brücke über den Kanal, und die Reiterei blieb davor stehen. In London läuteten die Glocken. Zehn Tage später nahmen die Deutschen fast alles wieder zurück. Hannes' Flug und die gewarnte Batterie sind erfunden.
 ` },
-{ id: 'tunnel', art: 'fest', zeit: '1917-05..1917-10', bei: 'lager17', t: `
-@ keller | du ml +lampe kniet weit | offizier r zeigt barhaupt
-> Das Los trifft dich für den ersten Mann im Tunnel. Draußen ist England, und bis zur Küste sind es sechzig Kilometer. Du hast eine selbst gezeichnete Karte und den Anzug eines Zahnarztes.
+{ id: 'tunnel', ort: 'Sutton Bonington', art: 'fest', zeit: '1917-09-24', bei: 'lager17', t: `
+# Zweiundzwanzig
+@ keller | lueders ml nah | du r nah hemd barhaupt | bett 82 94 s80
+> September 1917. Euer Lager war vor dem Krieg eine Schule für Landwirte. Seit dem Sommer grabt ihr unter der Baracke, jede Nacht zwei Mann. Der Gang ist so hoch, dass man darin nur liegen kann.
+> Der Sand kommt in Strümpfen nach oben und wird unter den Betten verteilt. Die Betten stehen inzwischen eine Handbreit höher als im Juni.
+@ keller | vonmueller l nah +lampe | lueders ml | du r nah hemd barhaupt
+> Der Älteste im Lager ist Kapitän von Müller. Er war Kommandant der „Emden“, und die Engländer grüßen ihn zuerst.
+vonmueller: Zweiundzwanzig Mann. Einer nach dem anderen, um halb zwei. Wieland, Sie graben heute den Rest.
+> Leutnant Lüders, von den U-Booten, kriecht hinter dir her und zieht den Sand weg. Am Fuß hast du ein Seil, falls etwas ist.
 {wenn flucht_gefasst}> Im Dezember bist du bis Goole gekommen, bis zu einem Schutzmann mit einer Teekanne. Von dort weißt du, was du diesmal nicht tust: antworten.
-?? Gehst du als Erster?
+! tunnel
+:durch
+{dann ruf_truppe +1}
+@ land nacht | du 30 nah hemd barhaupt froh | tommy 82 weit hinten
+> Über dir ist ein Loch im Gras und darin ein Stern. Du hattest vergessen, dass England auch nach Heu riechen kann.
+{wenn tunnel_still}> Der Posten hat die ganze Nacht nichts gehört. Einmal hat er genau über dir gestanden und leise gesungen.
+{wenn tunnel_verschuettet}> Aus deinen Haaren rieselt es immer noch. Lüders sagt, du siehst aus wie etwas, das man gerade ausgegraben hat.
+@ keller | vonmueller l nah +lampe | du r nah anzug homburg
+> Das Los sagt, wer zuerst hinauskriecht. Es sagt deinen Namen. Bis zur Küste sind es gut hundert Kilometer. Du hast eine selbst gezeichnete Karte und den Anzug eines Zahnarztes.
+?? Alle sehen dich an. Gehst du als Erster?
 ? Ja. -> geh
 ? Nein. Du gibst deinen Platz dem Nächsten. {ruf_truppe +1}
-?> Er kommt bis ins nächste Dorf. Du hast ihm die Suppe aufgehoben.
--> ende
+?> Zweiundzwanzig gehen, du hältst ihnen den Teppich hoch. Nach fünf Tagen sind alle wieder da. Du hast ihnen die Suppe aufgehoben.
+-> nachwort
 :geh
 {dann flucht17}
 % heim 30, zurueck 70
 :heim
 @ hafen nacht | du l nah homburg mantel
 {dann ruf_presse +2, flucht17_heim}
-> Neun Tage, zwei Güterzüge, ein holländischer Dampfer. In Berlin hält dich der Schaffner für einen Schwarzfahrer.
--> ende
+> Neun Tage, zwei Güterzüge, ein holländischer Dampfer. In Berlin hält dich der Schaffner für einen Schwarzfahrer. Von den anderen ist keiner durchgekommen.
+-> nachwort
 :zurueck
 @ strasse | baeuerin l zeigt | polizist ml | du r homburg anzug
-> Nach vier Tagen erkennt dich eine Bäckerin daran, wie du „Thank you“ sagst. Man gibt dir Tee und bringt dich zurück.
+> Nach vier Tagen erkennt dich eine Bäckerin daran, wie du „Thank you“ sagst. Man gibt dir Tee und bringt dich zurück. Von Müller sitzt schon da und liest Zeitung.
+-> nachwort
+:entdeckt
+{dann nerven +1, tunnel_entdeckt}
+@ zelle | du 40 weit sitzt feldgrau barhaupt | tommy 78 weit
+> Oben eine Pfeife, dann zehn, dann Hunde. Du kommst noch bis unter die Falltür. Dort stehen schon zwei Paar Stiefel, sehr gut geputzt.
+> Einundzwanzig Tage Einzelhaft. Lüders klopft durch die Wand, auf Morse. Das Erste, was er klopft, ist: „Sie haben den zweiten nicht gefunden.“
+> Vier Nächte später gehen zweiundzwanzig Mann durch den zweiten. Du hörst sie über dir, sehr leise, in Strümpfen. Nach fünf Tagen hörst du sie wieder, in Stiefeln.
+:nachwort
+= druck
+# Was davon stimmt
+> In der Nacht zum 25. September 1917 entkamen gegen halb zwei Uhr zweiundzwanzig deutsche Offiziere durch einen selbst gegrabenen Tunnel aus dem Lager Sutton Bonington bei Nottingham, unter ihnen Karl von Müller, der Kommandant des Kreuzers „Emden“. Der Gang war rund siebenunddreißig Meter lang und an den engsten Stellen nur dreißig Zentimeter hoch. Alle wurden wieder gefasst. Auch das Lager war vorher eine Landwirtschaftsschule.
+> Du bist der Dreiundzwanzigste und stehst in keiner Liste. Erfunden sind Hannes, Lüders, die Szene mit von Müller, der zweite Tunnel und jede Flucht bis nach Hause.
 ` },
 { id: 'heimaturlaub', ort: 'Berlin', zeit: '1917-03..1917-12', wenn: '!bei.haft & lene.lebt', t: `
 @ kueche +tisch | august l muede | lene ml | mathilde mr | du r angst

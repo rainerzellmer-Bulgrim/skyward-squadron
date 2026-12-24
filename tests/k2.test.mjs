@@ -85,7 +85,7 @@ test('K2: Auswahl öffnet die zweite Kampagne, Akte kommen erst bei Bedarf, ganz
     let blatt = 0, heft = 0, letzt = 0;
     for (let n = 0; n < 6000 && B.m !== 'ende'; n++) {
       if (B.m === 'warten') { await ruhe(); if (B.sagt) await warte(); continue; }
-      if (B.m === 'einsatz') { const q = B.mod.lauf.S; q.aus = q.D?.werk ? { motor: ['gehoert', 'gefunden'], draehte: ['gut', 'schief'], takt: ['gut', 'knapp', 'schief'] }[q.D.werk][n % 2] : q.D.ausgaenge[n % 2]; for (let i = 0; i < 90 && B.m === 'einsatz'; i++) U.zeig(.05); assert.equal(B.m, 'blatt'); continue; } // eine Nacht zu Fuß oder ein Abend an der Werkbank, hier im Zeitraffer; Flüge werden ohne WebGL erzählt
+      if (B.m === 'einsatz') { const q = B.mod.lauf.S; q.aus = q.D?.werk ? { motor: ['gehoert', 'gefunden'], draehte: ['gut', 'schief'], takt: ['gut', 'knapp', 'schief'], farbe: ['sauber', 'krumm', 'halb'], tunnel: ['durch', 'entdeckt'] }[q.D.werk][n % 2] : q.D.ausgaenge[n % 2]; for (let i = 0; i < 90 && B.m === 'einsatz'; i++) U.zeig(.05); assert.equal(B.m, 'blatt'); continue; } // eine Nacht zu Fuß oder ein Abend an der Werkbank, hier im Zeitraffer; Flüge werden ohne WebGL erzählt
       if (B.m === 'akt') { B.pl = null; U.tipp(240, 300); continue; } // Drucken dauert ohne Grafikkarte zu lang
       for (const z of B.z) z.s = z.n; B.auf = 1;
       if (n % 40 === 0) { spiel.k2R(); B.auf = 1; }

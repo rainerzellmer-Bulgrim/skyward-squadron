@@ -60,7 +60,7 @@ Die frühere Arcade-Fassung (Upgrades, Drohnen, Ultima-Waffen) liegt im Branch `
 
 ## Kampagne II „Bleihimmel“ (im Bau)
 
-Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1910 neben dem Flugplatz Johannisthal auf. In der Auswahl die untere Hälfte antippen. Akt I und II sind spielbar, danach geht das ganze Leben bis 1955 im Zeitraffer weiter, mit 178 Stationen, rund 300 Szenen und einem Fragebogen am Ende, der sich an alles erinnert. Jede Szene ist eine Tuschezeichnung mit den Beteiligten, gesprochen wird in Sprechblasen; die Zeichnungen entstehen auf dem Handy selbst, aus einer Zeile Bildangabe je Szene. Stirbt Hannes, führt jemand aus der Familie die Akte weiter. Die übrigen Akte werden nach und nach gebaut; Konzept und Bauplan stehen im [Konzeptdokument](https://claude.ai/artifact/6e9osEGSBh2sXVH1Cd7yyA).
+Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1910 neben dem Flugplatz Johannisthal auf. In der Auswahl die untere Hälfte antippen. Akt I bis III sind spielbar, danach geht das ganze Leben bis 1955 im Zeitraffer weiter, mit 178 Stationen, rund 300 Szenen und einem Fragebogen am Ende, der sich an alles erinnert. Jede Szene ist eine Tuschezeichnung mit den Beteiligten, gesprochen wird in Sprechblasen; die Zeichnungen entstehen auf dem Handy selbst, aus einer Zeile Bildangabe je Szene. Stirbt Hannes, führt jemand aus der Familie die Akte weiter. Die übrigen Akte werden nach und nach gebaut; Konzept und Bauplan stehen im [Konzeptdokument](https://claude.ai/artifact/6e9osEGSBh2sXVH1Cd7yyA).
 
 ### Akt I: Johannisthal (fliegen)
 
@@ -70,7 +70,7 @@ Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1
 | --- | --- | --- |
 | Lenken | Daumen aufsetzen und ziehen: seitlich legt quer, nach oben steigt (im Pausenmenü umkehrbar) | Pfeile oder WASD |
 | Motor an und aus | Knopf rechts unten | Leertaste |
-| Schießen, Hemmung lösen (Akt II) | runder Knopf rechts unten halten, bei Hemmung mehrmals tippen | Leertaste, der Motor liegt dann auf M |
+| Schießen, Hemmung lösen (ab Akt II) | runder Knopf rechts unten halten, bei Hemmung mehrmals tippen | Leertaste, der Motor liegt dann auf M |
 | Säcke werfen, Benzin pumpen | Knopf | F |
 | Umsehen als Fluggast, laufen | Daumen ziehen | Pfeile |
 | Pause | oben rechts oder Zurück-Taste | Esc |
@@ -78,6 +78,14 @@ Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1
 ### Akt II: Die Ritter (fliegen, 1914 bis 1916)
 
 Fünfzehn Flüge vom ersten Winter, in dem Aufklärer einander noch zuwinken, bis zu Boelckes Staffel: ein Weihnachtspaket über dem feindlichen Platz, die Gaswolke von Ypern, der Franzose, der durch den eigenen Propeller schießt, Masuren im Schnee und nach Kompass, der Fokker-Eindecker, eine Hemmung im falschen Augenblick, ein Nachtflug die Maas entlang, ein Riesenflugzeug und Seenot vor Flandern. Dazu ein Handwerksspiel, „Der Takt“: das Gewehr so einstellen, dass jede Kugel zwischen den Propellerblättern hindurchgeht. Welche davon vorkommen, hängt davon ab, wohin das Leben führt. Geschossen wird mit dem Knopf rechts unten, gezielt mit der ganzen Maschine; bis zum Sommer 1915 schießt nur der Beobachter. Die Karten stehen im Maßstab 1:1, jede Szene endet mit „Was davon stimmt“.
+
+### Akt III: Blut im April (1917)
+
+Elf Flüge durch das Jahr, in dem ein neuer englischer Flieger an der Front oft nur ein paar Wochen lebte: der Albatros, dem im Sturzflug der Flügel reißt, ein Tag im April neben Richthofen, der einundvierzigste Luftsieg eines anderen, mit den Gothas nach Folkestone und nach London, ein Nachtangriff bei Mondschein, Voss allein gegen sieben, zwei Mann im Wasser vor Zeebrugge, weiße Tücher über dem Schlamm von Flandern, die Panzer von Cambrai und eine Fliegerschule, in der niemand mehr Zeit hat. Dazu zwei Handwerksspiele: „Das Wappen“, bei dem man sein Zeichen mit dem Finger auf den Rumpf malt und danach damit fliegt, und „Zweiundzwanzig“, die letzten zehn Meter eines Tunnels aus einem englischen Lager.
+
+### Die Nummer am Wrack (zu Fuß)
+
+Bei Arras, 21. Juni 1917. Ein Luftsieg gilt nur mit Beweis, und der steht auf dem Seitenruder eines Flugzeugs zwischen den Linien. Dort liegt auch noch der, der es geflogen hat. Man kann ihm helfen, ihn liegen lassen oder ihn mitnehmen; die Antwort kommt erst Monate später mit der Post, und noch einmal 1932.
 
 ### Niemandsland (zu Fuß)
 
@@ -103,8 +111,8 @@ Voraussetzung: Node.js 20 oder neuer, keine weiteren Abhängigkeiten.
 ```sh
 npm run build   # baut docs/index.html und docs/k2/ aus src/
 npm test        # Rauchtests ohne Browser
-npm run fuss    # Einsätze zu Fuß: Probespieler in elf Spielweisen (-- leise 77 druckt einen Versuch)
-npm run flug    # Akt I und II: Probepilot fliegt jeden Einsatz auf jedem Weg
+npm run fuss    # Einsätze zu Fuß: Probespieler in sechzehn Spielweisen (-- leise 77 druckt einen Versuch)
+npm run flug    # Akt I bis III: Probepilot fliegt jeden Einsatz auf jedem Weg
 npm run sim     # Kampagne II: 10.000 Zufallsleben durchspielen (-- 500 für weniger, -- --leben 4711 druckt eines)
 ```
 

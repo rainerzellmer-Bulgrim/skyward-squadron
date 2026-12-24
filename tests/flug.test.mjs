@@ -6,13 +6,13 @@ import { ladeFlug, flieg, WEGE, HAND } from '../scripts/probepilot.mjs';
 import { ladeK2 } from '../scripts/simulator.mjs';
 
 const F = ladeFlug(), K = ladeK2(), FL = F.FLUEGE, szeneVon = id => Object.values(K.SZ).find(s => new RegExp(`^! ${id}$`, 'm').test(s.t || ''));
-const alles = D => (D.ablauf || []).flatMap(e => e.tu), ausgaenge = D => D.werk ? { motor: ['gehoert', 'gefunden'], draehte: ['gut', 'schief'], takt: ['gut', 'knapp', 'schief'] }[D.werk] : [...new Set(alles(D).filter(t => t.startsWith('aus ')).map(t => t.slice(4)))];
+const alles = D => (D.ablauf || []).flatMap(e => e.tu), ausgaenge = D => D.werk ? { motor: ['gehoert', 'gefunden'], draehte: ['gut', 'schief'], takt: ['gut', 'knapp', 'schief'], farbe: ['sauber', 'krumm', 'halb'], tunnel: ['durch', 'entdeckt'] }[D.werk] : [...new Set(alles(D).filter(t => t.startsWith('aus ')).map(t => t.slice(4)))];
 
 test('Flüge: Jeder steht in der Akte, jeder Ausgang hat dort seine Marke, jeder gemeldete Satz ist auch erreichbar', () => {
   for (const id in FL) {
     const D = FL[id], E = K.EINS[id], s = szeneVon(id); assert.ok(E && s, id + ' hängt an keiner Szene'); assert.equal(E.modul, 'flug'); assert.ok(E.schluss && E.laedt && E.wahl.length === 2 && E.probe, id); assert.match(s.t, /# Was davon stimmt/, id + ' ohne Nachwort');
     const T = K.liesText(s.t), aus = ausgaenge(D); assert.ok(aus.length, id); for (const a of aus) assert.ok(a in T.marke, `${id}: Ausgang ${a} ohne Marke`);
-    const merker = new Set(alles(D).filter(t => t.startsWith('merk ')).map(t => t.slice(5))); for (const t of Object.values(D.szenen || {})) for (const m of t.matchAll(/^\? .*\{([^}]*)\}/gm)) for (const w of m[1].split(',')) merker.add(w.trim()); if (D.werk) for (const m of ['motor_gehoert', 'draehte_gut', 'draehte_schief', 'feile_gesehen', 'takt_gut', 'takt_schief']) merker.add(m);
+    const merker = new Set(alles(D).filter(t => t.startsWith('merk ')).map(t => t.slice(5))); for (const t of Object.values(D.szenen || {})) for (const m of t.matchAll(/^\? .*\{([^}]*)\}/gm)) for (const w of m[1].split(',')) merker.add(w.trim()); if (D.werk) for (const m of ['motor_gehoert', 'draehte_gut', 'draehte_schief', 'feile_gesehen', 'takt_gut', 'takt_schief', 'wappen_sauber', 'wappen_krumm', 'wappen_gelb', 'wappen_rot', 'tunnel_still', 'tunnel_verschuettet']) merker.add(m);
     for (const f of E.meldet.split(' ').filter(Boolean)) { assert.ok(merker.has(f), `${id} meldet ${f} nie`); assert.ok(K.FAKTEN[f], f); } for (const m of merker) if (K.FAKTEN[m] && !D.werk) assert.ok(E.meldet.split(' ').includes(m), `${id}: ${m} fehlt in meldet`);
   }
   for (const id in K.EINS) if (K.EINS[id].modul === 'flug') assert.ok(FL[id], id + ' gibt es nicht');

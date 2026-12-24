@@ -177,7 +177,7 @@ kolbe: Im Mai achtzehn ist mein Nachfolger mit der ganzen Besatzung vor London g
 @ stube +tisch | du ml nah +buch hemd barhaupt
 > [harlow.lebt & harlow.kennt ? Harlow hat dir ein Buch geschickt, ohne Brief, nur mit einem Lesezeichen darin. | Auf einem Bücherkarren liegt ein englisches Buch, auf dem Umschlag kämpfen Doppeldecker. Du nimmst es mit, weil es nichts kostet.] Der Verfasser heißt James McCudden. Er war dreiundzwanzig, als er es schrieb, und tot, bevor es im Laden lag.
 > Du suchst den 23. September 1917. Er war einer von den sieben. „Solange ich lebe, werde ich meine Bewunderung für diesen deutschen Flieger nicht vergessen, der ganz allein zehn Minuten lang gegen sieben von uns gekämpft hat.“ So schreibt er über Voss.
-> Daneben steht mit Bleistift, in einer kleinen englischen Schrift: „Nicht ganz allein. Da war noch eine Albatros mit roter Nase. Keiner weiß, wer.“
+> Daneben steht mit Bleistift, in einer kleinen englischen Schrift: „Nicht ganz allein. [wappen_schluessel ? Da war noch eine Albatros mit roter Nase und einem Schraubenschlüssel am Rumpf. | Da war noch eine Albatros mit roter Nase.] Keiner weiß, wer.“
 ?? Neben dem Satz ist noch Platz. Schreibst du etwas dazu?
 ? Ein Wort: „Ich.“ {nerven -1, nase_ich #buch}
 ?> Es ist das kleinste Wort auf der Seite. Du bläst den Staub vom Bleistift weg und stellst das Buch ins Regal, mit dem Rücken zur Wand.
@@ -368,7 +368,7 @@ fabrikant (froh): Was könnte Ihr Entwurf tragen? Nur falls einmal jemand fragt.
 ` },
 { id: 'viktor_atelier', ort: 'Berlin', zeit: '1924..1932', wenn: 'viktor.da & viktor.bez >= 1', t: `
 @ atelier | viktor l nah froh | du r
-> Viktor hat ein Atelier in der Motzstraße und eine Ausstellung, über die man streitet. Auf keinem Bild ist ein Flugzeug. Als die Letzten gehen, schließt er nicht ab.
+> Viktor hat ein Atelier in der Motzstraße und eine Ausstellung, über die man streitet. Auf keinem Bild ist ein Flugzeug[wappen_schluessel ? , aber auf dreien ein Schraubenschlüssel. | .] Als die Letzten gehen, schließt er nicht ab.
 ?? Du hast den Hut schon in der Hand. Was tust du?
 ? Ihn wieder hinhängen und bis zum Morgen bleiben. {viktor.bez +2, liebe_viktor}
 ?> Am Morgen liegt Licht auf allen Bildern. Er sagt, du sollst die Hintertreppe nehmen. Er sagt es wie jemand, der das schon oft gesagt hat.

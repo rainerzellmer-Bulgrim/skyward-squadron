@@ -68,6 +68,7 @@ export function pruefeDaten(K) {
       beding(o.c, wo, rollen); if (o.t) satz(o.t); if (o.k === 'dann') wirkung(o.e, wo, rollen); if (o.k === 'rede' && !K.STATIST[o.w]) mensch(o.w, wo, rollen);
       if (o.k === 'geh' && o.z !== 'ende' && !(o.z in T.marke)) sagt('Marke fehlt: ' + o.z, wo);
       if (o.k === 'einsatz') { const E = K.EINS[o.e]; if (!E) { sagt('unbekannter Einsatz ' + o.e, wo); continue; } for (const f of E.meldet.split(' ').filter(Boolean)) gesetzt.set(f, wo);
+        const besetzt = E.probe?.r || {}; for (const [n, f] of Object.entries(Object.values(K.SZ).find(q => q.t === t)?.rolle || {})) if (!K.rolleVon(f).frei && !(besetzt[n] in K.LEUTE)) sagt('In der Probe ist die Rolle nicht besetzt (probe: { r }): ' + n, wo);
         for (const q of E.raffer) { wirkung(q.w, wo, rollen); satz(q.t); if (!(q.aus in T.marke)) sagt('Marke fehlt: ' + q.aus, wo); for (const w of K.liesWirkung(q.w)) if (w.a !== 'fakt' || !E.meldet.split(' ').includes(w.n)) sagt('Der Zeitraffer erzählt, was der Einsatz nie meldet: ' + q.w, wo); } }
       if (o.k === 'los') for (const q of o.o) { beding(q.c, wo, rollen); if (!(q.z in T.marke)) sagt('Marke fehlt: ' + q.z, wo); }
       if (o.k === 'wahl') { if (!o.o.some(q => !q.c)) hinweis.push(`${wo}: Wahl ohne feste Antwort`); for (const q of o.o) { beding(q.c, wo, rollen); satz(q.t); for (const f of q.f || []) { beding(f.c, wo, rollen); satz(f.t); } wirkung(q.e, wo, rollen); if (q.z && q.z !== 'ende' && !(q.z in T.marke)) sagt('Marke fehlt: ' + q.z, wo); } }
