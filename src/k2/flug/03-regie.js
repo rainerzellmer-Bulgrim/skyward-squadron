@@ -22,10 +22,10 @@ function gilt(S, c) {
     case 'andernah': { const a = S.andere[r[0]]?.p, o = ortVon(S, r[1]); return !!a && weg_(a.x, a.y, ...o) < n[2]; } case 'andertief': { const a = S.andere[r[0]]?.p; return !!a && a.h < n[1]; } case 'figur': { const f = S.figuren[r[0]]; return !!f && weg_(f.x, f.y, ...ortVon(S, r[1])) < n[2]; }
     case 'gegen': return -((p.wx || 0) * Math.sin(p.k) + (p.wy || 0) * Math.cos(p.k)) > n[0]; case 'quer': return Math.abs(p.q) / RAD > n[0]; case 'du': return S.auto.art === 'los';
     case 'kehre': return n[0] < 0 ? S.kehr / RAD <= n[0] : S.kehr / RAD >= n[0]; case 'grund': return r.includes(S.K.grund(p.x, p.y)); case 'weniger': return (S.zahl[r[0]] || 0) < n[1];
-    default: throw new Error('Bedingung unbekannt: ' + c);
+    default: { const k = kampfGilt(S, w, r, n); if (k === undefined) throw new Error('Bedingung unbekannt: ' + c); return k; }
   }
 }
-const liesAuto = r => { const [art, ...z] = r, n = z.map(Number); return art === 'weg' ? { art, p: Array.from({ length: n.length / 3 | 0 }, (_, i) => n.slice(i * 3, i * 3 + 3)), i: 0 } : { art, n }; };
+const liesAuto = r => { const [art, ...z] = r, n = z.map(Number); return art === 'weg' ? { art, p: Array.from({ length: n.length / 3 | 0 }, (_, i) => n.slice(i * 3, i * 3 + 3)), i: 0 } : art === 'jagt' ? { art, wen: z[0] || 'feind', kann: n[1] || .5 } : art === 'folgt' ? { art, wen: z[0], n: n.slice(1) } : { art, n }; };
 function mach(S, a) {
   const i = a.indexOf(' '), w = i < 0 ? a : a.slice(0, i), rest = i < 0 ? '' : a.slice(i + 1), r = rest.split(' '), n = r.map(Number), p = S.p;
   switch (w) {
@@ -37,17 +37,17 @@ function mach(S, a) {
     case 'sprung': { S.schnitt = { t: rest.split(' ').slice(4).join(' ') }; const o = neueMaschine(p.id, { x: n[0], y: n[1], h: n[2], k: n[3] * RAD, saat: p.saat, trimm: p.trimm, kraft: p.bruch ? 1 : p.kraft }); if (n[2] > 0) { o.boden = 0; o.v = o.m.vs * 1.45; o.dreh = 1; } else o.v = 0; S.p = o; S.gas = n[2] > 0 ? 1 : 0; S.rufe = []; S.blick = [0, 0]; S.kehr = 0; S.spuckt = 0; binde(S); break; }
     case 'rein': rein(S, rest); break; case 'raus': delete S.andere[rest]; break; case 'anderauto': { const q = S.andere[r[0]]; q.auto = liesAuto(r.slice(1)); q.p.hier = undefined; break; } case 'geh': { const f = S.figuren[r[0]]; f.zu = ZAHL_.test(r[1]) ? [n[1], n[2]] : r[1]; f.tempo = (ZAHL_.test(r[1]) ? n[3] : n[2]) || f.tempo || 1.5; break; }
     case 'figur': { const q = S.D.figuren[r[0]]; S.figuren[r[0]] = { ...q, k: (q.k || 0) * RAD, n: r[0] }; break; } case 'figurweg': delete S.figuren[r[0]]; break;
-    default: throw new Error('Anweisung unbekannt: ' + a);
+    default: if (!kampfMach(S, w, r, n, rest)) throw new Error('Anweisung unbekannt: ' + a);
   }
 }
 /* Marschkolonne: Länge der Teile in Metern, Ort auf der Straße */
 const KOL = { zug: 34, geschuetz: 17, wagen: 13, reiter: 7, luecke: 26 };
 function kolOrt(S, s) { const P = S.D.kolonne.p; for (let i = 0; i + 3 < P.length; i += 2) { const dx = P[i + 2] - P[i], dy = P[i + 3] - P[i + 1], l = Math.hypot(dx, dy); if (s <= l || i + 5 > P.length) return [P[i] + dx * s / l, P[i + 1] + dy * s / l, Math.atan2(dx, dy)]; s -= l; } }
 const er = (S, was, o = {}) => { S.er[was] = S.t; S.fx.push({ art: was, x: S.p.x, y: S.p.y, h: S.p.h, ...o }); };
-function rein(S, n) { const q = S.D.andere[n], p = neueMaschine(q.m, { x: q.x, y: q.y, h: q.h || 0, k: (q.k || 0) * RAD, saat: n.length * 7 }); if (p.h > 0) { p.boden = 0; p.v = p.m.vs * (q.v || 1.4); p.dreh = 1; } S.andere[n] = { p, auto: liesAuto((q.auto || 'halt').split(' ')), n: q.n, leute: q.leute }; }
+function rein(S, n) { const q = S.D.andere[n], p = neueMaschine(q.m, { x: q.x, y: q.y, h: q.h || 0, k: (q.k || 0) * RAD, saat: n.length * 7 }); if (p.h > 0) { p.boden = 0; p.v = p.m.vs * (q.v || 1.4); p.dreh = 1; } S.andere[n] = { p, auto: liesAuto((q.auto || 'halt').split(' ')), n: q.n, leute: q.leute, seite: q.seite }; }
 
 function neuerFlug(D, saat = 1, L = null) {
-  if (D.fuer && L) D = { ...D, ...D.fuer(L) }; const st = D.start, S = { D, K: karteFuer(D), t: 0, saat, wind: D.wind ? { w: D.wind.w, a: D.wind.a * RAD, boe: D.wind.boe || 0 } : { w: 0, a: 0, boe: 0 }, p: null, auto: liesAuto((D.auto || 'los').split(' ')), hand: 0, gas: D.gas || 0, blick: [0, 0], blickt: {}, w: { ...(D.w || {}) }, er: {}, war: {}, zahl: { ...(D.zahl || {}) }, rund: {}, kehr: 0, sicht: 0, schaut: '', rufe: [], tipps: [], fx: [], andere: {}, figuren: {}, saecke: [], einschlag: [], vorrat: D.saecke || 0, druck: 1, spuckt: 0, ziel: '', aus: '', szene: '', knopf: null, zeigt: null };
+  if (D.fuer && L) D = { ...D, ...D.fuer(L) }; const st = D.start, S = { D, K: karteFuer(D), t: 0, saat, wind: D.wind ? { w: D.wind.w, a: D.wind.a * RAD, boe: D.wind.boe || 0 } : { w: 0, a: 0, boe: 0 }, p: null, auto: liesAuto((D.auto || 'los').split(' ')), hand: 0, gas: D.gas || 0, blick: [0, 0], blickt: {}, w: { ...(D.w || {}) }, er: {}, war: {}, zahl: { ...(D.zahl || {}) }, rund: {}, kehr: 0, sicht: 0, schaut: '', rufe: [], tipps: [], fx: [], andere: {}, figuren: {}, saecke: [], einschlag: [], vorrat: D.saecke || 0, druck: 1, spuckt: 0, ziel: '', aus: '', szene: '', knopf: null, zeigt: null, kugeln: [], granaten: [], flakt: [], bb: {}, wuerfel: 0 };
   S.p = D.zufuss ? { zufuss: 1, x: st.x, y: st.y, h: 0, k: (st.k || 0) * RAD, v: 0, boden: 1, rollt: 0, q: 0, th: 0, t: 0, dreh: 0 } : neueMaschine(D.masch, { x: st.x, y: st.y, h: st.h || 0, k: (st.k || 0) * RAD, saat: saat % 97, trimm: D.trimm || 0, kraft: 1 }); if (st.h) { S.p.boden = 0; S.p.v = S.p.m.vs * 1.45; S.p.dreh = 1; } S.p.steht = D.zufuss ? 0 : 0; binde(S);
   for (const n in D.figuren || {}) if (!D.figuren[n].spaeter) { const q = D.figuren[n]; S.figuren[n] = { ...q, k: (q.k || 0) * RAD, n }; } for (const n in D.andere || {}) if (!D.andere[n].spaeter) rein(S, n);
   if (D.init) D.init(S, reihe_(saat)); if (D.kolonne) { S.kol = D.kolonne.teile(S).map((a, i, l) => ({ a, s: l.slice(0, i).reduce((q, b) => q + KOL[b], 0) })); S.kols = D.kolonne.von; } return S;
@@ -78,13 +78,14 @@ function tick(S, E, dt) {
     /* Benzindruck: Wer nicht pumpt, dem bleibt der Motor weg */
     if (D.pumpe && !p.boden && S.auto.art === 'los') { S.druck = Math.max(0, S.druck - dt / D.pumpe); if (E.pumpe) { S.druck = Math.min(1, S.druck + .3); er(S, 'pumpt'); } }
     if (S.spuckt > 0) S.spuckt -= dt; const huste = S.spuckt > 0 || D.pumpe && S.druck < .22; if (p.kraft > 0 && huste !== !!S.hustet) { S.hustet = huste; if (huste) er(S, 'hustet'); } const kraft = p.kraft; if (huste && kraft) p.kraft = D.pumpe && S.druck <= 0 ? .001 : Math.sin(S.t * 13) + Math.sin(S.t * 7.7) > .2 ? kraft : .25;
-    let I = S.auto.art === 'los' ? { x: E.x, y: E.y, gas: S.gas } : steuere(S, p, S.auto); if (S.auto.art !== 'los') S.gas = I.gas; if (p.m.lauf && p.boden && S.gas) I.schieb = p.rollt < 5.4 ? 5 : 0; if (p.bruch) wrack(p, K, dt); else fliege(p, I, S.wind, K, dt); if (huste && kraft) p.kraft = kraft; S.I = I;
+    let I = S.auto.art === 'los' ? p.ende ? { x: 0, y: 0, gas: 0 } : { x: E.x, y: E.y, gas: S.gas } : steuere(S, p, S.auto); if (S.auto.art !== 'los') S.gas = I.gas; if (p.m.lauf && p.boden && S.gas) I.schieb = p.rollt < 5.4 ? 5 : 0; if (p.bruch) wrack(p, K, dt); else fliege(p, I, S.wind, K, dt); if (huste && kraft) p.kraft = kraft; S.I = I;
     if (E.sack && S.vorrat > 0 && !p.boden && !p.bruch) { S.vorrat--; const vh = p.v * Math.cos(p.g); S.saecke.push({ x: p.x, y: p.y, h: p.h, vx: Math.sin(p.k) * vh + (p.wx || 0), vy: Math.cos(p.k) * vh + (p.wy || 0), vz: p.vz }); er(S, 'sack'); }
     if (S.auto.art !== 'los' || E.bx !== undefined) { if (E.bx !== undefined) { S.blick[0] = lage(S.blick[0] + E.bx, -2.6, 2.6); S.blick[1] = lage(S.blick[1] + E.by, -.35, .5); } }
     const k = p.k + S.blick[0]; for (const n of D.suche || []) { const [x, y] = ortVon(S, n), a = Math.abs(winkel(kursZu(p, x, y) - k)); S.blickt[n] = a < .24 ? (S.blickt[n] || 0) + dt : 0; }
   }
+  if (imKampf(S)) kampfTick(S, E, dt);
   for (const s of S.saecke) { s.vz -= G * dt; s.vx *= 1 - .03 * dt; s.x += s.vx * dt; s.y += s.vy * dt; s.h += s.vz * dt; if (s.h <= 0) { s.weg = 1; const d = D.kreis ? weg_(s.x, s.y, D.kreis[0], D.kreis[1]) : 0; S.einschlag.push({ x: s.x, y: s.y, d, t: S.t }); S.zahl.wuerfe = (S.zahl.wuerfe || 0) + 1; if (D.kreis && d <= D.kreis[2]) S.zahl.treffer = (S.zahl.treffer || 0) + 1; er(S, D.kreis && d <= D.kreis[2] ? 'treffer' : 'daneben', { x: s.x, y: s.y, h: 0, d }); } } S.saecke = S.saecke.filter(s => !s.weg);
-  for (const n in S.andere) { const a = S.andere[n], q = a.p; if (a.auto.art === 'kunst') { kunst(q, a.auto, dt); continue; } if (a.auto.art === 'halt' && q.boden && q.rollt < .1) { q.rollt = q.v = 0; q.dreh = Math.max(0, q.dreh - dt); continue; } const vor = q.bruch; if (q.bruch) wrack(q, K, dt); else fliege(q, a.auto.an ? { ...steuere(S, q, a.auto), gas: 1 } : steuere(S, q, a.auto), { ...S.wind, boe: 0 }, K, dt); if (q.bruch && !vor) er(S, 'bruch_' + n, { x: q.x, y: q.y, h: q.h, fern: 1 }); }
+  for (const n in S.andere) { const a = S.andere[n], q = a.p; if (a.auto.art === 'kunst') { kunst(q, a.auto, dt); continue; } if (a.auto.art === 'halt' && q.boden && q.rollt < .1) { q.rollt = q.v = 0; q.dreh = Math.max(0, q.dreh - dt); continue; } const vor = q.bruch; if (q.bruch) wrack(q, K, dt); else if (a.seite) anderer(S, n, a, dt); else fliege(q, a.auto.an ? { ...steuere(S, q, a.auto), gas: 1 } : steuere(S, q, a.auto), { ...S.wind, boe: 0 }, K, dt); if (q.bruch && !vor) er(S, 'bruch_' + n, { x: q.x, y: q.y, h: q.h, fern: 1 }); }
   if (S.kol) S.kols += (D.kolonne.v || 1.3) * dt; if (!p.zufuss) { S.kehr += winkel(p.k - (S.kalt ?? p.k)); S.kalt = p.k; S.zahl.hoch = Math.max(S.zahl.hoch || 0, p.h); }
   for (const n in S.figuren) geht(S, S.figuren[n], dt); if (D.takt) D.takt(S, dt);
   for (const n in D.orte || {}) { const o = D.orte[n], a = Math.atan2(p.x - o[0], p.y - o[1]), z = S.rund[n]; if (!z) S.rund[n] = { a, s: 0 }; else { z.s += winkel(a - z.a); z.a = a; } }

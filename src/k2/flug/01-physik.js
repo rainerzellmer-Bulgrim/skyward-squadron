@@ -15,6 +15,7 @@ function windBei(W, x, y, h, t) {
   const a = W.a + b * .25 * Math.sin(s * .9 + 2), auf = b * W.w * .22 * (Math.sin(s * 2.3 + .4) + .6 * Math.sin(s * 4.7)) * Math.min(1, h / 12); return [Math.sin(a) * w, Math.cos(a) * w, auf]; // a: wohin er weht
 }
 
+const SEE_ = { r: .07 }, LAND_ = { r: .5, hart: 1 }, rollt = (m, gr) => m.see ? gr === 'wasser' ? SEE_ : LAND_ : GRUND[gr] || GRUND.gras; // Schwimmer brauchen Wasser, Räder Land
 /* E: { x -1…1 Querruder, y -1…1 Höhenruder (1 zieht), gas 0/1 }. W: { w, a, boe }. K: Karte (grund, hoch) */
 function fliege(p, E, W, K, dt) {
   const m = p.m; p.t += dt; p.sx = misch_(p.sx, lage(E.x, -1, 1), Math.min(1, dt * 7)); p.sy = misch_(p.sy, lage(E.y, -1, 1), Math.min(1, dt * 7));
@@ -25,7 +26,7 @@ function fliege(p, E, W, K, dt) {
   const cNoetig = lage(1 / Math.max(.05, cv * cv * Math.cos(p.q)), 0, 1.25), aNoetig = cNoetig * (AS + A0_) - A0_;
   if (p.boden) {
     /* Rollen: Reibung, Seitenruder, abheben, sobald der Auftrieb das Gewicht trägt */
-    const gr = K.grund(p.x, p.y), R = GRUND[gr] || GRUND.gras, gk = wx * sk + wy * ck, vg = p.v + gk; p.th = misch_(p.th, p.v > m.vs * .55 && p.sy <= .15 ? 1.5 * RAD : lage(5 + p.sy * 7, 2, 11.5) * RAD, Math.min(1, dt * 2.5));
+    const gr = K.grund(p.x, p.y), R = rollt(m, gr), gk = wx * sk + wy * ck, vg = p.v + gk; p.th = misch_(p.th, p.v > m.vs * .55 && p.sy <= .15 ? 1.5 * RAD : lage(5 + p.sy * 7, 2, 11.5) * RAD, Math.min(1, dt * 2.5));
     const al = p.th, c = lage((al + A0_) / (AS + A0_), 0, 1), auf = G * cv * cv * c, last = lage(1 - auf / G, 0, 1); let a = schub - m.d0 * p.v * p.v - (vg > .05 ? R.r * G * last + (p.an ? 0 : .95) : 0);; // ohne Gas liegt der Schwanz auf, und der Sporn bremst
     if (E.schieb) a += E.schieb; if (K.D?.huegel) a -= G * (K.hoch(p.x + sk * 2, p.y + ck * 2) - K.hoch(p.x - sk * 2, p.y - ck * 2)) / 4; // Läufer unter dem Gleiter, Gefälle
     p.v += a * dt; if (p.v + gk < 0) p.v = -gk; const v = Math.max(0, p.v + gk); p.rollt = v; p.g = 0; p.vz = 0; p.n = last;
@@ -35,13 +36,13 @@ function fliege(p, E, W, K, dt) {
     return p;
   }
   /* In der Luft: Der Knüppel gibt den Bahnwinkel vor, die Zelle folgt mit Verzug */
-  p.luft = (p.luft || 0) + dt; const vt = m.vs * (p.an ? 1.22 : 1.3), nase = -lage((vt - p.v) / m.vs * 1.7, 0, .34), wunsch = nase + (p.trimmy || 0) + (p.sy > 0 ? p.sy * 15 : p.sy * 17) * RAD, th = aNoetig * Math.cos(p.q) + wunsch;
+  p.luft = (p.luft || 0) + dt; const vt = m.vs * (p.an ? 1.22 : 1.3), nase = -lage((vt - p.v) / m.vs * 1.7, 0, .34), wunsch = nase + (p.trimmy || 0) + (p.sy > 0 ? p.sy * (m.nick ? m.nick[0] : 15) : p.sy * (m.nick ? m.nick[1] : 17)) * RAD, th = aNoetig * Math.cos(p.q) + wunsch;
   if (p.riss > 0) { p.riss -= dt; p.th = misch_(p.th, -16 * RAD, Math.min(1, dt * 1.7)); p.q += p.rissq * dt * (p.riss > .3 ? 1 : .2); } else p.th = misch_(p.th, th, Math.min(1, dt / (m.traege * .55)));
   const al = p.th - p.g, ab = al > AS * 1.08 || p.riss > 0, c = p.riss > 0 ? .55 : lage((al + A0_) / (AS + A0_), -.5, 1.06), auf = G * cv * cv * c; p.al = al; p.n = auf / G;
   if (ab && p.riss <= 0 && p.v < m.vs * 1.08) { p.riss = 1.1; p.rissq = (Math.sin(p.t * 7.3) > 0 ? 1 : -1) * .5; if (p.er) p.er('ueberzogen'); }
   const dz = m.d0 * p.v * p.v + m.k * (p.n * p.n) / Math.max(20, p.v * p.v) * tief + (p.riss > 0 ? 1.2 : 0);
   p.v = Math.max(3, p.v + (schub - dz - G * Math.sin(p.g)) * dt); p.g = lage(p.g + (auf * Math.cos(p.q) - G * Math.cos(p.g)) / Math.max(6, p.v) * dt, -1.2, .8);
-  if (p.riss <= 0) { const w = lage(cv - .75, .15, 1), qz = p.sx * m.quer * RAD + p.trimm; p.q += (qz - p.q) * Math.min(1, dt / m.traege * w * 1.3) + (W.boe || 0) * W.w * .006 * Math.sin(p.t * 3.7 + p.x * .02) * Math.min(1, p.h / 10) * dt * 6; }
+  if (p.riss <= 0) { const w = lage(cv - .75, .15, 1), qz = p.sx * m.quer * RAD * (p.lahm || 1) + p.trimm; p.q += (qz - p.q) * Math.min(1, dt / m.traege * w * 1.3) + (W.boe || 0) * W.w * .006 * Math.sin(p.t * 3.7 + p.x * .02) * Math.min(1, p.h / 10) * dt * 6; }
   p.k += auf * Math.sin(p.q) / Math.max(6, p.v * Math.cos(p.g)) * dt; const vh = p.v * Math.cos(p.g); p.vz = p.v * Math.sin(p.g) + wz; p.x += (sk * vh + wx) * dt; p.y += (ck * vh + wy) * dt; const boden0 = K.hoch(p.x, p.y), alt = p.bodenh ?? boden0; p.bodenh = boden0; p.h += p.vz * dt - (boden0 - alt); p.hoch = Math.max(p.hoch || 0, p.h); p.rollt = Math.hypot(sk * vh + wx, ck * vh + wy);
   const hind = K.stoesst(p.x, p.y, p.h, m.spann * .42); if (hind) { bricht(p, hind, 1.5 + p.v / 20); return p; }
   if (p.h <= 0) setztAuf(p, K, wx * ck - wy * sk);
@@ -49,7 +50,7 @@ function fliege(p, E, W, K, dt) {
 }
 /* Aufsetzen: weich, hart mit Sprung, zu hart; schräg oder schiebend bricht das Fahrgestell */
 function setztAuf(p, K, quer) {
-  const m = p.m, s = -p.vz, gr = K.grund(p.x, p.y), R = GRUND[gr] || GRUND.gras, neig = Math.abs(p.q) / RAD; p.h = 0; p.auf = { s, quer: Math.abs(quer), v: p.v, x: p.x, y: p.y, t: p.t, gr, neig, luft: p.luft };
+  const m = p.m, s = -p.vz, gr = K.grund(p.x, p.y), R = rollt(m, gr), neig = Math.abs(p.q) / RAD; p.h = 0; p.auf = { s, quer: Math.abs(quer), v: p.v, x: p.x, y: p.y, t: p.t, gr, neig, luft: p.luft };
   if (R.hart) return bricht(p, gr, 1 + p.v / 20); if (s > m.hart * 1.75 || neig > 24 || p.th < -9 * RAD) return bricht(p, neig > 24 ? 'flaeche' : p.th < -9 * RAD ? 'kopfstand' : 'fahrwerk', s / m.hart); if (Math.abs(quer) > 6.2 && p.v > m.vs * .8) return bricht(p, 'ringel', Math.abs(quer) / 5);
   if (s > m.hart * .42 && p.v > m.vs * .82) { p.g = Math.min(.09, s * .42 / Math.max(8, p.v)); p.vz = 0; p.h = .03; p.sprung = (p.sprung || 0) + 1; if (p.er) p.er('sprung'); return; }
   if (p.v > m.vs * 1.12 && p.sy > -.1) { p.g = Math.max(0, p.g) * .2; p.h = .02; return; } // noch zu schnell: Sie schwebt weiter

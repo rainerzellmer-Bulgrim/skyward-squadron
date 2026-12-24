@@ -5,7 +5,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const D = fileURLToPath(new URL('../src/k2/flug/', import.meta.url));
-export function ladeFlug() { const js = readdirSync(D).filter(f => /^(0|2)|^30/.test(f)).sort().map(f => readFileSync(D + f, 'utf8')).join('\n'), K2 = {}; new Function('K2', js + ';function bericht(S) { return { w: S.w, zahl: S.zahl }; } K2.flug = { FLUEGE, MASCHINEN, neuerFlug, tick, sichere, lade, bericht, autopilot, landepilot, kursZu, ortVon, KARTEN, Landkarte, gilt, GRUND, kolOrt, werkNeu, werkTick, FOLGE, abstand };')(K2); return K2.flug; }
+export function ladeFlug() { const js = readdirSync(D).filter(f => /^(0|2)|^30/.test(f)).sort().map(f => readFileSync(D + f, 'utf8')).join('\n'), K2 = {}; new Function('K2', js + ';function bericht(S) { return { w: S.w, zahl: S.zahl }; } K2.flug = { FLUEGE, MASCHINEN, neuerFlug, tick, sichere, lade, bericht, autopilot, landepilot, kursZu, ortVon, KARTEN, Landkarte, gilt, GRUND, kolOrt, werkNeu, werkTick, FOLGE, abstand, jagt, raum, lebt, gegner, vorhalt, peilung, WAFFEN };')(K2); return K2.flug; }
 const F = ladeFlug(), RAD = Math.PI / 180, weit = (p, o) => Math.hypot(p.x - o[0], p.y - o[1]);
 const gas = (S, an, E = {}) => { if (!!S.gas !== !!an) E.gas = 1; return E; };
 const zu = (S, x, y, h) => { const a = F.autopilot(S.p, { kurs: F.kursZu(S.p, x, y), h }); return gas(S, 1, { x: a.x, y: a.y }); };
