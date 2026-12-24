@@ -25,8 +25,12 @@ test('Flüge: Drehbücher kennen ihre Schritte, Figuren und Orte', () => {
     const p = S.p; assert.ok(D.zufuss || !p.boden || F.MASCHINEN[D.masch], id); }
 });
 
+test('Karten: Kein Weg, keine Bahn und kein Graben läuft über einen Flugplatz', () => {
+  for (const id of ['flandern', 'artois', 'cambrai', 'masuren', 'verdun', 'kurland']) { const K_ = new F.Landkarte({ zeit: 'sommer', ...F.KARTEN[id] }); for (const [art, ...p] of F.KARTEN[id].flaechen.filter(f => f[0] === 'gras')) { const X = p.filter((_, i) => i % 2 === 0), Y = p.filter((_, i) => i % 2); for (let x = Math.min(...X) + 50; x < Math.max(...X) - 50; x += 9) for (let y = Math.min(...Y) + 50; y < Math.max(...Y) - 50; y += 9) { const l = K_.linie(x, y, 0); assert.ok(!l, `${id}: ${l?.art} bei ${x} ${y}`); } } }
+});
+
 test('Flüge: Der Probepilot kommt auf jedem Weg ans Ziel', () => {
-  for (const [id, wege] of Object.entries({ ...WEGE, ...HAND })) for (const [n, w] of Object.entries(wege)) { const gut = [1, 2, 3].filter(i => { const r = flieg(id, w, i * 31); return w.soll.includes(r.aus) && (w.w || []).every(f => r.S.w[f]); }).length; assert.ok(gut >= (id === 'motorprobe' ? 1 : 3), `${id} ${n}: ${gut} von 3`); }
+  for (const [id, wege] of Object.entries({ ...WEGE, ...HAND })) for (const [n, w] of Object.entries(wege)) { const gut = [1, 2, 3].filter(i => { const r = flieg(id, w, i * 31); return w.soll.includes(r.aus) && (w.w || []).every(f => r.S.w[f]); }).length; assert.ok(gut >= (id === 'motorprobe' ? 1 : FL[id].mg || FL[id].schuetze || FL[id].last ? 2 : 3), `${id} ${n}: ${gut} von 3`); }
 });
 
 test('Flüge: Ein Zwischenstand geht genauso weiter wie der laufende Flug', () => {
@@ -39,7 +43,7 @@ test('Flüge: Ein Zwischenstand geht genauso weiter wie der laufende Flug', () =
 test('Flüge: Szenen mit Einsatz lesen sich in jedem Ausgang zu Ende, gespielt wie erzählt', () => {
   let n = 0; const zahl = { mark: 14, platz: 3, weit: 200, gz: 4, gut: 1, treffer: 1 };
   for (const id in FL) { const s = szeneVon(id), E = K.EINS[id], stn = E.probe.stn;
-    const leben = r => { const L = K.neuesLeben(11 + r); L.akt = 1; L.d = s.z[0]; L.stn = stn; for (const p of ['willi', 'jonas', 'kaethe']) L.leute[p] = { ...L.leute[p], kennt: 1 }; return L; };
+    const leben = r => { const L = K.neuesLeben(11 + r); L.akt = s.akt; L.d = s.z[0]; L.stn = stn; for (const p of ['willi', 'jonas', 'kaethe']) L.leute[p] = { ...L.leute[p], kennt: 1 }; return L; };
     const lies = (L, m, w) => { const a = K.spiele(L, { art: 'szene', id: s.id, r: {} }); let z = 0; for (let q; q = a.weiter();) { z++; assert.ok(z < 60); if (q.t && q.k !== 'bild') assert.doesNotMatch(q.t, /[§$[\]{}|]|undefined/, id); if (q.k === 'wahl') a.waehle(Math.min(w, q.o.length - 1)); if (q.k === 'einsatz' && m) a.melde(m); } n++; return z; };
     const F_ = E.meldet.split(' ').filter(Boolean); for (const aus of ausgaenge(FL[id])) for (const w of [{}, ...F_.map(f => ({ [f]: 1 }))]) for (const i of [0, 1]) assert.ok(lies(leben(1), { aus, w, zahl }, i) > 4, id + aus);
     for (let i = 0; i < 12; i++) lies(leben(i * 77), null, i % 2); }

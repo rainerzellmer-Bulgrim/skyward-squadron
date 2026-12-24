@@ -15,6 +15,7 @@ const MASCHINEN = {
   /* 1914 bis 1916. Maße und Geschwindigkeiten nach den Datenblättern der Typen (Höchstfahrt in Bodennähe), Überziehfahrt aus Gewicht und Flügelfläche geschätzt */
   albb2: { n: 'Albatros B.II', vs: KMH(64), vmax: KMH(112), e: 8, steig: 1.7, quer: 36, traege: .75, hart: 2.6, spann: 12.8, ps: 100, motor: 'reihe', mannschaft: 2, bogen: [[25, 155, -25, 60], [-155, -25, -25, 60]] },
   albc1: { n: 'Albatros C.I', vs: KMH(68), vmax: KMH(132), e: 8, steig: 1.9, quer: 42, traege: .65, hart: 2.6, spann: 12.9, ps: 160, motor: 'reihe', mannschaft: 2, zaeh: 26, bogen: [[65, 180, -12, 75], [-180, -65, -12, 75]] },
+  e1: { n: 'Fokker E.I', bild: 'e3', vs: KMH(66), vmax: KMH(130), e: 7.5, steig: 2.7, quer: 54, traege: .5, hart: 2.3, spann: 8.95, ps: 80, motor: 'umlauf', mannschaft: 1, nick: [18, 34], zaeh: 18 },
   e3: { n: 'Fokker E.III', vs: KMH(70), vmax: KMH(140), e: 7.5, steig: 3.2, quer: 58, traege: .5, hart: 2.3, spann: 9.52, ps: 100, motor: 'umlauf', mannschaft: 1, nick: [20, 34], zaeh: 18 },
   albd1: { n: 'Albatros D.I', vs: KMH(82), vmax: KMH(175), e: 8, steig: 4, quer: 64, traege: .4, hart: 2.4, spann: 8.5, ps: 160, motor: 'reihe', mannschaft: 1, nick: [22, 38], zaeh: 26 },
   morane: { n: 'Morane-Saulnier', vs: KMH(66), vmax: KMH(125), e: 7.5, steig: 2.2, quer: 48, traege: .55, hart: 2.3, spann: 11.2, ps: 80, motor: 'umlauf', mannschaft: 1, nick: [18, 28], zaeh: 16 },

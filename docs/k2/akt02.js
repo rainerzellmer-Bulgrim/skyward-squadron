@@ -10,12 +10,52 @@ fakten: {
   harlow_verschont: 'Du hast 1916 einen Engländer mit Ladehemmung ziehen lassen.', harlow_tot: 'Du hast 1916 einen Engländer mit Ladehemmung abgeschossen.', nummernblech: 'Über deinem Bett hängt das Nummernblech eines englischen Flugzeugs.',
   boelcke_regeln: 'Boelcke hat dir seine Regeln beigebracht.', sieg_verschenkt: 'Du hast einem Neuling deinen Luftsieg geschenkt.', sieg_behalten: 'Du hast einen strittigen Luftsieg für dich beansprucht.',
   judenzaehlung: 'Du hast 1916 die Liste der Judenzählung ausgefüllt.', zaehlung_verweigert: 'Du hast 1916 die Liste der Judenzählung leer zurückgegeben.', englisch: 'Du hast Englisch gelernt.', brief_kurz: 'Jonas hat dir lang geschrieben, und du hast eine Karte geschickt.',
+  werk_schuss: 'Du hast 1915 bei einer Vorführung in Douai als Zivilist ein französisches Flugzeug abgeschossen.', werk_nicht: 'Du hattest 1915 bei einer Vorführung in Douai einen Franzosen vor dem Gewehr und hast nicht geschossen.',
+  erster_sieg: 'Du hast im Herbst 1915 über Lens deinen ersten Gegner abgeschossen.', gegner_hand: 'Du bist 1915 neben deinem ersten Gegner gelandet und hast ihm den Arm verbunden.', brief_drueben: 'Du hast den Brief eines toten Engländers über seinem eigenen Flugplatz abgeworfen.', brief_stab: 'Du hast den Brief eines toten Engländers beim Stab abgegeben.',
+  eindecker_drueben: 'Dein Fokker mit dem geheimen Gewehr ist den Engländern in die Hände gefallen.', immelmann_blatt: 'Du hast gesehen, wie Immelmanns Propeller brach, bevor er fiel.', fe_sieg: 'Du hast an Immelmanns letztem Abend einen englischen Zweisitzer abgeschossen.', takt_gemeldet: 'Du hast gemeldet, dass Immelmann sich wohl selbst den Propeller zerschossen hat.', takt_verschwiegen: 'Du hast über Immelmanns Propeller den Mund gehalten.',
+  marcoing_sieg: 'Du hast am 17. September 1916 über Marcoing unter Boelckes Augen einen Engländer abgeschossen.', zu_frueh: 'Du bist über Marcoing losgeflogen, bevor Boelcke das Zeichen gab.', becher: 'Du hast dir für einen Luftsieg einen silbernen Becher machen lassen.',
   nl_bein: 'Du hast Egon von Rathen 1916 durch das Niemandsland getragen, und er hat sein Bein behalten.', nl_beinab: 'Du hast Egon von Rathen 1916 durch das Niemandsland getragen. Sein Bein war nicht zu retten.',
   nl_egonweg: 'Egon von Rathen ist am 16. November 1916 im Niemandsland geblieben, und du bist ohne ihn heimgekommen.', nl_gefangen: 'Du bist am 16. November 1916 zwischen den Gräben gefangen genommen worden.',
   nl_wasser: 'Du hast einem Engländer im Trichter dein Wasser gegeben. Er hieß Arthur.', nl_granaten: 'Du hast einem Engländer im Trichter die Handgranaten genommen und das Wasser behalten.',
   nl_wehrlos: 'Du hast im Niemandsland auf einen Mann geschossen, der die Hände oben hatte.', nl_keinschuss: 'Du hast im Niemandsland keinen einzigen Schuss abgegeben.', nl_wunden: 'Du hast im Niemandsland selbst mehr als eine Kugel abbekommen.',
 },
-einsaetze: { // Nächte zu Fuß (src/k2/boden): meldet = was er in die Akte schreiben kann, raffer = wie er ausgeht, wenn man ihn nur erzählt bekommt (g Gewicht, aus Marke)
+einsaetze: { // Flüge (src/k2/flug) und Nächte zu Fuß (src/k2/boden): meldet = was er in die Akte schreiben kann, raffer = wie er ausgeht, wenn man ihn nur erzählt bekommt (g Gewicht, aus Marke)
+  douai: { modul: 'flug', n: 'Vorführung', art: 'Flug', wahl: ['Einsteigen und vorführen.', 'Die Vorführung nur erzählen lassen.'], laedt: 'Die Herren treten hinter die Kalklinie …', probe: { stn: 'lehrw', kennt: 'otto' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Tag im Juni 1915, wenn er für das Werk von Flugplatz zu Flugplatz reist. Er ist da noch Zivilist.', meldet: 'werk_schuss werk_nicht', raffer: [
+    { g: 2, aus: 'schuss', w: 'werk_schuss', zahl: { siege: 1 }, t: 'Zwei Anflüge auf die alten Tragflächen, und die Offiziere liegen im Gras, weil die Querschläger pfeifen. Dann steigt eine weiße Leuchtkugel, und alle zeigen nach Westen. Ein Franzose, allein, mit einem Zeichenbrett. Du sitzt hinter ihm. Es ist wirklich ganz leicht.' },
+    { g: 3, aus: 'nicht', w: 'werk_nicht', zahl: {}, t: 'Zwei Anflüge auf die alten Tragflächen, und die Offiziere liegen im Gras, weil die Querschläger pfeifen. Dann steigt eine weiße Leuchtkugel, und alle zeigen nach Westen. Ein Franzose, allein. Du sitzt hinter ihm und siehst sein kariertes Halstuch. Du drehst ab.' },
+    { g: 1, aus: 'fort', w: '', zahl: { treffer: 4 }, t: 'Zwei Anflüge auf die alten Tragflächen, und die Offiziere liegen im Gras, weil die Querschläger pfeifen. Dann kommt ein Franzose. Du schießt, er schlägt einen Haken, und dann ist er über seinen Gräben.' },
+    { g: 1, aus: 'bruch', w: '', zahl: {}, t: 'Beim zweiten Anflug siehst du zu lange auf das Ziel und zu spät auf die Wiese.' } ] },
+  eindecker: { modul: 'flug', n: 'Der Eindecker', art: 'Flug', wahl: ['Einsteigen. Heute bist du dran.', 'Den Morgen nur erzählen lassen.'], laedt: 'Zwei Mann halten das Leitwerk …', probe: { stn: 'eind', kennt: 'otto' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Morgen im Herbst 1915, wenn er zu Fokkers Eindeckern gegangen ist. Es ist sein erster Luftkampf.', meldet: 'erster_sieg', raffer: [
+    { g: 2, aus: 'neben', w: 'erster_sieg', zahl: { siege: 1 }, t: 'Die schwarzen Wolken der eigenen Flak zeigen dir, wo er ist. Er fliegt geradeaus wie eine Straßenbahn. Nach zwanzig Schuss steht sein Propeller, und er gleitet auf eine Wiese. Du landest daneben.' },
+    { g: 2, aus: 'grab', w: 'erster_sieg', zahl: { siege: 1 }, t: 'Die schwarzen Wolken der eigenen Flak zeigen dir, wo er ist. Er fliegt geradeaus wie eine Straßenbahn. Dann fällt er, viel langsamer, als du gedacht hast. Du landest daneben.' },
+    { g: 3, aus: 'heim', w: 'erster_sieg', zahl: { siege: 1 }, t: 'Die schwarzen Wolken der eigenen Flak zeigen dir, wo er ist. Er fliegt geradeaus wie eine Straßenbahn. Dann fällt er. Du fliegst heim, ohne dich umzusehen, und siehst dich dreimal um.' },
+    { g: 2, aus: 'entkommen', w: '', zahl: {}, t: 'Die schwarzen Wolken der eigenen Flak zeigen dir, wo er ist. Du schießt zu früh. Er kurvt nach Westen, und an den Gräben musst du umkehren.' },
+    { g: 1, aus: 'not', w: '', zahl: { wunde: 1 }, t: 'Du bist fast hinter ihm, da dreht sich der Beobachter um und schießt über den Kopf seines Piloten hinweg. Dein Motor stirbt zuerst. Du findest eine Wiese.' },
+    { g: .5, aus: 'gefangen', w: '', zahl: {}, t: 'Du jagst ihn nach Westen, bis er fällt. Erst dann siehst du, dass die Gräben hinter dir liegen und dass der Motor kein Benzin mehr hat.' },
+    { g: .5, aus: 'bruch', w: '', zahl: { wunde: 1 }, t: 'Du siehst nur noch ihn. Den Kirchturm siehst du nicht.' } ] },
+  hemmung: { modul: 'flug', n: 'Hemmung', art: 'Flug', wahl: ['Den Kampf annehmen.', 'Den Kampf nur erzählen lassen.'], laedt: 'Er kommt aus der Sonne …', probe: { stn: 'eind' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Vormittag 1916, wenn er Jagdflieger ist, über Land oder über der Nordsee. Was er mit Harlow macht, entscheidet noch zweiundzwanzig Jahre später über andere Leute.', meldet: '', raffer: [
+    { g: 1, aus: 'frage', w: '', zahl: {}, t: 'Ihr kreist umeinander, bis unten alles gleich aussieht. Er ist gut, besser als du. Einmal hängt er dreißig Meter hinter dir, und du wartest auf die Kugeln. Es kommen keine.' },
+    { g: .08, aus: 'bruch', w: '', zahl: { wunde: 1 }, t: 'Ihr kreist umeinander, immer tiefer, und jeder sieht nur noch den anderen. Er zieht über den Baumreihen hoch. Du nicht.' },
+    { g: .12, aus: 'gefangen', w: '', zahl: {}, t: 'Ihr kreist umeinander, und bei jedem Kreis trägt euch der Wind ein Stück nach Westen. Dann bleibt dein Motor stehen, und du siehst, worüber ihr die ganze Zeit gekreist seid.' } ] },
+  immelmann: { modul: 'flug', n: 'Der Adler von Lille', art: 'Flug', wahl: ['Einsteigen. Du fliegst mit.', 'Den Abend nur erzählen lassen.'], laedt: 'Es ist gleich halb zehn, und es wird nicht dunkel …', probe: { stn: 'eind', kennt: 'otto' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Abend am 18. Juni 1916, wenn er in Douai den Eindecker fliegt. Immelmann stirbt in jedem Fall. Woran, haben schon die Zeugen verschieden erzählt.', meldet: 'immelmann_blatt fe_sieg', raffer: [
+    { g: 3, aus: 'heim', w: 'immelmann_blatt', zahl: {}, t: 'Vier Eindecker gegen sieben englische Zweisitzer, im letzten Licht. Immelmann holt einen herunter. Dann bockt seine Maschine. Du bist nah genug und siehst, dass ihm der halbe Propeller fehlt, bevor das Leitwerk bricht.' },
+    { g: 3, aus: 'heim', w: '', zahl: {}, t: 'Vier Eindecker gegen sieben englische Zweisitzer, im letzten Licht. Einer fällt, noch einer fällt, und der zweite ist keiner von ihnen. Erst am Boden erfahrt ihr, wer fehlt.' },
+    { g: 1, aus: 'heim', w: 'immelmann_blatt, fe_sieg', zahl: { siege: 1 }, t: 'Vier Eindecker gegen sieben englische Zweisitzer. Einen davon triffst du. Als du aufsiehst, um es jemandem zu zeigen, bricht hundert Meter weiter Immelmanns Maschine auseinander.' },
+    { g: 1, aus: 'not', w: '', zahl: { wunde: 1 }, t: 'Vier Eindecker gegen sieben englische Zweisitzer, im letzten Licht. Der Mann im Bug des letzten schießt gut. Du bringst die Maschine auf eine Wiese und siehst von dort aus, wie Immelmann fällt.' },
+    { g: .4, aus: 'gefangen', w: '', zahl: { wunde: 1 }, t: 'Vier Eindecker gegen sieben englische Zweisitzer. Als dein Motor stehen bleibt, bist du auf der falschen Seite der Gräben, und es wird dunkel.' },
+    { g: .4, aus: 'bruch', w: '', zahl: { wunde: 1 }, t: 'Vier Eindecker gegen sieben englische Zweisitzer, im letzten Licht. Du siehst Immelmann fallen, und du siehst ihm zu lange nach.' } ] },
+  marcoing: { modul: 'flug', n: 'Boelckes Schule', art: 'Flug', wahl: ['Einsteigen. Dein Platz ist rechts neben Boelcke.', 'Den Mittag nur erzählen lassen.'], laedt: 'Sieben Motoren laufen warm …', probe: { stn: 'eind', kennt: 'boelcke' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Mittag am 17. September 1916, wenn er den Eindecker geflogen hat. Ob er warten kann, sieht Boelcke sofort.', meldet: 'marcoing_sieg zu_frueh', raffer: [
+    { g: 3, aus: 'heim', w: 'marcoing_sieg', zahl: { siege: 1, platz_gehalten: 1 }, t: 'Vierzehn Engländer über dem Bahnhof von Marcoing. Boelcke wartet, bis die Bomben gefallen sind und die Flak schweigt. Dann wackelt er mit den Flächen. Du gehst so nah heran, wie er es gesagt hat, und schießt erst dann.' },
+    { g: 3, aus: 'heim', w: '', zahl: { platz_gehalten: 1 }, t: 'Vierzehn Engländer über dem Bahnhof von Marcoing. Boelcke wartet, bis die Bomben gefallen sind. Dann geht alles durcheinander, und als du endlich hinter einem sitzt, klemmen beide Gewehre.' },
+    { g: 2, aus: 'heim', w: 'zu_frueh', zahl: { zuweit: 1 }, t: 'Vierzehn Engländer über dem Bahnhof von Marcoing, und Boelcke fliegt im Kreis. Du hältst es nicht aus und stürzt allein hinunter. Du schießt auf dreihundert Meter und triffst den Himmel.' },
+    { g: 1, aus: 'not', w: '', zahl: { wunde: 1 }, t: 'Vierzehn Engländer über dem Bahnhof von Marcoing. Du siehst den vor dir und nicht den daneben. Der Motor fängt an zu klopfen, und du suchst dir ein Stoppelfeld.' },
+    { g: .4, aus: 'gefangen', w: '', zahl: {}, t: 'Du jagst den letzten nach Westen, immer noch ein Stück. Boelcke hat gesagt: der Rückweg. Es fällt dir ein, als der Motor steht.' },
+    { g: .3, aus: 'bruch', w: 'zu_frueh', zahl: { wunde: 1 }, t: 'Vierzehn Engländer über dem Bahnhof von Marcoing, und Boelcke fliegt im Kreis. Du hältst es nicht aus. Einer von vierzehn sieht dich kommen, das genügt.' } ] },
   niemandsland: { modul: 'boden', n: 'Niemandsland', art: 'zu Fuß', wahl: ['Losgehen. Du führst Hannes selbst, zu Fuß.', 'Die Nacht nur erzählen lassen.'], laedt: 'Es wird Nacht …', probe: { kennt: 'egon' },
     schluss: 'Im Leben von Hannes Wieland kommt diese Nacht, wenn er im November 1916 an der Westfront fliegt und Egon kennt. Was in ihr geschieht, steht danach in seiner Akte, bis 1955.',
     meldet: 'nl_bein nl_beinab nl_egonweg nl_wasser nl_granaten nl_wehrlos nl_keinschuss nl_wunden', raffer: [
@@ -66,6 +106,8 @@ lehrw: { n: 'Werkpilot auf Frontreise', zeit: '1914-11..1915-06', ort: 'Douai', 
 > Du führst Offizieren vor, was die neue Maschine kann. Sie nennen dich „der Junge vom Werk“ und lassen dich trotzdem nicht aus den Augen.`, weg: `
 @ zelt +tisch | offizier l +brief | du r leder barhaupt
 > Ein halbes Jahr lang warst du „der Junge vom Werk“. Du hast vorgeführt, und dann sind andere damit losgeflogen. Zwei von ihnen hast du selbst eingewiesen, bevor sie gefallen sind.
+{wenn werk_schuss}offizier: Einen haben Sie ja schon. Der zählt nur leider nicht.
+{wenn werk_nicht}offizier: Jetzt sind Sie kein Zivilist mehr, Wieland. Jetzt gilt das nicht mehr als Ausrede.
 offizier: Das Werk braucht Sie nicht mehr hier draußen. Wir schon. Ihre Einberufung ist da.
 > Du darfst wählen, was du fliegst: den neuen Eindecker, den keiner besser kennt als du, oder eines der Riesenflugzeuge mit vier Motoren, die in Staaken gebaut werden.
 ?? Was willst du fliegen?` },
@@ -174,24 +216,61 @@ alter: Da reißt er. Morgen. Vielleicht übermorgen. Ich höre das.
 ? „Starker Dunst, keine Sicht.“ {gas_verschwiegen ~egon #meldung, wissen +2, schuld +1}
 ?> Der Stab ist zufrieden. Nachts riecht deine Jacke nach etwas, das du nicht kennst, und du hängst sie vor das Zelt.
 ` },
+/* Zwei Wege zur selben Frage: Wer sich den Kampf erzählen lässt, antwortet hier (:frage), wer selbst fliegt, antwortet mit dem Knüppel */
 { id: 'harlow', art: 'fest', zeit: '1916-03..1916-10', bei: 'jagd1', wenn: '!harlow.kennt', gew: 3, t: `
-@ luft | brite 66 46 s190 g200 r12 | eindecker 20 74 s90 g-20
-> Der Engländer ist gut, besser als du. Dann schlägt er mit der Faust auf sein Gewehr, einmal, noch einmal. Hemmung. Er sieht zu dir herüber und hebt die leeren Hände.
+# Hemmung
+@ luft | brite 76 28 s110 g200 | [stn = seej ? see | eindecker] 26 72 s120 g-20
+{wenn stn = seej}> Die Engländer aus Dünkirchen kommen jetzt mit Rädern über die Küste, in kleinen schnellen Nieuports. Deine Maschine trägt zwei Boote unter dem Bauch.
+{wenn stn != seej}> Die Engländer haben jetzt ein Flugzeug, das dem Fokker gewachsen ist. Der Propeller sitzt hinten, das Gewehr ganz vorn, und dazwischen sitzt einer, der zielen kann.
+> Heute kommt nur einer. Er hat dich zuerst gesehen und nimmt sich Zeit.
+! hemmung
+:frage
+@ luft | brite 66 46 s190 g200 r12 | [stn = seej ? see | eindecker] 20 74 s90 g-20
+> Jetzt siehst du, warum. Er schlägt mit der Faust auf sein Gewehr, einmal, noch einmal. Hemmung. Er sieht zu dir herüber und hebt die leeren Hände.
 ?? Er kann sich nicht wehren. Was tust du?
-? Schießen. {harlow_tot ~otto, siege +1, gemeldet +1, orden +1, ruf_presse +1, stirbt harlow, folge bruder_harlow 1940-08..1941-05} -> schuss
-? Neben ihm herfliegen, bis er über seinen Linien ist, damit ihn kein anderer abschießt. {harlow_verschont, harlow.kennt = 1, harlow.schuld +2, harlow.bez +2, folge harlow_buergschaft 1938-11-15..1939-08-20} -> neben
-? Abdrehen und ihn sich selbst überlassen. {harlow_verschont, harlow.kennt = 1, harlow.schuld +1, harlow.bez +1} -> ab
+? Schießen. -> schuss
+? Neben ihm herfliegen, bis er über seinen Linien ist, damit ihn kein anderer abschießt. -> neben
+? Abdrehen und ihn sich selbst überlassen. -> ab
 :schuss
+{dann harlow_tot ~otto, siege +1, gemeldet +1, orden +1, ruf_presse +1, stirbt harlow, folge bruder_harlow 1940-08..1941-05}
 @ messe +glaeser | offizier l lacht reicht barhaupt | du mr ernst barhaupt
-> Er fällt lange. Am Abend liegen seine Papiere auf dem Tisch: Edward Harlow, zwanzig Jahre, Kent. Man gratuliert dir. Es ist dein erster Orden.
--> ende
+> Er ist lange gefallen. Am Abend liegen seine Papiere auf dem Tisch: Edward Harlow, zwanzig Jahre, Kent. Man gratuliert dir. Es ist dein erster Orden.
+offizier (froh): Und? Hat er sich gewehrt?
+> Du sagst, er sei gut gewesen. Das stimmt, und es ist keine Antwort.
+-> nachwort
 :neben
-@ luft | brite 66 38 s140 g-24 | eindecker 34 62 s140 g-24
-> Zwanzig Minuten Flügel an Flügel. Über seinem Graben grüßt er mit der Hand an der Haube. Zu Hause meldest du „Gegner entkommen“.
--> ende
+{dann harlow_verschont, harlow.kennt = 1, harlow.schuld +2, harlow.bez +2, folge harlow_buergschaft 1938-11-15..1939-08-20}
+@ luft | brite 66 38 s140 g-24 | [stn = seej ? see | eindecker] 34 62 s140 g-24
+> Flügel an Flügel bis über seine Linien. Zum Abschied hat er mit der Hand an die Haube gegriffen, wie man vor einem Laden grüßt. Zu Hause meldest du „Gegner entkommen“.
+> Der Kamerad, der euch gesehen hat, sagt beim Essen nichts. Er reicht dir das Salz, bevor du danach fragst.
+-> nachwort
 :ab
-@ luft | eindecker 40 56 s170 g40 r30 | brite 84 26 s50
-> Hinter dir wird er kleiner. Du hast den Grund nicht ins Formular geschrieben, weil es dafür keine Zeile gibt.
+{dann harlow_verschont, harlow.kennt = 1, harlow.schuld +1, harlow.bez +1}
+@ luft | [stn = seej ? see | eindecker] 40 56 s170 g40 r30 | brite 84 26 s50
+> Hinter dir ist er kleiner geworden, dann war er weg. Du hast den Grund nicht ins Formular geschrieben, weil es dafür keine Zeile gibt.
+-> nachwort
+:bruch
+{dann harlow.kennt = 1, harlow.bez +1, nerven +1}
+@ [stn = seej ? hafen | flugplatz] | unteroffizier l +brief | du r verband muede
+> Er hat dich nicht getroffen. Der Boden hat dich getroffen. Drei Tage später fällt über eurem Platz eine Blechdose vom Himmel, mit einem Band daran, damit man sie findet.
+~ Dem Piloten vom Donnerstag: Mein Gewehr hatte geklemmt. Ich hoffe, Sie leben noch. E. Harlow
+unteroffizier: Was heißt das, Herr Wieland?
+held: Dass er höflich ist.
+:gefangen
+{dann harlow.kennt = 1, harlow.bez +2, nerven +1, nach gefa}
+{wenn stn = seej}@ meer | boot 70 78 s90 | harlow l nah leder haube | du mr nah leder haube muede
+{wenn stn != seej}@ land | brite 70 66 s120 boden steht | harlow l nah leder haube | du mr nah leder haube muede
+{wenn stn = seej}> Du treibst auf der falschen Seite der Sandbänke. Er kreist über dir, bis ein Boot kommt, und im Hafen steht er am Kai und wartet.
+{wenn stn != seej}> Der Erste, der bei dir ankommt, ist nicht die Infanterie. Er ist auf derselben Wiese gelandet und hat noch die Handschuhe an.
+harlow: Harlow.
+> Er zeigt auf sich. Dann ahmt er ein Gewehr nach, das nicht schießt, und zuckt mit den Schultern. Es ist die höflichste Entschuldigung, die du in diesem Krieg bekommen wirst.
+-> ende
+:nachwort
+{wenn hier.wunde}{dann verwundet +1}
+{wenn hier.wunde}> Der Arzt zieht dir einen Splitter aus dem Oberarm und legt ihn in eine Schale. Er ist kleiner, als er sich angefühlt hat.
+= druck
+# Was davon stimmt
+> Die D.H.2 mit dem Propeller im Rücken kam im Februar 1916 an die Front und beendete die Zeit, in der nur die Fokker durch den Propeller schossen. Ihre Gewehre hatten oft Hemmungen. Botschaften, die man dem Gegner über dem Flugplatz abwarf, gab es auf beiden Seiten. Edward Harlow und dieser Kampf sind erfunden.
 ` },
 { id: 'harlow_lager', art: 'fest', zeit: '1916-02..1916-11', bei: 'gefa', wenn: 'harlow.lebt & !harlow.kennt', t: `
 @ salon +tisch | harlow l brite schirm | du r
@@ -204,24 +283,248 @@ alter: Da reißt er. Morgen. Vielleicht übermorgen. Ich höre das.
 :weiss
 harlow (froh): Gut. Ich verliere ungern gegen jemanden, der nur höflich ist.
 ` },
-{ id: 'immelmann', art: 'tag', zeit: '1916-06-18', bei: 'eind', wahl: 'Hinausfahren und nach dem Wrack sehen.', t: `
+{ id: 'immelmann', art: 'tag', zeit: '1916-06-18', bei: 'eind', wahl: 'Am Abend noch einmal starten, mit Immelmann.', t: `
+# Der Adler von Lille
+@ flugplatz abend | eindecker 60 66 s120 boden steht | immelmann l haube seite | du r leder haube
+> 18. Juni 1916. Oberleutnant Immelmann hat am Nachmittag schon einen abgeschossen. Es ist gleich halb zehn, einer der längsten Tage im Jahr, und über Lens steht wieder die Flak am Himmel.
+> Die Zeitungen nennen ihn den Adler von Lille. Hier am Platz fällt nur auf, dass er dünn geworden ist und beim Essen den Teller wegschiebt.
+immelmann: Wir sind vier. Wer einen Motor hat, kommt mit.
+> Vor drei Wochen hat er sich selbst ein Stück vom Propeller abgeschossen und ist gerade noch heruntergekommen. Der Takt, in dem das Gewehr zwischen den Blättern hindurchschießt, war verrutscht. Seitdem hören die Mechaniker jeden Abend nach. Heute war dafür keine Zeit.
+! immelmann
+:not
+{dann nerven +1}
+@ land abend | eindecker 66 66 s120 boden steht kaputt | du l muede leder haube
+> Du stehst neben deiner Maschine in einer Wiese und hörst sie noch eine Weile, dann nicht mehr. Ein Bauer kommt mit einer Laterne und fragt, ob du der bist, der gefallen ist.
+> So erfährst du es.
+-> blatt
+:bruch
+{dann nerven +1}
+@ land nacht | bruch 60 80 s100 | soldat l +lampe | du mr verband muede
+> Sie finden dich gegen Mitternacht. Zuerst sind sie an dir vorbeigelaufen, weil sie einen anderen gesucht haben.
+-> blatt
+:gefangen
+{dann eindecker_drueben, nerven +1, nach gefa}
+@ graben abend | tommy l nah | du mr nah leder haube muede | tommy r
+> Du bist auf der falschen Seite der Gräben. Die Engländer haben es auch gesehen, sie zeigen nach oben, wo nichts mehr ist.
+tommy: Who was that? The other one?
+> Zwei Tage später steht der Name in ihren Zeitungen. Ein Wachposten bringt dir das Blatt und sieht dir beim Lesen zu. Seine Leute wollen einen Kranz für ihn abwerfen, sagt er. Man merkt, dass er es anständig findet.
+-> ende
+:heim
+{wenn fe_sieg}{dann siege +1, gemeldet +1}
+@ flugplatz nacht | eindecker 60 66 s110 boden steht | soldat l +lampe | du r leder haube muede
+> Laternen im Gras, wie an einem Sommerfest. Drei Maschinen sind zurück. Die Mechaniker der vierten stehen auf ihrem Platz und lassen die Lampe an.
+{wenn fe_sieg}> Du hast einen abgeschossen. Du sagst es niemandem, und als es Tage später jemand in die Liste einträgt, siehst du weg.
+:blatt
 @ wald | eindecker 66 76 s120 boden steht kaputt n-30 | du l +propeller
-> Immelmann ist gefallen. Die einen sagen, ein Engländer war es. Die anderen sagen, sein eigener Propeller. Dann hat das Maschinengewehr nicht im Takt geschossen, und die eigenen Kugeln haben ihn umgebracht. Im Gras findest du ein Propellerblatt, wie abgesägt.
+> Am Morgen fährst du hinaus. Die einen sagen, ein Engländer war es. Die anderen sagen, die eigene Flak. Und einer sagt leise: der Takt. Dann haben ihn die eigenen Kugeln umgebracht.
+> Im Gras liegt ein Propellerblatt, wie abgesägt.
+{wenn immelmann_blatt}> Du musst niemanden fragen. Du hast gesehen, was zuerst gebrochen ist.
 ?? Dieselbe Maschine fliegt ihr alle. Was machst du mit dem Blatt?
-? Es dem Kommandeur zeigen. {wissen +1}
+? Es dem Kommandeur zeigen. {takt_gemeldet, wissen +1}
 ?> Er fährt mit dem Daumen über die glatte Kante. Am nächsten Tag lässt er an allen Maschinen den Takt der Gewehre neu einstellen. Einen Grund nennt er nicht.
-? Es liegen lassen. Niemand will das hören. {ruf_truppe +1}
+{wenn immelmann_blatt}?> Deine Aussage schreibt niemand mit. Er bedankt sich dafür, dass du müde warst und dich im Dämmerlicht leicht getäuscht haben kannst.
+? Es liegen lassen. Niemand will das hören. {takt_verschwiegen, ruf_truppe +1}
 ?> In der Zeitung steht, kein Gegner habe ihn je besiegt. Das stimmt vielleicht sogar.
+{wenn hier.wunde}{dann verwundet +1}
+= druck
+# Was davon stimmt
+> Max Immelmann fiel am 18. Juni 1916 gegen Viertel vor zehn am Abend bei Lens, nach einem Kampf mit englischen Zweisitzern der 25. Squadron. Die Engländer schrieben den Sieg der Besatzung McCubbin und Waller zu. Auf deutscher Seite war von der eigenen Flak die Rede und davon, dass sein Gewehr den Propeller zerschossen habe, wie schon am 31. Mai. Geklärt ist es nicht. Hannes, sein Flug und das Blatt im Gras sind erfunden.
 ` },
-{ id: 'boelcke', art: 'fest', zeit: '1916-09..1916-10-20', bei: 'eind', t: `
+/* Erst der Unterricht und der 17. September (marcoing), dann der 28. Oktober und die Tafel (boelcke) */
+{ id: 'marcoing', ort: 'Bertincourt', art: 'fest', zeit: '1916-09-17', bei: 'eind', t: `
+# Boelckes Schule
 @ messe | boelcke l zeigt | tafel 50 62 s110 | flieger r hinten barhaupt | du mr hinten
-> Hauptmann Boelcke wählt selbst aus, wer zu ihm kommt. Am Abend sitzt ihr im Kreis, und er zeichnet mit Kreide auf ein Brett: Sonne im Rücken. Nah heran. Den Gegner nie aus den Augen lassen. Keinen Rückweg vergessen.
-> Am 28. Oktober stößt er in der Luft mit einem seiner besten Freunde zusammen und stirbt.
-?? Am Abend danach steht das Brett noch da. Was nimmst du von ihm mit?
+> Hauptmann Boelcke stellt eine Jagdstaffel zusammen und sucht selbst aus, wer hineinkommt. In Douai hat er dir beim Landen zugesehen und nur gefragt, ob du gut schläfst.
+> Zwei Wochen lang darf keiner von euch an die Front. Ihr sitzt im Kreis, und er zeichnet mit Kreide auf ein Brett.
+boelcke: Die Sonne im Rücken. Nah heran, dann erst schießen. Den Gegner nie aus den Augen lassen. Und drüben: den Rückweg nicht vergessen.
+> Gestern sind die neuen Albatros gekommen, mit zwei Gewehren statt einem. Heute ist der 17. September, und er nimmt euch zum ersten Mal mit.
+@ flugplatz | doppel 60 62 s120 boden steht | boelcke l haube | du r leder haube
+boelcke: Wir greifen zusammen an. Wer allein losfliegt, fliegt danach woanders.
+! marcoing
+:heim
+@ messe abend +glaeser | boelcke l barhaupt | flieger ml lacht barhaupt | du r barhaupt
+{wenn marcoing_sieg}{dann siege +1, gemeldet +1, orden +1, nerven +1}
+{wenn !marcoing_sieg & !zu_frueh}{dann ruf_truppe +1}
+{wenn zu_frueh}{dann ruf_truppe -1}
+> Alle sieben sind zurück. Boelcke hat euch in der Luft gezählt und zählt euch am Tisch noch einmal.
+{wenn zu_frueh}boelcke: Sie waren vor mir unten, Wieland.
+{wenn zu_frueh}> Mehr sagt er nicht. Es wird still am Tisch, und jemand schiebt sehr langsam seinen Stuhl zurück.
+{wenn !zu_frueh & hier.platz_gehalten}boelcke: Sie haben gewartet. Das ist das Schwerste daran.
+{wenn hier.zuweit}boelcke: Auf dreihundert Meter schießt man, um sich Mut zu machen.
+{wenn !marcoing_sieg}> Einer von den Neuen, ein Freiherr aus Schlesien, hat seinen ersten abgeschossen. Er will sich in Berlin einen kleinen silbernen Becher bestellen und das Datum eingravieren lassen. Er redet davon wie ein Junge.
+{wenn !marcoing_sieg}-> nachwort
+> Einer von den Neuen, ein Freiherr aus Schlesien, hat heute auch seinen ersten abgeschossen. Er will sich in Berlin einen kleinen silbernen Becher bestellen, mit Datum. Er fragt, ob er für dich einen mitbestellen soll.
+?? Willst du auch einen Becher?
+? Ja. Mit dem Datum von heute. {becher #becher}
+?> Er kommt nach drei Wochen mit der Feldpost, in Holzwolle. Zwei Fingerbreit hoch. Du trinkst nie daraus.
+? Nein. Du weißt das Datum auch so. {nerven -1}
+?> Er sieht dich an, als hättest du einen Witz gemacht, den er nicht versteht. In den nächsten Wochen bestellt er noch fünf.
+-> nachwort
+:not
+@ land | doppel 64 66 s120 boden steht kaputt | bauer l | du r leder haube
+> Ein Stoppelfeld, drei Kühe, ein Bauer, der kein Deutsch spricht und dir trotzdem ein Glas Milch bringt. Am Abend holt dich ein Lastwagen. Boelcke steht an der Straße und hat eine Laterne in der Hand.
+boelcke: Sieben. Gut.
+{wenn marcoing_sieg}{dann siege +1, gemeldet +1, orden +1}
+{wenn marcoing_sieg}> Erst dann gratuliert er dir. In dieser Reihenfolge.
+-> nachwort
+:bruch
+{dann nerven +1}
+@ land | bruch 60 80 s100 | soldat l | du mr verband muede
+> Du wachst auf einer Trage auf. Jemand hat dir die Haube vom Kopf geschnitten, und jemand anderes sagt, dass sechs zurück sind.
+{wenn marcoing_sieg}{dann siege +1, gemeldet +1}
+{wenn zu_frueh}> Am nächsten Morgen kommt Boelcke. Er fragt nicht, warum du allein losgeflogen bist. Er rückt nur dein Kissen gerade.
+{wenn !zu_frueh}> Am nächsten Morgen kommt Boelcke und bringt dir Schokolade. Er sagt, du sollst schnell gesund werden, er habe nur sieben Maschinen und sechs Dickköpfe.
+-> nachwort
+:gefangen
+@ front | tommy l | du mr leder haube muede | tommy r
+> Du hast den letzten noch erwischen wollen. Er war schon über den Gräben. Du auch.
+{wenn marcoing_sieg}{dann siege +1}
+{dann nerven +1, nach gefa}
+> Der Rückweg, hat er gesagt. Es war der einzige Satz, den er zweimal unterstrichen hat.
+:nachwort
+{wenn hier.wunde}{dann verwundet +1}
+= druck
+# Was davon stimmt
+> Am 17. September 1916 führte Boelcke fünf Schüler seiner Jagdstaffel 2 zum ersten Mal geschlossen an die Front. Über Marcoing trafen sie auf vierzehn englische Maschinen: acht mit Bomben, sechs als Schutz. Boelcke ließ sie werfen und griff dann erst an. Manfred von Richthofen errang seinen ersten bestätigten Luftsieg und bestellte sich danach wirklich einen silbernen Becher. Boelckes Regeln sind überliefert. Der siebte Mann ist erfunden, und was Boelcke hier sagt, auch, bis auf den Sinn der Regeln.
+` },
+{ id: 'boelcke', art: 'fest', zeit: '1916-10-29..1916-11-06', bei: 'eind', t: `
+@ messe nacht | tafel 40 66 s130 | flieger r hinten barhaupt | du ml hinten barhaupt
+> Am 28. Oktober ist Boelcke gefallen. Kein Engländer hat ihn getroffen. In der Luft hat ihn die Maschine eines Freundes gestreift, nicht stärker, als man an einer Tür hängen bleibt. Er hatte es eilig und war nicht angeschnallt.
+> Der Freund heißt Böhme. Man hat ihm die Pistole weggenommen und lässt ihn nicht allein.
+> In der Messe steht noch das Brett mit Boelckes Kreideschrift.
+?? Morgen wird aufgeräumt. Was nimmst du von ihm mit?
 ? Das Brett mit seiner Kreideschrift. {boelcke_regeln #kreidetafel}
-?> Du trägst es vorsichtig hinaus, damit die Kreide nicht verwischt. Den Strich unter „Rückweg“ sieht man noch lange.
+?> Du trägst es vorsichtig hinaus, damit die Kreide nicht verwischt. Den doppelten Strich unter „Rückweg“ sieht man noch lange.
 ? Die Regeln. Du lernst sie auswendig. {boelcke_regeln}
 ?> Es sind acht. Du sagst sie vor jedem Start auf, wie andere das Vaterunser.
+` },
+/* Vorführung (lehrw) und erster Luftkampf (eind) */
+{ id: 'vorf_douai', ort: 'Douai', art: 'fest', zeit: '1915-05-28..1915-06-25', bei: 'lehrw', t: `
+# Vorführung
+@ flugplatz | eindecker 62 62 s130 boden steht | offizier l kinn | major ml verschraenkt | du r leder haube
+> Im Gras von Douai steht Fokkers neuer Eindecker, und vor dem Sitz ist ein Maschinengewehr festgeschraubt. Es zeigt genau auf den eigenen Propeller. Die Offiziere gehen darum herum wie um ein Pferd, das man ihnen zu billig anbietet.
+major: Und der Propeller?
+held: Bleibt ganz, Herr Major. Eine Nocke am Motor zieht den Abzug, und zwar immer dann, wenn kein Blatt vor dem Lauf ist.
+major: Das hat uns schon einmal einer erzählt.
+> Auf der Wiese hinter der Straße haben sie drei alte Tragflächen ausgelegt und einen Kreis aus Kalk darum gezogen. Die Herren stellen sich dicht daneben, damit ihnen nichts entgeht.
+! douai
+:schuss
+{dann schuld +1, nerven +1, ruf_presse +1}
+@ land | farman 66 74 s120 boden steht kaputt | major l zeigt | du mr leder barhaupt
+> Am Nachmittag fahren sie dich im Auto hinaus. Zwei Mann. Auf dem Zeichenbrett ist der Bahnhof von Hénin fast fertig, nur das Dach fehlt noch.
+major (froh): Wir nehmen Ihre Maschine. So viele, wie das Werk bauen kann.
+> Du bist Zivilist. Im Formular gibt es dafür kein Feld, also trägt der Schreiber den Abschuss bei der Flak ein.
+-> nachwort
+:nicht
+@ flugplatz | major l verschraenkt | offizier ml | du r leder haube
+major: Sie hatten ihn. Wir haben es alle gesehen.
+held: Ich verkaufe das Gewehr, Herr Major. Ich bin Zivilist.
+major: Das lässt sich ändern.
+> Drei Tage später steigt ein Leutnant in dieselbe Maschine. Er kommt nach einer halben Stunde zurück und sagt, es sei ganz leicht gewesen. Er sagt es zweimal.
+-> nachwort
+:fort
+@ flugplatz | major l verschraenkt | offizier ml | du r leder haube
+{wenn hier.gefeuert}> Er ist davongekommen, mit Löchern. Die Herren haben es durch ihre Gläser verfolgt und sind höflich.
+{wenn hier.gefeuert}held: Das Gewehr war es nicht, Herr Major. Das war ich.
+{wenn !hier.gefeuert}> Der Franzose ist fort, bevor du an ihm dran warst. Die Herren klappen ihre Gläser zu.
+major: Wir haben genug gesehen. Lassen Sie die Maschine hier.
+-> nachwort
+:bruch
+{dann nerven +1}
+@ flugplatz | bruch 58 80 s100 | major l | du mr verband
+major: Der Propeller ist hin.
+held: Aber nicht vom Gewehr, Herr Major.
+> Er lacht als Einziger. Am Abend bestellen sie vier Stück.
+:nachwort
+{wenn hier.wunde}{dann verwundet +1}
+= druck
+# Was davon stimmt
+> Anthony Fokker führte sein gesteuertes Maschinengewehr im Mai 1915 in Döberitz und danach an der Front vor. In seinen Erinnerungen von 1931 erzählt er, er habe dabei einen französischen Zweisitzer vor dem Gewehr gehabt, sei umgekehrt und habe gesagt, das sollten sie selbst erledigen. Ob es so war, weiß nur er. Dass Zuschauer vor Querschlägern davonliefen, steht auch dort. Hannes und sein Flug sind erfunden.
+` },
+{ id: 'eindecker', ort: 'Douai', art: 'fest', zeit: '1915-08-20..1915-11-20', bei: 'eind', t: `
+# Der Eindecker
+@ flugplatz | eindecker 60 64 s130 boden steht | [otto.kennt ? otto | unteroffizier] l | du r leder haube
+> In Douai gibt es nur eine Handvoll Eindecker, und sie sind so geheim, dass du damit nicht über die Front darfst. Fällt einer drüben herunter, bauen die anderen ihn nach.
+> Dafür kommen die Engländer zu euch. Jeden Morgen fotografiert einer die Bahn zwischen Lens und Hénin, um dieselbe Zeit, auf derselben Strecke. Die Flieger in der Messe haben ein Wort für diese Maschinen. Sie sagen: kaltes Fleisch.
+{wenn werk_schuss}> Du hast schon einmal einen heruntergeholt, damals ohne Uniform. Es steht nirgends. Also gilt das heute als dein erstes Mal.
+{wenn werk_nicht}> Vor ein paar Monaten hast du abgedreht. Damals warst du Zivilist.
+{wenn otto.kennt}otto: Er sieht nach vorn und nach unten. Nach hinten sieht er nicht. Machen Sie es kurz, das ist für beide besser.
+{wenn !otto.kennt}unteroffizier: Er sieht nach vorn und nach unten. Nach hinten sieht er nicht. Machen Sie es kurz, das ist für beide besser.
+! eindecker
+:neben
+{dann siege +1, gemeldet +1, orden +1}
+@ land | brite 68 70 s130 boden steht kaputt | tommy l sitzt wunde | du mr leder haube
+> Du läufst mit der Pistole in der Hand über das Feld und weißt nicht, was du damit willst. Der Pilot sitzt im Gras und hält sich den linken Arm. Sein Beobachter sucht im Klee nach seiner Brille. Sie sind so alt wie du.
+> Du kannst kein Wort Englisch. Du sagst: Bonjour. Der mit dem Arm fängt an zu lachen, und dann wird er weiß im Gesicht.
+?? In ein paar Minuten ist die Infanterie da. Was tust du?
+? Ihm mit deinem Schal den Arm abbinden und auf das Lazarettauto warten. {gegner_hand, nerven -1, folge dose_drueben 1915-12-10..1916-05-20}
+?> Es dauert eine Stunde. Er gibt dir eine Zigarette, du gibst ihm Feuer. Zum Abschied streckt er dir die Hand hin, die gute, und du nimmst sie.
+? Die Papiere und die Fotoplatten einsammeln. Dafür haben sie dich hergeschickt. {ruf_truppe +1, wissen +1}
+?> Auf den Platten ist der Bahnhof von Lens, zwölfmal. Als du aufsiehst, haben sie den Mann schon weggetragen.
+-> nachwort
+:grab
+{dann siege +1, gemeldet +1, orden +1, nerven +2}
+@ land | brite 66 72 s120 boden steht kaputt n-30 | du l kniet barhaupt | soldat r weit
+> Du bist vor allen anderen da. Es riecht nach Benzin und nach Klee. Zwei Mann, und keinem ist mehr zu helfen.
+> Dem einen steckt ein Brief in der Jacke, adressiert, frankiert, nicht zugeklebt. An eine Miss Ellen Price in Hereford.
+?? Was machst du mit dem Brief?
+? Ihn in eine Blechdose stecken und in der Nacht über ihrem Flugplatz abwerfen. {brief_drueben, nerven -1, ruf_truppe -1}
+?> Du darfst nicht über die Front. Du fliegst in einem alten Zweisitzer, und wer am Platz die Startzeiten aufschreibt, hat an dem Abend gerade seinen Bleistift verlegt.
+? Ihn beim Stab abgeben, wie es Vorschrift ist. {brief_stab}
+?> Ein Dolmetscher liest ihn durch, unterstreicht nichts und heftet ihn ab.
+-> nachwort
+:heim
+{dann siege +1, gemeldet +1, orden +1}
+@ flugplatz +zaun | offizier l lacht reicht | eindecker 62 66 s110 boden steht | du mr leder haube
+> Sie heben dich aus dem Sitz, bevor der Propeller steht. Einer hat einen Fotoapparat. Du sollst dich noch einmal hineinsetzen und nach oben sehen, als käme gerade einer.
+offizier: Gemeldet ist es schon. Sauber gemacht, Wieland. Wie war es?
+held: Kurz.
+> Am Nachmittag sagt jemand, der eine habe noch gelebt. Am Abend sagt jemand, nein.
+-> nachwort
+:entkommen
+{dann nerven +1}
+@ flugplatz | eindecker 60 64 s120 boden steht | [otto.kennt ? otto | unteroffizier] l verschraenkt | du r leder haube
+> „Luftkampf ohne Ergebnis“, schreibst du. Das Formular hat dafür eine eigene Zeile, sie ist die längste.
+{wenn otto.kennt}otto: Morgen um dieselbe Zeit kommt er wieder. Oder sein Bruder.
+{wenn !otto.kennt}unteroffizier: Morgen um dieselbe Zeit kommt er wieder. Oder sein Bruder.
+> Er kommt nicht wieder. Von jetzt an kommen sie zu dritt.
+-> nachwort
+:not
+{dann nerven +1}
+@ land | eindecker 64 66 s130 boden steht kaputt | bauer l +stock | du r leder haube
+{wenn erster_sieg}{dann siege +1, gemeldet +1}
+{wenn erster_sieg}> Du hast ihn heruntergeholt, und dann hat dich dein eigener Motor heruntergeholt. Zwischen euch liegen zwei Kilometer Rüben. Bis du drüben ankommst, haben sie ihn schon fortgebracht.
+{wenn !erster_sieg}> Der Bauer geht einmal um die Maschine und zählt die Löcher, auf Französisch, laut. Bei elf hört er auf und bietet dir einen Apfel an.
+-> nachwort
+:bruch
+{dann nerven +1}
+@ land | bruch 60 80 s100 | soldat l | du mr verband
+{wenn erster_sieg}{dann siege +1, gemeldet +1}
+> Aus deiner Maschine bauen sie zwei Tage später die Teile aus, die noch gerade sind. Das Gewehr nehmen sie zuerst. Es wird bewacht, bis ein Offizier unterschrieben hat. Dich hat keiner bewacht.
+{wenn erster_sieg}> Den Engländer hast du trotzdem. Man trägt ihn dir ins Lazarett nach, auf einem Durchschlag.
+-> nachwort
+:gefangen
+@ graben | tommy l nah | du mr nah leder haube muede | englaender r schirm
+{wenn erster_sieg}{dann siege +1}
+{dann eindecker_drueben, nerven +1, nach gefa}
+> Sie sehen dich kaum an. Sie sehen das Gewehr an, dann den Propeller, dann die kleine Stange dazwischen. Einer holt einen Offizier, der Offizier holt einen Fotografen.
+englaender: Well, well. So that's how it's done.
+> Du verstehst die Wörter nicht, aber du verstehst den Satz.
+:nachwort
+{wenn hier.wunde}{dann verwundet +1}
+= druck
+# Was davon stimmt
+> Ab dem Sommer 1915 schossen die Fokker-Eindecker als Erste durch den laufenden Propeller. Sie durften nicht über die feindlichen Linien, damit die Steuerung nicht in fremde Hände fiel; im April 1916 geschah es doch. Die B.E.2c flog so ruhig, dass sie sich kaum wehren konnte, und der Beobachter saß vorn mitten zwischen den Drähten. Max Immelmann landete am 1. August 1915 neben seinem ersten Gegner und ließ ihn ins Lazarett bringen. Hannes, sein Gegner und der Brief sind erfunden.
+` },
+{ id: 'dose_drueben', art: 'folge', zeit: '1915-12-10..1916-05-20', bei: 'eind', wenn: 'gegner_hand', t: `
+@ flugplatz | kiste 46 80 s40 | soldat l kniet | [otto.kennt ? otto | unteroffizier] ml | du r leder haube
+> Ein Engländer fliegt einmal quer über den Platz, sehr hoch, und wirft etwas ab. Alle liegen flach. Es ist eine Keksdose mit einem roten Band.
+> Darin sind vierzig Zigaretten, dein Schal, gewaschen, und ein Zettel.
+~ Der Arm ist dran. Er schreibt aus Hannover, dass der Pudding dort furchtbar ist. Seine Mutter dankt. Seine Staffel auch.
+{wenn otto.kennt}otto: Und morgen schießen Sie wieder auf die.
+{wenn !otto.kennt}unteroffizier: Und morgen schießen Sie wieder auf die.
+held: Ja.
+> Ihr raucht die Zigaretten zu fünft. Sie sind besser als eure, und das ärgert alle.
 ` },
 { id: 'lohmann', art: 'fest', zeit: '1916-08..1916-12', bei: 'jagd1', rolle: { neuling: 'neu: lohmann' }, dann: 'trifft neuling', t: `
 @ flugplatz | neuling l froh leder haube | du r leder haube | doppel 58 66 s90 boden steht

@@ -4,7 +4,7 @@
      > Text              Erzähltext, immer in Du-Form, damit er für jeden passt, der die Akte führt
      ~ Text              Handschrift              # Text    Überschrift oder amtliche Zeile
      jonas: Text         jemand spricht (nur Lebende; Briefe Toter als ~); Miene in Klammern: jonas (froh): Text
-     @ ort | person …    Tuschebild, Schreibweise oben in 11-tuschewerk.js. Rede wird selbst zum Bild mit Sprechblase, vor demselben Ort
+     @ ort | person …    Tuschebild, Schreibweise oben in 11-tuschewerk.js. Rede wird selbst zum Bild mit Sprechblase, vor demselben Ort. [bedingung ? so | anders] geht auch hier
      ?? Frage            steht über den Antworten. Vor jeder Wahl muss klar sein, worum es geht: entweder eine ??-Zeile oder jemand hat eben etwas gefragt
      ? Antwort {wirkung} -> marke      aufeinanderfolgende ?-Zeilen gehören zusammen
      ?> Text             gehört zur Antwort darüber: was daraus wird. Nach einer Wahl darf nicht einfach das nächste Blatt kommen
@@ -63,13 +63,14 @@ function setze(L, t, r) {
 const EINS = {}; // Einsätze: Name -> { modul, n, art, wahl, laedt, meldet, raffer: [{ g, aus, w, zahl, t }], probe, schluss }, kommen aus den Akten
 const ZAHLWORT = 'null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf'.split(' ');
 function ablauf(L, text, r, danach) {
-  const { ops, marke } = liesText(text), k = { L, r }; let pc = 0, offen = null, n = 0, aus = 0, lauf = null, zahl = {}, vorab = [];
+  const { ops, marke } = liesText(text), k = { L, r }; let pc = 0, offen = null, n = 0, aus = 0, lauf = null, zahl = {}, vorab = [], hier = {};
   const geh = z => { if (z === 'ende') pc = ops.length; else if (z in marke) pc = marke[z]; else throw new Error('Marke fehlt: ' + z); };
-  const nimm = (ende, z = {}, t) => { lauf = null; zahl = z; geh(ende); vorab = t ? [{ k: 'text', t: setze(L, t, r) }] : []; };
+  const nimm = (ende, z = {}, t, w = {}) => { lauf = null; zahl = z; HIER = hier = { ...w, ...z }; geh(ende); vorab = t ? [{ k: 'text', t: setze(L, t, r) }] : []; };
   return {
     weiter() {
+      HIER = hier;
       if (offen) throw new Error('Erst wählen');
-      if (lauf) { const q = ziehe(L, EINS[lauf].raffer.map(q => [q, q.g])); wirke(L, q.w, r); nimm(q.aus, q.zahl, q.t); }
+      if (lauf) { const q = ziehe(L, EINS[lauf].raffer.map(q => [q, q.g])); wirke(L, q.w, r); nimm(q.aus, q.zahl, q.t, Object.fromEntries(liesWirkung(q.w).map(e => [e.n, 1]))); }
       if (vorab.length) return vorab.shift();
       while (pc < ops.length) {
         const o = ops[pc++]; if (++n > 2000) throw new Error('Szene läuft im Kreis');
@@ -81,15 +82,15 @@ function ablauf(L, text, r, danach) {
           case 'wahl': offen = o.o.filter(q => !q.c || wenn(q.c, k)); if (!offen.length) throw new Error('Wahl ohne Antwort'); return { k: 'wahl', o: offen.map(q => setze(L, q.t, r)) };
           case 'einsatz': lauf = o.e; return { k: 'einsatz', id: o.e };
           case 'blatt': return { k: 'blatt', b: o.b };
-          case 'bild': return { k: 'bild', t: o.t, r };
+          case 'bild': return { k: 'bild', t: o.t.includes('[') ? setze(L, o.t, r) : o.t, r };
           default: { const t = setze(L, o.t, r).replace(/(^|[.!?] )?§§(\w+)/g, (_, a, q) => { const z = zahl[q] ?? 0, t = ZAHLWORT[z] || String(z); return a === undefined ? t : a + t[0].toUpperCase() + t.slice(1); }).replace(/§(\w+)/g, (_, q) => zahl[q] ?? 0); if (t) return { k: o.k, w: o.w && (r?.[o.w] ?? (o.w === 'held' ? L.held : o.w === 'ehe' ? L.ehe : o.w)), m: o.m, t, ...(o.w === 'held' && { ich: 1 }) }; }
         }
       }
       if (!aus) { aus = 1; danach?.(); }
       return null;
     },
-    melde({ aus: ende, w = {}, zahl: z }) { for (const f in w) if (w[f] && FAKTEN[f]) merke(L, f); nimm(ende, z); }, // was keinen Satz im Logbuch hat, bleibt im Einsatz
+    melde({ aus: ende, w = {}, zahl: z }) { for (const f in w) if (w[f] && FAKTEN[f]) merke(L, f); nimm(ende, z, '', w); }, // was keinen Satz im Logbuch hat, bleibt im Einsatz
     bald: () => !vorab.length && !lauf && (pc >= ops.length || ops[pc].k === 'wahl' || ops[pc].k === 'frage'), leer: () => pc >= ops.length, // kommt als Nächstes eine Frage (oder nichts mehr)?
-    waehle(i) { const q = offen[i]; offen = null; wirke(L, q.e, r); if (q.z) geh(q.z); for (const f of q.f || []) if (!f.c || wenn(f.c, k)) { const t = setze(L, f.t, r); if (t) vorab.push({ k: 'text', t }); } return q; },
+    waehle(i) { HIER = hier; const q = offen[i]; offen = null; wirke(L, q.e, r); if (q.z) geh(q.z); for (const f of q.f || []) if (!f.c || wenn(f.c, k)) { const t = setze(L, f.t, r); if (t) vorab.push({ k: 'text', t }); } return q; },
   };
 }

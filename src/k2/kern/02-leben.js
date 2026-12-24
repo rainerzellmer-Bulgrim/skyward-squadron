@@ -24,7 +24,7 @@ const person = (L, p) => L.leute[p] ??= {};
 function lebt(L, p, d = L.d) {
   const b = LEUTE[p], s = L.leute[p]; if (!b) return false;
   const geb = s?.geb || b.geb; if (!geb || geb > d) return false;
-  return !(b.tod && b.tod <= d) && !(s?.tot && s.tot <= d);
+  return !(b.tod && b.tod < d) && !(s?.tot && s.tot <= d);
 }
 const alter = (L, p) => { const g = L.leute[p]?.geb || LEUTE[p]?.geb; return g ? alterAm(g, L.d) : 0; };
 const nameVon = (L, p) => L.leute[p]?.n || LEUTE[p].n;

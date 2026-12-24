@@ -25,6 +25,7 @@ export function pruefeDaten(K) {
   const wort = (w, wo, rollen) => {
     const [a, b] = w.split('.');
     if (b) {
+      if (a === 'hier') return 1;
       if (a === 'wahr') return K.WAHR[b] || sagt('unbekannte Wahrheit ' + w, wo);
       if (a === 'war' || a === 'nicht') return K.SZ[b] || sagt('unbekannte Szene ' + w, wo);
       if (a === 'kam') return K.STN[b] || sagt('unbekannte Station ' + w, wo);
@@ -60,7 +61,7 @@ export function pruefeDaten(K) {
     const satz = s => { for (let v = null; v !== s;) { v = s; s = s.replace(/\[([^[\]?]+)\?([^[\]|]*)(?:\|([^[\]]*))?\]/g, (_, c, a, b) => { beding(c.trim(), wo, rollen); return a + (b || ''); }); } if (/[[\]{}|]/.test(s)) sagt('offene Klammer: ' + s, wo);
       for (const [, p] of s.matchAll(/\$(?:[A-Za-z]+\()?(\w+)/g)) if (!['datum', 'jahr', 'alter', 'ort'].includes(p)) mensch(p, wo, rollen); };
     let bild = 0; for (const o of T.ops) {
-      if (o.k === 'bild') { bild = 1; beding(o.c, wo, rollen); for (const q of K.pruefeBild(o.t, [...rollen])) sagt('Bild: ' + q, wo); continue; }
+      if (o.k === 'bild') { bild = 1; beding(o.c, wo, rollen); for (const t of new Set([1, 2].map(i => o.t.replace(/\[([^[\]?]+)\?([^[\]|]*)(?:\|([^[\]]*))?\]/g, (...m) => { beding(m[1].trim(), wo, rollen); return (m[i + 1] || '').trim(); })))) for (const q of K.pruefeBild(t, [...rollen])) sagt('Bild: ' + q, wo); continue; }
       if (o.k === 'rede' && /^„[^“]*“$/.test(o.t)) sagt('Rede steht schon in einer Blase, Anführungszeichen weg: ' + o.t, wo);
       if (o.k === 'text') for (const [, p] of o.t.matchAll(/(?:^|[.!?“] )([a-z_]+)(?: \([a-z]+\))?: /g)) if (K.LEUTE[p] || K.STATIST[p] || rollen.has(p) || p === 'held') sagt('Rede steht mitten im Satz: ' + p, wo);
       if (o.k === 'rede' && o.m) for (const q of K.pruefeBild('leer | held ' + o.m)) sagt('Rede: ' + q, wo);

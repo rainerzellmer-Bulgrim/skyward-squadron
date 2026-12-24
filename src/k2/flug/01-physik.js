@@ -32,7 +32,7 @@ function fliege(p, E, W, K, dt) {
     p.v += a * dt; if (p.v + gk < 0) p.v = -gk; const v = Math.max(0, p.v + gk); p.rollt = v; p.g = 0; p.vz = 0; p.n = last;
     p.q = misch_(p.q, 0, Math.min(1, dt * 5)); const quer = wx * ck - wy * sk; p.k += (p.sx * lage(v / 7, 0, 1) * lage(1.5 - v / 40, .4, 1) * (p.an ? .75 : .55) - quer * .012 * lage(v / 10, 0, 1)) * dt; // Der Wind dreht die Nase zu sich
     p.x += sk * v * dt; p.y += ck * v * dt; p.h = 0; p.strecke = (p.strecke || 0) + v * dt;
-    if (R.kipp && v > R.kipp) bricht(p, 'ueberschlag', v / R.kipp); if (R.hart) bricht(p, gr, v / 6); if (auf > G * 1.02 && p.v > m.vs * .97) { p.boden = 0; p.h = .02; p.g = .5 * RAD; p.hoch = 0; p.luft = 0; if (p.er) p.er('abgehoben'); }
+    if (R.kipp && v > R.kipp + (p.mild || 0) * m.vs) bricht(p, 'ueberschlag', v / R.kipp); if (R.hart) bricht(p, gr, v / 6); if (auf > G * 1.02 && p.v > m.vs * .97) { p.boden = 0; p.h = .02; p.g = .5 * RAD; p.hoch = 0; p.luft = 0; if (p.er) p.er('abgehoben'); }
     return p;
   }
   /* In der Luft: Der Knüppel gibt den Bahnwinkel vor, die Zelle folgt mit Verzug */

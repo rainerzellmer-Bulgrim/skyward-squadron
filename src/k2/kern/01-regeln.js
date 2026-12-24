@@ -8,6 +8,7 @@
      kann.gefangen (auf diese Station folgt ein Lager), bei.fern (Haft, Exil, Osten: von hier kommt der Held nicht nach Hause)
      held = hannes, held.fliegt, held.mann                     war.<szene>, nicht.<szene> (gesehen, versäumt), kam.<station> (war dort)
      frei.<station>         an der Weiche: dieser Weg steht offen (für den Text weg einer Station)
+     hier.wunde             was der Einsatz dieser Szene eben gemeldet hat: ein Merker oder eine Zahl (hier.siege >= 2)
      ehe = dora, ehe.lebt   der Partner als Person             eine Rolle der Szene heißt wie eine Person
    Das Ergebnis ist eine Zahl: 0 heißt nein, sonst die Zahl der erfüllten Wörter. So gewinnt die persönlichste Szene.
 
@@ -49,12 +50,14 @@ function baum(s) {
 }
 const VERGLEICH = { '>=': (a, b) => a >= b, '<=': (a, b) => a <= b, '>': (a, b) => a > b, '<': (a, b) => a < b, '=': (a, b) => a === b, '!=': (a, b) => a !== b };
 
+let HIER = {}; // Merker und Zahlen des Einsatzes, der in der laufenden Szene zu Ende ging (setzt ablauf in 03-text.js)
 /* Wert eines Wortes. k = { L, r: Besetzung der Rollen, p: Person, für die gerade eine Rolle geprüft wird } */
 function lese(name, k) {
   const L = k.L, i = name.indexOf('.');
   if (k.p && i < 0) return name === k.p || (LEUTE[k.p].bei || '').split(' ').includes(name) || eigen(L, k.p, name);
   const a = i < 0 ? name : name.slice(0, i), b = i < 0 ? '' : name.slice(i + 1);
   if (b) {
+    if (a === 'hier') return HIER[b] ?? 0;
     if (a === 'wahr') return L.wahr[b];
     if (a === 'war') return L.ges[b] || 0;
     if (a === 'nicht') return !!L.verp[b];
