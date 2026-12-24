@@ -8,6 +8,8 @@ fakten: {
   harlow_verschont: 'Du hast 1916 einen Engländer mit Ladehemmung ziehen lassen.', harlow_tot: 'Du hast 1916 einen Engländer mit Ladehemmung abgeschossen.', nummernblech: 'Über deinem Bett hängt das Nummernblech eines englischen Flugzeugs.',
   boelcke_regeln: 'Boelcke hat dir seine Regeln beigebracht.', sieg_verschenkt: 'Du hast einem Neuling deinen Luftsieg geschenkt.', sieg_behalten: 'Du hast einen strittigen Luftsieg für dich beansprucht.',
   judenzaehlung: 'Du hast 1916 die Liste der Judenzählung ausgefüllt.', zaehlung_verweigert: 'Du hast 1916 die Liste der Judenzählung leer zurückgegeben.', englisch: 'Du hast Englisch gelernt.', brief_kurz: 'Jonas hat dir lang geschrieben, und du hast eine Karte geschickt.',
+  gewinkt: 'Du hast im Februar 1915 einem englischen Flieger zurückgewinkt.', weihnacht_gemeldet: 'Du hast Weihnachten 1914 gemeldet, dass die Soldaten zwischen den Gräben zusammenstanden.', weihnacht_nebel: 'Du hast Weihnachten 1914 den Frieden zwischen den Gräben gesehen und „Nebel“ geschrieben.',
+  gas_lunge: 'Du bist am 22. April 1915 bei Ypern in das Gas geraten.', stahlkeile: 'Du hast im April 1915 die Stahlkeile am Propeller von Roland Garros gesehen.', bauer_gefragt: 'Du bist im Schneetreiben neben einem Hof gelandet und hast einen alten Mann gefragt, wo der Krieg ist.', masuren_korps: 'Du hast im Februar 1915 im Wald von Augustów ein eingeschlossenes russisches Korps gefunden.', masuren_gesehen: 'Du hast zugesehen, wie das russische Korps aus dem Wald von Augustów kam.',
   werk_schuss: 'Du hast 1915 bei einer Vorführung in Douai als Zivilist ein französisches Flugzeug abgeschossen.', werk_nicht: 'Du hattest 1915 bei einer Vorführung in Douai einen Franzosen vor dem Gewehr und hast nicht geschossen.',
   erster_sieg: 'Du hast im Herbst 1915 über Lens deinen ersten Gegner abgeschossen.', gegner_hand: 'Du bist 1915 neben deinem ersten Gegner gelandet und hast ihm den Arm verbunden.', brief_drueben: 'Du hast den Brief eines toten Engländers über seinem eigenen Flugplatz abgeworfen.', brief_stab: 'Du hast den Brief eines toten Engländers beim Stab abgegeben.',
   eindecker_drueben: 'Dein Fokker mit dem geheimen Gewehr ist den Engländern in die Hände gefallen.', immelmann_blatt: 'Du hast gesehen, wie Immelmanns Propeller brach, bevor er fiel.', fe_sieg: 'Du hast an Immelmanns letztem Abend einen englischen Zweisitzer abgeschossen.', takt_gemeldet: 'Du hast gemeldet, dass Immelmann sich wohl selbst den Propeller zerschossen hat.', takt_verschwiegen: 'Du hast über Immelmanns Propeller den Mund gehalten.',
@@ -33,6 +35,42 @@ einsaetze: { // Flüge (src/k2/flug) und Nächte zu Fuß (src/k2/boden): meldet 
     { g: 1, aus: 'not', w: '', zahl: { wunde: 1 }, t: 'Du bist fast hinter ihm, da dreht sich der Beobachter um und schießt über den Kopf seines Piloten hinweg. Dein Motor stirbt zuerst. Du findest eine Wiese.' },
     { g: .5, aus: 'gefangen', w: '', zahl: {}, t: 'Du jagst ihn nach Westen, bis er fällt. Erst dann siehst du, dass die Gräben hinter dir liegen und dass der Motor kein Benzin mehr hat.' },
     { g: .5, aus: 'bruch', w: '', zahl: { wunde: 1 }, t: 'Du siehst nur noch ihn. Den Kirchturm siehst du nicht.' } ] },
+  winken: { modul: 'flug', n: 'Winken', art: 'Flug', wahl: ['Einsteigen. Du fliegst, er zählt.', 'Den Vormittag nur erzählen lassen.'], laedt: 'Jemand kratzt Eis von den Flächen …', probe: { stn: 'ffwest', kennt: 'egon' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Vormittag im Februar 1915, wenn er als Aufklärer nach Flandern gegangen ist.', meldet: 'gewinkt', raffer: [
+    { g: 3, aus: 'heim', w: 'gewinkt', zahl: { gezaehlt: 1 }, t: 'Vier Geschütze, vierunddreißig Wagen, eine Straße voller Londoner Omnibusse. Dann fliegt ein Engländer neben euch und winkt, und du winkst zurück. Der zweite Engländer hebt auch den Arm. Das ist aber kein Arm. Ihr kommt mit elf Löchern heim.' },
+    { g: 1, aus: 'heim', w: '', zahl: { gezaehlt: 1, karabiner: 1 }, t: 'Vier Geschütze, vierunddreißig Wagen, eine Straße voller Londoner Omnibusse. Dann fliegt ein Engländer neben euch und winkt. Ihr schießt mit dem Karabiner auf ihn und trefft den Himmel. Der zweite Engländer winkt nicht mehr. Er hat ein Maschinengewehr.' },
+    { g: 1, aus: 'heim', w: '', zahl: { gezaehlt: 1, stur: 1 }, t: 'Vier Geschütze, vierunddreißig Wagen, eine Straße voller Londoner Omnibusse. Dann fliegt ein Engländer neben euch und winkt. Du siehst geradeaus, bis er die Schultern hebt und abdreht. Der zweite Engländer hat ein Maschinengewehr.' },
+    { g: .5, aus: 'not', w: 'gewinkt', zahl: { gezaehlt: 1 }, t: 'Ein Engländer fliegt neben euch und winkt, und du winkst zurück. Der zweite hebt auch den Arm. Das ist aber kein Arm. Danach läuft euch das Kühlwasser in den Kragen, und du suchst eine Wiese.' },
+    { g: .2, aus: 'gefangen', w: 'gewinkt', zahl: {}, t: 'Ein Engländer fliegt neben euch und winkt, und du winkst zurück. Der zweite hebt auch den Arm. Als der Motor steht, bist du noch über Ypern.' },
+    { g: .2, aus: 'bruch', w: '', zahl: {}, t: 'Beim Zählen seht ihr beide nach unten. Einer von euch hätte nach vorn sehen sollen.' } ] },
+  paket: { modul: 'flug', n: 'Das Paket', art: 'Flug', wahl: ['Einsteigen und das Paket hinüberfliegen.', 'Den Flug nur erzählen lassen.'], laedt: 'Der Stollen kommt zuletzt ins Paket …', probe: { stn: 'ffwest', kennt: 'egon' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Flug am 24. Dezember 1914, wenn er an der Westfront ist und nicht in der Scheune bleibt.', meldet: '', raffer: [
+    { g: 4, aus: 'da', w: '', zahl: {}, t: 'Zwischen den Gräben stehen Leute, aufrecht, und rauchen. Über dem englischen Platz gehst du auf fünfzig Meter und lässt das Paket los. Es fällt mitten auf das Rollfeld. Sie laufen hin, und einer nimmt die Mütze ab. Dann steigt eine Maschine auf und begleitet euch bis an die Gräben. Sie schießt nicht.' },
+    { g: 2, aus: 'weit', w: '', zahl: {}, t: 'Zwischen den Gräben stehen Leute, aufrecht, und rauchen. Über dem englischen Platz lässt du das Paket zu spät los, und es fällt in eine Hecke. Sechs Engländer suchen darin, so gründlich wie nach Ostereiern.' },
+    { g: .4, aus: 'nicht', w: '', zahl: {}, t: 'Zwischen den Gräben stehen Leute, aufrecht, und rauchen. Du siehst so lange hinunter, dass es dunkel wird, bevor ihr den Platz findet. Das Paket fliegt wieder mit nach Hause.' },
+    { g: .3, aus: 'not', w: '', zahl: {}, t: 'Auf dem Rückweg friert der Vergaser ein. Du landest auf einem Rübenacker hinter Menin, und das Letzte, was heil bleibt, ist die Rumflasche.' },
+    { g: .1, aus: 'gefangen', w: '', zahl: {}, t: 'Über dem englischen Platz friert der Vergaser ein. Du landest neben dem Paket.' },
+    { g: .2, aus: 'bruch', w: '', zahl: {}, t: 'Du siehst zu lange zu den Leuten zwischen den Gräben hinunter und zu kurz auf den Höhenmesser.' } ] },
+  garros: { modul: 'flug', n: 'Der nach vorn schießt', art: 'Flug', wahl: ['Weiterfliegen. Er kommt genau auf euch zu.', 'Den Abend nur erzählen lassen.'], laedt: 'Ein Punkt über Menin, der größer wird …', probe: { stn: 'ffwest', kennt: 'egon' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Abend am 18. April 1915, wenn er in Flandern Aufklärer ist. Garros gerät an diesem Abend in jedem Fall in Gefangenschaft.', meldet: '', raffer: [
+    { g: 3, aus: 'propeller', w: '', zahl: {}, t: 'Er schießt durch den eigenen Propeller, und du kurvst, bis dir schlecht ist. Dann lässt er euch los und fliegt nach Osten, und du fliegst ihm nach. Bei Kortrijk wirft er Bomben auf einen Zug, und bei Ingelmunster bleibt sein Motor stehen. Du landest eine Wiese weiter.' },
+    { g: 3, aus: 'heim', w: '', zahl: {}, t: 'Er schießt durch den eigenen Propeller, und du kurvst, bis dir schlecht ist. Dann lässt er euch los und fliegt nach Osten. Du zählst neunzehn Löcher und fliegst heim.' },
+    { g: 1, aus: 'not', w: '', zahl: {}, t: 'Er schießt durch den eigenen Propeller. Du verstehst es erst, als dein Motor steht. Unten sucht ihr eine Wiese, und oben fliegt er weiter nach Osten, als hätte er noch etwas vor.' },
+    { g: .3, aus: 'bruch', w: '', zahl: { wunde: 1 }, t: 'Er schießt durch den eigenen Propeller. Du drückst, bis du die Pappeln siehst, und dann siehst du nur noch Pappeln.' },
+    { g: .1, aus: 'gefangen', w: '', zahl: { wunde: 1 }, t: 'Er schießt durch den eigenen Propeller. Du kurvst nach der falschen Seite, immer weiter, und als dein Motor steht, liegen die Gräben im Osten.' } ] },
+  wolke: { modul: 'flug', n: 'Die Wolke', art: 'Flug', wahl: ['Einsteigen. Um fünf sollt ihr über Langemarck sein.', 'Den Abend nur erzählen lassen.'], laedt: 'Der Wind hat gedreht, er kommt von Nordosten …', probe: { stn: 'ffwest', kennt: 'egon' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Abend am 22. April 1915, wenn er in Flandern Aufklärer ist. Was er danach schreibt, liest man ihm Jahre später wieder vor.', meldet: 'gas_lunge', raffer: [
+    { g: 5, aus: 'heim', w: '', zahl: {}, t: 'Um fünf steigen drei rote Leuchtkugeln. Aus den eigenen Gräben kriecht eine gelbgrüne Wolke, sechs Kilometer breit, und läuft über das Land wie Wasser. Dahinter schießt keiner mehr. Auf der Straße nach Ypern laufen Menschen ohne Gewehre, und einer läuft in die falsche Richtung.' },
+    { g: 1.5, aus: 'heim', w: 'gas_lunge', zahl: { gas: 4 }, t: 'Um fünf steigen drei rote Leuchtkugeln. Aus den eigenen Gräben kriecht eine gelbgrüne Wolke, und du willst sehen, was das ist. Du siehst es. Es brennt in den Augen und dann in der Brust, und danach weißt du nicht mehr genau, wie ihr heimgekommen seid.' },
+    { g: .4, aus: 'not', w: 'gas_lunge', zahl: { gas: 8 }, t: 'Aus den eigenen Gräben kriecht eine gelbgrüne Wolke, und du fliegst hinein, um zu sehen, was das ist. Der Motor hustet zuerst. Ihr kommt gerade noch bis auf eine Wiese hinter Poelkapelle.' },
+    { g: .2, aus: 'bruch', w: 'gas_lunge', zahl: { gas: 8 }, t: 'Aus den eigenen Gräben kriecht eine gelbgrüne Wolke, und du fliegst hinein. Nach zehn Sekunden kannst du die Augen nicht mehr aufmachen.' },
+    { g: .1, aus: 'gefangen', w: 'gas_lunge', zahl: { gas: 8 }, t: 'Aus den eigenen Gräben kriecht eine gelbgrüne Wolke, und du fliegst hinein und auf der anderen Seite wieder heraus. Es ist die falsche Seite.' } ] },
+  verirrt: { modul: 'flug', n: 'Verirrt', art: 'Flug', wahl: ['Einsteigen. Der Stab sucht ein ganzes Korps.', 'Den Tag nur erzählen lassen.'], laedt: 'Der Motor will heißes Wasser, bevor er anspringt …', probe: { stn: 'ffost', kennt: 'egon' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Tag am 17. Februar 1915, wenn er als Aufklärer nach Ostpreußen gegangen ist.', meldet: 'bauer_gefragt masuren_korps', raffer: [
+    { g: 5, aus: 'gemeldet', w: 'bauer_gefragt, masuren_korps', zahl: {}, t: 'Schneetreiben. Erst ist der Horizont weg, dann der Boden. Ihr landet neben einem Hof und fragt einen alten Mann, wo der Krieg ist, und er zeigt in beide Richtungen. Hinter Augustów hört der Schnee auf. Auf der Waldstraße steht ein ganzes Armeekorps und weiß nicht, wohin. Ihr werft die Meldetasche beim Stab ab.' },
+    { g: 1, aus: 'stumm', w: 'bauer_gefragt, masuren_korps', zahl: {}, t: 'Schneetreiben. Ihr landet neben einem Hof und fragt einen alten Mann, wo der Krieg ist, und er zeigt in beide Richtungen. Hinter Augustów steht auf der Waldstraße ein ganzes Armeekorps und weiß nicht, wohin. Über dem Stab hast du die Meldetasche in der Hand. Du fliegst zweimal darüber und wirfst sie nicht ab.' },
+    { g: 1, aus: 'not', w: 'bauer_gefragt', zahl: {}, t: 'Schneetreiben. Ihr landet neben einem Hof und fragt einen alten Mann, wo der Krieg ist, und er zeigt in beide Richtungen. Als ihr ihn findet, schießt er mit tausend Gewehren nach oben. Du bringst sie noch bis hinter die eigenen Schlitten.' },
+    { g: .4, aus: 'bruch', w: '', zahl: {}, t: 'Schneetreiben. Oben ist weiß, unten ist weiß, und dann ist unten sehr plötzlich da.' } ] },
   hemmung: { modul: 'flug', n: 'Hemmung', art: 'Flug', wahl: ['Den Kampf annehmen.', 'Den Kampf nur erzählen lassen.'], laedt: 'Er kommt aus der Sonne …', probe: { stn: 'eind' },
     schluss: 'Im Leben von Hannes Wieland kommt dieser Vormittag 1916, wenn er Jagdflieger ist, über Land oder über der Nordsee. Was er mit Harlow macht, entscheidet noch zweiundzwanzig Jahre später über andere Leute.', meldet: '', raffer: [
     { g: 1, aus: 'frage', w: '', zahl: {}, t: 'Ihr kreist umeinander, bis unten alles gleich aussieht. Er ist gut, besser als du. Einmal hängt er dreißig Meter hinter dir, und du wartest auf die Kugeln. Es kommen keine.' },
@@ -66,10 +104,10 @@ einsaetze: { // Flüge (src/k2/flug) und Nächte zu Fuß (src/k2/boden): meldet 
   ] },
 },
 stationen: {
-ffwest: { n: 'Aufklärer im Westen', zeit: '1914-11..1915-06', ort: 'Flandern', bei: 'front1 aufkl1 flug soldat', tuer: 'An die Westfront.', ruf: 'Aufklärung über Flandern: Du fliegst, hinter dir zählt ein Beobachter, was unten marschiert.', weiter: 'eind kag gefa', t: `
-@ luft | taube 36 56 s130 g-24 | brite 80 26 s80 g200
-> Du fliegst, der Beobachter zählt, was unten marschiert. Am Anfang winkt ihr den anderen in der Luft noch zu.
-offizier (ernst): Winken Sie nicht mehr. Der da hat einen Karabiner.
+ffwest: { n: 'Aufklärer im Westen', zeit: '1914-11..1915-06', ort: 'Flandern', bei: 'front1 aufkl1 flug soldat', tuer: 'An die Westfront.', ruf: 'Aufklärung über Flandern: Du fliegst, vor dir sitzt ein Beobachter und zählt, was unten marschiert.', weiter: 'eind kag gefa', t: `
+@ luft | doppel 38 56 s140 g-24 | brite 80 26 s80 g200
+> Du fliegst. Vor dir sitzt der Beobachter und zählt, was unten marschiert. Gewehre sind nicht eingebaut. Begegnet ihr einem Engländer, winkt ihr, und er winkt zurück.
+offizier (ernst): Zählen Sie Pferde, Wieland. Geschütze kann man anmalen. Pferde muss man füttern.
 {wenn erschossen}> Auf dem Papier bist du schon einmal gefallen, in Döberitz, um 9 Uhr 40. Du trägst das Blatt noch bei dir. Es hat niemandem wehgetan.`, weg: `
 @ zelt | offizier l zeigt | du mr leder barhaupt | flieger r weit
 > Seit dem Frühjahr winkt keiner mehr in der Luft. Die Franzosen schießen jetzt nach vorn, und eure Zweisitzer sind langsam. Vier Besatzungen fehlen, das Feldbett neben deinem ist frei.
@@ -77,11 +115,12 @@ offizier: So geht es nicht weiter. Fokker hat ein Gewehr gebaut, das durch den P
 > Er schiebt dir zwei Listen hin. Auf einer davon soll dein Name stehen.
 ?? Willst du jagen oder Bomben fliegen?` },
 ffost: { n: 'Aufklärer im Osten', zeit: '1914-11..1915-06', ort: 'Ostpreußen', bei: 'front1 aufkl1 flug soldat', tuer: 'An die Ostfront.', ruf: 'Ostpreußen und Polen: weite Wege, kaum Karten, und unten eine Front, die sich jeden Tag bewegt.', weiter: 'eind kag ries', t: `
-@ dorf | taube 66 66 s95 boden steht | bauer l zeigt | du r leder haube
-> Hier gibt es keine Linie, nur Straßen, auf denen sich etwas bewegt. Ihr verfliegt euch, landet und fragt einen Bauern, wo der Krieg ist. Er zeigt in beide Richtungen.`, weg: `
+@ land schnee | doppel 66 66 s105 boden steht | offizier l +brief | du mr leder haube
+> Hier gibt es keine Linie, nur Straßen, auf denen sich etwas bewegt. Eure Karte ist von 1893. Der Wald darauf stimmt, die Dörfer sind umgezogen.
+offizier (ernst): Merken Sie sich die Eisenbahn, Wieland. Sie ist das Einzige hier, das morgen noch an derselben Stelle liegt.`, weg: `
 @ scheune +tisch | offizier l | du r leder barhaupt
 > Der Osten ist zu groß für den Krieg, den ihr führt. Ihr meldet Kolonnen, und bis jemand die Meldung liest, sind sie fort. Dann kommt ein Befehl aus Berlin: Erfahrene Flieger werden abgegeben.
-offizier: Drei Plätze. Fokkers neue Jagdeinsitzer im Westen. Eine Kampfstaffel, die Bomben wirft. Und in Staaken bauen sie etwas mit vier Motoren, das sie Riesenflugzeug nennen. Ich würde ja das nehmen, das am meisten Motoren hat.
+offizier: Drei Plätze. Fokkers neue Jagdeinsitzer im Westen. Eine Kampfstaffel, die Bomben wirft. Und in Staaken bauen sie etwas mit drei Motoren, das sie Riesenflugzeug nennen. Ich würde ja das nehmen, das am meisten Motoren hat.
 ?? Welchen Platz nimmst du?` },
 seef: { n: 'Seeflieger', zeit: '1914-11..1915-06', ort: 'Zeebrugge', bei: 'front1 aufkl1 flug soldat', tuer: 'Zur neuen Station in Zeebrugge.', ruf: 'Lange Flüge über der Nordsee. Wer dort einen Motorschaden hat, muss auf dem Wasser warten.', weiter: 'seej gefa', t: `
 @ meer | see 56 40 s180 g-24
@@ -107,11 +146,12 @@ lehrw: { n: 'Werkpilot auf Frontreise', zeit: '1914-11..1915-06', ort: 'Douai', 
 {wenn werk_schuss}offizier: Einen haben Sie ja schon. Der zählt nur leider nicht.
 {wenn werk_nicht}offizier: Jetzt sind Sie kein Zivilist mehr, Wieland. Jetzt gilt das nicht mehr als Ausrede.
 offizier: Das Werk braucht Sie nicht mehr hier draußen. Wir schon. Ihre Einberufung ist da.
-> Du darfst wählen, was du fliegst: den neuen Eindecker, den keiner besser kennt als du, oder eines der Riesenflugzeuge mit vier Motoren, die in Staaken gebaut werden.
+> Du darfst wählen, was du fliegst: den neuen Eindecker, den keiner besser kennt als du, oder eines der Riesenflugzeuge mit drei Motoren, die in Staaken gebaut werden.
 ?? Was willst du fliegen?` },
 eind: { n: 'Fokker-Eindecker', zeit: '1915-07..1916-12', ort: 'Douai', bei: 'front1 jagd1 flug soldat', tuer: 'Zu Fokkers Eindeckern.', ruf: 'Die ersten echten Jagdflugzeuge. Du sitzt allein darin und schießt durch den eigenen Propeller.', dann: 'orden +1', weiter: 'boel richt jasta laz schl', zuege: 3, t: `
 @ luft | eindecker 34 58 s170 g-24 | brite 80 28 s80 g-30
-> Das Gewehr schießt zwischen den Propellerblättern hindurch. Du zielst mit dem ganzen Flugzeug. Dein erster Gegner sieht sich nicht einmal um.`, weg: `
+> Das Gewehr schießt zwischen den Propellerblättern hindurch. Du zielst mit dem ganzen Flugzeug. Dein erster Gegner sieht sich nicht einmal um.
+{wenn stahlkeile}> An Garros’ Propeller hast du gesehen, wie man es mit Gewalt macht. Das hier ist mit Takt gemacht.`, weg: `
 @ messe abend +tisch | offizier l +brief | du mr feldgrau barhaupt | flieger r muede
 > Die Eindecker sind alt geworden. Was im Sommer 1915 alle erschreckt hat, holt jetzt jeder Engländer ein. Zum Jahreswechsel werden sie abgegeben und die Flieger neu verteilt.
 offizier: Es gibt jetzt Jagdstaffeln, zwölf Mann, zwölf Maschinen. Boelckes Staffel sucht Ersatz, obwohl ihn dort keiner ersetzen kann.
@@ -138,11 +178,11 @@ seej: { n: 'Seekampfflieger', zeit: '1915-07..1916-12', ort: 'Zeebrugge', bei: '
 offizier: Räder statt Schwimmer. Es gibt jetzt eine Marine-Jagdstaffel, gleich hinter den Dünen.
 {wenn frei.laz}> Dem Arzt gefällt nicht, wie du schläfst. Er würde dich lieber nach Berlin schicken, ins Lazarett und danach zu den Flugschülern.
 ?? Bleibst du an der Küste?` },
-ries: { n: 'Riesenflugzeug', zeit: '1915-07..1916-12', ort: 'Staaken', bei: 'front1 bomben1 flug soldat', tuer: 'Zu den Riesenflugzeugen nach Staaken.', ruf: 'Vier Motoren, neun Mann an Bord. Im Flug klettert einer hinaus und hört die Motoren ab.', dann: 'mehrmot +2, motor +1', weiter: 'gotha laz jasta', t: `
+ries: { n: 'Riesenflugzeug', zeit: '1915-07..1916-12', ort: 'Staaken', bei: 'front1 bomben1 flug soldat', tuer: 'Zu den Riesenflugzeugen nach Staaken.', ruf: 'Drei Motoren, sieben Mann an Bord. Im Flug klettert einer hinaus und hört die Motoren ab.', dann: 'mehrmot +2, motor +1', weiter: 'gotha laz jasta', t: `
 @ kabine | motor 56 82 s130 | du r seite ohr haube leder
 > Im Flug klettert ein Mann zu den Motoren und hört sie ab. Meistens bist du das. [motor >= 3 ? Du hörst das kranke Lager, bevor die Nadel es zeigt. | Du verstehst nicht jedes Geräusch, aber du sagst es nicht.]`, weg: `
 @ halle | offizier l +brief | du mr leder barhaupt | gotha 70 58 s170 boden steht
-> Eure Riesenmaschine hat in einem Jahr elf Flüge gemacht und fünf davon mit allen vier Motoren beendet. Am letzten Morgen steht sie schief im Schnee, und niemand will unterschreiben, warum.
+> Eure Riesenmaschine hat in einem Jahr elf Flüge gemacht und fünf davon mit allen drei Motoren beendet. Am letzten Morgen steht sie schief im Schnee, und niemand will unterschreiben, warum.
 offizier: Bis die nächste fertig ist, vergeht ein halbes Jahr. So lange sitzen Sie mir nicht herum. In Gent stellen sie ein Geschwader für England auf, und die Jagdstaffeln nehmen jeden, der geradeaus fliegen kann.
 {wenn frei.laz}> Der Arzt hat auch einen Vorschlag. Er heißt Berlin, Lazarett, und danach Schüler unterrichten.
 ?? Wohin gehst du, solange der Riese steht?` },
@@ -160,7 +200,7 @@ offizier: Jetzt.
 szenen: [
 { id: 'egon', art: 'fest', zeit: '1914-12..1915-08', rolle: { beobachter: 'neu: egon' }, dann: 'trifft beobachter', bei: 'front1', t: `
 @ flugplatz | doppel 64 66 s110 boden steht | beobachter l lacht leder haube | du r leder haube
-> Leutnant Egon von Rathen steigt hinter dir ein, ohne zu fragen, wer am Steuer sitzt. Nach der Landung hat er ein Loch im Mantel und lacht darüber eine Spur zu lange.
+> Leutnant Egon von Rathen steigt vor dir ein, ohne zu fragen, wer am Steuer sitzt. Nach der Landung hat er ein Loch im Mantel und lacht darüber eine Spur zu lange.
 beobachter: Sie fliegen ordentlich, Wieland. Wie alt sind Sie eigentlich?
 ? „Alt genug, Herr Leutnant.“ {egon.bez +1} -> genug
 {wenn luege_datum}? Ihm die Wahrheit sagen: $alter. {egon.bez +2, luege_datum ~egon} -> wahr
@@ -187,13 +227,50 @@ alter: Da reißt er. Morgen. Vielleicht übermorgen. Ich höre das.
 > Es hält. Es hält genau bis zum eigenen Platz. Otto hat schon das Ersatzteil in der Hand und sagt nichts.
 ` },
 { id: 'weihnacht14', art: 'tag', zeit: '1914-12-24', bei: 'ffwest seef lehrw', wahl: 'Das Paket hinüberfliegen und über dem feindlichen Flugplatz abwerfen.', t: `
-@ front schnee | taube 58 30 s150 g-24 r16 | kiste 44 62 s30
-> Socken, Tabak, ein Bild von seiner Frau. Du wirfst das Paket für euren Gefangenen über ihrem Flugplatz ab und wackelst mit den Flügeln. Niemand schießt.
-?? Unten kommen Männer aus den Zelten und sehen herauf. Was tust du?
-? Noch eine Runde drehen. {weihnachtspaket ~egon, nerven -1}
-?> Einer nimmt die Mütze ab und winkt damit. Egon sagt auf dem ganzen Rückweg kein Wort, und das kommt selten vor.
-? Schnell nach Hause. {weihnachtspaket ~egon}
-?> Egon sieht sich noch lange um. Sie stehen um das Paket herum und heben es nicht auf, solange ihr zu sehen seid.
+# Das Paket
+@ flugplatz schnee | doppel 62 66 s120 boden steht | [egon.kennt ? egon | offizier] l leder haube | du r leder haube | kiste 46 84 s34
+> 24. Dezember 1914. Seit Wochen hat es geregnet, heute Nacht hat es gefroren. Leutnant Hennig sitzt seit November drüben in Gefangenschaft. Socken, Tabak, ein Bild von seiner Frau, ein Stollen.
+{wenn stn != ffwest}> Die Maschine habt ihr euch bei den Feldfliegern in Moorslede geliehen. Sie haben nicht gefragt, wofür. Sie haben eine Flasche Rum dazugelegt.
+{wenn egon.kennt}egon: Der Hauptmann weiß davon nichts. Er lässt ausrichten, wir sollen uns warm anziehen.
+{wenn !egon.kennt}offizier: Der Hauptmann weiß davon nichts. Er lässt ausrichten, wir sollen uns warm anziehen.
+> Der englische Platz liegt bei Bailleul. Du bist oft genug daran vorbeigeflogen, um zu wissen, wo ihre Kanonen stehen.
+! paket
+:da
+{dann weihnachtspaket ~egon, nerven -1}
+-> frage
+:weit
+{dann weihnachtspaket ~egon}
+-> frage
+:nicht
+@ scheune nacht | [egon.kennt ? egon | offizier] l barhaupt | du r leder barhaupt | kiste 48 84 s34
+> Das Paket steht auf dem Tisch, und keiner setzt sich daneben. Nach Neujahr bringt es das Rote Kreuz hinüber. Es braucht sieben Wochen.
+-> frage
+:not
+@ land abend schnee | doppel 66 70 s120 boden steht kaputt | du l leder haube | bauer mr +lampe
+{wenn hier.wuerfe}{dann weihnachtspaket ~egon}
+> Der Bauer, auf dessen Acker ihr steht, hat an diesem Abend nicht mit euch gerechnet. Er zählt seine Teller und stellt zwei dazu.
+-> frage
+:bruch
+{dann nerven +1}
+@ front nacht schnee | bruch 60 80 s100 | soldat l +lampe | du mr verband muede
+> Die Infanterie zieht euch aus dem Leinen. Einer hat eine Zigarette hinter dem Ohr. Sie ist englisch, sagt er, und wird dabei rot.
+-> frage
+:gefangen
+{dann weihnachtspaket ~egon, nerven +1, nach gefa}
+@ messe nacht +glaeser | englaender l reicht +glas | du r leder barhaupt
+> Sie holen dich aus der Kälte und setzen dich an ihren Tisch. Es gibt Gans. Einer schneidet deinen Stollen auf und gibt dir das erste Stück. Verhört wirst du am 27.
+-> ende
+:frage
+@ scheune nacht +tisch | offizier l +brief | du mr leder barhaupt
+> Am Abend braucht der Hauptmann trotzdem eine Meldung. Er hat gehört, dass vor Ploegsteert den ganzen Tag kein Schuss gefallen ist. Fraternisieren steht unter Strafe.
+offizier: Sie sind darübergeflogen, Wieland. Was haben Sie zwischen den Gräben gesehen?
+? „Leute, Herr Hauptmann. Sie standen zusammen und haben geraucht.“ {weihnacht_gemeldet, wissen +1}
+?> Er schreibt es auf und liest es noch einmal durch. Dann fragt er, ob man von oben die Regimentsnummern erkennen konnte. Man konnte nicht.
+? „Nebel.“ {weihnacht_nebel, ruf_truppe +1}
+?> Er sieht zur Tür hinaus. Die Nacht ist so klar, dass man die Sterne zählen könnte. „Nebel“, sagt er und schreibt es hin.
+= druck
+# Was davon stimmt
+> An Weihnachten 1914 kamen an vielen Stellen zwischen Ypern und La Bassée Soldaten beider Seiten aus den Gräben, begruben ihre Toten, tauschten Tabak und sangen. Die Stäbe verboten es danach. Dass Flieger über feindlichen Plätzen Nachrichten und Päckchen für Gefangene abwarfen, ist oft bezeugt. Leutnant Hennig und dieser Flug sind erfunden.
 ` },
 { id: 'weihnacht14b', art: 'tag', zeit: '1914-12-24', bei: 'ffwest montf seef lehrw', wahl: 'In der Scheune bleiben und mit den anderen singen.', t: `
 @ scheune nacht | soldat l spricht | flieger ml lacht +glas | soldat mr barhaupt | du r
@@ -204,15 +281,195 @@ alter: Da reißt er. Morgen. Vielleicht übermorgen. Ich höre das.
 ? Hinausgehen und denen drüben zuhören. {wissen +1}
 ?> Drüben singen sie etwas langsamer. Bei der letzten Strophe sind beide Seiten gleich weit.
 ` },
+{ id: 'winken', art: 'fest', zeit: '1915-02-10..1915-02-27', bei: 'ffwest', t: `
+# Winken
+@ flugplatz schnee | doppel 62 66 s120 boden steht | [egon.kennt ? egon | offizier] l leder haube +brief | du r leder haube
+> Februar 1915. Ihr startet zu dritt: ein Bleistift, ein Schreibblock und ein Karabiner, der im Rumpf klappert.
+{wenn egon.kennt}egon: Drei Dinge heute. Eine Batterie, ein Bahnhof, eine Straße. Sie halten die Maschine still, und ich zähle.
+{wenn !egon.kennt}offizier: Drei Dinge heute. Eine Batterie, ein Bahnhof, eine Straße. Sie halten die Maschine still, und ich zähle.
+> Er sitzt vor dir, mit dem Rücken zu dir. Wenn er etwas will, dreht er sich um und brüllt. Wenn er gute Laune hat, dreht er sich um und brüllt leiser.
+! winken
+:heim
+@ zelt abend +tisch | offizier l +brief | du mr leder barhaupt
+> Der Hauptmann liest eure Zahlen und nickt bei jeder. Dann legt er den Stift hin.
+offizier: Die Infanterie hat aus dem Graben zugesehen. Neben Ihnen flog eine Weile ein Engländer. Davon steht hier nichts.
+?? Was sagst du ihm?
+{wenn hier.gewinkt}? „Er hat gewinkt. Wir auch.“ {ruf_truppe +1} -> wahr
+{wenn hier.karabiner}? „Wir haben auf ihn geschossen. Mit dem Karabiner.“ {nerven +1} -> karabiner
+{wenn !hier.gewinkt & !hier.karabiner}? „Er hat gewinkt. Ich habe geradeaus gesehen.“ -> gerade
+? „Welcher Engländer?“ {wissen +1} -> welcher
+:wahr
+offizier: Aha. Und der andere?
+held: Der andere hatte ein Maschinengewehr.
+> Er schreibt nur das Maschinengewehr auf. Am nächsten Morgen fragt dich ein Pilot, den du kaum kennst, wie der Engländer gewinkt hat. Mit der linken Hand oder mit der rechten. Als käme es darauf an.
+-> nachwort
+:karabiner
+offizier: Getroffen?
+held: Den Himmel, Herr Hauptmann.
+> Er nickt und schreibt auch das auf. In der Nacht denkst du an das Gesicht des Mannes. Er sah nicht wütend aus. Er sah aus, als hättest du ihn mit jemandem verwechselt.
+-> nachwort
+:gerade
+offizier: Das ist auch eine Antwort.
+> Er meint es nicht böse. Es ist nur keine, die man in ein Formular schreiben kann.
+-> nachwort
+:welcher
+offizier: Der, den Sie nicht gesehen haben, hat ein Maschinengewehr an einem Stock. Gestern hat er zwei von uns geholt. Es wäre mir lieb, wenn Sie ihn sehen.
+-> nachwort
+:not
+{dann nerven +1}
+@ land schnee | doppel 66 68 s120 boden steht kaputt | [egon.kennt ? egon | offizier] l leder haube +brief | du r leder haube
+> Ihr steht auf einer Wiese hinter den eigenen Gräben. Dein Beobachter steckt den Bleistift in ein Loch nach dem anderen und zählt leise weiter, weil er gerade dabei ist.
+-> nachwort
+:bruch
+{dann nerven +1}
+@ land schnee | bruch 60 80 s100 | [egon.kennt ? egon | offizier] l verband +brief | du r muede
+> Der Schreibblock ist heil geblieben. Der Hauptmann sagt, das sei die Hauptsache. Er sagt es so, dass man nicht weiß, ob es ein Witz ist.
+-> nachwort
+:gefangen
+{dann nerven +1, nach gefa}
+@ front schnee | tommy l +gewehr | tommy ml +gewehr | du mr leder haube
+> Die Ersten, die bei euch ankommen, sind höflich und frieren. Einer nimmt dir den Karabiner aus dem Rumpf, sieht ihn an und lacht.
+tommy: Dafür seid ihr heraufgekommen?
+:nachwort
+= druck
+# Was davon stimmt
+> Im ersten Kriegswinter flogen die Aufklärer beider Seiten meist unbewaffnet. Viele Erinnerungen erzählen, dass man einander grüßte, und alle erzählen, dass es bald aufhörte: Erst kamen Pistolen und Karabiner mit, im Frühjahr 1915 dann Maschinengewehre. Londoner Omnibusse fuhren seit dem Herbst 1914 Truppen an die Front bei Ypern. Dieser Flug ist erfunden.
+` },
+{ id: 'verirrt', ort: 'Lyck', art: 'fest', zeit: '1915-02-17', bei: 'ffost', t: `
+# Verirrt
+@ flugplatz schnee | doppel 62 66 s120 boden steht | [egon.kennt ? egon | offizier] l leder haube +brief | du r leder haube
+> 17. Februar 1915. Vor zehn Tagen hat die Winterschlacht mit einem Schneesturm angefangen, und seitdem laufen zwei deutsche Armeen den Russen hinterher. Die Pferde versinken bis zum Bauch. Lyck ist seit drei Tagen wieder deutsch, was davon übrig ist.
+{wenn egon.kennt}egon: Zwischen hier und Grodno liegt ein Wald, so groß wie das Fürstentum Lippe. Darin soll ein russisches Armeekorps sein. Wir sollen nachsehen.
+{wenn !egon.kennt}offizier: Zwischen hier und Grodno liegt ein Wald, so groß wie das Fürstentum Lippe. Darin soll ein russisches Armeekorps sein. Wir sollen nachsehen.
+held: Und wenn es da ist?
+> Er zeigt auf die Meldetasche aus Leder, mit einem langen roten Band daran.
+! verirrt
+:gemeldet
+@ zelt abend +tisch | offizier l +brief | du mr leder barhaupt
+> Eure Meldung geht von Zelt zu Zelt, und mit jedem Zelt wird sie kürzer. Am Ende ist sie ein Kreuz auf einer Karte. Noch in der Nacht fahren die Geschütze los.
+-> wald
+:stumm
+@ zelt abend +tisch | [egon.kennt ? egon | offizier] l leder barhaupt +brief | du mr leder barhaupt
+> Dein Beobachter nimmt dir die Meldetasche aus der Hand. Er fragt nicht. Er gibt sie dem Fahrer eines Schlittens, und der Schlitten braucht bis zum Morgen. Auf den Krieg wartet man nicht, aber manchmal wartet er auf einen.
+-> wald
+:not
+{dann nerven +1}
+@ land schnee | doppel 66 70 s120 boden steht kaputt | [egon.kennt ? egon | offizier] l leder haube +brief | du r leder haube
+> Ihr geht zu Fuß, sechs Stunden, von Telegrafenmast zu Telegrafenmast. Als ihr beim Stab ankommt, hat ein Husar schon gemeldet, was ihr gesucht habt.
+-> wald
+:bruch
+{dann nerven +1}
+@ land nacht schnee | bruch 60 80 s100 | alter_ l +lampe pelzmuetze | du mr verband muede
+> Ein alter Mann findet euch, weil sein Hund euch gefunden hat. Er zieht euch auf einem Schlitten zu einem Haus mit einem Loch im Dach. Er fragt, wer gewinnt.
+:wald
+> Vier Tage lang schießt es im Wald von Augustów. Am fünften hört es auf.
+@ zelt schnee | [egon.kennt ? egon | offizier] l leder haube | du mr leder haube
+{wenn egon.kennt}egon: Sie kommen heraus. Der ganze Stab fährt hin, um es anzusehen. Es ist noch Platz im Wagen.
+{wenn !egon.kennt}offizier: Sie kommen heraus. Der ganze Stab fährt hin, um es anzusehen. Es ist noch Platz im Wagen.
+?? Willst du sehen, was du von oben gesucht hast?
+? Mitfahren. {masuren_gesehen, wissen +1, nerven +1} -> hin
+? Am Platz bleiben und den Motor einpacken. {motor +1}
+?> Du wickelst Decken um die Zylinder und hörst den Wagen am Abend zurückkommen. Keiner singt. Sonst singen sie immer.
+-> nachwort
+:hin
+@ land schnee birken | rotarmist l muede pelzmuetze | rotarmist ml muede pelzmuetze | rotarmist m weit pelzmuetze | wache mr weit +gewehr | du r leder haube
+> Sie kommen zwischen den Kiefern hervor, zu viert nebeneinander, mit erhobenen Händen. Nach einer Stunde kommen sie immer noch. Manche haben Strohbündel um die Füße. Keiner sieht nach oben.
+> Einer bleibt vor dir stehen und zeigt auf deine Fliegerhaube, dann in den Himmel. Er macht mit der Hand einen Kreis, ganz langsam, wie ihr ihn geflogen seid. Dann geht er weiter.
+:nachwort
+= druck
+# Was davon stimmt
+> Die Winterschlacht in Masuren begann am 7. Februar 1915 im Schneesturm. Das russische XX. Armeekorps deckte den Rückzug der anderen, wurde im Wald von Augustów eingeschlossen und ergab sich am 21. Februar, ohne Brot und fast ohne Patronen. Mit ihm endete die russische Zehnte Armee dort. Dass Flieger landeten, um nach dem Weg zu fragen, war im Osten nicht selten. Der alte Mann, der Hof und dieser Flug sind erfunden.
+` },
+{ id: 'stahlkeil', ort: 'Über Menin', art: 'fest', zeit: '1915-04-18', bei: 'ffwest', t: `
+# Der nach vorn schießt
+@ luft abend | doppel 34 58 s150 g-20 | eindecker 82 28 s70 g200
+> 18. April 1915, gegen Abend. Ihr kommt von der Lys zurück. Seit drei Wochen erzählt man sich in den Zelten von einem Franzosen, der nach vorn schießt, mitten durch den eigenen Propeller. Zwei Besatzungen soll er geholt haben. Keiner von ihnen kann es noch erzählen, und darum glaubt es auch keiner.
+! garros
+:propeller
+{dann stahlkeile, motor +1}
+@ land abend | eindecker 62 72 s130 boden steht | soldat l +gewehr | flieger ml barhaupt ernst | du r seite leder haube
+> Das Leinen brennt, aber es brennt schlecht. Zwei Landwehrmänner halten einen Mann mit Öl im Gesicht am Arm. Er steht sehr gerade. Du hast sein Bild in der Zeitung gesehen, lange vor dem Krieg: Garros, der als Erster über das Mittelmeer geflogen ist.
+> Er sieht, wohin du siehst, und macht die Augen kurz zu.
+@ land abend | keile 34 92 s110 | du r seite nah leder haube
+> Auf jedem Blatt des Propellers sitzt ein Keil aus Stahl, genau vor der Mündung, blank geschossen. Die meisten Kugeln gehen zwischen den Blättern hindurch. Die anderen prallen ab. Mehr ist es nicht. Man muss nur mutig genug sein, auf den eigenen Propeller zu schießen.
+@ land nacht | lkw 72 74 s110 | offizier l zeigt | du mr leder haube
+> Noch in der Nacht kommt ein Lastwagen mit einem Offizier aus Berlin. Er lässt den Propeller abschrauben und in eine Decke wickeln wie ein Kind.
+offizier: Sie verstehen etwas von Motoren, höre ich. Kann man das nachbauen?
+? „Ja. Aber es wird Propeller kosten.“ {ruf_presse +1}
+?> Er schreibt es auf. Ihr bekommt drei Propeller mit Stahlkeilen zur Probe. Der erste zerspringt nach neun Schuss. Unsere Kugeln haben einen Mantel aus Stahl, seine waren aus Kupfer.
+? „Man sollte es besser machen. Das Gewehr müsste warten, bis das Blatt vorbei ist.“ {motor +1, wissen +1}
+?> Er sieht dich lange an. Dann sagt er, ein Holländer in Schwerin sage dasselbe, und ob ihr euch kennt.
+? „Man sollte es ins Meer werfen.“ {nerven +1}
+?> Er lacht, weil er es für einen Scherz hält. Der Franzose, zwei Schritte weiter, lacht nicht. Er versteht offenbar Deutsch.
+-> nachwort
+:heim
+{dann nerven +1}
+@ messe +tisch | flieger l lacht +glas | flieger ml lacht | [egon.kennt ? egon | offizier] mr leder barhaupt | du r leder barhaupt
+> Ihr erzählt es beim Essen. „Durch den Propeller“, sagt einer, und der Tisch lacht. Dein Beobachter lacht nicht. Er stellt seinen Helm auf den Tisch und steckt den Finger durch das Loch, vorn hinein und hinten heraus.
+> Am Morgen lacht auch der Tisch nicht mehr. Bei Ingelmunster hat die Landwehr in der Nacht einen Franzosen aus einem Graben geholt. An seinem Propeller sitzen Keile aus Stahl.
+-> nachwort
+:not
+{dann nerven +1}
+@ land abend | doppel 66 70 s120 boden steht kaputt | [egon.kennt ? egon | offizier] l leder haube | du r leder haube
+> Ihr geht um die Maschine herum. Alle Löcher sind von vorn.
+> Zwei Tage später liest du den Namen in der Zeitung. Garros, in deutscher Gefangenschaft, der Motor. An seinem Propeller sitzen Keile aus Stahl. Ihr wart die Letzten, auf die er damit geschossen hat.
+-> nachwort
+:bruch
+{dann nerven +1}
+@ land nacht | bruch 60 80 s100 | soldat l +lampe | du mr verband muede
+> Im Feldlazarett glaubt dir der Arzt das mit dem Propeller nicht. Er schreibt „Gehirnerschütterung“. Zwei Tage später bringt er dir eine Zeitung und entschuldigt sich.
+-> nachwort
+:gefangen
+{dann nerven +1, nach gefa}
+@ front abend | tommy l +gewehr | tommy ml +gewehr | du mr leder haube
+> Sie nehmen dir die Handschuhe ab und geben sie dir wieder, weil es kalt ist. Du sagst immer nur: durch den Propeller. Sie nicken, wie man einem Kind zunickt.
+:nachwort
+{wenn hier.wunde}{dann verwundet +1}
+= druck
+# Was davon stimmt
+> Roland Garros schoss am 1., 15. und 18. April 1915 mit einer Morane, deren Propeller mit Stahlkeilen gepanzert war, drei deutsche Flugzeuge ab. Am Abend des 18. April landete er nach einem Bombenflug mit stehendem Motor bei Ingelmunster und wurde gefangen genommen. Den Propeller bekam Fokker zu sehen. Wenige Wochen später führte er eine Steuerung vor, die das Gewehr im Takt des Motors schießen lässt; an solchen Steuerungen hatten andere schon vor dem Krieg gearbeitet. Garros floh 1918 aus der Gefangenschaft und fiel fünf Wochen vor dem Ende des Krieges. Dass Hannes ihm begegnet, ist erfunden.
+` },
 { id: 'gelbe_wolke', art: 'fest', zeit: '1915-04-22', bei: 'ffwest', t: `
-@ front abend | rauch 20 78 s90 | rauch 44 80 s110 | rauch 70 78 s90 | taube 76 18 s60
-> Bei Ypern kriecht gegen Abend eine gelbgrüne Wolke aus den eigenen Gräben. Sie bleibt am Boden, als wüsste sie, wohin. Hinter ihr bewegt sich nichts mehr. Es ist Gas, aber das Wort kennt hier noch niemand.
+# Die Wolke
+@ flugplatz abend | doppel 62 66 s120 boden steht | offizier l +brief | du r leder haube
+> 22. April 1915. Der Tag war warm. Seit Wochen erzählen die Pioniere von Flaschen, die sie nachts in den vordersten Graben tragen, und dass man nicht darüber reden soll. Dann reden sie darüber.
+offizier: Um fünf über Langemarck. Sie beobachten und melden.
+held: Was beobachten wir, Herr Hauptmann?
+offizier: Den Wind.
+! wolke
+:heim
+-> meldung
+:not
+{dann nerven +1}
+@ land abend | doppel 66 68 s120 boden steht | [egon.kennt ? egon | offizier] l leder haube muede | du r leder haube muede
+> Ihr sitzt neben der Maschine im Gras. Eine Kompanie kommt vorbei, die nach vorn soll. Sie haben nasse Binden vor dem Mund und fragen euch, ob es dort hell genug sei.
+-> meldung
+:bruch
+{dann nerven +1, verwundet +1}
+@ zelt nacht | schwester l | du mr verband muede
+> Im Lazarettzelt liegen auch zwölf Pioniere. Eine Granate hat ihre Flaschen getroffen, bevor der Wind gut war. Sie liegen halb aufrecht, weil sie anders keine Luft bekommen.
+-> meldung
+:gefangen
+{dann nerven +1, nach gefa}
+@ front abend rauch | poilu l muede | poilu ml zu | du mr leder haube muede
+> Niemand nimmt dich gefangen. Sie laufen an dir vorbei. Einer setzt sich neben dich ins Gras und hält sich den Hals. Du gibst ihm deine Feldflasche. Erst eine Stunde später kommt ein Engländer und fragt, zu wem du gehörst.
+-> ende
+:meldung
+{wenn hier.gas_lunge}> Deine Augen tränen noch. Du hustest in den Ärmel, und auf dem Ärmel ist etwas, das du nicht ansiehst.
+{wenn weihnacht_nebel}> An Weihnachten hast du schon einmal etwas anderes geschrieben, als du gesehen hast. Damals war es leicht.
+@ zelt nacht +tisch | [egon.kennt ? egon | offizier] l leder barhaupt +brief | du mr leder barhaupt
+{wenn egon.kennt}egon (muede): Ich habe nur einen Satz. Wir haben beide etwas gesehen. Was haben wir gesehen, Wieland?
+{wenn !egon.kennt}offizier (muede): Ich habe nur einen Satz. Wir haben beide etwas gesehen. Was haben wir gesehen, Wieland?
 = maschine
 # Meldung, 22. April 1915, 18.40 Uhr:
+?? Was steht in eurer Meldung?
 ? „Wolke aus eigener Stellung. Keine Bewegung beim Gegner.“ {gas_gesehen ~egon #meldung, wissen +2}
 ?> Die Meldung geht nach oben. Zurück kommt nur eine Frage: ob die Wolke auch weit genug gezogen sei.
 ? „Starker Dunst, keine Sicht.“ {gas_verschwiegen ~egon #meldung, wissen +2, schuld +1}
 ?> Der Stab ist zufrieden. Nachts riecht deine Jacke nach etwas, das du nicht kennst, und du hängst sie vor das Zelt.
+= druck
+# Was davon stimmt
+> Am 22. April 1915 ließen deutsche Pioniere bei Ypern etwa 150 Tonnen Chlor aus fast sechstausend Flaschen ab. Es war der erste große Gasangriff des Krieges und ein Bruch der Haager Ordnung. Gegenüber lagen Franzosen und Algerier. Die Lücke in ihrer Front war sechs Kilometer breit, aber die Angreifer hatten kaum Reserven und fürchteten das Gas selbst. Wie viele Menschen erstickten, ist bis heute umstritten. Der Flug und die Meldung sind erfunden.
 ` },
 /* Zwei Wege zur selben Frage: Wer sich den Kampf erzählen lässt, antwortet hier (:frage), wer selbst fliegt, antwortet mit dem Knüppel */
 { id: 'harlow', art: 'fest', zeit: '1916-03..1916-10', bei: 'jagd1', wenn: '!harlow.kennt', gew: 3, t: `
@@ -239,6 +496,7 @@ offizier (froh): Und? Hat er sich gewehrt?
 :neben
 {dann harlow_verschont, harlow.kennt = 1, harlow.schuld +2, harlow.bez +2, folge harlow_buergschaft 1938-11-15..1939-08-20}
 @ luft | brite 66 38 s140 g-24 | [stn = seej ? see | eindecker] 34 62 s140 g-24
+{wenn gewinkt}> Du hast seit dem Februar 1915 keinem mehr zugewinkt. Ihr habt es alle nicht mehr getan.
 > Flügel an Flügel bis über seine Linien. Zum Abschied hat er mit der Hand an die Haube gegriffen, wie man vor einem Laden grüßt. Zu Hause meldest du „Gegner entkommen“.
 > Der Kamerad, der euch gesehen hat, sagt beim Essen nichts. Er reicht dir das Salz, bevor du danach fragst.
 -> nachwort

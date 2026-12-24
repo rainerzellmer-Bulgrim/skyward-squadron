@@ -40,7 +40,8 @@ test('K2: Ein geladenes Leben geht genauso weiter wie ein ungespeichertes', () =
 test('K2: Kein echter Mensch besetzt eine Rolle oder spricht nach seinem Tod', () => {
   for (const s of Object.values(K.SZ)) for (const m of (s.t || '').matchAll(/^(?:\{[^}]*\})?\s*([a-z_]+): /gm)) {
     const p = K.LEUTE[m[1]]; if (!p?.real) continue;
-    const ende = s.z[1]; assert.ok(p.tod > s.z[0], `${p.n} spricht in ${s.id} nach dem Tod (${ende})`);
+    const ende = s.z[1]; assert.ok(p.tod > s.z[0] || (s.art === 'tag' && p.tod === s.z[0]), // am letzten Tag spricht er noch
+       `${p.n} spricht in ${s.id} nach dem Tod (${ende})`);
   }
 });
 
@@ -107,7 +108,7 @@ test('K2: Jede Station und jede Szene hat ein Tuschebild, und jedes lässt sich 
     if (!s.t) continue;
     const bilder = K.liesText(s.t).ops.filter(o => o.k === 'bild'), r = Object.fromEntries(Object.keys(s.rolle || {}).map(k => [k, 'willi'])), d = (s.z[0] + '-06-15').slice(0, 10);
     assert.ok(bilder.length || s.id === 'start', 'ohne Bild: ' + s.id); // vor dem Anfang steht nur die erste Frage, ihr Bild kommt aus der Bühne
-    for (const o of bilder) { const b = Z.liesBild(o.t, p => r[p] ?? p); assert.deepEqual(b.fehler, [], s.id); const c = Z.tuBild(b, L, d, { saat: ++n, s: 1 }); assert.ok(c.width > 400, s.id); }
+    for (const o of bilder) for (const t of new Set([1, 2].map(i => o.t.replace(/\[([^[\]?]+)\?([^[\]|]*)(?:\|([^[\]]*))?\]/g, (...m) => (m[i + 1] || '').trim())))) { const b = Z.liesBild(t, p => r[p] ?? p); assert.deepEqual(b.fehler, [], s.id); const c = Z.tuBild(b, L, d, { saat: ++n, s: 1 }); assert.ok(c.width > 400, s.id); }
   }
   assert.ok(n > 500, n + ' Bilder');
 });

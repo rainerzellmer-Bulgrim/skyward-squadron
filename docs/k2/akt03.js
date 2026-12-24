@@ -53,7 +53,8 @@ offizier: Auf Borkum brauchen die Seeflieger erfahrene Leute für Patrouillen ü
 ?? Meer oder Front?` },
 laz: { n: 'Lazarett und Fluglehrer', zeit: '1917-01..1917-12-20', ort: 'Berlin', bei: 'berlin lazarett', tuer: 'Ins Lazarett nach Berlin und danach Fluglehrer.', ruf: 'Erst schlafen, dann den Neuen beibringen, was dich am Leben gehalten hat.', wenn: 'verwundet >= 1 | nerven >= 3', dann: 'nerven -2', weiter: 'jas18 adl sch18', t: `
 @ lazarett | klavier 74 92 s80 | matrose 72 weit sitzt hinten verband | du l nah verband
-> Weiße Betten, vierzig Mann, ein Klavier, auf dem immer dieselben drei Lieder gespielt werden. Wer wieder gehen kann, lehrt die Neuen fliegen.`, weg: `
+> Weiße Betten, vierzig Mann, ein Klavier, auf dem immer dieselben drei Lieder gespielt werden. Wer wieder gehen kann, lehrt die Neuen fliegen.
+{wenn gas_lunge}> Der Arzt klopft dir die Brust ab und fragt, ob du einmal im Gas warst. Er fragt es mit der Hand am Ohr, damit niemand die Antwort hört.`, weg: `
 @ flugplatz | arzt l +brief | du mr feldgrau barhaupt | schueler r weit
 > Du hast in diesem Jahr einundvierzig Schüler ausgebildet. Von neunzehn weißt du, dass sie tot sind. Von den anderen weißt du nichts. Dann schreibt dich der Arzt gesund und sieht dabei aus dem Fenster.
 arzt: Kriegsverwendungsfähig. So heißt das Wort. Ich habe es nicht erfunden.

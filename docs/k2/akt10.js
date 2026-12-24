@@ -124,6 +124,7 @@ offizier: Was von uns übrig ist, wird aufgeteilt. Der Osten braucht Transporter
 kess: { n: 'Im Kessel', zeit: '1942-11-23..1943-02-02', ort: 'Stalingrad', bei: 'soldat front2 osten erde2', tuer: 'In die Stadt selbst, nach Stalingrad.', ruf: 'Vorn fehlen Leute, die den Flugzeugen vom Boden aus die Front zeigen. Drei Wochen, sagt man euch.', dann: 'stalingrad, nerven +3', weiter: 'bao44 kz44 ost44', t: `
 @ keller nacht | klavier 70 88 s80 | landser l muede | du mr feldgrau feld | landser r weit
 > Am 22. November 1942 schließen die Russen den Ring um die Stadt. Aus den drei Wochen wird ein Winter.
+{wenn held = hannes & masuren_korps}> Du kennst das von oben. Im Februar 1915, im Wald von Augustów: ein ganzes Korps auf einer Straße, das nicht weiß, wohin.
 > Ein Keller, neunzehn Mann, ein Klavier ohne Deckel. Oben fahren Panzer, unten gibt es Brot, dreißig Gramm am Tag. Man hört die Transporter kommen und zählt, wie viele wieder gehen.`, weg: `
 @ flugplatz schnee | he111 66 66 s170 boden steht | arzt l | du mr feldgrau verband | landser r weit
 > Ende Januar 1943 liegt auf dem letzten Flugplatz die letzte Maschine. Ringsum im Schnee stehen Hunderte, die mitwollen, und keiner schreit mehr. Der Arzt hat noch einen Zettel, einen einzigen, und dreht ihn in den Händen.

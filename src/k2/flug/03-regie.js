@@ -1,8 +1,8 @@
 /* ===== FLIEGEN: Drehbuch =====
    Ein Flug ist reine Daten:
      { id, name, ort, wann, karte (Name aus 05-karten.js), zeit (Jahreszeit), dazu [Dinge zusätzlich zur Karte], kalk (Kreidezeichen), sonne, wind { w, a wohin in Grad, boe }, orte { name: [x, y] },
-       masch, start { x, y, k Grad, h, v }, leute [{}, …] wer drinsitzt, zufuss 1 (kein Flug, Hannes läuft), andere { name: { m, x, y, k, h, auto } } fremde Maschinen, figuren { name: { x, y, k, art } } Menschen am Boden,
-       kreis [x, y, r] Zielkreis für Säcke, saecke n, pumpe Sekunden (Handpumpe für den Benzindruck), kolonne { p Straße, v, von, teile(S) }, helfer(S) wer mit „sag helfer“ gemeint ist, init(S, Zufall), takt(S, dt), ablauf [Ereignis, …], szenen { name: Text wie in den Akten }, tipps { name: [Finger, Tastatur] },
+       masch, start { x, y, k Grad, h, v }, leute [{}, …] wer drinsitzt, zufuss 1 (kein Flug, Hannes läuft), andere { name: { m, x, y, k, h, auto } } fremde Maschinen (bei [rechts, vorn, höher] statt x y k h: erscheint neben Hannes), figuren { name: { x, y, k, art } } Menschen am Boden,
+       kreis [x, y, r] Zielkreis für Säcke, saecke n, pumpe Sekunden (Handpumpe für den Benzindruck), kolonne { p Straße, v, von, teile(S) } (Teile stehen in KOL, lauf sind Fliehende ohne Ordnung), rauch [[x, y], …] Rauch aus Schornsteinen, helfer(S) wer mit „sag helfer“ gemeint ist, init(S, Zufall), takt(S, dt), ablauf [Ereignis, …], szenen { name: Text wie in den Akten }, tipps { name: [Finger, Tastatur] },
        fuer(L) liefert Änderungen je nach Leben: L.stn Station, L.hat(Tatsache), L.kennt(Person), L.w Werte }
    Ereignis { id, wann, tu, oft }: wann ist eine Liste von Bedingungen, alle müssen gelten, tu eine Liste von Anweisungen, beides als Wörter.
      wann: zeit 5 · seit id 4 · hoch 50 · tief 5 · nah ort 200 · fern ort 200 · luft · boden · steht · schnell 10 · bruch · an · aus · merk x · nicht x · war ereignis · taste name · runde ort 1.5 (so oft herumgeflogen) · blickt ort · fertig (die Hilfe hat ihren Weg geflogen)
@@ -42,10 +42,10 @@ function mach(S, a) {
   }
 }
 /* Marschkolonne: Länge der Teile in Metern, Ort auf der Straße */
-const KOL = { zug: 34, geschuetz: 17, wagen: 13, reiter: 7, luecke: 26 };
+const KOL = { zug: 34, lauf: 30, geschuetz: 17, wagen: 13, reiter: 7, luecke: 26 };
 function kolOrt(S, s) { const P = S.D.kolonne.p; for (let i = 0; i + 3 < P.length; i += 2) { const dx = P[i + 2] - P[i], dy = P[i + 3] - P[i + 1], l = Math.hypot(dx, dy); if (s <= l || i + 5 > P.length) return [P[i] + dx * s / l, P[i + 1] + dy * s / l, Math.atan2(dx, dy)]; s -= l; } }
 const er = (S, was, o = {}) => { S.er[was] = S.t; S.fx.push({ art: was, x: S.p.x, y: S.p.y, h: S.p.h, ...o }); };
-function rein(S, n) { const q = S.D.andere[n], p = neueMaschine(q.m, { x: q.x, y: q.y, h: q.h || 0, k: (q.k || 0) * RAD, saat: n.length * 7 }); if (p.h > 0) { p.boden = 0; p.v = p.m.vs * (q.v || 1.4); p.dreh = 1; } S.andere[n] = { p, auto: liesAuto((q.auto || 'halt').split(' ')), n: q.n, leute: q.leute, seite: q.seite }; }
+function rein(S, n) { let q = S.D.andere[n]; if (q.bei) { const d = S.p, [a, b, h] = q.bei, c = Math.cos(d.k), s = Math.sin(d.k); q = { ...q, x: d.x + a * c + b * s, y: d.y - a * s + b * c, h: Math.max(40, d.h + h), k: d.k / RAD, v: Math.max(1.2, d.v / MASCHINEN[q.m].vs) }; } const p = neueMaschine(q.m, { x: q.x, y: q.y, h: q.h || 0, k: (q.k || 0) * RAD, saat: n.length * 7 }); if (p.h > 0) { p.boden = 0; p.v = p.m.vs * (q.v || 1.4); p.dreh = 1; } S.andere[n] = { p, auto: liesAuto((q.auto || 'halt').split(' ')), n: q.n, leute: q.leute, seite: q.seite }; }
 
 function neuerFlug(D, saat = 1, L = null) {
   if (D.fuer && L) D = { ...D, ...D.fuer(L) }; const st = D.start, S = { D, K: karteFuer(D), t: 0, saat, wind: D.wind ? { w: D.wind.w, a: D.wind.a * RAD, boe: D.wind.boe || 0 } : { w: 0, a: 0, boe: 0 }, p: null, auto: liesAuto((D.auto || 'los').split(' ')), hand: 0, gas: D.gas || 0, blick: [0, 0], blickt: {}, w: { ...(D.w || {}) }, er: {}, war: {}, zahl: { ...(D.zahl || {}) }, rund: {}, kehr: 0, sicht: 0, schaut: '', rufe: [], tipps: [], fx: [], andere: {}, figuren: {}, saecke: [], einschlag: [], vorrat: D.saecke || 0, druck: 1, spuckt: 0, ziel: '', aus: '', szene: '', knopf: null, zeigt: null, kugeln: [], granaten: [], flakt: [], bb: {}, wuerfel: 0 };
