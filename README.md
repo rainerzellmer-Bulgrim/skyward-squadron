@@ -4,6 +4,8 @@ Ein Einzelspieler-Flugzeug-Shooter aus der Vogelperspektive über den Luftkrieg 
 
 Ren Takigawa, Jagdflieger der japanischen Marine, fliegt 19 Missionen von Guadalcanal bis zur Sagami-Bucht. Die Ereignisse sind historisch, die Hauptfiguren erfunden. Die ganze Geschichte steht im [Story-Dokument](https://claude.ai/artifact/3XvFKqresnvNNBnbhJBQ6h).
 
+Nach dem Start wählt man die Kampagne: oben Akanezora, unten die zweite Kampagne [Bleihimmel](#kampagne-ii-bleihimmel-im-bau) (Europa, im Bau). Jede hat ihr eigenes Menü, ihren eigenen Spielstand und ihr eigenes Logbuch.
+
 ## Spielen
 
 Die fertige Datei ist `docs/index.html`, einfach im Browser öffnen. Online über GitHub Pages: https://rainerzellmer-bulgrim.github.io/skyward-squadron/
@@ -12,7 +14,7 @@ Die fertige Datei ist `docs/index.html`, einfach im Browser öffnen. Online übe
 
 Bei jedem Push auf `main` baut GitHub die App (Workflow `Android-App`) und legt sie als Vorabversion **App (Testfassung)** unter Releases ab. Auf dem Handy öffnen: https://github.com/rainerzellmer-Bulgrim/skyward-squadron/releases/tag/app-test, `Akanezora.apk` laden und installieren (beim ersten Mal die Installation aus dem Browser erlauben). Neue Fassungen ersetzen die alte, der Spielstand bleibt. Der Spielstand der App ist vom Browser getrennt.
 
-In der App: Vollbild, hochkant, Bildschirm bleibt an, läuft offline. Die Zurück-Taste schließt Menüs, pausiert den Flug und führt von Manga-Seiten und Logbuch zum Titel; im Titel geht die App in den Hintergrund. Beim Wechsel in eine andere App pausiert der Flug und der Ton schweigt.
+In der App: Vollbild, hochkant, Bildschirm bleibt an, läuft offline. Die Zurück-Taste schließt Menüs, pausiert den Flug und führt von Manga-Seiten und Logbuch zum Titel und von dort zur Auswahl der Kampagne; in der Auswahl geht die App in den Hintergrund. Beim Wechsel in eine andere App pausiert der Flug und der Ton schweigt.
 
 | Aktion | Touch | Tastatur |
 | --- | --- | --- |
@@ -23,7 +25,7 @@ In der App: Vollbild, hochkant, Bildschirm bleibt an, läuft offline. Die Zurüc
 | Zwischensequenz | tippen, Entscheidungen antippen | Leertaste |
 | Pause (weiter, neu starten, zum Titel) | Zurück-Taste | P oder Esc |
 | Mission noch einmal fliegen | Eintrag im Logbuch antippen (ändert die Geschichte nicht) | ebenso |
-| Ton und Lautstärke | Knopf 音 oben rechts (Titel, Logbuch, Pause) | ebenso |
+| Ton und Lautstärke | Knopf 音 oben rechts (Auswahl der Kampagne; in Akanezora auch Titel, Logbuch, Pause) | ebenso |
 
 ## Stand
 
@@ -58,9 +60,9 @@ Die frühere Arcade-Fassung (Upgrades, Drohnen, Ultima-Waffen) liegt im Branch `
 
 ## Kampagne II „Bleihimmel“ (im Bau)
 
-Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1910 neben dem Flugplatz Johannisthal auf. Der dritte Knopf im Titel öffnet die Rohfassung: ein ganzes Leben bis 1955 im Zeitraffer, noch ohne Flug, mit 177 Stationen, rund 260 Szenen und einem Fragebogen am Ende, der sich an alles erinnert. Stirbt Hannes, führt jemand aus der Familie die Akte weiter. Geflogen wird, sobald die Akte einzeln gebaut sind; Konzept und Bauplan stehen im [Konzeptdokument](https://claude.ai/artifact/6e9osEGSBh2sXVH1Cd7yyA).
+Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1910 neben dem Flugplatz Johannisthal auf. In der Auswahl die untere Hälfte antippen, das öffnet die Rohfassung: ein ganzes Leben bis 1955 im Zeitraffer, noch ohne Flug, mit 177 Stationen, rund 260 Szenen und einem Fragebogen am Ende, der sich an alles erinnert. Stirbt Hannes, führt jemand aus der Familie die Akte weiter. Geflogen wird, sobald die Akte einzeln gebaut sind; Konzept und Bauplan stehen im [Konzeptdokument](https://claude.ai/artifact/6e9osEGSBh2sXVH1Cd7yyA).
 
-Die Dateien liegen in `src/k2/` (Kern, Akte, Schriften) und werden nach `docs/k2/` gebaut; das Spiel lädt sie erst, wenn man die Kampagne öffnet. Die Schriften stehen unter der SIL Open Font License und der Apache License 2.0 (`src/k2/schrift/LIZENZEN.txt`).
+Die Dateien liegen in `src/k2/` (Kern, Akte, Schriften) und werden nach `docs/k2/` gebaut; die Auswahl lädt nur den Kern (er druckt das Plakat), die Akte kommen, wenn man die Kampagne öffnet. Die Schriften stehen unter der SIL Open Font License und der Apache License 2.0 (`src/k2/schrift/LIZENZEN.txt`).
 
 ## Entwicklung
 
@@ -114,6 +116,7 @@ Die Module in `src/` werden in Dateinamen-Reihenfolge verkettet und teilen sich 
 | `10-render.js` | Zeichnen, HUD, Nachbesprechung, Spielschleife |
 | `11-app.js` | Brücke zur Android-App: Zurück-Taste, App-Wechsel |
 | `12-k2.js` | Tür zur Kampagne II: Kern und Akte aus `docs/k2/` nachladen |
+| `13-wahl.js` | Auswahl der Kampagne: das erste Bild nach dem Start, Übergänge zu beiden Titeln |
 | `index.template.html` | HTML-Gerüst und Styles |
 
 Nach jeder Änderung an `src/` den Build laufen lassen und `docs/index.html` mit committen.

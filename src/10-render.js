@@ -62,22 +62,20 @@ function render(){g.setTransform(DPR,0,0,DPR,0,XT*DPR);g.imageSmoothingQuality='
    else if(f.k==7||f.k==9)drawFxNorm(f,1-f.life/f.m)
    else if(f.k==4){const u=1-f.life/f.m,r=f.r*(.5+.7*Math.sqrt(u));g.globalAlpha=Math.min(1,(1-u)**1.2*1.15);g.drawImage(S.flk,f.x-r,f.y-r,r*2,r*2)} // Sprengwolke der Flak
   g.globalAlpha=1;drawWarn();drawGleisW();drawKreuzO();drawLetztO();drawOelN();drawZwei()}
- {const v=S.vig;g.drawImage(v[0],0,-XT,W,120+XT*.4);g.drawImage(v[1],0,H-140+XB*.6,W,140+XB*.4);g.drawImage(v[2],0,-XT,60,VH());g.drawImage(v[3],W-60,-XT,60,VH())}
+ vigR();
  if(LV.ash&&fly)ashFall();if(fly){drawRiesenO();drawFeuerO();drawSchiffO();drawKolonneO();drawStimmeO();drawOelO();drawFlaecheO()}
  if(LV.dawn&&fly){const q=.44*(1-Math.min(1,lt/75));if(q>.005){full(`rgba(14,18,36,${q.toFixed(3)})`)}} // Angriff vor Sonnenaufgang: es wird langsam hell
  if(LV.rain){g.strokeStyle='rgba(190,205,220,.3)';g.lineWidth=1.5;g.beginPath();for(let i=0;i<80;i++){const x=(i*67)%W,y=((i*131+foamY*7)%(VH()+60))-30-XT;g.moveTo(x,y);g.lineTo(x-6,y+24)}g.stroke()}
  if(flash>0){full(`rgba(255,255,255,${flash*.8})`)}
  lzHud();swHinweis();g.restore();if(zgDunkel()){canBtn();sigBtn();return}hud()}
+/* Dunkle Ränder */
+function vigR(){const v=S.vig;g.drawImage(v[0],0,-XT,W,120+XT*.4);g.drawImage(v[1],0,H-140+XB*.6,W,140+XB*.4);g.drawImage(v[2],0,-XT,60,VH());g.drawImage(v[3],W-60,-XT,60,VH())}
 /* Balken mit Beschriftung */
 function bar(x,y,w,h,f,c){g.fillStyle='rgba(0,0,0,.5)';g.fillRect(x,y,w,h);g.fillStyle=c;g.fillRect(x,y,w*cl2(f,0,1),h)}
 /* Abendroter Himmel für Titel und Kampagne (Leitmotiv Akane) */
 function akane(a=1){const q=g.createLinearGradient(0,-XT,0,H+XB);q.addColorStop(0,`rgba(10,8,8,${.92*a})`);q.addColorStop(.42,`rgba(70,24,18,${.72*a})`);q.addColorStop(.62,`rgba(124,42,32,${.5*a})`);q.addColorStop(1,`rgba(8,8,9,${.92*a})`);full(q)}
-function hud(){canBtn();sigBtn();if(st=='log'){campR();return}
- if(st=='title'){akane();g.font='300 18px Georgia,serif';T('茜空',240,150,40,'#c4523e','center');T('AKANEZORA',240,215,56,'#e8e2d4','center');T('Roter Himmel',240,252,20,'#b89a5a','center');
-  T('Pazifik 1943 – 1945',240,300,15,'#9a9a90','center');
-  if(S.a6m2){g.globalAlpha=.25;g.drawImage(S.a6m2s,240-76+22,420-76+34,152,152);g.globalAlpha=.95;g.drawImage(S.a6m2,240-76,420-76,152,152);g.globalAlpha=1}
-  const at=SAVE.sto.at;btn(90,560,300,56,endeZu()?'KAMPAGNE BEENDET':at?'FORTSETZEN':'KAMPAGNE BEGINNEN');btn(90,632,300,56,'LOGBUCH',1,'#7a7870');btn(90,700,300,42,K2S==='lädt'?'WIRD GELADEN …':K2S==='fehlt'?'NICHT GEFUNDEN, NOCH MAL?':'BLEIHIMMEL · 1910–1945',1,'#6f7f86');
-  T('Ziehen oder Pfeiltasten · Kanonen: Knopf oder Leertaste',240,766,12,'#8a8a82','center');T('Die Ereignisse sind historisch, die Hauptfiguren erfunden.',240,784,12,'#6a6a64','center');return}
+function hud(){canBtn();sigBtn();if(st=='wahl'){wahlR(FDT);return}if(st=='log'){campR();return}
+ if(st=='title'){akBild(1);akKnopf();return}
  const L=LEVELS[lvl];
  g.save();g.translate(0,SAT-XT); // Anzeigen sitzen am echten Bildrand
  T(L.name,14,28,15,'#b89a5a');if(!UEB&&!L.still&&!GB&&!GK&&!LF)T('Abschüsse '+P.kills,W-14,28,15,'#ece6da','right');

@@ -1,5 +1,5 @@
 /* ===== ZUSTAND ===== */
-let st='title',sel=0,lvl=0,lt=0,si=0,script=[],P,boss=null,shk=0,flash=0,warn=0,banner=0,hi=0,last=0,drag=null,dif=1;
+let st='wahl',sel=0,lvl=0,lt=0,si=0,script=[],P,boss=null,shk=0,flash=0,warn=0,banner=0,hi=0,last=0,drag=null,dif=1;
 let pb=[],eb=[],en=[],pk=[],fx=[],tx=[],ev=[],cs=[],al=[],seaY=0,foamY=0,ctm=0,V=70,VT=70,RAD=null,RES=null,home=0,OBS=[],OBJB=null;
 /* Spielstand (Version 1 bleibt): Felder der Arcade-Fassung bleiben unangetastet erhalten.
    Kampagne: cp[i] = beste geschaffte Schwierigkeit + 1 je Mission, kills = Abschüsse insgesamt, dif = gewählte Schwierigkeit.
@@ -22,5 +22,5 @@ function endMission(ok,why){if(st!=='play')return;const L=LEVELS[lvl],n=L.goal&&
  if(swf)RES.f=swf;
  if(ok){SAVE.cp[lvl]=Math.max(SAVE.cp[lvl]|0,dif+1);if(!L.drill)SAVE.kills=(SAVE.kills|0)+P.kills;store();st='debrief'}
  else{eb=[];st='over'}}
-function action(){if(st=='title')titleTap(240,580);else if(st=='debrief'){snd('klack');afterMission('win')}else if(st=='manga')mTap(240,400);else if(st=='k2')K2.buehne.tipp(240,400)}
+function action(){if(st=='wahl')wahlTaste('Enter');else if(st=='title')titleTap(240,580);else if(st=='debrief'){snd('klack');afterMission('win')}else if(st=='manga')mTap(240,400);else if(st=='k2')K2.buehne.tipp(240,400)}
 function pause(){if(st=='play')st='pause';else if(st=='pause')st='play'}

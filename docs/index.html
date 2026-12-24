@@ -1,5 +1,5 @@
-<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Akanezora – Roter Himmel</title>
-<meta name="description" content="Akanezora – Roter Himmel: Flieger-Kampagne über dem Pazifik 1943–45. Manga-Seiten mit Entscheidungen, historische Flugzeuge, eine Geschichte, die sich verzweigt.">
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Skyward Squadron: Akanezora und Bleihimmel</title>
+<meta name="description" content="Zwei Flieger-Kampagnen: Akanezora, Pazifik 1943–45, und Bleihimmel, ein Leben in Europa 1910–1955. Historische Flugzeuge, Entscheidungen, Geschichten, die sich verzweigen.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -6267,7 +6267,7 @@ renalt: Jetzt ist es nur ein Abend.
 `,
 };
 /* ===== ZUSTAND ===== */
-let st='title',sel=0,lvl=0,lt=0,si=0,script=[],P,boss=null,shk=0,flash=0,warn=0,banner=0,hi=0,last=0,drag=null,dif=1;
+let st='wahl',sel=0,lvl=0,lt=0,si=0,script=[],P,boss=null,shk=0,flash=0,warn=0,banner=0,hi=0,last=0,drag=null,dif=1;
 let pb=[],eb=[],en=[],pk=[],fx=[],tx=[],ev=[],cs=[],al=[],seaY=0,foamY=0,ctm=0,V=70,VT=70,RAD=null,RES=null,home=0,OBS=[],OBJB=null;
 /* Spielstand (Version 1 bleibt): Felder der Arcade-Fassung bleiben unangetastet erhalten.
    Kampagne: cp[i] = beste geschaffte Schwierigkeit + 1 je Mission, kills = Abschüsse insgesamt, dif = gewählte Schwierigkeit.
@@ -6290,7 +6290,7 @@ function endMission(ok,why){if(st!=='play')return;const L=LEVELS[lvl],n=L.goal&&
  if(swf)RES.f=swf;
  if(ok){SAVE.cp[lvl]=Math.max(SAVE.cp[lvl]|0,dif+1);if(!L.drill)SAVE.kills=(SAVE.kills|0)+P.kills;store();st='debrief'}
  else{eb=[];st='over'}}
-function action(){if(st=='title')titleTap(240,580);else if(st=='debrief'){snd('klack');afterMission('win')}else if(st=='manga')mTap(240,400);else if(st=='k2')K2.buehne.tipp(240,400)}
+function action(){if(st=='wahl')wahlTaste('Enter');else if(st=='title')titleTap(240,580);else if(st=='debrief'){snd('klack');afterMission('win')}else if(st=='manga')mTap(240,400);else if(st=='k2')K2.buehne.tipp(240,400)}
 function pause(){if(st=='play')st='pause';else if(st=='pause')st='play'}
 /* ===== TON: Mischpult, Klangbank, Abspielen =====
    Klänge kommen aus 04-klang.js und werden im Hintergrund (Worker) gerendert; ein Klang, der noch fehlt, bleibt still.
@@ -6725,11 +6725,11 @@ function muFrame(dt) {
 const K={};
 addEventListener('keydown',e=>{K[e.code]=1;au();if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
  if(e.code=='Space'&&st=='manga')mTap(240,400);else if((e.code=='Space'||e.code=='KeyB')&&P&&st=='play')P.cf=1;
- if(e.code=='KeyP'||e.code=='Escape')pause();if(e.code=='Enter'){if(st=='over')startLevel();else action()}});
+ if(st=='wahl'&&e.code!='Enter')wahlTaste(e.code);if(e.code=='Escape'&&(st=='title'||st=='k2'))appBack();else if(e.code=='KeyP'||e.code=='Escape')pause();if(e.code=='Enter'){if(st=='over')startLevel();else action()}});
 addEventListener('keyup',e=>{K[e.code]=0;if((e.code=='Space'||e.code=='KeyB')&&P)P.cf=0});addEventListener('blur',()=>{if(st=='play')st='pause';if(P)P.cf=0});
 const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*VH()/r.height-XT]};
 cv.addEventListener('pointerdown',e=>{au();if(typeof tonOpen!=='undefined'&&tonOpen){tonClose();return}const[x,y]=pt(e);
- if(st=='title')titleTap(x,y);else if(st=='k2'){K2.buehne.ab(x,y);cv.setPointerCapture(e.pointerId)}
+ if(st=='wahl')wahlTap(x,y);else if(st=='title')titleTap(x,y);else if(st=='k2'){K2.buehne.ab(x,y);cv.setPointerCapture(e.pointerId)}
  else if(st=='manga')mTap(x,y);else if(st=='log')campDown(x,y,e.pointerId);else if(st=='debrief')action();else if(st=='over')overTap(x,y);else if(st=='pause')pauseTap(x,y);
  else if(st=='play'&&P){drag={id:e.pointerId,sx:x,sy:y,px:P.tx,py:P.ty};cv.setPointerCapture(e.pointerId)}});
 cv.addEventListener('pointermove',e=>{const[x,y]=pt(e);if(st=='log')campMove(x,y,e.pointerId);else if(st=='k2')K2.buehne.zieh(x,y);else if(drag&&drag.id==e.pointerId){P.tx=drag.px+(x-drag.sx)*1.15;P.ty=drag.py+(y-drag.sy)*1.15}});
@@ -7533,8 +7533,8 @@ function campR(){full('rgba(8,8,9,.94)');const q=g.createLinearGradient(0,-XT,0,
   else{g.font='italic 13px Georgia,serif';g.fillStyle='#bdb4a2';g.textAlign='left';g.fillText('› '+r.e.c,66,y+18)}}
  g.restore();const m=cyMax();if(m>0){const h=(LY1-LY0)*(LY1-LY0)/(LY1-LY0+m);g.fillStyle='rgba(184,154,90,.35)';g.fillRect(470,LY0+(LY1-LY0-h)*cy/m,3,h)}
  const end=endeZu();btn(16,716,136,52,'TITEL',1,'#7a7870');btn(162,716,152,52,newAsk?'WIRKLICH NEU?':'NEUE KAMPAGNE',1,newAsk?'#b04a3a':'#7a7870');btn(324,716,140,52,end?'ZU ENDE':SAVE.sto.at?'WEITER':'BEGINNEN',!end)}
-/* Titel: Fortsetzen oder neu beginnen, Logbuch, zweite Kampagne (src/12-k2.js) */
-function titleTap(x,y){if(x<90||x>=390)return;if(y>=560&&y<616){snd('klack');resume()}else if(y>=632&&y<688){snd('klack');openLog()}else if(y>=700&&y<742){snd('klack');k2Auf()}}
+/* Titel: Fortsetzen oder neu beginnen, Logbuch, zurück zur Auswahl der Kampagne (src/13-wahl.js) */
+function titleTap(x,y){if(x<90||x>=390)return;if(y>=560&&y<616){snd('klack');resume()}else if(y>=632&&y<688){snd('klack');openLog()}else if(y>=700&&y<742){snd('klack');wahlAuf(-1)}}
 /* Gescheitert: neu versuchen oder die Niederlage annehmen (die Geschichte geht weiter) */
 function overTap(x,y){if(y>=500&&y<552){snd('klack');if(x<240)startLevel();else afterMission(RES&&(RES.why==='Abgeschossen'||RES.why==='Notwasserung')?'down':'lose')}}
 /* Bilder einer Mission vorziehen: Flugzeuge, Schiffe und Verbündete aus dem Drehbuch */
@@ -9512,7 +9512,7 @@ function tonPanel(toks) {
 const LAUT = [[/ドォン/, 'blast', { far: .45 }], [/ドン|ズン/, 'boomM', {}], [/ゴォ|ブォ/, 'passR', { x: 140, px: 340, pt: 1.6 }], [/ダダ|バリ/, 'en50', {}], [/パン/, 'can20', {}]];
 function tonLaut(t) { if (!ac) return; for (const [re, k, o] of LAUT) if (re.test(t)) { snd(k, { v: .85, ...o }); return; } }
 /* ===== TON-MENÜ: Lautstärken und Tonprobe =====
-   Knopf 音 auf dem Titel, im Logbuch und in der Pause. Vier Regler (Gesamt, Effekte, Musik, Umgebung) in SAVE.snd,
+   Knopf 音 in der Auswahl der Kampagne, auf dem Titel, im Logbuch und in der Pause. Vier Regler (Gesamt, Effekte, Musik, Umgebung) in SAVE.snd,
    dazu eine Liste aller Klänge zum Probehören. DOM wie der Kanonenknopf, damit es auf dem Handy gut zu treffen ist. */
 const TONP = {
   regler: [['g', 'Gesamt'], ['s', 'Effekte und Motor'], ['m', 'Musik'], ['a', 'Umgebung']],
@@ -9530,7 +9530,7 @@ const TONP = {
 let tonOpen = 0, tonPS = null, tonPi = 0;
 const TNB = document.getElementById('ton'), TNP = document.getElementById('tonp');
 /* Knopf nur dort, wo nichts anderes oben rechts liegt */
-function tonBtn() { if (!TNB) return; const v = st === 'title' || st === 'log' || st === 'pause'; if (TNB.hidden === v) TNB.hidden = !v; TNB.style.marginTop = st === 'pause' ? '44px' : '0'; if (!v && tonOpen) tonClose(); if (tonOpen && tonPend >= 0) tonProbe(tonPend); }
+function tonBtn() { if (!TNB) return; const v = st === 'wahl' || st === 'title' || st === 'log' || st === 'pause'; if (TNB.hidden === v) TNB.hidden = !v; TNB.style.marginTop = st === 'pause' ? '44px' : '0'; if (!v && tonOpen) tonClose(); if (tonOpen && tonPend >= 0) tonProbe(tonPend); }
 function tonShow() { if (!TNP) return; au(); tonOpen = 1; TNP.hidden = false; snd('tok', { v: .5 }); }
 function tonClose() { tonOpen = 0; if (TNP) TNP.hidden = true; if (tonPS) { try { tonPS.stop(); } catch (e) {} tonPS = null; } store(); }
 /* Probe spielen; ist der Klang noch nicht gerechnet, vorziehen und spielen, sobald er da ist (tonBtn fragt jedes Bild nach) */
@@ -9623,22 +9623,20 @@ function render(){g.setTransform(DPR,0,0,DPR,0,XT*DPR);g.imageSmoothingQuality='
    else if(f.k==7||f.k==9)drawFxNorm(f,1-f.life/f.m)
    else if(f.k==4){const u=1-f.life/f.m,r=f.r*(.5+.7*Math.sqrt(u));g.globalAlpha=Math.min(1,(1-u)**1.2*1.15);g.drawImage(S.flk,f.x-r,f.y-r,r*2,r*2)} // Sprengwolke der Flak
   g.globalAlpha=1;drawWarn();drawGleisW();drawKreuzO();drawLetztO();drawOelN();drawZwei()}
- {const v=S.vig;g.drawImage(v[0],0,-XT,W,120+XT*.4);g.drawImage(v[1],0,H-140+XB*.6,W,140+XB*.4);g.drawImage(v[2],0,-XT,60,VH());g.drawImage(v[3],W-60,-XT,60,VH())}
+ vigR();
  if(LV.ash&&fly)ashFall();if(fly){drawRiesenO();drawFeuerO();drawSchiffO();drawKolonneO();drawStimmeO();drawOelO();drawFlaecheO()}
  if(LV.dawn&&fly){const q=.44*(1-Math.min(1,lt/75));if(q>.005){full(`rgba(14,18,36,${q.toFixed(3)})`)}} // Angriff vor Sonnenaufgang: es wird langsam hell
  if(LV.rain){g.strokeStyle='rgba(190,205,220,.3)';g.lineWidth=1.5;g.beginPath();for(let i=0;i<80;i++){const x=(i*67)%W,y=((i*131+foamY*7)%(VH()+60))-30-XT;g.moveTo(x,y);g.lineTo(x-6,y+24)}g.stroke()}
  if(flash>0){full(`rgba(255,255,255,${flash*.8})`)}
  lzHud();swHinweis();g.restore();if(zgDunkel()){canBtn();sigBtn();return}hud()}
+/* Dunkle Ränder */
+function vigR(){const v=S.vig;g.drawImage(v[0],0,-XT,W,120+XT*.4);g.drawImage(v[1],0,H-140+XB*.6,W,140+XB*.4);g.drawImage(v[2],0,-XT,60,VH());g.drawImage(v[3],W-60,-XT,60,VH())}
 /* Balken mit Beschriftung */
 function bar(x,y,w,h,f,c){g.fillStyle='rgba(0,0,0,.5)';g.fillRect(x,y,w,h);g.fillStyle=c;g.fillRect(x,y,w*cl2(f,0,1),h)}
 /* Abendroter Himmel für Titel und Kampagne (Leitmotiv Akane) */
 function akane(a=1){const q=g.createLinearGradient(0,-XT,0,H+XB);q.addColorStop(0,`rgba(10,8,8,${.92*a})`);q.addColorStop(.42,`rgba(70,24,18,${.72*a})`);q.addColorStop(.62,`rgba(124,42,32,${.5*a})`);q.addColorStop(1,`rgba(8,8,9,${.92*a})`);full(q)}
-function hud(){canBtn();sigBtn();if(st=='log'){campR();return}
- if(st=='title'){akane();g.font='300 18px Georgia,serif';T('茜空',240,150,40,'#c4523e','center');T('AKANEZORA',240,215,56,'#e8e2d4','center');T('Roter Himmel',240,252,20,'#b89a5a','center');
-  T('Pazifik 1943 – 1945',240,300,15,'#9a9a90','center');
-  if(S.a6m2){g.globalAlpha=.25;g.drawImage(S.a6m2s,240-76+22,420-76+34,152,152);g.globalAlpha=.95;g.drawImage(S.a6m2,240-76,420-76,152,152);g.globalAlpha=1}
-  const at=SAVE.sto.at;btn(90,560,300,56,endeZu()?'KAMPAGNE BEENDET':at?'FORTSETZEN':'KAMPAGNE BEGINNEN');btn(90,632,300,56,'LOGBUCH',1,'#7a7870');btn(90,700,300,42,K2S==='lädt'?'WIRD GELADEN …':K2S==='fehlt'?'NICHT GEFUNDEN, NOCH MAL?':'BLEIHIMMEL · 1910–1945',1,'#6f7f86');
-  T('Ziehen oder Pfeiltasten · Kanonen: Knopf oder Leertaste',240,766,12,'#8a8a82','center');T('Die Ereignisse sind historisch, die Hauptfiguren erfunden.',240,784,12,'#6a6a64','center');return}
+function hud(){canBtn();sigBtn();if(st=='wahl'){wahlR(FDT);return}if(st=='log'){campR();return}
+ if(st=='title'){akBild(1);akKnopf();return}
  const L=LEVELS[lvl];
  g.save();g.translate(0,SAT-XT); // Anzeigen sitzen am echten Bildrand
  T(L.name,14,28,15,'#b89a5a');if(!UEB&&!L.still&&!GB&&!GK&&!LF)T('Abschüsse '+P.kills,W-14,28,15,'#ece6da','right');
@@ -9680,7 +9678,7 @@ function frame(t){const dt0=Math.min(.033,(t-last)/1000||0),dt=st=='play'?sigTS(
 mStyle(SAVE.mst);requestAnimationFrame(frame);
 /* ===== ANDROID-APP: Brücke zur nativen Hülle (Capacitor, android/…/MainActivity.java) =====
    Zurück-Taste: erst Menüs schließen, im Flug pausieren, in der Pause weiterfliegen, auf Manga-Seiten und im Logbuch
-   zum Titel, in der zweiten Kampagne erst in deren Menü; nur im Titel gibt die Funktion false zurück, dann geht die App in den Hintergrund.
+   zum Titel, in der zweiten Kampagne erst in deren Menü, von dort zur Auswahl; nur in der Auswahl gibt die Funktion false zurück, dann geht die App in den Hintergrund.
    App-Wechsel: Flug pausiert, Ton schweigt; beim Zurückkommen läuft der Ton wieder (die Pause bleibt, bis man tippt). */
 function appBack() {
   if (tonOpen) { tonClose(); return true; }
@@ -9688,18 +9686,60 @@ function appBack() {
   if (st === 'play' || st === 'pause') { pause(); snd('tok', { v: .5 }); return true; }
   if (st === 'k2') { snd('klack'); return K2.buehne.zurueck(); }
   if (st === 'manga' || st === 'log') { snd('klack'); st = 'title'; return true; }
-  return st !== 'title';
+  if (st === 'title') { snd('klack'); wahlAuf(-1); return true; }
+  return st !== 'wahl';
 }
 function appPause() { if (st === 'play') pause(); if (ac && ac.state === 'running') ac.suspend(); store(); }
 function appResume() { if (ac) ac.resume(); } // in der Pause gedämpft (Tiefpass), damit man hört, dass das Spiel wartet
 if (typeof window !== 'undefined') Object.assign(window, { appBack, appPause, appResume });
-/* ===== KAMPAGNE II „BLEIHIMMEL“: Tür im Titel und Nachladen =====
-   Kern, Oberfläche und Akte der zweiten Kampagne liegen in docs/k2 (gebaut aus src/k2) und kommen erst, wenn man sie öffnet.
+/* ===== KAMPAGNE II „BLEIHIMMEL“: Nachladen =====
+   Kern, Oberfläche und Akte der zweiten Kampagne liegen in docs/k2 (gebaut aus src/k2) und kommen erst, wenn man sie braucht:
+   der Kern mit der Auswahl (src/13-wahl.js, er druckt dort das Plakat), die Akte beim Öffnen.
    Klassische Skripte teilen sich den globalen Bereich, darum sieht die Oberfläche g, W, H, snd und die Funktionen hier. */
-const K2V='f0b5e799b1',K2L={};let K2S='',K2F=0;
+const K2V='7793653760',K2L={};let K2S='',K2F=0;
 function k2Skript(n){return K2L[n]=K2L[n]||new Promise((ja,nein)=>{const s=document.createElement('script');s.src='k2/'+n+'.js?v='+K2V;s.onload=()=>ja();s.onerror=()=>{delete K2L[n];s.remove();nein(new Error(n))};document.head.appendChild(s)})}
 const k2Lade=nr=>k2Skript('akt'+String(nr).padStart(2,'0'));
-function k2Auf(){if(K2S==='lädt')return;K2S='lädt';k2Skript('kern').then(()=>Promise.all([k2Lade(0),k2Lade(1),k2Lade(2),K2.buehne.auf()])).then(()=>{K2S='';if(st==='title')st='k2'}).catch(()=>{K2S='fehlt'})}
-function k2Zu(){st='title'}
+function k2Auf(){if(K2S==='lädt')return;K2S='lädt';k2Skript('kern').then(()=>Promise.all([k2Lade(0),k2Lade(1),k2Lade(2),K2.buehne.auf()])).then(()=>{K2S='';if(st==='wahl')WA.z=1}).catch(()=>{K2S='fehlt'})}
+function k2Zu(){wahlAuf(1)}
 function k2R(){const t=performance.now(),dt=(t-K2F)/1000;K2F=t;canBtn();K2.buehne.zeig(dt>0&&dt<1?dt:.016)}
+/* ===== AUSWAHL DER KAMPAGNE: das erste Bild nach dem Start =====
+   Oben der rote Himmel von Akanezora, unten das Plakat von Bleihimmel, dazwischen die Risskante. Wer eine Hälfte antippt, dem gehört
+   danach das ganze Bild: Die Kante fährt nach unten (Titel von Akanezora) oder nach oben (Menü von Bleihimmel), auf dem Rückweg andersherum.
+   WA.q ist die Lage: -1 ganz Akanezora, 0 Auswahl, 1 ganz Bleihimmel; WA.z das Ziel, WA.s die Hälfte unter den Pfeiltasten.
+   Der Kern der zweiten Kampagne kommt hier schon im Hintergrund, denn er druckt das Plakat. Fehlt er, steht dort nur der Name. */
+const WA={q:0,z:0,s:0,vor:0,sag:''},WAM=404;
+/* Risskante: x, y des Papierrands und y der Druckfläche, einmal gewürfelt, immer gleich */
+const WAK=(()=>{let z=77,d=0,b=6;const r=()=>(z=z*16807%2147483647)/2147483647,o=[];for(let x=-12;x<=492;x+=6){d=cl2(d+(r()-.5)*9,-10,10);b=cl2(b+(r()-.5)*5,3,13);const y=(240-x)*.055+d;o.push([x,y,y+b])}return o})();
+const waZug=(k,E)=>{k.beginPath();k.moveTo(-12,E+WAK[0][2]);for(const p of WAK)k.lineTo(p[0],E+p[2]);k.lineTo(492,H+XB+80);k.lineTo(-12,H+XB+80);k.closePath()};
+/* Papierrand mit Schatten, einmal vorgerechnet: Weichzeichnen in jedem Bild wäre für alte Handys zu viel */
+const WAR=spr(504*DPR,110*DPR,k=>{k.scale(DPR,DPR);k.translate(12,50);k.beginPath();k.moveTo(-12,WAK[0][1]);for(const p of WAK)k.lineTo(p[0],p[1]);k.lineTo(492,50);k.lineTo(-12,50);k.closePath();k.shadowColor='rgba(0,0,0,.75)';k.shadowBlur=16*DPR;k.shadowOffsetY=-3*DPR;k.fillStyle='#e4dac4';k.fill()});
+const waKern=()=>typeof K2!=='undefined'&&K2L.kern&&K2.buehne;
+function wahlVor(){if(WA.vor)return;WA.vor=1;k2Skript('kern').then(()=>K2.buehne.vor()).then(()=>{WA.sag=K2.buehne.stand()}).catch(()=>{WA.vor=0;WA.aus=1})}
+/* von einem Titel zurück in die Auswahl */
+function wahlAuf(q){WA.q=q;WA.z=0;st='wahl';if(waKern())WA.sag=K2.buehne.stand()}
+function wahlNimm(i){if(WA.z||Math.abs(WA.q)>.4||K2S==='lädt')return;snd('klack');WA.s=0;if(i<0)WA.z=-1;else k2Auf()}
+function wahlTap(x,y){wahlNimm(y<WAM?-1:1)}
+function wahlTaste(c){if(c==='ArrowUp'||c==='ArrowDown'){WA.s=c==='ArrowUp'?-1:1;snd('tok',{v:.5})}else if(c==='Enter'||c==='Space')wahlNimm(WA.s||-1)}
+/* Wo die Geschichte von Ren steht */
+function akStand(){const S0=SAVE.sto;if(!S0.at)return'Ren Takigawa, 19 Missionen';if(endeZu())return'Zu Ende erzählt';const m=S0.at.startsWith('m:')?S0.at.slice(2):(S0.log.filter(e=>e.m).pop()||{}).m,L=LEVELS.find(l=>l.id===m);return L?'Zuletzt: '+L.name:'Ren Takigawa, begonnen'}
+const mx2=(a,b,t)=>a+(b-a)*t;
+/* Titelbild von Akanezora: t = 0 in der oberen Hälfte der Auswahl, 1 als eigener Titel */
+function akBild(t){akane();T('茜空',240,mx2(92,150,t),mx2(30,40,t),'#c4523e','center');T('AKANEZORA',240,mx2(148,215,t),mx2(50,56,t),'#e8e2d4','center');T('Roter Himmel',240,mx2(177,252,t),mx2(18,20,t),'#b89a5a','center');T('Pazifik 1943 – 1945',240,mx2(199,300,t),mx2(14,15,t),'#9a9a90','center');
+ if(S.a6m2){const y=mx2(262,420,t),s=mx2(60,76,t);g.globalAlpha=.25;g.drawImage(S.a6m2s,240-s+22,y-s+34,s*2,s*2);g.globalAlpha=.95;g.drawImage(S.a6m2,240-s,y-s,s*2,s*2);g.globalAlpha=1}}
+/* Knöpfe des Titels, a = Deckkraft */
+function akKnopf(a=1){const at=SAVE.sto.at;g.globalAlpha=a;btn(90,560,300,56,endeZu()?'KAMPAGNE BEENDET':at?'FORTSETZEN':'KAMPAGNE BEGINNEN');btn(90,632,300,56,'LOGBUCH',1,'#7a7870');btn(90,700,300,42,'ANDERE KAMPAGNE',1,'#7a7870');
+ T('Ziehen oder Pfeiltasten · Kanonen: Knopf oder Leertaste',240,766,12,'#8a8a82','center');T('Die Ereignisse sind historisch, die Hauptfiguren erfunden.',240,784,12,'#6a6a64','center');g.globalAlpha=1}
+function wahlR(dt){wahlVor();const N=XT+H+XB;if(WA.q!==WA.z){const v=dt/.55;WA.q=WA.z>WA.q?Math.min(WA.z,WA.q+v):Math.max(WA.z,WA.q-v)}
+ const q=WA.q,e=(1-Math.cos(Math.PI*Math.min(1,Math.abs(q))))/2,E=q<0?mx2(WAM,H+XB+60,e):mx2(WAM,-XT-60,e),kn=Math.max(0,1-Math.abs(q)*4);
+ if(E>-XT-40){akBild(q<0?e:0);vigR();if(q<0)akKnopf(cl2(e*3-2,0,1));if(kn){g.globalAlpha=kn;g.fillStyle='rgba(14,10,9,.55)';g.fillRect(112,326,256,48);btn(112,326,256,48,'');T('SPIELEN',240,347,16,'#ece6da','center');T(akStand(),240,365,12,'#b8a888','center');if(WA.s<0)waRahmen(326);g.globalAlpha=1}}
+ if(E<H+XB+40){const B0=waKern()&&K2.buehne.B.titel,oy=q>0?Math.max(-XT,E-26):E-26,s=q>0?mx2(1,1+XT/H,e):1;
+  g.drawImage(WAR,-12,E-50,504,110);g.save();waZug(g,E);g.clip();g.fillStyle=B0?'#5a6265':'#cfc8b6';g.fillRect(0,-XT,W,N);
+  if(B0){B0.druck();B0.zeig(g,W*(1-s)/2,oy,W*s)}else if(WA.aus)T('BLEIHIMMEL',240,520,56,'#e8e2d4','center');
+  if(q>0){g.globalAlpha=e;const d=g.createLinearGradient(0,470,0,640);d.addColorStop(0,'rgba(20,24,26,0)');d.addColorStop(1,'rgba(20,24,26,.9)');g.fillStyle=d;g.fillRect(0,470,W,H+XB-470);g.globalAlpha=1}
+  if(kn){g.globalAlpha=kn;const d=g.createLinearGradient(0,660,0,760);d.addColorStop(0,'rgba(20,24,26,0)');d.addColorStop(1,'rgba(20,24,26,.88)');g.fillStyle=d;g.fillRect(0,660,W,H+XB-660);
+   g.fillStyle='rgba(30,27,23,.95)';g.strokeStyle='rgba(236,228,207,.55)';g.lineWidth=1.2;g.beginPath();g.roundRect(112,728,256,48,4);g.fill();g.stroke();g.textAlign='center';g.fillStyle='#ece4cf';g.font='800 18px "K2 Jost",system-ui,sans-serif';g.fillText(K2S==='lädt'?'WIRD GELADEN …':K2S==='fehlt'?'NICHT GEFUNDEN':'SPIELEN',240,750);
+   g.fillStyle='#b8a888';g.font='400 14px "K2 Jost",system-ui,sans-serif';g.fillText(K2S==='fehlt'?'Antippen für einen neuen Versuch':WA.sag||'Hannes Wieland, Rohfassung ohne Flug',240,768);if(WA.s>0)waRahmen(728);g.globalAlpha=1}
+  g.restore()}
+ if(WA.z&&WA.q===WA.z)st=WA.z<0?'title':'k2'}
+const waRahmen=y=>{g.strokeStyle='#ece4cf';g.lineWidth=2;g.beginPath();g.roundRect(107,y-5,266,58,7);g.stroke()};
 </script></body></html>

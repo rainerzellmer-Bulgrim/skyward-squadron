@@ -29,7 +29,7 @@ function boot(save, ih = 800) {
     get st(){return st}, get P(){return P}, get en(){return en}, get pb(){return pb}, get eb(){return eb}, get al(){return al}, get SAVE(){return SAVE}, get RES(){return RES},
     get lvl(){return lvl}, get TER(){return TER}, get V(){return V}, get lt(){return lt}, get cy(){return cy}, set dif(v){dif=v}, get dif(){return dif}, get MG(){return MG}, get fx(){return fx}, DIF, GRPS, eraOf, datum, get ERA(){return ERA},
     PL, EN, AL, GUNS, LEVELS, SCENES, CH, BG, MPL, MPOSE, EXB, LAY, mComp, story, mTap, newCampaign, resume, startMissionId, afterMission, startLevel, action,
-    openLog, campTap, campDown, campMove, campUp, titleTap, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3, MX, ownShips, shipHit, adZeit, akPlatz, signal, sigOpen, sigTS, KPRIO, TONP, tonFrame, tonBtn, get Klang(){return Klang}, mCond, mEff, replayM, pauseTap, get XT(){return XT}, get XB(){return XB}, get RPL(){return RPL}, appBack, appPause, appResume, get FN(){return FN}, get S(){return S}, feZiel, riOrt, RMOT, feGlut, get SIGO(){return SIGO}, ENDEN, film, get UEB(){return UEB}, get ZW(){return ZW}, get ZG(){return ZG}, get LZ(){return LZ}, get RI(){return RI}, get BZ(){return BZ}, zugHit, brueckeHit, zugHalt, bzWagen, get OBS(){return OBS}, riTrifft, windO, dunkel, MEV, objSet, get SW(){return SW}, swM, swWeg, klappen, get SI(){return SI}, get KO(){return KO}, koDa, koLeute, get KE(){return KE}, keK, keZahl, keTafel, keEmpf, keSprich, get GB(){return GB}, blitzNeu, gbTeil, gbDurch, gbTreffer, get GK(){return GK}, get LF(){return LF}, get OE() { return OE }, get AD() { return AD }, get KF() { return KF }, get RAD(){return RAD}, lfAus, lfPlatz, gkUm, gkWeg, gkNeu, gkTot, siHeim, siTank, siUhr, siHit, siY, get JST(){return JST}, lastAll, zgText, set st(v){st=v},
+    openLog, campTap, campDown, campMove, campUp, titleTap, wahlTap, wahlR, WA, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3, MX, ownShips, shipHit, adZeit, akPlatz, signal, sigOpen, sigTS, KPRIO, TONP, tonFrame, tonBtn, get Klang(){return Klang}, mCond, mEff, replayM, pauseTap, get XT(){return XT}, get XB(){return XB}, get RPL(){return RPL}, appBack, appPause, appResume, get FN(){return FN}, get S(){return S}, feZiel, riOrt, RMOT, feGlut, get SIGO(){return SIGO}, ENDEN, film, get UEB(){return UEB}, get ZW(){return ZW}, get ZG(){return ZG}, get LZ(){return LZ}, get RI(){return RI}, get BZ(){return BZ}, zugHit, brueckeHit, zugHalt, bzWagen, get OBS(){return OBS}, riTrifft, windO, dunkel, MEV, objSet, get SW(){return SW}, swM, swWeg, klappen, get SI(){return SI}, get KO(){return KO}, koDa, koLeute, get KE(){return KE}, keK, keZahl, keTafel, keEmpf, keSprich, get GB(){return GB}, blitzNeu, gbTeil, gbDurch, gbTreffer, get GK(){return GK}, get LF(){return LF}, get OE() { return OE }, get AD() { return AD }, get KF() { return KF }, get RAD(){return RAD}, lfAus, lfPlatz, gkUm, gkWeg, gkNeu, gkTot, siHeim, siTank, siUhr, siHit, siY, get JST(){return JST}, lastAll, zgText, set st(v){st=v},
   };`;
   const fn = new Function(...Object.keys(env), bundleJs() + '\n' + api);
   return fn(...Object.values(env));
@@ -508,9 +508,12 @@ test('Ton: ohne Audio läuft das Spiel, Regler im Spielstand, alte Spielstände 
   const h = boot({ v: 1, done: [0], snd: { g: .5, s: .6, m: 0, a: .3 } }); assert.equal(h.SAVE.snd.m, 0);
 });
 
-test('App: Zurück-Taste pausiert den Flug, setzt fort, führt von Manga und Logbuch zum Titel; im Titel verlässt sie die App', () => {
-  const g = boot();
+test('App: Zurück-Taste pausiert den Flug, setzt fort, führt von Manga und Logbuch zum Titel und von dort zur Auswahl; dort verlässt sie die App', () => {
+  const g = boot(); assert.equal(g.st, 'wahl'); g.render();
   assert.equal(g.appBack(), false);
+  const fahr = () => { for (let i = 0; i < 60 && g.st === 'wahl' && (g.WA.q !== g.WA.z || g.WA.z); i++) g.wahlR(.03); };
+  g.wahlTap(240, 200); fahr(); assert.equal(g.st, 'title'); g.render(); g.titleTap(240, 720); assert.equal(g.st, 'wahl'); fahr(); assert.equal(g.WA.q, 0);
+  g.action(); fahr(); assert.equal(g.st, 'title', 'Eingabetaste öffnet Akanezora'); assert.equal(g.appBack(), true); assert.equal(g.st, 'wahl'); fahr(); assert.equal(g.appBack(), false);
   g.startMissionId('m1'); assert.equal(g.appBack(), true); assert.equal(g.st, 'pause'); assert.equal(g.appBack(), true); assert.equal(g.st, 'play');
   g.appPause(); assert.equal(g.st, 'pause'); g.appResume(); assert.equal(g.st, 'pause');
   g.openLog(); assert.equal(g.appBack(), true); assert.equal(g.st, 'title');

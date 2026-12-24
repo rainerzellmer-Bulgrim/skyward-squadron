@@ -1,5 +1,5 @@
 /* ===== FIGUREN, WERTE, VERBORGENE WAHRHEITEN =====
-   n Name, vor Rufname, w wer das ist (für das Notizheft), geb Geburtstag, g m|w, bei Merkmale (für Rollen), nah: von Anfang an vertraut, real: echte Person mit Todestag.
+   n Name, vor Rufname, w wer das ist (für das Logbuch), geb Geburtstag, g m|w, bei Merkmale (für Rollen), nah: von Anfang an vertraut, real: echte Person mit Todestag.
    Alle ohne real sind erfunden. Echte Personen besetzen nie eine Rolle, wenn sie nicht beim Namen genannt sind. */
 Object.assign(LEUTE, {
   hannes: { n: 'Hannes Wieland', vor: 'Hannes', geb: '1898-02-14', g: 'm', nah: 1, fliegt: 1, bei: 'familie' },

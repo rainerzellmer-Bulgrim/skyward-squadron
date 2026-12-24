@@ -85,8 +85,8 @@ export function pruefeDaten(K) {
   }
   for (const [id, s] of Object.entries(K.SZ)) if (s.art === 'folge' && !folgen.has(id)) sagt('wird von keiner Szene gezündet', 'Szene ' + id);
   for (const f of gefragt) if (!gesetzt.has(f) && !(f in K.LEUTE)) sagt('Tatsache wird gefragt, aber nie gesetzt: ' + f, 'Faktenbuch');
-  for (const [f, wo] of gesetzt) { if (!K.FAKTEN[f]) sagt('Tatsache ohne Text im Notizheft: ' + f, wo); if (!gefragt.has(f)) hinweis.push(`Tatsache „${f}“ (${wo}) wird bisher nirgends abgefragt`); }
-  for (const f in K.FAKTEN) if (!gesetzt.has(f)) sagt('Text im Notizheft ohne Tatsache: ' + f, 'Faktenbuch');
+  for (const [f, wo] of gesetzt) { if (!K.FAKTEN[f]) sagt('Tatsache ohne Text im Logbuch: ' + f, wo); if (!gefragt.has(f)) hinweis.push(`Tatsache „${f}“ (${wo}) wird bisher nirgends abgefragt`); }
+  for (const f in K.FAKTEN) if (!gesetzt.has(f)) sagt('Text im Logbuch ohne Tatsache: ' + f, 'Faktenbuch');
   for (const [a, wo] of attrGefragt) if (!attr.has(a)) sagt('Eigenschaft wird gefragt, aber nie gesetzt: ' + a, wo);
   return { fehler, hinweis };
 }

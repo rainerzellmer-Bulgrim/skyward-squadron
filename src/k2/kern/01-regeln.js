@@ -17,7 +17,7 @@
      folge szene 1935..1936 Spätfolge, auch: folge szene +2j, folge szene +30t */
 const WERTE = {}; // Name -> Klartext, siehe 04-figuren.js
 const LEUTE = {}; // Personen, siehe 04-figuren.js
-const FAKTEN = {}; // Tatsache -> Text im Notizheft, kommt aus den Akten
+const FAKTEN = {}; // Tatsache -> Text im Logbuch, kommt aus den Akten
 const SPEZ = ['jahr', 'monat', 'alter', 'datum', 'akt', 'stn', 'held', 'ehe', 'niemand'];
 
 const WORT = /\s*(?:(>=|<=|!=|[()&|!<>=])|(-?\d[\d.-]*)|([A-Za-zÄÖÜäöüß_][\wÄÖÜäöüß.]*))/y;

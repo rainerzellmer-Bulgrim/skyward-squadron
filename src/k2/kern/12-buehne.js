@@ -26,9 +26,10 @@ function b_sichere() { try { localStorage.setItem('sq_k2', JSON.stringify({ v: 1
 
 /* ----- Schriften ----- */
 const SCHRIFTEN = [['K2 Typ', 'special-elite', 400], ['K2 Hand', 'caveat', 600], ['K2 Jost', 'jost', 400], ['K2 Jost', 'jost-fett', 800], ['K2 Gothic', 'league-gothic', 400], ['K2 Fraktur', 'unifrakturcook', 700]];
-function schriften() {
+const SCHRIFT_DA = {}; // jede Datei nur einmal holen
+function schriften(nur = SCHRIFTEN) {
   if (typeof FontFace === 'undefined' || !document.fonts?.add) return Promise.resolve();
-  return Promise.all(SCHRIFTEN.map(([n, f, w]) => { const q = new FontFace(n, `url(k2/schrift/${f}.woff2)`, { weight: String(w) }); return q.load().then(q => document.fonts.add(q)).catch(() => { }); }));
+  return Promise.all(nur.map(([n, f, w]) => SCHRIFT_DA[f] ??= (() => { const q = new FontFace(n, `url(k2/schrift/${f}.woff2)`, { weight: String(w) }); return q.load().then(q => document.fonts.add(q)).catch(() => { delete SCHRIFT_DA[f]; }); })()));
 }
 
 /* ----- Papier und Tisch, einmal vorgerechnet ----- */
@@ -115,23 +116,29 @@ function tippe() { // Tippen auf das Blatt
 function schluss() {
   const L = B.L, b = bilanz(L); B.m = 'ende'; neuesBlatt('formular'); setzeZeile({ k: 'gross', t: 'Die Akte ist geschlossen' });
   setzeZeile({ k: 'text', t: L.niemand ? `Niemand führt sie weiter. Hannes Wieland, ${L.weg.length} Stationen, 1910 bis ${L.d.slice(0, 4)}.` : `${L.erben.length ? `Geführt von ${[...L.erben.map(e => nameVon(L, e[0])), nameVon(L, L.held)].join(', dann von ')}.` : 'Geführt von Hannes Wieland, von der ersten bis zur letzten Seite.'} ${b.stationen} Stationen, 1910 bis ${L.d.slice(0, 4)}.` });
-  setzeZeile({ k: 'text', t: `${b.tatsachen} Eintragungen im Notizheft. ${b.versaeumt ? `${b.versaeumt} ${b.versaeumt > 1 ? 'Dinge' : 'Ding'} hast du versäumt, weil du an diesem Tag woanders warst.` : 'Versäumt hast du nichts, wovon du weißt.'}` });
+  setzeZeile({ k: 'text', t: `${b.tatsachen} Eintragungen im Logbuch. ${b.versaeumt ? `${b.versaeumt} ${b.versaeumt > 1 ? 'Dinge' : 'Ding'} hast du versäumt, weil du an diesem Tag woanders warst.` : 'Versäumt hast du nichts, wovon du weißt.'}` });
   setzeZeile({ k: 'amt', t: 'Was du nicht wissen konntest' }); for (const [f, a] of b.wahr) { setzeZeile({ k: 'klein', t: f }); setzeZeile({ k: 'text', t: a }); }
-  for (const z of B.z) z.s = z.n; B.yz = B.y = 0; B.wahl = ['Ins Album legen']; B.danach = () => { B.alben.unshift({ n: nameVon(L, L.held), b: L.d.slice(0, 4), s: L.weg.length, e: STN[L.stn]?.n || '', h: L.erben.length }); B.alben.length = Math.min(B.alben.length, 60); B.L = null; b_sichere(); menue(); };
+  for (const z of B.z) z.s = z.n; B.yz = B.y = 0; B.wahl = ['Ins Logbuch eintragen']; B.danach = () => { B.alben.unshift({ n: nameVon(L, L.held), b: L.d.slice(0, 4), s: L.weg.length, e: STN[L.stn]?.n || '', h: L.erben.length, w: L.weg }); B.alben.length = Math.min(B.alben.length, 60); B.L = null; b_sichere(); menue(); };
 }
 function fehler(t, nochmal) { B.m = 'blatt'; B.ab = null; neuesBlatt('formular'); setzeZeile({ k: 'amt', t: 'Störung' }); setzeZeile({ k: 'text', t }); B.wahl = nochmal ? ['Noch einmal versuchen', 'Zurück'] : ['Zurück']; B.danach = i => nochmal && !i ? nochmal() : menue(); }
 function menue() { B.m = 'menue'; B.wahl = null; B.frage = 0; B.heft = null; if (!B.titel) B.titel = new Plakat(PLAKATE[0]); }
 
 /* ----- Zeichnen ----- */
-const TASTE = { menue: () => { const o = []; if (B.L) o.push(['LEBEN FORTSETZEN', fortsetzen, `${nameVon(B.L, B.L.held)}, ${monatText(B.L.d)}`]); o.push([B.frage ? 'WIRKLICH NEU ANFANGEN?' : 'NEUES LEBEN', neu, B.L ? B.frage ? 'Das jetzige Leben geht verloren.' : '' : 'Berlin-Treptow, Mai 1910']); if (B.alben.length) o.push(['ALBUM', album, B.alben.length === 1 ? 'ein Leben' : B.alben.length + ' Leben']); return o; } };
+const TASTE = { menue: () => { const o = []; if (B.L) o.push(['LEBEN FORTSETZEN', fortsetzen, `${nameVon(B.L, B.L.held)}, ${monatText(B.L.d)}`]); o.push([B.frage ? 'WIRKLICH NEU ANFANGEN?' : 'NEUES LEBEN', neu, B.L ? B.frage ? 'Das jetzige Leben geht verloren.' : '' : 'Berlin-Treptow, Mai 1910']); o.push(['LOGBUCH', logbuch], ['ANDERE KAMPAGNE', k2Zu]); let y = 774; for (const t of [...o].reverse()) { t.h = t[1] === k2Zu ? 42 : 54; y -= t.h; t.y = y; y -= 9; } return o; } };
 function fortsetzen() {
   const L = B.L; B.fakten = undefined; B.m = 'warten';
   ladeBis(L).then(() => { if (B.m !== 'warten') return; if (L.stn !== 'start' && !STN[L.stn] || L.nach && !STN[L.nach]) fehler('Diese Station gibt es in der neuen Fassung nicht mehr. Bitte ein neues Leben beginnen.'); else weiter(); }, () => fehler('Die Akten ließen sich nicht laden. Bitte die Verbindung prüfen.', fortsetzen));
 }
 /* Beim Fortsetzen alle Akte bis heute laden (für Rückblicke) und den nächsten (dort kann die Station liegen, zu der man unterwegs ist) */
 const ladeBis = L => Promise.all(Array.from({ length: Math.min(13, Math.max(1, L.akt) + 1) + 1 }, (_, i) => k2Lade(i)));
+/* Aus dem Menü: Erst die Akte bis heute holen, sonst fehlen im Logbuch die Sätze der späteren Jahre */
+function logbuch() {
+  if (!B.L) return heftAuf(B.alben.length ? 3 : 0); B.m = 'warten';
+  ladeBis(B.L).then(() => { if (B.m !== 'warten') return; menue(); heftAuf(0); }, () => fehler('Die Akten ließen sich nicht laden. Bitte die Verbindung prüfen.', logbuch));
+}
+/* Ein früheres Leben auf- oder zuklappen; dafür braucht es alle Akte */
+function klappe(i) { if (B.heft.offen === i) return heftAuf(3); Promise.all(Array.from({ length: 14 }, (_, n) => k2Lade(n))).then(() => { if (B.heft?.n === 3) heftAuf(3, i); }, () => { }); }
 function neu() { if (B.L && !B.frage) { B.frage = 1; return; } B.frage = 0; B.L = neuesLeben(Math.random() * 2 ** 31 | 0); B.fakten = undefined; fortsetzen(); }
-function album() { B.m = 'album'; B.yz = B.y = 0; }
 
 function rahmen(x, y, w, h, c = 'rgba(30,27,23,.95)') { g.fillStyle = c; g.strokeStyle = 'rgba(236,228,207,.55)'; g.lineWidth = 1.2; g.beginPath(); g.roundRect(x, y, w, h, 4); g.fill(); g.stroke(); }
 function schreib(s, x, y, px, f, c, al = 'left', w = 400) { schrift(px, f, w); g.textAlign = al; g.fillStyle = c; g.fillText(s, x, y); }
@@ -170,9 +177,9 @@ function kalender() {
   g.fillStyle = ROT; g.fillRect(22, OBEN - 4, 436, 44); schreib(`${MONATE[+d.slice(5, 7) - 1].toUpperCase()} ${d.slice(0, 4)}`, 240, OBEN + 27, 25, 'jost', CREME, 'center', 800);
   schreib(String(+d.slice(8)), 240, OBEN + 208, 190, 'gothic', TINTE, 'center'); schreib(wt, 240, OBEN + 244, 24, 'jost', GRAU, 'center');
 }
-function kopfzeile() { // zurück, Datum, Notizheft
+function kopfzeile() { // zurück, Datum, Logbuch
   const q = g.createLinearGradient(0, -30, 0, 50); q.addColorStop(0, 'rgba(14,11,8,0)'); q.addColorStop(.5, 'rgba(14,11,8,.62)'); q.addColorStop(1, 'rgba(14,11,8,0)'); g.fillStyle = q; g.fillRect(0, -30, W, 80);
-  schreib('‹', 24, 33, 36, 'jost', CREME, 'center'); const t = B.heft ? 'Notizheft' : B.m === 'album' ? 'Album' : B.m === 'ende' ? 'Schluss' : monatText(B.L.d); schreib(t, 240, 28, 19, 'jost', CREME, 'center', 800); if (B.heft || B.m === 'album' || B.m === 'ende') return;
+  schreib('‹', 24, 33, 36, 'jost', CREME, 'center'); const t = B.heft ? 'Logbuch' : B.m === 'ende' ? 'Schluss' : monatText(B.L.d); schreib(t, 240, 28, 19, 'jost', CREME, 'center', 800); if (B.heft || B.m === 'ende') return;
   B.neu = Math.max(0, B.neu - FDT_); const n = B.neu > 0 ? .5 + .5 * Math.sin(B.neu * 9) : 0; g.fillStyle = n ? `rgb(${143 + 93 * n | 0},${44 + 160 * n | 0},${28 + 120 * n | 0})` : ROT; g.fillRect(441, 9, 22, 27); g.fillStyle = CREME; g.fillRect(446, 15, 13, 7); g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(441, 9, 3, 27);
 }
 let FDT_ = 0;
@@ -183,40 +190,44 @@ function zeigAkt(dt) {
   schreib(`AKT ${ROEM[B.akt]}`, 240, y, 25, 'gothic', '#b8a888', 'center'); schreib(A.titel, 240, y + 34, 31, 'jost', CREME, 'center', 800); const [a, b] = A.z.map(q => q.slice(0, 4)); schreib(a === b ? a : `${a} bis ${b}`, 240, y + 58, 17, 'jost', '#b8a888', 'center');
 }
 function zeigMenue(dt) {
-  B.titel.druck(); g.fillStyle = '#5a6265'; g.fillRect(0, -XT, W, H + XT + XB); const s = 1 + XT / H; B.titel.zeig(g, W * (1 - s) / 2, -XT, W * s);
-  const q = g.createLinearGradient(0, 470, 0, 640); q.addColorStop(0, 'rgba(20,24,26,0)'); q.addColorStop(1, 'rgba(20,24,26,.9)'); g.fillStyle = q; g.fillRect(0, 470, W, H + XB - 470); schreib('‹', 24, 34, 36, 'jost', CREME, 'center');
-  const o = TASTE.menue(); let y = 772 - o.length * 66; o.forEach(([t, , u]) => { rahmen(70, y, 340, 56); schreib(t, 240, y + (u ? 27 : 35), 20, 'jost', CREME, 'center', 800); if (u) schreib(u, 240, y + 46, 14.5, 'jost', '#b8a888', 'center'); y += 66; });
-  schreib('Rohfassung: ein ganzes Leben im Zeitraffer, noch ohne Flug.', 240, 788, 14, 'jost', '#a9a08c', 'center');
+  B.titel.druck(); g.fillStyle = '#5a6265'; g.fillRect(0, -XT, W, H + XT + XB); const s = 1 + XT / H; B.titel.zeig(g, W * (1 - s) / 2, -XT, W * s); B.ein = Math.min(1, (B.ein || 0) + dt * 4); g.globalAlpha = B.ein;
+  const q = g.createLinearGradient(0, 470, 0, 640); q.addColorStop(0, 'rgba(20,24,26,0)'); q.addColorStop(1, 'rgba(20,24,26,.9)'); g.globalAlpha = 1; g.fillStyle = q; g.fillRect(0, 470, W, H + XB - 470); g.globalAlpha = B.ein;
+  for (const { 0: t, 2: u, y, h } of TASTE.menue()) { rahmen(70, y, 340, h); schreib(t, 240, u ? y + 26 : y + h / 2 + 7, h < 50 ? 17 : 20, 'jost', CREME, 'center', 800); if (u) schreib(u, 240, y + 45, 14.5, 'jost', '#b8a888', 'center'); }
+  schreib('Rohfassung: ein ganzes Leben im Zeitraffer, noch ohne Flug.', 240, 792, 14, 'jost', '#a9a08c', 'center'); g.globalAlpha = 1;
 }
-/* ----- Notizheft: Tatsachen, Lebenslauf, Menschen ----- */
-const REITER = ['Notizen', 'Lebenslauf', 'Menschen'];
-function heftAuf(n = 0) {
+/* ----- Logbuch: Lebenslauf, Notizen (Tatsachen) und Menschen des jetzigen Lebens, dazu die früheren Leben.
+   Offen aus dem Menü und mitten im Leben. Ein früheres Leben klappt beim Antippen seine Stationen auf. ----- */
+const REITER = [['Lebenslauf', 84], ['Notizen', 196], ['Menschen', 298], ['Früher', 396]];
+const wegZeilen = (weg, L) => weg.filter(([id]) => STN[id]).map(([id, d, h]) => [monatText(d) + (h !== 'hannes' ? ', ' + nameVon(L, h) : ''), STN[id].n + (STN[id].ort && !STN[id].n.includes(STN[id].ort) ? ', ' + STN[id].ort : '')]);
+function heftAuf(n = 0, offen = -1) {
   const L = B.L; let z = [];
-  if (n === 0) z = Object.entries(L.buch).filter(([k]) => FAKTEN[k]).sort((a, b) => a[1].d < b[1].d ? -1 : 1).map(([k, f]) => [monatText(f.d) + (f.h && f.h !== L.held ? ', ' + L.leute[f.h]?.vor || LEUTE[f.h].vor : ''), FAKTEN[k]]);
-  if (n === 1) z = L.weg.filter(([id]) => STN[id]).map(([id, d, h]) => [monatText(d) + (h !== 'hannes' ? ', ' + nameVon(L, h) : ''), STN[id].n + (STN[id].ort && !STN[id].n.includes(STN[id].ort) ? ', ' + STN[id].ort : '')]);
-  if (n === 2) z = Object.keys(LEUTE).filter(p => p !== L.held && !LEUTE[p].real && eigen(L, p, 'kennt') && (LEUTE[p].geb || L.leute[p]?.geb) && !(L.leute[p]?.geb > L.d)).map(p => { const s = L.leute[p] || {}, tot = s.tot && s.tot <= L.d;
+  if (n === 3) z = B.alben.map((a, i) => [`1910 bis ${a.b}`, `${a.n}, ${a.s} Stationen. Zuletzt: ${a.e}`, i === offen && a.w ? a.w.filter(([id]) => STN[id]).map(([id, d]) => `${d.slice(0, 4)}  ${STN[id].n}`) : []]).reverse();
+  else if (!L) z = [];
+  else if (n === 1) z = Object.entries(L.buch).filter(([k]) => FAKTEN[k]).sort((a, b) => a[1].d < b[1].d ? -1 : 1).map(([k, f]) => [monatText(f.d) + (f.h && f.h !== L.held ? ', ' + L.leute[f.h]?.vor || LEUTE[f.h].vor : ''), FAKTEN[k]]);
+  else if (n === 0) z = wegZeilen(L.weg, L);
+  else z = Object.keys(LEUTE).filter(p => p !== L.held && !LEUTE[p].real && eigen(L, p, 'kennt') && (LEUTE[p].geb || L.leute[p]?.geb) && !(L.leute[p]?.geb > L.d)).map(p => { const s = L.leute[p] || {}, tot = s.tot && s.tot <= L.d;
     return [p === L.ehe ? 'verheiratet mit dir' : KINDER.includes(p) ? `${mannVon(L, p) ? 'dein Sohn' : 'deine Tochter'}, geboren ${s.geb.slice(0, 4)}` : LEUTE[p].w || '', nameVon(L, p) + (tot ? `, † ${monatText(s.tot)}` : s.fort ? '. Kein Lebenszeichen mehr.' : '')]; }).reverse();
-  schrift(18, 'typ'); let y = 0; const o = z.reverse().map(([k, t]) => { const l = umbruch(t, BREIT), q = { k, l, y }; y += 24 + l.length * 24 + 10; return q; }); if (!o.length) o.push({ k: '', l: ['Noch leer.'], y: 0 });
-  B.heft = { n, z: o, h: y }; B.yz = B.y = 0;
+  schrift(18, 'typ'); let y = 0; const o = z.reverse().map(([k, t, mehr = []]) => { const l = [t, ...mehr].flatMap(t => umbruch(t, BREIT)), q = { k, l, y }; y += 24 + l.length * 24 + 10; return q; }); if (!o.length) o.push({ k: '', l: [n === 3 ? 'Noch kein Leben zu Ende gelebt.' : L ? 'Noch leer.' : 'Noch kein Leben begonnen.'], y: 0 });
+  if (n === 3 && B.heft?.n === 3) B.yz = B.y; else B.yz = B.y = 0; B.heft = { n, z: o, h: y, offen };
 }
 function zeigListe(z, h, reiter) {
   g.drawImage(tisch(), 0, -XT, W, H + XT + XB); g.drawImage(papier('maschine'), 14, 48, 452, 1000); const y0 = reiter ? 112 : 70, sicht = 780 - y0; B.max = Math.max(0, h - sicht); if (!B.zieh) { B.yz = Math.max(0, Math.min(B.max, B.yz)); B.y += (B.yz - B.y) * .25; }
-  if (reiter) REITER.forEach((t, i) => { const an = i === B.heft.n; schreib(t, 94 + i * 146, 86, 18, 'jost', an ? ROT : GRAU, 'center', an ? 800 : 400); if (an) { g.fillStyle = ROT; g.fillRect(54 + i * 146, 94, 80, 2); } });
+  if (reiter) REITER.forEach(([t, x], i) => { const an = i === B.heft.n; schreib(t, x, 86, 18, 'jost', an ? ROT : GRAU, 'center', an ? 800 : 400); if (an) { const w = g.measureText(t).width; g.fillStyle = ROT; g.fillRect(x - w / 2, 94, w, 2); } });
   g.save(); g.beginPath(); g.rect(0, y0 - 6, W, sicht + 6); g.clip(); for (const q of z) { const y = y0 + q.y - B.y; if (y > 790 || y < y0 - 200) continue; schreib(q.k, RAND, y + 14, 14.5, 'jost', ROT, 'left', 800); q.l.forEach((t, i) => schreib(t, RAND, y + 38 + i * 24, 18, 'typ', TINTE)); } g.restore();
 }
 function zeig(dt) {
   dt = Math.min(dt, .1); FDT_ = dt; B.t += dt; g.textBaseline = 'alphabetic';
   if (B.heft) { zeigListe(B.heft.z, B.heft.h, 1); return kopfzeile(); }
   if (B.m === 'menue') return zeigMenue(dt); if (B.m === 'akt') return zeigAkt(dt);
-  if (B.m === 'album') { let y = 0; zeigListe(B.alben.map(a => { const q = { k: `1910 bis ${a.b}`, l: [a.n, `${a.s} Stationen, zuletzt: ${a.e}`].flatMap(t => (schrift(18, 'typ'), umbruch(t, BREIT))), y }; y += 38 + q.l.length * 24; return q; }), y, 0); return kopfzeile(); }
   if (B.m === 'warten') { g.drawImage(tisch(), 0, -XT, W, H + XT + XB); schreib('Die Akte wird geholt …', 240, 400, 22, 'jost', CREME, 'center'); return; }
   zeigBlatt(dt); kopfzeile();
 }
 /* ----- Eingabe ----- */
 function tipp(x, y) {
-  if (y < 52 && x < 70) { snd('klack', { v: .6 }); return zurueck(); }
-  if (B.heft) { if (y > 62 && y < 104) { snd('tok', { v: .5 }); heftAuf(Math.max(0, Math.min(2, (x - 21) / 146 | 0))); } return; }
-  if (B.m === 'menue') { const o = TASTE.menue(), y0 = 772 - o.length * 66, i = Math.floor((y - y0) / 66); if (x > 60 && x < 420 && o[i] && y - y0 - i * 66 < 58) { snd('klack', { v: .7 }); o[i][1](); } else B.frage = 0; return; }
+  if (y < 52 && x < 70 && (B.heft || B.m !== 'menue')) { snd('klack', { v: .6 }); return zurueck(); }
+  if (B.heft) { if (y > 62 && y < 104) { snd('tok', { v: .5 }); B.heft.n = -1; heftAuf(x < 140 ? 0 : x < 247 ? 1 : x < 347 ? 2 : 3); }
+    else if (B.heft.n === 3 && B.alben.length) { const i = B.heft.z.reduce((n, q, k) => 112 + q.y - B.y <= y ? k : n, -1); if (i >= 0 && B.alben[i]?.w) { snd('tok', { v: .5 }); klappe(i); } } return; }
+  if (B.m === 'menue') { const t = TASTE.menue().find(t => y >= t.y - 3 && y < t.y + t.h + 4); if (x > 60 && x < 420 && t) { snd('klack', { v: .7 }); if (t[1] !== neu) B.frage = 0; t[1](); } else B.frage = 0; return; }
   if (B.m === 'akt') { const p = B.pl; if (!p) return weiter(); if (!p.fertig) return; if (!p.p.riss || p.offen >= 1) { B.pl = null; return weiter(); } B.riss = 1; return; }
   if (B.m !== 'blatt' && B.m !== 'ende') return;
   if (y < 52 && x > 410 && B.m === 'blatt') { snd('blatt', { v: .7 }); B.neu = 0; return heftAuf(0); }
@@ -226,7 +237,10 @@ function tipp(x, y) {
 function ab(x, y) { B.zieh = { x, y, y0: B.y, weit: 0 }; }
 function zieh(x, y) { const z = B.zieh; if (!z) return; if (Math.abs(y - z.y) > 9) z.weit = 1; if (z.weit && (B.max > 0 || B.y > 0)) { B.y = B.yz = Math.max(0, Math.min(B.max || 0, z.y0 + z.y - y)); B.frei = 1; } }
 function los(x, y) { const z = B.zieh; B.zieh = null; if (z && !z.weit) tipp(x, y); }
-/* Zurück: Heft zu, sonst ins Menü, von dort zum Titel (liefert dann false) */
+/* Zurück: Heft zu, sonst ins Menü, von dort zur Auswahl der Kampagne */
 function zurueck() { if (B.heft) { B.heft = null; B.frei = 0; B.y = B.yz = 0; return true; } if (B.m === 'menue') { k2Zu(); return true; } b_lies(); menue(); return true; }
-function auf() { b_lies(); menue(); return schriften(); }
-Object.assign(K2, { buehne: { B, auf, zeig, ab, zieh, los, tipp, zurueck, abbruch() { B.zieh = null; } }, PLAKATE, Plakat });
+function auf() { b_lies(); menue(); B.ein = 0; return schriften(); }
+/* Für die Auswahl der Kampagne: das Titelplakat drucken, sobald seine Schriften da sind, und sagen, wo das Leben steht */
+function vor() { return schriften(SCHRIFTEN.filter(([, f]) => ['jost', 'jost-fett', 'league-gothic'].includes(f))).then(() => { if (!B.titel) B.titel = new Plakat(PLAKATE[0]); }); }
+function stand() { b_lies(); return B.L ? `${nameVon(B.L, B.L.held)}, ${monatText(B.L.d)}` : B.alben.length ? `${B.alben.length === 1 ? 'Ein Leben' : B.alben.length + ' Leben'} im Logbuch` : ''; }
+Object.assign(K2, { buehne: { B, auf, vor, stand, zeig, ab, zieh, los, tipp, zurueck, abbruch() { B.zieh = null; } }, PLAKATE, Plakat });

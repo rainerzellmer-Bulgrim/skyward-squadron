@@ -30,6 +30,7 @@
 - Bodenstellungen nur über `terrain.defs` auf Land setzen, nicht über Wellen. Schiffe brauchen freies Wasser (`waterX`).
 - Drei Ebenen: Meer mit Inseln (`reef`, `coast`, `storm`), Land (`type: 'land'`) und über den Wolken (`clouds` am Level, Boden mit `par` und `haze`). Level ohne Wasser bekommen `noSea: 1`.
 - Flugzeugmodelle sind Datenblätter in `SPECS` (`src/01-plane3d.js`). Nach Änderungen die Modelle rendern und ansehen, nicht nur testen.
+- Das erste Bild ist die Auswahl der Kampagne (`src/13-wahl.js`, Zustand `wahl`): oben Akanezora, unten Bleihimmel. Jede Kampagne hat ihr eigenes Menü, ihren eigenen Spielstand und ihr eigenes Logbuch; „Andere Kampagne“ und die Zurück-Taste führen zurück in die Auswahl.
 - Eigenständiges Spiel im Genre klassischer Flieger-Shooter: keine Namen, Grafiken oder Texte bestehender Spiele übernehmen.
 - Stil: ernst und düster, für Erwachsene. Gedeckte Farben, keine knallbunten Gegnergeschosse oder Effekte; Gegner in dunklen, matten Lackierungen. Wir fliegen unter der Wolkendecke: nur Wolkenschatten, keine Wolken.
 - Spielstand in `localStorage` unter `sq_save` (Version `v:1`). Änderungen am Format müssen alte Spielstände übernehmen.
@@ -39,11 +40,12 @@
 # Kampagne II „Bleihimmel“ (`src/k2`)
 
 - Europa 1910 bis 1955, ein ganzes Leben: Hannes Wieland, Motorenschlossersohn aus Berlin-Treptow. Konzept, Figuren, Ketten, Quellen und Bauplan: https://claude.ai/artifact/6e9osEGSBh2sXVH1Cd7yyA. Gebaut wird Akt für Akt; Stufe 0 (Fundament) ist das ganze Leben im Zeitraffer ohne Flug. Kampagne I und ihr Spielstand bleiben davon unberührt.
-- Aufbau: `kern/` (Regeln, Regie, Oberfläche) und `akte/NN.js` (nur Daten; `00.js` gilt in allen Akten) werden nach `docs/k2/` gebaut und erst beim Öffnen nachgeladen (`src/12-k2.js`). Jede Datei steckt in einer eigenen Hülle; der Kern läuft ohne Browser, was `g`, `W`, `snd` braucht, wird erst beim Aufruf benutzt. `docs/k2/` mitcommitten, nie von Hand ändern.
+- Aufbau: `kern/` (Regeln, Regie, Oberfläche) und `akte/NN.js` (nur Daten; `00.js` gilt in allen Akten) werden nach `docs/k2/` gebaut und nachgeladen (`src/12-k2.js`): der Kern schon in der Auswahl der Kampagne, die Akte erst beim Öffnen. Jede Datei steckt in einer eigenen Hülle; der Kern läuft ohne Browser, was `g`, `W`, `snd` braucht, wird erst beim Aufruf benutzt. `docs/k2/` mitcommitten, nie von Hand ändern.
 - Schreibweisen stehen oben in den Dateien: Bedingungen und Wirkungen in `01-regeln.js`, Szenentexte in `03-text.js`, Szenenarten und Schritte in `04-regie.js`, Figuren in `05-figuren.js`. Neues als Daten anlegen, nicht als Sonderfall im Kern.
 - Alles, was geschieht, steht im Faktenbuch (`L.buch`), jede Tatsache braucht einen Satz in `fakten`. Der Zufall steckt im Leben (`L.r`): Dasselbe Leben mit denselben Antworten verläuft immer gleich.
 - Nach jeder Änderung `npm run sim` (10.000 Zufallsleben, etwa 16 Sekunden): keine Fehler, keine Sackgassen, nichts „nie gesehen“. `npm run sim -- --leben 4711` druckt ein ganzes Leben zum Durchlesen; das nach neuen Szenen auch tun, denn Unsinn im Text findet der Simulator nicht.
 - Stirbt der Held ab 1919, führt jemand aus der Familie die Akte weiter (Kind ab 16, Ehepartner, Schwester). Texte in Du-Form, Szenen gelten ohne Angabe nur für Hannes (`held: 'alle'` oder `'erben'`). Lene ist gehörlos: in Szenen für alle nichts „hören“ lassen, ohne den Fall `held = lene` zu bedenken.
 - Bildstil „Plakat und Riss“: Lithografie in wenigen Farben (`10-druck.js`, `11-plakate.js`), unter dem Riss eine Kohlezeichnung mit einem Satz. Kein Manga.
 - Hier gelten eigene Regeln für echte Personen und Zeichen: Hakenkreuze stehen dort, wo sie historisch standen, aber nicht in Menü und Logo. Echte Personen sprechen, kurz und dienstlich; längere Aussagen nur aus Quellen (Tab „Figuren“ im Konzept). Keine Entscheidung ändert ihr Schicksal. Hitler erscheint nicht im Bild. Verbrechen werden nicht verklärt und nicht ausgemalt.
+- Logbuch: aus dem Menü und mitten im Leben (`heftAuf` in `12-buehne.js`), mit Lebenslauf, Notizen, Menschen und früheren Leben. Aus dem Menü erst die Akte bis heute laden, sonst fehlen Sätze.
 - Spielstand: `localStorage` unter `sq_k2` (`{ v: 1, L, alben }`), gespeichert vor jedem Schritt. Bezeichner von Stationen und Szenen nicht umbenennen, sonst finden alte Leben nicht weiter.

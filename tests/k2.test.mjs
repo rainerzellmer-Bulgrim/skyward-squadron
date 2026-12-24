@@ -64,19 +64,22 @@ function boot(ls = new Map(), fehlt = '') {
   env.document = { getElementById: el, createElement: t => t === 'script' ? { remove: noop } : { width: 0, height: 0, getContext: () => ctx },
     head: { appendChild: s => { const n = s.src.match(/k2\/(\w+)\.js/)[1]; geladen.push(n); if (n === fehlt) s.onerror(); else { lauf(quelle[n]); s.onload(); } } } };
   env.window = env;
-  const spiel = new Function(...Object.keys(env), bundleJs() + '\nreturn{lauf:s=>eval(s),k2Auf,k2R,titleTap,render,appBack,get st(){return st},get K2S(){return K2S}};')(...Object.values(env));
+  const spiel = new Function(...Object.keys(env), bundleJs() + '\nreturn{lauf:s=>eval(s),k2Auf,k2R,wahlTap,wahlR,titleTap,render,appBack,WA,get st(){return st},get K2S(){return K2S}};')(...Object.values(env));
   lauf = spiel.lauf; return { spiel, geladen, ls };
 }
+/* Auswahl der Kampagne: laufen lassen, bis die Risskante steht */
+const fahr = spiel => { for (let i = 0; i < 60 && spiel.st === 'wahl'; i++) spiel.wahlR(.03); };
+const auf2 = async spiel => { spiel.wahlTap(240, 740); await ruhe(); fahr(spiel); };
 const ruhe = async () => { for (let i = 0; i < 12; i++) await Promise.resolve(); await new Promise(r => setImmediate(r)); };
 
-test('K2: Titel öffnet die zweite Kampagne, Akte kommen erst bei Bedarf, ganze Leben lassen sich zu Ende klicken', async () => {
+test('K2: Auswahl öffnet die zweite Kampagne, Akte kommen erst bei Bedarf, ganze Leben lassen sich zu Ende klicken', async () => {
   for (const saat of (process.env.SAAT || '.11 .37 .59 .83').split(' ')) {
     const { spiel, geladen, ls } = boot();
-    assert.deepEqual(geladen, [], 'ohne Tippen wird nichts geladen');
-    spiel.titleTap(240, 720); await ruhe();
+    assert.equal(spiel.st, 'wahl'); assert.deepEqual(geladen, []); spiel.wahlR(.016); await ruhe(); assert.deepEqual(geladen, ['kern'], 'die Auswahl holt nur den Kern, er druckt das Plakat');
+    await auf2(spiel);
     assert.equal(spiel.st, 'k2'); assert.deepEqual(geladen, ['kern', 'akt00', 'akt01', 'akt02']);
     const U = globalThis.K2.buehne, B = U.B; spiel.k2R(); assert.equal(B.m, 'menue'); assert.equal(B.L, null);
-    const alt = Math.random; Math.random = () => +saat; U.tipp(240, 740); Math.random = alt; await ruhe(); assert.equal(B.m, 'akt');
+    const alt = Math.random; Math.random = () => +saat; U.tipp(240, 640); Math.random = alt; await ruhe(); assert.equal(B.m, 'akt');
     let blatt = 0, heft = 0, letzt = 0;
     for (let n = 0; n < 6000 && B.m !== 'ende'; n++) {
       if (B.m === 'warten') { await ruhe(); continue; }
@@ -84,14 +87,15 @@ test('K2: Titel öffnet die zweite Kampagne, Akte kommen erst bei Bedarf, ganze 
       for (const z of B.z) z.s = z.n; B.auf = 1;
       if (n % 40 === 0) { spiel.k2R(); B.auf = 1; }
       if (B.wahl) { blatt++; const kn = (U.zeig(0), B.auf = 1, B.wahl.kn), k = kn[n % kn.length]; assert.ok(k.y > 40 && kn.at(-1).y + kn.at(-1).h <= 800, `Knopf im Bild (${saat}, ${B.L.d}: ${B.wahl.join(' / ')})`); U.tipp(240, k.y + 10); continue; }
-      if (n - letzt > 90) { letzt = n; U.tipp(452, 20); for (const x of [94, 240, 386]) { U.tipp(x, 84); U.zeig(.016); heft++; } assert.ok(U.zurueck()); assert.equal(B.heft, null); }
+      if (n - letzt > 90) { letzt = n; U.tipp(452, 20); for (const x of [84, 196, 298, 396]) { U.tipp(x, 84); U.zeig(.016); heft++; } assert.ok(U.zurueck()); assert.equal(B.heft, null); }
       U.tipp(240, 400);
     }
     assert.equal(B.m, 'ende', `${saat}: ${B.z.map(z => z.t).join(' / ')}`); assert.ok(blatt > 20 && heft > 0, `${blatt} Fragen, ${heft} mal ins Heft`); U.zeig(.016);
     B.auf = 1; U.tipp(240, B.wahl.kn[0].y + 10); assert.equal(B.m, 'menue');
     const s = JSON.parse(ls.get('sq_k2')); assert.equal(s.v, 1); assert.equal(s.L, null); assert.equal(s.alben.length, 1);
+    U.tipp(240, 690); await ruhe(); assert.equal(B.heft?.n, 3, 'Logbuch zeigt frühere Leben'); const kurz = B.heft.h; U.tipp(200, 130); await ruhe(); U.zeig(.016); assert.ok(B.heft.h > kurz + 300, 'aufgeklappt stehen die Stationen da'); U.tipp(200, 130); assert.equal(B.heft.h, kurz); assert.equal(spiel.appBack(), true); assert.equal(B.heft, null); assert.equal(spiel.st, 'k2');
     assert.ok([...ls.keys()].every(k => k === 'sq_k2' || k === 'sq_save'), 'Kampagne I behält ihren eigenen Spielstand');
-    assert.equal(spiel.appBack(), true); assert.equal(spiel.st, 'title'); spiel.render();
+    assert.equal(spiel.appBack(), true); assert.equal(spiel.st, 'wahl'); fahr(spiel); assert.equal(spiel.WA.q, 0); assert.match(spiel.WA.sag, /Logbuch/); assert.equal(spiel.appBack(), false, 'nur aus der Auswahl verlässt man die App'); spiel.render();
   }
 });
 
@@ -99,12 +103,13 @@ test('K2: Leben fortsetzen nach dem Schließen, auch mitten in einem späten Akt
   const L = K.neuesLeben(4711); let s; const w = (z => n => (z = z * 48271 % 2147483647) % n)(99);
   while (L.akt < 7) { const vor = JSON.stringify(L); s = K.schritt(L); if (s.art === 'ende') throw new Error('zu früh'); if (s.art === 'akt' && s.nr >= 7) { Object.assign(L, JSON.parse(vor)); break; }
     if (s.art === 'weiche') K.gehe(L, s.wege[w(s.wege.length)]); else if (s.art === 'erbe') K.uebernimm(L, s.wer[0]); else { if (s.art === 'tag') s = K.amTag(L, s, 0); if (s.art === 'szene' || s.art === 'station') { const a = K.spiele(L, s); for (let q; q = a.weiter();) if (q.k === 'wahl') a.waehle(w(q.o.length)); } } }
-  const ls = new Map([['sq_k2', JSON.stringify({ v: 1, L, alben: [] })]]), { spiel, geladen } = boot(ls); spiel.titleTap(240, 720); await ruhe();
-  const U = globalThis.K2.buehne; assert.equal(U.B.L.d, L.d); U.tipp(240, 772 - 132 + 20); await ruhe(); await ruhe();
+  const ls = new Map([['sq_k2', JSON.stringify({ v: 1, L, alben: [] })]]), { spiel, geladen } = boot(ls); await auf2(spiel);
+  const U = globalThis.K2.buehne; assert.equal(U.B.L.d, L.d); U.tipp(240, 690); await ruhe(); await ruhe(); assert.equal(U.B.heft?.n, 0, 'Logbuch aus dem Menü'); assert.ok(geladen.includes('akt06'), 'mit den Akten bis heute'); assert.equal(U.B.heft.z.length, L.weg.length, 'jede Station steht im Lebenslauf'); assert.ok(U.zurueck());
+  U.tipp(240, 570); await ruhe(); await ruhe();
   assert.ok(['blatt', 'akt'].includes(U.B.m), U.B.m); assert.ok(geladen.includes('akt07'));
 });
 
 test('K2: Kaputter Spielstand und fehlende Dateien bringen nichts zum Absturz', async () => {
-  const a = boot(new Map([['sq_k2', '{kaputt']])); a.spiel.titleTap(240, 720); await ruhe(); assert.equal(a.spiel.st, 'k2'); assert.equal(globalThis.K2.buehne.B.L, null);
-  const b = boot(new Map(), 'akt02'); b.spiel.titleTap(240, 720); await ruhe(); assert.equal(b.spiel.st, 'title'); assert.equal(b.spiel.K2S, 'fehlt'); b.spiel.render();
+  const a = boot(new Map([['sq_k2', '{kaputt']])); await auf2(a.spiel); assert.equal(a.spiel.st, 'k2'); assert.equal(globalThis.K2.buehne.B.L, null);
+  const b = boot(new Map(), 'akt02'); await auf2(b.spiel); assert.equal(b.spiel.st, 'wahl'); assert.equal(b.spiel.K2S, 'fehlt'); b.spiel.render(); b.spiel.wahlTap(240, 100); fahr(b.spiel); assert.equal(b.spiel.st, 'title', 'Akanezora geht trotzdem');
 });

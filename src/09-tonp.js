@@ -1,5 +1,5 @@
 /* ===== TON-MENÜ: Lautstärken und Tonprobe =====
-   Knopf 音 auf dem Titel, im Logbuch und in der Pause. Vier Regler (Gesamt, Effekte, Musik, Umgebung) in SAVE.snd,
+   Knopf 音 in der Auswahl der Kampagne, auf dem Titel, im Logbuch und in der Pause. Vier Regler (Gesamt, Effekte, Musik, Umgebung) in SAVE.snd,
    dazu eine Liste aller Klänge zum Probehören. DOM wie der Kanonenknopf, damit es auf dem Handy gut zu treffen ist. */
 const TONP = {
   regler: [['g', 'Gesamt'], ['s', 'Effekte und Motor'], ['m', 'Musik'], ['a', 'Umgebung']],
@@ -17,7 +17,7 @@ const TONP = {
 let tonOpen = 0, tonPS = null, tonPi = 0;
 const TNB = document.getElementById('ton'), TNP = document.getElementById('tonp');
 /* Knopf nur dort, wo nichts anderes oben rechts liegt */
-function tonBtn() { if (!TNB) return; const v = st === 'title' || st === 'log' || st === 'pause'; if (TNB.hidden === v) TNB.hidden = !v; TNB.style.marginTop = st === 'pause' ? '44px' : '0'; if (!v && tonOpen) tonClose(); if (tonOpen && tonPend >= 0) tonProbe(tonPend); }
+function tonBtn() { if (!TNB) return; const v = st === 'wahl' || st === 'title' || st === 'log' || st === 'pause'; if (TNB.hidden === v) TNB.hidden = !v; TNB.style.marginTop = st === 'pause' ? '44px' : '0'; if (!v && tonOpen) tonClose(); if (tonOpen && tonPend >= 0) tonProbe(tonPend); }
 function tonShow() { if (!TNP) return; au(); tonOpen = 1; TNP.hidden = false; snd('tok', { v: .5 }); }
 function tonClose() { tonOpen = 0; if (TNP) TNP.hidden = true; if (tonPS) { try { tonPS.stop(); } catch (e) {} tonPS = null; } store(); }
 /* Probe spielen; ist der Klang noch nicht gerechnet, vorziehen und spielen, sobald er da ist (tonBtn fragt jedes Bild nach) */
