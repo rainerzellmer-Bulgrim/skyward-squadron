@@ -743,7 +743,7 @@ const PLAKATE = {
       ['#efe5cc', pfad(TAUBE, 232, 292, -.32, .8), { weich: .28 }],
       ['#7d4a2c', k => setz(k, 232, 292, -.32, .8, k => { for (const s of [-1, 1]) for (let i = 1; i < 9; i++) { const x = s * (14 + i * 19), q = Math.sin(i / 8 * 3); st_(k, `M${x},${-70 - q * 9} L${x + s * 3},${-8 - q * 8}`, 1.8); } fl(k, 'M-7,-44 C-7,-62 7,-62 7,-44 L6,86 L-6,86 Z'); k.fillRect(-40, -136, 80, 6); }), { weich: .25 }],
       ['#f0e7d0', k => { T_(k, 'BLEIHIMMEL', 240, 132, 112, LG_, { breite: 376 }); }, { weich: .3 }],
-      ['#1d2325', k => { k.fillRect(52, 146, 376, 3); T_(k, 'EUROPA 1910–1945', 240, 171, 21, JO_, { w: 800 }); }, { weich: .3 }]] },
+      ['#1d2325', k => { k.fillRect(52, 146, 376, 3); T_(k, 'EUROPA 1910–1955', 240, 171, 21, JO_, { w: 800 }); }, { weich: .3 }]] },
   1: { papier: '#e9dcc0', steine: [
       ['#24443f', kasten(16, 16, 448, 768), { weich: .3 }],
       ['#d99a3a', k => { k.beginPath(); k.arc(240, 300, 168, 0, 7); k.fill(); }, { weich: .3 }],
