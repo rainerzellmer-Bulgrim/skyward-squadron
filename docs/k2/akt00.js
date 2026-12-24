@@ -447,6 +447,7 @@ dora: Setz dich. Du siehst aus wie jemand, der gleich wieder geht.
 {wenn !bei.haft & !(bei.ausland | bei.england | bei.frankreich)}@ friedhof regen | pfarrer l seite | lene ml traurig damenmantel damenhut | du mr traurig hinten
 {wenn (held = hannes | held = lene) & august.tot & mathilde.tot}> Beide sind jetzt fort, der Vater und die Mutter.
 {wenn (held = hannes | held = lene) & august.tot & !mathilde.tot}> Dein Vater ist tot. Er hat bis zuletzt gehört, ob ein Motor rund läuft.
+{wenn held = hannes & motor_gehoert & august.tot & !mathilde.tot}> In der Werkstatt hat er jahrelang erzählt, dass du mit zwölf beim ersten Hinhören den richtigen Zylinder genannt hast. Dir hat er es nie gesagt.
 {wenn (held = hannes | held = lene) & mathilde.tot & !august.tot}> Deine Mutter ist tot.
 {wenn !(held = hannes | held = lene)}> [august.tot & mathilde.tot ? August und Mathilde Wieland liegen jetzt nebeneinander. | [august.tot ? August Wieland ist tot. Er hat bis zuletzt gehört, ob ein Motor rund läuft. | Mathilde Wieland ist tot. Den Nähkorb will niemand wegstellen.]]
 {wenn held = hannes & mathilde.tot & !grossvater_brief & !grossvater_verbrannt}> [bei.haft ? Man schickt dir, was in ihrem Nähkorb lag: einen verschlossenen Umschlag | In ihrem Nähkorb liegt ein verschlossener Umschlag], auf dem dein Name steht.

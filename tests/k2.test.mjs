@@ -57,11 +57,11 @@ function boot(ls = new Map(), fehlt = '') {
   const noop = () => { }, pixel = (w, h) => ({ data: new Uint8ClampedArray(4), width: w, height: h });
   const ctx = new Proxy({}, { get: (_, k) => k === 'createLinearGradient' || k === 'createRadialGradient' ? () => ({ addColorStop: noop }) : k === 'measureText' ? s => ({ width: s.length * 9 }) : k === 'getImageData' ? (x, y, w, h) => pixel(w, h) : k === 'createImageData' ? pixel : k === 'getTransform' ? () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 }) : k === 'canvas' ? { width: 480, height: 800 } : noop, set: () => true });
   const el = () => ({ width: 480, height: 800, getContext: () => ctx, style: {}, addEventListener: noop, setPointerCapture: noop, getBoundingClientRect: () => ({ left: 0, top: 0, width: 480, height: 800 }) });
-  const { kern, boden, akte } = bundleK2(), quelle = { kern, boden, ...Object.fromEntries(Object.entries(akte).map(([n, js]) => ['akt' + n.padStart(2, '0'), js])) }, geladen = [];
+  const { kern, boden, flug, akte } = bundleK2(), quelle = { kern, boden, flug, ...Object.fromEntries(Object.entries(akte).map(([n, js]) => ['akt' + n.padStart(2, '0'), js])) }, geladen = [];
   const env = { window: {}, devicePixelRatio: 1, innerWidth: 480, innerHeight: 800, addEventListener: noop, requestAnimationFrame: noop, Path2D: class { moveTo() { } lineTo() { } closePath() { } rect() { } },
     localStorage: { getItem: k => ls.get(k) ?? null, setItem: (k, v) => ls.set(k, v) } };
   let lauf; // wird unten gesetzt: führt ein nachgeladenes Skript im Bereich des Spiels aus
-  env.document = { getElementById: el, createElement: t => t === 'script' ? { remove: noop } : { width: 0, height: 0, getContext: () => ctx },
+  env.document = { getElementById: el, createElement: t => t === 'script' ? { remove: noop } : { width: 0, height: 0, getContext: t => t === 'webgl' ? null : ctx },
     head: { appendChild: s => { const n = s.src.match(/k2\/(\w+)\.js/)[1]; geladen.push(n); if (n === fehlt) s.onerror(); else { lauf(quelle[n]); s.onload(); } } } };
   env.window = env;
   const spiel = new Function(...Object.keys(env), bundleJs() + '\nreturn{lauf:s=>eval(s),k2Auf,k2R,wahlTap,wahlR,titleTap,render,appBack,WA,get st(){return st},get K2S(){return K2S}};')(...Object.values(env));
@@ -84,7 +84,7 @@ test('K2: Auswahl öffnet die zweite Kampagne, Akte kommen erst bei Bedarf, ganz
     let blatt = 0, heft = 0, letzt = 0;
     for (let n = 0; n < 6000 && B.m !== 'ende'; n++) {
       if (B.m === 'warten') { await ruhe(); if (B.sagt) await warte(); continue; }
-      if (B.m === 'einsatz') { globalThis.K2.boden.lauf.S.aus = n % 2 ? 'heim' : 'allein'; for (let i = 0; i < 60 && B.m === 'einsatz'; i++) U.zeig(.05); assert.equal(B.m, 'blatt'); continue; } // eine Nacht zu Fuß, hier im Zeitraffer
+      if (B.m === 'einsatz') { const q = B.mod.lauf.S; q.aus = q.D?.werk ? { motor: ['gehoert', 'gefunden'], draehte: ['gut', 'schief'] }[q.D.werk][n % 2] : n % 2 ? 'heim' : 'allein'; for (let i = 0; i < 90 && B.m === 'einsatz'; i++) U.zeig(.05); assert.equal(B.m, 'blatt'); continue; } // eine Nacht zu Fuß oder ein Abend an der Werkbank, hier im Zeitraffer; Flüge werden ohne WebGL erzählt
       if (B.m === 'akt') { B.pl = null; U.tipp(240, 300); continue; } // Drucken dauert ohne Grafikkarte zu lang
       for (const z of B.z) z.s = z.n; B.auf = 1;
       if (n % 40 === 0) { spiel.k2R(); B.auf = 1; }
@@ -130,7 +130,8 @@ test('K2: Kaputter Spielstand und fehlende Dateien bringen nichts zum Absturz', 
 test('K2: Die Probe „Niemandsland“ läuft aus dem Menü bis zur Meldung und rührt den Spielstand nicht an', async () => {
   const leben = JSON.stringify({ v: 1, L: { ...K.neuesLeben(5), d: '1913-04-02' }, alben: [] }), ls = new Map([['sq_k2', leben]]), { spiel, geladen } = boot(ls); await auf2(spiel); const Z = globalThis.K2, U = Z.buehne, B = U.B; U.zeig(.016);
   const bis = async (wahl = 0) => { for (let i = 0; i < 200 && B.m === 'blatt'; i++) { for (const z of B.z) z.s = z.n; B.auf = 1; if (B.wahl) { U.zeig(.016); B.auf = 1; const kn = B.wahl.kn; U.tipp(240, kn[Math.min(wahl, kn.length - 1)].y + 10); if (B.sagt) return; } else U.tipp(240, 400); } };
-  assert.ok(!geladen.includes('boden'), 'kommt erst bei Bedarf'); U.tipp(240, 630); await ruhe(); assert.ok(geladen.includes('boden')); assert.equal(B.m, 'blatt'); await bis(); await warte(); assert.equal(B.m, 'einsatz');
+  const probe = async n => { U.tipp(240, 630); await ruhe(); assert.equal(B.m, 'proben'); U.zeig(.016); const i = B.proben.findIndex(p => p.n === n), h = Math.min(62, 660 / B.proben.length - 7); U.tipp(240, 92 + i * (h + 7) + h / 2); await ruhe(); };
+  assert.ok(!geladen.includes('boden'), 'kommt erst bei Bedarf'); await probe('Niemandsland'); assert.ok(!geladen.includes('boden')); assert.equal(B.m, 'blatt'); await bis(); await ruhe(); assert.ok(geladen.includes('boden')); await warte(); assert.equal(B.m, 'einsatz');
   const F = Z.boden, S = () => F.lauf.S, bild = n => { for (let i = 0; i < n; i++) U.zeig(1 / 40); }; bild(20); assert.equal(S().aus, '');
   /* zwei Daumen: links gehen, rechts zielen und loslassen */
   U.ab(100, 600, 1, 'touch', 0); U.zieh(100, 540, 1); U.ab(380, 600, 2, 'touch', 0); U.zieh(380, 550, 2); const y = S().held.y; bild(40); assert.ok(S().held.y < y - 3, 'er geht nach Norden'); assert.ok(S().held.zielt > 0, 'und zielt dabei'); U.los(380, 550, 2); bild(3); assert.equal(S().schuesse, 1); U.los(100, 540, 1); bild(20);
@@ -140,9 +141,9 @@ test('K2: Die Probe „Niemandsland“ läuft aus dem Menü bis zur Meldung und 
   /* Das Blatt im Trichter setzt einen Merker, der Posten auch */
   S().held.x = 300; S().held.y = 1505; bild(4); assert.equal(B.m, 'blatt'); await bis(0); assert.equal(B.m, 'einsatz'); assert.equal(S().w.nl_wasser, 1);
   S().leute = S().leute.filter(m => !m.ki); S().held.x = S().egon.x = 250; S().held.y = 440; S().egon.y = 470; bild(4); assert.equal(B.m, 'blatt'); await bis(1); assert.equal(S().w.nl_pfiff, 1);
-  S().held.y = 140; S().egon.y = 170; bild(4); assert.equal(S().aus, 'heim'); for (let i = 0; i < 400 && B.m === 'einsatz'; i++) U.zeig(.05); assert.equal(B.m, 'blatt'); assert.equal(Boolean(B.L.buch.nl_bein), true); await bis(1); assert.equal(B.m, 'menue'); assert.equal(ls.get('sq_k2'), leben); assert.equal(B.L.d, '1913-04-02');
+  S().held.y = 140; S().egon.y = 170; bild(4); assert.equal(S().aus, 'heim'); for (let i = 0; i < 400 && B.m === 'einsatz'; i++) U.zeig(.05); assert.equal(B.m, 'blatt'); assert.equal(Boolean(B.L.buch.nl_bein), true); await bis(2); assert.equal(B.m, 'menue'); assert.equal(ls.get('sq_k2'), leben); assert.equal(B.L.d, '1913-04-02');
   /* Gefangen: noch einmal ab dem letzten Punkt */
-  U.tipp(240, 630); await ruhe(); await bis(); await warte(); bild(2); S().held.wunden = 4; S().aus = 'gefangen'; for (let i = 0; i < 40; i++) U.zeig(.05); assert.equal(B.m, 'einsatz'); U.ab(240, 400, 1, 'touch', 0); assert.equal(S().aus, ''); assert.equal(S().held.wunden, 0); spiel.appBack(); U.ab(240, 380 + 3 * 64 + 20, 1, 'touch', 0); assert.equal(B.m, 'menue'); assert.equal(ls.get('sq_k2'), leben);
+  await probe('Niemandsland'); await bis(); await ruhe(); await warte(); bild(2); S().held.wunden = 4; S().aus = 'gefangen'; for (let i = 0; i < 40; i++) U.zeig(.05); assert.equal(B.m, 'einsatz'); U.ab(240, 400, 1, 'touch', 0); assert.equal(S().aus, ''); assert.equal(S().held.wunden, 0); spiel.appBack(); U.ab(240, 380 + 3 * 64 + 20, 1, 'touch', 0); assert.equal(B.m, 'menue'); assert.equal(ls.get('sq_k2'), leben);
 });
 
 test('K2: Alle Blätter des Einsatzes lassen sich in jeder Antwort zu Ende spielen, auch die davor und danach', () => {

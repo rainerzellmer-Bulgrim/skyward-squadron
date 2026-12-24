@@ -20,7 +20,8 @@ film: { n: 'Film und Kunstflug', zeit: '1924-02..1928', ort: 'Berlin', bei: 'ber
 > Du stürzt siebenmal ab, bis der Regisseur zufrieden ist. Ernst Udet macht so etwas auch, und bei ihm sieht es aus, als hätte er gerade gefrühstückt.` },
 seg: { n: 'Segelflugschule', zeit: '1924-02..1928', ort: 'Wasserkuppe', bei: 'flug zivil segeln', tuer: 'Auf die Wasserkuppe, fliegen ohne Motor.', dann: 'segel +2', weiter: 'segl pol plei', erbe: 'segl pol', t: `
 @ huegel | segler 56 28 s170 g-24 | schueler 14 weit hinten | schueler 24 weit hinten | schueler 34 weit hinten
-> Der Friedensvertrag verbietet Flugzeuge mit Motor. Also fliegt ihr ohne. Junge Leute ziehen am Gummiseil, und einer von ihnen ist nach vier Minuten noch oben.` },
+> Der Friedensvertrag verbietet Flugzeuge mit Motor. Also fliegt ihr ohne. Junge Leute ziehen am Gummiseil, und einer von ihnen ist nach vier Minuten noch oben.
+{wenn gleiter_weit & held = hannes}> Unter seinem Flügel steht mit Bleistift eine Zahl. Du fragst nicht, was sie bedeutet. Das weißt du noch.` },
 bau: { n: 'Flugzeugbau', zeit: '1924-02..1928', ort: 'Berlin', bei: 'berlin firma werkstatt', tuer: 'Flugzeuge bauen.', dann: 'schulden +1, motor +1', weiter: 'gross plei gehr', erbe: 'gross plei', zuege: 3, t: `
 @ buero nacht +schreibtisch | du ml +pinsel muede
 > [held = hannes ? Auf dem Reißbrett liegt dein eigener Entwurf, zweisitzig, sparsam, gutmütig. Nachts stehst du auf und änderst den Flügel. | Du sitzt an der langen Nähmaschine in der Bespannerei, zwölf Meter Leinen am Stück. Die Konstrukteure gehen vorbei, ohne zu grüßen, und reden dabei deutlich genug.]` },

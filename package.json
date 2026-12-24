@@ -8,7 +8,8 @@
     "build": "node scripts/build.mjs",
     "test": "node --test tests/*.test.mjs",
     "sim": "node scripts/simulator.mjs",
-    "fuss": "node scripts/probespieler.mjs"
+    "fuss": "node scripts/probespieler.mjs",
+    "flug": "node scripts/probepilot.mjs"
   },
   "engines": {
     "node": ">=20"

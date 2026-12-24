@@ -11,7 +11,9 @@ fakten: {
   nl_wehrlos: 'Du hast im Niemandsland auf einen Mann geschossen, der die Hände oben hatte.', nl_keinschuss: 'Du hast im Niemandsland keinen einzigen Schuss abgegeben.', nl_wunden: 'Du hast im Niemandsland selbst mehr als eine Kugel abbekommen.',
 },
 einsaetze: { // Nächte zu Fuß (src/k2/boden): meldet = was er in die Akte schreiben kann, raffer = wie er ausgeht, wenn man ihn nur erzählt bekommt (g Gewicht, aus Marke)
-  niemandsland: { meldet: 'nl_bein nl_beinab nl_egonweg nl_wasser nl_granaten nl_wehrlos nl_keinschuss nl_wunden', raffer: [
+  niemandsland: { modul: 'boden', n: 'Niemandsland', art: 'zu Fuß', wahl: ['Losgehen. Du führst Hannes selbst, zu Fuß.', 'Die Nacht nur erzählen lassen.'], laedt: 'Es wird Nacht …', probe: { kennt: 'egon' },
+    schluss: 'Im Leben von Hannes Wieland kommt diese Nacht, wenn er im November 1916 an der Westfront fliegt und Egon kennt. Was in ihr geschieht, steht danach in seiner Akte, bis 1955.',
+    meldet: 'nl_bein nl_beinab nl_egonweg nl_wasser nl_granaten nl_wehrlos nl_keinschuss nl_wunden', raffer: [
     { g: 4, aus: 'heim', w: 'nl_bein, nl_wasser', zahl: { zeit: 55, schuesse: 3 }, t: 'In einem Trichter liegt ein Engländer mit einem Bauchschuss. Er heißt Arthur. Du gibst ihm dein letztes Wasser, und er zeigt dir, wo das Maschinengewehr steht. Dann ziehst du Egon weiter, von Loch zu Loch.' },
     { g: 3, aus: 'heim', w: 'nl_bein, nl_keinschuss', zahl: { zeit: 70 }, t: 'Du ziehst Egon von Trichter zu Trichter. Steigt eine Leuchtkugel, seid ihr zwei Tote unter vielen. Einmal geht eine Streife so nah vorbei, dass du ihren Tabak riechst.' },
     { g: 3, aus: 'heim', w: 'nl_beinab, nl_granaten', zahl: { zeit: 85, schuesse: 11, tote: 2, wunden: 1 }, t: 'In einem Trichter bittet ein Engländer um Wasser. Du nimmst seine Handgranaten, und am Maschinengewehr brauchst du sie. Danach suchen sie euch überall. Ihr liegt zu lange still, und Egon friert nicht mehr. Das ist das schlechte Zeichen.' },
@@ -24,7 +26,8 @@ stationen: {
 ffwest: { n: 'Aufklärer im Westen', zeit: '1914-11..1915-06', ort: 'Flandern', bei: 'front1 aufkl1 flug soldat', tuer: 'An die Westfront.', weiter: 'eind kag gefa', t: `
 @ luft | taube 36 56 s130 g-24 | brite 80 26 s80 g200
 > Du fliegst, der Beobachter zählt, was unten marschiert. Am Anfang winkt ihr den anderen in der Luft noch zu.
-offizier (ernst): Winken Sie nicht mehr. Der da hat einen Karabiner.` },
+offizier (ernst): Winken Sie nicht mehr. Der da hat einen Karabiner.
+{wenn erschossen}> Auf dem Papier bist du schon einmal gefallen, in Döberitz, um 9 Uhr 40. Du trägst das Blatt noch bei dir. Es hat niemandem wehgetan.` },
 ffost: { n: 'Aufklärer im Osten', zeit: '1914-11..1915-06', ort: 'Ostpreußen', bei: 'front1 aufkl1 flug soldat', tuer: 'An die Ostfront.', weiter: 'eind kag ries', t: `
 @ dorf | taube 66 66 s95 boden steht | bauer l zeigt | du r leder haube
 > Hier gibt es keine Linie, nur Straßen, auf denen sich etwas bewegt. Ihr verfliegt euch, landet und fragt einen Bauern, wo der Krieg ist. Er zeigt in beide Richtungen.` },
@@ -43,7 +46,9 @@ eind: { n: 'Fokker-Eindecker', zeit: '1915-07..1916-12', ort: 'Douai', bei: 'fro
 > Das Gewehr schießt zwischen den Propellerblättern hindurch. Du zielst mit dem ganzen Flugzeug. Dein erster Gegner sieht sich nicht einmal um.` },
 kag: { n: 'Kampfstaffel, Bomben', zeit: '1915-07..1916-12', ort: 'Verdun', bei: 'front1 bomben1 flug soldat', tuer: 'Zur Kampfstaffel, Bomben bei Nacht.', dann: 'mehrmot +1, blind +1', weiter: 'gotha jasta schl laz', t: `
 @ front nacht | doppel 60 24 s150 g-24 | explosion 24 78 s50
-> Hinter Verdun leuchtet der Himmel die ganze Nacht. Ihr werft Bomben auf Bahnhöfe und sagt euch die Namen der Bahnhöfe nicht.` },
+> Hinter Verdun leuchtet der Himmel die ganze Nacht. Ihr werft Bomben auf Bahnhöfe und sagt euch die Namen der Bahnhöfe nicht.
+{wenn sack_treffer}> In Johannisthal waren es Sandsäcke, und ein Major hat dich gelobt. Man lässt auch jetzt früher los, als man denkt.
+{wenn sack_daneben}> In Johannisthal waren es Sandsäcke, und du hast dreimal danebengeworfen. Das lässt sich üben, hat ein Major gesagt. Er hatte recht.` },
 seej: { n: 'Seekampfflieger', zeit: '1915-07..1916-12', ort: 'Zeebrugge', bei: 'front1 jagd1 flug soldat', tuer: 'Ein Jagdflugzeug auf Schwimmern.', weiter: 'mjs laz lager17', t: `
 @ meer | see 40 56 s160 g-20 r14 | brite 78 26 s80 | boot 80 84 s50
 > Die Maschine ist schwer und trägt statt Rädern zwei Boote. Wer getroffen wird, landet auf dem Wasser und wartet, wer zuerst kommt.` },
@@ -183,6 +188,7 @@ neuling: War ich das? Habe ich den?
 egon (ruft): Motor, Wieland! Der Motor!
 held: Ich höre es.
 > Das heißt: Du hörst ihn nicht mehr. Du hast die Wahl zwischen zwei Gräben und landest dazwischen.
+{wenn notlandung_heil}> Ohne Motor hast du schon einmal gelandet, mit deinem Vater, bei Altglienicke. Damals stand ein Bauer am Feldrand.
 @ front nacht | bruch 52 88 s90 | egon l nah wunde leder haube | du r nah leder haube
 > Bis zum Dunkelwerden liegt ihr unter der Tragfläche und rührt euch nicht. Egon hat eine Kugel im Oberschenkel. Er macht Witze, bis ihm keine mehr einfallen.
 egon (muede): Gehen Sie allein. Das ist ein Befehl.

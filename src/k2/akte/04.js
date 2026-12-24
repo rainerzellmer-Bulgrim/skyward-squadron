@@ -9,7 +9,8 @@ fakten: {
 stationen: {
 jg1: { n: 'Jagdgeschwader I', zeit: '1918-01..1918-11-08', ort: 'Cappy', bei: 'front1 jagd1 flug soldat', tuer: 'Ins Jagdgeschwader I, das alle den Zirkus nennen.', wenn: 'siege >= 3 | stn = richt | stn = boel', dann: 'ruf_presse +1', weiter: 'abst zerst verw', zuege: 3, t: `
 @ flugplatz | dreidecker 66 66 s120 boden steht | richthofen l nah schirm | du ml
-> Zelte, bunte Maschinen, Pressefotos. Am 21. April fliegt Richthofen einem Engländer nach, tief über die Somme, und kommt nicht zurück. Danach reden alle leiser, und die Fotografen bleiben weg.` },
+> Zelte, bunte Maschinen, Pressefotos. Am 21. April fliegt Richthofen einem Engländer nach, tief über die Somme, und kommt nicht zurück. Danach reden alle leiser, und die Fotografen bleiben weg.
+{wenn andenken_verhindert}> Ein Gefangener erzählt, von der roten Maschine sei nach einer Stunde kaum noch Stoff übrig gewesen. Jeder habe ein Stück gewollt. Du kennst das. Diesmal stand kein Junge im Weg.` },
 jas18: { n: 'Staffelführer', zeit: '1918-01..1918-11-08', ort: 'Laon', bei: 'front1 jagd1 flug soldat', tuer: 'Eine eigene Staffel führen.', dann: 'orden +1, ruf_truppe +1', weiter: 'abst zerst rat verw', zuege: 3, t: `
 @ zelt nacht +tisch | du ml +buch schirm | flieger r angst barhaupt | flieger 68 weit barhaupt
 > Du bist [alter < 20 ? neunzehn | zwanzig] und führst elf Mann. Am Abend liest du die Liste für morgen vor. Wer deinen Blick sucht, will nicht fliegen, und wer ihn meidet, auch nicht.` },
