@@ -14,6 +14,7 @@
      siege +1 · geld -2 · ehe = dora · willi.weg = rot · jonas.bez +1
      trifft dora · stirbt jonas Grund · stirbt held Grund · fort nina
      kind m Karl            ein Kind kommt zur Welt
+     nach gefa              sofort in diese Station, mitten in der jetzigen
      folge szene 1935..1936 Spätfolge, auch: folge szene +2j, folge szene +30t */
 const WERTE = {}; // Name -> Klartext, siehe 04-figuren.js
 const LEUTE = {}; // Personen, siehe 04-figuren.js
@@ -102,6 +103,7 @@ function liesWirkung(s) {
     if (m = x.match(/^trifft (\S+)$/)) return { a: 'trifft', p: m[1] };
     if (m = x.match(/^stirbt (\S+)(?: (.+))?$/)) return { a: 'stirbt', p: m[1], g: m[2] };
     if (m = x.match(/^fort (\S+)$/)) return { a: 'fort', p: m[1] };
+    if (m = x.match(/^nach (\S+)$/)) return { a: 'nach', s: m[1] };
     if (m = x.match(/^kind ([mw]) (\S+)$/)) return { a: 'kind', g: m[1], n: m[2] };
     if (m = x.match(/^folge (\S+) (\S+)$/)) return { a: 'folge', s: m[1], z: m[2] };
     if (m = x.match(/^([\wäöüß.]+)\s*([+-])\s*(\d+)$/)) return { a: '+', n: m[1], v: (m[2] === '-' ? -1 : 1) * m[3] };
@@ -119,10 +121,11 @@ function wirke(L, s, r) {
   if (!s) return;
   const wer = p => r?.[p] ?? (p === 'held' ? L.held : p === 'ehe' ? L.ehe : p);
   for (const e of wirkungVon(s)) switch (e.a) {
-    case 'fakt': merke(L, e.n, { o: e.o, z: e.z?.map(wer).filter(Boolean), b: e.b }); break;
+    case 'fakt': merke(L, e.n, { o: e.o, z: e.z?.map(wer).filter(p => p && !L.leute[p]?.fort), b: e.b }); break; // wer fort ist, hat nichts gesehen
     case 'trifft': person(L, wer(e.p)).kennt = 1; break;
     case 'fort': person(L, wer(e.p)).fort = 1; break;
     case 'stirbt': stirbt(L, wer(e.p), e.g); break;
+    case 'nach': gehe(L, e.s); break;
     case 'kind': kindKommt(L, e.g, e.n); break;
     case 'folge': spaeter(L, e.s, e.z, r); break;
     case '+': case '=': {

@@ -1,7 +1,7 @@
 /* ===== ZU FUSS: Schirm =====
    Kamera, Zeichnen, Anzeigen und Steuerung. Linker Daumen geht (Ausschlag ist das Tempo), rechter Daumen zielt, Loslassen schießt.
    Knöpfe unten am Bildrand. Am Rechner: WASD oder Pfeile, Umschalt läuft, Maus zielt, Loslassen schießt, Leertaste legt sich hin, E Egon, F Feuerschutz, G Handgranate, V Verband.
-   A ist der laufende Einsatz: { S Zustand, D Daten, fertig(S, wie), szene(name, weiter) }. */
+   A ist der laufende Einsatz: { S Zustand, D Daten, fertig(S, wie), szene(name, was bisher geschah, weiter) }. */
 let A = null; const ZOOM = 1.32, INK_ = '#14110e', BLASS = '#ece4cf';
 const oben = () => SAT - XT, unten = () => H + XB - SAB;
 function starte(D, { szene, fertig, saat, touch = true }) {
@@ -21,7 +21,7 @@ function zeig(dt) {
     for (let i = 0, n = Math.max(1, Math.ceil(d / .02)); i < n; i++) { tick(S, E, d / n); for (const k of KANTEN) E[k] = 0; }
     A.blende = Math.max(0, A.blende - dt * 1.4); fxAus(S); while (S.tipps.length) { const t = S.tipps.shift(); A.tipp = A.D.tipps[t]?.[A.touch ? 0 : 1] ?? t; A.tippT = 5 + A.tipp.length * .03; }
     if (S.punkt && !S.leute.some(m => m.ki && da(m) && m.zustand === 'kampf') && !S.bomben.some(b => b.art === 'mills')) { S.punkt = 0; A.stand = sichere(S); }
-    if (S.szene) { A.szeneAn = 1; const n = S.szene; A.finger = {}; A.szene(n, m => { Object.assign(S.w, m); S.szene = ''; A.szeneAn = 0; A.blende = .7; A.n = 0; }); return; }
+    if (S.szene) { A.szeneAn = 1; const n = S.szene; A.finger = {}; A.szene(n, { ...S.w, ...(S.egon.fort && { nl_egonweg: 1 }) }, m => { Object.assign(S.w, m); S.szene = ''; A.szeneAn = 0; A.blende = .7; A.n = 0; }); return; }
     if (S.aus) { A.ende = .001; A.finger = {}; }
   } else if (A.ende) A.ende += dt;
   if (A.ende > 1.3 && S.aus !== 'gefangen') { return schluss(S.aus); }
@@ -134,7 +134,7 @@ function anzeigen(S, dt) {
   /* Daumen */
   const F = A.finger; if (F.geh) { const { x0, y0, x, y } = F.geh, l = Math.hypot(x - x0, y - y0); g.strokeStyle = 'rgba(236,228,207,.3)'; g.lineWidth = 2; g.beginPath(); g.arc(x0, y0, 50, 0, 7); g.stroke(); g.beginPath(); g.arc(x0, y0, 42, 0, 7); g.globalAlpha = l > 42 ? .9 : .25; g.stroke(); g.globalAlpha = 1; g.fillStyle = 'rgba(236,228,207,.4)'; g.beginPath(); g.arc(x, y, 19, 0, 7); g.fill(); }
   if (F.ziel && !F.ziel.maus) { const { x0, y0, x, y } = F.ziel; g.strokeStyle = 'rgba(226,120,84,.5)'; g.lineWidth = 2; g.beginPath(); g.arc(x0, y0, 16, 0, 7); g.stroke(); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x, y); g.stroke(); g.fillStyle = 'rgba(226,120,84,.55)'; g.beginPath(); g.arc(x, y, 15, 0, 7); g.fill(); }
-  if (A.blende > 0) { g.fillStyle = `rgba(12,12,13,${Math.min(1, A.blende)})`; g.fillRect(0, -XT, W, VH()); if (A.blende > .5 && S.t < 2) { g.globalAlpha = klemm(A.blende * 2 - 1, 0, 1); W2.schreib(A.D.ort, 240, 380, 32, 'jost', BLASS, 'center', 800); W2.schreib('16. November 1916, gegen halb elf', 240, 412, 19, 'jost', '#b8a888', 'center'); g.globalAlpha = 1; } }
+  if (A.blende > 0) { g.fillStyle = `rgba(12,12,13,${Math.min(1, A.blende)})`; g.fillRect(0, -XT, W, VH()); if (A.blende > .5 && S.t < 2) { g.globalAlpha = klemm(A.blende * 2 - 1, 0, 1); W2.schreib(A.D.ort, 240, 380, 32, 'jost', BLASS, 'center', 800); W2.schreib(A.D.wann, 240, 412, 19, 'jost', '#b8a888', 'center'); g.globalAlpha = 1; } }
   if (A.ende) { g.fillStyle = `rgba(12,12,13,${klemm(A.ende / 1.2, 0, S.aus === 'gefangen' ? .82 : 1)})`; g.fillRect(0, -XT, W, VH()); }
 }
 /* Tafel bei Pause und nach der Gefangennahme */

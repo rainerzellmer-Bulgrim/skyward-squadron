@@ -56,13 +56,15 @@ szenen: [
 > Mittag über London, klare Sicht. Menschen stehen auf der Straße und sehen herauf, manche winken.
 @ luft | offizier l nah hebt haube seite | du r nah leder haube
 > Der Beobachter hebt den Arm. Das ist das Zeichen für die Bomben.
-? Auslösen. {poplar @London ~egon #foto, orden +1, schuld +2} -> los
-? Drei Sekunden später auslösen. {poplar @London ~egon #foto, schuld +1} -> spaet
+? Auslösen. {poplar @London #foto, orden +1, schuld +2} -> los
+? Drei Sekunden später auslösen. {poplar @London #foto, schuld +1} -> spaet
 :los
+{wenn !nl_beinab}{dann poplar ~egon}
 @ messe +glaeser | offizier l lacht +glas barhaupt | flieger ml lacht barhaupt | du r ernst barhaupt
 > Vierzehn Maschinen, vierzehn Bombenreihen, von den Docks bis nach Poplar. Ihr kommt alle zurück. Es gibt Sekt.
 -> ende
 :spaet
+{wenn !nl_beinab}{dann poplar ~egon}
 > Du sagst dir, dass deine Bomben in den Fluss gefallen sind. Aus dieser Höhe kann das keiner wissen.
 ` },
 { id: 'poplar_zeitung', art: 'folge', zeit: '1917-06-20..1917-12', t: `

@@ -18,6 +18,13 @@ test('Zu Fuß: Drehbuch, Funde und Wege sind in sich stimmig', () => {
   }
 });
 
+test('Zu Fuß: Was ein Einsatz meldet, kennt die Akte, und jeder Ausgang hat dort seine Marke', () => {
+  for (const id in F.EINSAETZE) {
+    const E = K.EINS[id], T = K.liesText(K.SZ[id].t), kennt = E.meldet.split(' '), aus = new Set(['heim', 'allein', 'gefangen']); for (const a of aus) assert.ok(a in T.marke, a); assert.ok(T.ops.some(o => o.k === 'einsatz' && o.e === id)); for (const f of kennt) assert.ok(K.FAKTEN[f], f);
+    for (const wie of aus) for (const blut of [80, 10]) { const S = F.neuerEinsatz(F.EINSAETZE[id], 1); Object.assign(S.w, { nl_wasser: 1, nl_laut: 1, wehrlos: 1 }); S.egon.blut = blut; S.held.wunden = 3; const b = F.bericht(S, wie), da = Object.keys(b.w).filter(f => K.FAKTEN[f]); assert.ok(da.every(f => kennt.includes(f)), da.join(' ')); assert.equal(da.includes('nl_bein'), wie === 'heim' && blut > 40); assert.equal(da.includes('nl_beinab'), wie === 'heim' && blut < 40); assert.equal(da.includes('nl_egonweg'), wie === 'allein'); }
+  }
+});
+
 test('Zu Fuß: Vom Wrack zum Graben führt ein Weg ohne Drahtschere, und er führt durch die Gassen', () => {
   const D = F.EINSAETZE.niemandsland, weg = zu => { const k = new F.Karte(D.karte), n = k.nx, da = new Uint8Array(k.Z.length), o = [k.zelle(D.held.x, D.held.y)]; da[o[0]] = 1; for (const [x, y, r] of zu) k.kreis(x, y, r, i => { k.F[i] = 1; });
     while (o.length) { const p = o.pop(); if (p < n * 40) return true; for (const q of [p - 1, p + 1, p - n, p + n]) if (q >= 0 && q < da.length && !da[q] && !k.F[q] && k.M[q] !== F.STOFF.draht) { da[q] = 1; o.push(q); } } return false; };

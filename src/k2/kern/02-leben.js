@@ -4,7 +4,7 @@
      w Werte · buch Faktenbuch { name: { d, o, z, b } } · leute Abweichungen von LEUTE · zu Spätfolgen [{ d, bis, s, r }]
      wahr verborgene Wahrheiten · ges gesehene Szenen · verp versäumte Szenen · weg [[station, datum, held]] · erben [[wer, datum, grund]] */
 const STN = {}, SZ = {}, AKTE = {}; // geladene Stationen, Szenen und Akte
-const WAHR = {}; // Wahrheit -> { f: Frage, a: { antwort: [gewicht, Text] } }
+const WAHR = {}; // Wahrheit -> { f: Frage, wenn: nur dann am Ende verraten, a: { antwort: [gewicht, Text] } }
 
 function neuesLeben(saat) {
   const L = { v: 1, saat: saat | 0, r: saat | 0, d: '1910-05-01', akt: 0, stn: 'start', da: 1, zug: 0, nach: null, held: 'hannes', ehe: null,

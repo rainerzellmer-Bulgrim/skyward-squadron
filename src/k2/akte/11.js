@@ -101,6 +101,8 @@ szenen: [
 @ buero nacht | egon ml reicht +umschlag | offizier l weit | du r
 > Der Hof ist voller Wagen, die Flure voller Leute, die plötzlich keinen mehr kennen. Hitler hat die Bombe überlebt. Egon steht an einem Panzerschrank und reicht dir ein Bündel Papier.
 egon: Da stehen vierzig Namen. Mach sie zu Asche, ehe das Tor zugeht.
+{wenn nl_bein | nl_beinab}egon (muede): Und denk nicht daran, mich zu tragen. Einmal reicht für ein Leben.
+{wenn nl_egonweg}egon (muede): Und dann geh. Diesmal ist es wirklich ein Befehl.
 ? Sie verbrennen und durch den Kohlenkeller hinaus. {juli20 ~egon, liste_verbrannt ~egon, gerettet +2, ruf_grund +2, akte +1}
 ? Egon mitnehmen und das Papier liegen lassen. {juli20 ~egon, egon.weg = entkommen, egon.schuld +3, akte +3, schuld +1}
 ? Umdrehen. {juli20_zuschauer, egon.bez -2}
@@ -114,14 +116,17 @@ egon: Da stehen vierzig Namen. Mach sie zu Asche, ehe das Tor zugeht.
 { id: 'egon_prozess', ort: 'Berlin', art: 'fest', zeit: '1944-08..1944-11', wenn: 'egon.da & !egon.weg & egon.bez > -4 & !bei.haft', t: `
 @ gericht | egon ml anzug barhaupt muede | polizist l | du r
 > [wahr.egon = verschwoerung ? Egon steht vor dem Volksgerichtshof, ohne Gürtel, eine Hand am Hosenbund. | Egon steht vor dem Volksgerichtshof, weil sein Name auf einer falschen Liste stand. Er ruft, er sei immer treu gewesen, und das ist wahr.] Du bist als Zeuge geladen.
+{wenn nl_beinab}> Das Holzbein haben sie ihm gelassen. Den Stock haben sie ihm abgenommen.
+{wenn nl_bein | nl_beinab}? „Er ist einmal hundertdreißig Meter mit mir gekrochen. Mehr weiß ich nicht.“ {akte +1, egon.bez +1, stirbt egon hingerichtet, egon_tot} -> stumm
 ? „Er hat nie etwas gesagt.“ {akte +1, egon.bez +1, stirbt egon hingerichtet, egon_tot} -> stumm
 ? Sagen, was er 1938 gesagt hat. {egon_verraten #protokoll, schuld +3, stirbt egon hingerichtet, egon_tot, ruf_partei +1} -> stumm
 :stumm
 > Das Urteil fällt nach vierzig Minuten: Tod. Die Rechnung für die Hinrichtung geht an die Familie, mit Porto.
 ` },
 { id: 'egon_abschied', ort: 'Berlin', zeit: '1943-07..1944-06', wenn: 'egon.da & egon.bez >= 2', t: `
-@ salon nacht | egon l nah | du r
-> Egon hinkt stärker als früher. 
+{wenn nl_beinab | nl_egonweg | nl_gefangen}@ salon nacht | egon l +stock | du r
+{wenn !nl_beinab & !nl_egonweg & !nl_gefangen}@ salon nacht | egon l nah | du r
+> [nl_beinab ? Man hört Egon schon auf der Treppe, einen Schritt aus Leder und einen aus Holz. | [nl_bein | nl_egonweg | nl_gefangen ? Egon hinkt stärker als früher. | Egon ist grau geworden. Früher hat er eine Spur zu lange gelacht, jetzt lacht er gar nicht.]]
 egon: Weißt du noch, wie man eine Maschine ohne Startbefehl startet?
 ? „Das verlernt man nicht.“ {egon.bez +1, wissen +1}
 ? „Frag mich nicht, dann muss ich nicht lügen.“ {}

@@ -103,10 +103,35 @@ reporterin: Was denken Sie da oben?
 ? „Schreiben Sie, dass es herrlich ist.“ {dora.bez +1, ruf_presse +1, interview #zeitung}
 ? „Nichts für die Zeitung.“ {dora.bez +2}
 ` },
+{ id: 'egon_zurueck', ort: 'Berlin', art: 'fest', zeit: '1920-02..1923-06', wenn: 'egon.lebt & egon.fort', t: `
+@ strasse regen | egon l mantel barhaupt froh +stock | du r
+{dann egon.fort = 0}
+> Vor dem Haus steht einer in einem englischen Mantel ohne Abzeichen. Du erkennst ihn erst am Lachen. Egon von Rathen hat drei Jahre Lager hinter sich. Das Bein ist noch dran, es biegt sich nur nicht mehr.
+{wenn nl_egonweg}egon: Guten Tag, Wieland. Ich komme zu Fuß. Das letzte Stück kannte ich ja noch nicht.
+{wenn !nl_egonweg}egon (lacht): Sie haben vier Mann getragen, Wieland, mich nur zwei. Das nehme ich Ihnen übel.
+{wenn nl_egonweg}? „Ich hätte nicht gehen dürfen.“ {egon.bez +4, schuld -1} -> reue
+{wenn nl_egonweg}? „Es war ein Befehl.“ {egon.bez -1} -> befehl
+{wenn !nl_egonweg}? „Beim nächsten Mal tauschen wir.“ {egon.bez +2} -> ofen
+? Ihm den Stuhl am Ofen hinschieben. {egon.bez +1} -> ofen
+:reue
+egon: Doch. Ich hätte es auch getan. Haben Sie Kaffee?
+-> ofen
+:befehl
+egon (ernst): Ja. Mein eigener. Das ist ja das Dumme daran.
+-> ende
+:ofen
+@ stube regen +tisch | egon l nah barhaupt | du r nah
+> Er streckt das Bein zum Ofen und trinkt langsam. Ihr redet über Motoren. Über den November redet ihr nicht.
+` },
 { id: 'elsbeth', ort: 'Gut Rathen', zeit: '1919-04..1923', wenn: 'egon.da & egon.bez >= 1 & !elsbeth.kennt', rolle: { schwester: 'neu: elsbeth' }, dann: 'trifft schwester', t: `
-@ gut | egon l lacht | schwester ml +gewehr | du r
+{wenn nl_beinab | nl_egonweg | nl_gefangen}@ gut | egon l lacht +stock | schwester ml +gewehr | du r
+{wenn !nl_beinab & !nl_egonweg & !nl_gefangen}@ gut | egon l lacht | schwester ml +gewehr | du r
 > Egon lädt dich auf das Gut ein. Seine Schwester Elsbeth schießt besser als er und langweilt sich besser als alle anderen.
-schwester: Sie sind der mit den Händen. Egon sagt, er verdankt ihnen ein Bein.
+{wenn nl_bein}schwester: Sie sind der mit den Händen. Egon sagt, er verdankt Ihnen ein Bein.
+{wenn nl_beinab}schwester: Sie sind der mit den Händen. Egon sagt, er verdankt Ihnen alles bis auf ein Bein.
+{wenn nl_gefangen}schwester: Sie sind der mit den Händen. Egon sagt, Sie haben ihn bis zum letzten Draht gezogen.
+{wenn nl_egonweg}schwester: Sie sind der, der weitergegangen ist. Egon sagt, es war ein Befehl. Er lügt immer, wenn er jemanden mag.
+{wenn !nl_bein & !nl_beinab & !nl_gefangen & !nl_egonweg}schwester: Sie sind der mit den Händen. Egon sagt, Sie hören einen Motor husten, bevor er krank ist.
 ? Den Abend bei ihr sitzen. {elsbeth.bez +3}
 ? Mit Egon über Geschäfte reden. {egon.bez +1, geld +1, elsbeth.bez +1}
 ` },

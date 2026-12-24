@@ -17,11 +17,12 @@ const ROEM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', '
 const B = { m: 'menue', L: null, alben: [], blaetter: 0, z: [], y: 0, yz: 0, wahl: null, warten: 0, t: 0, neu: 0, heft: null, frage: 0, zieh: null };
 
 /* ----- Spielstand ----- */
-function b_lies() {
+function gespeichert() {
   let s = null; try { s = JSON.parse(localStorage.getItem('sq_k2') || 'null'); } catch { s = null; }
   if (!s || s.v !== 1) s = { v: 1, L: null, alben: [] };
-  B.alben = Array.isArray(s.alben) ? s.alben : []; B.L = s.L && s.L.v === 1 && s.L.d ? s.L : null;
+  return { alben: Array.isArray(s.alben) ? s.alben : [], L: s.L && s.L.v === 1 && s.L.d ? s.L : null };
 }
+const b_lies = () => Object.assign(B, gespeichert());
 function b_sichere() { try { localStorage.setItem('sq_k2', JSON.stringify({ v: 1, L: B.L, alben: B.alben })); } catch { /* Speicher voll oder gesperrt: weiterspielen geht trotzdem */ } }
 
 /* ----- Schriften ----- */
@@ -93,6 +94,7 @@ function neuesBlatt(art) { if (!(art in ART)) art = 'maschine'; B.blatt = art; B
 const ortVon = L => L.wo || STN[L.stn]?.ort || '';
 function weiter() { // der nächste Schritt im Leben
   if (B.nachher) { const f = B.nachher; B.nachher = null; return f(); } // Blätter eines Einsatzes: danach geht es dort weiter
+  if (B.probe) return probeEnde();
   b_sichere(); let s;
   try { s = schritt(B.L); } catch (e) { console.error(e); return fehler('Dieses Leben ist an eine Stelle geraten, die es nicht geben dürfte.'); }
   B.wahl = null; B.danach = null; B.ab = null;
@@ -124,6 +126,7 @@ function hole() {
   if (z.k === 'blatt') { if (B.z.some(q => q.k !== 'klein')) neuesBlatt(z.b); else { B.blatt = z.b in ART ? z.b : 'maschine'; const alt = B.z; B.z = []; alt.forEach(q => setzeZeile({ k: q.k, t: q.t })); } return hole(); }
   if (z.k === 'bild') { setzeBild(z.t, z.r); return hole(); } // das Bild kommt zusammen mit der nächsten Zeile
   if (z.k === 'wahl') { B.wahl = z.o; B.danach = i => { const t = z.o[i]; B.ab.waehle(i); antwort(t); hole(); }; return; }
+  if (z.k === 'einsatz') return fuss(z.id);
   zeile(z);
 }
 function zeile(z) { if (z.k === 'rede') setzeRede(z.w, z.t, z.m); else setzeZeile({ k: z.k, t: z.t }); }
@@ -163,20 +166,31 @@ function logbuch() {
 function klappe(i) { if (B.heft.offen === i) return heftAuf(3); Promise.all(Array.from({ length: 14 }, (_, n) => k2Lade(n))).then(() => { if (B.heft?.n === 3) heftAuf(3, i); }, () => { }); }
 function neu() { if (B.L && !B.frage) { B.frage = 1; return; } B.frage = 0; B.L = neuesLeben(Math.random() * 2 ** 31 | 0); B.fakten = undefined; fortsetzen(); }
 
-/* ----- Probe: ein Einsatz zu Fuß (src/k2/boden) -----
-   Läuft mit einem geliehenen Leben, das nie gespeichert wird: Vorspann als Blatt, dann der Einsatz, mittendrin Blätter mit Entscheidungen, am Ende die Meldung. */
-function probe(id = 'niemandsland') {
-  B.m = 'warten'; Promise.all([k2Skript('boden'), k2Lade(0), k2Lade(1), k2Lade(2)]).then(() => { if (B.m !== 'warten') return; const D = K2.boden.EINSAETZE[id], L = B.L = neuesLeben(1116); B.probe = 1; L.d = D.datum; L.stn = D.stn; B.fakten = undefined; blaetter(D.szenen.vor, () => los_(D)); }, () => fehler('Der Einsatz ließ sich nicht laden. Bitte die Verbindung prüfen.', () => probe(id)));
+/* ----- Zu Fuß: ein Einsatz aus src/k2/boden -----
+   Die Zeile „! name“ in einer Szene führt hierher. Im Leben darf man sich die Nacht auch erzählen lassen. Gespeichert ist der Stand vor der Szene: Wer aufhört, fängt sie später neu an.
+   Unterwegs kommen Blätter mit Entscheidungen. Sie spielen auf einer Kopie des Lebens; in die Akte kommt nur, was der Einsatz am Ende meldet.
+   Die Probe im Menü ist dieselbe Szene mit einem geliehenen Leben, das nie gespeichert wird. */
+function fuss(id) { if (B.probe) return holeEinsatz(id); B.wahl = ['Losgehen. Du führst Hannes selbst, zu Fuß.', 'Die Nacht nur erzählen lassen.']; B.danach = i => { if (i) hole(); else holeEinsatz(id); }; }
+function holeEinsatz(id) {
+  const ab = B.ab; B.m = 'warten';
+  k2Skript('boden').then(() => { if (B.m !== 'warten' || B.ab !== ab) return; B.sagt = 'Es wird Nacht …'; setTimeout(() => { B.sagt = ''; if (B.m === 'warten' && B.ab === ab) einsatz(K2.boden.EINSAETZE[id], ab); }, 120); }, // erst ein Bild lang der Satz, dann das Gelände: Das dauert auf alten Handys einen Moment
+    () => { if (B.m !== 'warten' || B.ab !== ab) return; B.m = 'blatt'; setzeZeile({ k: 'klein', t: 'Der Einsatz ließ sich nicht laden. Bitte die Verbindung prüfen.' }); fuss(id); });
 }
-/* Erst ein Bild lang „Es wird Nacht“, dann das Gelände zeichnen: Das dauert auf alten Handys einen Moment */
-const los_ = D => { B.m = 'warten'; B.sagt = 'Es wird Nacht …'; setTimeout(() => { if (B.m !== 'warten') return; B.sagt = ''; einsatz(D); }, 120); };
-const einsatz = D => { B.m = 'einsatz'; K2.boden.starte(D, { touch: B.touch, szene: (n, zurueck) => blaetter(D.szenen[n], () => { B.m = 'einsatz'; zurueck(Object.fromEntries(Object.keys(B.L.buch).map(k => [k, 1]))); }), fertig: (S, wie) => probeEnde(D, S, wie) }); };
-function blaetter(t, danach) { B.m = 'blatt'; neuesBlatt('maschine'); B.nachher = danach; spielAb(ablauf(B.L, t, {})); }
-function probeEnde(D, S, wie) {
-  if (wie === 'schluss') return probeZu(); const { w, zahl } = K2.boden.bericht(S); for (const k of Object.keys(w)) if (k.startsWith('nl_')) merke(B.L, k); if (wie === 'gefangen') delete B.L.buch.nl_bleibt;
-  blaetter(D.szenen[{ heim: 'heim', allein: 'verlassen', gefangen: 'gefangen' }[wie]].replace(/§(\w+)/g, (_, k) => zahl[k]), () => { B.m = 'blatt'; neuesBlatt('formular'); setzeZeile({ k: 'amt', t: 'Ende der Probe' }); setzeZeile({ k: 'text', t: D.nachwort }); for (const z of B.z) z.s = z.n; B.wahl = ['Noch einmal', 'Zurück zum Menü']; B.danach = i => { B.wahl = null; if (i) probeZu(); else { B.L.buch = {}; los_(D); } }; });
+function einsatz(D, ab) {
+  const kopie = JSON.stringify(B.L), blatt = f => { B.m = 'blatt'; neuesBlatt('maschine'); f(); }; B.m = 'einsatz';
+  K2.boden.starte(D, { touch: B.touch,
+    szene: (n, war, zurueck) => { const L = JSON.parse(kopie), schon = new Set(Object.keys(L.buch)); for (const k in war) if (war[k]) L.buch[k] = { d: L.d }; B.nachher = () => { B.m = 'einsatz'; zurueck(Object.fromEntries(Object.keys(L.buch).filter(k => !schon.has(k)).map(k => [k, 1]))); }; blatt(() => spielAb(ablauf(L, D.szenen[n], {}))); },
+    fertig: (S, wie) => { if (wie === 'schluss') return raus(); ab.melde({ aus: wie, ...K2.boden.bericht(S, wie) }); blatt(() => spielAb(ab)); } });
 }
-function probeZu() { B.probe = 0; B.nachher = null; b_lies(); menue(); }
+function raus() { B.probe = 0; B.nachher = null; B.sagt = ''; b_lies(); menue(); } // zurück ins Menü, das Leben steht wieder dort, wo es gespeichert ist
+function probe(id = 'niemandsland', nochmal = 0) {
+  B.m = 'warten'; Promise.all([k2Skript('boden'), k2Lade(0), k2Lade(1), k2Lade(2)]).then(() => { if (B.m !== 'warten') return;
+    const L = B.L = neuesLeben(1116), s = SZ[id]; B.probe = id; L.akt = s.akt; L.d = s.z[0]; L.stn = s.wo.at(-1); person(L, 'egon').kennt = 1; B.fakten = undefined; szene({ id, r: {} });
+    if (nochmal) for (let z = null; z?.k !== 'einsatz'; z = B.ab.weiter()) if (z?.k === 'wahl') B.ab.waehle(0);
+    if (nochmal) fuss(id); // gleich zum Losgehen
+  }, () => fehler('Der Einsatz ließ sich nicht laden. Bitte die Verbindung prüfen.', () => probe(id)));
+}
+function probeEnde() { const id = B.probe; B.m = 'blatt'; neuesBlatt('formular'); setzeZeile({ k: 'amt', t: 'Ende der Probe' }); setzeZeile({ k: 'text', t: 'Im Leben von Hannes Wieland kommt diese Nacht, wenn er im November 1916 an der Westfront fliegt und Egon kennt. Was in ihr geschieht, steht danach in seiner Akte, bis 1955.' }); for (const z of B.z) z.s = z.n; B.wahl = ['Noch einmal', 'Zurück zum Menü']; B.danach = i => { B.wahl = null; if (i) raus(); else probe(id, 1); }; }
 
 function rahmen(x, y, w, h, c = 'rgba(30,27,23,.95)') { g.fillStyle = c; g.strokeStyle = 'rgba(236,228,207,.55)'; g.lineWidth = 1.2; g.beginPath(); g.roundRect(x, y, w, h, 4); g.fill(); g.stroke(); }
 function schreib(s, x, y, px, f, c, al = 'left', w = 400) { schrift(px, f, w); g.textAlign = al; g.fillStyle = c; g.fillText(s, x, y); }
@@ -283,11 +297,11 @@ function ab(x, y, ...r) { if (B.m === 'einsatz') return K2.boden.ab(x, y, ...r);
 function zieh(x, y, id) { if (B.m === 'einsatz') return K2.boden.zieh(x, y, id); const z = B.zieh; if (!z) return; if (Math.abs(y - z.y) > 9) z.weit = 1; if (z.weit && (B.max > 0 || B.y > 0)) { B.y = B.yz = Math.max(0, Math.min(B.max || 0, z.y0 + z.y - y)); B.frei = 1; } }
 function los(x, y, id) { if (B.m === 'einsatz') return K2.boden.los(x, y, id); const z = B.zieh; B.zieh = null; if (z && !z.weit) tipp(x, y); }
 /* Zurück: Heft zu, sonst ins Menü, von dort zur Auswahl der Kampagne */
-function zurueck() { if (B.m === 'einsatz' && K2.boden.zurueck()) return true; if (B.probe) { probeZu(); return true; } if (B.heft) { B.heft = null; B.frei = 0; B.y = B.yz = 0; return true; } if (B.m === 'menue') { k2Zu(); return true; } b_lies(); menue(); return true; }
+function zurueck() { if (B.m === 'einsatz' && K2.boden.zurueck()) return true; if (B.probe) { raus(); return true; } if (B.heft) { B.heft = null; B.frei = 0; B.y = B.yz = 0; return true; } if (B.m === 'menue') { k2Zu(); return true; } raus(); return true; }
 function auf() { b_lies(); menue(); B.ein = 0; return schriften(); }
 /* Für die Auswahl der Kampagne: das Titelplakat drucken, sobald seine Schriften da sind, und sagen, wo das Leben steht */
 function vor() { return schriften(SCHRIFTEN.filter(([, f]) => ['jost', 'jost-fett', 'league-gothic'].includes(f))).then(() => { if (!B.titel) B.titel = new Plakat(PLAKATE[0]); }); }
-function stand() { b_lies(); return B.L ? `${nameVon(B.L, B.L.held)}, ${monatText(B.L.d)}` : B.alben.length ? `${B.alben.length === 1 ? 'Ein Leben' : B.alben.length + ' Leben'} im Logbuch` : ''; }
+function stand() { const { L, alben } = gespeichert(); return L ? `${nameVon(L, L.held)}, ${monatText(L.d)}` : alben.length ? `${alben.length === 1 ? 'Ein Leben' : alben.length + ' Leben'} im Logbuch` : ''; } // fasst das laufende Leben nicht an: Die Auswahl fragt manchmal erst, wenn man schon spielt
 /* Werkzeug für die Einsätze zu Fuß (src/k2/boden): derselbe Zufall, dieselben Pinsel. malen(saat, maß, f) stellt den Pinsel ein und danach zurück */
 function malen(saat, mass, f) { const R0 = RR, M0 = MS; RR = wuerfler(saat); MS = mass; try { return f(); } finally { RR = R0; MS = M0; } }
 K2.werk = { wuerfler, leinwand, stift, kacheln, malen, strich, umriss, flaeche, lasur, koerper, rund, strichlage, spritzer, blase, linie, eck, SW, PAP, GR, schreib, schrift, umbruch, rahmen, papier, TINTE, ROT, CREME, GRAU };

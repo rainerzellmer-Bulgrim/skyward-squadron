@@ -8,6 +8,8 @@
      ? Antwort {wirkung} -> marke      aufeinanderfolgende ?-Zeilen gehören zusammen
      % heil 70, wund 10, gefangen 5 kann.haft      Schicksal: springt gewichtet zu einer Marke, Wort dahinter ist Bedingung
      {dann wirkung}      :marke        -> marke        -> ende
+     ! niemandsland    ein Einsatz zu Fuß (src/k2/boden). Danach geht es bei der Marke weiter, die so heißt wie sein Ausgang (heim, gefangen …).
+                       Was er melden kann, steht als einsaetze am Akt; wer ihn nicht spielt, bekommt eine Zeile aus raffer erzählt. §tote und so weiter sind seine Zahlen
      {wenn bedingung} vor jeder Zeile
    Im Text: [bedingung ? so | anders], $jonas (Vorname), $jonas.name (voller Name), $er(rolle) $ihn(rolle) $ihm(rolle) $sein(rolle),
             $datum $jahr $alter $ort; Rollen und ehe und held gehen wie Personen. Großschreibung: $Er(rolle). */
@@ -29,6 +31,7 @@ function liesText(t) {
     if (z[0] === ':') marke[z.slice(1).trim()] = ops.length;
     else if (m = z.match(/^->\s*(\w+)$/)) ops.push({ k: 'geh', z: m[1], c });
     else if (m = z.match(/^\{dann ([^}]+)\}$/)) ops.push({ k: 'dann', e: m[1], c });
+    else if (z[0] === '!') ops.push({ k: 'einsatz', e: z.slice(1).trim(), c });
     else if (z[0] === '%') ops.push({ k: 'los', c, o: z.slice(1).split(',').map(x => { const [a, g, w] = x.trim().split(/\s+/); return { z: a, g: +g, c: w }; }) });
     else if (z[0] === '=') ops.push({ k: 'blatt', b: z.slice(1).trim() || 'maschine', c });
     else if (z[0] === '>') ops.push({ k: 'text', t: z.slice(1).trim(), c });
@@ -51,13 +54,18 @@ function setze(L, t, r) {
     }).replace(/ {2,}/g, ' ').replace(/ ([.,!?])/g, '$1').trim();
 }
 /* Ein Blatt abspielen. weiter() liefert die nächste Zeile oder { k: 'wahl', o: […] }, am Ende null; waehle(i) beantwortet die Wahl.
+   Kommt { k: 'einsatz', id }, spielt die Oberfläche ihn und sagt mit melde({ aus, w, zahl }), wie er ausging. Wer nur weiter() ruft, bekommt den Zeitraffer.
    Oberfläche und Simulator benutzen dasselbe. */
+const EINS = {}; // Einsätze: Name -> { meldet, raffer: [{ g, aus, w, zahl, t }] }, kommen aus den Akten
 function ablauf(L, text, r, danach) {
-  const { ops, marke } = liesText(text), k = { L, r }; let pc = 0, offen = null, n = 0, aus = 0;
+  const { ops, marke } = liesText(text), k = { L, r }; let pc = 0, offen = null, n = 0, aus = 0, lauf = null, zahl = {}, vorab = null;
   const geh = z => { if (z === 'ende') pc = ops.length; else if (z in marke) pc = marke[z]; else throw new Error('Marke fehlt: ' + z); };
+  const nimm = (ende, z = {}, t) => { lauf = null; zahl = z; geh(ende); vorab = t ? { k: 'text', t: setze(L, t, r) } : null; };
   return {
     weiter() {
       if (offen) throw new Error('Erst wählen');
+      if (lauf) { const q = ziehe(L, EINS[lauf].raffer.map(q => [q, q.g])); wirke(L, q.w, r); nimm(q.aus, q.zahl, q.t); }
+      if (vorab) { const z = vorab; vorab = null; return z; }
       while (pc < ops.length) {
         const o = ops[pc++]; if (++n > 2000) throw new Error('Szene läuft im Kreis');
         if (o.c && !wenn(o.c, k)) continue;
@@ -66,14 +74,16 @@ function ablauf(L, text, r, danach) {
           case 'dann': wirke(L, o.e, r); break;
           case 'los': { const l = o.o.filter(q => !q.c || wenn(q.c, k)).map(q => [q.z, q.g]); geh(ziehe(L, l)); break; }
           case 'wahl': offen = o.o.filter(q => !q.c || wenn(q.c, k)); if (!offen.length) throw new Error('Wahl ohne Antwort'); return { k: 'wahl', o: offen.map(q => setze(L, q.t, r)) };
+          case 'einsatz': lauf = o.e; return { k: 'einsatz', id: o.e };
           case 'blatt': return { k: 'blatt', b: o.b };
           case 'bild': return { k: 'bild', t: o.t, r };
-          default: { const t = setze(L, o.t, r); if (t) return { k: o.k, w: o.w && (r?.[o.w] ?? (o.w === 'held' ? L.held : o.w === 'ehe' ? L.ehe : o.w)), m: o.m, t, ...(o.w === 'held' && { ich: 1 }) }; }
+          default: { const t = setze(L, o.t, r).replace(/§(\w+)/g, (_, q) => zahl[q] ?? 0); if (t) return { k: o.k, w: o.w && (r?.[o.w] ?? (o.w === 'held' ? L.held : o.w === 'ehe' ? L.ehe : o.w)), m: o.m, t, ...(o.w === 'held' && { ich: 1 }) }; }
         }
       }
       if (!aus) { aus = 1; danach?.(); }
       return null;
     },
+    melde({ aus: ende, w = {}, zahl: z }) { for (const f in w) if (w[f] && FAKTEN[f]) merke(L, f); nimm(ende, z); }, // was keinen Satz im Logbuch hat, bleibt im Einsatz
     waehle(i) { const q = offen[i]; offen = null; wirke(L, q.e, r); if (q.z) geh(q.z); return q; },
   };
 }

@@ -51,6 +51,7 @@ function ziehe(L, liste) {
      siege +1 · geld -2 · ehe = dora · willi.weg = rot · jonas.bez +1
      trifft dora · stirbt jonas Grund · stirbt held Grund · fort nina
      kind m Karl            ein Kind kommt zur Welt
+     nach gefa              sofort in diese Station, mitten in der jetzigen
      folge szene 1935..1936 Spätfolge, auch: folge szene +2j, folge szene +30t */
 const WERTE = {}; // Name -> Klartext, siehe 04-figuren.js
 const LEUTE = {}; // Personen, siehe 04-figuren.js
@@ -139,6 +140,7 @@ function liesWirkung(s) {
     if (m = x.match(/^trifft (\S+)$/)) return { a: 'trifft', p: m[1] };
     if (m = x.match(/^stirbt (\S+)(?: (.+))?$/)) return { a: 'stirbt', p: m[1], g: m[2] };
     if (m = x.match(/^fort (\S+)$/)) return { a: 'fort', p: m[1] };
+    if (m = x.match(/^nach (\S+)$/)) return { a: 'nach', s: m[1] };
     if (m = x.match(/^kind ([mw]) (\S+)$/)) return { a: 'kind', g: m[1], n: m[2] };
     if (m = x.match(/^folge (\S+) (\S+)$/)) return { a: 'folge', s: m[1], z: m[2] };
     if (m = x.match(/^([\wäöüß.]+)\s*([+-])\s*(\d+)$/)) return { a: '+', n: m[1], v: (m[2] === '-' ? -1 : 1) * m[3] };
@@ -156,10 +158,11 @@ function wirke(L, s, r) {
   if (!s) return;
   const wer = p => r?.[p] ?? (p === 'held' ? L.held : p === 'ehe' ? L.ehe : p);
   for (const e of wirkungVon(s)) switch (e.a) {
-    case 'fakt': merke(L, e.n, { o: e.o, z: e.z?.map(wer).filter(Boolean), b: e.b }); break;
+    case 'fakt': merke(L, e.n, { o: e.o, z: e.z?.map(wer).filter(p => p && !L.leute[p]?.fort), b: e.b }); break; // wer fort ist, hat nichts gesehen
     case 'trifft': person(L, wer(e.p)).kennt = 1; break;
     case 'fort': person(L, wer(e.p)).fort = 1; break;
     case 'stirbt': stirbt(L, wer(e.p), e.g); break;
+    case 'nach': gehe(L, e.s); break;
     case 'kind': kindKommt(L, e.g, e.n); break;
     case 'folge': spaeter(L, e.s, e.z, r); break;
     case '+': case '=': {
@@ -177,7 +180,7 @@ const grenze = (k, v) => k === 'bez' ? Math.max(-5, Math.min(5, v)) : Math.max(0
      w Werte · buch Faktenbuch { name: { d, o, z, b } } · leute Abweichungen von LEUTE · zu Spätfolgen [{ d, bis, s, r }]
      wahr verborgene Wahrheiten · ges gesehene Szenen · verp versäumte Szenen · weg [[station, datum, held]] · erben [[wer, datum, grund]] */
 const STN = {}, SZ = {}, AKTE = {}; // geladene Stationen, Szenen und Akte
-const WAHR = {}; // Wahrheit -> { f: Frage, a: { antwort: [gewicht, Text] } }
+const WAHR = {}; // Wahrheit -> { f: Frage, wenn: nur dann am Ende verraten, a: { antwort: [gewicht, Text] } }
 
 function neuesLeben(saat) {
   const L = { v: 1, saat: saat | 0, r: saat | 0, d: '1910-05-01', akt: 0, stn: 'start', da: 1, zug: 0, nach: null, held: 'hannes', ehe: null,
@@ -270,6 +273,8 @@ function erben(L, d) {
      ? Antwort {wirkung} -> marke      aufeinanderfolgende ?-Zeilen gehören zusammen
      % heil 70, wund 10, gefangen 5 kann.haft      Schicksal: springt gewichtet zu einer Marke, Wort dahinter ist Bedingung
      {dann wirkung}      :marke        -> marke        -> ende
+     ! niemandsland    ein Einsatz zu Fuß (src/k2/boden). Danach geht es bei der Marke weiter, die so heißt wie sein Ausgang (heim, gefangen …).
+                       Was er melden kann, steht als einsaetze am Akt; wer ihn nicht spielt, bekommt eine Zeile aus raffer erzählt. §tote und so weiter sind seine Zahlen
      {wenn bedingung} vor jeder Zeile
    Im Text: [bedingung ? so | anders], $jonas (Vorname), $jonas.name (voller Name), $er(rolle) $ihn(rolle) $ihm(rolle) $sein(rolle),
             $datum $jahr $alter $ort; Rollen und ehe und held gehen wie Personen. Großschreibung: $Er(rolle). */
@@ -291,6 +296,7 @@ function liesText(t) {
     if (z[0] === ':') marke[z.slice(1).trim()] = ops.length;
     else if (m = z.match(/^->\s*(\w+)$/)) ops.push({ k: 'geh', z: m[1], c });
     else if (m = z.match(/^\{dann ([^}]+)\}$/)) ops.push({ k: 'dann', e: m[1], c });
+    else if (z[0] === '!') ops.push({ k: 'einsatz', e: z.slice(1).trim(), c });
     else if (z[0] === '%') ops.push({ k: 'los', c, o: z.slice(1).split(',').map(x => { const [a, g, w] = x.trim().split(/\s+/); return { z: a, g: +g, c: w }; }) });
     else if (z[0] === '=') ops.push({ k: 'blatt', b: z.slice(1).trim() || 'maschine', c });
     else if (z[0] === '>') ops.push({ k: 'text', t: z.slice(1).trim(), c });
@@ -313,13 +319,18 @@ function setze(L, t, r) {
     }).replace(/ {2,}/g, ' ').replace(/ ([.,!?])/g, '$1').trim();
 }
 /* Ein Blatt abspielen. weiter() liefert die nächste Zeile oder { k: 'wahl', o: […] }, am Ende null; waehle(i) beantwortet die Wahl.
+   Kommt { k: 'einsatz', id }, spielt die Oberfläche ihn und sagt mit melde({ aus, w, zahl }), wie er ausging. Wer nur weiter() ruft, bekommt den Zeitraffer.
    Oberfläche und Simulator benutzen dasselbe. */
+const EINS = {}; // Einsätze: Name -> { meldet, raffer: [{ g, aus, w, zahl, t }] }, kommen aus den Akten
 function ablauf(L, text, r, danach) {
-  const { ops, marke } = liesText(text), k = { L, r }; let pc = 0, offen = null, n = 0, aus = 0;
+  const { ops, marke } = liesText(text), k = { L, r }; let pc = 0, offen = null, n = 0, aus = 0, lauf = null, zahl = {}, vorab = null;
   const geh = z => { if (z === 'ende') pc = ops.length; else if (z in marke) pc = marke[z]; else throw new Error('Marke fehlt: ' + z); };
+  const nimm = (ende, z = {}, t) => { lauf = null; zahl = z; geh(ende); vorab = t ? { k: 'text', t: setze(L, t, r) } : null; };
   return {
     weiter() {
       if (offen) throw new Error('Erst wählen');
+      if (lauf) { const q = ziehe(L, EINS[lauf].raffer.map(q => [q, q.g])); wirke(L, q.w, r); nimm(q.aus, q.zahl, q.t); }
+      if (vorab) { const z = vorab; vorab = null; return z; }
       while (pc < ops.length) {
         const o = ops[pc++]; if (++n > 2000) throw new Error('Szene läuft im Kreis');
         if (o.c && !wenn(o.c, k)) continue;
@@ -328,14 +339,16 @@ function ablauf(L, text, r, danach) {
           case 'dann': wirke(L, o.e, r); break;
           case 'los': { const l = o.o.filter(q => !q.c || wenn(q.c, k)).map(q => [q.z, q.g]); geh(ziehe(L, l)); break; }
           case 'wahl': offen = o.o.filter(q => !q.c || wenn(q.c, k)); if (!offen.length) throw new Error('Wahl ohne Antwort'); return { k: 'wahl', o: offen.map(q => setze(L, q.t, r)) };
+          case 'einsatz': lauf = o.e; return { k: 'einsatz', id: o.e };
           case 'blatt': return { k: 'blatt', b: o.b };
           case 'bild': return { k: 'bild', t: o.t, r };
-          default: { const t = setze(L, o.t, r); if (t) return { k: o.k, w: o.w && (r?.[o.w] ?? (o.w === 'held' ? L.held : o.w === 'ehe' ? L.ehe : o.w)), m: o.m, t, ...(o.w === 'held' && { ich: 1 }) }; }
+          default: { const t = setze(L, o.t, r).replace(/§(\w+)/g, (_, q) => zahl[q] ?? 0); if (t) return { k: o.k, w: o.w && (r?.[o.w] ?? (o.w === 'held' ? L.held : o.w === 'ehe' ? L.ehe : o.w)), m: o.m, t, ...(o.w === 'held' && { ich: 1 }) }; }
         }
       }
       if (!aus) { aus = 1; danach?.(); }
       return null;
     },
+    melde({ aus: ende, w = {}, zahl: z }) { for (const f in w) if (w[f] && FAKTEN[f]) merke(L, f); nimm(ende, z); }, // was keinen Satz im Logbuch hat, bleibt im Einsatz
     waehle(i) { const q = offen[i]; offen = null; wirke(L, q.e, r); if (q.z) geh(q.z); return q; },
   };
 }
@@ -356,7 +369,7 @@ const aktAm = d => +Object.keys(AKTZEIT).find(n => spanne(AKTZEIT[n])[1] >= d) |
 
 function nimmAkt(A) {
   if (AKTE[A.nr]) return; AKTE[A.nr] = A; A.z = spanne(A.zeit);
-  Object.assign(FAKTEN, A.fakten);
+  Object.assign(FAKTEN, A.fakten); Object.assign(EINS, A.einsaetze);
   for (const [id, S] of Object.entries(A.stationen || {})) { S.id = id; S.akt = A.nr; S.z = spanne(S.zeit); S.weiter = (S.weiter || '').split(' ').filter(Boolean); if (S.erbe) S.erbe = S.erbe.split(' '); STN[id] = S; }
   for (const s of A.szenen || []) { s.akt = A.nr; s.z = spanne(s.zeit || A.zeit); s.wo = s.bei ? s.bei.split(' ') : null; if (SZ[s.id]) throw new Error('Szene doppelt: ' + s.id); SZ[s.id] = s; }
   A.tage = {}; for (const s of A.szenen || []) if (s.art === 'tag') (A.tage[s.z[0]] ??= []).push(s);
@@ -483,7 +496,7 @@ function spiele(L, s) {
 /* Bilanz am Ende des Lebens */
 function bilanz(L) {
   return { stationen: L.weg.length, held: L.held, erben: L.erben, tatsachen: Object.keys(L.buch).length, versaeumt: Object.keys(L.verp).length,
-    wahr: Object.entries(L.wahr).map(([k, a]) => [WAHR[k].f, WAHR[k].a[a][1]]),
+    wahr: Object.entries(L.wahr).filter(([k]) => wenn(WAHR[k].wenn, { L })).map(([k, a]) => [WAHR[k].f, WAHR[k].a[a][1]]),
     leute: Object.keys(LEUTE).filter(p => !LEUTE[p].real && p !== 'hannes' && eigen(L, p, 'kennt') && (LEUTE[p].geb || L.leute[p]?.geb)) };
 }
 /* ===== FIGUREN, WERTE, VERBORGENE WAHRHEITEN =====
@@ -544,6 +557,7 @@ Object.assign(WAHR, {
   egon: { f: 'Was hat Egon von Rathen angetrieben?', a: { ueberzeugung: [1, 'Überzeugung. Er hat es geglaubt, bis zum Schluss.'], ehrgeiz: [1, 'Ehrgeiz. Geglaubt hat er nichts.'], verschwoerung: [1, 'Er hat seit 1938 gegen die Leute gearbeitet, mit denen er getrunken hat.'] } },
   otto: { f: 'Wem hat Otto Pohl berichtet?', a: { niemandem: [2, 'Niemandem. Er hat nur viel gewusst.'], partei: [1, 'Der Partei, seit 1932.'], kommunisten: [1, 'Den Kommunisten, die ganze Zeit.'] } },
   maass: { f: 'Hätte Maaß gewarnt?', a: { ja: [1, 'Ja. Ein einziges Mal, und danach nie wieder.'], nein: [1, 'Nein. Er hat nur gewartet.'] } },
+  arthur: { f: 'Hat der Mann im Trichter die Nacht überlebt?', wenn: 'nl_wasser | nl_granaten', a: { ja: [1, 'Ja. Seine Leute haben ihn vor dem Morgen gefunden. Er hat noch lange gelebt.'], nein: [1, 'Nein. Er ist gegen drei Uhr früh gestorben, und es war niemand da.'] } },
   harlow: { f: 'Wusste Harlow, wer ihn 1916 vor sich hatte?', a: { ja: [1, 'Ja. Er hatte sich die Nummer deiner Maschine gemerkt.'], nein: [1, 'Nein. Er hat es nie erfahren.'] } },
   entwurf: { f: 'Welcher Fehler steckte im eigenen Entwurf?', a: { fluegel: [1, 'Der Flügel. Er flatterte ab 190 Kilometern in der Stunde.'], motor: [1, 'Der Motorträger. Er riss bei langer Vibration.'], keiner: [1, 'Keiner. Das Flugzeug war gut.'] } },
   nina: { f: 'Hat Nina Berichte geschrieben?', a: { ja: [1, 'Ja, jede Woche. In keinem stand etwas, das dir geschadet hätte.'], nein: [1, 'Nein. Das hat sie später fast das Leben gekostet.'] } },
@@ -559,8 +573,8 @@ const STATIST = {
   tommy: ['Engländer', 'brite tellerhelm jung'], englaender: ['Englischer Offizier', 'brite schirm'], poilu: ['Franzose', 'feldgrau helm'], ami: ['Amerikaner', 'ami schiff jung'], russe: ['Sowjetischer Offizier', 'russe schirm'], rotarmist: ['Rotarmist', 'russe helm jung'], partisan: ['Partisan', 'lumpen baske'], sa: ['SA-Mann', 'sa schirm'], ss: ['SS-Mann', 'ss schirm'], freikorps: ['Freikorpsmann', 'freikorps feld jung'], haeftling: ['Häftling', 'haeftling'], wache: ['Posten', 'feldgrau helm jung'], posten: ['Posten', 'luftwaffe helm jung'],
 };
 /* ===== SCHNITTSTELLE ===== */
-const K2 = { akt: nimmAkt, neuesLeben, schritt, spiele, gehe, amTag, uebernimm, bilanz, lebt, alter, nameVon, eigen, wenn, setze, datumText, monatText, spanne, alterAm, wegeVon, offen,
-  STN, SZ, AKTE, AKTZEIT, EINSTIEG, LEUTE, STATIST, WERTE, WAHR, FAKTEN, SPEZ, baum, liesWirkung, liesText, rolleVon };
+const K2 = { akt: nimmAkt, neuesLeben, schritt, spiele, ablauf, gehe, amTag, uebernimm, bilanz, lebt, alter, nameVon, eigen, wenn, setze, datumText, monatText, spanne, alterAm, wegeVon, offen,
+  STN, SZ, AKTE, AKTZEIT, EINSTIEG, LEUTE, STATIST, WERTE, WAHR, FAKTEN, EINS, SPEZ, baum, liesWirkung, liesText, rolleVon };
 globalThis.K2 = K2;
 /* ===== DRUCKWERKSTATT: Stil „Plakat und Riss“ =====
    Ein Plakat entsteht wie eine Lithografie: Jede Farbe ist ein Stein, der mit Korn und leichtem Versatz gedruckt wird.
@@ -1245,6 +1259,8 @@ function ding(k, d, x, y) { an(k, x, y, 1, () => { switch (d) {
   case 'kanne': koerper(k, [[-22, -20], [22, -20], [22, -20], [24, 44], [24, 44], [-24, 44], [-24, 44], [-22, -20]], .5, 2.2); strich(k, [[-14, -20], [0, -38], [14, -20]], 4, 'gleich'); break; case 'lampe': koerper(k, [[-10, -16], [10, -16], [14, 16], [-14, 16]], 0, 2); strich(k, [[-10, -16], [0, -36], [10, -16]], 2, 'gleich'); for (let i = 0; i < 9; i++) { const a = i / 9 * 6.28; strich(k, [[Math.cos(a) * 22, Math.sin(a) * 24], [Math.cos(a) * 44, Math.sin(a) * 46]], 1.6, 'an'); } break;
   case 'glas': koerper(k, [[-9, -18], [9, -18], [7, 12], [-7, 12]], .1, 1.8); break; case 'spritze': strich(k, [[-20, 6], [14, -14]], 7, 'gleich'); strich(k, [[14, -14], [34, -26]], 1.6, 'gleich'); break; case 'koffer': koerper(k, [[-46, 0], [-46, 0], [46, 0], [46, 0], [46, 60], [46, 60], [-46, 60], [-46, 60]], .55, 2.2); strich(k, [[-12, 0], [0, -14], [12, 0]], 4, 'gleich'); strich(k, [[-20, 0], [-20, 60]], 3, 'gleich'); strich(k, [[20, 0], [20, 60]], 3, 'gleich'); break;
   case 'kamera': quader(k, -20, -16, 40, 30, 1, 2); koerper(k, rund(4, 0, 10, 10), 0, 2); break; case 'schere': strich(k, [[-14, 14], [20, -26]], 3.4, 'an'); strich(k, [[2, 18], [8, -30]], 3.4, 'an'); break; case 'gewehr': strich(k, [[-30, 60], [10, -10], [40, -90]], 9, 'an'); break; case 'buch': eck(k, [[-30, -20], [0, -14], [30, -20], [30, 18], [0, 24], [-30, 18]], .05, 2); strich(k, [[0, -14], [0, 24]], 2); break; case 'kerze': strich(k, [[0, 20], [0, -14]], 9, 'gleich', PAP); break;
+  case 'stock': strich(k, [[-20, -4], [-10, -16], [4, -12], [6, 6], [10, 160], [14, 320]], 7, 'gleich'); break; case 'flasche': koerper(k, [[-20, -14], [-8, -24], [10, -24], [22, -12], [24, 14], [12, 28], [-12, 28], [-24, 12]], .62, 2.2); quader(k, -5, -36, 12, 13, 1, 1.6); strich(k, [[-20, -8], [0, -14], [22, -6]], 2.4, 'gleich'); strich(k, [[1, -14], [1, 26]], 2.4, 'gleich'); strich(k, [[-14, 14], [-6, 20]], 1.6, 'an'); break;
+  case 'handschuh': koerper(k, [[-12, 24], [-15, 2], [-28, -10], [-24, -18], [-12, -10], [-12, -32], [-5, -34], [-3, -14], [0, -38], [7, -38], [8, -14], [13, -34], [19, -32], [17, -10], [23, -22], [28, -19], [22, 6], [18, 24]], .7, 2); strich(k, [[-13, 16], [20, 16]], 1.6, 'gleich', PAP); break;
   case 'pinsel': strich(k, [[-10, 20], [16, -40]], 4, 'an'); break; case 'propeller': koerper(k, [[-10, 60], [-24, 0], [-8, -70], [10, -74], [8, 0], [6, 62]], .4, 2.2); break; case 'geige': koerper(k, [[-20, 40], [-26, 14], [-14, 0], [-22, -20], [-6, -34], [12, -24], [8, -4], [20, 10], [14, 36], [0, 46]], .5, 2.2); strich(k, [[2, -30], [14, -84]], 6, 'gleich'); break;
 } }); }
 /* ===== TUSCHE: Schauplätze =====
@@ -1365,7 +1381,7 @@ const VORN = {
      @ werkstatt | august ml seite ohr | du r +lampe | motor 50 60 */
 const HUETE = 'schieber schirm feld schiff haube haube0 zylinder homburg damenhut melone kopftuch schwester baske pelzmuetze helm pickel tellerhelm verband barhaupt'.split(' ');
 const MIENEN = 'ernst froh zorn angst traurig muede lacht ruft spricht zu schlaf'.split(' ');
-const DINGE = 'brief umschlag zeitung hut schluessel kanne lampe glas spritze koffer kamera schere gewehr buch kerze pinsel propeller geige'.split(' ');
+const DINGE = 'brief umschlag zeitung hut schluessel kanne lampe glas spritze koffer kamera schere gewehr buch kerze pinsel propeller geige stock flasche handschuh'.split(' ');
 const PLATZ = { l: 17, ml: 34, m: 50, mr: 66, r: 83 }, WETTER = 'nacht abend regen schnee rauch brand birken fahne'.split(' ');
 /* Was sie tragen: [bis Jahr, Kleid und Hut], der letzte Eintrag gilt weiter */
 const MODE = {
@@ -1400,7 +1416,9 @@ const SACHE = {
   boot: (k, s) => an(k, 0, 0, s, () => { koerper(k, [[-46, -18], [0, -10], [48, -20], [34, 0], [-34, 0]], .5, 2.2); }), panzer: (k, s) => an(k, 0, 0, s, () => { koerper(k, [[-70, -4], [-78, -20], [-66, -34], [66, -34], [78, -20], [68, -4]], 1, 2); for (let i = 0; i < 6; i++) koerper(k, rund(-50 + i * 20, -15, 8, 8, 9), .2, 1.6); eck(k, [[-70, -34], [-60, -52], [50, -52], [72, -34]], .5, 2.2); eck(k, [[-34, -52], [-28, -74], [26, -74], [34, -52]], .5, 2.2); quader(k, 28, -68, 66, 7, .7, 1.8); }), tank: (k, s) => an(k, 0, 0, s, () => { koerper(k, [[-84, -8], [-96, -30], [-60, -64], [30, -70], [92, -54], [86, -26], [54, 0], [-60, 2]], .5, 3); umriss(k, [[-76, -12], [-84, -30], [-54, -54], [28, -60], [80, -48], [74, -26], [48, -9]], 2); for (let i = 0; i < 14; i++) { const a = i / 14; strichlage(k, -80 + a * 160, -60 + Math.abs(a - .6) * 14, -78 + a * 160, -60, 2, 9, 1, 2.4); } quader(k, -20, -42, 34, 24, .8, 2); quader(k, 10, -34, 44, 7, 1, 1.6); }),
   kanone: (k, s) => an(k, 0, 0, s, () => { strich(k, [[-10, -34], [70, -96]], 11, 'gleich'); koerper(k, rund(-14, -26, 26, 26, 12), .3, 3); for (let i = 0; i < 6; i++) { const a = i * 1.05; linie(k, -14, -26, -14 + Math.cos(a) * 24, -26 + Math.sin(a) * 24, 2.4); } linie(k, -30, -30, -84, 0, 7); }),
   explosion: (k, s) => an(k, 0, 0, s, () => { const p = Array.from({ length: 22 }, (_, i) => { const a = -i / 21 * 3.14, r = i % 2 ? 92 + RR() * 30 : 42; return [Math.cos(a) * r * .8, Math.sin(a) * r]; }); flaeche(k, p.flatMap(q => [q, q])); flaeche(k, p.map(([x, y]) => [x * .56, y * .56]), PAP); spritzer(k, 0, -60, 110, 34, 4); }), scheinwerfer: (k, s) => { for (const [a, b] of [[-.5, .9], [.1, 1], [.6, .8]]) { k.save(); k.rotate(a); kegel(k, 0, 0, 0, 0); k.fillStyle = 'rgba(241,233,215,.3)'; k.beginPath(); k.moveTo(-3, 0); k.lineTo(3, 0); k.lineTo(26 * s, -420 * s * b); k.lineTo(-26 * s, -420 * s * b); k.fill(); k.restore(); } },
-  flak: (k, s) => { for (let i = 0; i < 7; i++) { const x = (RR() - .5) * 300 * s, y = -RR() * 150 * s, r = (7 + RR() * 9) * s; flaeche(k, rund(x, y, r, r * .8, 8).map(q => [q[0] + (RR() - .5) * r * .7, q[1] + (RR() - .5) * r * .7])); spritzer(k, x, y, r * 2.2, 6, 2); } }, kreuz: (k, s) => { linie(k, 0, 0, 0, -60 * s, 6 * s); linie(k, -20 * s, -42 * s, 20 * s, -42 * s, 6 * s); }, litfass: (k, s) => an(k, 0, 0, s, () => { quader(k, -30, -128, 60, 128, .1, 2.2); eck(k, [[-36, -128], [0, -148], [36, -128]], 1, 2); for (const [x, y, w, h, t] of [[-28, -120, 32, 44, .5], [6, -112, 22, 36, 1], [-24, -68, 46, 52, .3]]) quader(k, x, y, w, h, t, 1.4); toene(k, -30, -128, 14, 128, .24); }),
+  flak: (k, s) => { for (let i = 0; i < 7; i++) { const x = (RR() - .5) * 300 * s, y = -RR() * 150 * s, r = (7 + RR() * 9) * s; flaeche(k, rund(x, y, r, r * .8, 8).map(q => [q[0] + (RR() - .5) * r * .7, q[1] + (RR() - .5) * r * .7])); spritzer(k, x, y, r * 2.2, 6, 2); } }, /* Das Tor von Thiepval (Lutyens, 1932): Blöcke in Stufen, ein hoher Bogen in der Mitte */
+  thiepval: (k, s) => an(k, 0, 0, s, () => { const B = (x, b, h) => [[x - b, 0], [x - b, 0], [x - b, 0], [x - b, -h], ...Array.from({ length: 9 }, (_, i) => [x - Math.cos(i / 8 * 3.1416) * b, -h - Math.sin(i / 8 * 3.1416) * b]), [x + b, -h], [x + b, 0], [x + b, 0], [x + b, 0]]; for (const [b, u, o, q] of [[104, 0, 60, .34], [80, 60, 100, .42], [54, 100, 142, .34], [36, 142, 170, .42], [26, 170, 182, .3]]) { quader(k, -b, -o, b * 2, o - u, q, 2); quader(k, -b - 2, -o - 3, b * 2 + 4, 5, 0, 1.2); } for (const x of [-78, 78]) flaeche(k, B(x, 12, 30)); for (const x of [-46, 46]) flaeche(k, B(x, 8, 34)); flaeche(k, B(0, 25, 86)); flaeche(k, B(4, 15, 78), PAP); for (const x of [-38, 38]) umriss(k, rund(x, -120, 7, 7, 10), 1.4); for (let i = 0; i < 4; i++) linie(k, -112 - i * 5, i * 3, 112 + i * 5, i * 3, 1.1); linie(k, 0, -182, 0, -206, 1.8); }),
+  kreuz: (k, s) => { linie(k, 0, 0, 0, -60 * s, 6 * s); linie(k, -20 * s, -42 * s, 20 * s, -42 * s, 6 * s); }, litfass: (k, s) => an(k, 0, 0, s, () => { quader(k, -30, -128, 60, 128, .1, 2.2); eck(k, [[-36, -128], [0, -148], [36, -128]], 1, 2); for (const [x, y, w, h, t] of [[-28, -120, 32, 44, .5], [6, -112, 22, 36, 1], [-24, -68, 46, 52, .3]]) quader(k, x, y, w, h, t, 1.4); toene(k, -30, -128, 14, 128, .24); }),
   bett: (k, s) => an(k, 0, 0, s, () => { strich(k, [[-72, 0], [-72, -62]], 4, 'gleich'); strich(k, [[72, 0], [72, -44]], 4, 'gleich'); koerper(k, [[-74, -14], [-70, -34], [-20, -40], [66, -36], [76, -14]], 0, 2.2); koerper(k, [[-68, -34], [-66, -52], [-34, -52], [-32, -36]], .06, 1.8); lasur(k, [[-20, -34], [70, -30], [74, -14], [-20, -14]], .2); }), klavierhocker: 0, tafel: (k, s) => { quader(k, -44 * s, -70 * s, 88 * s, 56 * s, 1, 2.6); for (let i = 0; i < 4; i++) strich(k, [[-36 * s, (-60 + i * 11) * s], [(6 + RR() * 26) * s, (-60.6 + i * 11) * s]], 1.6, 'gleich', HL); },
   koffer: (k, s) => an(k, 0, -60 * s, s, () => ding(k, 'koffer', 0, 0)), fahrrad: (k, s) => an(k, 0, 0, s, () => { for (const x of [-32, 32]) umriss(k, rund(x, -22, 22, 22, 14), 2.4); strich(k, [[-32, -22], [-10, -54], [22, -52], [32, -22]], 2.6, 'gleich'); strich(k, [[-32, -22], [0, -22], [22, -52]], 2.4, 'gleich'); strich(k, [[0, -22], [-10, -54], [-14, -62]], 2.4, 'gleich'); strich(k, [[-22, -62], [-6, -62]], 5, 'gleich'); strich(k, [[22, -52], [18, -66], [8, -68]], 2.6, 'gleich'); }), krokodil: (k, s) => an(k, 0, 0, s, () => { koerper(k, [[-80, -4], [-40, -14], [-6, -20], [26, -16], [44, -20], [84, -10], [84, -4], [40, 0], [-30, 2]], .8, 2.2); strichlage(k, -50, -14, 24, -19, 3, -6, 13, 2); flaeche(k, rund(38, -20, 4, 4, 7)); }),
   papagei: (k, s) => an(k, 0, 0, s, () => { linie(k, 0, 0, 0, -50, 4); linie(k, -22, -50, 22, -50, 4); koerper(k, [[-8, -52], [-14, -76], [-4, -98], [10, -100], [18, -90], [12, -84], [12, -66], [2, -52], [-6, -30], [-12, -32]], .5, 2); flaeche(k, [[14, -94], [24, -88], [16, -82]]); flaeche(k, rund(8, -92, 2, 2, 6)); strich(k, [[-8, -78], [-4, -64], [-8, -48]], 3); }), bruch: (k, s) => an(k, 0, 0, s, () => { rauch(k, [0, -20], [-40, -150], 34); flugzeug(k, 'taube', 0, -28, 11, { gier: 30, nick: -46, roll: 30, laeuft: 0, kaputt: 1, kopfe: 0 }); for (let i = 0; i < 12; i++) { const x = (RR() - .5) * 150; linie(k, x, -4, x + (RR() - .5) * 46, -8 - RR() * 26, 2 + RR() * 2); } spritzer(k, 0, -8, 80, 22, 3); }),
@@ -1482,11 +1500,12 @@ const ROEM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', '
 const B = { m: 'menue', L: null, alben: [], blaetter: 0, z: [], y: 0, yz: 0, wahl: null, warten: 0, t: 0, neu: 0, heft: null, frage: 0, zieh: null };
 
 /* ----- Spielstand ----- */
-function b_lies() {
+function gespeichert() {
   let s = null; try { s = JSON.parse(localStorage.getItem('sq_k2') || 'null'); } catch { s = null; }
   if (!s || s.v !== 1) s = { v: 1, L: null, alben: [] };
-  B.alben = Array.isArray(s.alben) ? s.alben : []; B.L = s.L && s.L.v === 1 && s.L.d ? s.L : null;
+  return { alben: Array.isArray(s.alben) ? s.alben : [], L: s.L && s.L.v === 1 && s.L.d ? s.L : null };
 }
+const b_lies = () => Object.assign(B, gespeichert());
 function b_sichere() { try { localStorage.setItem('sq_k2', JSON.stringify({ v: 1, L: B.L, alben: B.alben })); } catch { /* Speicher voll oder gesperrt: weiterspielen geht trotzdem */ } }
 
 /* ----- Schriften ----- */
@@ -1558,6 +1577,7 @@ function neuesBlatt(art) { if (!(art in ART)) art = 'maschine'; B.blatt = art; B
 const ortVon = L => L.wo || STN[L.stn]?.ort || '';
 function weiter() { // der nächste Schritt im Leben
   if (B.nachher) { const f = B.nachher; B.nachher = null; return f(); } // Blätter eines Einsatzes: danach geht es dort weiter
+  if (B.probe) return probeEnde();
   b_sichere(); let s;
   try { s = schritt(B.L); } catch (e) { console.error(e); return fehler('Dieses Leben ist an eine Stelle geraten, die es nicht geben dürfte.'); }
   B.wahl = null; B.danach = null; B.ab = null;
@@ -1589,6 +1609,7 @@ function hole() {
   if (z.k === 'blatt') { if (B.z.some(q => q.k !== 'klein')) neuesBlatt(z.b); else { B.blatt = z.b in ART ? z.b : 'maschine'; const alt = B.z; B.z = []; alt.forEach(q => setzeZeile({ k: q.k, t: q.t })); } return hole(); }
   if (z.k === 'bild') { setzeBild(z.t, z.r); return hole(); } // das Bild kommt zusammen mit der nächsten Zeile
   if (z.k === 'wahl') { B.wahl = z.o; B.danach = i => { const t = z.o[i]; B.ab.waehle(i); antwort(t); hole(); }; return; }
+  if (z.k === 'einsatz') return fuss(z.id);
   zeile(z);
 }
 function zeile(z) { if (z.k === 'rede') setzeRede(z.w, z.t, z.m); else setzeZeile({ k: z.k, t: z.t }); }
@@ -1628,20 +1649,31 @@ function logbuch() {
 function klappe(i) { if (B.heft.offen === i) return heftAuf(3); Promise.all(Array.from({ length: 14 }, (_, n) => k2Lade(n))).then(() => { if (B.heft?.n === 3) heftAuf(3, i); }, () => { }); }
 function neu() { if (B.L && !B.frage) { B.frage = 1; return; } B.frage = 0; B.L = neuesLeben(Math.random() * 2 ** 31 | 0); B.fakten = undefined; fortsetzen(); }
 
-/* ----- Probe: ein Einsatz zu Fuß (src/k2/boden) -----
-   Läuft mit einem geliehenen Leben, das nie gespeichert wird: Vorspann als Blatt, dann der Einsatz, mittendrin Blätter mit Entscheidungen, am Ende die Meldung. */
-function probe(id = 'niemandsland') {
-  B.m = 'warten'; Promise.all([k2Skript('boden'), k2Lade(0), k2Lade(1), k2Lade(2)]).then(() => { if (B.m !== 'warten') return; const D = K2.boden.EINSAETZE[id], L = B.L = neuesLeben(1116); B.probe = 1; L.d = D.datum; L.stn = D.stn; B.fakten = undefined; blaetter(D.szenen.vor, () => los_(D)); }, () => fehler('Der Einsatz ließ sich nicht laden. Bitte die Verbindung prüfen.', () => probe(id)));
+/* ----- Zu Fuß: ein Einsatz aus src/k2/boden -----
+   Die Zeile „! name“ in einer Szene führt hierher. Im Leben darf man sich die Nacht auch erzählen lassen. Gespeichert ist der Stand vor der Szene: Wer aufhört, fängt sie später neu an.
+   Unterwegs kommen Blätter mit Entscheidungen. Sie spielen auf einer Kopie des Lebens; in die Akte kommt nur, was der Einsatz am Ende meldet.
+   Die Probe im Menü ist dieselbe Szene mit einem geliehenen Leben, das nie gespeichert wird. */
+function fuss(id) { if (B.probe) return holeEinsatz(id); B.wahl = ['Losgehen. Du führst Hannes selbst, zu Fuß.', 'Die Nacht nur erzählen lassen.']; B.danach = i => { if (i) hole(); else holeEinsatz(id); }; }
+function holeEinsatz(id) {
+  const ab = B.ab; B.m = 'warten';
+  k2Skript('boden').then(() => { if (B.m !== 'warten' || B.ab !== ab) return; B.sagt = 'Es wird Nacht …'; setTimeout(() => { B.sagt = ''; if (B.m === 'warten' && B.ab === ab) einsatz(K2.boden.EINSAETZE[id], ab); }, 120); }, // erst ein Bild lang der Satz, dann das Gelände: Das dauert auf alten Handys einen Moment
+    () => { if (B.m !== 'warten' || B.ab !== ab) return; B.m = 'blatt'; setzeZeile({ k: 'klein', t: 'Der Einsatz ließ sich nicht laden. Bitte die Verbindung prüfen.' }); fuss(id); });
 }
-/* Erst ein Bild lang „Es wird Nacht“, dann das Gelände zeichnen: Das dauert auf alten Handys einen Moment */
-const los_ = D => { B.m = 'warten'; B.sagt = 'Es wird Nacht …'; setTimeout(() => { if (B.m !== 'warten') return; B.sagt = ''; einsatz(D); }, 120); };
-const einsatz = D => { B.m = 'einsatz'; K2.boden.starte(D, { touch: B.touch, szene: (n, zurueck) => blaetter(D.szenen[n], () => { B.m = 'einsatz'; zurueck(Object.fromEntries(Object.keys(B.L.buch).map(k => [k, 1]))); }), fertig: (S, wie) => probeEnde(D, S, wie) }); };
-function blaetter(t, danach) { B.m = 'blatt'; neuesBlatt('maschine'); B.nachher = danach; spielAb(ablauf(B.L, t, {})); }
-function probeEnde(D, S, wie) {
-  if (wie === 'schluss') return probeZu(); const { w, zahl } = K2.boden.bericht(S); for (const k of Object.keys(w)) if (k.startsWith('nl_')) merke(B.L, k); if (wie === 'gefangen') delete B.L.buch.nl_bleibt;
-  blaetter(D.szenen[{ heim: 'heim', allein: 'verlassen', gefangen: 'gefangen' }[wie]].replace(/§(\w+)/g, (_, k) => zahl[k]), () => { B.m = 'blatt'; neuesBlatt('formular'); setzeZeile({ k: 'amt', t: 'Ende der Probe' }); setzeZeile({ k: 'text', t: D.nachwort }); for (const z of B.z) z.s = z.n; B.wahl = ['Noch einmal', 'Zurück zum Menü']; B.danach = i => { B.wahl = null; if (i) probeZu(); else { B.L.buch = {}; los_(D); } }; });
+function einsatz(D, ab) {
+  const kopie = JSON.stringify(B.L), blatt = f => { B.m = 'blatt'; neuesBlatt('maschine'); f(); }; B.m = 'einsatz';
+  K2.boden.starte(D, { touch: B.touch,
+    szene: (n, war, zurueck) => { const L = JSON.parse(kopie), schon = new Set(Object.keys(L.buch)); for (const k in war) if (war[k]) L.buch[k] = { d: L.d }; B.nachher = () => { B.m = 'einsatz'; zurueck(Object.fromEntries(Object.keys(L.buch).filter(k => !schon.has(k)).map(k => [k, 1]))); }; blatt(() => spielAb(ablauf(L, D.szenen[n], {}))); },
+    fertig: (S, wie) => { if (wie === 'schluss') return raus(); ab.melde({ aus: wie, ...K2.boden.bericht(S, wie) }); blatt(() => spielAb(ab)); } });
 }
-function probeZu() { B.probe = 0; B.nachher = null; b_lies(); menue(); }
+function raus() { B.probe = 0; B.nachher = null; B.sagt = ''; b_lies(); menue(); } // zurück ins Menü, das Leben steht wieder dort, wo es gespeichert ist
+function probe(id = 'niemandsland', nochmal = 0) {
+  B.m = 'warten'; Promise.all([k2Skript('boden'), k2Lade(0), k2Lade(1), k2Lade(2)]).then(() => { if (B.m !== 'warten') return;
+    const L = B.L = neuesLeben(1116), s = SZ[id]; B.probe = id; L.akt = s.akt; L.d = s.z[0]; L.stn = s.wo.at(-1); person(L, 'egon').kennt = 1; B.fakten = undefined; szene({ id, r: {} });
+    if (nochmal) for (let z = null; z?.k !== 'einsatz'; z = B.ab.weiter()) if (z?.k === 'wahl') B.ab.waehle(0);
+    if (nochmal) fuss(id); // gleich zum Losgehen
+  }, () => fehler('Der Einsatz ließ sich nicht laden. Bitte die Verbindung prüfen.', () => probe(id)));
+}
+function probeEnde() { const id = B.probe; B.m = 'blatt'; neuesBlatt('formular'); setzeZeile({ k: 'amt', t: 'Ende der Probe' }); setzeZeile({ k: 'text', t: 'Im Leben von Hannes Wieland kommt diese Nacht, wenn er im November 1916 an der Westfront fliegt und Egon kennt. Was in ihr geschieht, steht danach in seiner Akte, bis 1955.' }); for (const z of B.z) z.s = z.n; B.wahl = ['Noch einmal', 'Zurück zum Menü']; B.danach = i => { B.wahl = null; if (i) raus(); else probe(id, 1); }; }
 
 function rahmen(x, y, w, h, c = 'rgba(30,27,23,.95)') { g.fillStyle = c; g.strokeStyle = 'rgba(236,228,207,.55)'; g.lineWidth = 1.2; g.beginPath(); g.roundRect(x, y, w, h, 4); g.fill(); g.stroke(); }
 function schreib(s, x, y, px, f, c, al = 'left', w = 400) { schrift(px, f, w); g.textAlign = al; g.fillStyle = c; g.fillText(s, x, y); }
@@ -1748,11 +1780,11 @@ function ab(x, y, ...r) { if (B.m === 'einsatz') return K2.boden.ab(x, y, ...r);
 function zieh(x, y, id) { if (B.m === 'einsatz') return K2.boden.zieh(x, y, id); const z = B.zieh; if (!z) return; if (Math.abs(y - z.y) > 9) z.weit = 1; if (z.weit && (B.max > 0 || B.y > 0)) { B.y = B.yz = Math.max(0, Math.min(B.max || 0, z.y0 + z.y - y)); B.frei = 1; } }
 function los(x, y, id) { if (B.m === 'einsatz') return K2.boden.los(x, y, id); const z = B.zieh; B.zieh = null; if (z && !z.weit) tipp(x, y); }
 /* Zurück: Heft zu, sonst ins Menü, von dort zur Auswahl der Kampagne */
-function zurueck() { if (B.m === 'einsatz' && K2.boden.zurueck()) return true; if (B.probe) { probeZu(); return true; } if (B.heft) { B.heft = null; B.frei = 0; B.y = B.yz = 0; return true; } if (B.m === 'menue') { k2Zu(); return true; } b_lies(); menue(); return true; }
+function zurueck() { if (B.m === 'einsatz' && K2.boden.zurueck()) return true; if (B.probe) { raus(); return true; } if (B.heft) { B.heft = null; B.frei = 0; B.y = B.yz = 0; return true; } if (B.m === 'menue') { k2Zu(); return true; } raus(); return true; }
 function auf() { b_lies(); menue(); B.ein = 0; return schriften(); }
 /* Für die Auswahl der Kampagne: das Titelplakat drucken, sobald seine Schriften da sind, und sagen, wo das Leben steht */
 function vor() { return schriften(SCHRIFTEN.filter(([, f]) => ['jost', 'jost-fett', 'league-gothic'].includes(f))).then(() => { if (!B.titel) B.titel = new Plakat(PLAKATE[0]); }); }
-function stand() { b_lies(); return B.L ? `${nameVon(B.L, B.L.held)}, ${monatText(B.L.d)}` : B.alben.length ? `${B.alben.length === 1 ? 'Ein Leben' : B.alben.length + ' Leben'} im Logbuch` : ''; }
+function stand() { const { L, alben } = gespeichert(); return L ? `${nameVon(L, L.held)}, ${monatText(L.d)}` : alben.length ? `${alben.length === 1 ? 'Ein Leben' : alben.length + ' Leben'} im Logbuch` : ''; } // fasst das laufende Leben nicht an: Die Auswahl fragt manchmal erst, wenn man schon spielt
 /* Werkzeug für die Einsätze zu Fuß (src/k2/boden): derselbe Zufall, dieselben Pinsel. malen(saat, maß, f) stellt den Pinsel ein und danach zurück */
 function malen(saat, mass, f) { const R0 = RR, M0 = MS; RR = wuerfler(saat); MS = mass; try { return f(); } finally { RR = R0; MS = M0; } }
 K2.werk = { wuerfler, leinwand, stift, kacheln, malen, strich, umriss, flaeche, lasur, koerper, rund, strichlage, spritzer, blase, linie, eck, SW, PAP, GR, schreib, schrift, umbruch, rahmen, papier, TINTE, ROT, CREME, GRAU };

@@ -15,7 +15,7 @@ const aktAm = d => +Object.keys(AKTZEIT).find(n => spanne(AKTZEIT[n])[1] >= d) |
 
 function nimmAkt(A) {
   if (AKTE[A.nr]) return; AKTE[A.nr] = A; A.z = spanne(A.zeit);
-  Object.assign(FAKTEN, A.fakten);
+  Object.assign(FAKTEN, A.fakten); Object.assign(EINS, A.einsaetze);
   for (const [id, S] of Object.entries(A.stationen || {})) { S.id = id; S.akt = A.nr; S.z = spanne(S.zeit); S.weiter = (S.weiter || '').split(' ').filter(Boolean); if (S.erbe) S.erbe = S.erbe.split(' '); STN[id] = S; }
   for (const s of A.szenen || []) { s.akt = A.nr; s.z = spanne(s.zeit || A.zeit); s.wo = s.bei ? s.bei.split(' ') : null; if (SZ[s.id]) throw new Error('Szene doppelt: ' + s.id); SZ[s.id] = s; }
   A.tage = {}; for (const s of A.szenen || []) if (s.art === 'tag') (A.tage[s.z[0]] ??= []).push(s);
@@ -142,6 +142,6 @@ function spiele(L, s) {
 /* Bilanz am Ende des Lebens */
 function bilanz(L) {
   return { stationen: L.weg.length, held: L.held, erben: L.erben, tatsachen: Object.keys(L.buch).length, versaeumt: Object.keys(L.verp).length,
-    wahr: Object.entries(L.wahr).map(([k, a]) => [WAHR[k].f, WAHR[k].a[a][1]]),
+    wahr: Object.entries(L.wahr).filter(([k]) => wenn(WAHR[k].wenn, { L })).map(([k, a]) => [WAHR[k].f, WAHR[k].a[a][1]]),
     leute: Object.keys(LEUTE).filter(p => !LEUTE[p].real && p !== 'hannes' && eigen(L, p, 'kennt') && (LEUTE[p].geb || L.leute[p]?.geb)) };
 }

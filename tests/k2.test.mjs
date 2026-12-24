@@ -70,6 +70,7 @@ function boot(ls = new Map(), fehlt = '') {
 /* Auswahl der Kampagne: laufen lassen, bis die Risskante steht */
 const fahr = spiel => { for (let i = 0; i < 60 && spiel.st === 'wahl'; i++) spiel.wahlR(.03); };
 const auf2 = async spiel => { spiel.wahlTap(240, 740); await ruhe(); fahr(spiel); };
+const warte = () => new Promise(r => setTimeout(r, 160)); // so lange steht „Es wird Nacht …“
 const ruhe = async () => { for (let i = 0; i < 12; i++) await Promise.resolve(); await new Promise(r => setImmediate(r)); };
 
 test('K2: Auswahl öffnet die zweite Kampagne, Akte kommen erst bei Bedarf, ganze Leben lassen sich zu Ende klicken', async () => {
@@ -82,7 +83,8 @@ test('K2: Auswahl öffnet die zweite Kampagne, Akte kommen erst bei Bedarf, ganz
     const alt = Math.random; Math.random = () => +saat; U.tipp(240, 570); Math.random = alt; await ruhe(); assert.equal(B.m, 'akt');
     let blatt = 0, heft = 0, letzt = 0;
     for (let n = 0; n < 6000 && B.m !== 'ende'; n++) {
-      if (B.m === 'warten') { await ruhe(); continue; }
+      if (B.m === 'warten') { await ruhe(); if (B.sagt) await warte(); continue; }
+      if (B.m === 'einsatz') { globalThis.K2.boden.lauf.S.aus = n % 2 ? 'heim' : 'allein'; for (let i = 0; i < 60 && B.m === 'einsatz'; i++) U.zeig(.05); assert.equal(B.m, 'blatt'); continue; } // eine Nacht zu Fuß, hier im Zeitraffer
       if (B.m === 'akt') { B.pl = null; U.tipp(240, 300); continue; } // Drucken dauert ohne Grafikkarte zu lang
       for (const z of B.z) z.s = z.n; B.auf = 1;
       if (n % 40 === 0) { spiel.k2R(); B.auf = 1; }
@@ -127,7 +129,7 @@ test('K2: Kaputter Spielstand und fehlende Dateien bringen nichts zum Absturz', 
 
 test('K2: Die Probe „Niemandsland“ läuft aus dem Menü bis zur Meldung und rührt den Spielstand nicht an', async () => {
   const leben = JSON.stringify({ v: 1, L: { ...K.neuesLeben(5), d: '1913-04-02' }, alben: [] }), ls = new Map([['sq_k2', leben]]), { spiel, geladen } = boot(ls); await auf2(spiel); const Z = globalThis.K2, U = Z.buehne, B = U.B; U.zeig(.016);
-  const bis = async (wahl = 0) => { for (let i = 0; i < 200 && B.m === 'blatt'; i++) { for (const z of B.z) z.s = z.n; B.auf = 1; if (B.wahl) { U.zeig(.016); B.auf = 1; const kn = B.wahl.kn; U.tipp(240, kn[Math.min(wahl, kn.length - 1)].y + 10); if (B.sagt) return; } else U.tipp(240, 400); } }, warte = () => new Promise(r => setTimeout(r, 160));
+  const bis = async (wahl = 0) => { for (let i = 0; i < 200 && B.m === 'blatt'; i++) { for (const z of B.z) z.s = z.n; B.auf = 1; if (B.wahl) { U.zeig(.016); B.auf = 1; const kn = B.wahl.kn; U.tipp(240, kn[Math.min(wahl, kn.length - 1)].y + 10); if (B.sagt) return; } else U.tipp(240, 400); } };
   assert.ok(!geladen.includes('boden'), 'kommt erst bei Bedarf'); U.tipp(240, 630); await ruhe(); assert.ok(geladen.includes('boden')); assert.equal(B.m, 'blatt'); await bis(); await warte(); assert.equal(B.m, 'einsatz');
   const F = Z.boden, S = () => F.lauf.S, bild = n => { for (let i = 0; i < n; i++) U.zeig(1 / 40); }; bild(20); assert.equal(S().aus, '');
   /* zwei Daumen: links gehen, rechts zielen und loslassen */
@@ -143,8 +145,34 @@ test('K2: Die Probe „Niemandsland“ läuft aus dem Menü bis zur Meldung und 
   U.tipp(240, 630); await ruhe(); await bis(); await warte(); bild(2); S().held.wunden = 4; S().aus = 'gefangen'; for (let i = 0; i < 40; i++) U.zeig(.05); assert.equal(B.m, 'einsatz'); U.ab(240, 400, 1, 'touch', 0); assert.equal(S().aus, ''); assert.equal(S().held.wunden, 0); spiel.appBack(); U.ab(240, 380 + 3 * 64 + 20, 1, 'touch', 0); assert.equal(B.m, 'menue'); assert.equal(ls.get('sq_k2'), leben);
 });
 
-test('K2: Alle Blätter des Einsatzes lassen sich in jeder Antwort zu Ende spielen', () => {
-  const quelle = {}; new Function('K2', bundleK2().boden)(Object.assign(quelle, globalThis.K2)); let n = 0;
-  for (const D of Object.values(quelle.boden.EINSAETZE)) for (const [name, t] of Object.entries(D.szenen)) for (const vor of [[], ['nl_bein', 'nl_wasser'], ['nl_beinab', 'nl_granaten', 'nl_wehrlos'], ['nl_egonweg', 'nl_keinschuss']]) for (let w = 0; w < 3; w++) { const L = quelle.neuesLeben(3); L.d = D.datum; L.stn = D.stn; for (const k of vor) L.buch[k] = { d: L.d }; const a = quelle.ablauf(L, t.replace(/§\w+/g, '4'), {}); let z = 0; for (let q; q = a.weiter();) { z++; if (q.k === 'wahl') a.waehle(Math.min(w, q.o.length - 1)); } assert.ok(z > 1, name); n++; }
+test('K2: Alle Blätter des Einsatzes lassen sich in jeder Antwort zu Ende spielen, auch die davor und danach', () => {
+  const Z = {}; new Function('K2', bundleK2().boden)(Object.assign(Z, K)); let n = 0;
+  for (const id in Z.boden.EINSAETZE) {
+    const D = Z.boden.EINSAETZE[id], leben = vor => { const L = K.neuesLeben(3); L.akt = 2; L.d = K.SZ[id].z[0]; L.stn = 'kag'; L.leute.egon = { kennt: 1 }; for (const k of vor) L.buch[k] = { d: L.d }; return L; };
+    const spiel = (a, w, m) => { let z = 0; for (let q; q = a.weiter();) { z++; if (q.t && q.k !== 'bild') assert.doesNotMatch(q.t, /[§$[\]{}|]|undefined/); if (q.k === 'wahl') a.waehle(Math.min(w, q.o.length - 1)); if (q.k === 'einsatz' && m) a.melde(m); } n++; return z; };
+    for (const [name, t] of Object.entries(D.szenen)) for (const vor of [[], ['nl_egonweg'], ['bruch_geholfen']]) for (let w = 0; w < 3; w++) assert.ok(spiel(K.ablauf(leben(vor), t, {}), w) > 1, name);
+    for (const aus of ['heim', 'allein', 'gefangen']) for (const w of [{ nl_bein: 1, nl_wasser: 1 }, { nl_beinab: 1, nl_granaten: 1, nl_wehrlos: 1, nl_wunden: 1 }, { nl_egonweg: 1, nl_keinschuss: 1 }]) for (const i of [0, 1]) assert.ok(spiel(K.spiele(leben([]), { art: 'szene', id, r: {} }), i, { aus, w, zahl: { zeit: 40 } }) > 8, aus);
+    for (let i = 0; i < 20; i++) { const L = leben([]); L.r = i * 7919; spiel(K.spiele(L, { art: 'szene', id, r: {} }), i % 2); assert.ok(['nl_bein', 'nl_beinab', 'nl_egonweg', 'nl_gefangen'].some(f => L.buch[f]), 'auch erzählt hat die Nacht einen Ausgang'); }
+  }
   assert.ok(n > 60);
+});
+
+test('K2: Die Nacht im Niemandsland gehört zum Leben: spielen, abbrechen, erzählen lassen, gefangen werden', async () => {
+  const L0 = K.neuesLeben(21); Object.assign(L0, { akt: 2, d: '1916-11-15', stn: 'eind', bis: '1916-12-31', zug: 3, zu: [{ d: '1916-11-16', bis: '1916-11-16', s: 'niemandsland' }] }); L0.leute.egon = { kennt: 1, bez: 1 };
+  const alt = JSON.stringify({ v: 1, L: L0, alben: [] }), ls = new Map([['sq_k2', alt]]), { spiel, geladen } = boot(ls); await auf2(spiel); const U = globalThis.K2.buehne, B = U.B;
+  const waehle = i => { for (const z of B.z) z.s = z.n; U.zeig(.016); B.auf = 1; U.tipp(240, B.wahl.kn[i].y + 10); };
+  const bis = async t => { for (let i = 0; i < 200; i++) { if (B.m !== 'blatt') return; for (const z of B.z) z.s = z.n; if (B.wahl && t.test(B.wahl[0])) return; if (B.wahl) waehle(0); else U.tipp(240, 400); } };
+  const auf = async () => { U.tipp(240, 510); await ruhe(); assert.equal(B.m, 'blatt'); assert.equal(B.L.ges.niemandsland, 1); await bis(/^Losgehen/); assert.match(B.wahl[1], /erzählen/); };
+  /* aufhören: Das Leben steht wieder vor der Szene */
+  U.zeig(.016); await auf(); assert.ok(!geladen.includes('boden'), 'kommt erst beim Losgehen'); waehle(0); await ruhe(); assert.equal(B.m, 'warten'); await warte(); assert.equal(B.m, 'einsatz'); const F = globalThis.K2.boden, S = () => F.lauf.S;
+  U.zeig(.02); spiel.appBack(); assert.equal(F.lauf.pause, 1); U.ab(240, 380 + 3 * 64 + 20, 1, 'touch', 0); assert.equal(B.m, 'menue'); assert.equal(ls.get('sq_k2'), alt); assert.equal(B.L.ges.niemandsland, undefined);
+  /* spielen: Die Antwort im Trichter kommt erst am Ende in die Akte, Merker gar nicht */
+  await auf(); waehle(0); await ruhe(); await warte(); S().leute = S().leute.filter(m => !m.ki); S().held.x = 300; S().held.y = 1505; for (let i = 0; i < 4; i++) U.zeig(.02); assert.equal(B.m, 'blatt'); await bis(/^Ihm das Wasser/); waehle(0); await bis(/^nichts$/); assert.equal(B.m, 'einsatz'); assert.equal(S().w.nl_wasser, 1); assert.equal(B.L.buch.nl_wasser, undefined);
+  S().w.nl_laut = 1; S().aus = 'heim'; for (let i = 0; i < 60 && B.m === 'einsatz'; i++) U.zeig(.05); assert.equal(B.m, 'blatt'); for (const f of ['nl_wasser', 'nl_bein', 'nl_keinschuss']) assert.ok(B.L.buch[f], f); assert.equal(B.L.buch.nl_laut, undefined); assert.equal(B.L.buch.nl_bein.o, 'An der Ancre');
+  for (let i = 0; i < 40 && B.L.d < '1916-11-17'; i++) { for (const z of B.z) z.s = z.n; if (B.wahl) waehle(0); else U.tipp(240, 400); await ruhe(); } assert.ok(B.L.d > '1916-11-16', 'das Leben geht weiter'); assert.ok(JSON.parse(ls.get('sq_k2')).L.buch.nl_bein, 'und ist gespeichert');
+  /* gefangen: gleich danach ist er in England, und Egon ist fort */
+  ls.set('sq_k2', alt); U.zurueck(); await auf(); waehle(0); await ruhe(); await warte(); S().aus = 'gefangen'; for (let i = 0; i < 40; i++) U.zeig(.05); U.ab(240, 380 + 2 * 64 + 20, 1, 'touch', 0); if (B.m === 'einsatz') F.lauf.fertig(S(), 'gefangen');
+  assert.equal(B.m, 'blatt'); for (let i = 0; i < 40 && B.L.stn !== 'gefa'; i++) { for (const z of B.z) z.s = z.n; U.tipp(240, 400); } assert.equal(B.L.stn, 'gefa'); assert.equal(B.L.d, '1916-11-16'); assert.equal(B.L.leute.egon.fort, 1); assert.ok(B.L.buch.nl_gefangen);
+  /* erzählen lassen */
+  ls.set('sq_k2', alt); U.zurueck(); await auf(); const zeilen = B.z.length; waehle(1); assert.equal(B.m, 'blatt'); assert.ok(B.z.length > zeilen); await bis(/^nichts$/); assert.ok(['nl_bein', 'nl_beinab', 'nl_egonweg', 'nl_gefangen'].some(f => B.L.buch[f]));
 });

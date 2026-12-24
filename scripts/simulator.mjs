@@ -65,11 +65,13 @@ export function pruefeDaten(K) {
       if (o.k === 'rede' && o.m) for (const q of K.pruefeBild('leer | held ' + o.m)) sagt('Rede: ' + q, wo);
       beding(o.c, wo, rollen); if (o.t) satz(o.t); if (o.k === 'dann') wirkung(o.e, wo, rollen); if (o.k === 'rede' && !K.STATIST[o.w]) mensch(o.w, wo, rollen);
       if (o.k === 'geh' && o.z !== 'ende' && !(o.z in T.marke)) sagt('Marke fehlt: ' + o.z, wo);
+      if (o.k === 'einsatz') { const E = K.EINS[o.e]; if (!E) { sagt('unbekannter Einsatz ' + o.e, wo); continue; } for (const f of E.meldet.split(' ')) gesetzt.set(f, wo);
+        for (const q of E.raffer) { wirkung(q.w, wo, rollen); satz(q.t); if (!(q.aus in T.marke)) sagt('Marke fehlt: ' + q.aus, wo); for (const w of K.liesWirkung(q.w)) if (w.a !== 'fakt' || !E.meldet.split(' ').includes(w.n)) sagt('Der Zeitraffer erzählt, was der Einsatz nie meldet: ' + q.w, wo); } }
       if (o.k === 'los') for (const q of o.o) { beding(q.c, wo, rollen); if (!(q.z in T.marke)) sagt('Marke fehlt: ' + q.z, wo); }
       if (o.k === 'wahl') { if (!o.o.some(q => !q.c)) hinweis.push(`${wo}: Wahl ohne feste Antwort`); for (const q of o.o) { beding(q.c, wo, rollen); satz(q.t); wirkung(q.e, wo, rollen); if (q.z && q.z !== 'ende' && !(q.z in T.marke)) sagt('Marke fehlt: ' + q.z, wo); } }
     }
     if (!bild) hinweis.push(`${wo}: ohne Bild`);
-    for (const m in T.marke) if (!T.ops.some(o => o.z === m || o.o?.some(q => q.z === m))) sagt('Marke ohne Weg dorthin: ' + m, wo);
+    for (const m in T.marke) if (!T.ops.some(o => o.z === m || o.o?.some(q => q.z === m) || K.EINS[o.e]?.raffer?.some(q => q.aus === m))) sagt('Marke ohne Weg dorthin: ' + m, wo);
   };
   for (const [id, S] of Object.entries(K.STN)) {
     const wo = 'Station ' + id; beding(S.wenn, wo); beding(S.fall, wo); wirkung(S.dann, wo); text(S.t, wo, new Set());
@@ -123,6 +125,10 @@ export function spieleLeben(K, saat, { sag, seh, laden } = {}) {
       while (z = a.weiter()) {
         if (++zeilen > 90) f('Szene ohne Ende');
         if (z.k === 'bild') continue;
+        if (z.k === 'einsatz') { // die Hälfte lässt ihn sich erzählen, die andere spielt ihn und bringt irgendetwas mit heim
+          const E = K.EINS[z.id], q = E.raffer[rate(E.raffer.length)]; merk('einsatz:' + z.id + ':' + q.aus); if (rate(2)) { sag?.('   > (erzählt)'); continue; }
+          const w = Object.fromEntries(K.liesWirkung(q.w).map(e => [e.n, 1])); for (const f of ['nl_keinschuss', 'nl_wehrlos', 'nl_wunden']) if (!rate(4)) w[f] = 1; a.melde({ aus: q.aus, w: { ...w, nl_laut: 1 }, zahl: { zeit: 42 } }); sag?.('   > (selbst gegangen: ' + q.aus + ', ' + Object.keys(w).join(', ') + ')'); if (L.buch.nl_laut) f('Ein Merker ohne Satz ist im Logbuch gelandet'); continue;
+        }
         if (z.k === 'wahl') { const i = rate(z.o.length); const q = a.waehle(i); merk('wahl:' + id + ':' + q.t); if (z.o.some(t => /\$|\[|\]|undefined|NaN/.test(t))) f('offener Platzhalter: ' + z.o.join(' / ')); sag?.(z.o.map((t, j) => `   ${j === i ? '>' : ' '} ${t}`).join('\n')); continue; }
         if (z.t && /[$[\]{}|]|undefined|NaN/.test(z.t)) f('offener Platzhalter: ' + z.t);
         if (z.k === 'rede' && !K.STATIST[z.w]) { if (z.w === heldVorher && !z.ich) f('Der Held spricht mit sich selbst: ' + z.t); const tot = L.leute[z.w]?.tot; if (!K.lebt(L, z.w) && !(tot === L.d)) f(`${z.w} spricht, ist aber tot oder ungeboren`); }

@@ -224,10 +224,10 @@ ${LUEGE('schmuggel').replace(/:leer[^]*$/, '')}` },
 ? Lipezk, 1925. Den Namen hinschreiben. {} -> ende
 ? „Nein.“ -> luege
 ${LUEGE('falscher_name').replace(/:leer[^]*$/, '')}` },
-{ id: 'saal_gut', zeit: '1946..1955', bei: 'bogen', held: 'alle', oft: 2, gew: 3, wenn: 'beutefallschirm | ostsee_gerettet | rammen_verhindert | kreta_gewarnt | november_geholfen | freigabe_nein | mutter_gesagt | liste_verbrannt | weisse_fahne | schueler_verteidigt | hat_mitgenommen | grippe_geflogen | bruch_geholfen', t: `
+{ id: 'saal_gut', zeit: '1946..1955', bei: 'bogen', held: 'alle', oft: 2, gew: 3, wenn: 'beutefallschirm | ostsee_gerettet | rammen_verhindert | kreta_gewarnt | november_geholfen | freigabe_nein | mutter_gesagt | liste_verbrannt | weisse_fahne | schueler_verteidigt | hat_mitgenommen | grippe_geflogen | bruch_geholfen | nl_wasser & wahr.arthur = ja | (nl_bein | nl_beinab) & elsbeth.da & held != elsbeth & ehe != elsbeth & !egon_verraten & !egon_gemeldet', t: `
 @ gericht | herr 24 weit sitzt hinten barhaupt | frau 36 weit sitzt hinten | du r nah
 > Hinten im Raum steht jemand auf und wartet, bis es still ist.
-% flieger 9 beutefallschirm, kind 9 ostsee_gerettet, junge 9 rammen_verhindert, kreta 9 kreta_gewarnt, dame 9 november_geholfen, schueler 6 freigabe_nein, mutter 6 mutter_gesagt, liste 9 liste_verbrannt, dorf 9 weisse_fahne, segler 6 schueler_verteidigt, kiste 6 hat_mitgenommen, serum 3 grippe_geflogen, moor 3 bruch_geholfen
+% flieger 9 beutefallschirm, kind 9 ostsee_gerettet, junge 9 rammen_verhindert, kreta 9 kreta_gewarnt, dame 9 november_geholfen, schueler 6 freigabe_nein, mutter 6 mutter_gesagt, liste 9 liste_verbrannt, dorf 9 weisse_fahne, segler 6 schueler_verteidigt, kiste 6 hat_mitgenommen, serum 3 grippe_geflogen, moor 3 bruch_geholfen, flasche 9 nl_wasser&wahr.arthur=ja, bein 9 (nl_bein|nl_beinab)&elsbeth.da&held!=elsbeth&ehe!=elsbeth&!egon_verraten&!egon_gemeldet
 :flieger
 @ gericht | ami l schiff froh | du r
 > Ein Mann aus Ohio. Er sagt, er sei wegen eines Apfelbaums gekommen.
@@ -279,14 +279,30 @@ ${LUEGE('falscher_name').replace(/:leer[^]*$/, '')}` },
 :moor
 @ gericht | alter_ l nah | du r
 > Ein Greis, der sich als Bruder vorstellt. „Er hat gesagt, einer sei hingelaufen“, sagt er. „1911. Ich wollte das Gesicht sehen.“
+-> ende
+:flasche
+@ gericht | herr l barhaupt +flasche | du r
+> Ein Engländer. Er stellt eine verbeulte deutsche Feldflasche auf den Tisch. Dreißig Jahre hat er gebraucht, um unter drei abgeschossenen Flugzeugen den Mann zu finden, der bei ihm geblieben ist, bis er schlief. Er heißt Arthur. [held = hannes & thiepval ? Du hast ihn 1932 auf einer Mauer gesucht, auf der er nie gestanden hat. | ]
+-> ende
+:bein
+@ gericht | elsbeth l | du r
+> Elsbeth von Rathen. Ihr Bruder, sagt sie, habe in zwei Kriegen kaum jemandem getraut. Einem schon. Der habe ihn hundertdreißig Meter weit gezogen und danach nie davon geredet.
 ` },
-{ id: 'saal_schlecht', zeit: '1946..1955', bei: 'bogen', held: 'alle', oft: 2, gew: 3, wenn: 'mob | rammen_erlaubt | landstrasse | freigabe | egon_verraten | willi_gelassen | dorf_akte | lene_operiert | sieg_behalten | versteck_nein | protokoll_schoen | egon_gemeldet', t: `
+{ id: 'saal_schlecht', zeit: '1946..1955', bei: 'bogen', held: 'alle', oft: 2, gew: 3, wenn: 'mob | rammen_erlaubt | landstrasse | freigabe | egon_verraten | willi_gelassen | dorf_akte | lene_operiert | sieg_behalten | versteck_nein | protokoll_schoen | egon_gemeldet | nl_wehrlos | nl_egonweg & elsbeth.da & held != elsbeth & ehe != elsbeth & egon.bez < 1', t: `
 @ gericht | herr 24 weit sitzt hinten barhaupt | frau 36 weit sitzt hinten | du r nah angst
 > Hinten im Raum steht jemand auf. Du weißt sofort, warum.
-% baum 9 mob, bild 9 rammen_erlaubt, strasse 9 landstrasse, schuhe 6 freigabe, saal 9 egon_verraten&elsbeth.da, achtzig 9 willi_gelassen&willi.da, foto 9 dorf_akte, lene 9 lene_operiert&lene.da&held!=lene, sieg 3 sieg_behalten&lohmann.da, tuer 9 versteck_nein, bericht 5 protokoll_schoen, saal 9 egon_gemeldet&elsbeth.da, irrtum 0.01
+% baum 9 mob, bild 9 rammen_erlaubt, strasse 9 landstrasse, schuhe 6 freigabe, saal 9 egon_verraten&elsbeth.da, achtzig 9 willi_gelassen&willi.da, foto 9 dorf_akte, lene 9 lene_operiert&lene.da&held!=lene, sieg 3 sieg_behalten&lohmann.da, tuer 9 versteck_nein, bericht 5 protokoll_schoen, saal 9 egon_gemeldet&elsbeth.da, haende 9 nl_wehrlos, handschuh 9 nl_egonweg&elsbeth.da&held!=elsbeth&ehe!=elsbeth&egon.bez<1, irrtum 0.01
 :irrtum
 @ gericht | herr l homburg | du r
 > Er wollte nur gehen. Es dauert eine Weile, bis du weiterschreiben kannst.
+-> ende
+:haende
+@ gericht | herr l barhaupt hebt | du r
+> Ein Engländer. In jener Nacht im November 1916 waren sie zu dritt. Er sagt nichts. Er hebt beide Hände, langsam, bis über den Kopf, und lässt sie oben, bis der Vorsitzende ihn bittet, sich zu setzen.
+-> ende
+:handschuh
+@ gericht | elsbeth l +handschuh | du r
+> Elsbeth. Sie legt einen linken Handschuh auf den Tisch, Größe neun, englisches Futter. Den rechten, sagt sie, hat man ja damals gefunden.
 -> ende
 :baum
 @ gericht | baeuerin l | du r

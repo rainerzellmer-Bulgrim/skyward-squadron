@@ -56,6 +56,7 @@ Object.assign(WAHR, {
   egon: { f: 'Was hat Egon von Rathen angetrieben?', a: { ueberzeugung: [1, 'Überzeugung. Er hat es geglaubt, bis zum Schluss.'], ehrgeiz: [1, 'Ehrgeiz. Geglaubt hat er nichts.'], verschwoerung: [1, 'Er hat seit 1938 gegen die Leute gearbeitet, mit denen er getrunken hat.'] } },
   otto: { f: 'Wem hat Otto Pohl berichtet?', a: { niemandem: [2, 'Niemandem. Er hat nur viel gewusst.'], partei: [1, 'Der Partei, seit 1932.'], kommunisten: [1, 'Den Kommunisten, die ganze Zeit.'] } },
   maass: { f: 'Hätte Maaß gewarnt?', a: { ja: [1, 'Ja. Ein einziges Mal, und danach nie wieder.'], nein: [1, 'Nein. Er hat nur gewartet.'] } },
+  arthur: { f: 'Hat der Mann im Trichter die Nacht überlebt?', wenn: 'nl_wasser | nl_granaten', a: { ja: [1, 'Ja. Seine Leute haben ihn vor dem Morgen gefunden. Er hat noch lange gelebt.'], nein: [1, 'Nein. Er ist gegen drei Uhr früh gestorben, und es war niemand da.'] } },
   harlow: { f: 'Wusste Harlow, wer ihn 1916 vor sich hatte?', a: { ja: [1, 'Ja. Er hatte sich die Nummer deiner Maschine gemerkt.'], nein: [1, 'Nein. Er hat es nie erfahren.'] } },
   entwurf: { f: 'Welcher Fehler steckte im eigenen Entwurf?', a: { fluegel: [1, 'Der Flügel. Er flatterte ab 190 Kilometern in der Stunde.'], motor: [1, 'Der Motorträger. Er riss bei langer Vibration.'], keiner: [1, 'Keiner. Das Flugzeug war gut.'] } },
   nina: { f: 'Hat Nina Berichte geschrieben?', a: { ja: [1, 'Ja, jede Woche. In keinem stand etwas, das dir geschadet hätte.'], nein: [1, 'Nein. Das hat sie später fast das Leben gekostet.'] } },

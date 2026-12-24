@@ -7,6 +7,20 @@ fakten: {
   harlow_verschont: 'Du hast 1916 einen Engländer mit Ladehemmung ziehen lassen.', harlow_tot: 'Du hast 1916 einen Engländer mit Ladehemmung abgeschossen.', nummernblech: 'Über deinem Bett hängt das Nummernblech eines englischen Flugzeugs.',
   boelcke_regeln: 'Boelcke hat dir seine Regeln beigebracht.', sieg_verschenkt: 'Du hast einem Neuling deinen Luftsieg geschenkt.', sieg_behalten: 'Du hast einen strittigen Luftsieg für dich beansprucht.',
   judenzaehlung: 'Du hast 1916 die Liste der Judenzählung ausgefüllt.', zaehlung_verweigert: 'Du hast 1916 die Liste der Judenzählung leer zurückgegeben.', englisch: 'Du hast Englisch gelernt.', brief_kurz: 'Jonas hat dir lang geschrieben, und du hast eine Karte geschickt.',
+  nl_bein: 'Du hast Egon von Rathen 1916 durch das Niemandsland getragen, und er hat sein Bein behalten.', nl_beinab: 'Du hast Egon von Rathen 1916 durch das Niemandsland getragen. Sein Bein war nicht zu retten.',
+  nl_egonweg: 'Egon von Rathen ist am 16. November 1916 im Niemandsland geblieben, und du bist ohne ihn heimgekommen.', nl_gefangen: 'Du bist am 16. November 1916 zwischen den Gräben gefangen genommen worden.',
+  nl_wasser: 'Du hast einem Engländer im Trichter dein Wasser gegeben. Er hieß Arthur.', nl_granaten: 'Du hast einem Engländer im Trichter die Handgranaten genommen und das Wasser behalten.',
+  nl_wehrlos: 'Du hast im Niemandsland auf einen Mann geschossen, der die Hände oben hatte.', nl_keinschuss: 'Du hast im Niemandsland keinen einzigen Schuss abgegeben.', nl_wunden: 'Du hast im Niemandsland selbst mehr als eine Kugel abbekommen.',
+},
+einsaetze: { // Nächte zu Fuß (src/k2/boden): meldet = was er in die Akte schreiben kann, raffer = wie er ausgeht, wenn man ihn nur erzählt bekommt (g Gewicht, aus Marke)
+  niemandsland: { meldet: 'nl_bein nl_beinab nl_egonweg nl_wasser nl_granaten nl_wehrlos nl_keinschuss nl_wunden', raffer: [
+    { g: 4, aus: 'heim', w: 'nl_bein, nl_wasser', zahl: { zeit: 55, schuesse: 3 }, t: 'In einem Trichter liegt ein Engländer mit einem Bauchschuss. Er heißt Arthur. Du gibst ihm dein letztes Wasser, und er zeigt dir, wo das Maschinengewehr steht. Dann ziehst du Egon weiter, von Loch zu Loch.' },
+    { g: 3, aus: 'heim', w: 'nl_bein, nl_keinschuss', zahl: { zeit: 70 }, t: 'Du ziehst Egon von Trichter zu Trichter. Steigt eine Leuchtkugel, seid ihr zwei Tote unter vielen. Einmal geht eine Streife so nah vorbei, dass du ihren Tabak riechst.' },
+    { g: 3, aus: 'heim', w: 'nl_beinab, nl_granaten', zahl: { zeit: 85, schuesse: 11, tote: 2, wunden: 1 }, t: 'In einem Trichter bittet ein Engländer um Wasser. Du nimmst seine Handgranaten, und am Maschinengewehr brauchst du sie. Danach suchen sie euch überall. Ihr liegt zu lange still, und Egon friert nicht mehr. Das ist das schlechte Zeichen.' },
+    { g: 1, aus: 'heim', w: 'nl_beinab, nl_wehrlos', zahl: { zeit: 60, schuesse: 9, tote: 3 }, t: 'Ein englischer Suchtrupp findet das Wrack und dann euch. Es geht schnell. Der Letzte wirft das Gewehr weg und hebt die Hände. Du hast schon abgedrückt.' },
+    { g: 3, aus: 'allein', w: 'nl_egonweg', zahl: { zeit: 40, schuesse: 5 }, t: 'Vor dem zweiten Draht kommt eine Streife. Egon sagt: Laufen Sie. Diesmal hörst du auf ihn.' },
+    { g: 3, aus: 'gefangen', w: 'nl_wunden', zahl: {}, t: 'Kurz vor dem eigenen Draht steigt eine Leuchtkugel, und du liegst nicht schnell genug.' },
+  ] },
 },
 stationen: {
 ffwest: { n: 'Aufklärer im Westen', zeit: '1914-11..1915-06', ort: 'Flandern', bei: 'front1 aufkl1 flug soldat', tuer: 'An die Westfront.', weiter: 'eind kag gefa', t: `
@@ -107,7 +121,7 @@ alter: Da reißt er. Morgen. Vielleicht übermorgen.
 @ luft | eindecker 40 56 s170 g40 r30 | brite 84 26 s50
 > Hinter dir wird er kleiner. Du hast den Grund nicht ins Formular geschrieben, weil es dafür keine Zeile gibt.
 ` },
-{ id: 'harlow_lager', art: 'fest', zeit: '1916-02..1916-11', bei: 'gefa', wenn: '!harlow.kennt', t: `
+{ id: 'harlow_lager', art: 'fest', zeit: '1916-02..1916-11', bei: 'gefa', wenn: 'harlow.lebt & !harlow.kennt', t: `
 @ salon +tisch | harlow l brite schirm | du r
 > Der Wachoffizier ist selbst Flieger, mit steifem Knie seit dem letzten Absturz. Er heißt Harlow und bringt ein Schachbrett mit.
 ? Weiß nehmen. {harlow.kennt = 1, harlow.bez +2, harlow.schuld +1} -> weiss
@@ -160,6 +174,68 @@ neuling: War ich das? Habe ich den?
 ~ Dein Jonas
 ? Lang zurückschreiben. {jonas.bez +1}
 ? Eine Karte schicken. {brief_kurz}
+` },
+/* Zu Fuß. Belegt sind der Tag und der Verlust der drei Zweisitzer (siehe src/k2/boden/20-niemandsland.js), alles andere steht im Nachwort der Szene. */
+{ id: 'niemandsland', ort: 'An der Ancre', art: 'fest', zeit: '1916-11-16', bei: 'eind kag', wenn: 'egon.da', t: `
+# Niemandsland
+@ luft abend | doppel 36 56 s120 g-24 | brite 80 22 s76 g-30 | brite 92 44 s56 g-30
+> 16. November 1916, über der Ancre. [stn = eind ? Für die Eindecker ist die Zeit vorbei, man hat dich wieder in einen Zweisitzer gesetzt. | Eure Staffel ist von Verdun an die Somme verlegt.] Hinter dir sitzt Egon von Rathen, wie am Anfang.
+> Drei deutsche Zweisitzer sollen die englischen Artillerieflieger vertreiben. Sechs Engländer sind dagegen.
+@ luft abend flach | egon l nah leder haube | du r nah leder haube
+egon (ruft): Motor, Wieland! Der Motor!
+held: Ich höre es.
+> Das heißt: Du hörst ihn nicht mehr. Du hast die Wahl zwischen zwei Gräben und landest dazwischen.
+@ front nacht | bruch 52 88 s90 | egon l nah wunde leder haube | du r nah leder haube
+> Bis zum Dunkelwerden liegt ihr unter der Tragfläche und rührt euch nicht. Egon hat eine Kugel im Oberschenkel. Er macht Witze, bis ihm keine mehr einfallen.
+egon (muede): Gehen Sie allein. Das ist ein Befehl.
+? „Den habe ich nicht gehört, Herr Leutnant.“ {egon.bez +1}
+? „Jawohl.“ Und ihn trotzdem am Gurt packen. {egon.schuld +1}
+@ front nacht flach
+> Hundertdreißig Meter nach Norden bis zum eigenen Graben. Der Boden ist gefroren, jeder Schritt knirscht. Gegen elf geht der Mond auf, dann sieht man euch.
+! niemandsland
+:heim
+@ graben nacht | soldat l nah helm | egon 50 nah wunde muede leder haube | du r nah leder haube muede
+> Vier Hände ziehen euch über den Rand. Jemand gibt dir Kaffee, der nach Benzin schmeckt. Du trinkst ihn aus.
+@ lazarett | egon 34 nah verband | arzt 78
+{wenn nl_bein}{dann egon.bez +2, egon.schuld +2, nerven +1}
+{wenn nl_bein}arzt: Eine Stunde später, und das Bein wäre ab gewesen.
+{wenn nl_bein}egon (lacht): Meine Schwester wird Sie kennenlernen wollen, Wieland.
+{wenn nl_beinab}{dann egon.bez +1, egon.schuld +2, nerven +2}
+{wenn nl_beinab}arzt: Das Bein ist nicht zu retten. Er schon.
+{wenn nl_beinab}egon (muede): Sagen Sie nichts, Wieland. Ich habe ohnehin schlecht getanzt.
+{wenn nl_wasser}> Du fragst, ob jemand den Engländer aus dem Trichter holen kann.
+{wenn nl_wasser}arzt: Welchen?
+{wenn nl_granaten}> In deiner Feldflasche ist noch ein halber Becher Wasser. Du gießt ihn aus.
+{wenn nl_wehrlos}> Einer hatte die Hände oben. Das steht in keinem Bericht.
+{wenn nl_wunden}> Erst jetzt merkt jemand, dass nicht alles Blut an dir von Egon ist.
+{wenn nl_keinschuss}> Du reinigst die Pistole. Es sind noch alle Patronen da.
+= formular
+# Meldung
+> 16. November 1916, Rückkehr zu Fuß. Dauer §zeit Minuten. Abgegebene Schüsse: §schuesse. Gefallene Gegner: §tote. Eigene Wunden: §wunden.
+-> nachwort
+:allein
+{dann fort egon, egon.bez -3, schuld +1, nerven +2}
+@ graben nacht | du 50 nah leder haube muede
+> Am Morgen wird gezählt, wer fehlt. Du sagst ihnen, wo er liegt. In der nächsten Nacht gehen zwei Mann los und finden einen Handschuh.
+{wenn nl_wehrlos}> Von dem Engländer, der die Hände oben hatte, sagst du ihnen nichts.
+= brief
+~ Leutnant v. Rathen, verwundet, in englischer Gefangenschaft.
+~ Machen Sie sich nichts daraus, Wieland. Es war ja ein Befehl.
+= formular
+# Meldung
+> 16. November 1916, Rückkehr zu Fuß, allein. Dauer §zeit Minuten. Abgegebene Schüsse: §schuesse. Gefallene Gegner: §tote.
+-> nachwort
+:gefangen
+@ graben nacht | tommy l nah | du 50 nah wunde barhaupt leder zu | tommy r nah
+> Als du wieder etwas hörst, ist es Englisch.
+tommy: Easy, Jerry. We got you.
+> Sie tragen dich zu viert durch den Draht, der dich aufgehalten hat. Auf der zweiten Trage liegt Egon. Er hebt zwei Finger an eine Mütze, die er nicht mehr hat. Im Hafen kommt ihr auf verschiedene Schiffe.
+{dann nl_gefangen, fort egon, nerven +1, nach gefa}
+:nachwort
+{wenn nl_wunden}{dann verwundet +1}
+= druck
+# Was davon stimmt
+> Belegt sind der Tag, der Verlust der drei deutschen Zweisitzer, das klare Frostwetter, die Waffen und die Posten in den Trichtern. Hannes, Egon, der Mann im Trichter und dieser Weg sind erfunden, auch dass jemand das Maschinengewehr aus dem Wrack ausbaut.
 ` },
 ] });
 })();

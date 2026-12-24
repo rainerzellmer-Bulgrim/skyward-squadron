@@ -62,9 +62,9 @@ Die frühere Arcade-Fassung (Upgrades, Drohnen, Ultima-Waffen) liegt im Branch `
 
 Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1910 neben dem Flugplatz Johannisthal auf. In der Auswahl die untere Hälfte antippen, das öffnet die Rohfassung: ein ganzes Leben bis 1955 im Zeitraffer, noch ohne Flug, mit 177 Stationen, rund 260 Szenen und einem Fragebogen am Ende, der sich an alles erinnert. Jede Szene ist eine Tuschezeichnung mit den Beteiligten, gesprochen wird in Sprechblasen; die Zeichnungen entstehen auf dem Handy selbst, aus einer Zeile Bildangabe je Szene. Stirbt Hannes, führt jemand aus der Familie die Akte weiter. Geflogen wird, sobald die Akte einzeln gebaut sind; Konzept und Bauplan stehen im [Konzeptdokument](https://claude.ai/artifact/6e9osEGSBh2sXVH1Cd7yyA).
 
-### Probe: Niemandsland (zu Fuß)
+### Niemandsland (zu Fuß)
 
-Im Menü von Bleihimmel unter „Probe: Niemandsland“: Nacht an der Ancre, 16. November 1916. Hannes und sein Beobachter Egon sind abgeschossen, Egon ist am Bein verwundet, der eigene Graben liegt 130 Meter nördlich. Echtzeit-Taktik von oben: schleichen, in Trichtern liegen, wenn eine Leuchtkugel steigt, Egon ziehen oder Feuerschutz geben lassen, schießen, wenn es sein muss. Ein Durchgang dauert etwa drei bis fünf Minuten und ändert am eigenen Leben nichts.
+Nacht an der Ancre, 16. November 1916. Der erste Einsatz zu Fuß gehört zum Leben von Hannes: Er kommt, wenn man im Herbst 1916 an der Westfront fliegt und Egon kennt (in etwa zwei von drei Leben). Man führt Hannes selbst oder lässt sich die Nacht erzählen. Im Menü gibt es ihn auch einzeln, unter „Probe: Niemandsland“. Hannes und sein Beobachter Egon sind abgeschossen, Egon ist am Bein verwundet, der eigene Graben liegt 130 Meter nördlich. Echtzeit-Taktik von oben: schleichen, in Trichtern liegen, wenn eine Leuchtkugel steigt, Egon ziehen oder Feuerschutz geben lassen, schießen, wenn es sein muss. Ein Durchgang dauert etwa drei bis fünf Minuten. Was in dieser Nacht geschieht, steht danach in der Akte und kommt wieder, manches erst 1932 oder nach dem Krieg; die Probe aus dem Menü ändert am eigenen Leben nichts.
 
 | Aktion | Touch | Tastatur und Maus |
 | --- | --- | --- |

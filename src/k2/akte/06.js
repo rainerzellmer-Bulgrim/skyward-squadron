@@ -3,7 +3,7 @@ K2.akt({ nr: 6, titel: 'Linienverkehr', zeit: '1924..1932', frage: 'Mitgliedscha
 fakten: {
   lipezk: 'Du warst in der geheimen Fliegerschule in Lipezk.', falscher_name: 'In Moskau liegt eine Akte mit deinem falschen Namen.', maschinenteile: 'Du hast einen Sarg als „Maschinenteile“ nach Hause begleitet.', mutter_gesagt: 'Du hast einer Mutter gesagt, wo ihr Sohn wirklich gestorben ist.',
   kalle_gelehrt: 'Du hast Kalle Jessen das Fliegen beigebracht.', kalle_verantwortung: 'Du hast Kalle gesagt, dass man für das haftet, was man fliegt.', kalle_gehorsam: 'Du hast Kalle gesagt, dass ein guter Flieger nicht fragt.', wahlflug: 'Deine Firma hat 1932 ein Flugzeug für den Wahlkampf der NSDAP vermietet.', wahlflug_nein: 'Du hast 1932 den Wahlflug abgelehnt.',
-  tiedge_teilhaber: 'Hermann Tiedge ist dein Teilhaber.', entwurf: 'Du hast ein eigenes Flugzeug entworfen.', motorschaden: 'Du hast 1932 über einem Kartoffelacker einen Motorschaden vorgetäuscht.', himmelswort: 'Du hast ein politisches Wort in den Himmel geschrieben.', beese_grab: 'Du warst 1925 an Melli Beeses Grab.', konkurs: 'Deine Firma ist pleitegegangen.', taxi: 'Du fährst Taxi in Berlin.', entwurf_durchgewinkt: 'Du hast deinen Entwurf durchwinken lassen, obwohl etwas zitterte.', bild_viktor: 'In deinem Flur hängt ein Bild von Viktor Sand.',
+  tiedge_teilhaber: 'Hermann Tiedge ist dein Teilhaber.', entwurf: 'Du hast ein eigenes Flugzeug entworfen.', motorschaden: 'Du hast 1932 über einem Kartoffelacker einen Motorschaden vorgetäuscht.', himmelswort: 'Du hast ein politisches Wort in den Himmel geschrieben.', thiepval: 'Du hast 1932 an der Somme unter siebzigtausend Namen einen gesucht.', beese_grab: 'Du warst 1925 an Melli Beeses Grab.', konkurs: 'Deine Firma ist pleitegegangen.', taxi: 'Du fährst Taxi in Berlin.', entwurf_durchgewinkt: 'Du hast deinen Entwurf durchwinken lassen, obwohl etwas zitterte.', bild_viktor: 'In deinem Flur hängt ein Bild von Viktor Sand.',
 },
 stationen: {
 lh: { n: 'Luft Hansa', zeit: '1924-02..1928', ort: 'Berlin-Tempelhof', bei: 'berlin flug zivil lufthansa', tuer: 'Zum Linienverkehr, aus dem 1926 die Luft Hansa wird.', dann: 'blind +2, geld +2', weiter: 'lhk pol gehr', zuege: 3, t: `
@@ -85,6 +85,21 @@ junge (traurig): Ich komme wieder. Mit Erlaubnis.
 :flug
 @ luft | segler 52 46 s210 g-24 r14
 > Er schreit den ganzen Weg hinauf. Oben ist er still. Den Satz merkt er sich.
+` },
+{ id: 'thiepval', art: 'fest', zeit: '1932-08-03..1932-11', wenn: 'nl_wasser | nl_granaten', t: `
+= zeitung
+@ huegel | thiepval 56 74 s100 | herr 16 weit hinten barhaupt | dame 24 weit hinten
+> Über der Ancre haben die Engländer ein Tor aus Ziegeln gebaut, fünfundvierzig Meter hoch, für alle, die an der Somme gefallen sind und die man nie gefunden hat. Am 1. August hat es der französische Präsident eingeweiht. Siebzigtausend Namen stehen darauf. Von dort oben sieht man hinunter zu eurem Trichter.
+{wenn !bei.haft & !bei.ausland}? Hinfahren. {geld -1, thiepval} -> hin
+? Die Zeitung zusammenfalten. {nerven +1}
+-> ende
+:hin
+@ huegel abend | thiepval 50 92 s190 | du 24 weit hinten barhaupt
+{wenn nl_wasser}> Die Namen stehen nach Regimentern geordnet. Du suchst einen Arthur und findest Hunderte. Nach dem Nachnamen hast du damals nicht gefragt.
+{wenn nl_granaten}> Die Namen stehen nach Regimentern geordnet. Du liest zwei Stunden lang. Er hätte dir seinen wohl gesagt, wenn du geblieben wärst.
+> Ein alter Gärtner mit englischer Mütze stellt die Gießkanne ab und fragt, welches Regiment.
+? „Das andere.“ {nerven -1, wissen +1}
+? Den Kopf schütteln und gehen. {nerven +1}
 ` },
 { id: 'tiedge', zeit: '1926..1932', bei: 'firma lhk star', wenn: '!tiedge.kennt', rolle: { fabrikant: 'neu: tiedge' }, dann: 'trifft fabrikant', t: `
 @ salon +glaeser | fabrikant l lacht | du r

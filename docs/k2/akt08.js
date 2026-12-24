@@ -168,7 +168,7 @@ willi: Du oben, ich unten. Wie auf dem Rummel.
 ` },
 { id: 'egon_krise', ort: 'Berlin', art: 'fest', zeit: '1938-08..1938-10', wenn: 'egon.da & egon.bez >= 2', t: `
 @ salon | egon l nah +glas | du r
-> Egon trinkt den Cognac im Stehen. Es gebe Leute, sagt er, die im Fall eines Kriegs um die Tschechen etwas vorhätten. Dann lacht er und sagt, er habe einen Witz erzählt.
+> Egon trinkt den Cognac im Stehen[nl_beinab ? , auf dem einen Bein, das ihm gehört | ]. Es gebe Leute, sagt er, die im Fall eines Kriegs um die Tschechen etwas vorhätten. Dann lacht er und sagt, er habe einen Witz erzählt.
 ? „Einen guten.“ {egon.bez +1, egon.weiss = 1, wissen +1}
 ? „Ich habe nichts gehört.“ {}
 ? Es melden. {egon.bez -5, ruf_partei +2, schuld +2, egon_gemeldet}
