@@ -65,48 +65,111 @@ einsaetze: { // Flüge (src/k2/flug): meldet = was er in die Akte schreiben kann
     { g: 1, aus: 'bruch', w: '', zahl: {}, t: 'Ihr habt gezählt, ihr habt geworfen, ihr seid fast unten. Dann ist da ein Graben, den am Morgen noch niemand gegraben hatte.' } ] },
 },
 stationen: {
-werk: { n: 'In der Werkstatt des Vaters', zeit: '1910-05..1912-02', ort: 'Johannisthal', bei: 'berlin kindheit', tuer: 'Nach der Schule in die Werkstatt.', dann: 'motor +2, august.bez +1', weiter: 'beese fokker gleiter rumpler', t: `
+werk: { n: 'In der Werkstatt des Vaters', zeit: '1910-05..1912-02', ort: 'Johannisthal', bei: 'berlin kindheit', tuer: 'Zum Vater in die Werkstatt.', ruf: 'Nach der Schule lernst du bei ihm, Motoren zu hören und zu reparieren.', dann: 'motor +2, august.bez +1', weiter: 'beese fokker gleiter rumpler', t: `
 @ werkstatt | august ml seite ohr | du r +lampe hemd | motor 60 74 s75
 > Du bist zwölf. Dein Vater hört einem Motor zu wie andere Leute einem Kranken. Du hältst die Lampe, reichst ihm die Schlüssel und kennst die Namen der Teile, bevor du weißt, was sie tun.
-august: Hörst du das? Der dritte Zylinder lügt.` },
-platz: { n: 'Laufbursche auf dem Flugplatz', zeit: '1910-05..1912-02', ort: 'Johannisthal', bei: 'berlin kindheit', tuer: 'Auf den Flugplatz, Botengänge für zehn Pfennig.', dann: 'ruf_truppe +1, geld +1', weiter: 'beese fokker rumpler', t: `
+august: Hörst du das? Der dritte Zylinder lügt.`, weg: `
+@ werkstatt abend | august ml | du r kittel schieber +schluessel | motor 60 74 s75
+> Du bist vierzehn, und mit vierzehn ist die Volksschule zu Ende. Fast zwei Jahre lang hast du deinem Vater die Lampe gehalten. Heute nimmt er sie dir aus der Hand und hängt sie an den Haken.
+august: Motoren kannst du jetzt. Fliegen lernst du bei mir nicht. Such dir einen, bei dem du beides lernst.
+> Drei Betriebe am Flugplatz nehmen Lehrlinge: die Fliegerin Melli Beese, der Holländer Fokker und die Rumpler-Werke. Und dein Freund Jonas redet seit Monaten von einem eigenen Gleiter.
+jonas (froh): Wozu ein Meister? Ich habe Bambus gefunden!
+?? Wo gehst du in die Lehre?` },
+platz: { n: 'Laufbursche auf dem Flugplatz', zeit: '1910-05..1912-02', ort: 'Johannisthal', bei: 'berlin kindheit', tuer: 'Auf den Flugplatz, als Laufbursche.', ruf: 'Zehn Pfennig je Botengang, und du bist jeden Nachmittag bei den Fliegern.', dann: 'ruf_truppe +1, geld +1', weiter: 'beese fokker rumpler', t: `
 @ flugplatz +zaun | menge 26 82 s70 | flieger ml zeigt | du r +kanne hemd | taube 76 64 s80 boden steht
 > Du bist zwölf und trägst Benzinkannen, Butterbrote und Nachrichten an Frauen. Die Flieger nennen dich Wieland, als wärst du einer von ihnen.
 flieger: Wieland! Kanne voll, und dann die Füße weg vom Propeller.
-> Am Zaun stehen Tausende. Du bist auf der richtigen Seite des Zauns.` },
-schule: { n: 'Gymnasium mit Stipendium', zeit: '1910-05..1912-02', ort: 'Berlin', bei: 'berlin kindheit', tuer: 'Aufs Gymnasium. Ein Stipendium hat nicht jeder.', dann: 'wissen +1, mathilde.bez +1', weiter: 'beese gleiter rumpler', t: `
+> Am Zaun stehen Tausende. Du bist auf der richtigen Seite des Zauns.`, weg: `
+@ flugplatz +zaun | flieger ml zeigt | du r +kanne hemd schieber | taube 70 64 s90 boden steht
+> Du bist vierzehn, die Schule ist vorbei, und deine Beine sind zu lang geworden für einen Laufburschen. Das sagt der Flieger, dem du seit fast zwei Jahren das Benzin bringst.
+flieger: Du kannst nicht ewig Butterbrote holen, Wieland. Lern das Handwerk. Hier sucht jeder Leute.
+> Er hat recht. An drei Hallen hast du schon gefragt: bei der Fliegerin Melli Beese, bei dem Holländer Fokker und bei den Rumpler-Werken. Alle drei kennen dich, und alle drei würden dich nehmen.
+?? Bei wem gehst du in die Lehre?` },
+schule: { n: 'Gymnasium mit Stipendium', zeit: '1910-05..1912-02', ort: 'Berlin', bei: 'berlin kindheit', tuer: 'Aufs Gymnasium, wie die Mutter es möchte.', ruf: 'Latein, Mathematik, saubere Hände. Das Schulgeld zahlt ein Stipendium.', dann: 'wissen +1, mathilde.bez +1', weiter: 'beese gleiter rumpler', t: `
 @ klasse | schueler l verschraenkt | schueler ml | du r hemd barhaupt +buch
-> Du bist zwölf. Die anderen Jungen haben Väter mit Titeln. Du hast saubere Hände, weil deine Mutter jeden Abend nachsieht, und im Lateinheft zeichnest du Flügelprofile.` },
-beese: { n: 'Flugschule Beese', zeit: '1912-03..1914-08-08', ort: 'Johannisthal', bei: 'berlin lehre', tuer: 'Zu Melli Beese, die Frauen und Habenichtse fliegen lehrt.', dann: 'kunst +1', weiter: 'truppe see einfl mont', t: `
+> Du bist zwölf. Die anderen Jungen haben Väter mit Titeln. Du hast saubere Hände, weil deine Mutter jeden Abend nachsieht, und im Lateinheft zeichnest du Flügelprofile.`, weg: `
+@ klasse | herr l +brief barhaupt | du r hemd barhaupt
+> Der Direktor lässt dich rufen. Dein Schulgeld kam von einer Stiftung, und die Stiftung spart. Nach Ostern müsste dein Vater selbst zahlen.
+herr: Es tut mir leid, Wieland. In Mathematik warst du der Beste.
+@ kueche abend +tisch | mathilde ml traurig | august m kinn | du r hemd barhaupt
+> Deine Mutter rechnet einen ganzen Abend. Dann klappt sie das Heft zu. Es reicht nicht.
+> Dein Vater hört sich auf dem Flugplatz um. Die Fliegerin Melli Beese und die Rumpler-Werke würden einen Lehrling nehmen, der rechnen kann. Dein Freund Jonas hat einen dritten Vorschlag.
+jonas (froh): Wir bauen selbst einen Gleiter. Du rechnest, ich halte fest!
+?? Was wird jetzt aus dir?` },
+beese: { n: 'Flugschule Beese', zeit: '1912-03..1914-08-08', ort: 'Johannisthal', bei: 'berlin lehre', tuer: 'Zu Melli Beese in die Flugschule.', ruf: 'Sie hat als erste Frau in Deutschland den Flugschein. Bei ihr lernst du fliegen und zahlst mit Arbeit.', dann: 'kunst +1', weiter: 'truppe see einfl mont', t: `
 @ flugplatz | beese l huefte haube | du r leder haube | taube 60 66 s110 boden steht
 > Melli Beese hat als erste Frau in Deutschland den Flugschein gemacht, gegen die Kollegen, die ihr heimlich das Benzin aus dem Tank ließen. Sie redet wenig. Wenn du etwas falsch machst, stellt sie den Motor ab und wartet.
-beese: Noch einmal. Und diesmal sagen Sie mir vorher, was Sie falsch machen werden.` },
-fokker: { n: 'Bei Fokker', zeit: '1912-03..1914-08-08', ort: 'Johannisthal', bei: 'berlin lehre', tuer: 'Zu Fokker, dem Holländer mit den schnellen Maschinen.', dann: 'motor +1, ruf_presse +1', weiter: 'truppe einfl mont', t: `
+beese: Noch einmal. Und diesmal sagen Sie mir vorher, was Sie falsch machen werden.`, weg: `
+@ halle | taube 62 76 s115 boden steht | du l leder barhaupt
+> Es ist Krieg. Melli Beeses Schule ist geschlossen, sie selbst haben sie abgeholt. Du bist sechzehn, kannst fliegen und hast keinen Platz mehr, an dem du es darfst.
+{wenn luege_datum}> In deinen Papieren bist du seit dieser Woche achtzehn. Damit nimmt dich die Fliegertruppe in Döberitz und auch die Marine in Kiel.
+{wenn !luege_datum}> Für die Truppe bist du zu jung, das steht jetzt in deinen Papieren. Aber es gibt Stellen, an denen niemand nachsieht.
+> Die Flugzeugwerke suchen jeden, der neue Maschinen einfliegen kann. Und eine Abteilung, die morgen nach Belgien abrückt, sucht noch einen Monteur.
+?? Wohin gehst du in diesem Krieg?` },
+fokker: { n: 'Bei Fokker', zeit: '1912-03..1914-08-08', ort: 'Johannisthal', bei: 'berlin lehre', tuer: 'Zu Anthony Fokker in die Halle.', ruf: 'Ein junger Holländer mit den schnellsten Maschinen am Platz. Du schraubst nachts, was er am Tag vorführt.', dann: 'motor +1, ruf_presse +1', weiter: 'truppe einfl mont', t: `
 @ halle | eindecker 62 78 s115 boden steht g-30 | fokker l zeigt froh | du r +schluessel kittel
 > Anthony Fokker ist nur acht Jahre älter als du und verkauft jedem, der stehen bleibt, ein Flugzeug. Du schraubst nachts, was er am Tag vorführt.
-fokker (froh): Haben Sie das angezogen? Gut. Dann fliege ich es jetzt.` },
-gleiter: { n: 'Eigener Gleiter', zeit: '1912-03..1914-08-08', ort: 'Müggelberge', bei: 'berlin lehre', tuer: 'Einen eigenen Gleiter bauen, aus Bambus und Bettlaken.', dann: 'segel +2', weiter: 'truppe see mont', t: `
+fokker (froh): Haben Sie das angezogen? Gut. Dann fliege ich es jetzt.`, weg: `
+@ halle | eindecker 62 76 s115 boden steht g-30 | fokker l froh | du r kittel schieber
+> Es ist Krieg, und Fokker verkauft in einer Woche mehr Flugzeuge als im ganzen Jahr davor. Vor der Halle stehen Offiziere Schlange. Du bist sechzehn und kennst jede Schraube an diesen Maschinen.
+fokker: Bleiben Sie bei mir, Wieland. Jemand muss die neuen Maschinen einfliegen, bevor das Heer sie abholt.
+> Draußen wartet eine Abteilung, die morgen nach Belgien abrückt. Sie braucht noch einen Monteur.
+{wenn luege_datum}> Und in deinen Papieren bist du seit dieser Woche achtzehn. Die Fliegertruppe würde dich nehmen, und die wartet nicht.
+{wenn !luege_datum}> Soldat werden kannst du nicht, dafür bist du zu jung, und das steht jetzt in deinen Papieren.
+?? Wohin gehst du in diesem Krieg?` },
+gleiter: { n: 'Eigener Gleiter', zeit: '1912-03..1914-08-08', ort: 'Müggelberge', bei: 'berlin lehre', tuer: 'Mit Jonas einen eigenen Gleiter bauen.', ruf: 'Aus Bambus und Bettlaken, am Hang der Müggelberge. Kein Meister, kein Lohn, aber ihr fliegt selbst.', dann: 'segel +2', weiter: 'truppe see mont', t: `
 @ huegel | gleiter 60 36 s130 g-28 h8 | jonas l weit ruft hinten
-> Zwölf Sekunden in der Luft, dann der Acker. Ihr flickt den Gleiter, tragt ihn wieder den Hang hinauf und fliegt vierzehn. Kein Motor, kein Lärm, nur der Stoff und dein Atem.` },
-rumpler: { n: 'Bei Rumpler', zeit: '1912-03..1914-08-08', ort: 'Johannisthal', bei: 'berlin lehre', tuer: 'Zu Rumpler, wo die Tauben gebaut werden. Feste Lehre, fester Lohn.', dann: 'motor +1, geld +1', weiter: 'truppe see einfl mont', t: `
+> Zwölf Sekunden in der Luft, dann der Acker. Ihr flickt den Gleiter, tragt ihn wieder den Hang hinauf und fliegt vierzehn. Kein Motor, kein Lärm, nur der Stoff und dein Atem.`, weg: `
+@ huegel | gleiter 62 60 s130 boden | jonas l feldgrau feld | du mr hemd schieber
+> Es ist Krieg. Jonas kommt in Uniform zum Hang, um sich zu verabschieden. Der Gleiter liegt im Gras, und keiner von euch beiden will ihn zuerst anfassen.
+jonas: Den stellen wir unter. Bis Weihnachten bin ich zurück, sagen alle.
+> Du bist sechzehn und kannst inzwischen auch mit Motor fliegen.
+{wenn luege_datum}> In deinen Papieren bist du seit dieser Woche achtzehn. Damit nimmt dich die Fliegertruppe in Döberitz und auch die Marine in Kiel. Wer nur schrauben will, kann morgen mit einer Abteilung nach Belgien.
+{wenn !luege_datum}> Als Soldat nimmt dich niemand, du bist zu jung, und das steht jetzt in deinen Papieren. Aber eine Abteilung, die morgen nach Belgien abrückt, sucht einen Monteur und fragt nicht nach dem Alter.
+?? Wohin gehst du in diesem Krieg?` },
+rumpler: { n: 'Bei Rumpler', zeit: '1912-03..1914-08-08', ort: 'Johannisthal', bei: 'berlin lehre', tuer: 'Zu den Rumpler-Werken.', ruf: 'Eine ordentliche Lehre mit festem Lohn. Hier baut man die Taube, das bekannteste Flugzeug im Land.', dann: 'motor +1, geld +1', weiter: 'truppe see einfl mont', t: `
 @ halle | taube 60 76 s120 boden steht | du l kittel +pinsel | offizier r huefte
 > Du lernst Leimen, Spannen, Nachmessen. Die Taube ist ein schönes Flugzeug: Sie sieht aus wie ein Vogel, und die Offiziere, die sie abholen, sagen das jedes Mal.
-offizier (froh): Wie ein Vogel!` },
-truppe: { n: 'Fliegertruppe, falsches Geburtsdatum', zeit: '1914-08-10..1914-10', ort: 'Döberitz', bei: 'soldat flug', tuer: 'Zur Fliegertruppe.', wenn: 'luege_datum', weiter: 'ffwest ffost', t: `
+offizier (froh): Wie ein Vogel!`, weg: `
+@ halle | taube 62 76 s115 boden steht | meister l +buch | du r kittel schieber
+> Es ist Krieg, und das Werk arbeitet jetzt auch nachts. Alle Tauben, die ihr baut, gehen an das Heer. Du bist sechzehn, und deine Lehre endet, weil keiner mehr Zeit hat, dir etwas beizubringen.
+meister: Du kannst fliegen, also kannst du einfliegen. Der letzte Einflieger hat sich gestern freiwillig gemeldet.
+> Eine Abteilung, die morgen nach Belgien abrückt, sucht einen Monteur für eure Maschinen.
+{wenn luege_datum}> Und in deinen Papieren bist du seit dieser Woche achtzehn. Die Fliegertruppe in Döberitz würde dich nehmen, die Marine in Kiel auch.
+{wenn !luege_datum}> Soldat werden kannst du nicht, dafür bist du zu jung, und das steht jetzt in deinen Papieren.
+?? Wohin gehst du in diesem Krieg?` },
+truppe: { n: 'Fliegertruppe, falsches Geburtsdatum', zeit: '1914-08-10..1914-10', ort: 'Döberitz', bei: 'soldat flug', tuer: 'Zur Fliegertruppe nach Döberitz.', ruf: 'Du wirst Soldat und Militärflieger. Nach ein paar Wochen Ausbildung geht es an die Front.', wenn: 'luege_datum', weiter: 'ffwest ffost', t: `
 @ amt | arzt ml kinn | du r hemd barhaupt
 > Der Arzt sieht dir in den Hals und in die Papiere. Beides genügt ihm.
 arzt: Achtzehn also. Sagen Sie A.
-> Du bekommst eine Uniform, die deinem Vorgänger gepasst hat.` },
-see: { n: 'Marineflieger', zeit: '1914-08-10..1914-10', ort: 'Kiel', bei: 'soldat flug', tuer: 'Zu den Seefliegern nach Kiel.', wenn: 'luege_datum', dann: 'mehrmot +1', weiter: 'seef', t: `
+> Du bekommst eine Uniform, die deinem Vorgänger gepasst hat.`, weg: `
+@ amt +schreibtisch | major l +buch | du r feldgrau barhaupt
+> Die Ausbildung ist zu Ende. Der Krieg sollte es auch sein, aber jetzt gibt es zwei Fronten: im Westen gegen Frankreich und England, im Osten gegen Russland.
+major: Aufklärer fehlen hier wie dort. Haben Sie einen Wunsch, Wieland? Es fragt Sie so bald keiner mehr.
+?? Um welche Front bittest du?` },
+see: { n: 'Marineflieger', zeit: '1914-08-10..1914-10', ort: 'Kiel', bei: 'soldat flug', tuer: 'Zu den Seefliegern nach Kiel.', ruf: 'Die Marine fliegt Maschinen mit Schwimmern statt Rädern, weit draußen und ohne Straßen darunter.', wenn: 'luege_datum', dann: 'mehrmot +1', weiter: 'seef', t: `
 @ hafen | see 62 46 s130 g-28 h12 | du l leder haube
-> Das Wasser ist härter, als es aussieht. Du lernst, eine Maschine zu landen, die danach schwimmen soll. Zweimal schwimmst nur du.` },
-einfl: { n: 'Einflieger im Werk', zeit: '1914-08-10..1914-10', ort: 'Johannisthal', bei: 'berlin flug', tuer: 'Im Werk bleiben und neue Maschinen einfliegen.', dann: 'kunst +1, geld +1', weiter: 'lehrw ffwest', t: `
+> Das Wasser ist härter, als es aussieht. Du lernst, eine Maschine zu landen, die danach schwimmen soll. Zweimal schwimmst nur du.`, weg: `
+@ hafen | offizier l zeigt | du r leder haube | see 60 62 s120 boden steht
+> Deutsche Truppen haben den belgischen Hafen Zeebrugge besetzt. Von dort sind es bis England nur zwei Stunden Flug. Die Marine will an der Mole eine Station für Seeflugzeuge bauen.
+offizier: Wer hier gelernt hat, geht dorthin. Schwimmen können Sie ja inzwischen.
+?? Bist du bereit?` },
+einfl: { n: 'Einflieger im Werk', zeit: '1914-08-10..1914-10', ort: 'Johannisthal', bei: 'berlin flug', tuer: 'Im Werk bleiben, als Einflieger.', ruf: 'Jede neue Maschine fliegt ihren ersten Flug mit dir. Gefährlich, aber in Berlin und gut bezahlt.', dann: 'kunst +1, geld +1', weiter: 'lehrw ffwest', t: `
 @ flugplatz | eindecker 60 34 s140 g-26 n8 | meister l +buch
-> Jede Maschine fliegt ihren ersten Flug mit dir. Du schreibst auf, was klappert, und sie holen sie ab, bevor die Farbe trocken ist.` },
-mont: { n: 'Monteur im Feld', zeit: '1914-08-10..1914-10', ort: 'Belgien', bei: 'front1', tuer: 'Als Monteur mit ins Feld.', dann: 'motor +1, ruf_truppe +1', weiter: 'montf ffwest ffost', t: `
+> Jede Maschine fliegt ihren ersten Flug mit dir. Du schreibst auf, was klappert, und sie holen sie ab, bevor die Farbe trocken ist.`, weg: `
+@ halle | meister l +brief | du r leder barhaupt | taube 60 78 s100 boden steht
+> Von der Front kommen die ersten Klagen zurück ins Werk: Holme brechen, Motoren setzen in der Höhe aus. Man braucht jemanden, der hinausfährt und den Fliegern zeigt, wie man mit den Maschinen umgeht.
+meister: Du kennst sie alle. Fahr du. Oder geh gleich richtig hinaus, vor dem Tor steht einer von der Truppe. Dem ist dein Alter gleich, er braucht Leute, die landen können.
+?? Gehst du für das Werk an die Front oder als Soldat?` },
+mont: { n: 'Monteur im Feld', zeit: '1914-08-10..1914-10', ort: 'Belgien', bei: 'front1', tuer: 'Als Monteur mit ins Feld.', ruf: 'Du fliegst nicht, du hältst die Motoren am Laufen. Dafür fragt niemand nach deinem Alter.', dann: 'motor +1, ruf_truppe +1', weiter: 'montf ffwest ffost', t: `
 @ ruinen rauch | lkw 60 92 s85 | unteroffizier l zeigt | du r kittel schieber
 > Ihr folgt der Truppe mit drei Lastwagen und einem Zelt. Die Dörfer an der Straße haben keine Dächer mehr.
-unteroffizier: Du siehst auf die Motoren. Nicht auf die Häuser.` },
+unteroffizier: Du siehst auf die Motoren. Nicht auf die Häuser.`, weg: `
+@ zelt abend | unteroffizier l | du r kittel schieber +schluessel
+> Der Vormarsch ist zu Ende, alle graben sich ein. Von den sechs Fliegern, deren Motoren du gerichtet hast, sind noch drei da.
+unteroffizier: Du kannst doch fliegen. Der Hauptmann fragt nicht mehr nach Papieren. Der fragt nur noch, wer eine Maschine heil herunterbringt.
+> Du kannst bei deinen Motoren bleiben, das ist sicherer. Oder du setzt dich selbst ans Steuer, hier im Westen oder drüben im Osten, wo Flieger noch knapper sind.
+?? Weiter schrauben oder selbst fliegen?` },
 },
 szenen: [
 { id: 'zylinder', ort: 'Berlin', art: 'fest', zeit: '1910-05-16..1910-05-31', t: `
@@ -136,8 +199,9 @@ august: Nächstes Mal fragst du zuerst den Motor und dann mich.
 august: Deine Mutter weiß Bescheid. Um halb sieben steht sie auf dem Hof und winkt.
 ! mitflug
 :frage
+?? Der Pilot nickt dir zu. Du dürftest das Steuer halten. Was tust du?
 ? Danach greifen. -> steuer
-? Die Strebe festhalten. -> strebe
+? Dich lieber an der Strebe festhalten. -> strebe
 :steuer
 {dann steuer_gehalten ~august}
 @ land | farman 56 40 s170 g-32 r24 h10
@@ -161,8 +225,9 @@ august: Deine Mutter weiß Bescheid. Um halb sieben steht sie auf dem Hof und wi
 @ flugplatz +zaun | taube 68 30 s90 g-24 | junge l zeigt froh | du r hemd
 > Am Zaun steht ein Junge mit guten Schuhen und erklärt dir, warum Flugzeuge oben bleiben, falsch, aber mit Begeisterung. Er heißt Jonas Herzfeld. Sein Vater ist Arzt in Treptow.
 junge (froh): Wenn wir selbst eins bauen, müssen wir niemanden fragen.
-? Ihm die Hand darauf geben. {jonas.bez +2, jonas_versprochen} -> hand
-? Ihm erst erklären, wie es wirklich geht. {jonas.bez +1, wissen +1}
+?? Er hält dir die Hand hin. Baut ihr zusammen ein Flugzeug?
+? Einschlagen. Abgemacht. {jonas.bez +2, jonas_versprochen} -> hand
+? „Erst erkläre ich dir, warum sie wirklich oben bleiben.“ {jonas.bez +1, wissen +1}
 junge (lacht): Siehst du. Genau dafür brauche ich dich.
 -> ende
 :hand
@@ -173,8 +238,9 @@ junge: Abgemacht. Du baust, ich rede.
 > Der neue Lehrling heißt Willi Krause, isst zwei Brote und spart das dritte für seine Geschwister. Am Abend fehlt beim Meister ein Satz Zündkerzen.
 meister (zorn): Wer war es?
 lehrling: Ich nicht. Aber mir glaubt das ja keiner.
-? Sagen, dass Willi den ganzen Tag bei dir war. {willi.bez +2, willi.schuld +1} -> mit
-? Nichts sagen. {willi.bez -1}
+?? Der Meister sieht dich an. Was sagst du?
+? „Willi war den ganzen Tag bei mir.“ {willi.bez +2, willi.schuld +1} -> mit
+? Nichts. {willi.bez -1}
 > Der Meister zieht ihm die Kerzen vom Lohn ab. Willi sieht dich nicht an.
 -> ende
 :mit
@@ -185,8 +251,9 @@ lehrling (froh): Das vergesse ich dir nicht.
 > Flugwoche. Kapelle, Würste, Zylinder. Willi und du, ihr tragt Benzin für einen Groschen die Kanne. Wer eine Kanne hat, darf unter dem Seil durch.
 ! flugwoche
 :frage
+?? Du stehst näher als alle anderen. Was tust du?
 ? Hinlaufen. -> hin
-? Stehen bleiben. -> steh
+? Stehen bleiben wie die anderen. -> steh
 :hin
 {dann bruch_geholfen ~willi}
 @ tribuene | bruch 74 74 s110 | flieger 62 96 weit liegt wunde | du 34 weit kniet hemd
@@ -206,9 +273,10 @@ lehrling (froh): Das vergesse ich dir nicht.
 { id: 'lene_krank', ort: 'Berlin', art: 'fest', zeit: '1911-11..1912-02', t: `
 @ stube nacht | bett 62 92 s120 | lene 50 74 halb liegt schlaf | mathilde l traurig kinn
 > Lene ist sechs und fiebert neun Tage. Am zehnten steht sie auf und erschrickt nicht mehr, wenn die Tür zuschlägt.
-> Der Arzt schreibt einen Brief für die Schule: Gehör nach Hirnhautentzündung verloren, vorher gesund.
-? Den Brief in die Blechdose zu den Urkunden legen. {arztbrief ~mathilde #arztbrief}
-? Den Brief abgeben und nicht weiter daran denken. {arztbrief_weg}
+> Der Arzt schreibt einen Brief für die Schule: Gehör nach Hirnhautentzündung verloren, vorher gesund. Deine Mutter kann ihn nicht ansehen und gibt ihn dir.
+?? Was machst du mit dem Brief?
+? Ihn abschreiben lassen und in die Blechdose zu den Urkunden legen. Man weiß nie. {arztbrief ~mathilde #arztbrief}
+? Ihn in der Schule abgeben und nicht weiter daran denken. {arztbrief_weg}
 ` },
 { id: 'huepfer', ort: 'Johannisthal', art: 'fest', zeit: '1912-04..1912-06', bei: 'beese fokker rumpler', t: `
 @ flugplatz | willi l zeigt | du r leder haube | taube 62 66 s110 boden steht
@@ -253,6 +321,7 @@ jonas: Mehr Fläche. Wir brauchen mehr Fläche. Hat deine Mutter noch welche?
 { id: 'lene_lesen', ort: 'Berlin', zeit: '1912-03..1914-07', t: `
 @ stube | lene ml seite spricht | du r
 > Lene sitzt am Fenster und bewegt die Lippen. Sie macht den Leuten auf der Straße nach, was sie sagen. Hören kann sie es nicht. Sie sieht es.
+?? Sie will verstehen, was die Leute reden. Wie hilfst du ihr?
 ? Jeden Abend mit ihr Lippenlesen üben. {lene_liest ~lene, lene.bez +2} -> ueben
 ? Ihr ein Bilderbuch kaufen. {lene.bez +1}
 -> ende
@@ -261,9 +330,10 @@ lene (froh): Du sprichst undeutlich. Noch einmal.
 ` },
 { id: 'kaethe', ort: 'Johannisthal', art: 'fest', zeit: '1912-04..1913-10', rolle: { schuelerin: 'neu: kaethe' }, dann: 'trifft schuelerin', t: `
 @ flugplatz | taube 70 66 s95 boden steht | schuelerin l haube | schueler mr lacht verschraenkt | schueler r froh
-> Käthe Brandis hat für den Flugunterricht das Klavier ihrer Großmutter verkauft. Zwei Flugschüler haben ihr Zucker in den Tank getan und stehen grinsend an der Halle.
-? Ihr den Tank zeigen, bevor sie startet. {kaethe.bez +2, kaethe.schuld +1} -> zeigen
-? Warten, ob sie es selbst merkt. {kaethe.bez +1}
+> Käthe Brandis hat für den Flugunterricht das Klavier ihrer Großmutter verkauft. Zwei Flugschüler haben ihr Zucker in den Tank getan und stehen grinsend an der Halle. Mit Zucker im Benzin bleibt der Motor stehen, wenn sie oben ist.
+?? Käthe zieht schon die Handschuhe an. Was tust du?
+? Hingehen und ihr den Tank zeigen. {kaethe.bez +2, kaethe.schuld +1} -> zeigen
+? Abwarten, ob sie es selbst merkt. {kaethe.bez +1}
 > Sie riecht am Benzin. Dann geht sie zu den beiden hinüber und fragt sehr höflich:
 schuelerin (froh): Wer von Ihnen möchte zuerst fliegen?
 -> ende
@@ -317,6 +387,7 @@ willi: Einen Kratzer an der Nase. Sonst nichts. Du hast ein Glück, das gehört 
 :danach
 @ halle | flieger l hinten | kaethe m traurig barhaupt | du r leder
 > In denselben Tagen stürzt in Hangelar bei Bonn Bruno Werntgen ab. Mit sechzehn galt er als jüngster Flieger der Welt. Er ist neunzehn geworden. Auf dem Platz spricht niemand lauter als nötig.
+?? Wie machst du weiter?
 ? Am nächsten Morgen wieder fliegen. {nerven +1, kunst +1}
 ? Erst jede Verspannung nachmessen, dann fliegen. {motor +1}
 = druck
@@ -362,8 +433,9 @@ august: Alles dran? Dann war es eine Landung.
 > Überlandflug nach Beeskow, sechs Maschinen, ein Preis. Karten braucht ihr nicht. Ihr fliegt der Eisenbahn nach.
 ! ueberland
 :frage
+?? Landest du, um ihm zu helfen? Dann ist der Preis weg.
 ? Landen. -> land
-? Weiterfliegen und es im Ziel melden. {wettflug_gewonnen} -> weiter
+? Weiterfliegen und es im Ziel melden. Beeskow ist nah. {wettflug_gewonnen} -> weiter
 :land
 {dann gelandet_im_moor, ruf_truppe +2}
 @ moor +schilf | bruch 82 76 s80 | du ml halb leder haube | flieger 60 80 halb liegt wunde
@@ -417,6 +489,7 @@ offizier: Was kann so eine Maschine tragen?
 @ flugplatz | gendarm l | beese m haube | gendarm r
 > Die Schule steht seit April leer. Am ersten Kriegstag holen sie Melli Beese ab. Sie ist mit einem Franzosen verheiratet und gilt damit als feindliche Ausländerin. Die erste Frau mit deutschem Flugschein steht zwischen zwei Gendarmen und sieht nach dem Wind.
 {wenn feile_gesehen}> In der Schublade findest du später den angefeilten Draht. Sie hat einen Zettel darangehängt, mit dem Datum.
+?? Die Gendarmen haben es nicht eilig. Was kannst du noch für sie tun?
 ? Ihr die Handschuhe bringen, die auf dem Sitz liegen. {ruf_truppe +1, nerven +1}
 ? Die Hallentür für sie abschließen. {wissen +1}
 ` },
@@ -470,7 +543,8 @@ leutnant: Das melden wir als Feindeinwirkung. Haben Sie Einwände?
 { id: 'knopf_fund', ort: 'Berlin', zeit: '1914-08-11..1914-10', t: `
 @ bahnhof | frau l traurig | soldat ml winkt | du r schieber
 > Auf dem Bahnhof reißt einem Landwehrmann ein Knopf ab, während er seine Frau umarmt. Der Zug fährt an. Der Knopf rollt dir vor die Füße, Messing, 1914.
-? Aufheben. {knopf #knopf}
-? Der Frau geben. {ruf_truppe +1}
+?? Was machst du mit dem Knopf?
+? Ihn einstecken. {knopf #knopf}
+? Ihn der Frau geben. {ruf_truppe +1}
 ` },
 ] });

@@ -2,10 +2,10 @@
    schritt(L) lässt die Zeit weiterlaufen und liefert, was zu zeigen ist:
      { art: 'lade', akt }          dieser Akt fehlt noch (die Oberfläche lädt ihn nach und fragt noch einmal)
      { art: 'akt', nr }            ein Akt beginnt
-     { art: 'station', id }        Ankunft in einer Lebensstation
+     { art: 'station', id, neu }   Ankunft in einer Lebensstation (neu: zum ersten Mal mit den Augen des Erben)
      { art: 'szene', id, r }       eine Szene mit besetzten Rollen (hat sie ein ort, spielt sie in der Heimat und nicht dort, wo die Station ist)
      { art: 'tag', d, wahl }       ein Kalendertag mit mehreren Möglichkeiten, der Rest wird versäumt
-     { art: 'weiche', wege }       wohin im Leben?
+     { art: 'weiche', wege }       wohin im Leben? Vorher spielt spiele(L, s) den Text weg der Station; steht nur ein Weg offen, ist es eben nur einer
      { art: 'erbe', tot, wer }     der Held ist tot, jemand führt die Akte weiter
      { art: 'ende' }
    Alles hängt nur an L (auch der Zufall). Gespeichert wird L vor dem Aufruf; nach dem Laden kommt derselbe Schritt noch einmal. */
@@ -13,19 +13,20 @@ const EINSTIEG = { 5: 'arb werkst fabr', 6: 'bau seg plei gross', 7: 'still werk
 const AKTZEIT = { 1: '1910..1914-10', 2: '1914-11..1916-12', 3: '1917', 4: '1918..1919-01', 5: '1919-02..1923', 6: '1924..1932', 7: '1933..1936-07', 8: '1936-08..1939-08', 9: '1939-09..1941-06-21', 10: '1941-06-22..1943-06', 11: '1943-07..1944', 12: '1945-01..1945-05', 13: '1945-06..1955' };
 const aktAm = d => +Object.keys(AKTZEIT).find(n => spanne(AKTZEIT[n])[1] >= d) || 13;
 
+const TAGE = {}; // Kalendertag mit Auswahl -> [was das für ein Tag ist, Frage], kommt als kalender aus den Akten
 function nimmAkt(A) {
   if (AKTE[A.nr]) return; AKTE[A.nr] = A; A.z = spanne(A.zeit);
   Object.assign(FAKTEN, A.fakten); Object.assign(EINS, A.einsaetze);
   for (const [id, S] of Object.entries(A.stationen || {})) { S.id = id; S.akt = A.nr; S.z = spanne(S.zeit); S.weiter = (S.weiter || '').split(' ').filter(Boolean); if (S.erbe) S.erbe = S.erbe.split(' '); STN[id] = S; }
   for (const s of A.szenen || []) { s.akt = A.nr; s.z = spanne(s.zeit || A.zeit); s.wo = s.bei ? s.bei.split(' ') : null; if (SZ[s.id]) throw new Error('Szene doppelt: ' + s.id); SZ[s.id] = s; }
-  A.tage = {}; for (const s of A.szenen || []) if (s.art === 'tag') (A.tage[s.z[0]] ??= []).push(s);
+  Object.assign(TAGE, A.kalender); A.tage = {}; for (const s of A.szenen || []) if (s.art === 'tag') (A.tage[s.z[0]] ??= []).push(s);
 }
 const FERN = /\b(haft|ausland|england|frankreich|osten)\b/;
-const hier = (L, wo) => !wo || wo.some(w => w === L.stn || (STN[L.stn].bei || '').split(' ').includes(w));
+const hier = (L, wo) => !wo || (L.w.gefangen ? wo.includes('haft') : wo.some(w => w === L.stn || (STN[L.stn].bei || '').split(' ').includes(w))); // wer gerade gefangen wurde, ist nicht mehr dort, wo die Station ist
 /* Szene passt? Liefert die Punktzahl. Ohne Angabe gilt eine Szene nur für Hannes; held: 'alle' oder 'erben'. */
 function passt(L, s) {
   if ((L.ges[s.id] || 0) >= (s.oft || 1) || L.d < s.z[0] || L.d > s.z[1] || !hier(L, s.wo)) return 0;
-  if (s.ort && !s.wo && FERN.test(STN[L.stn].bei)) return 0; // die Szene spielt in der Heimat, und der Held kommt nicht hin
+  if (s.ort && !s.wo && (L.w.gefangen || FERN.test(STN[L.stn].bei))) return 0; // die Szene spielt in der Heimat, und der Held kommt nicht hin
   if (s.held === 'erben' ? L.held === 'hannes' : s.held !== 'alle' && L.held !== 'hannes') return 0;
   return wenn(s.wenn, { L, rollen: s.rolle ? Object.keys(s.rolle) : [] });
 }
@@ -91,9 +92,10 @@ function schritt(L) {
       if (e) return e; if (L.erbfall) continue;
       L.d = ziel;
       if (S.akt !== L.akt) { beginneAkt(L, S.akt); return { art: 'akt', nr: S.akt }; }
-      L.stn = L.nach; L.nach = null; L.zug = 0; L.bis = spaeteres(S.z[1], plusTage(L.d, 20)); L.weg.push([S.id, L.d, L.held]);
-      wirke(L, S.dann); return { art: 'station', id: S.id };
+      const neu = (L.weg.at(-1)?.[2] || 'hannes') !== L.held; L.stn = L.nach; L.nach = null; L.zug = 0; L.bis = spaeteres(S.z[1], plusTage(L.d, 20)); L.weg.push([S.id, L.d, L.held]); L.w.gefangen = 0;
+      wirke(L, S.dann); return { art: 'station', id: S.id, ...(neu && { neu: 1 }) };
     }
+    if (L.w.gefangen) { const f = wegeVon(L).find(id => /gefangen/.test(STN[id].fall) && offen(L, id)); if (f) { gehe(L, f); continue; } L.w.gefangen = 0; } // Gefangennahme beendet die Station sofort
     const S = STN[L.stn], zuege = S.zuege ?? 2, rest = tagNr(L.bis) - tagNr(L.d);
     const ziel = L.zug < zuege ? plusTage(L.d, Math.max(1, rest / (zuege - L.zug + 1) * (.6 + zufall(L) * .6))) : L.bis;
     const e = ereignis(L, spaeteres(L.d, ziel > L.bis ? L.bis : ziel));
@@ -107,16 +109,15 @@ function schritt(L) {
       L.aus = 1; continue;
     }
     const f = w.find(id => STN[id].fall !== undefined && offen(L, id) && wenn(STN[id].fall, { L }) && zufall(L) < (STN[id].chance ?? 1));
-    let wege = f ? [f] : w.filter(id => STN[id].tuer && offen(L, id));
-    if (!wege.length) wege = w.filter(id => STN[id].fall !== undefined && offen(L, id) && wenn(STN[id].fall, { L })).slice(0, 1);
-    if (!wege.length) return { art: 'sackgasse', stn: L.stn };
-    if (wege.length > 1) return { art: 'weiche', wege };
-    gehe(L, wege[0]);
+    if (f) { gehe(L, f); continue; }
+    const wege = w.filter(id => STN[id].tuer && offen(L, id)); if (wege.length) return { art: 'weiche', wege };
+    const not = w.find(id => STN[id].fall !== undefined && offen(L, id) && wenn(STN[id].fall, { L })); if (!not) return { art: 'sackgasse', stn: L.stn };
+    gehe(L, not);
   }
   throw new Error('Regie dreht sich im Kreis bei ' + L.stn);
 }
 /* Antworten des Spielers auf einen Schritt */
-function gehe(L, id) { L.nach = id; L.w.gefangen = 0; }
+function gehe(L, id) { L.nach = id; }
 function amTag(L, s, i) { s.wahl.forEach((w, j) => { if (j !== i) L.verp[w.id] = L.d; }); return { art: 'szene', ...s.wahl[i] }; }
 const EIGENES = ['gefangen', 'verwundet', 'nerven', 'morphium', 'motor', 'blind', 'mehrmot', 'segel', 'kunst']; // vererbt sich nicht
 function uebernimm(L, p) {
@@ -136,6 +137,7 @@ function einstieg(L) {
 /* Ablauf eines Schritts mit Text (Station oder Szene) */
 function spiele(L, s) {
   if (s.art === 'station') return ablauf(L, STN[s.id].t, {});
+  if (s.art === 'weiche') return ablauf(L, STN[L.stn].weg || '', {});
   const sz = SZ[s.id]; L.wo = sz.ort || ''; L.ges[s.id] = (L.ges[s.id] || 0) + 1;
   return ablauf(L, sz.t, s.r, () => wirke(L, sz.dann, s.r));
 }

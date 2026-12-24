@@ -6,6 +6,7 @@
      siege >= 5             Werte aus WERTE                    wahr.grossvater = musiker   verborgene Wahrheit
      jahr, alter, akt, datum >= 1935-09-15, stn = werk, bei.front (Merkmal der Station), kann.haft (Nachfolger mit Merkmal)
      held = hannes, held.fliegt, held.mann                     war.<szene>, nicht.<szene> (gesehen, versäumt), kam.<station> (war dort)
+     frei.<station>         an der Weiche: dieser Weg steht offen (für den Text weg einer Station)
      ehe = dora, ehe.lebt   der Partner als Person             eine Rolle der Szene heißt wie eine Person
    Das Ergebnis ist eine Zahl: 0 heißt nein, sonst die Zahl der erfüllten Wörter. So gewinnt die persönlichste Szene.
 
@@ -57,7 +58,8 @@ function lese(name, k) {
     if (a === 'war') return L.ges[b] || 0;
     if (a === 'nicht') return !!L.verp[b];
     if (a === 'kam') return L.weg.some(w => w[0] === b);
-    if (a === 'bei') return (STN[L.stn]?.bei || '').split(' ').includes(b);
+    if (a === 'bei') return L.w.gefangen ? b === 'haft' : (STN[L.stn]?.bei || '').split(' ').includes(b);
+    if (a === 'frei') return wegeVon(L).includes(b) && !!STN[b]?.tuer && !!offen(L, b);
     if (a === 'kann') return wegeVon(L).some(z => z === b || (STN[z]?.bei || '').split(' ').includes(b));
     const p = k.r?.[a] ?? (a === 'held' ? L.held : a === 'ehe' ? L.ehe : LEUTE[a] ? a : null);
     if (p) return eigen(L, p, b);

@@ -43,6 +43,7 @@ function ziehe(L, liste) {
      siege >= 5             Werte aus WERTE                    wahr.grossvater = musiker   verborgene Wahrheit
      jahr, alter, akt, datum >= 1935-09-15, stn = werk, bei.front (Merkmal der Station), kann.haft (Nachfolger mit Merkmal)
      held = hannes, held.fliegt, held.mann                     war.<szene>, nicht.<szene> (gesehen, versäumt), kam.<station> (war dort)
+     frei.<station>         an der Weiche: dieser Weg steht offen (für den Text weg einer Station)
      ehe = dora, ehe.lebt   der Partner als Person             eine Rolle der Szene heißt wie eine Person
    Das Ergebnis ist eine Zahl: 0 heißt nein, sonst die Zahl der erfüllten Wörter. So gewinnt die persönlichste Szene.
 
@@ -94,7 +95,8 @@ function lese(name, k) {
     if (a === 'war') return L.ges[b] || 0;
     if (a === 'nicht') return !!L.verp[b];
     if (a === 'kam') return L.weg.some(w => w[0] === b);
-    if (a === 'bei') return (STN[L.stn]?.bei || '').split(' ').includes(b);
+    if (a === 'bei') return L.w.gefangen ? b === 'haft' : (STN[L.stn]?.bei || '').split(' ').includes(b);
+    if (a === 'frei') return wegeVon(L).includes(b) && !!STN[b]?.tuer && !!offen(L, b);
     if (a === 'kann') return wegeVon(L).some(z => z === b || (STN[z]?.bei || '').split(' ').includes(b));
     const p = k.r?.[a] ?? (a === 'held' ? L.held : a === 'ehe' ? L.ehe : LEUTE[a] ? a : null);
     if (p) return eigen(L, p, b);
@@ -270,6 +272,7 @@ function erben(L, d) {
      ~ Text              Handschrift              # Text    Überschrift oder amtliche Zeile
      jonas: Text         jemand spricht (nur Lebende; Briefe Toter als ~); Miene in Klammern: jonas (froh): Text
      @ ort | person …    Tuschebild, Schreibweise oben in 11-tuschewerk.js. Rede wird selbst zum Bild mit Sprechblase, vor demselben Ort
+     ?? Frage            steht über den Antworten. Vor jeder Wahl muss klar sein, worum es geht: entweder eine ??-Zeile oder jemand hat eben etwas gefragt
      ? Antwort {wirkung} -> marke      aufeinanderfolgende ?-Zeilen gehören zusammen
      % heil 70, wund 10, gefangen 5 kann.haft      Schicksal: springt gewichtet zu einer Marke, Wort dahinter ist Bedingung
      {dann wirkung}      :marke        -> marke        -> ende
@@ -287,13 +290,14 @@ function liesText(t) {
     z = z.trim(); if (!z) continue;
     let c = null, m;
     if (m = z.match(/^\{wenn ([^}]+)\}\s*(.*)$/)) { c = m[1].trim(); z = m[2]; }
-    if (z[0] === '?') {
+    if (z[0] === '?' && z[1] !== '?') {
       m = z.match(/^\?\s*(.*?)\s*(?:\{([^}]*)\})?\s*(?:->\s*(\w+))?$/);
       if (!wahl) ops.push(wahl = { k: 'wahl', o: [] });
       wahl.o.push({ t: m[1], e: m[2] || '', z: m[3], c }); continue;
     }
     wahl = null;
-    if (z[0] === ':') marke[z.slice(1).trim()] = ops.length;
+    if (z[0] === '?') ops.push({ k: 'frage', t: z.slice(2).trim(), c });
+    else if (z[0] === ':') marke[z.slice(1).trim()] = ops.length;
     else if (m = z.match(/^->\s*(\w+)$/)) ops.push({ k: 'geh', z: m[1], c });
     else if (m = z.match(/^\{dann ([^}]+)\}$/)) ops.push({ k: 'dann', e: m[1], c });
     else if (z[0] === '!') ops.push({ k: 'einsatz', e: z.slice(1).trim(), c });
@@ -350,6 +354,7 @@ function ablauf(L, text, r, danach) {
       return null;
     },
     melde({ aus: ende, w = {}, zahl: z }) { for (const f in w) if (w[f] && FAKTEN[f]) merke(L, f); nimm(ende, z); }, // was keinen Satz im Logbuch hat, bleibt im Einsatz
+    bald: () => !vorab && !lauf && (pc >= ops.length || ops[pc].k === 'wahl' || ops[pc].k === 'frage'), leer: () => pc >= ops.length, // kommt als Nächstes eine Frage (oder nichts mehr)?
     waehle(i) { const q = offen[i]; offen = null; wirke(L, q.e, r); if (q.z) geh(q.z); return q; },
   };
 }
@@ -357,10 +362,10 @@ function ablauf(L, text, r, danach) {
    schritt(L) lässt die Zeit weiterlaufen und liefert, was zu zeigen ist:
      { art: 'lade', akt }          dieser Akt fehlt noch (die Oberfläche lädt ihn nach und fragt noch einmal)
      { art: 'akt', nr }            ein Akt beginnt
-     { art: 'station', id }        Ankunft in einer Lebensstation
+     { art: 'station', id, neu }   Ankunft in einer Lebensstation (neu: zum ersten Mal mit den Augen des Erben)
      { art: 'szene', id, r }       eine Szene mit besetzten Rollen (hat sie ein ort, spielt sie in der Heimat und nicht dort, wo die Station ist)
      { art: 'tag', d, wahl }       ein Kalendertag mit mehreren Möglichkeiten, der Rest wird versäumt
-     { art: 'weiche', wege }       wohin im Leben?
+     { art: 'weiche', wege }       wohin im Leben? Vorher spielt spiele(L, s) den Text weg der Station; steht nur ein Weg offen, ist es eben nur einer
      { art: 'erbe', tot, wer }     der Held ist tot, jemand führt die Akte weiter
      { art: 'ende' }
    Alles hängt nur an L (auch der Zufall). Gespeichert wird L vor dem Aufruf; nach dem Laden kommt derselbe Schritt noch einmal. */
@@ -368,19 +373,20 @@ const EINSTIEG = { 5: 'arb werkst fabr', 6: 'bau seg plei gross', 7: 'still werk
 const AKTZEIT = { 1: '1910..1914-10', 2: '1914-11..1916-12', 3: '1917', 4: '1918..1919-01', 5: '1919-02..1923', 6: '1924..1932', 7: '1933..1936-07', 8: '1936-08..1939-08', 9: '1939-09..1941-06-21', 10: '1941-06-22..1943-06', 11: '1943-07..1944', 12: '1945-01..1945-05', 13: '1945-06..1955' };
 const aktAm = d => +Object.keys(AKTZEIT).find(n => spanne(AKTZEIT[n])[1] >= d) || 13;
 
+const TAGE = {}; // Kalendertag mit Auswahl -> [was das für ein Tag ist, Frage], kommt als kalender aus den Akten
 function nimmAkt(A) {
   if (AKTE[A.nr]) return; AKTE[A.nr] = A; A.z = spanne(A.zeit);
   Object.assign(FAKTEN, A.fakten); Object.assign(EINS, A.einsaetze);
   for (const [id, S] of Object.entries(A.stationen || {})) { S.id = id; S.akt = A.nr; S.z = spanne(S.zeit); S.weiter = (S.weiter || '').split(' ').filter(Boolean); if (S.erbe) S.erbe = S.erbe.split(' '); STN[id] = S; }
   for (const s of A.szenen || []) { s.akt = A.nr; s.z = spanne(s.zeit || A.zeit); s.wo = s.bei ? s.bei.split(' ') : null; if (SZ[s.id]) throw new Error('Szene doppelt: ' + s.id); SZ[s.id] = s; }
-  A.tage = {}; for (const s of A.szenen || []) if (s.art === 'tag') (A.tage[s.z[0]] ??= []).push(s);
+  Object.assign(TAGE, A.kalender); A.tage = {}; for (const s of A.szenen || []) if (s.art === 'tag') (A.tage[s.z[0]] ??= []).push(s);
 }
 const FERN = /\b(haft|ausland|england|frankreich|osten)\b/;
-const hier = (L, wo) => !wo || wo.some(w => w === L.stn || (STN[L.stn].bei || '').split(' ').includes(w));
+const hier = (L, wo) => !wo || (L.w.gefangen ? wo.includes('haft') : wo.some(w => w === L.stn || (STN[L.stn].bei || '').split(' ').includes(w))); // wer gerade gefangen wurde, ist nicht mehr dort, wo die Station ist
 /* Szene passt? Liefert die Punktzahl. Ohne Angabe gilt eine Szene nur für Hannes; held: 'alle' oder 'erben'. */
 function passt(L, s) {
   if ((L.ges[s.id] || 0) >= (s.oft || 1) || L.d < s.z[0] || L.d > s.z[1] || !hier(L, s.wo)) return 0;
-  if (s.ort && !s.wo && FERN.test(STN[L.stn].bei)) return 0; // die Szene spielt in der Heimat, und der Held kommt nicht hin
+  if (s.ort && !s.wo && (L.w.gefangen || FERN.test(STN[L.stn].bei))) return 0; // die Szene spielt in der Heimat, und der Held kommt nicht hin
   if (s.held === 'erben' ? L.held === 'hannes' : s.held !== 'alle' && L.held !== 'hannes') return 0;
   return wenn(s.wenn, { L, rollen: s.rolle ? Object.keys(s.rolle) : [] });
 }
@@ -446,9 +452,10 @@ function schritt(L) {
       if (e) return e; if (L.erbfall) continue;
       L.d = ziel;
       if (S.akt !== L.akt) { beginneAkt(L, S.akt); return { art: 'akt', nr: S.akt }; }
-      L.stn = L.nach; L.nach = null; L.zug = 0; L.bis = spaeteres(S.z[1], plusTage(L.d, 20)); L.weg.push([S.id, L.d, L.held]);
-      wirke(L, S.dann); return { art: 'station', id: S.id };
+      const neu = (L.weg.at(-1)?.[2] || 'hannes') !== L.held; L.stn = L.nach; L.nach = null; L.zug = 0; L.bis = spaeteres(S.z[1], plusTage(L.d, 20)); L.weg.push([S.id, L.d, L.held]); L.w.gefangen = 0;
+      wirke(L, S.dann); return { art: 'station', id: S.id, ...(neu && { neu: 1 }) };
     }
+    if (L.w.gefangen) { const f = wegeVon(L).find(id => /gefangen/.test(STN[id].fall) && offen(L, id)); if (f) { gehe(L, f); continue; } L.w.gefangen = 0; } // Gefangennahme beendet die Station sofort
     const S = STN[L.stn], zuege = S.zuege ?? 2, rest = tagNr(L.bis) - tagNr(L.d);
     const ziel = L.zug < zuege ? plusTage(L.d, Math.max(1, rest / (zuege - L.zug + 1) * (.6 + zufall(L) * .6))) : L.bis;
     const e = ereignis(L, spaeteres(L.d, ziel > L.bis ? L.bis : ziel));
@@ -462,16 +469,15 @@ function schritt(L) {
       L.aus = 1; continue;
     }
     const f = w.find(id => STN[id].fall !== undefined && offen(L, id) && wenn(STN[id].fall, { L }) && zufall(L) < (STN[id].chance ?? 1));
-    let wege = f ? [f] : w.filter(id => STN[id].tuer && offen(L, id));
-    if (!wege.length) wege = w.filter(id => STN[id].fall !== undefined && offen(L, id) && wenn(STN[id].fall, { L })).slice(0, 1);
-    if (!wege.length) return { art: 'sackgasse', stn: L.stn };
-    if (wege.length > 1) return { art: 'weiche', wege };
-    gehe(L, wege[0]);
+    if (f) { gehe(L, f); continue; }
+    const wege = w.filter(id => STN[id].tuer && offen(L, id)); if (wege.length) return { art: 'weiche', wege };
+    const not = w.find(id => STN[id].fall !== undefined && offen(L, id) && wenn(STN[id].fall, { L })); if (!not) return { art: 'sackgasse', stn: L.stn };
+    gehe(L, not);
   }
   throw new Error('Regie dreht sich im Kreis bei ' + L.stn);
 }
 /* Antworten des Spielers auf einen Schritt */
-function gehe(L, id) { L.nach = id; L.w.gefangen = 0; }
+function gehe(L, id) { L.nach = id; }
 function amTag(L, s, i) { s.wahl.forEach((w, j) => { if (j !== i) L.verp[w.id] = L.d; }); return { art: 'szene', ...s.wahl[i] }; }
 const EIGENES = ['gefangen', 'verwundet', 'nerven', 'morphium', 'motor', 'blind', 'mehrmot', 'segel', 'kunst']; // vererbt sich nicht
 function uebernimm(L, p) {
@@ -491,6 +497,7 @@ function einstieg(L) {
 /* Ablauf eines Schritts mit Text (Station oder Szene) */
 function spiele(L, s) {
   if (s.art === 'station') return ablauf(L, STN[s.id].t, {});
+  if (s.art === 'weiche') return ablauf(L, STN[L.stn].weg || '', {});
   const sz = SZ[s.id]; L.wo = sz.ort || ''; L.ges[s.id] = (L.ges[s.id] || 0) + 1;
   return ablauf(L, sz.t, s.r, () => wirke(L, sz.dann, s.r));
 }
@@ -575,7 +582,7 @@ const STATIST = {
 };
 /* ===== SCHNITTSTELLE ===== */
 const K2 = { akt: nimmAkt, neuesLeben, schritt, spiele, ablauf, gehe, amTag, uebernimm, bilanz, lebt, alter, nameVon, eigen, wenn, setze, datumText, monatText, spanne, alterAm, wegeVon, offen,
-  STN, SZ, AKTE, AKTZEIT, EINSTIEG, LEUTE, STATIST, WERTE, WAHR, FAKTEN, EINS, SPEZ, baum, liesWirkung, liesText, rolleVon };
+  STN, SZ, AKTE, AKTZEIT, EINSTIEG, LEUTE, STATIST, WERTE, WAHR, FAKTEN, EINS, TAGE, SPEZ, baum, liesWirkung, liesText, rolleVon };
 globalThis.K2 = K2;
 /* ===== DRUCKWERKSTATT: Stil „Plakat und Riss“ =====
    Ein Plakat entsteht wie eine Lithografie: Jede Farbe ist ein Stein, der mit Korn und leichtem Versatz gedruckt wird.
@@ -1583,18 +1590,20 @@ function weiter() { // der nächste Schritt im Leben
   if (B.probe) return probeEnde();
   b_sichere(); let s;
   try { s = schritt(B.L); } catch (e) { console.error(e); return fehler('Dieses Leben ist an eine Stelle geraten, die es nicht geben dürfte.'); }
-  B.wahl = null; B.danach = null; B.ab = null;
+  B.wahl = null; B.danach = null; B.ab = null; B.folgt = null;
   switch (s.art) {
     case 'lade': B.m = 'warten'; k2Lade(s.akt).then(() => { if (B.m === 'warten') weiter(); }, () => fehler('Der nächste Akt ließ sich nicht laden. Bitte die Verbindung prüfen.', weiter)); return;
     case 'akt': B.m = 'akt'; B.akt = s.nr; B.pl = PLAKATE[s.nr] ? new Plakat(PLAKATE[s.nr]) : null; B.riss = 0; return;
-    case 'station': B.m = 'blatt'; neuesBlatt('maschine'); setzeZeile({ k: 'amt', t: STN[s.id].n }); setzeZeile({ k: 'klein', t: [ortVon(B.L), datumText(B.L.d)].filter(Boolean).join(', ') }); if (!hatBild(STN[s.id].t)) notbild(); return spielAb(spiele(B.L, s));
+    case 'station': B.m = 'blatt'; neuesBlatt('maschine'); setzeZeile({ k: 'amt', t: STN[s.id].n }); setzeZeile({ k: 'klein', t: [ortVon(B.L), datumText(B.L.d)].filter(Boolean).join(', ') }); if (s.neu) setzeZeile({ k: 'text', t: werIst(B.L) }); if (!hatBild(STN[s.id].t)) notbild(); return spielAb(spiele(B.L, s));
     case 'szene': return szene(s);
-    case 'tag': { B.m = 'blatt'; neuesBlatt('kalender'); B.kal = B.L.d; setzeZeile({ k: 'text', t: s.wahl.length > 2 ? 'Du kannst nur an einem Ort sein. Alles andere wirst du versäumen.' : 'Du kannst nur an einem Ort sein. Das andere wirst du versäumen.' });
-      B.wahl = s.wahl.map(w => setze(B.L, SZ[w.id].wahl, w.r)); B.danach = i => szene(amTag(B.L, s, i)); return; }
-    case 'weiche': B.m = 'blatt'; neuesBlatt('maschine'); setzeZeile({ k: 'klein', t: [ortVon(B.L), monatText(B.L.d)].filter(Boolean).join(', ') }); setzeZeile({ k: 'amt', t: B.L.stn === 'start' ? 'Womit alles anfängt' : 'Wohin jetzt?' }); setzeBild(B.L.stn === 'start' ? 'kueche nacht +tisch | august ml kinn | du mr hemd barhaupt | mathilde r zu' : `wege ${JAHRZEIT[+B.L.d.slice(5, 7) - 1]} | du 50 weit hinten geht${mannVon(B.L, B.L.held) ? ' tasche' : ''}`); setzeZeile({ k: 'text', t: B.L.stn === 'start' ? 'Dein Vater hat ein Flugzeug gesehen und kann nicht mehr schlafen.' : `Du bist ${alter(B.L, B.L.held)}. Es gibt ${s.wege.length === 2 ? 'zwei Wege' : ['', '', '', 'drei', 'vier', 'fünf', 'sechs'][s.wege.length] + ' Wege'}, und keiner führt zurück.` });
-      B.wahl = s.wege.map(id => setze(B.L, STN[id].tuer || STN[id].n, {})); B.danach = i => { gehe(B.L, s.wege[i]); weiter(); }; return;
+    case 'tag': { B.m = 'blatt'; neuesBlatt('kalender'); B.kal = B.L.d; const [t, f] = TAGE[s.d] || ['', 'Wo bist du an diesem Tag?']; if (t) setzeZeile({ k: 'text', t: setze(B.L, t, {}) }); setzeZeile({ k: 'klein', t: `Du kannst nur an einem Ort sein. ${s.wahl.length > 2 ? 'Alles' : 'Das'} andere wirst du versäumen.` });
+      B.wahl = s.wahl.map(w => setze(B.L, SZ[w.id].wahl, w.r)); B.wahl.frage = setze(B.L, f, {}); B.danach = i => szene(amTag(B.L, s, i)); return; }
+    /* Weiche: Erst erzählt die Station, warum es hier nicht weitergeht wie bisher (weg), dann stehen die Wege da, jeder mit einem Satz, was er bedeutet (ruf) */
+    case 'weiche': B.m = 'blatt'; neuesBlatt('maschine'); setzeZeile({ k: 'klein', t: [ortVon(B.L), monatText(B.L.d)].filter(Boolean).join(', ') }); if (!hatBild(STN[B.L.stn].weg || '')) setzeBild(`wege ${JAHRZEIT[+B.L.d.slice(5, 7) - 1]} | du 50 weit hinten geht${mannVon(B.L, B.L.held) ? ' tasche' : ''}`);
+      B.folgt = () => { B.wahl = s.wege.map(id => ({ t: setze(B.L, STN[id].tuer, {}), u: setze(B.L, STN[id].ruf || '', {}) })); B.wahl.frage = s.wege.length > 1 ? B.fragt || 'Wohin jetzt?' : 'Es gibt nur einen Weg.'; B.danach = i => { gehe(B.L, s.wege[i]); weiter(); }; }; return spielAb(spiele(B.L, s));
     case 'erbe': { B.m = 'blatt'; neuesBlatt('trauer'); const [p, d, grund] = s.tot; anzeige(p, d, grund); const LW = B.L; { const z = setzeBild(`leer flach | ${p} nah ernst`); B.z.splice(B.z.indexOf(z), 1); z.h += 6; B.z.splice(1, 0, z); let y = B.z[0].y; for (const q of B.z) { q.y = y; y += q.h; } }
-      B.wahl = s.wer.map(w => `${nameVon(LW, w)}, ${verwandt(LW, w, p)}`); setzeZeile({ k: 'text', t: s.wer.length > 1 ? 'Jemand muss die Akte weiterführen. Wer?' : 'Eine Person ist noch da, die die Akte weiterführt.' }); B.danach = i => { uebernimm(LW, s.wer[i]); weiter(); }; return; }
+      setzeZeile({ k: 'text', t: 'Dieses Leben ist zu Ende, die Akte nicht. Jemand aus der Familie führt sie weiter, und von hier an erlebst du alles mit den Augen dieses Menschen.' });
+      B.wahl = s.wer.map(w => ({ t: `${nameVon(LW, w)}, ${verwandt(LW, w, p)}`, u: `${alterAm(LW.leute[w]?.geb || LEUTE[w].geb, spaeteres(LW.d, '1919-02-01'))} Jahre alt${w === 'lene' ? ', gehörlos, liest von den Lippen' : KINDER.includes(w) ? eigen(LW, w, 'fliegt') ? ', kann fliegen' : '' : LEUTE[w].w ? ', ' + LEUTE[w].w : ''}` })); B.wahl.frage = s.wer.length > 1 ? 'Wer führt die Akte weiter?' : 'Nur ein Mensch ist noch da.'; B.danach = i => { uebernimm(LW, s.wer[i]); weiter(); }; return; }
     case 'ende': return schluss();
     default: return fehler('Hier geht es nicht weiter: ' + (STN[s.stn]?.n || s.stn));
   }
@@ -1603,17 +1612,19 @@ function anzeige(p, d, grund) { setzeZeile({ k: 'gross', t: nameVon(B.L, p) }); 
 const GRUND = { Absturz: 'Abgestürzt', Berlin: 'Gefallen in Berlin', Feindflug: 'Vom Feindflug nicht zurückgekehrt', Flakfeuer: 'Im Flakfeuer gefallen', Luftkampf: 'Im Luftkampf gefallen', Nachtjagd: 'Bei der Nachtjagd gefallen', Normandie: 'Gefallen in der Normandie', Osten: 'Gefallen im Osten', Stalingrad: 'Vermisst in Stalingrad', Standgericht: 'Vom Standgericht zum Tode verurteilt', Transportflug: 'Auf einem Transportflug gefallen', Vercors: 'Gefallen im Vercors' };
 const JAHRZEIT = ['schnee', 'schnee', 'regen', '', '', '', '', '', 'abend', 'abend', 'regen', 'schnee'];
 const verwandt = (L, w, p) => KINDER.includes(w) ? mannVon(L, w) ? 'der Sohn' : 'die Tochter' : w === 'lene' ? 'die Schwester' : w === L.ehe || p === L.ehe ? mannVon(L, w) ? 'der Mann' : 'die Frau' : 'die Nächste';
+const werIst = L => `Du bist jetzt ${nameVon(L, L.held)}, ${alter(L, L.held)} Jahre alt, ${KINDER.includes(L.held) ? mannVon(L, L.held) ? 'der Sohn' : 'die Tochter' : L.held === 'lene' ? 'die Schwester' : 'die Frau'} von Hannes.`;
 function szene(s) { B.m = 'blatt'; neuesBlatt('maschine'); const ab = spiele(B.L, s); setzeZeile({ k: 'klein', t: [ortVon(B.L), SZ[s.id].art === 'tag' || SZ[s.id].art === 'fest' ? datumText(B.L.d) : monatText(B.L.d)].filter(Boolean).join(', ') }); if (!hatBild(SZ[s.id].t)) notbild(s.r); spielAb(ab); }
-function spielAb(ab) { B.ab = ab; B.vor = undefined; hole(); }
+function spielAb(ab) { B.ab = ab; B.fragt = ''; B.vor = undefined; hole(); }
 /* Die nächste Zeile holen: Neue Blätter und Fragen kommen sofort, Text wartet auf das Tippen */
 function hole() {
   B.vor = undefined; const z = B.ab.weiter(), n = Object.keys(B.L.buch).length; if (n > (B.fakten || 0) && B.fakten !== undefined) B.neu = 2.5; B.fakten = n;
-  if (!z) { B.ab = null; return; }
+  if (!z) { B.ab = null; const f = B.folgt; B.folgt = null; if (f) f(); B.fragt = ''; return; }
   if (z.k === 'blatt') { if (B.z.some(q => q.k !== 'klein')) neuesBlatt(z.b); else { B.blatt = z.b in ART ? z.b : 'maschine'; const alt = B.z; B.z = []; alt.forEach(q => setzeZeile({ k: q.k, t: q.t })); } return hole(); }
   if (z.k === 'bild') { setzeBild(z.t, z.r); return hole(); } // das Bild kommt zusammen mit der nächsten Zeile
-  if (z.k === 'wahl') { B.wahl = z.o; B.danach = i => { const t = z.o[i]; B.ab.waehle(i); antwort(t); hole(); }; return; }
+  if (z.k === 'frage') { B.fragt = z.t; return hole(); }
+  if (z.k === 'wahl') { B.wahl = z.o; z.o.frage = B.fragt; B.fragt = ''; B.danach = i => { const t = z.o[i]; B.ab.waehle(i); antwort(t); hole(); }; return; }
   if (z.k === 'einsatz') return fuss(z.id);
-  zeile(z);
+  zeile(z); if (B.ab.bald() && (B.folgt || !B.ab.leer())) hole(); // die Antworten kommen von selbst, sobald die letzte Zeile getippt ist
 }
 function zeile(z) { if (z.k === 'rede') setzeRede(z.w, z.t, z.m); else setzeZeile({ k: z.k, t: z.t }); }
 /* Steht die Antwort in Anführungszeichen, sagt sie der Held im Bild; was danach kommt, bleibt Handschrift */
@@ -1695,9 +1706,10 @@ function rahmen(x, y, w, h, c = 'rgba(30,27,23,.95)') { g.fillStyle = c; g.strok
 function schreib(s, x, y, px, f, c, al = 'left', w = 400) { schrift(px, f, w); g.textAlign = al; g.fillStyle = c; g.fillText(s, x, y); }
 /* Antwortknöpfe am unteren Rand; liefert die oberste Kante */
 function knoepfe() {
-  if (!B.wahl) return UNTEN_Y; if (B.wahl.kn) return B.wahl.kn[0].y - 16;
-  schrift(18, 'jost'); const z = B.wahl.map(t => { const o = umbruch(t, 396); let l = o, w = 396; while (o.length > 1 && w > 200 && (l = umbruch(t, w - 12)).length === o.length) w -= 12; return umbruch(t, w); }); /* Zeilen gleich lang */ let y = UNTEN_Y; const kn = [];
-  for (let i = z.length - 1; i >= 0; i--) { const h = z[i].length * 22 + 24; y -= h; kn[i] = { y, h, z: z[i] }; y -= 9; } B.wahl.kn = kn; return kn[0].y - 16;
+  if (!B.wahl) return UNTEN_Y; if (B.wahl.kn) return B.wahl.oben;
+  const satz = (t, px, dick) => { if (!t) return []; schrift(px, 'jost', dick); const o = umbruch(t, 400); let w = 400; while (o.length > 1 && w > 200 && umbruch(t, w - 12).length === o.length) w -= 12; return umbruch(t, w); }; /* Zeilen gleich lang */ let y = UNTEN_Y; const kn = [], n = B.wahl.length;
+  for (let i = n - 1; i >= 0; i--) { const q = B.wahl[i], u = satz(q.u, 15.5), z = satz(q.t ?? q, 18, u.length ? 800 : 400), h = z.length * 22 + u.length * 18 + (u.length ? n > 4 ? 17 : 22 : 24); y -= h; kn[i] = { y, h, z, u, rand: u.length ? n > 4 ? 23 : 26 : 30 }; y -= n > 4 ? 7 : 9; }
+  const fz = satz(B.wahl.frage, 19, 800); y -= fz.length ? fz.length * 24 + 4 : 0; Object.assign(B.wahl, { kn, fz, fy: y, oben: y - (fz.length ? 12 : 7) }); return B.wahl.oben;
 }
 function zeigBlatt(dt) {
   const y0 = -XT, hh = H + XT + XB, kn = B.wahl && (fertigGetippt() || B.m === 'ende') ? 1 : 0; B.auf = Math.max(0, Math.min(1, (B.auf || 0) + (kn ? dt * 5 : -1))); const unten = B.wahl ? knoepfe() : UNTEN_Y - 14;
@@ -1725,7 +1737,8 @@ function zeigBlatt(dt) {
   if (B.max > 0 && B.y > 4) { const q = g.createLinearGradient(0, oben - 16, 0, oben + 16), c = farbe(ART[B.blatt][0]).join(','); q.addColorStop(0, `rgba(${c},1)`); q.addColorStop(1, `rgba(${c},0)`); g.fillStyle = q; g.fillRect(24, oben - 16, 432, 32); }
   /* Knöpfe */
   if (B.wahl && B.auf > 0) { g.globalAlpha = B.auf; const q = g.createLinearGradient(0, unten - 14, 0, unten + 26); q.addColorStop(0, 'rgba(20,16,12,0)'); q.addColorStop(1, 'rgba(20,16,12,.86)'); g.fillStyle = q; g.fillRect(0, unten - 14, W, H + XB - unten + 14);
-    for (const k of B.wahl.kn) { rahmen(28, k.y, 424, k.h); k.z.forEach((t, i) => schreib(t, 240, k.y + 30 + i * 22, 18, 'jost', CREME, 'center')); } g.globalAlpha = 1; }
+    B.wahl.fz.forEach((t, i) => schreib(t, 240, B.wahl.fy + 18 + i * 24, 19, 'jost', '#ecc98a', 'center', 800));
+    for (const k of B.wahl.kn) { rahmen(28, k.y, 424, k.h); k.z.forEach((t, i) => schreib(t, 240, k.y + k.rand + i * 22, 18, 'jost', CREME, 'center', k.u.length ? 800 : 400)); k.u.forEach((t, i) => schreib(t, 240, k.y + k.rand + k.z.length * 22 - 2 + i * 18, 15.5, 'jost', '#cbbf9f', 'center')); } g.globalAlpha = 1; }
   else if (fertigGetippt() && !B.wahl) { const a = .45 + .35 * Math.sin(B.t * 3.2); g.fillStyle = `rgba(34,29,24,${a})`; g.beginPath(); g.moveTo(424, 762); g.lineTo(440, 762); g.lineTo(432, 772); g.fill(); }
 }
 function kalender() {

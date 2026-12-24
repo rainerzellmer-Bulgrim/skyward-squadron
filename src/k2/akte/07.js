@@ -1,6 +1,9 @@
 /* Akt VII: Gleichschritt, 1933–1936. Zeitraffer-Fassung.
    Das Hakenkreuz wird genannt und gezeigt, wo es damals zu sehen war. */
 K2.akt({ nr: 7, titel: 'Gleichschritt', zeit: '1933..1936-07', frage: 'Waren Sie Mitglied der NSDAP? Seit wann?',
+kalender: { // Tage, an denen man nur an einem Ort sein kann: [was los ist, Frage]
+  '1934-06-30': ['Hitlers eigene Schlägertruppe, die SA, ist ihm zu mächtig geworden. Seit dem Morgen werden ihre Führer verhaftet und erschossen. In Berlin ist es heiß, und die Leute packen die Badesachen ein.', 'Was tust du an diesem Samstag?'],
+},
 fakten: {
   parteibuch: 'Du bist in die NSDAP eingetreten.', kein_parteibuch: 'Du hast den Aufnahmeantrag der NSDAP nicht unterschrieben.', arm_oben: 'Du hast 1934 den Arm gehoben.', arm_unten: 'Du hast 1934 als Einziger in der Reihe den Arm nicht gehoben.',
   columbia_gesehen: 'Du hast vom Flugzeug aus in den Hof des Columbia-Hauses gesehen.', august_haft: 'Dein Vater war 1933 in Haft.', august_geholfen: 'Du hast für deinen Vater 1933 bei einem alten Kommandeur vorgesprochen.', lene_gerettet: 'Der alte Arztbrief hat Lene 1934 vor der Zwangssterilisation bewahrt.', lene_operiert: 'Lene wurde 1934 zwangssterilisiert.',
@@ -9,57 +12,154 @@ fakten: {
   nuernberg: 'Deine Ehe heißt seit 1935 „Mischehe“.', scheidung_dora: 'Du hast dich 1935 von Dora scheiden lassen.', schueler_verteidigt: 'Du hast einen Flugschüler starten lassen, der nicht mehr starten durfte.', stauffel_plakat: 'Dein Gesicht hing 1935 in Schulen.', scheune_abgegeben: 'Dein altes Jagdflugzeug hängt in einem Museum der Partei.', scheune_leer: 'Du hast gesagt, die Scheune sei leer.', ausgebuergert: 'Deutschland hat dir 1935 die Staatsbürgerschaft entzogen.',
 },
 stationen: {
-tarn: { n: 'Getarnte Luftwaffe', zeit: '1933-01-29..1934-12', ort: 'Berlin-Staaken', bei: 'berlin flug soldat geheim', tuer: 'Zur Reklamestaffel, die keine Reklame fliegt.', dann: 'ruf_partei +1, geld +2', weiter: 'gesch stab dfs', zuege: 3, t: `
+tarn: { n: 'Getarnte Luftwaffe', zeit: '1933-01-29..1934-12', ort: 'Berlin-Staaken', bei: 'berlin flug soldat geheim', tuer: 'Zu der Staffel, die Reklame fliegt.', ruf: 'Bierwerbung auf dem Rumpf, Halterungen für Bomben darunter. Deutschland baut heimlich eine Luftwaffe auf.', dann: 'ruf_partei +1, geld +2', weiter: 'gesch stab dfs', zuege: 3, t: `
 @ flugplatz | doppel 62 66 s120 boden steht | meister l kinn | flieger ml anzug barhaupt salut | du r
-> Auf dem Rumpf steht Werbung für Bier. Unter dem Rumpf sind Halterungen, für die der Mechaniker keinen Namen hat. Dort passen Bomben hinein. Alle tragen Zivil und grüßen wie Leutnants.` },
-lh33: { n: 'Lufthansa unter Milch', zeit: '1933-01-29..1934-12', ort: 'Berlin-Tempelhof', bei: 'berlin flug zivil lufthansa', tuer: 'Bei der Lufthansa bleiben.', dann: 'geld +2, blind +1', weiter: 'lh35 gesch exil netz', zuege: 3, t: `
+> Auf dem Rumpf steht Werbung für Bier. Unter dem Rumpf sind Halterungen, für die der Mechaniker keinen Namen hat. Dort passen Bomben hinein. Alle tragen Zivil und grüßen wie Leutnants.`, weg: `
+@ halle | offizier l anzug barhaupt +brief | du mr leder barhaupt | doppel 74 64 s110 boden steht
+> Zu Weihnachten 1934 kratzt ihr die Bierwerbung vom Rumpf. Bald soll jeder wissen dürfen, was ihr seid. In einem Schrank hängen Uniformen in eurer Größe, sogar die Orden sind schon angenäht.
+offizier: Im Frühjahr sind wir die Luftwaffe, ganz offiziell. Sie bekommen eine Staffel im neuen Geschwader. Oder einen Schreibtisch im Stab, wenn Sie lieber wissen wollen, wozu.
+> Ein drittes Papier kommt aus Darmstadt. Dort bauen sie ein Segelflugzeug für zehn Mann und verraten nicht, wo es landen soll.
+?? Welche Uniform nimmst du aus dem Schrank?` },
+lh33: { n: 'Lufthansa unter Milch', zeit: '1933-01-29..1934-12', ort: 'Berlin-Tempelhof', bei: 'berlin flug zivil lufthansa', tuer: 'Weiter Linie fliegen, für die Lufthansa.', ruf: 'Derselbe Platz, dieselben Strecken. Nur auf dem Leitwerk klebt jetzt ein Hakenkreuz.', dann: 'geld +2, blind +1', weiter: 'lh35 gesch exil netz', zuege: 3, t: `
 @ flugplatz | ju52 58 64 s170 boden steht g-150 | du l nah
-> Erhard Milch wechselt ins Ministerium und nimmt die besten Karten mit. Auf dem Seitenleitwerk der Ju 52 klebt jetzt ein roter Streifen mit Hakenkreuz. Im Flug sitzt du davor und siehst ihn nicht. Beim Aussteigen siehst du ihn.` },
-werk33: { n: 'Rüstungsbetrieb', zeit: '1933-01-29..1934-12', ort: 'Berlin', bei: 'berlin firma geldig', tuer: 'Aufträge annehmen. Es gibt plötzlich viele.', dann: 'geld +3, ruf_partei +1', weiter: 'werk35 stab netz exil', erbe: 'werk35 netz exil', zuege: 3, t: `
+> Erhard Milch wechselt ins Ministerium und nimmt die besten Karten mit. Auf dem Seitenleitwerk der Ju 52 klebt jetzt ein roter Streifen mit Hakenkreuz. Im Flug sitzt du davor und siehst ihn nicht. Beim Aussteigen siehst du ihn.`, weg: `
+@ flugplatz | herr l +brief | du mr leder barhaupt | ju52 74 62 s130 boden steht
+> Ein Funker fehlt seit dem Sommer, ein Buchhalter seit dem Herbst. Der eine war Jude, der andere hat einen Witz erzählt. In der Kantine fragt keiner. An deinem Haken hängt ein Zettel, du sollst zum Betriebsleiter.
+herr: London, dreimal die Woche. Unsere beste Strecke. Dafür brauchen wir Leute, auf die wir uns verlassen können.
+> Er legt noch etwas daneben, ohne es zu erklären. Die Luftwaffe sucht Offiziere. Wer unterschreibt, wird Hauptmann.
+{wenn frei.netz}> Auf dem Vorfeld hat dich gestern eine Frau gefragt, ob in deiner Maschine nach London noch ein Umschlag Platz hätte. Es gehe um Pässe. Sie hat dir angesehen, dass du nicht sofort Nein sagst.
+{wenn frei.exil}> Und manchmal denkst du in London daran, einfach nicht mehr einzusteigen. Zu Hause packst du den Koffer jedes Mal ein bisschen voller.
+?? Fliegst du für sie weiter?` },
+werk33: { n: 'Rüstungsbetrieb', zeit: '1933-01-29..1934-12', ort: 'Berlin', bei: 'berlin firma geldig', tuer: 'In die Flugzeugfabrik, die jetzt Aufträge hat.', ruf: 'Der Staat bestellt, ohne zu sagen, wofür. Es gibt gutes Geld und drei Schichten.', dann: 'geld +3, ruf_partei +1', weiter: 'werk35 stab netz exil', erbe: 'werk35 netz exil', zuege: 3, t: `
 @ fabrik | fahne 82 72 s90 | arbeiter l | du ml +brief
-> Der Auftrag kommt in einem Umschlag ohne Absender. Zweihundert Rümpfe, Zweck: Schulflug. [held = hannes ? Du kannst rechnen, wie viele Schüler das wären. | Die Näherei macht drei Schichten, und du teilst sie ein.] Am Tor hängt eine neue Fahne.` },
-rlm: { n: 'Luftfahrtministerium', zeit: '1933-04..1934-12', ort: 'Berlin', bei: 'berlin geheim stab', tuer: 'Ins neue Luftfahrtministerium.', wenn: 'ruf_partei >= 1 | siege >= 5 | goering.merkt = 2 | ruf_presse >= 4', dann: 'wissen +2, ruf_partei +1, geld +2', weiter: 'stab werk35 netz', zuege: 3, t: `
+> Der Auftrag kommt in einem Umschlag ohne Absender. Zweihundert Rümpfe, Zweck: Schulflug. [held = hannes ? Du kannst rechnen, wie viele Schüler das wären. | Die Näherei macht drei Schichten, und du teilst sie ein.] Am Tor hängt eine neue Fahne.`, weg: `
+@ fabrik | tiedge l froh +brief | du mr | arbeiter r weit
+> Vor zwei Jahren wart ihr hundert, jetzt seid ihr sechshundert. Die „Schulflugzeuge“ haben Bombenschächte. Im Dezember 1934 lädt Tiedge die Belegschaft zu Würstchen ein und nimmt dich beiseite.
+tiedge: [held = hannes ? Einer muss das Werk leiten, wenn wir nächstes Jahr nicht mehr so tun müssen als ob. Ich denke an Sie. | Ich brauche jemanden, der den Laden zusammenhält, wenn wir nächstes Jahr nicht mehr so tun müssen als ob. Ich denke an Sie.]
+{wenn frei.stab & held = hannes}> Der Herr vom Ministerium hat auch an dich gedacht. Im Stab planen sie, was mit den Flugzeugen geschehen soll.
+{wenn frei.netz}> Beim Hinausgehen hält dich einer aus der Schlosserei fest. Seine Schwiegereltern brauchen Papiere, um aus dem Land zu kommen. Er hat gehört, du könntest schweigen.
+{wenn frei.exil}> Und du selbst? An der Grenze nach Prag kontrollieren sie noch nicht so genau. Der Zug fährt um 22 Uhr 10. Du hast nachgesehen, nur so.
+?? Was wird aus dir in diesem Betrieb?` },
+rlm: { n: 'Luftfahrtministerium', zeit: '1933-04..1934-12', ort: 'Berlin', bei: 'berlin geheim stab', tuer: 'In das neue Luftfahrtministerium.', ruf: 'Göring baut ein Ministerium für Flugzeuge, die es nicht geben darf. Du bekommst ein Zimmer und Einblick.', wenn: 'ruf_partei >= 1 | siege >= 5 | goering.merkt = 2 | ruf_presse >= 4', dann: 'wissen +2, ruf_partei +1, geld +2', weiter: 'stab werk35 netz', zuege: 3, t: `
 @ treppe | oberst l froh | du r
-> Lange Flure, junge Männer, und jede zweite Tür hat noch kein Schild. Im Vorzimmer erkennt dich einer vom Plakat, oder von früher, oder er tut nur so.` },
-still: { n: 'Der stille Weg', zeit: '1933-01-29..1934-12', ort: 'Berlin', bei: 'berlin zivil', tuer: 'Sich heraushalten.', weiter: 'lh35 exil dfs netz', erbe: 'netz exil', zuege: 3, t: `
+> Lange Flure, junge Männer, und jede zweite Tür hat noch kein Schild. Im Vorzimmer erkennt dich einer vom Plakat, oder von früher, oder er tut nur so.`, weg: `
+@ buero +schreibtisch | egon l | offizier ml +brief | du r anzug barhaupt
+> Zwei Jahre lang hast du Papiere mit dem Stempel „Geheim“ gelesen. Du weißt jetzt, wie viele Bomber es geben wird und dass niemand in diesem Haus fragt, warum so viele. Im Dezember wird umverteilt.
+offizier: Der Stab zieht um. Die planen, wohin das alles fliegt. Oder Sie übernehmen eines der Werke. Da sehen Sie wenigstens, was Sie angerichtet haben.
+{wenn frei.netz}> Auf deinem Tisch liegt noch eine andere Akte, versehentlich. Es ist eine Liste mit Namen und Adressen, von Leuten, die abgeholt werden sollen. Du liest sie zweimal. Du hast ein gutes Gedächtnis.
+?? Was machst du mit dem, was du weißt?` },
+still: { n: 'Der stille Weg', zeit: '1933-01-29..1934-12', ort: 'Berlin', bei: 'berlin zivil', tuer: 'Sich aus allem heraushalten.', ruf: 'Keine Partei, keine Uniform, keine Meinung im Treppenhaus. Du hoffst, dass es vorbeigeht.', weiter: 'lh35 exil dfs netz', erbe: 'netz exil', zuege: 3, t: `
 @ treppe | kasulke l seite | du r +zeitung
-> Du grüßt so, dass es nach einem Gruß aussieht. Du liest die Zeitung von hinten. [taxi ? Als Fahrer hörst du genug. | Im Treppenhaus wird es leiser, wenn jemand die Tür unten öffnet.]` },
-wid: { n: 'Untergrund', zeit: '1933-01-29..1934-12', ort: 'Berlin-Wedding', bei: 'berlin links geheim', tuer: 'Flugblätter, Kuriere, falsche Namen.', wenn: 'ruf_grund >= 1 | held != hannes', dann: 'ruf_grund +2, akte +2', weiter: 'netz lager exil', erbe: 'netz lager exil', zuege: 3, t: `
+> Du grüßt so, dass es nach einem Gruß aussieht. Du liest die Zeitung von hinten. [taxi ? Als Fahrer erfährst du genug. | Im Treppenhaus wird es leiser, wenn jemand die Tür unten öffnet.]`, weg: `
+@ treppe abend | kasulke l | du mr | pimpf r weit
+> Es ist nicht vorbeigegangen. Du hast zwei Jahre nichts gesagt, und jetzt fällt genau das auf. Im Treppenhaus hängt eine Liste, wer zum Fest geflaggt hat. Hinter deinem Namen ist ein Strich.
+kasulke: Man fragt schon nach Ihnen. Ich sage immer, Sie sind eben ein stiller Mensch.
+{wenn frei.lh35 & held = hannes}> Die Lufthansa sucht wieder Piloten für die Strecke nach London. Zwei Nächte in der Woche wärst du nicht hier.
+{wenn frei.dfs & held = hannes}> In Darmstadt sucht ein Institut jemanden, der sich mit Segelflugzeugen auskennt. Reine Forschung, schreiben sie. Drei Wörter weiter steht „geheim“.
+{wenn frei.netz}> Und im dritten Stock wohnt eine Familie, die Besuch von einer Engländerin mit flachen Schuhen bekommt. Die Engländerin hat gestern auch bei dir geklopft. Sie sucht Leute, die stille Menschen sind.
+{wenn frei.exil}> Oder du gehst. Nach Prag braucht man noch kein Visum. Nur einen Koffer und den Mut, ihn über den Hof zu tragen.
+?? Kannst du weiter still sein?` },
+wid: { n: 'Untergrund', zeit: '1933-01-29..1934-12', ort: 'Berlin-Wedding', bei: 'berlin links geheim', tuer: 'In den Untergrund gehen.', ruf: 'Flugblätter gegen Hitler drucken und verteilen. Falsche Namen, wechselnde Wohnungen. Darauf steht Gefängnis.', wenn: 'ruf_grund >= 1 | held != hannes', dann: 'ruf_grund +2, akte +2', weiter: 'netz lager exil', erbe: 'netz lager exil', zuege: 3, t: `
 @ keller | arbeiter ml +brief | frau mr | du r
-> Fünf Leute kennen fünf Leute. Du kennst nur Decknamen und einen Briefkasten in der Pankstraße. [held.fliegt ? Flugblätter wiegen nichts, und aus der Luft fallen sie weit. | Das Papier riecht nach Spiritus, und du riechst danach auch.]` },
+> Fünf Leute kennen fünf Leute. Du kennst nur Decknamen und einen Briefkasten in der Pankstraße. [held.fliegt ? Flugblätter wiegen nichts, und aus der Luft fallen sie weit. | Das Papier riecht nach Spiritus, und du riechst danach auch.]`, weg: `
+@ keller nacht | arbeiter l | du mr | haeftling r fern
+> Von den fünf, die du kanntest, sitzen drei. Einer hat geredet, das kann man ihm nicht vorwerfen, du hast seine Hände gesehen. Der Briefkasten in der Pankstraße ist übermalt.
+arbeiter: So geht es nicht weiter. Flugblätter retten keinen. Es gibt Leute, die beschaffen Pässe und bringen Menschen über die Grenze. Eine Engländerin ist dabei. Das ist still, aber es hilft.
+{wenn frei.exil}arbeiter: Oder du gehst selbst. Dein Name steht auf einer Liste, seit Montag. Der Zug nach Prag fährt abends.
+?? Bleibst du in Berlin?` },
 haft: { n: 'Columbia-Haus', zeit: '1933-07..1934-12', ort: 'Berlin-Tempelhof', bei: 'berlin haft', fall: 'akte >= 1 | ruf_grund >= 2', chance: .4, dann: 'akte +2, nerven +3, columbia_gesehen', weiter: 'lager exil lh35', erbe: 'lager exil', t: `
-@ zelle | du ml seite muede
-> Von deiner Zelle hörst du die Flugzeuge starten. Der Flughafen liegt gegenüber. Du erkennst die Motoren und sagst dir ihre Namen vor, bis die Tür wieder aufgeht.` },
-gesch: { n: 'Geschwader', zeit: '1935-03..1936-07', ort: 'Döberitz', bei: 'flug soldat', tuer: 'Ins neue Geschwader, jetzt ohne Tarnung.', dann: 'ruf_truppe +1, ruf_partei +1', weiter: 'condj condk heim test', t: `
+@ treppe nacht | kriminaler l | kriminaler ml | du r
+> Sie kommen um fünf Uhr früh, zu zweit, und klingeln wie der Milchmann. [ruf_grund >= 2 ? Jemand hat eine Adresse verraten, unter der man dich gesehen hat. | Jemand hat gemeldet, was du gesagt hast.] Du darfst dir die Schuhe binden. Sie sagen nicht, wohin es geht, aber die Fahrt ist kurz.
+@ zelle | du m sitzt
+> Das Columbia-Haus ist ein Gefängnis der SS, gegenüber vom Flughafen. [held = lene ? Durch das Gitter siehst du die Flugzeuge starten. Du zählst sie, bis die Tür wieder aufgeht. | Von deiner Zelle hörst du die Flugzeuge starten. Du erkennst die Motoren und sagst dir ihre Namen vor, bis die Tür wieder aufgeht.]`, weg: `
+@ zelle +gitter | beamter l +brief | du mr
+> Im Dezember rufen sie deinen Namen, und du gehst eine Treppe hinunter statt hinauf. Unten liegt dein Mantel. Ein Beamter schiebt dir ein Papier hin.
+beamter: Sie unterschreiben, dass Sie gut behandelt worden sind. Und dass Sie wissen, was beim nächsten Mal passiert.
+> Draußen schneit es. Du kannst jetzt gehen, aber es ist nicht mehr dieselbe Stadt. In jedem Schaufenster siehst du nach, ob jemand hinter dir geht.
+{wenn frei.lh35 & held = hannes}> Ein alter Kollege hat für dich gebürgt. Bei der Lufthansa würdest du wieder fliegen dürfen, nach London, unter Aufsicht.
+{wenn frei.exil}> Und um 22 Uhr 10 fährt ein Zug nach Prag. Du hast noch einen gültigen Pass. Sie haben vergessen, ihn dir abzunehmen.
+?? Was machst du mit der Freiheit?` },
+gesch: { n: 'Geschwader', zeit: '1935-03..1936-07', ort: 'Döberitz', bei: 'flug soldat', tuer: 'Offizier in der neuen Luftwaffe werden.', ruf: 'Die Tarnung ist vorbei. Du führst eine Staffel junger Leute, die von dir hören wollen, wie Krieg ist.', dann: 'ruf_truppe +1, ruf_partei +1', weiter: 'condj condk heim test', t: `
 @ flugplatz | doppel 66 66 s110 boden steht | flieger l froh luftwaffe schiff | flieger ml froh luftwaffe schiff | du r
-> Im März 1935 wird die Luftwaffe öffentlich. Aus den Bierfliegern werden über Nacht Offiziere. Die Jungen wollen von dir hören, wie Richthofen war, und warten auf nur eine Antwort.` },
-lh35: { n: 'Flugkapitän', zeit: '1935-01..1936-07', ort: 'Berlin-Tempelhof', bei: 'berlin flug zivil lufthansa', tuer: 'Linie fliegen, Berlin–London–Berlin.', dann: 'geld +1', weiter: 'lbr heim test', t: `
+> Im März 1935 wird die Luftwaffe öffentlich. Aus den Bierfliegern werden über Nacht Offiziere. Die Jungen wollen von dir hören, wie Richthofen war, und warten auf nur eine Antwort.`, weg: `
+@ buero | egon l +brief | du mr barhaupt
+> In Spanien putscht ein General gegen seine eigene Republik, und in Berlin werden die Fahnen für die Olympischen Spiele gebügelt. Egon von Rathen schließt die Tür, bevor er sich setzt.
+egon: Der General heißt Franco und hat um Flugzeuge gebeten. Wir schicken auch Leute, die sie fliegen. Offiziell sind es Touristen. Man kommt mit einer Sonderzulage zurück und mit Erfahrung.
+> Es gibt Plätze bei den Jägern und bei den Bombern. Wer nicht will, muss es heute sagen. Danach weiß er zu viel.
+{wenn frei.test}egon: In Rechlin suchen sie auch noch Testpiloten. Das ist gefährlicher als Spanien, aber man schläft im eigenen Bett.
+?? Gehst du als „Tourist“ nach Spanien?` },
+lh35: { n: 'Flugkapitän', zeit: '1935-01..1936-07', ort: 'Berlin-Tempelhof', bei: 'berlin flug zivil lufthansa', tuer: 'Nach London fliegen, für die Lufthansa.', ruf: 'Berlin, Amsterdam, London. An Bord sitzen Geschäftsleute und Menschen, die nicht zurückkommen werden.', dann: 'geld +1', weiter: 'lbr heim test', t: `
 @ kabine | herr l seite traurig | dame ml seite traurig | du r schirm anzug
-> Berlin, Amsterdam, London. Manche Fahrgäste kaufen nur die Hinfahrt. Sie sehen bis zur Grenze nicht aus dem Fenster und danach sehr lange.` },
-stab: { n: 'Stab', zeit: '1935-01..1936-07', ort: 'Berlin', bei: 'berlin stab geheim', tuer: 'In den Stab. Ein Schreibtisch, eine Karte von Europa.', dann: 'wissen +2, egon.bez +1', weiter: 'condk heim', t: `
+> Berlin, Amsterdam, London. Manche Fahrgäste kaufen nur die Hinfahrt. Sie sehen bis zur Grenze nicht aus dem Fenster und danach sehr lange.`, weg: `
+@ buero abend | herr l +brief | du mr leder barhaupt | ju52 74 62 s130 boden steht
+> In Spanien haben Generäle geputscht. Drei Tage später nimmt die Lufthansa zwanzig Ju 52 aus dem Fahrplan, ohne zu sagen, warum. Dich ruft man nach Feierabend.
+herr: Eine Frachtstrecke. Marokko nach Spanien und zurück. Zivile Papiere, doppeltes Geld. Mehr erfahren Sie dort.
+> Du kannst Nein sagen. Dann fliegst du von Berlin aus weiter, was übrig bleibt.
+{wenn frei.test}> Oder du gehst zur Erprobungsstelle nach Rechlin. Dort suchen sie Leute, die einen Motor verstehen, bevor er ausfällt.
+?? Fliegst du nach Marokko?` },
+stab: { n: 'Stab', zeit: '1935-01..1936-07', ort: 'Berlin', bei: 'berlin stab geheim', tuer: 'An einen Schreibtisch im Stab.', ruf: 'Dort planen sie, wohin die neue Luftwaffe fliegen soll. Du siehst die Karten, bevor es Befehle sind.', dann: 'wissen +2, egon.bez +1', weiter: 'condk heim', t: `
 @ buero nacht +schreibtisch | oberst l zeigt | tafel 58 62 s90 | du r
-> Auf dem Tisch liegen Studien über Städte, die ihr nicht besitzt. Jemand hat mit Lineal berechnet, wie breit eine Straße sein muss, damit Feuer nicht hinüberspringt.` },
-dfs: { n: 'Lastensegler', zeit: '1935-01..1936-07', ort: 'Darmstadt', bei: 'flug segeln geheim', tuer: 'Zum Segelflug-Institut nach Darmstadt.', wenn: 'segel >= 1 | kunst >= 2 | stn = tarn', dann: 'segel +1, wissen +1', weiter: 'heim test', t: `
+> Auf dem Tisch liegen Studien über Städte, die ihr nicht besitzt. Jemand hat mit Lineal berechnet, wie breit eine Straße sein muss, damit Feuer nicht hinüberspringt.`, weg: `
+@ buero nacht +schreibtisch | egon l | oberst ml +brief | du r
+> Seit zwei Jahren rechnest du aus, wie viele Bomben eine Stadt braucht. In Spanien ist jetzt Bürgerkrieg, und ein General namens Franco hat um Hilfe gebeten. Der Oberst sieht aus wie jemand, der Geburtstag hat.
+oberst: Endlich können wir nachprüfen, was wir rechnen! Wir schicken eine Kampfgruppe. Sie fliegen mit, Wieland, und schreiben mir auf, was unten ankommt.
+egon: Oder er bleibt hier. Jemand muss ja das Telefon hüten.
+> Er sagt es leichthin. Aber er sieht dich dabei an, als wäre das der bessere Rat.
+?? Willst du sehen, was unten ankommt?` },
+dfs: { n: 'Lastensegler', zeit: '1935-01..1936-07', ort: 'Darmstadt', bei: 'flug segeln geheim', tuer: 'An das Segelflug-Institut in Darmstadt.', ruf: 'Reine Forschung, heißt es. Sie bauen ein Segelflugzeug, das zehn Mann lautlos hinter eine Front bringt.', wenn: 'segel >= 1 | kunst >= 2 | stn = tarn', dann: 'segel +1, wissen +1', weiter: 'heim test', t: `
 @ flugplatz | segler 60 62 s170 boden steht | oberst l +buch | du r
-> Ein Segelflugzeug für zehn Mann, breit wie ein Möbelwagen. Es soll dort landen, wo niemand etwas hört. Du sagst, es fliege wie eine Kiste. Sie schreiben auf: fliegt.` },
-werk35: { n: 'Werkleiter', zeit: '1935-01..1936-07', ort: 'Berlin', bei: 'berlin firma geldig', tuer: 'Das Werk leiten.', dann: 'geld +2, wissen +1', weiter: 'heim test', erbe: 'heim', t: `
+> Ein Segelflugzeug für zehn Mann, breit wie ein Möbelwagen. Es soll dort landen, wo niemand etwas hört. Du sagst, es fliege wie eine Kiste. Sie schreiben auf: fliegt.`, weg: `
+@ halle | gleiter 62 66 s150 boden steht | offizier l +buch | du mr leder barhaupt
+> Der große Segler ist fertig. Beim Vorführen sitzen zehn Mann mit Gewehren darin, wo du Messgeräte erwartet hattest. Er landet vor den Generälen, so still, dass einer noch spricht.
+offizier: Ab heute ist hier alles geheim, auch Ihr Name. Bleiben Sie, kommen Sie nicht mehr heraus. Gehen Sie, dann jetzt.
+> Du gehst. In Berlin gibt es Arbeit bei den Fliegerschulen, nichts Großes.
+{wenn frei.test}> Und in Rechlin suchen sie Testpiloten, für alles, was einen Motor hat. Sie haben schon angerufen. Woher sie die Nummer haben, sagen sie nicht.
+?? Wo fliegst du weiter?` },
+werk35: { n: 'Werkleiter', zeit: '1935-01..1936-07', ort: 'Berlin', bei: 'berlin firma geldig', tuer: 'Das Flugzeugwerk leiten.', ruf: 'Neunhundert Arbeiter, ein Dienstwagen und Bomber am Fließband. Jeder in Berlin kennt jetzt deine Unterschrift.', dann: 'geld +2, wissen +1', weiter: 'heim test', erbe: 'heim', t: `
 @ fabrik +tisch | arbeiter l weit sitzt | du r nah
-> Neunhundert Arbeiter, Betriebsappell um sieben. In der Kantine sitzt immer einer allein, und du weißt, warum die anderen sich nicht dazusetzen.` },
-exil: { n: 'Exil', zeit: '1935-01..1936-07', ort: 'Prag', bei: 'ausland exil', tuer: 'Gehen, solange man noch gehen kann.', wenn: 'akte >= 2 | ruf_grund >= 2 | dora.da & ehe = dora | viktor.bez >= 4 | held = dora | stn = still', dann: 'geld -2', weiter: 'rep fremd', erbe: 'fremd', t: `
+> Neunhundert Arbeiter, Betriebsappell um sieben. In der Kantine sitzt immer einer allein, und du weißt, warum die anderen sich nicht dazusetzen.`, weg: `
+@ fabrik abend | tiedge l ernst | du mr | arbeiter r weit
+> In Spanien ist Bürgerkrieg, und am nächsten Tag verlangt das Ministerium zwanzig Flugzeuge, sofort, ohne Hoheitszeichen. Du sollst unterschreiben, dass sie verschrottet wurden.
+tiedge: Fragen Sie nicht. Und wenn Sie fragen müssen, dann bitte nicht hier.
+> Am Abend räumst du deinen Schreibtisch auf, gründlicher als sonst. Es gibt in Berlin noch Arbeit, bei der man nur für das unterschreibt, was man gesehen hat. Schlecht bezahlt, aber es gibt sie.
+{wenn frei.test}> Oder du fliegst die Maschinen wieder selbst. Rechlin sucht Testpiloten. Dann wüsstest du wenigstens, was sie können, bevor sie jemand auf eine Stadt loslässt.
+?? Bist du noch der Richtige an diesem Schreibtisch?` },
+exil: { n: 'Exil', zeit: '1935-01..1936-07', ort: 'Prag', bei: 'ausland exil', tuer: 'Aus Deutschland fortgehen.', ruf: 'Mit zwei Koffern über die Grenze nach Prag. Zurück geht es nur, wenn sich in Deutschland alles ändert.', wenn: 'akte >= 2 | ruf_grund >= 2 | dora.da & ehe = dora | viktor.bez >= 4 | held = dora | stn = still', dann: 'geld -2', weiter: 'rep fremd', erbe: 'fremd', t: `
 @ stube regen | koffer 40 92 s120 | koffer 54 94 s100 | du l traurig
-> Zwei Koffer, ein Zimmer zum Hof, ein Wörterbuch. Im Café sitzen dreißig Leute, die alle bald zurückkehren. Nach einem halben Jahr sagt das keiner mehr.` },
+> Zwei Koffer, ein Zimmer zum Hof, ein Wörterbuch. Im Café sitzen dreißig Leute, die alle bald zurückkehren. Nach einem halben Jahr sagt das keiner mehr.`, weg: `
+@ salon regen +tisch | herr l +zeitung | du mr | dame r weit
+> Im Café reden sie nur noch von Spanien. Dort haben Generäle gegen die Republik geputscht, und aus Berlin bekommen sie Flugzeuge. Zwei am Nachbartisch zahlen und gehen packen.
+{wenn frei.rep}herr: Die Republik nimmt jeden, der fliegen kann. Da unten kann man zum ersten Mal auf sie schießen, statt vor ihnen wegzulaufen. Und in Paris geben sie Ihnen die Papiere dafür.
+> Prag ist klein geworden. Die deutsche Gesandtschaft lässt fotografieren, wer im Café sitzt, und dein Visum läuft im August ab. Alle, die es sich leisten können, fahren weiter nach Paris.
+?? Wohin von hier?` },
 lager: { n: 'Lager', zeit: '1935-01..1936-07', ort: 'Lichtenburg', bei: 'haft kz', fall: 'akte >= 3', chance: .35, dann: 'nerven +3, akte +1, wissen +2', weiter: 'lg rep', erbe: 'lg fremd', t: `
-@ lager | haeftling 24 weit geht +koffer | haeftling 40 weit geht | haeftling 56 weit geht | ss r
-> Schutzhaft heißt es, ohne Datum am Ende. Ihr tragt Steine von links nach rechts. Neben dir gehen ein Pfarrer, ein Schriftsetzer und ein Mann, der über die falsche Sache gelacht hat.` },
-netz: { n: 'Netzwerk', zeit: '1935-01..1936-07', ort: 'Berlin', bei: 'berlin geheim helfer', tuer: 'Leuten helfen, die Papiere brauchen.', wenn: 'arm_unten | ruf_grund >= 1 | lene_gerettet | lene_versteckt | koffer | jonas.bez >= 2 | dora.bez >= 3 | held != hannes', dann: 'ruf_grund +2, trifft abbott', weiter: 'lbr heim rep', erbe: 'heim fremd', t: `
+@ treppe nacht | kriminaler l | kriminaler ml | du r
+{wenn kam.haft}> Statt der Entlassung kommt ein Lastwagen. Vierzehn Leute auf der Pritsche, keiner sagt etwas. In Prettin steht ein altes Schloss, die Lichtenburg, und an der Einfahrt nehmen sie dir den Namen ab und geben dir eine Nummer.
+{wenn !kam.haft}> Sie holen dich vor dem Briefkasten ab, bei dem du seit Wochen kein gutes Gefühl hattest. Zwei Verhöre, eine Unterschrift, dann ein Lastwagen. In Prettin steht ein altes Schloss, die Lichtenburg, und an der Einfahrt geben sie dir eine Nummer.
+@ lager | du ml
+> Schutzhaft heißt es, ohne Datum am Ende. Ihr tragt Steine von links nach rechts. Neben dir gehen ein Pfarrer, ein Schriftsetzer und ein Mann, der über die falsche Sache gelacht hat.`, weg: `
+@ lager regen | haeftling l nah | du mr | wache r fern
+> Vor den Olympischen Spielen lassen sie einige frei, weil Besuch aus dem Ausland kommt. Man gibt dir deinen Mantel und eine Fahrkarte. Der Schriftsetzer drückt dir beim Abschied etwas in die Hand, einen Zettel, so klein wie ein Fingernagel.
+{wenn frei.rep}haeftling: In Spanien schießen sie auf Faschisten. Die Adresse ist in Paris. Lern sie auswendig und iss sie auf.
+{wenn !frei.rep}haeftling: Die Adresse ist in Paris. Lern sie auswendig und iss sie auf.
+> In Berlin musst du dich jeden Tag bei der Polizei melden. Am dritten Tag gehst du nicht mehr hin.` },
+netz: { n: 'Netzwerk', zeit: '1935-01..1936-07', ort: 'Berlin', bei: 'berlin geheim helfer', tuer: 'Menschen helfen, die fortmüssen.', ruf: 'Ein paar Leute besorgen Pässe, Stempel und Fahrkarten für Verfolgte. Jemand hat deinen Namen genannt.', wenn: 'arm_unten | ruf_grund >= 1 | lene_gerettet | lene_versteckt | koffer | jonas.bez >= 2 | dora.bez >= 3 | held != hannes', dann: 'ruf_grund +2, trifft abbott', weiter: 'lbr heim rep', erbe: 'heim fremd', t: `
 @ stube +glaeser | abbott l | herr ml barhaupt | du r
-> Niemand nennt es so. Eine Quäkerin, ein Drucker, ein Beamter, der Stempel verlegt. Man trifft sich zum Tee. Die Listen lernt ihr auswendig und esst danach den Zettel.` },
+> Niemand nennt es so. Eine Quäkerin, ein Drucker, ein Beamter, der Stempel verlegt. Man trifft sich zum Tee. Die Listen lernt ihr auswendig und esst danach den Zettel.`, weg: `
+@ kueche abend +tisch | abbott l | du mr | herr r weit
+> Berlin putzt sich für die Olympischen Spiele heraus, und in deiner Küche sitzt Miss Abbott vor einer kalten Tasse Tee. Zwei aus eurer Gruppe sind verhaftet. Sie hat alle Listen im Kopf und streicht sie dort durch.
+abbott: Wir müssen eine Weile still sein. Niemand trifft niemanden. Sie sollten etwas ganz Gewöhnliches tun.
+{wenn frei.lbr & held = hannes}> Gewöhnlich wäre zum Beispiel ein Auftrag der Lufthansa: Fracht von Marokko nach Spanien, wo seit einer Woche Bürgerkrieg ist. Wer dort fliegt, steht in Berlin auf keiner Liste.
+{wenn frei.rep & held = hannes}> Nicht gewöhnlich wäre, was der Drucker vorhat. Er will nach Spanien, auf die Seite der Republik. Die suchen Flieger.
+{wenn frei.fremd}abbott: Oder Sie gehen selbst. Ich habe noch einen Pass, er sieht Ihnen beinahe ähnlich. Der Zug nach Paris fährt am Donnerstag.
+?? Was tust du, bis es wieder sicher ist?` },
 },
 szenen: [
 { id: 'fackeln', art: 'fest', zeit: '1933-01-30..1933-01-30', bei: 'berlin', t: `
 @ strasse nacht | menge 40 88 s90 vorn | menge 66 92 s110 vorn | rauch 60 70 s60 | sa 86 weit
 > Landeanflug auf Tempelhof, oder nur der Blick aus dem Fenster: Unten zieht ein Lichtband durch das Brandenburger Tor. Es sind Fackeln, Hitler ist Kanzler. Von weitem sieht es schön aus. Man hört nichts.
-? Hinuntergehen und zusehen. {wissen +1}
+?? Morgen steht es in allen Zeitungen. Was tust du heute Abend?
+? Hinuntergehen und am Straßenrand zusehen. {wissen +1}
 ? Mit dem Vater vor dem Radio sitzen. {august.bez +1}
 ? Schlafen, der Flug geht früh. {nerven -1}
 ` },
@@ -67,9 +167,10 @@ szenen: [
 = formular
 @ buero +schreibtisch | herr l froh reicht barhaupt | du r
 > Ab dem ersten Mai nimmt die NSDAP niemanden mehr auf. Der Kollege hat das Formular schon ausgefüllt, mit deinem Namen, in schöner Schrift. Unten ist eine Linie.
-? Unterschreiben. {parteibuch #parteibuch, ruf_partei +2, geld +1} -> ja
-? Den Stift hinlegen. {kein_parteibuch, ruf_partei -1, akte +1} -> nein
-? Sagen, du habest dein Soldbuch vergessen. {kein_parteibuch} -> spaeter
+?? Ein Parteibuch hilft beim Fliegen, das weiß jeder. Unterschreibst du?
+? Ja. {parteibuch #parteibuch, ruf_partei +2, geld +1} -> ja
+? Nein. Du legst den Stift hin. {kein_parteibuch, ruf_partei -1, akte +1} -> nein
+? „Ich habe mein Soldbuch vergessen.“ Das ist eine Ausrede. {kein_parteibuch} -> spaeter
 :ja
 > Es ist nur Papier. Der Kollege pustet die Tinte trocken und nennt dich zum ersten Mal beim Vornamen.
 -> ende
@@ -82,10 +183,11 @@ herr: Dann morgen.
 ` },
 { id: 'august_haft', ort: 'Berlin', art: 'fest', zeit: '1933-07..1933-09', held: 'alle', wenn: 'august.lebt', t: `
 @ stube nacht | mathilde l traurig haelt | lene ml traurig | du r
-> Sie haben den Vater aus der Werkstatt geholt. Er sitzt im Columbia-Haus, neben dem Flughafen. Die Mutter hat ihm ein sauberes Hemd gebracht und das alte zurückbekommen. Sie hat es in den Ofen gesteckt, bevor du es sehen konntest.
-{wenn goering.merkt = 2 | siege >= 10 | egon.da}? Bei einem alten Kommandeur vorsprechen. {august_haft, august_geholfen ~egon, ruf_partei +1, egon.schuld -1} -> raus
+> Sie haben den Vater aus der Werkstatt geholt. Er sitzt im Columbia-Haus, dem Gefängnis der Gestapo neben dem Flughafen. Die Mutter hat ihm ein sauberes Hemd gebracht und das alte zurückbekommen. Sie hat es in den Ofen gesteckt, bevor du es sehen konntest.
+?? Wie bekommst du ihn frei?
+{wenn goering.merkt = 2 | siege >= 10 | egon.da}? Bei einem alten Kommandeur aus dem Krieg vorsprechen, der jetzt etwas zu sagen hat. {august_haft, august_geholfen ~egon, ruf_partei +1, egon.schuld -1} -> raus
 ? Jeden Tag am Tor stehen und nach ihm fragen. {august_haft, akte +1, august.bez +2} -> tor
-? Warten. Er ist Sozialdemokrat, das legt sich. {august_haft, august.bez -2, schuld +1} -> wart
+? Gar nicht. Er ist Sozialdemokrat, kein Verbrecher. Das legt sich. {august_haft, august.bez -2, schuld +1} -> wart
 :raus
 @ kueche nacht +tisch | august ml muede wunde barhaupt | mathilde l traurig | du r
 > Er kommt nach neun Tagen. Er will wissen, was du dafür unterschrieben hast. Er isst mit der linken Hand.
@@ -101,8 +203,9 @@ herr: Dann morgen.
 { id: 'columbia', ort: 'Berlin-Tempelhof', zeit: '1933-07..1934-12', bei: 'lh33 tarn', gew: 1, t: `
 @ kabine | flieger l seite anzug schirm | du r nah
 > Beim Anflug liegt das Gefängnis der Gestapo unter der linken Fläche, das Columbia-Haus. Wer sich vorbeugt, sieht in den Hof. Dein Kopilot stellt die Trimmung ein, sehr lange.
-? Hinuntersehen. {columbia_gesehen, wissen +2, nerven +1}
-? Auf die Instrumente sehen. {}
+?? In zwanzig Sekunden seid ihr vorbei. Wohin siehst du?
+? Hinunter in den Hof. {columbia_gesehen, wissen +2, nerven +1}
+? Auf die Instrumente. {}
 ` },
 { id: 'koffer', zeit: '1933-04..1935-12', bei: 'lh33 lh35', gew: 1, t: `
 @ kabine | koffer 54 88 s150 | beamter l zeigt schirm | du r schirm anzug
@@ -113,8 +216,9 @@ beamter: Wem gehört der?
 ` },
 { id: 'dorf_erpressung', ort: 'Berlin', art: 'folge', zeit: '1934', rolle: { mann: 'dietz' }, t: `
 @ buero +schreibtisch | mann l nah froh | du r
-> Dietz trägt jetzt Schwarz und hat zugenommen. Er legt ein Foto auf den Tisch: das Dorf im Baltikum, es brennt. Du stehst links[dorf.jahre >= 14 ? , fünfzehn Jahre jünger].
+> Dietz, dein Führer aus dem Baltikum, trägt jetzt die schwarze Uniform der SS und hat zugenommen. Er legt ein Foto auf den Tisch: das Dorf im Baltikum, es brennt. Du stehst links[dorf.jahre >= 14 ? , fünfzehn Jahre jünger].
 mann (froh): Schöner Himmel, damals. Das gehört doch in ein Album. Oder in eine Akte.
+?? Er will Geld dafür, dass das Bild in seiner Tasche bleibt. Was tust du?
 ? Zahlen. {dorf_bezahlt ~dietz, geld -2, schulden +1}
 ? „Dann häng es auf. Du stehst auch darauf.“ {dorf_akte ~dietz #foto, dietz.bez +1}
 ? Ihm einen Posten im Werk versprechen. {dorf_bezahlt ~dietz, dietz.schuld +1, ruf_partei +1, schuld +1}
@@ -123,9 +227,10 @@ mann (froh): Schöner Himmel, damals. Das gehört doch in ein Album. Oder in ein
 = formular
 @ kueche +tisch | lene ml nah +brief angst | du r
 > Vorladung für Lene Wieland vor das Erbgesundheitsgericht. Grund: Taubheit. Wer erblich taub ist, wird unfruchtbar gemacht, so will es das neue Gesetz. Lene war nicht immer taub. Sie liest das Blatt, liest dann dein Gesicht und setzt sich.
-{wenn arztbrief}? Den Arztbrief aus der Blechdose holen. {lene_gerettet #arztbrief, lene.bez +2} -> brief
+?? Verhandelt wird in drei Wochen. Was tust du?
+{wenn arztbrief}? Den alten Arztbrief aus der Blechdose holen. Darin steht: vorher gesund. {lene_gerettet #arztbrief, lene.bez +2} -> brief
 ? Lene in derselben Nacht aufs Land bringen. {lene_versteckt ~willi, lene.bez +2, akte +1, ruf_grund +1} -> land
-? Auf das Gericht vertrauen. {lene_operiert, lene.bez -1, schuld +2} -> gericht
+? Nichts. Du vertraust auf das Gericht. {lene_operiert, lene.bez -1, schuld +2} -> gericht
 :brief
 @ gericht | lene l hinten weit | du r +brief
 richter: Nach Krankheit. Vorher gesund.
@@ -143,16 +248,18 @@ richter: Nach Krankheit. Vorher gesund.
 = formular
 @ amt fahne +schreibtisch | beamter l zeigt | lene r
 > Vorladung für Lene Wieland vor das Erbgesundheitsgericht. Grund: Taubheit. Wer erblich taub ist, wird unfruchtbar gemacht, so will es das neue Gesetz. Du bist es durch eine Krankheit geworden. Sie schreiben es dir auf, in großen Buchstaben, als wärst du ein Kind.
-{wenn arztbrief}? Den Arztbrief aus der Blechdose holen. {lene_gerettet #arztbrief}
+?? Verhandelt wird in drei Wochen. Was tust du?
+{wenn arztbrief}? Den alten Arztbrief aus der Blechdose holen. Darin steht: vorher gesund. {lene_gerettet #arztbrief}
 ? In derselben Nacht aufs Land fahren. {lene_versteckt ~willi, akte +1, ruf_grund +1}
-? Hingehen. {lene_operiert, nerven +3}
+? Hingehen und es ihnen selbst erklären. {lene_operiert, nerven +3}
 ` },
 { id: 'arm', ort: 'Berlin', art: 'fest', zeit: '1934-05..1934-09', wenn: '!bei.haft', t: `
 @ menge | fahne 20 74 s110 | fahne 88 74 s110 | herr 7 > gruss | dame 27 > gruss | herr 90 < gruss | du 57 verschraenkt nah
 > Eine Halle, viertausend Leute, das Horst-Wessel-Lied. Alle Arme gehen hoch, wie Halme bei Wind. Deine Nachbarn sehen nach vorn und aus den Augenwinkeln zu dir.
+?? Es sind nur noch wenige Arme unten. Was tust du?
 ? Den Arm heben. {arm_oben, ruf_partei +1}
 ? Den Arm unten lassen. {arm_unten ~otto #vermerk, akte +1, ruf_partei -2, ruf_grund +1} -> unten
-? Husten, sich bücken, die Schuhe binden. {}
+? Husten, dich bücken, die Schuhe binden. {}
 -> ende
 :unten
 @ strasse | alte ml | du mr | herr l weit +buch
@@ -160,30 +267,34 @@ richter: Nach Krankheit. Vorher gesund.
 ` },
 { id: 'juni30', art: 'tag', zeit: '1934-06-30', bei: 'berlin', wenn: 'willi.lebt & willi.weg = braun', wahl: 'Willi warnen. Er ist bei der SA, und sie räumen auf.', t: `
 @ treppe | willi l sa barhaupt angst | du r
-> Seit Mittag weißt du es aus dem Funkraum: Hitler lässt die Führung der SA erschießen. Willi wohnt in Treptow, vierte Etage. Vor dem Haus steht noch kein Wagen.
-? Hinaufgehen. {gewarnt34 ~willi, willi.schuld +2, willi.bez +3, akte +1}
-? Zweimal hupen und weiterfahren. {gewarnt34, willi.bez +1}
+> Seit Mittag weißt du es aus dem Funkraum: Hitler lässt die Führung der SA erschießen. Willi trägt ihre Uniform und wohnt in Treptow, vierte Etage. Vor dem Haus steht noch kein Wagen.
+?? Wie warnst du ihn?
+? Hinaufgehen und ihn mitnehmen. {gewarnt34 ~willi, willi.schuld +2, willi.bez +3, akte +1}
+? Unten zweimal hupen, wie früher, und weiterfahren. {gewarnt34, willi.bez +1}
 ` },
 { id: 'juni30b', art: 'tag', zeit: '1934-06-30', bei: 'berlin', wahl: 'An den See fahren. Es ist der heißeste Tag des Jahres.', t: `
 @ meer | boot 28 74 s90 | herr ml froh +glas barhaupt hemd | du r
-> Am Abend heißt es im Radio, der Führer habe in der SA durchgegriffen. Von Toten sagen sie nichts. Am Nebentisch atmet jemand auf und bestellt eine Runde.
+> Am Abend heißt es im Radio, der Führer habe in der SA durchgegriffen. Von Toten sagen sie nichts. Am Nebentisch atmet jemand auf: Endlich räumt einer mit den Schlägern auf. Er bestellt eine Runde für alle.
+?? Vor dir steht ein volles Glas. Was tust du?
 ? Mittrinken. {}
-? Zahlen und gehen. {wissen +1}
+? Dein Bier zahlen und gehen. {wissen +1}
 ` },
 { id: 'goering_augen', zeit: '1933-06..1935', bei: 'rlm tarn stab', wenn: 'morphium_sucht | morphium_erst', gew: 1, t: `
 @ salon | goering l nah lacht | dame 60 weit | du r
 > Empfang im Ministerium. Göring lacht sehr laut, schwitzt und hat Pupillen wie Stecknadeln. Das ist Morphium, du kennst das. Er sieht, dass du es kennst.
+?? Wer es weiß, hat etwas in der Hand oder etwas zu fürchten. Was machst du damit?
 ? Ihm einen Arzt nennen, der schweigt. {goering_tuer, goering.merkt = 2, ruf_partei +1}
-? Wegsehen. {}
+? Nichts. Du siehst weg. {}
 ? Es Egon erzählen. {goering_tuer, egon.bez +1, akte +1}
 ` },
 { id: 'ariernachweis', ort: 'Berlin', art: 'folge', zeit: '1935..1936-07', t: `
 = formular
 @ amt fahne +schreibtisch | beamter l kinn | du r
-> Für den Ariernachweis braucht das Amt Urkunden bis zu den Großeltern. Der Beamte legt dein Soldbuch neben das Kirchenbuch. Im Soldbuch bist du 1896 geboren, im Kirchenbuch 1898. Er sieht auf. In der Zeile „Großvater mütterlicherseits“ steht ein Strich.
-? „Der Junge wollte unbedingt fliegen.“ {datum_entdeckt #akte, ahnen_luecke #ahnenpass, akte +1} -> ehrlich
-? Einen Gutsherrn erfinden. {datum_entdeckt #akte, ahnen_gefaelscht ~mathilde #ahnenpass} -> luege
-{wenn siege >= 5 | parteibuch}? Ihm deinen Orden und die Mitgliedsnummer zeigen. {datum_entdeckt #akte, ahnen_sauber #ahnenpass, ruf_partei +1} -> glanz
+> Für den Ariernachweis braucht das Amt Urkunden bis zu den Großeltern. Der Beamte legt dein Soldbuch neben das Kirchenbuch. Im Soldbuch bist du 1896 geboren, im Kirchenbuch 1898. Er sieht auf. In der Zeile „Großvater mütterlicherseits“ steht ein Strich. Ein Strich könnte heißen: Jude.
+?? Er wartet auf eine Erklärung. Was sagst du?
+? Zum Geburtsjahr: „Der Junge wollte unbedingt fliegen.“ Zum Strich: nichts. {datum_entdeckt #akte, ahnen_luecke #ahnenpass, akte +1} -> ehrlich
+? Zum Strich: „Ein Gutsherr. Man sprach nicht darüber.“ Das ist erfunden. {datum_entdeckt #akte, ahnen_gefaelscht ~mathilde #ahnenpass} -> luege
+{wenn siege >= 5 | parteibuch}? Nichts. Du legst deinen Orden und die Mitgliedsnummer auf den Tisch. {datum_entdeckt #akte, ahnen_sauber #ahnenpass, ruf_partei +1} -> glanz
 :ehrlich
 > Er lächelt, zum ersten Mal. Dann zeigt er auf den Strich.
 beamter: Das andere müssen wir klären.
@@ -197,15 +308,17 @@ beamter: Das andere müssen wir klären.
 { id: 'scheune_reliquie', ort: 'Berlin', art: 'folge', zeit: '1935-03..1936-06', wenn: 'willi.lebt & scheune', t: `
 @ scheune | doppel 60 74 s150 boden steht | herr l froh | du r
 > Ein Herr vom Museum hat gehört, es gebe noch eine echte Fokker. Er will sie in einer Halle aufhängen, mit Beleuchtung. Er hat eine Urkunde und einen Fotografen dabei.
-? Sie hergeben. {scheune_abgegeben #urkunde, ruf_partei +2, ruf_presse +2}
-? „Die Scheune ist leer. Ratten.“ {scheune_leer ~willi, akte +1}
+?? Es ist die Fokker, die du 1918 mit Willi versteckt hast. Was sagst du ihm?
+? Du zeigst sie ihm und gibst sie her. {scheune_abgegeben #urkunde, ruf_partei +2, ruf_presse +2}
+? „Die Scheune ist leer. Bis auf die Ratten.“ {scheune_leer ~willi, akte +1}
 ` },
 { id: 'viktor_p175', ort: 'Berlin', art: 'fest', zeit: '1935-09..1936-05', wenn: 'viktor.da & viktor.bez >= 1', t: `
 @ messe | viktor l nah angst | du r | kellner 56 weit
 > Seit September ist der Paragraf 175 verschärft. Männern, die Männer lieben, kann jetzt ein Blick das Gefängnis bringen. Im Café in der Motzstraße hängt ein anderes Schild. Maaß' Abteilung hat Viktors Adressbuch, und auf Seite 11 steht eine Nummer, die deine ist.
-? Viktor in der Nacht zum Zug bringen. {viktor_gewarnt ~viktor, viktor.bez +2, viktor.schuld +2, fort viktor, akte +1} -> zug
-? Selbst nichts tun und hoffen. {viktor_haft, viktor.bez -2, p175 #adressbuch, schuld +2, akte +1, fort viktor} -> nichts
-? Aussagen, er sei nur ein Kamerad gewesen. {viktor_haft, viktor.bez -1, schuld +1, fort viktor} -> aussage
+?? Morgen früh fangen sie mit Seite eins an. Was tust du?
+? Viktor noch in der Nacht zum Zug nach Kopenhagen bringen. {viktor_gewarnt ~viktor, viktor.bez +2, viktor.schuld +2, fort viktor, akte +1} -> zug
+? Nichts. Du hoffst, dass sie nicht bis Seite 11 kommen. {viktor_haft, viktor.bez -2, p175 #adressbuch, schuld +2, akte +1, fort viktor} -> nichts
+? Selbst hingehen und aussagen, er sei nur ein Kamerad aus dem Krieg. {viktor_haft, viktor.bez -1, schuld +1, fort viktor} -> aussage
 :zug
 @ bahnhof nacht | viktor ml +koffer mantel homburg traurig | du r
 > Kopenhagen, einfache Fahrt. Er lässt alles im Atelier außer einem Bild, und das gibt er dir. [liebe_viktor ? Es zeigt einen Rücken und Licht. | Es zeigt einen Schlüssel.]
@@ -220,29 +333,33 @@ beamter: Das andere müssen wir klären.
 ` },
 { id: 'nuernberg', ort: 'Berlin', art: 'fest', zeit: '1935-09-16..1935-11', wenn: 'ehe = dora & dora.da', t: `
 @ kueche nacht +tisch | dora l nah | du r
-> Nürnberg hat ein Gesetz beschlossen. Eure Ehe heißt jetzt Mischehe. Der Vorgesetzte rät dir unter vier Augen und sehr freundlich zu einer sauberen Lösung.
+> Nürnberg hat ein Gesetz beschlossen. Weil Dora Jüdin ist, heißt eure Ehe jetzt Mischehe. Der Vorgesetzte rät dir unter vier Augen und sehr freundlich zu einer sauberen Lösung. Er meint die Scheidung.
 dora: Du musst mir nichts versprechen. Du musst es nur wissen, bevor du heimkommst.
-? Verheiratet bleiben. {nuernberg #familienbuch, dora.bez +2, akte +1, ruf_partei -2}
-? Euch scheiden lassen, „nur auf dem Papier“. {scheidung_dora #urteil, ehe = keine, dora.bez -3, schuld +2, ruf_partei +1}
+?? Solange ihr verheiratet seid, ist sie ein wenig geschützt. Was tust du?
+? Verheiratet bleiben, auch wenn es dich die Stelle kostet. {nuernberg #familienbuch, dora.bez +2, akte +1, ruf_partei -2}
+? Dich scheiden lassen, „nur auf dem Papier“. {scheidung_dora #urteil, ehe = keine, dora.bez -3, schuld +2, ruf_partei +1}
 ` },
 { id: 'dora_beruf', ort: 'Berlin', zeit: '1933-04..1934', wenn: 'dora.da', t: `
 @ stube +schreibtisch | dora ml seite muede
 > Dora darf nicht mehr schreiben. Das neue Schriftleitergesetz verbietet es Juden. Sie sitzt an der Schreibmaschine und tippt den Wetterbericht ab, jeden Tag, damit die Finger es nicht verlernen.
-? Ihre Texte unter deinem Namen abgeben. {dora.bez +2, ruf_presse +1, wissen +1}
-? Ihr zur Ausreise raten. {dora.bez +1}
+?? Du siehst ihr eine Weile zu. Was schlägst du ihr vor?
+? „Schreib weiter. Wir geben es unter meinem Namen ab.“ {dora.bez +2, ruf_presse +1, wissen +1}
+? „Geh ins Ausland, solange sie dich lassen.“ {dora.bez +1}
 ` },
 { id: 'jonas_schild', art: 'fest', zeit: '1933-04-01..1933-04-10', bei: 'berlin', wenn: 'jonas.lebt & jonas.kennt', t: `
 @ strasse | sa l verschraenkt | jonas ml arzt | sa mr verschraenkt | du r mantel
 > Vor Jonas' Praxis stehen zwei SA-Männer mit einem Schild: „Meidet jüdische Ärzte!“ Er hat sich das Eiserne Kreuz angesteckt und steht im weißen Kittel daneben.
+?? Er hat dich gesehen. Die beiden mit dem Schild auch. Was tust du?
 ? Hineingehen und dir den Rachen ansehen lassen. {jonas.bez +2, akte +1}
-? Auf der anderen Straßenseite grüßen. {jonas.bez -1}
-? Abends anrufen. {}
+? Von der anderen Straßenseite grüßen. {jonas.bez -1}
+? Weitergehen und ihn am Abend anrufen. {}
 ` },
 { id: 'startverbot', zeit: '1933-06..1936-07', bei: 'dfs still gesch', wenn: 'segel >= 1', t: `
 @ huegel | segler 62 74 s120 boden steht | schueler l angst haube | sa ml zeigt | du r
 > Ein Schüler steht am Start und ist nicht mehr auf der Liste.
 sa: Seine Großmutter ist Jüdin.
-> Der Junge hat schon die Haube auf.
+> Der Junge hat schon die Haube auf. Alle warten auf dein Zeichen.
+?? Du bist der Lehrer. Was tust du?
 ? Ihn starten lassen. {schueler_verteidigt, akte +1, ruf_grund +1} -> flug
 ? Ihm die Haube abnehmen. {schuld +1}
 -> ende
@@ -252,8 +369,9 @@ sa: Seine Großmutter ist Jüdin.
 { id: 'plakat', ort: 'Berlin', art: 'fest', zeit: '1935-03..1936-07', wenn: 'siege >= 5', t: `
 @ klasse | pimpf l | pimpf ml | herr m weit barhaupt | du r
 > Die alte Siegesliste hängt jetzt in den Schulen, frisch gedruckt. Dein Name steht darauf, daneben ein Gesicht, das dir ähnlich sieht, nur ohne die Müdigkeit.
-? In die Schulen gehen und erzählen, was sie hören wollen. {stauffel_plakat, ruf_presse +2, ruf_partei +2}
-? Erzählen, wie es war. {stauffel_plakat, akte +1, ruf_truppe +1} -> wahr
+?? Eine Schule hat dich eingeladen, zweihundert Jungen warten in der Aula. Was erzählst du ihnen?
+? Was sie hören wollen. {stauffel_plakat, ruf_presse +2, ruf_partei +2}
+? Wie es war. {stauffel_plakat, akte +1, ruf_truppe +1} -> wahr
 -> ende
 :wahr
 @ klasse | pimpf ml nah angst | du r
@@ -264,20 +382,23 @@ sa: Seine Großmutter ist Jüdin.
 = zeitung
 @ stube | du ml nah +zeitung
 > Im Reichsanzeiger steht eine Liste, alphabetisch, mit Geburtsort. Dreizehn Zeilen vor dem Ende: Wieland. Sie haben dir die Staatsbürgerschaft genommen. Von heute an bist du von nirgendwo.
-? Die Seite ausschneiden und einrahmen. {ausgebuergert #zeitung, ruf_grund +1}
-? Nachsehen, wer noch darauf steht. {ausgebuergert #zeitung, wissen +1}
+?? Was machst du mit der Zeitung?
+? Die Seite ausschneiden und einrahmen. Du bist in guter Gesellschaft. {ausgebuergert #zeitung, ruf_grund +1}
+? Alle Namen lesen und nachsehen, wen du kennst. {ausgebuergert #zeitung, wissen +1}
 ` },
 { id: 'appell', zeit: '1934-06..1943-06', bei: 'haft', wenn: '!bei.england & !bei.osten & !bei.frankreich', held: 'alle', oft: 2, t: `
 @ lager schnee | haeftling 16 weit | haeftling 28 weit muede | haeftling 40 weit | haeftling 52 weit zu | ss r nah
 > [war.appell >= 2 ? Heute zählen sie viermal, weil einer fehlt. Er fehlt nicht. Er liegt in der dritten Reihe [monat <= 3 | monat >= 11 ? im Schnee | auf der Erde]. | Sie zählen euch zweimal am Tag, als könntet ihr mehr werden.]
+?? Es dauert schon drei Stunden, und neben dir schwankt einer. Was tust du?
 ? Den Nebenmann stützen, damit er steht, solange gezählt wird. {ruf_truppe +1, nerven +1}
 ? Geradeaus sehen. {nerven +1}
-? Leise einen Motor nachmachen, bis jemand lächelt. {nerven -1, ruf_grund +1}
+? Leise mit den Lippen einen Motor nachmachen, bis jemand lächelt. {nerven -1, ruf_grund +1}
 ` },
 { id: 'erbe_33', zeit: '1933-03..1936-07', held: 'erben', t: `
 @ treppe | sa l froh | du r
-> Im Treppenhaus wird gesammelt, für Winter, für Volk, für irgendetwas. Der Mann hält dir die Büchse hin.
+> Im Treppenhaus wird gesammelt, für den Winter, für das Volk, für irgendetwas. Ein Mann in SA-Uniform hält dir die Büchse hin und schreibt auf, wer nichts gibt.
 sa (froh): Der Hannes Wieland, der hätte das verstanden.
+?? Er klappert mit der Büchse. Was tust du?
 ? Einen Groschen geben. {ruf_partei +1}
 ? „Der Hannes Wieland hat Ihnen einmal Geld geliehen.“ {ruf_grund +1, akte +1}
 ` },

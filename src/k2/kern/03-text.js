@@ -5,6 +5,7 @@
      ~ Text              Handschrift              # Text    Überschrift oder amtliche Zeile
      jonas: Text         jemand spricht (nur Lebende; Briefe Toter als ~); Miene in Klammern: jonas (froh): Text
      @ ort | person …    Tuschebild, Schreibweise oben in 11-tuschewerk.js. Rede wird selbst zum Bild mit Sprechblase, vor demselben Ort
+     ?? Frage            steht über den Antworten. Vor jeder Wahl muss klar sein, worum es geht: entweder eine ??-Zeile oder jemand hat eben etwas gefragt
      ? Antwort {wirkung} -> marke      aufeinanderfolgende ?-Zeilen gehören zusammen
      % heil 70, wund 10, gefangen 5 kann.haft      Schicksal: springt gewichtet zu einer Marke, Wort dahinter ist Bedingung
      {dann wirkung}      :marke        -> marke        -> ende
@@ -22,13 +23,14 @@ function liesText(t) {
     z = z.trim(); if (!z) continue;
     let c = null, m;
     if (m = z.match(/^\{wenn ([^}]+)\}\s*(.*)$/)) { c = m[1].trim(); z = m[2]; }
-    if (z[0] === '?') {
+    if (z[0] === '?' && z[1] !== '?') {
       m = z.match(/^\?\s*(.*?)\s*(?:\{([^}]*)\})?\s*(?:->\s*(\w+))?$/);
       if (!wahl) ops.push(wahl = { k: 'wahl', o: [] });
       wahl.o.push({ t: m[1], e: m[2] || '', z: m[3], c }); continue;
     }
     wahl = null;
-    if (z[0] === ':') marke[z.slice(1).trim()] = ops.length;
+    if (z[0] === '?') ops.push({ k: 'frage', t: z.slice(2).trim(), c });
+    else if (z[0] === ':') marke[z.slice(1).trim()] = ops.length;
     else if (m = z.match(/^->\s*(\w+)$/)) ops.push({ k: 'geh', z: m[1], c });
     else if (m = z.match(/^\{dann ([^}]+)\}$/)) ops.push({ k: 'dann', e: m[1], c });
     else if (z[0] === '!') ops.push({ k: 'einsatz', e: z.slice(1).trim(), c });
@@ -85,6 +87,7 @@ function ablauf(L, text, r, danach) {
       return null;
     },
     melde({ aus: ende, w = {}, zahl: z }) { for (const f in w) if (w[f] && FAKTEN[f]) merke(L, f); nimm(ende, z); }, // was keinen Satz im Logbuch hat, bleibt im Einsatz
+    bald: () => !vorab && !lauf && (pc >= ops.length || ops[pc].k === 'wahl' || ops[pc].k === 'frage'), leer: () => pc >= ops.length, // kommt als Nächstes eine Frage (oder nichts mehr)?
     waehle(i) { const q = offen[i]; offen = null; wirke(L, q.e, r); if (q.z) geh(q.z); return q; },
   };
 }

@@ -3,57 +3,130 @@
 /* Akt V: Splitter, 1919–1923. Zeitraffer-Fassung.
    erbe: Wege für alle, die nach dem Tod von Hannes die Akte weiterführen (Lene, Partner, Kinder). */
 K2.akt({ nr: 5, titel: 'Splitter', zeit: '1919-02..1923', frage: 'Wovon haben Sie gelebt?',
+kalender: { // Tage, an denen man nur an einem Ort sein kann: [was los ist, Frage]
+  '1923-11-09': ['Ein Brot kostet heute zweihundert Milliarden Mark, und morgen kostet es mehr. In München haben Hitler und seine Leute in der Nacht die Regierung für abgesetzt erklärt. Mittags wollen sie durch die Stadt marschieren.', 'Was tust du an diesem Freitag?'],
+},
 fakten: {
   dorf: 'Du warst dabei, als im Baltikum ein Dorf angezündet wurde.', dorf_gegangen: 'Du bist im Baltikum desertiert, als ein Dorf brennen sollte.', schmuggel: 'Du hast 1921 geschmuggelt.', kartoffeln: 'Du hast im Winter 1923 deine Kartoffeln mit Frau Kasulke geteilt.', kartoffeln_nein: 'Du hast im Winter 1923 Frau Kasulke vor der Tür stehen lassen.',
   willi_geholt: 'Du hast Willi 1919 aus einem umstellten Haus geholt.', willi_gelassen: 'Du hast Willi 1919 in einem umstellten Haus gelassen.', spanisch: 'Du hast in Kolumbien Spanisch gelernt.', interview: 'Dora Lewin hat über dich geschrieben.',
   odeonsplatz: 'Du warst am 9. November 1923 am Odeonsplatz.', vorstrafe: 'Du bist wegen Schmuggels vorbestraft.', helm_gesehen: 'Du hast 1920 zum ersten Mal das Zeichen auf den Helmen gesehen.', russisch: 'Du hast in Moskau Russisch gelernt.', geige: 'Du hast ein Wohnzimmer voller Sachen, die andere 1923 verkaufen mussten.',
 },
 stationen: {
-post: { n: 'Luftpost Berlin–Weimar', zeit: '1919-02-06..1920-03', ort: 'Johannisthal', bei: 'berlin flug zivil', tuer: 'Luftpost fliegen, für die Deutsche Luft-Reederei.', dann: 'geld +1, blind +1', weiter: 'kol junk zirk werkst', t: `
+post: { n: 'Luftpost Berlin–Weimar', zeit: '1919-02-06..1920-03', ort: 'Johannisthal', bei: 'berlin flug zivil', tuer: 'Luftpost fliegen.', ruf: 'Die Deutsche Luft-Reederei bringt Briefe und Zeitungen von Berlin nach Weimar. Zum ersten Mal fliegst du für den Frieden.', dann: 'geld +1, blind +1', weiter: 'kol junk zirk werkst', t: `
 @ luft | doppel 54 50 s180 g-24
-> In Weimar tagt die Nationalversammlung, und die Zeitungen sollen vor dem Mittagessen dort sein. Du sitzt offen im Wind, auf dem alten Beobachterplatz stapeln sich die Säcke. Zum ersten Mal wirfst du etwas ab, worauf unten jemand wartet.` },
-balt: { n: 'Baltikum', zeit: '1919-02..1920-03', ort: 'Riga', bei: 'flug soldat rechts ausland', tuer: 'Mit einem Freikorps ins Baltikum.', dann: 'ruf_partei +1, geld +1', weiter: 'kol osth zirk fabr', t: `
+> In Weimar tagt die Nationalversammlung, und die Zeitungen sollen vor dem Mittagessen dort sein. Du sitzt offen im Wind, auf dem alten Beobachterplatz stapeln sich die Säcke. Zum ersten Mal wirfst du etwas ab, worauf unten jemand wartet.`, weg: `
+@ flugplatz regen | herr l +brief | du mr leder barhaupt | doppel 72 64 s100 boden steht
+> Im März 1920 putschen Offiziere in Berlin, vier Tage lang steht alles still. Danach fehlt das Benzin, und die Sieger verbieten den Deutschen den Flugzeugbau. Dein Chef lässt die Säcke mit der letzten Post stehen und bezahlt dich aus der eigenen Tasche.
+herr: Junkers in Dessau baut trotzdem weiter, ganz aus Metall. Und in Kolumbien suchen Deutsche einen, der Post über den Urwald fliegt. Drüben fragt keiner, wer den Krieg verloren hat.
+> Am Zaun wirbt ein Flugzirkus für den Sommer. Und dein Vater hat einen Schuppen gemietet, größer als der alte. Er hat dir noch nichts davon gesagt, aber das Schild ist schon bestellt.
+?? Wie geht es weiter?` },
+balt: { n: 'Baltikum', zeit: '1919-02..1920-03', ort: 'Riga', bei: 'flug soldat rechts ausland', tuer: 'Mit einem Freikorps ins Baltikum.', ruf: 'Freiwillige, die nach dem Krieg weiterkämpfen, gegen die Rote Armee und bald gegen alle. Man verspricht euch Land.', dann: 'ruf_partei +1, geld +1', weiter: 'kol osth zirk fabr', t: `
 @ wald abend | freikorps l lacht +glas | freikorps ml froh | pferd 58 88 s80 | du r
-> Der Krieg ist aus, aber hier hat es niemandem jemand gesagt. Die Regierung heißt jede Woche anders. Am Lagerfeuer verteilen sie schon das Land, das ihnen nicht gehört.` },
-poli: { n: 'Polizeiflieger', zeit: '1919-02..1920-03', ort: 'Berlin', bei: 'berlin flug soldat', tuer: 'Zur Polizeiflieger-Staffel.', dann: 'geld +1', weiter: 'junk zirk fabr mosk', t: `
+> Der Krieg ist aus, aber hier hat es niemandem jemand gesagt. Die Regierung heißt jede Woche anders. Am Lagerfeuer verteilen sie schon das Land, das ihnen nicht gehört.`, weg: `
+@ bahnhof schnee | offizier l | du mr leder barhaupt | freikorps r muede
+> Das Land, das sie euch versprochen haben, bekommt ihr nicht. Die Letten jagen euch hinaus, und die eigene Regierung will von euch nichts mehr wissen. Im Winter geht ihr zu Fuß über die Grenze nach Ostpreußen, und hinter euch brennen die Höfe.
+offizier: Der Handel in Danzig nimmt Leute wie uns. Keine Fragen, gute Preise. Oder Sie gehen ganz weit fort. In Kolumbien fliegen Deutsche die Post.
+> Ein Flugzirkus sucht jemanden für die Loopings. Und in Berlin suchen die Fabriken Dreher. Dort müsstest du nur erklären, wo du im letzten Jahr gewesen bist.
+?? Wo fängst du neu an?` },
+poli: { n: 'Polizeiflieger', zeit: '1919-02..1920-03', ort: 'Berlin', bei: 'berlin flug soldat', tuer: 'Zu den Fliegern der Polizei.', ruf: 'Dieselbe Maschine wie im Krieg, nur grün gestrichen. Du beobachtest Berlin von oben.', dann: 'geld +1', weiter: 'junk zirk fabr mosk', t: `
 @ strasse | doppel 56 22 s90 g-20 | menge 34 92 s110 vorn | august 78 nah ernst
-> Die alte Maschine, neue Farbe. Du kreist über Demonstrationen und meldest Kopfzahlen. Manchmal ist dein Vater einer der Köpfe.` },
-barr: { n: 'Barrikaden Berlin', zeit: '1919-02..1920-03', ort: 'Berlin-Lichtenberg', bei: 'berlin links zufuss', tuer: 'In Berlin bleiben, wo geschossen wird.', dann: 'ruf_grund +1', weiter: 'fabr werkst mosk', t: `
+> Die alte Maschine, neue Farbe. Du kreist über Demonstrationen und meldest Kopfzahlen. Manchmal ist dein Vater einer der Köpfe.`, weg: `
+@ buero | offizier l +brief | du mr leder barhaupt
+> Im Friedensvertrag steht: keine deutschen Militärflugzeuge. Nun haben die Sieger gemerkt, dass eure Polizeimaschinen auch welche sind. Die Staffel wird aufgelöst, die Flugzeuge werden zersägt.
+offizier: Junkers sucht Piloten für ein Verkehrsflugzeug aus Blech. Ein anderes Angebot habe ich nicht aufgeschrieben. Junkers baut nämlich auch in Moskau, und davon weiß ich nichts.
+> Am Zaun hängt das Plakat eines Flugzirkus. Und die Fabriken stellen ein, schlecht bezahlt, aber mit Dach.
+?? Was machst du ohne Staffel?` },
+barr: { n: 'Barrikaden Berlin', zeit: '1919-02..1920-03', ort: 'Berlin-Lichtenberg', bei: 'berlin links zufuss', tuer: 'Mit dem Vater nach Lichtenberg, auf die Barrikaden.', ruf: 'Arbeiter gegen Freikorps, mitten in Berlin. Du bist zu Fuß, und du kennst manche auf der anderen Seite.', dann: 'ruf_grund +1', weiter: 'fabr werkst mosk', t: `
 @ strasse rauch | litfass 40 88 s90 | freikorps l weit helm zeigt | freikorps 28 weit helm | arbeiter 58 weit kniet | du r nah
-> Im März gilt in Lichtenberg der Schießbefehl. Hinter der Litfaßsäule liegen Pflastersteine, davor steht ein Flammenwerfer. Den Mann, der ihn trägt, kennst du aus der Champagne.` },
-schm: { n: 'Schmuggelflüge', zeit: '1919-02..1920-03', ort: 'Königsberg', bei: 'flug grau', tuer: 'Nachts über die Grenze, gegen bar.', dann: 'geld +2, blind +1', weiter: 'osth kol zirk werkst', t: `
+> Im März gilt in Lichtenberg der Schießbefehl. Hinter der Litfaßsäule liegen Pflastersteine, davor steht ein Flammenwerfer. Den Mann, der ihn trägt, kennst du aus der Champagne.`, weg: `
+@ strasse nacht | arbeiter l | du mr mantel schieber | august r muede
+> Die Barrikaden sind fort, die Löcher in den Hauswänden sind noch da. In Lichtenberg haben sie Leute an die Friedhofsmauer gestellt, manche nur wegen einer Armbinde. Du trägst deine seit März nicht mehr und wechselst trotzdem die Straßenseite.
+arbeiter: Junkers sucht Leute für Moskau. Ein Werk für Flugzeuge, bei den Sowjets. Da wärst du weit weg, und die Papiere machen sie dir auch.
+august: Oder du bleibst. Ich habe einen Schuppen gemietet. Und wenn es der nicht wird, nimmt dich die Fabrik.
+?? Bleibst du in Berlin?` },
+schm: { n: 'Schmuggelflüge', zeit: '1919-02..1920-03', ort: 'Königsberg', bei: 'flug grau', tuer: 'Nachts über die Grenze fliegen, gegen bar.', ruf: 'Schmuggel. Der Herr mit dem Pelzkragen zahlt in Dollar und will nur wissen, ob du im Dunkeln landen kannst.', dann: 'geld +2, blind +1', weiter: 'osth kol zirk werkst', t: `
 @ huegel nacht | doppel 60 34 s110 g200 h8 | fremder l +lampe | kiste 40 92 s80
-> Kaffee hinaus, Fett herein, dazwischen Kisten, über die man nicht spricht. Zwei Taschenlampen auf einer Wiese sind der Flughafen.` },
-arb: { n: 'Ohne Arbeit', zeit: '1919-02..1920-03', ort: 'Berlin', bei: 'berlin arm', tuer: 'Arbeit suchen, irgendeine.', dann: 'schulden +1', weiter: 'fabr zirk werkst osth', erbe: 'fabr werkst', t: `
+> Kaffee hinaus, Fett herein, dazwischen Kisten, über die man nicht spricht. Zwei Taschenlampen auf einer Wiese sind der Flughafen.`, weg: `
+@ scheune nacht | herr l +glas | du mr leder barhaupt | auto 74 70 s110
+> Im Februar brennen auf der Wiese drei Taschenlampen statt zwei. Du ziehst wieder hoch, bevor die Räder das Gras berühren, und hinter dir schießt die Grenzpolizei in die Luft. Zum Glück nur in die Luft.
+herr: Schade um die Wiese. In Danzig brauche ich jemanden am Boden, der rechnen kann. Dieselbe Ware, nur mit Schreibtisch.
+> Du kannst auch aufhören. In Kolumbien fliegen Deutsche ganz legal die Post, ein Flugzirkus sucht einen Kunstflieger, und dein Vater schreibt, er habe einen Schuppen gemietet und brauche dich.
+?? Machst du mit dem Herrn weiter?` },
+arb: { n: 'Ohne Arbeit', zeit: '1919-02..1920-03', ort: 'Berlin', bei: 'berlin arm', tuer: 'In Berlin bleiben und Arbeit suchen.', ruf: 'Es gibt keine. Vor dem Amt stehen Hunderte Flieger, Matrosen und Leutnants in derselben Schlange.', dann: 'schulden +1', weiter: 'fabr zirk werkst osth', erbe: 'fabr werkst', t: `
 @ amt +schreibtisch | beamter ml barhaupt | du r muede
-> [held = hannes ? Flugzeugführer, 21, ledig, sucht. Der Mann am Schalter fragt, was du außer Fliegen kannst. | Ihr seid einer weniger am Tisch, und die Miete ist dieselbe. Die Mutter näht jetzt Hemden aus Tragflächenleinen, und du nähst mit.]` },
-kol: { n: 'Kolumbien, SCADTA', zeit: '1920-06..1923', ort: 'Barranquilla', bei: 'ausland flug zivil', tuer: 'Nach Kolumbien, wo Deutsche Flugzeuge auf Schwimmer stellen.', dann: 'spanisch, geld +2', weiter: 'sued lh eig film', t: `
+> [held = hannes ? Flugzeugführer, 21, ledig, sucht. Der Mann am Schalter fragt, was du außer Fliegen kannst. | Ihr seid einer weniger am Tisch, und die Miete ist dieselbe. Die Mutter näht jetzt Hemden aus Tragflächenleinen, und du nähst mit.]`, weg: `
+@ amt | beamter l +buch | du r
+{wenn held = hannes}> Ein Jahr lang hast du jeden Dienstag einen Stempel bekommen. An diesem Dienstag sieht der Mann am Schalter zum ersten Mal hoch.
+{wenn held = hannes}beamter: Sie sind doch der mit den Motoren. Die Fabrik in Oberschöneweide stellt Dreher ein. Sie müssten morgen früh um sechs dort sein.
+{wenn held = hannes}> Um sechs kannst du auch woanders sein. Ein Flugzirkus zieht über die Dörfer und sucht jemanden, der sich auf den Kopf stellt. In Danzig handelt ein alter Kamerad mit Dingen, über die er nicht schreibt. Und dein Vater hat einen Schuppen gemietet und tut so, als sei das Zufall.
+{wenn held != hannes}> Von der Unterstützung wird keiner satt. Ein Brief von der Fabrik sagt, dass sie Frauen nehmen, für die Hälfte des Lohns. Und da ist der Schuppen, den August gemietet hat, als er noch zwei Leute dafür hatte. Jemand muss die Bücher führen und bald mehr als das.
+?? Wovon wollt ihr leben?` },
+kol: { n: 'Kolumbien, SCADTA', zeit: '1920-06..1923', ort: 'Barranquilla', bei: 'ausland flug zivil', tuer: 'Nach Kolumbien, Post fliegen.', ruf: 'Deutsche Flieger haben dort eine Linie gegründet. Schwimmerflugzeuge, Urwald, ein Fluss als Landkarte.', dann: 'spanisch, geld +2', weiter: 'sued lh eig film', t: `
 @ fluss | see 58 40 s150 g-24 | krokodil 40 88 s90
-> Der Fluss ist die Karte. Eine Junkers auf Schwimmern bringt Post in acht Stunden dorthin, wohin der Dampfer acht Tage braucht. Auf dem Fluss treiben Baumstämme, die Augen haben.` },
-junk: { n: 'Junkers-Luftverkehr', zeit: '1920-06..1923', ort: 'Dessau', bei: 'flug zivil', tuer: 'Zu Junkers. Blech statt Leinwand.', dann: 'mehrmot +1, geld +1', weiter: 'lh eig lip dvs', t: `
+> Der Fluss ist die Karte. Eine Junkers auf Schwimmern bringt Post in acht Stunden dorthin, wohin der Dampfer acht Tage braucht. Auf dem Fluss treiben Baumstämme, die Augen haben.`, weg: `
+@ hafen | kellner r weit +glas | herr l +brief | du mr hemd barhaupt
+> Im Dezember 1923 kommt ein Brief von zu Hause mit Marken für vier Milliarden Mark. Eine Woche später kommt der nächste: Die Mark ist wieder eine Mark, die Leute kaufen Brot, ohne zu rennen, und in Berlin reden sie von einer großen Fluggesellschaft.
+herr: Bleiben Sie, Wieland. Wir wollen über die Anden. Das hat noch niemand mit Fahrgästen gemacht.
+> Mit dem Geld, das du hier gespart hast, könntest du in Deutschland eine eigene kleine Fluglinie aufmachen oder bei einer großen als Pilot anfangen. Oder du gehst zum Film. Ein Regisseur aus Babelsberg hat gefragt, ob du auch abstürzen kannst.
+?? Bleibst du in Südamerika?` },
+junk: { n: 'Junkers-Luftverkehr', zeit: '1920-06..1923', ort: 'Dessau', bei: 'flug zivil', tuer: 'Zu Junkers, Fahrgäste fliegen.', ruf: 'Das erste Verkehrsflugzeug ganz aus Metall. Vier Leute in einer Kabine, und vorn im Freien sitzt du.', dann: 'mehrmot +1, geld +1', weiter: 'lh eig lip dvs', t: `
 @ flugplatz | f13 60 64 s170 boden steht | dame l froh | herr ml +koffer | du r leder haube
-> Ein Flugzeug ganz aus Metall, mit einer Kabine, in der man den Hut aufbehalten kann. Die Fahrgäste bekommen Watte für die Ohren und eine Tüte. Du bekommst einen Fahrplan.` },
-zirk: { n: 'Flugzirkus', zeit: '1920-06..1923', ort: 'Leipzig', bei: 'flug zivil presse', tuer: 'Mit einem Flugzirkus über die Dörfer.', dann: 'kunst +2, ruf_presse +1', weiter: 'film eig seg lh', t: `
+> Ein Flugzeug ganz aus Metall, mit einer Kabine, in der man den Hut aufbehalten kann. Die Fahrgäste bekommen Watte für die Ohren und eine Tüte. Du bekommst einen Fahrplan.`, weg: `
+@ buero | herr l +brief | du mr leder barhaupt | ju52 74 62 s120 boden steht
+> Dein Flugbuch ist voll. In drei Jahren hast du zweitausend Menschen befördert und nur einmal einen Hut verloren. Nun redet Berlin davon, alle Fluglinien zu einer einzigen zusammenzulegen.
+herr: Wer dann einen Platz im Cockpit will, sollte sich früh hinsetzen. Oder Sie machen eine eigene Linie auf. Eine Maschine, ein Schalter. Rechnen können Sie ja.
+> Zwei andere Angebote stehen in keiner Zeitung. Die Verkehrsfliegerschule sucht Lehrer und bildet dort auffällig viele junge Männer aus. Und ein Major ohne Uniform hat gefragt, ob du Russland kennst.
+?? Was machst du als Nächstes?` },
+zirk: { n: 'Flugzirkus', zeit: '1920-06..1923', ort: 'Leipzig', bei: 'flug zivil presse', tuer: 'Mit einem Flugzirkus über die Dörfer ziehen.', ruf: 'Loopings, Taschentücher, Fallschirme. Du bekommst Geld dafür, dass es gefährlich aussieht.', dann: 'kunst +2, ruf_presse +1', weiter: 'film eig seg lh', t: `
 @ tribuene | doppel 70 30 s130 g-30 r170 | menge 40 98 s90 vorn
-> Zehntausend Leute wollen sehen, dass nichts passiert, und die Hälfte hofft auf das Gegenteil. Ein Kollege hebt mit der Flügelspitze ein Taschentuch auf. Beim dritten Mal bleibt das Taschentuch liegen, und er auch.` },
-fabr: { n: 'Fabrik und Inflation', zeit: '1920-06..1923', ort: 'Berlin', bei: 'berlin arm links', tuer: 'In die Fabrik, an die Werkbank.', dann: 'motor +1, august.bez +1', weiter: 'bau seg lh', erbe: 'bau seg', einstieg: 1, t: `
+> Zehntausend Leute wollen sehen, dass nichts passiert, und die Hälfte hofft auf das Gegenteil. Ein Kollege hebt mit der Flügelspitze ein Taschentuch auf. Beim dritten Mal bleibt das Taschentuch liegen, und er auch.`, weg: `
+@ zelt abend +tisch | regisseur l zeigt | du mr leder barhaupt | flieger r muede
+> Als das Geld nichts mehr wert war, kamen trotzdem alle und bezahlten mit Eiern. Jetzt hat das Geld wieder einen Wert, und niemand gibt es aus. Der Direktor verkauft das Zelt. Am letzten Abend sitzt ein Mann aus Babelsberg in der ersten Reihe.
+regisseur: Können Sie das noch einmal machen, nur näher an der Kamera? Und beim zweiten Mal bitte abstürzen.
+> Dein Kollege will in die Rhön. Dort fliegen Studenten ohne Motor, sagt er, weil man ihnen das nicht verbieten kann. Du könntest auch Fahrgäste fliegen, mit Fahrplan und Krawatte. Oder von deinem Anteil eine Maschine kaufen und eine eigene Linie aufmachen, Berlin–Ostsee.
+?? Was kommt nach dem Zirkus?` },
+fabr: { n: 'Fabrik und Inflation', zeit: '1920-06..1923', ort: 'Berlin', bei: 'berlin arm links', tuer: 'In die Fabrik, an die Drehbank.', ruf: 'Jeden Morgen um sechs. Der Lohn reicht für die Woche, solange das Geld die Woche übersteht.', dann: 'motor +1, august.bez +1', weiter: 'bau seg lh', erbe: 'bau seg', einstieg: 1, t: `
 @ fabrik | arbeiter l | du ml kittel | arbeiter r weit
-> [held = hannes ? Du drehst Bolzen für Maschinen, die nicht fliegen. | Sie nehmen dich, weil deine Hände schnell sind und du nicht schwatzt.] Im Herbst 1923 wird der Lohn zweimal am Tag gezahlt, in Waschkörben, und du rennst damit zum Bäcker.` },
-osth: { n: 'Schwarzer Handel', zeit: '1920-06..1923', ort: 'Danzig', bei: 'grau flug', tuer: 'In einen Handel, der keine Rechnungen schreibt.', dann: 'geld +3, schuld +1', weiter: 'eig lip film', t: `
+> [held = hannes ? Du drehst Bolzen für Maschinen, die nicht fliegen. | Sie nehmen dich, weil deine Hände schnell sind und du nicht schwatzt.] Im Herbst 1923 wird der Lohn zweimal am Tag gezahlt, in Waschkörben, und du rennst damit zum Bäcker.`, weg: `
+@ fabrik abend | arbeiter l | du mr
+> Im November 1923 kostet ein Brot zweihundert Milliarden Mark. Im Dezember kostet es dreißig Pfennig, und in der Fabrik ist es plötzlich ruhig. Wer Arbeit hat, wird gezählt.
+arbeiter: Die Hälfte muss gehen. Zwei Straßen weiter macht eine kleine Flugzeugfabrik auf. Seit letztem Jahr darf man wieder bauen, wenn der Motor klein genug ist.
+{wenn held = hannes}> Sie suchen einen, der zeichnen und rechnen kann. In deiner Schublade liegt ein eigener Entwurf. In der Rhön fliegen Studenten ohne Motor und brauchen einen, der es ihnen zeigt. Und die Linien, die Fahrgäste fliegen, suchen Piloten. Seit drei Jahren hast du nicht mehr am Steuer gesessen.
+{wenn held != hannes}> Dort suchen sie Näherinnen für die Bespannung. Und auf der Wasserkuppe in der Rhön bauen junge Leute Segelflugzeuge. Sie suchen jemanden, der sauber nähen und leimen kann, und dort oben kostet das Leben nichts.
+?? Wohin gehst du, wenn sie dich nicht mehr brauchen?` },
+osth: { n: 'Schwarzer Handel', zeit: '1920-06..1923', ort: 'Danzig', bei: 'grau flug', tuer: 'Nach Danzig, in den schwarzen Handel.', ruf: 'Dollar, Zigaretten, Häuser. In der Inflation wird reich, wer keine Mark annimmt.', dann: 'geld +3, schuld +1', weiter: 'eig lip film', t: `
 @ salon | klavier 60 90 s110 | herr l nah traurig | du r anzug homburg
-> Wer Dollar hat, kauft ein Haus. Du hast Dollar. Der Mann, der dir seines verkauft, trägt seinen besten Anzug und bittet dich, das Klavier stehen zu lassen.` },
-mosk: { n: 'Junkers in Moskau', zeit: '1920-06..1923', ort: 'Fili bei Moskau', bei: 'ausland flug osten', tuer: 'Nach Moskau, wo Junkers heimlich Flugzeuge bauen will.', dann: 'russisch, wissen +1', weiter: 'lip bau lh', t: `
+> Wer Dollar hat, kauft ein Haus. Du hast Dollar. Der Mann, der dir seines verkauft, trägt seinen besten Anzug und bittet dich, das Klavier stehen zu lassen.`, weg: `
+@ salon abend | herr l +glas | du mr anzug barhaupt | klavier 78 88 s80
+> Am 15. November gibt es eine neue Mark, und über Nacht ist dein Geschäft keines mehr. Deine Partner haben Danzig verlassen, einer davon durch das Fenster. Du hast noch Dollar im Klavier.
+herr: Nehmen Sie das Geld und werden Sie anständig. Kaufen Sie ein Flugzeug und machen Sie eine Linie auf. Oder gehen Sie zum Film, das ist fast dasselbe wie Handel.
+> Er weiß noch etwas Drittes. Die Reichswehr schickt heimlich Flieger nach Russland, in einen Ort namens Lipezk. Dort zahlt man gut, und niemand fragt nach dem Klavier.
+?? Was machst du mit dem Rest?` },
+mosk: { n: 'Junkers in Moskau', zeit: '1920-06..1923', ort: 'Fili bei Moskau', bei: 'ausland flug osten', tuer: 'Nach Moskau, zu Junkers.', ruf: 'Dort entsteht ein Flugzeugwerk, das es offiziell nicht gibt. Deutschland darf nicht bauen, Russland kann es noch nicht.', dann: 'russisch, wissen +1', weiter: 'lip bau lh', t: `
 @ halle schnee | f13 60 70 s110 boden steht | arbeiter l kittel pelzmuetze | arbeiter ml muede | du r mantel pelzmuetze
-> Eine leere Halle, dreihundert Arbeiter, die Hunger haben, und ein Vertrag, den es offiziell nicht gibt. Am Abend spielt jemand auf dem Dach Ziehharmonika. Du lernst Russisch von einem Schmied.` },
-werkst: { n: 'Eigene Werkstatt', zeit: '1920-06..1923', ort: 'Johannisthal', bei: 'berlin werkstatt', tuer: 'Mit dem Vater eine eigene Werkstatt aufmachen.', dann: 'motor +1, august.bez +2, schulden +1', weiter: 'eig bau seg film', erbe: 'bau seg', t: `
+> Eine leere Halle, dreihundert Arbeiter, die Hunger haben, und ein Vertrag, den es offiziell nicht gibt. Am Abend spielt jemand auf dem Dach Ziehharmonika. Du lernst Russisch von einem Schmied.`, weg: `
+@ fabrik schnee | russe l | du mr mantel pelzmuetze | herr r +brief
+> Das Werk läuft schlecht. Moskau zahlt zu spät, Berlin zahlt gar nicht, und beide sagen, die anderen seien schuld. Der Schmied, von dem du Russisch gelernt hast, bringt dir zum Abschied ein Messer.
+herr: Ich schließe hier bald ab. Aber vierhundert Kilometer weiter richtet die Reichswehr eine Fliegerschule ein. Geheim. Sie können Russisch und halten den Mund, beides sucht man dort.
+> Du kannst auch nach Hause. In Berlin darf man wieder kleine Flugzeuge bauen, und in deiner Schublade liegt ein Entwurf. Oder du fliegst Fahrgäste. Alle reden davon, dass die vielen kleinen Linien bald eine einzige große werden.
+?? Bleibst du in Russland?` },
+werkst: { n: 'Eigene Werkstatt', zeit: '1920-06..1923', ort: 'Johannisthal', bei: 'berlin werkstatt', tuer: 'Mit dem Vater eine eigene Werkstatt aufmachen.', ruf: 'Motorräder, Pumpen, alles mit einem Motor. Auf dem Schild steht „Wieland & Sohn“.', dann: 'motor +1, august.bez +2, schulden +1', weiter: 'eig bau seg film', erbe: 'bau seg', t: `
 @ werkstatt +werkbank | motor 54 56 s70 | august l froh | du r
-> [held = hannes ? Auf dem Schild steht „Wieland & Sohn“. Dein Vater hat es selbst gemalt und steht jeden Morgen kurz davor. | Auf dem Schild steht „Wieland & Sohn“. Niemand nimmt es ab. Du machst die Bücher und lernst, einen Vergaser zu reinigen.] Ihr repariert Motorräder, Pumpen und einmal eine Orgel.` },
+> [held = hannes ? Auf dem Schild steht „Wieland & Sohn“. Dein Vater hat es selbst gemalt und steht jeden Morgen kurz davor. | Auf dem Schild steht „Wieland & Sohn“. Niemand nimmt es ab. Du machst die Bücher und lernst, einen Vergaser zu reinigen.] Ihr repariert Motorräder, Pumpen und einmal eine Orgel.`, weg: `
+@ werkstatt abend | august l +schluessel | du mr
+> Ihr habt die Inflation überstanden, weil ihr in Eiern, Kohlen und einmal in einem Klavier bezahlt worden seid. Seit Dezember ist das Geld wieder etwas wert. Jetzt wollen alle ihre Rechnungen bezahlen, und niemand hat welches.
+{wenn august.lebt & held = hannes}august: Der Schuppen trägt einen von uns, nicht zwei. Du hast noch einen Entwurf in der Schublade, ich habe ihn gesehen. Bau das Ding.
+{wenn august.lebt & held != hannes}august: Der Schuppen trägt einen von uns, nicht zwei. Geh du. Du hast noch etwas vor dir.
+{wenn held = hannes}> Eine kleine Fabrik würde dich als Konstrukteur nehmen. Mit einem Kredit könntest du auch eine eigene Fluglinie aufmachen, eine Maschine, ein Schalter. In der Rhön fliegen sie ohne Motor. Und ein Filmmann, dessen Wagen du repariert hast, braucht einen Flieger, der abstürzen kann.
+{wenn held != hannes}> Eine kleine Flugzeugfabrik sucht Näherinnen für die Bespannung. In der Rhön bauen Studenten Segelflugzeuge und brauchen Hände, die nähen und leimen können.
+?? Wohin gehst du?` },
 },
 szenen: [
 { id: 'willi_haus', art: 'fest', zeit: '1919-03-06..1919-03-13', bei: 'berlin', wenn: 'willi.lebt & willi.kennt', t: `
 @ strasse rauch | freikorps l zeigt helm | freikorps ml helm | freikorps m weit | du r
 > Willi sitzt im dritten Stock eines Hauses in Lichtenberg, bei den Aufständischen. Davor stehen Männer, die du aus dem Krieg kennst.
 freikorps (zorn): Ich zähle bis hundert. Dann räumen wir das Haus.
+?? Bis hundert ist nicht viel Zeit. Was tust du?
 ? Hineingehen und ihn holen. {willi_geholt ~august, willi.bez +2, willi.schuld +2, willi.weg = keine} -> hol
 ? Ihm durch das Fenster zurufen, er soll über das Dach. {willi.weg = rot, willi.bez +1, willi.schuld +1, ruf_grund +1} -> dach
 ? Weitergehen. {willi_gelassen, willi.bez -3, willi.weg = braun, schuld +1} -> weg
@@ -74,17 +147,19 @@ freikorps (zorn): Ich zähle bis hundert. Dann räumen wir das Haus.
 @ strasse | willi ml nah muede | arbeiter 74 weit ruft | freikorps 88 weit helm
 ~ Hier teilt sich alles in zwei Seiten. Die einen haben rote Binden, die anderen haben welche mit Haken dran. Beide zahlen Suppe. Was meinst du?
 ~ Willi
+?? Willi will wissen, zu wem er gehen soll. Was schreibst du ihm?
 ? „Komm zu mir, ich finde etwas.“ {willi.weg = keine, willi.bez +1, willi.schuld +1}
 ? „Zu denen, die Brot verteilen.“ {willi.weg = rot, willi.bez +1}
-? Keine Zeit für eine Antwort. {willi.weg = braun, willi.bez -1}
+? Nichts. Du kommst nicht dazu. {willi.weg = braun, willi.bez -1}
 ` },
 { id: 'dorf', art: 'fest', zeit: '1919-05..1919-11', bei: 'balt', rolle: { fuehrer: 'neu: dietz' }, dann: 'trifft fuehrer', t: `
 @ dorf abend | fuehrer l zeigt | freikorps ml helm | du r
 > Aus einem Haus am Waldrand ist geschossen worden, sagt Dietz. Aus welchem, weiß er nicht. Einer seiner Leute hat einen Fotoapparat dabei.
-fuehrer: Dann eben alle.
-? Mitgehen. {dorf ~dietz #foto, schuld +3, nerven +2, folge dorf_erpressung 1934-01..1934-11} -> mit
+fuehrer: Dann eben alle Häuser.
+?? Sie holen Benzin. Was tust du?
+? Mitgehen, wie befohlen. {dorf ~dietz #foto, schuld +3, nerven +2, folge dorf_erpressung 1934-01..1934-11} -> mit
 ? An den Pferden bleiben und nicht hinsehen. {dorf ~dietz #foto, schuld +2, folge dorf_erpressung 1934-01..1934-11} -> pferde
-? In der Nacht gehen, ohne Sold. {dorf_gegangen, nerven +1, dietz.bez -3} -> weg
+? Dietz verlassen, noch in dieser Nacht und ohne Sold. {dorf_gegangen, nerven +1, dietz.bez -3} -> weg
 :mit
 @ dorf brand | freikorps 30 weit helm | fuehrer 42 weit | du 18 weit ernst
 > Man hört erst die Tiere. Auf dem Foto stehst du links, die Mütze im Nacken. Hinter dir ist der Himmel weiß vom Rauch.
@@ -111,10 +186,11 @@ reporterin: Was denken Sie da oben?
 > Vor dem Haus steht einer in einem englischen Mantel ohne Abzeichen. Du erkennst ihn erst am Lachen. Egon von Rathen hat drei Jahre Lager hinter sich. Das Bein ist noch dran, es biegt sich nur nicht mehr.
 {wenn nl_egonweg}egon: Guten Tag, Wieland. Ich komme zu Fuß. Das letzte Stück kannte ich ja noch nicht.
 {wenn !nl_egonweg}egon (lacht): Sie haben vier Mann getragen, Wieland, mich nur zwei. Das nehme ich Ihnen übel.
+?? Er steht noch in der Tür. Was antwortest du ihm?
 {wenn nl_egonweg}? „Ich hätte nicht gehen dürfen.“ {egon.bez +4, schuld -1} -> reue
 {wenn nl_egonweg}? „Es war ein Befehl.“ {egon.bez -1} -> befehl
 {wenn !nl_egonweg}? „Beim nächsten Mal tauschen wir.“ {egon.bez +2} -> ofen
-? Ihm den Stuhl am Ofen hinschieben. {egon.bez +1} -> ofen
+? Nichts. Du schiebst ihm den Stuhl am Ofen hin. {egon.bez +1} -> ofen
 :reue
 egon: Doch. Ich hätte es auch getan. Haben Sie Kaffee?
 -> ofen
@@ -134,65 +210,74 @@ egon (ernst): Ja. Mein eigener. Das ist ja das Dumme daran.
 {wenn nl_gefangen}schwester: Sie sind der mit den Händen. Egon sagt, Sie haben ihn bis zum letzten Draht gezogen.
 {wenn nl_egonweg}schwester: Sie sind der, der weitergegangen ist. Egon sagt, es war ein Befehl. Er lügt immer, wenn er jemanden mag.
 {wenn !nl_bein & !nl_beinab & !nl_gefangen & !nl_egonweg}schwester: Sie sind der mit den Händen. Egon sagt, Sie hören einen Motor husten, bevor er krank ist.
-? Den Abend bei ihr sitzen. {elsbeth.bez +3}
-? Mit Egon über Geschäfte reden. {egon.bez +1, geld +1, elsbeth.bez +1}
+?? Sie rückt auf dem Sofa ein Stück zur Seite. Egon winkt dich zum Schreibtisch. Zu wem gehst du?
+? Zu ihr, den ganzen Abend. {elsbeth.bez +3}
+? Zu Egon. Es geht um Geschäfte. {egon.bez +1, geld +1, elsbeth.bez +1}
 ` },
 { id: 'martha_frieden', ort: 'Berlin', zeit: '1919-02..1923', wenn: 'martha.da & martha.bez >= 1 & !ehe', t: `
 @ strasse | martha ml muede | du mr
 > Martha arbeitet jetzt an der Charité. Ihr esst Brot auf einer Bank, und sie sagt, wie viele diese Woche gestorben sind.
-? Sie am nächsten Tag wieder abholen. {martha.bez +2}
-{wenn morphium >= 1}? Sie um ein Rezept bitten. {morphium +1, martha.bez -1}
-? Zuhören. {martha.bez +1}
+?? Sie sieht dich an, zum ersten Mal an diesem Abend. Was tust du?
+? Sie fragen, ob du sie morgen wieder abholen darfst. {martha.bez +2}
+{wenn morphium >= 1}? Sie um ein Rezept für Morphium bitten. {morphium +1, martha.bez -1}
+? Zuhören und nichts sagen. {martha.bez +1}
 ` },
 { id: 'helme', art: 'fest', zeit: '1920-03-13', bei: 'berlin', t: `
 @ strasse | soldat l helm seite | soldat 32 helm seite | soldat 47 helm seite | du r nah
-> Die Marine-Brigade Ehrhardt marschiert durch das Brandenburger Tor. Auf den Stahlhelmen ist mit weißer Farbe ein Hakenkreuz gemalt. Du hast das Zeichen schon irgendwo gesehen, auf einer Kachel vielleicht.
+> Die Marine-Brigade Ehrhardt marschiert durch das Brandenburger Tor. Auf den Stahlhelmen ist mit weißer Farbe ein Hakenkreuz gemalt. Du hast das Zeichen schon irgendwo gesehen, auf einer Kachel vielleicht. Sie wollen die Regierung stürzen. Die Gewerkschaften rufen zum Generalstreik auf: Keiner arbeitet, bis sie wieder abziehen.
+?? [august.lebt ? Dein Vater hat die Werkstatt schon abgeschlossen. | Die Straßenbahn fährt schon nicht mehr.] Was tust du?
 ? Stehen bleiben und zusehen. {helm_gesehen}
-{wenn august.lebt}? Mit dem Vater zum Generalstreik gehen. {helm_gesehen, august.bez +2, ruf_grund +1}
+{wenn august.lebt}? Mit deinem Vater streiken. {helm_gesehen, august.bez +2, ruf_grund +1}
 ` },
 { id: 'maass', art: 'fest', zeit: '1921-02..1921-11', bei: 'osth schm werkst zirk', rolle: { kommissar: 'neu: maass' }, dann: 'trifft kommissar', wenn: 'geld >= 2 | scheune', t: `
 @ halle nacht | kommissar ml | kiste 56 92 s110 | du r leder
 > Eine Ladung für Kaunas. Auf dem Zettel steht „Nähmaschinen“, aber so schwer sind Nähmaschinen nicht. Du hast sie trotzdem geflogen. Bei der Rückkehr steht ein Kriminalkommissar an der Halle. Er heißt Maaß, putzt sich die Brille und wartet, bis du von selbst redest.
-? Schweigen. {schmuggel ~maass #akte, maass.weiss = 1} -> still
-? Einen Namen nennen, der nicht deiner ist. {schmuggel ~maass #akte, schuld +1, maass.weiss = 2}
-? Gestehen. {schmuggel ~maass #akte, vorstrafe #strafregister, geld -1}
+?? Er weiß, dass etwas in den Kisten war, aber nicht was: Gewehre. Was sagst du ihm?
+? Nichts. {schmuggel ~maass #akte, maass.weiss = 1} -> still
+? Den Namen eines anderen. {schmuggel ~maass #akte, schuld +1, maass.weiss = 2}
+? Die Wahrheit. Du hast geflogen, und du hast es geahnt. {schmuggel ~maass #akte, vorstrafe #strafregister, geld -1}
 -> ende
 :still
 kommissar: Gut. Dann lege ich das einmal zu den Sachen, die Zeit haben.
 ` },
 { id: 'kasulke', art: 'fest', zeit: '1923-11-10..1923-12-20', bei: 'berlin', held: 'alle', rolle: { nachbarin: 'neu: kasulke' }, dann: 'trifft nachbarin', t: `
 @ treppe | nachbarin l | du r tasche
-> Frau Kasulke von gegenüber steht im Treppenhaus. Sie bittet nicht. Sie sieht nur auf den Sack, den du die Treppe hochträgst.
+> Frau Kasulke von gegenüber steht im Treppenhaus. Sie bittet nicht. Sie sieht nur auf den Sack Kartoffeln, den du die Treppe hochträgst. Ihre Ersparnisse reichen seit letzter Woche noch für ein Brot.
+?? Was tust du?
 ? Ihr die Hälfte der Kartoffeln geben. {kartoffeln ~kasulke, kasulke.bez +3}
 ? Guten Abend sagen und aufschließen. {kartoffeln_nein ~kasulke, kasulke.bez -2}
 ` },
 { id: 'odeonsplatz', ort: 'München', art: 'tag', zeit: '1923-11-09', bei: 'zirk junk', wahl: 'In München sein, wo etwas geschehen soll.', t: `
 @ strasse rauch | goering ml weit sitzt wunde mantel | polizist 62 weit liegt | sa l weit | du r nah angst
 > Vor der Feldherrnhalle fallen Schüsse, eine Minute lang. Hitlers Leute wollten die Macht, die Polizei hat die Straße gesperrt. Ein Mann schleppt sich mit einer Wunde in der Hüfte hinter einen Steinlöwen. Es ist Göring[goering.merkt ? , dein letzter Kommandeur].
-? Ihm einen Arzt holen. {odeonsplatz, goering_geholfen, goering.merkt = 2}
-? Dem jungen Polizisten helfen, der neben dir liegt. {odeonsplatz, ruf_truppe +1}
+?? Der Lärm ist vorbei, und niemand kümmert sich um die Verwundeten. Was tust du?
+? Für Göring einen Arzt holen. {odeonsplatz, goering_geholfen, goering.merkt = 2}
+? Dem jungen Polizisten helfen, der vor dir auf dem Pflaster liegt. {odeonsplatz, ruf_truppe +1}
 ? Weggehen. {odeonsplatz}
 ` },
 { id: 'november23', art: 'tag', zeit: '1923-11-09', bei: 'zirk junk', wahl: 'Den Lohn abholen, bevor er nichts mehr wert ist.', t: `
 @ strasse | du ml tasche geht weit | koffer 40 92 s110 | koffer 52 92 s110 | frau r
-> Der Lohn füllt zwei Säcke. Am Mittag kaufst du dafür Schuhe, am Abend wären es Schnürsenkel gewesen.
-? Schuhe für Lene. {lene.bez +1}
-? Schuhe für dich. {}
+> Der Lohn füllt zwei Säcke. Jetzt am Mittag reicht er für ein Paar Schuhe, am Abend nur noch für Schnürsenkel.
+?? Der Händler hat noch zwei Paar. Welches nimmst du?
+? Das kleine, für Lene. {lene.bez +1}
+? Das große, für dich. {}
 ` },
 { id: 'fluss', art: 'fest', zeit: '1920-09..1923', bei: 'kol', t: `
 @ fluss | see 66 36 s110 g200 | krokodil 40 90 s100 | fremder 22 weit hemd barhaupt winkt
-> Der Magdalena führt Hochwasser. Auf einer Sandbank winkt ein Mann mit einem Hemd, und neben ihm liegt etwas, das ein Baumstamm sein könnte und keiner ist.
-? Auf dem Wasser aufsetzen. {gerettet +1, kunst +1} -> ja
-? Den Postsack abwerfen, damit er etwas zum Werfen hat. {ruf_truppe +1}
+> Der Magdalena führt Hochwasser. Auf einer Sandbank winkt ein Mann mit einem Hemd. Neben ihm liegt etwas, das ein Baumstamm sein könnte und keiner ist. Es ist ein Krokodil.
+?? Du fliegst die Post, und das Wasser treibt voller Holz. Wie hilfst du ihm?
+? Auf dem Wasser aufsetzen und ihn holen. {gerettet +1, kunst +1} -> ja
+? Ihm den Postsack hinunterwerfen, damit er sich wehren kann, und Hilfe schicken. {ruf_truppe +1}
 -> ende
 :ja
 > Er heißt Aurelio, hat Fieber und ein Notizbuch voller Käfer. Einen davon schenkt er dir. Der Käfer sitzt noch heute auf dem Armaturenbrett.
 ` },
 { id: 'schmied', art: 'fest', zeit: '1922-06..1923', bei: 'mosk', t: `
 @ werkstatt schnee | arbeiter l lacht pelzmuetze | du r
-> Der Schmied, von dem du Russisch lernst, hat sieben Wörter für Hunger und eines für Aluminium. Heute bringt er dir das Wort für „morgen“ bei. Er lacht dabei.
-? Ihm dein Brot geben. {ruf_truppe +1, wissen +1}
-? Ihm das Schweißen von Duralumin zeigen. {motor +1}
+> Der Schmied, von dem du Russisch lernst, hat sieben Wörter für Hunger und eines für Aluminium. Heute bringt er dir das Wort für „morgen“ bei. Er lacht dabei. Er hat heute noch nichts gegessen, das merkst du daran, wie er dein Brot ansieht.
+?? Was gibst du ihm dafür?
+? Dein Brot. {ruf_truppe +1, wissen +1}
+? Etwas, das ihm länger hilft: Du zeigst ihm, wie man Flugzeugblech nietet. {motor +1}
 ` },
 { id: 'schacher', zeit: '1922-06..1923', wenn: 'geld >= 4', t: `
 @ stube | alte ml +geige traurig | du r mantel homburg

@@ -97,18 +97,20 @@ function weiter() { // der nächste Schritt im Leben
   if (B.probe) return probeEnde();
   b_sichere(); let s;
   try { s = schritt(B.L); } catch (e) { console.error(e); return fehler('Dieses Leben ist an eine Stelle geraten, die es nicht geben dürfte.'); }
-  B.wahl = null; B.danach = null; B.ab = null;
+  B.wahl = null; B.danach = null; B.ab = null; B.folgt = null;
   switch (s.art) {
     case 'lade': B.m = 'warten'; k2Lade(s.akt).then(() => { if (B.m === 'warten') weiter(); }, () => fehler('Der nächste Akt ließ sich nicht laden. Bitte die Verbindung prüfen.', weiter)); return;
     case 'akt': B.m = 'akt'; B.akt = s.nr; B.pl = PLAKATE[s.nr] ? new Plakat(PLAKATE[s.nr]) : null; B.riss = 0; return;
-    case 'station': B.m = 'blatt'; neuesBlatt('maschine'); setzeZeile({ k: 'amt', t: STN[s.id].n }); setzeZeile({ k: 'klein', t: [ortVon(B.L), datumText(B.L.d)].filter(Boolean).join(', ') }); if (!hatBild(STN[s.id].t)) notbild(); return spielAb(spiele(B.L, s));
+    case 'station': B.m = 'blatt'; neuesBlatt('maschine'); setzeZeile({ k: 'amt', t: STN[s.id].n }); setzeZeile({ k: 'klein', t: [ortVon(B.L), datumText(B.L.d)].filter(Boolean).join(', ') }); if (s.neu) setzeZeile({ k: 'text', t: werIst(B.L) }); if (!hatBild(STN[s.id].t)) notbild(); return spielAb(spiele(B.L, s));
     case 'szene': return szene(s);
-    case 'tag': { B.m = 'blatt'; neuesBlatt('kalender'); B.kal = B.L.d; setzeZeile({ k: 'text', t: s.wahl.length > 2 ? 'Du kannst nur an einem Ort sein. Alles andere wirst du versäumen.' : 'Du kannst nur an einem Ort sein. Das andere wirst du versäumen.' });
-      B.wahl = s.wahl.map(w => setze(B.L, SZ[w.id].wahl, w.r)); B.danach = i => szene(amTag(B.L, s, i)); return; }
-    case 'weiche': B.m = 'blatt'; neuesBlatt('maschine'); setzeZeile({ k: 'klein', t: [ortVon(B.L), monatText(B.L.d)].filter(Boolean).join(', ') }); setzeZeile({ k: 'amt', t: B.L.stn === 'start' ? 'Womit alles anfängt' : 'Wohin jetzt?' }); setzeBild(B.L.stn === 'start' ? 'kueche nacht +tisch | august ml kinn | du mr hemd barhaupt | mathilde r zu' : `wege ${JAHRZEIT[+B.L.d.slice(5, 7) - 1]} | du 50 weit hinten geht${mannVon(B.L, B.L.held) ? ' tasche' : ''}`); setzeZeile({ k: 'text', t: B.L.stn === 'start' ? 'Dein Vater hat ein Flugzeug gesehen und kann nicht mehr schlafen.' : `Du bist ${alter(B.L, B.L.held)}. Es gibt ${s.wege.length === 2 ? 'zwei Wege' : ['', '', '', 'drei', 'vier', 'fünf', 'sechs'][s.wege.length] + ' Wege'}, und keiner führt zurück.` });
-      B.wahl = s.wege.map(id => setze(B.L, STN[id].tuer || STN[id].n, {})); B.danach = i => { gehe(B.L, s.wege[i]); weiter(); }; return;
+    case 'tag': { B.m = 'blatt'; neuesBlatt('kalender'); B.kal = B.L.d; const [t, f] = TAGE[s.d] || ['', 'Wo bist du an diesem Tag?']; if (t) setzeZeile({ k: 'text', t: setze(B.L, t, {}) }); setzeZeile({ k: 'klein', t: `Du kannst nur an einem Ort sein. ${s.wahl.length > 2 ? 'Alles' : 'Das'} andere wirst du versäumen.` });
+      B.wahl = s.wahl.map(w => setze(B.L, SZ[w.id].wahl, w.r)); B.wahl.frage = setze(B.L, f, {}); B.danach = i => szene(amTag(B.L, s, i)); return; }
+    /* Weiche: Erst erzählt die Station, warum es hier nicht weitergeht wie bisher (weg), dann stehen die Wege da, jeder mit einem Satz, was er bedeutet (ruf) */
+    case 'weiche': B.m = 'blatt'; neuesBlatt('maschine'); setzeZeile({ k: 'klein', t: [ortVon(B.L), monatText(B.L.d)].filter(Boolean).join(', ') }); if (!hatBild(STN[B.L.stn].weg || '')) setzeBild(`wege ${JAHRZEIT[+B.L.d.slice(5, 7) - 1]} | du 50 weit hinten geht${mannVon(B.L, B.L.held) ? ' tasche' : ''}`);
+      B.folgt = () => { B.wahl = s.wege.map(id => ({ t: setze(B.L, STN[id].tuer, {}), u: setze(B.L, STN[id].ruf || '', {}) })); B.wahl.frage = s.wege.length > 1 ? B.fragt || 'Wohin jetzt?' : 'Es gibt nur einen Weg.'; B.danach = i => { gehe(B.L, s.wege[i]); weiter(); }; }; return spielAb(spiele(B.L, s));
     case 'erbe': { B.m = 'blatt'; neuesBlatt('trauer'); const [p, d, grund] = s.tot; anzeige(p, d, grund); const LW = B.L; { const z = setzeBild(`leer flach | ${p} nah ernst`); B.z.splice(B.z.indexOf(z), 1); z.h += 6; B.z.splice(1, 0, z); let y = B.z[0].y; for (const q of B.z) { q.y = y; y += q.h; } }
-      B.wahl = s.wer.map(w => `${nameVon(LW, w)}, ${verwandt(LW, w, p)}`); setzeZeile({ k: 'text', t: s.wer.length > 1 ? 'Jemand muss die Akte weiterführen. Wer?' : 'Eine Person ist noch da, die die Akte weiterführt.' }); B.danach = i => { uebernimm(LW, s.wer[i]); weiter(); }; return; }
+      setzeZeile({ k: 'text', t: 'Dieses Leben ist zu Ende, die Akte nicht. Jemand aus der Familie führt sie weiter, und von hier an erlebst du alles mit den Augen dieses Menschen.' });
+      B.wahl = s.wer.map(w => ({ t: `${nameVon(LW, w)}, ${verwandt(LW, w, p)}`, u: `${alterAm(LW.leute[w]?.geb || LEUTE[w].geb, spaeteres(LW.d, '1919-02-01'))} Jahre alt${w === 'lene' ? ', gehörlos, liest von den Lippen' : KINDER.includes(w) ? eigen(LW, w, 'fliegt') ? ', kann fliegen' : '' : LEUTE[w].w ? ', ' + LEUTE[w].w : ''}` })); B.wahl.frage = s.wer.length > 1 ? 'Wer führt die Akte weiter?' : 'Nur ein Mensch ist noch da.'; B.danach = i => { uebernimm(LW, s.wer[i]); weiter(); }; return; }
     case 'ende': return schluss();
     default: return fehler('Hier geht es nicht weiter: ' + (STN[s.stn]?.n || s.stn));
   }
@@ -117,17 +119,19 @@ function anzeige(p, d, grund) { setzeZeile({ k: 'gross', t: nameVon(B.L, p) }); 
 const GRUND = { Absturz: 'Abgestürzt', Berlin: 'Gefallen in Berlin', Feindflug: 'Vom Feindflug nicht zurückgekehrt', Flakfeuer: 'Im Flakfeuer gefallen', Luftkampf: 'Im Luftkampf gefallen', Nachtjagd: 'Bei der Nachtjagd gefallen', Normandie: 'Gefallen in der Normandie', Osten: 'Gefallen im Osten', Stalingrad: 'Vermisst in Stalingrad', Standgericht: 'Vom Standgericht zum Tode verurteilt', Transportflug: 'Auf einem Transportflug gefallen', Vercors: 'Gefallen im Vercors' };
 const JAHRZEIT = ['schnee', 'schnee', 'regen', '', '', '', '', '', 'abend', 'abend', 'regen', 'schnee'];
 const verwandt = (L, w, p) => KINDER.includes(w) ? mannVon(L, w) ? 'der Sohn' : 'die Tochter' : w === 'lene' ? 'die Schwester' : w === L.ehe || p === L.ehe ? mannVon(L, w) ? 'der Mann' : 'die Frau' : 'die Nächste';
+const werIst = L => `Du bist jetzt ${nameVon(L, L.held)}, ${alter(L, L.held)} Jahre alt, ${KINDER.includes(L.held) ? mannVon(L, L.held) ? 'der Sohn' : 'die Tochter' : L.held === 'lene' ? 'die Schwester' : 'die Frau'} von Hannes.`;
 function szene(s) { B.m = 'blatt'; neuesBlatt('maschine'); const ab = spiele(B.L, s); setzeZeile({ k: 'klein', t: [ortVon(B.L), SZ[s.id].art === 'tag' || SZ[s.id].art === 'fest' ? datumText(B.L.d) : monatText(B.L.d)].filter(Boolean).join(', ') }); if (!hatBild(SZ[s.id].t)) notbild(s.r); spielAb(ab); }
-function spielAb(ab) { B.ab = ab; B.vor = undefined; hole(); }
+function spielAb(ab) { B.ab = ab; B.fragt = ''; B.vor = undefined; hole(); }
 /* Die nächste Zeile holen: Neue Blätter und Fragen kommen sofort, Text wartet auf das Tippen */
 function hole() {
   B.vor = undefined; const z = B.ab.weiter(), n = Object.keys(B.L.buch).length; if (n > (B.fakten || 0) && B.fakten !== undefined) B.neu = 2.5; B.fakten = n;
-  if (!z) { B.ab = null; return; }
+  if (!z) { B.ab = null; const f = B.folgt; B.folgt = null; if (f) f(); B.fragt = ''; return; }
   if (z.k === 'blatt') { if (B.z.some(q => q.k !== 'klein')) neuesBlatt(z.b); else { B.blatt = z.b in ART ? z.b : 'maschine'; const alt = B.z; B.z = []; alt.forEach(q => setzeZeile({ k: q.k, t: q.t })); } return hole(); }
   if (z.k === 'bild') { setzeBild(z.t, z.r); return hole(); } // das Bild kommt zusammen mit der nächsten Zeile
-  if (z.k === 'wahl') { B.wahl = z.o; B.danach = i => { const t = z.o[i]; B.ab.waehle(i); antwort(t); hole(); }; return; }
+  if (z.k === 'frage') { B.fragt = z.t; return hole(); }
+  if (z.k === 'wahl') { B.wahl = z.o; z.o.frage = B.fragt; B.fragt = ''; B.danach = i => { const t = z.o[i]; B.ab.waehle(i); antwort(t); hole(); }; return; }
   if (z.k === 'einsatz') return fuss(z.id);
-  zeile(z);
+  zeile(z); if (B.ab.bald() && (B.folgt || !B.ab.leer())) hole(); // die Antworten kommen von selbst, sobald die letzte Zeile getippt ist
 }
 function zeile(z) { if (z.k === 'rede') setzeRede(z.w, z.t, z.m); else setzeZeile({ k: z.k, t: z.t }); }
 /* Steht die Antwort in Anführungszeichen, sagt sie der Held im Bild; was danach kommt, bleibt Handschrift */
@@ -209,9 +213,10 @@ function rahmen(x, y, w, h, c = 'rgba(30,27,23,.95)') { g.fillStyle = c; g.strok
 function schreib(s, x, y, px, f, c, al = 'left', w = 400) { schrift(px, f, w); g.textAlign = al; g.fillStyle = c; g.fillText(s, x, y); }
 /* Antwortknöpfe am unteren Rand; liefert die oberste Kante */
 function knoepfe() {
-  if (!B.wahl) return UNTEN_Y; if (B.wahl.kn) return B.wahl.kn[0].y - 16;
-  schrift(18, 'jost'); const z = B.wahl.map(t => { const o = umbruch(t, 396); let l = o, w = 396; while (o.length > 1 && w > 200 && (l = umbruch(t, w - 12)).length === o.length) w -= 12; return umbruch(t, w); }); /* Zeilen gleich lang */ let y = UNTEN_Y; const kn = [];
-  for (let i = z.length - 1; i >= 0; i--) { const h = z[i].length * 22 + 24; y -= h; kn[i] = { y, h, z: z[i] }; y -= 9; } B.wahl.kn = kn; return kn[0].y - 16;
+  if (!B.wahl) return UNTEN_Y; if (B.wahl.kn) return B.wahl.oben;
+  const satz = (t, px, dick) => { if (!t) return []; schrift(px, 'jost', dick); const o = umbruch(t, 400); let w = 400; while (o.length > 1 && w > 200 && umbruch(t, w - 12).length === o.length) w -= 12; return umbruch(t, w); }; /* Zeilen gleich lang */ let y = UNTEN_Y; const kn = [], n = B.wahl.length;
+  for (let i = n - 1; i >= 0; i--) { const q = B.wahl[i], u = satz(q.u, 15.5), z = satz(q.t ?? q, 18, u.length ? 800 : 400), h = z.length * 22 + u.length * 18 + (u.length ? n > 4 ? 17 : 22 : 24); y -= h; kn[i] = { y, h, z, u, rand: u.length ? n > 4 ? 23 : 26 : 30 }; y -= n > 4 ? 7 : 9; }
+  const fz = satz(B.wahl.frage, 19, 800); y -= fz.length ? fz.length * 24 + 4 : 0; Object.assign(B.wahl, { kn, fz, fy: y, oben: y - (fz.length ? 12 : 7) }); return B.wahl.oben;
 }
 function zeigBlatt(dt) {
   const y0 = -XT, hh = H + XT + XB, kn = B.wahl && (fertigGetippt() || B.m === 'ende') ? 1 : 0; B.auf = Math.max(0, Math.min(1, (B.auf || 0) + (kn ? dt * 5 : -1))); const unten = B.wahl ? knoepfe() : UNTEN_Y - 14;
@@ -239,7 +244,8 @@ function zeigBlatt(dt) {
   if (B.max > 0 && B.y > 4) { const q = g.createLinearGradient(0, oben - 16, 0, oben + 16), c = farbe(ART[B.blatt][0]).join(','); q.addColorStop(0, `rgba(${c},1)`); q.addColorStop(1, `rgba(${c},0)`); g.fillStyle = q; g.fillRect(24, oben - 16, 432, 32); }
   /* Knöpfe */
   if (B.wahl && B.auf > 0) { g.globalAlpha = B.auf; const q = g.createLinearGradient(0, unten - 14, 0, unten + 26); q.addColorStop(0, 'rgba(20,16,12,0)'); q.addColorStop(1, 'rgba(20,16,12,.86)'); g.fillStyle = q; g.fillRect(0, unten - 14, W, H + XB - unten + 14);
-    for (const k of B.wahl.kn) { rahmen(28, k.y, 424, k.h); k.z.forEach((t, i) => schreib(t, 240, k.y + 30 + i * 22, 18, 'jost', CREME, 'center')); } g.globalAlpha = 1; }
+    B.wahl.fz.forEach((t, i) => schreib(t, 240, B.wahl.fy + 18 + i * 24, 19, 'jost', '#ecc98a', 'center', 800));
+    for (const k of B.wahl.kn) { rahmen(28, k.y, 424, k.h); k.z.forEach((t, i) => schreib(t, 240, k.y + k.rand + i * 22, 18, 'jost', CREME, 'center', k.u.length ? 800 : 400)); k.u.forEach((t, i) => schreib(t, 240, k.y + k.rand + k.z.length * 22 - 2 + i * 18, 15.5, 'jost', '#cbbf9f', 'center')); } g.globalAlpha = 1; }
   else if (fertigGetippt() && !B.wahl) { const a = .45 + .35 * Math.sin(B.t * 3.2); g.fillStyle = `rgba(34,29,24,${a})`; g.beginPath(); g.moveTo(424, 762); g.lineTo(440, 762); g.lineTo(432, 772); g.fill(); }
 }
 function kalender() {

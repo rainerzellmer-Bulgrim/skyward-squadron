@@ -9,90 +9,196 @@ fakten: {
   brief_kalle: 'Dein letzter Brief an Kalle ist zurückgekommen.', abgehoert: 'Man hat dich in England abgehört.', karikatur: 'Ernst Udet hat dich gezeichnet, mit großen Ohren.',
 },
 stationen: {
-jag: { n: 'Jäger im Westen', zeit: '1939-09..1940-06', ort: 'Jever', bei: 'front2 jagd2 flug soldat', tuer: 'Zu den Jägern. Man braucht Alte, die den Jungen zeigen, wie es geht.', dann: 'ruf_truppe +1', weiter: 'kanal nj pow40 ostv', t: `
+jag: { n: 'Jäger im Westen', zeit: '1939-09..1940-06', ort: 'Jever', bei: 'front2 jagd2 flug soldat', tuer: 'Zu den Jägern.', ruf: 'Du fliegst eine Messerschmitt und passt auf die Jungen auf, die noch singen.', dann: 'ruf_truppe +1', weiter: 'kanal nj pow40 ostv', t: `
 @ flugplatz | me109 64 66 s130 boden steht | oberst l | flieger ml froh | du r
-> Eine Messerschmitt ist enger als ein Sarg und schneller als jede Erinnerung. Neben dir sitzt Osterkamp, der auch schon das letzte Mal dabei war. Die Jungen singen. Ihr zwei nicht.` },
-kg: { n: 'Kampfgeschwader', zeit: '1939-09..1940-06', ort: 'Delmenhorst', bei: 'front2 bomben2 flug soldat', tuer: 'Zum Kampfgeschwader.', dann: 'mehrmot +1', weiter: 'blitz nj pow40 ostv', t: `
+> Eine Messerschmitt ist enger als ein Sarg und schneller als jede Erinnerung. Neben dir sitzt Osterkamp, der auch schon das letzte Mal dabei war. Die Jungen singen. Ihr zwei nicht.`, weg: `
+@ messe abend +tisch | offizier l +glas | du mr | flieger r lacht
+> Sechs Wochen, dann ist Frankreich geschlagen. Im letzten Krieg habt ihr vier Jahre lang um denselben Acker gekämpft. Die Jungen glauben jetzt, dass es immer so geht. Es ist Juni 1940.
+offizier: Als Nächstes kommt England. Die Jäger gehen an den Kanal, an die schmalste Stelle.
+{wenn frei.nj}offizier: Und jemand muss die Bomber abfangen, die nachts zu uns kommen. Das gab es noch nie, Jagd im Dunkeln. Sie können Blindflug, oder?
+> Er hat noch einen dritten Zettel, über den er selbst nichts weiß. Darauf steht nur: Verlegung nach Osten. Dabei ist im Osten Frieden.
+?? Wohin verlegst du?` },
+kg: { n: 'Kampfgeschwader', zeit: '1939-09..1940-06', ort: 'Delmenhorst', bei: 'front2 bomben2 flug soldat', tuer: 'Zu den Bombern.', ruf: 'Ein Kampfgeschwader, vier Mann an Bord. Zuerst Polen, dann der Westen.', dann: 'mehrmot +1', weiter: 'blitz nj pow40 ostv', t: `
 @ luft | he111 52 48 s210 g-24
-> Vier Mann hinter Glas. Der Beobachter liegt vorn auf dem Bauch und sieht als Erster, was ihr trefft. Er wird im Lauf des Winters sehr still.` },
-stuka: { n: 'Stuka', zeit: '1939-09..1940-06', ort: 'Neudorf', bei: 'front2 bomben2 flug soldat', tuer: 'Zu den Sturzkampffliegern.', dann: 'kunst +1, nerven +1', weiter: 'kanal kreta ostv pow40', t: `
+> Vier Mann hinter Glas. Der Beobachter liegt vorn auf dem Bauch und sieht als Erster, was ihr trefft. Er wird im Lauf des Winters sehr still.`, weg: `
+@ messe abend +tisch | oberst l +buch | du mr | flieger r muede
+> Warschau, Rotterdam, die Straßen in Frankreich. Der Beobachter hat im Juni 1940 um eine Versetzung gebeten und als Grund „Augen“ angegeben. Dabei sieht er ausgezeichnet.
+oberst: Jetzt England! Bei Tag wird das teuer, also fliegen wir nachts. Ich brauche Besatzungen, die im Dunkeln eine Stadt finden.
+{wenn frei.nj}> Du könntest auch auf die andere Seite dieser Rechnung wechseln: zur Nachtjagd. Die soll verhindern, dass die Engländer nachts Berlin finden.
+> Und auf einem dritten Zettel steht: Verlegung nach Osten, ohne Begründung.
+?? Was fliegst du nach diesem Sommer?` },
+stuka: { n: 'Stuka', zeit: '1939-09..1940-06', ort: 'Neudorf', bei: 'front2 bomben2 flug soldat', tuer: 'Zu den Sturzkampffliegern.', ruf: 'Senkrecht auf das Ziel zu, mit heulender Sirene. Ihr öffnet den Panzern den Weg.', dann: 'kunst +1, nerven +1', weiter: 'kanal kreta ostv pow40', t: `
 @ luft | ju87 60 44 s180 g-20 n-50 | du l nah haube leder
-> Du kippst sie über die Fläche, siebzig Grad, und der Boden kommt dir entgegen wie damals als Kind. An den Fahrwerksbeinen sitzen Sirenen. Sie sind für die unten. Du hörst sie auch.` },
-tg: { n: 'Transport', zeit: '1939-09..1940-06', ort: 'Berlin-Tempelhof', bei: 'front2 transport2 flug soldat', tuer: 'Zum Transportgeschwader, die alte Tante Ju fliegen.', wenn: '!kam.rep & !kam.lager', dann: 'mehrmot +1', weiter: 'kreta ug41 lehrer', t: `
+> Du kippst sie über die Fläche, siebzig Grad, und der Boden kommt dir entgegen wie damals als Kind. An den Fahrwerksbeinen sitzen Sirenen. Sie sind für die unten. Du hörst sie auch.`, weg: `
+@ zelt abend | offizier l +brief | du mr | flieger r muede
+> In Frankreich sind die Leute von der Straße gerannt, sobald sie die Sirenen hörten. Über Dünkirchen aber waren auf einmal Spitfires da, und in zehn Minuten hat die Staffel fünf Mann verloren. Im Sturz ist man schnell. Danach ist man es nicht mehr.
+offizier: Am Kanal brauchen sie Leute für Schiffe und Jäger. Im Mittelmeer etwas anderes, das darf ich nicht sagen. Und dann gibt es noch die Verlegung nach Osten, die keiner versteht.
+?? Wohin gehst du mit deinem Geschwader?` },
+tg: { n: 'Transport', zeit: '1939-09..1940-06', ort: 'Berlin-Tempelhof', bei: 'front2 transport2 flug soldat', tuer: 'Zu den Transportfliegern.', ruf: 'Die alte Ju 52, ohne Sitze und mit Soldaten darin. Du wirfst nichts ab außer Fracht und Menschen.', wenn: '!kam.rep & !kam.lager', dann: 'mehrmot +1', weiter: 'kreta ug41 lehrer', t: `
 @ flugplatz | ju52 60 62 s180 boden steht | soldat l helm +gewehr | du r
-> Es ist dasselbe Flugzeug wie bei der Lufthansa. Man hat die Sitze herausgenommen. Die Vorhänge hat man vergessen.` },
-ll: { n: 'Luftlande', zeit: '1939-09..1940-06', ort: 'Hildesheim', bei: 'front2 flug soldat segeln', tuer: 'Zu den Lastenseglern, von denen niemand wissen darf.', dann: 'segel +1', weiter: 'kreta lehrer', t: `
+> Es ist dasselbe Flugzeug wie bei der Lufthansa. Man hat die Sitze herausgenommen. Die Vorhänge hat man vergessen.`, weg: `
+@ halle | ju52 66 64 s160 boden steht | offizier l | du mr
+> Über Holland hat euch die Flak in einer Stunde halbiert. Die Fallschirmjäger, die du abgesetzt hast, waren so alt wie deine Schüler von früher. Im Juni 1940 flickt ihr noch immer Löcher.
+offizier: Wer das überlebt hat, soll es anderen beibringen. In Gatow suchen sie Fluglehrer. Oder Sie bleiben. Es kommt noch eine Insel, irgendwo im Süden.
+{wenn frei.ug41}> Und ein Flugzeugwerk in Berlin hat angefragt, ob du ihre Maschinen einfliegen kannst. Dann wärst du abends zu Hause. In dem Haus, in dem gerade jeder jeden zählt.
+?? Bleibst du bei den Transporten?` },
+ll: { n: 'Luftlande', zeit: '1939-09..1940-06', ort: 'Hildesheim', bei: 'front2 flug soldat segeln', tuer: 'Zu den Lastenseglern.', ruf: 'Streng geheim. Ihr übt seit Monaten, lautlos auf dem Dach einer Festung zu landen.', dann: 'segel +1', weiter: 'kreta lehrer', t: `
 @ halle | tafel 50 74 s130 | soldat l helm zeigt | soldat ml helm | du r
-> Seit November übt ihr die Landung auf einem einzigen Dach. Niemand sagt, wo es steht. In der Halle liegt es als Modell, aus Gips, und jeder kennt seine Kuppel mit Nummer.` },
-auf: { n: 'Fernaufklärer', zeit: '1939-09..1940-06', ort: 'Fritzlar', bei: 'front2 flug soldat', tuer: 'Zu den Fernaufklärern.', dann: 'wissen +2', weiter: 'blitz pow40 ostv ug41', t: `
+> Seit November übt ihr die Landung auf einem einzigen Dach. Niemand sagt, wo es steht. In der Halle liegt es als Modell, aus Gips, und jeder kennt seine Kuppel mit Nummer.`, weg: `
+@ messe abend +tisch | offizier l froh +glas | du mr
+> Das Dach gehörte zur Festung Eben-Emael in Belgien. Neun Segler sind im Morgengrauen darauf gelandet, fünfundachtzig Mann, und am nächsten Tag haben tausend aufgegeben. Seitdem hält man euch für unbesiegbar. Das ist das Gefährlichste, was einem passieren kann.
+offizier: Es kommt eine Insel. Größer als alles bisher. Da brauchen sie jeden Segler und jeden Transporter.
+> Du kannst auch Lehrer werden. Die Hälfte derer, die jetzt anfangen, hat noch nie ohne Motor in der Luft gesessen.
+?? Bist du bei der Insel dabei?` },
+auf: { n: 'Fernaufklärer', zeit: '1939-09..1940-06', ort: 'Fritzlar', bei: 'front2 flug soldat', tuer: 'Zu den Fernaufklärern.', ruf: 'Sehr hoch, ganz allein, nur mit Kameras bewaffnet. Du siehst alles, bevor es geschieht.', dann: 'wissen +2', weiter: 'blitz pow40 ostv ug41', t: `
 @ luft | he111 54 44 s190 g-24 h20
-> Achttausend Meter, Sauerstoff aus dem Schlauch, zwei Kameras. Du fotografierst Häfen, bevor es sie auf den Listen gibt. [englisch ? Den Funk der anderen verstehst du. Sie reden vom Wetter. | ]` },
-kur: { n: 'Kurier und Lufthansa', zeit: '1939-09..1940-06', ort: 'Berlin-Tempelhof', bei: 'berlin flug zivil lufthansa', tuer: 'Kurierflüge, Berlin–Stockholm–Lissabon.', dann: 'geld +1, wissen +1', weiter: 'ug41 lehrer kreta', t: `
+> Achttausend Meter, Sauerstoff aus dem Schlauch, zwei Kameras. Du fotografierst Häfen, bevor es sie auf den Listen gibt. [englisch ? Den Funk der anderen verstehst du. Sie reden vom Wetter. | ]`, weg: `
+@ buero +schreibtisch | offizier l +brief | du r | flieger r weit
+> Du hast die Häfen fotografiert, die im April besetzt wurden, und die Straßen, die im Mai voll waren. Die Bilder waren gut. Jedes Mal hast du gewusst, was in drei Wochen darauf zu sehen sein wird.
+offizier: Drei Anforderungen. Die Nachtbomber gegen England brauchen Leute, die navigieren können. Im Osten soll jemand russische Flugplätze fotografieren, obwohl wir mit den Russen einen Vertrag haben.
+{wenn frei.ug41}offizier: Und ein Werk in Berlin sucht einen Einflieger. Wenn Sie genug gesehen haben.
+?? Hast du genug gesehen?` },
+kur: { n: 'Kurier und Lufthansa', zeit: '1939-09..1940-06', ort: 'Berlin-Tempelhof', bei: 'berlin flug zivil lufthansa', tuer: 'Kurierflieger bei der Lufthansa bleiben.', ruf: 'Zivil nach Stockholm und Lissabon, mitten im Krieg. In den Aktentaschen steckt mehr als in deinem Kopf.', dann: 'geld +1, wissen +1', weiter: 'ug41 lehrer kreta', t: `
 @ flugplatz abend | herr l +glas homburg | herr ml +glas offizier schirm | du r schirm anzug
-> In Lissabon brennt abends Licht. Am Flughafen stehen Engländer und Deutsche an derselben Kaffeebar und bestellen aneinander vorbei. Du kaufst Orangen, für zwei Haushalte.` },
-ata: { n: 'In England', zeit: '1939-09..1940-06', ort: 'London', bei: 'england', tuer: 'Bleiben und sich nützlich machen.', dann: 'englisch', weiter: 'ata41', t: `
+> In Lissabon brennt abends Licht. Am Flughafen stehen Engländer und Deutsche an derselben Kaffeebar und bestellen aneinander vorbei. Du kaufst Orangen, für zwei Haushalte.`, weg: `
+@ flugplatz | herr l homburg +koffer | du mr leder barhaupt | ju52 74 62 s130 boden steht
+> Im Juni 1940 ist halb Europa besetzt, und dein Streckennetz passt auf eine Serviette. In Lissabon hat dich gestern ein Mann gefragt, ob du etwas mitnehmen würdest. In Berlin hat dich heute einer gefragt, ob dich gestern jemand gefragt hat.
+herr: Kuriere, die gefragt werden, ziehen wir aus dem Verkehr. Sie werden Fluglehrer. Oder Sie melden sich zu den Transportfliegern, im Süden wird etwas vorbereitet.
+{wenn frei.ug41}> Du kannst dich auch als Einflieger in ein Berliner Werk melden. Unauffälliger geht es nicht. Und in Berlin kennst du Leute, die gerade sehr unauffällig sein müssen.
+?? Wo fragt man dich am wenigsten?` },
+ata: { n: 'In England', zeit: '1939-09..1940-06', ort: 'London', bei: 'england', tuer: 'In England bleiben.', ruf: 'Du bist jetzt ein feindlicher Ausländer. Du willst trotzdem gegen Hitler helfen, wenn sie dich lassen.', dann: 'englisch', weiter: 'ata41', t: `
 @ amt | herr l barhaupt | herr ml kinn barhaupt | tommy m schirm | du r
-> Ein Ausschuss aus drei Herren prüft, ob du ein feindlicher Ausländer bist oder ein freundlicher. Im Mai 1940 ist das egal. Man bringt euch auf die Isle of Man, hinter Draht, in eine Pension mit Meerblick.` },
-frk: { n: 'In Frankreich', zeit: '1939-09..1940-06', ort: 'Colombes', bei: 'frankreich haft', tuer: 'In Frankreich bleiben.', dann: 'nerven +1', weiter: 'ata41 resf', t: `
+> Ein Ausschuss aus drei Herren prüft, ob du ein feindlicher Ausländer bist oder ein freundlicher. Im Mai 1940 ist das egal. Man bringt euch auf die Isle of Man, hinter Draht, in eine Pension mit Meerblick.`, weg: `
+@ lager +zaun | englaender l +brief | du mr
+> Das Lager ist voller Professoren, Köche und Musiker, die vor Hitler geflohen sind und jetzt seinetwegen eingesperrt werden. Es gibt Vorträge über Kant und jeden Tag Hering. Nach dem Fall von Frankreich braucht England dann plötzlich jede Hand.
+englaender: Wir haben Ihre Papiere noch einmal gelesen. Flugzeugbau, das können Sie? Dann verschwenden wir Sie hier.
+> Er hält dir das Tor selbst auf und entschuldigt sich für den Hering.` },
+frk: { n: 'In Frankreich', zeit: '1939-09..1940-06', ort: 'Colombes', bei: 'frankreich haft', tuer: 'In Paris bleiben, was immer kommt.', ruf: 'Wenn Krieg ist, sperren sie alle Deutschen ein. Dich auch. Aber es ist die Stadt, in der du Freunde hast.', dann: 'nerven +1', weiter: 'ata41 resf', t: `
 @ tribuene | herr l sitzt muede | alter_ ml sitzt | poilu 72 weit helm | du r
-> Man sperrt euch in ein Stadion, alle Deutschen, auch die, die vor Deutschland geflohen sind. Es gibt Leberpastete aus Dosen, neun Tage lang. Im Juni öffnet jemand das Tor und ruft: Lauft.` },
-bew: { n: 'Strafeinheit', zeit: '1939-10..1940-06', ort: 'Torgau', bei: 'soldat front2 straf', tuer: 'Sich in Uniform bewähren. So nennen sie es.', dann: 'strafversetzt #wehrpass, nerven +1', weiter: 'ostv ug41', t: `
+> Man sperrt euch in ein Stadion, alle Deutschen, auch die, die vor Deutschland geflohen sind. Es gibt Leberpastete aus Dosen, neun Tage lang. Im Juni öffnet jemand das Tor und ruft: Lauft.`, weg: `
+@ strasse rauch | poilu l muede | du mr +koffer | frau r weit
+> Im Juni 1940 ist ganz Frankreich zu Fuß unterwegs, nach Süden, mit Matratzen und Kinderwagen. Hinter euch marschieren die Deutschen in Paris ein. Wenn sie dich finden, weißt du, was geschieht.
+poilu: In Bordeaux liegt noch ein englisches Schiff. Kohle, kein Komfort. Oder Sie gehen nach Toulouse. Da sitzen ein paar Leute, die finden, dass der Krieg nicht vorbei ist.
+?? Wohin läufst du?` },
+bew: { n: 'Strafeinheit', zeit: '1939-10..1940-06', ort: 'Torgau', bei: 'soldat front2 straf', tuer: 'In die Strafeinheit, sich „bewähren“.', ruf: 'Ein Bataillon für Vorbestrafte. Wer überlebt, soll seine Bürgerrechte zurückbekommen. So steht es auf dem Papier.', dann: 'strafversetzt #wehrpass, nerven +1', weiter: 'ostv ug41', t: `
 @ land rauch | soldat 24 weit kniet | soldat 44 weit kniet | du r nah
-> Kein Koppel, keine Schulterklappen, dafür Minen, die ihr mit der Hand räumt. Der Mann neben dir war Orchestermusiker und zählt die Schritte im Takt.` },
-ug: { n: 'Doppelleben', zeit: '1939-09..1940-06', ort: 'Berlin', bei: 'berlin geheim helfer', tuer: 'In Berlin leben, mit zwei Gesichtern.', dann: 'ruf_grund +1', weiter: 'ug41 lehrer', erbe: 'ug41', einstieg: 1, t: `
+> Kein Koppel, keine Schulterklappen, dafür Minen, die ihr mit der Hand räumt. Der Mann neben dir war Orchestermusiker und zählt die Schritte im Takt.`, weg: `
+@ zelt | unteroffizier l | du mr feldgrau feld | soldat r muede
+> Von den vierzig, mit denen du im Herbst angefangen hast, sind elf übrig. Der Musiker hat sich verzählt, ein einziges Mal. Im Juni 1940 fällt einem Schreiber auf, dass du Pilot bist und hier nur Minen räumst.
+unteroffizier: Wieland! Du sollst wieder zur Fliegertruppe. Als einfacher Soldat, Bodenpersonal. Irgendwo im Osten. Pack deine Sachen, das ist einer.
+{wenn frei.ug41}> Du kommst durch Berlin. Vier Stunden Aufenthalt. In deiner Tasche ist ein Schein mit einem Stempel, den der Musiker nachgemacht hat, einen Monat vor seinem Fehler. Damit könntest du einfach aussteigen und in einem Werk anfangen.
+?? Steigst du in Berlin aus?` },
+ug: { n: 'Doppelleben', zeit: '1939-09..1940-06', ort: 'Berlin', bei: 'berlin geheim helfer', tuer: 'In Berlin bleiben und heimlich weiterhelfen.', ruf: '[held = hannes ? Mit einem Attest als Einflieger in ein Berliner Werk. | Tagsüber in der Fabrik, abends eine zweite Tür.] Die Liste der Leute, die Hilfe brauchen, wird länger.', dann: 'ruf_grund +1', weiter: 'ug41 lehrer', erbe: 'ug41', einstieg: 1, t: `
 @ stube nacht +tisch | grammophon 62 92 s80 | du ml nah ohr
-> [held = hannes ? Tagsüber fliegst du Maschinen ein. | Tagsüber stehst du an der Maschine.] [held = lene ? Abends sitzt ihr zu zweit unter einer Decke am Radio, und du liest London von fremden Lippen. | Abends hörst du London, unter einer Decke, mit dem Ohr am Stoff.] Darauf steht Zuchthaus. Auf der Straße ist es seit September dunkel, und das ist nützlich.` },
-kanal: { n: 'Kanal', zeit: '1940-07..1941-06-21', ort: 'Wissant', bei: 'front2 jagd2 flug soldat', tuer: 'An den Kanal.', dann: 'nerven +1', weiter: 'jost afr nj42 rech pow42', zuege: 3, t: `
+> [held = hannes ? Tagsüber fliegst du Maschinen ein. | Tagsüber stehst du an der Maschine.] [held = lene ? Abends sitzt ihr zu zweit unter einer Decke am Radio, und du liest London von fremden Lippen. | Abends hörst du London, unter einer Decke, mit dem Ohr am Stoff.] Darauf steht Zuchthaus. Auf der Straße ist es seit September dunkel, und das ist nützlich.`, weg: `
+@ kueche nacht +tisch | kasulke l | du mr | wache r fern
+> Im Juni 1940 läuten eine Stunde lang alle Glocken, weil Paris gefallen ist. In deiner Küche sitzt jemand, der dabei die Hände über die Ohren legt. Er hat den dritten Tag nichts gegessen, denn seine Karten haben ein J und gelten nur von vier bis fünf.
+kasulke: Sie haben wieder Besuch? Man sieht zwei Tassen am Fenster. Ich sage es nur.
+{wenn frei.lehrer & held = hannes}> Am nächsten Morgen kommt ein Brief: Fluglehrer gesucht, in Gatow, mit Dienstwohnung. Weit weg von diesem Fenster und von dieser Küche.
+> Über deiner Küche ist ein Hängeboden, gerade hoch genug zum Liegen. Du hast ihn heute Nacht ausgemessen.
+?? Lässt du jemanden hinein?` },
+kanal: { n: 'Kanal', zeit: '1940-07..1941-06-21', ort: 'Wissant', bei: 'front2 jagd2 flug soldat', tuer: 'An den Kanal, gegen England.', ruf: 'Die Luftschlacht um England. Zehn Minuten Kampf, dann muss der Sprit für den Rückweg über das Wasser reichen.', dann: 'nerven +1', weiter: 'jost afr nj42 rech pow42', zuege: 3, t: `
 @ meer | me109 34 34 s140 g-24 | me109 72 54 s180 g-24
-> Drüben sind die Kreidefelsen. Hinüber eine halbe Stunde, zehn Minuten Kampf, dann leuchtet die rote Lampe für den Sprit, und unter dir ist nur Wasser. Die Jungen nennen es Kanalkrankheit, wenn einer morgens Bauchweh hat.` },
-blitz: { n: 'Nächte über England', zeit: '1940-07..1941-06-21', ort: 'Vannes', bei: 'front2 bomben2 flug soldat', tuer: 'Nächte über England.', dann: 'blind +1, nerven +1', weiter: 'kost nj42 pow42 rech', zuege: 3, t: `
+> Drüben sind die Kreidefelsen. Hinüber eine halbe Stunde, zehn Minuten Kampf, dann leuchtet die rote Lampe für den Sprit, und unter dir ist nur Wasser. Die Jungen nennen es Kanalkrankheit, wenn einer morgens Bauchweh hat.`, weg: `
+@ messe abend +tisch | offizier l muede +brief | du mr
+> Ein ganzes Jahr habt ihr nach England gesehen und seid nicht hinübergekommen. Im Juni 1941 werden auf einmal alle Geschwader verlegt, nachts, mit übermalten Zeichen. Niemand spricht es aus.
+offizier: Osten. Ich weiß, wir haben einen Vertrag mit denen. Fragen Sie mich nicht.
+> Eine Staffel bleibt und geht nach Afrika, zu Rommel. In Holland bauen sie die Nachtjagd aus. Und in Rechlin suchen sie jemanden, der neue Maschinen erprobt und danach ehrlich Bericht schreibt. Die Stelle ist schon länger frei.
+?? Wohin gehst du, bevor sie dich schicken?` },
+blitz: { n: 'Nächte über England', zeit: '1940-07..1941-06-21', ort: 'Vannes', bei: 'front2 bomben2 flug soldat', tuer: 'Nachts nach England.', ruf: 'Bomben auf London, Coventry und die Häfen. Neun Stunden Dunkelheit, geführt von einem Funkton.', dann: 'blind +1, nerven +1', weiter: 'kost nj42 pow42 rech', zuege: 3, t: `
 @ luft nacht | he111 50 42 s190 g-24 | scheinwerfer 30 104 | scheinwerfer 78 104
-> Ihr folgt einem Ton im Kopfhörer. Solange er gleichmäßig klingt, seid ihr richtig. Wenn er sich ändert, zählt ihr bis zehn. [poplar ? London, wieder London. Der Fluss liegt noch genau dort. | ]` },
-kreta: { n: 'Kreta', zeit: '1941-05..1941-06-21', ort: 'Tanagra', bei: 'front2 transport2 flug soldat', tuer: 'Nach Griechenland, wo etwas vorbereitet wird.', dann: 'nerven +1', weiter: 'demj afr kost', t: `
+> Ihr folgt einem Ton im Kopfhörer. Solange er gleichmäßig klingt, seid ihr richtig. Wenn er sich ändert, zählt ihr bis zehn. [poplar ? London, wieder London. Der Fluss liegt noch genau dort. | ]`, weg: `
+@ messe nacht +tisch | oberst l +brief | du mr | flieger r muede
+> Sechsundsiebzig Nächte über London. Die Stadt steht noch und heizt mit den Dachbalken. Im Juni 1941 sollt ihr den Koffer packen, das ganze Geschwader. In die Karten vom Osten ist Moskau schon eingezeichnet.
+oberst: Dort gibt es keine Flak, die diesen Namen verdient. In acht Wochen sind wir fertig.
+> Wer nicht mitwill, braucht einen guten Grund. Die Nachtjagd nimmt erfahrene Blindflieger, die wissen, wie ein Bomber denkt. Rechlin nimmt Testpiloten. Beides gilt als guter Grund.
+?? Fliegst du mit nach Osten?` },
+kreta: { n: 'Kreta', zeit: '1941-05..1941-06-21', ort: 'Tanagra', bei: 'front2 transport2 flug soldat', tuer: 'Mit nach Süden, wo eine Insel erobert werden soll.', ruf: 'Fallschirmjäger, Lastensegler und fünfhundert alte Transporter. Mehr verrät man euch nicht.', dann: 'nerven +1', weiter: 'demj afr kost', t: `
 @ dorf rauch | fallschirm 26 60 s80 | fallschirm 60 44 s60 | ju52 74 24 s90 g-20
-> Staub, so dicht, dass die zweite Welle nicht starten kann, solange die erste landet. Unter den Olivenbäumen liegen Fallschirme wie Wäsche, die niemand abgenommen hat.` },
-nj: { n: 'Nachtjagd', zeit: '1940-07..1941-06-21', ort: 'Leeuwarden', bei: 'front2 nacht2 flug soldat', tuer: 'Zur Nachtjagd, die gerade erst erfunden wird.', wenn: 'blind >= 1 | siege >= 1', dann: 'blind +1', weiter: 'nj42 rech', t: `
+> Staub, so dicht, dass die zweite Welle nicht starten kann, solange die erste landet. Unter den Olivenbäumen liegen Fallschirme wie Wäsche, die niemand abgenommen hat.`, weg: `
+@ zelt abend | offizier l muede | du mr | landser r muede
+> Kreta ist genommen. Auf dem Feld bei Maleme liegen mehr als hundert Transporter, manche noch mit Vorhängen. Die Fallschirmjäger, die du abgesetzt hast, haben beim Appell zu dritt auf einen ganzen Zug geantwortet. Der General hat geweint, erzählt man.
+offizier: So etwas machen wir nie wieder. Der Rest geht nach Osten, da wird jede Maschine gebraucht. Ein paar gehen nach Afrika.
+> Du kannst Transporter fliegen oder Bomber, sagt er. Er meint: Du kannst dir aussuchen, was du trägst.
+?? Wohin nach Kreta?` },
+nj: { n: 'Nachtjagd', zeit: '1940-07..1941-06-21', ort: 'Leeuwarden', bei: 'front2 nacht2 flug soldat', tuer: 'Zur Nachtjagd.', ruf: 'Englische Bomber im Dunkeln finden, geführt von einer Stimme am Boden. Unter dir liegen deutsche Städte.', wenn: 'blind >= 1 | siege >= 1', dann: 'blind +1', weiter: 'nj42 rech', t: `
 @ amt nacht | frau ml zeigt | tafel 50 70 s120 | du r
-> Für die Augen gibt man dir Karotten und eine rote Brille. Am Boden malt eine junge Frau mit Leuchtstift einen Punkt auf Glas. Der Punkt bist du.` },
-lehrer: { n: 'Fluglehrer', zeit: '1940-07..1941-06-21', ort: 'Berlin-Gatow', bei: 'berlin flug lehrer', tuer: 'Fluglehrer werden.', dann: 'ruf_truppe +1', weiter: 'demj rech ug42 strf', t: `
+> Für die Augen gibt man dir Karotten und eine rote Brille. Am Boden malt eine junge Frau mit Leuchtstift einen Punkt auf Glas. Der Punkt bist du.`, weg: `
+@ buero nacht | offizier l | du mr | funker r weit
+> Ihr seid jetzt gut darin. Nach einem Jahr findest du einen Bomber an der Hitze seines Auspuffs, vier kleine blaue Punkte. Du denkst nicht daran, dass hinter jedem Punkt einer friert.
+offizier: Die anderen gehen nach Osten, wir bleiben hier. Es werden mehr, jede Woche. Ich brauche Sie in Venlo.
+> Oder Rechlin. Dort bauen sie ein Gerät, das im Dunkeln sehen kann, und brauchen jemanden, der weiß, wie dunkel es dort oben ist.
+?? Bleibst du in der Nacht?` },
+lehrer: { n: 'Fluglehrer', zeit: '1940-07..1941-06-21', ort: 'Berlin-Gatow', bei: 'berlin flug lehrer', tuer: 'Fluglehrer werden, in Gatow bei Berlin.', ruf: 'Du bringst Achtzehnjährigen das Landen bei. Wohin sie danach fliegen, steht nicht im Lehrplan.', dann: 'ruf_truppe +1', weiter: 'demj rech ug42 strf', t: `
 @ flugplatz | cub 60 66 s110 boden steht | flieger l haube angst leder | du r
-> Früher hattest du für einen Schüler ein Jahr. Jetzt hast du neun Wochen. Du lehrst sie zuerst, wie man landet, wenn alles andere schiefgegangen ist.` },
+> Früher hattest du für einen Schüler ein Jahr. Jetzt hast du neun Wochen. Du lehrst sie zuerst, wie man landet, wenn alles andere schiefgegangen ist.`, weg: `
+@ flugplatz | schueler l froh | schueler ml | du mr | offizier r weit
+> Der letzte Jahrgang hat acht Wochen bekommen statt neun. Im Juni 1941 fahren sie singend nach Osten, und auf dem Bahnsteig gibt dir einer sein Taschenmesser. Zum Aufheben, sagt er.
+offizier: Man braucht jetzt auch die Lehrer. Transportflieger für den Osten, Testpiloten für Rechlin. Aussuchen dürfen Sie noch.
+{wenn frei.ug42}> Du suchst dir etwas Drittes aus. Es hat eine Adresse in Berlin und einen Hängeboden, und seit gestern wohnt dort jemand, der nicht auf die Straße darf. Ein Werk in Johannisthal nimmt dich als Einflieger, dann bist du jeden Abend da.
+?? Was machst du ohne deine Schüler?` },
 pow40: { n: 'Gefangen in England', zeit: '1940-07..1941-06-21', ort: 'Cockfosters', bei: 'haft england', fall: 'gefangen >= 1', dann: 'englisch, wissen +1', weiter: 'pow42', t: `
-@ zelle | herr l lacht barhaupt pullover | du r pullover barhaupt
-> Ein Zimmer für zwei, saubere Bettwäsche, ein Zellengenosse, der gern redet. Zu gern. Vielleicht gehört er zu ihnen. [motor >= 3 ? In der Wand läuft ein Gerät. Man hört es, wenn man Motoren kennt. | Du wunderst dich, wie gut die Vernehmer Bescheid wissen.]` },
-ata41: { n: 'Überführungsflieger', zeit: '1940-07..1941-06-21', ort: 'White Waltham', bei: 'england', tuer: 'Heraus aus dem Lager und etwas tun.', dann: 'englisch, ruf_truppe +1', weiter: 'ata42', t: `
+@ meer | boot 66 82 s90 | du l nah
+> Der Motor frisst sich fest, und unter dir ist Wasser. Du kommst noch aus dem Dach heraus, bevor sie sinkt. Drei Stunden später zieht dich ein Fischer an Bord, mit einem Bootshaken und ohne Eile. Er spricht erst, als er sieht, dass du zitterst: Tea?
+@ zelle | flieger l froh | du r
+> Bei London bekommst du ein Zimmer für zwei, saubere Bettwäsche und einen Zellengenossen, der gern redet. Zu gern. Vielleicht gehört er zu ihnen. [motor >= 3 ? In der Wand läuft ein Gerät. Man hört es, wenn man Motoren kennt. | Du wunderst dich, wie gut die Vernehmer Bescheid wissen.]`, weg: `
+@ hafen abend | schiff 66 60 s160 | englaender l | du mr
+> Im Juni 1941 werdet ihr eingeschifft. Die Insel ist zu klein für so viele Gefangene, und London will nicht, dass ihr bei einer Landung befreit werdet. Es wird keine geben, seit gestern kämpft Hitler gegen Russland.
+englaender: Kanada. Man sagt, es sei sehr viel davon da.` },
+ata41: { n: 'Überführungsflieger', zeit: '1940-07..1941-06-21', ort: 'White Waltham', bei: 'england', tuer: 'Aus dem Lager heraus und etwas tun.', ruf: '[held.fliegt ? Die Engländer prüfen, ob sie einen Deutschen an ihre Flugzeuge lassen können. | Die Engländer brauchen Hände für ihre Flugzeugfabriken. Auch deutsche.]', dann: 'englisch, ruf_truppe +1', weiter: 'ata42', t: `
 @ flugplatz | spitfire 60 64 s140 boden steht | du r
-> [held.fliegt & (harlow.bez >= 1 | harlow_post) ? Harlow unterschreibt für dich. Du fliegst neue Maschinen vom Werk zum Platz, ohne Funk, ohne Waffen, in dunkelblauer Uniform. Nach der Landung nimmst du die Mütze ab, damit niemand auf deinen Akzent achtet. | Man lässt dich nicht an Flugzeuge heran. Du schweißt Rümpfe in Castle Bromwich, und bei Alarm bleibst du an der Maschine, wie die anderen.]` },
-ug41: { n: 'Versteck', zeit: '1940-07..1941-06-21', ort: 'Berlin', bei: 'berlin geheim helfer versteck', tuer: 'Nach Hause, nach Berlin. Dort wird es enger.', dann: 'ruf_grund +1', weiter: 'ug42 demj strf', erbe: 'ug42', einstieg: 1, zuege: 3, t: `
+> [held.fliegt & (harlow.bez >= 1 | harlow_post) ? Harlow unterschreibt für dich. Du fliegst neue Maschinen vom Werk zum Platz, ohne Funk, ohne Waffen, in dunkelblauer Uniform. Nach der Landung nimmst du die Mütze ab, damit niemand auf deinen Akzent achtet. | Man lässt dich nicht an Flugzeuge heran. Du schweißt Rümpfe in Castle Bromwich, und bei Alarm bleibst du an der Maschine, wie die anderen.]`, weg: `
+@ strasse rauch | englaender l muede +zeitung | du mr
+> Achtundfünfzig Nächte hintereinander fielen Bomben auf London, und du hast am Morgen mit den anderen Glas gefegt. Dein Akzent hat dabei niemanden gestört. Im Juni 1941 marschiert Hitler in Russland ein, und auf einmal ist England nicht mehr allein.
+englaender: Jetzt hat er sich übernommen. Das dauert noch drei, vier Jahre. Sie bleiben doch?
+> Du merkst, dass er wirklich fragt.` },
+ug41: { n: 'Versteck', zeit: '1940-07..1941-06-21', ort: 'Berlin', bei: 'berlin geheim helfer versteck', tuer: '[held = hannes ? Nach Berlin zurück, als Einflieger in ein Werk. | In der Wohnung bleiben und jemanden verstecken.]', ruf: 'Über deiner Küche ist ein Hängeboden, gerade hoch genug zum Liegen. Es gibt Leute, die ihn brauchen.', dann: 'ruf_grund +1', weiter: 'ug42 demj strf', erbe: 'ug42', einstieg: 1, zuege: 3, t: `
 @ stube nacht | du ml seite
-> Zwei Zimmer, Küche, darüber ein Hängeboden, gerade hoch genug zum Liegen. [versteckt >= 1 ? Der Hängeboden ist bewohnt. Man geht in Socken und zieht die Spülung nur, wenn du zu Hause bist. | Der Hängeboden ist leer. Du hast ihn trotzdem ausgefegt.]` },
-ostv: { n: 'Vorbereitung Ost', zeit: '1941-02..1941-07-20', ort: 'Warschau', bei: 'front2 soldat osten', tuer: 'Nach Osten verlegen, ohne Angabe von Gründen.', dann: 'wissen +1', weiter: 'jost kost demj sugef strf', t: `
+> Zwei Zimmer, Küche, darüber ein Hängeboden, gerade hoch genug zum Liegen. [versteckt >= 1 ? Der Hängeboden ist bewohnt. Man geht in Socken und zieht die Spülung nur, wenn du zu Hause bist. | Der Hängeboden ist leer. Du hast ihn trotzdem ausgefegt.]`, weg: `
+@ kueche abend +tisch | arbeiter l | du mr | wache r fern
+> Im Juni 1941 fällt auf, dass auf den Bahnhöfen wieder Panzer nach Osten fahren. In den Judenhäusern müssen die Leute Listen schreiben, was sie besitzen, bis hin zu den Löffeln. Wer so genau zählt, hat etwas vor.
+arbeiter: Es werden bald mehr, die weg müssen. Ihr Hängeboden ist gut. Aber Sie müssen da sein. Jeden Tag, vielleicht jahrelang.
+{wenn frei.demj & held = hannes}> In deiner Jackentasche steckt die andere Möglichkeit, ein Einberufungsbefehl zu den Transportfliegern, Ziel Osten. Das Werk könnte Einspruch erheben. Du müsstest darum bitten, heute noch.
+?? Bist du da?` },
+ostv: { n: 'Vorbereitung Ost', zeit: '1941-02..1941-07-20', ort: 'Warschau', bei: 'front2 soldat osten', tuer: 'Die Verlegung nach Osten annehmen.', ruf: 'Polen, viele Flugzeuge, kein Grund. Mit Russland haben wir einen Vertrag, sagt jeder, ohne gefragt zu werden.', dann: 'wissen +1', weiter: 'jost kost demj sugef strf', t: `
 @ land | me109 24 66 s70 boden steht | me109 48 70 s80 boden steht | he111 76 62 s90 boden steht | meister l schuerze | du r
 > Im Mai stehen so viele Flugzeuge auf den Wiesen bei Warschau, dass die Lerchen fortziehen. Offiziell ist es ein Manöver. Der Schlachter im Dorf weiß es besser:
-meister: Wann geht es denn los gegen die Russen? Ich brauche mehr Därme für die Wurst.` },
-resf: { n: 'Résistance', zeit: '1940-07..1941-06-21', ort: 'Toulouse', bei: 'frankreich geheim', tuer: 'Im Süden bleiben und sich denen anschließen, die nicht aufhören.', dann: 'ruf_grund +2, franzoesisch', weiter: 'res42 ata42', t: `
+meister: Wann geht es denn los gegen die Russen? Ich brauche mehr Därme für die Wurst.`, weg: `
+@ zelt abend | offizier l +brief | du mr | flieger r weit
+> Seit dem 22. Juni 1941 wisst ihr es. Um drei Uhr fünfzehn seid ihr über die Grenze geflogen, und die russischen Maschinen standen in Reihen auf dem Gras, wie auf einem Foto. In den ersten Wochen kommt niemand dazu, sich etwas dabei zu denken.
+offizier: Das Geschwader wird geteilt. Jäger gehen nach Smolensk, Kampfflieger nach Orscha. Und wer Transporter fliegen kann, versorgt die Panzer. Die sind schneller als ihr eigenes Benzin.
+> Im Zelt nebenan schreibt einer nach Hause, zu Weihnachten sei er zurück. Den Satz kennst du.
+?? Wie ziehst du nach Osten?` },
+resf: { n: 'Résistance', zeit: '1940-07..1941-06-21', ort: 'Toulouse', bei: 'frankreich geheim', tuer: 'Nach Toulouse, zu denen, die weitermachen.', ruf: 'Vier Leute und ein Vervielfältiger gegen die deutsche Besatzung. Sie können jemanden brauchen, der Flugzeuge kennt.', dann: 'ruf_grund +2, franzoesisch', weiter: 'res42 ata42', t: `
 @ huegel | du ml kniet +buch | marcel r schieber
-> Am Anfang sind es vier Leute und ein Vervielfältiger. Du verstehst Flugzeuge, also zählst du sie: wie viele, welche, wohin. [marcel.kennt ? Der Mann, der die Zettel abholt, ist Marcel. Er sagt nur: „Ta magnéto?“ Wie geht es deinem Magneten? Er hat dich nicht vergessen. | Der Mann, der die Zettel abholt, sagt nie seinen Namen.]` },
+> Am Anfang sind es vier Leute und ein Vervielfältiger. Du verstehst Flugzeuge, also zählst du sie: wie viele, welche, wohin. [marcel.kennt ? Der Mann, der die Zettel abholt, ist Marcel. Er sagt nur: „Ta magnéto?“ Wie geht es deinem Magneten? Er hat dich nicht vergessen. | Der Mann, der die Zettel abholt, sagt nie seinen Namen.]`, weg: `
+@ keller nacht | frau l | du mr | arbeiter r weit
+> Aus vier Leuten sind zwanzig geworden. Eine Frau aus Lyon sitzt auf der Kohlenkiste und hört sich an, was du über die Flugplätze weißt. Sie schreibt nichts auf.
+frau: London will Sie sprechen. Selbst, nicht auf Papier. Nächste Woche geht ein Boot, und drüben brauchen sie Leute, die beides verstehen, die Flugzeuge und die Deutschen. Aber wir brauchen Sie auch. In Lyon.
+?? Gehst du nach London?` },
 },
 szenen: [
 { id: 'warschau', art: 'fest', zeit: '1939-09-22..1939-09-27', bei: 'tg kg stuka auf', t: `
 @ kabine | soldat l helm hebt | soldat ml helm haelt | kiste 54 94 s90 | du r nah
 > Warschau. Aus Transportmaschinen schaufeln Soldaten Brandbomben aus der Tür, mit Kohlenschaufeln. Der Rauch steht so hoch, wie ihr fliegt.
-? Weiterfliegen. {warschau @Warschau ~otto, schuld +2}
+?? Eure Kiste ist auch voll. Was tust du?
+? Weiterfliegen, wie befohlen. {warschau @Warschau ~otto, schuld +2}
 ? Abdrehen, „wegen Rauch“. {warschau @Warschau, akte +1, nerven +1}
 ` },
 { id: 'fornebu', art: 'fest', zeit: '1940-04-09', bei: 'tg jag', t: `
 @ flugplatz schnee | ju52 62 56 s140 g-24 | explosion 26 84 s60 | bruch 82 88 s60
-> Fornebu, 8.30 Uhr. Der Flugplatz von Oslo sollte erobert sein und ist es nicht. Der Tank reicht für zwanzig Minuten, der Rückweg dauert zwei Stunden.
-? Landen, mitten hinein. {fornebu @Oslo, orden +1, nerven +1}
-? Auf das Eis daneben. {fornebu @Oslo, ruf_truppe +1}
+> Fornebu, 8.30 Uhr. Der Flugplatz von Oslo sollte erobert sein und ist es nicht. Der Tank reicht noch für zwanzig Minuten, der Rückweg dauert zwei Stunden. Du musst hinunter.
+?? Auf der Bahn brennt es, und am Rand blitzen Maschinengewehre. Wo landest du?
+? Auf der Bahn, mitten hinein. {fornebu @Oslo, orden +1, nerven +1}
+? Auf einem zugefrorenen See daneben. Vielleicht trägt das Eis. {fornebu @Oslo, ruf_truppe +1}
 ` },
 { id: 'dach', art: 'fest', zeit: '1940-05-10', bei: 'll', t: `
 @ huegel nacht | segler 66 70 s150 boden steht | kanone 26 80 s80 | soldat 40 weit helm geht | soldat 52 weit helm geht | du l nah helm
-> Zwanzig nach vier, noch dunkel. Elf Segler am Seil, neun kommen an. Du setzt auf einer Wiese auf, unter der ein Fort liegt: Eben-Emael, der Schlüssel zu Belgien. Nach zwanzig Minuten schweigen die Kuppeln. Danach wartet ihr einen Tag, bis jemand kommt.
+> Zwanzig nach vier, noch dunkel. Elf Segler am Seil, neun kommen an. Du setzt auf einer Wiese auf, unter der ein Fort liegt: Eben-Emael, der Schlüssel zu Belgien. Nach zwanzig Minuten sind die Geschütze oben gesprengt. Unter euch sitzt noch die ganze Besatzung. Bis Hilfe kommt, dauert es einen Tag.
 {wenn kalle.lebt & kalle_gelehrt}kalle: Genau wie im Gips. Nur dass im Gips keiner geschrien hat.
-? Bei den Verwundeten bleiben. {eben_emael ~kalle, orden +1, ruf_truppe +1}
-? Hinunter ins Werk, bis zur Panzertür. {eben_emael ~kalle, orden +2, nerven +2, schuld +1}
+?? Deine Arbeit als Pilot ist getan. Was machst du bis dahin?
+? Oben bei den Verwundeten bleiben. {eben_emael ~kalle, orden +1, ruf_truppe +1}
+? Mit den anderen hinunter in das Fort, bis zur Panzertür. {eben_emael ~kalle, orden +2, nerven +2, schuld +1}
 ` },
 { id: 'kalle_dach', art: 'folge', zeit: '1940-05-12..1940-06', wenn: 'kalle.lebt & !bei.haft & stn != ll', t: `
 = brief
@@ -100,14 +206,16 @@ szenen: [
 ~ Ich darf nicht schreiben, wo ich gelandet bin, aber es war ein Dach. Ohne das, was Du mir auf der Rhön gezeigt hast, wäre ich daneben gelandet. Oder ich läge darunter.
 ~ Dein Kalle
 {wenn kalle_verantwortung}~ PS: Du hast gesagt, oben trägt man selbst die Verantwortung. Ich denke daran öfter, als mir lieb ist.
+?? Du hast ihm das Fliegen beigebracht. Was schreibst du ihm?
 ? „Ich bin stolz auf dich.“ {eben_emael ~kalle, kalle.bez +1}
 ? „Lass dich an eine Schule versetzen.“ {eben_emael ~kalle, kalle.vorsichtig = 1}
 ` },
 { id: 'rotterdam', art: 'fest', zeit: '1940-05-14', bei: 'kg', t: `
 @ luft rauch | glut 60 104 s70 | he111 62 34 s150 g-24 | du l nah haube leder
-> Rotterdam, halb zwei. Am Boden verhandeln sie noch. Von der Maasinsel steigen rote Leuchtkugeln in den Rauch: abbrechen. Du siehst sie, oder du siehst Feuer.
-? Abdrehen. {rotterdam_gedreht @Rotterdam #bordbuch} -> ab
-? Auslösen. {rotterdam @Rotterdam #bordbuch, schuld +3} -> los
+> Rotterdam, halb zwei. Am Boden verhandeln sie noch. Von der Maasinsel steigen rote Leuchtkugeln in den Rauch: abbrechen. Oder ist das Feuer? Es sind noch zehn Sekunden.
+?? Hast du sie gesehen?
+? Ja. Du drehst ab. {rotterdam_gedreht @Rotterdam #bordbuch} -> ab
+? Nein. Du löst aus. {rotterdam @Rotterdam #bordbuch, schuld +3} -> los
 :ab
 @ luft | he111 52 44 s190 g150 r24
 > Deine Gruppe dreht ab. Die andere hat nichts gesehen. Eine genügt für eine Stadt.
@@ -118,15 +226,17 @@ szenen: [
 ` },
 { id: 'landstrasse', art: 'fest', zeit: '1940-05-18..1940-06-20', bei: 'jag stuka auf', t: `
 @ land | pferd 22 78 s60 | alter_ 32 weit geht | frau 44 weit geht +koffer | kind 52 weit geht | soldat 66 weit geht | me109 78 26 s90 g200
-> Befehl: Straße angreifen, damit sie verstopft. Auf der Straße sind Karren, Matratzen, ein Kinderwagen. Dazwischen drei Soldaten.
+> Der Befehl lautet: Straße angreifen, damit sie verstopft und keine Truppen mehr durchkommen. Auf der Straße sind Karren, Matratzen, ein Kinderwagen. Dazwischen drei Soldaten.
+?? Du bist schon im Sturz. Was tust du?
 ? Angreifen. {landstrasse @Frankreich #schiesskamera, schuld +3, nerven +1}
 ? Danebenschießen, in den Acker. {landstrasse_nein, nerven +1}
-? Melden, die Straße sei leer. {landstrasse_nein, akte +1, ruf_grund +1}
+? Hochziehen und melden, die Straße sei leer. {landstrasse_nein, akte +1, ruf_grund +1}
 ` },
 { id: 'david', zeit: '1940-08..1941-04', bei: 'kanal', gew: 2, wenn: 'harlow.kennt | harlow_tot', t: `
 @ luft | fallschirm 64 60 s130 | du l nah haube leder
-> Ein Fallschirm neben dir, zwanzig Meter. Der Mann daran ist zwanzig und hat ein Gesicht, das du schon einmal gesehen hast, unter einer Lederhaube, mit leeren Händen. [harlow_tot ? Du hast es auf einem Papier gesehen, am Abend, neben deinem Orden. | Auf seinem Fliegeranzug steht: Harlow.]
-? Kreisen, bis der Rettungskutter ihn hat. {davids_schirm @Kanal, harlow.schuld +1, harlow.bez +1, nerven -1}
+> Ein Fallschirm neben dir, zwanzig Meter. Der Mann daran ist zwanzig und hat ein Gesicht, das du schon einmal gesehen hast, unter einer Lederhaube, mit leeren Händen. [harlow_tot ? Du hast es auf einem Papier gesehen, am Abend, neben deinem Orden. Er könnte sein Neffe sein. | Auf seinem Fliegeranzug steht: Harlow. Es ist der Sohn.]
+?? Unter ihm ist nur Wasser. Was tust du?
+? Über ihm kreisen, bis der Rettungskutter ihn hat. {davids_schirm @Kanal, harlow.schuld +1, harlow.bez +1, nerven -1}
 ? Weiterfliegen. {}
 ` },
 { id: 'bruder_harlow', art: 'folge', zeit: '1940-08..1944', wenn: 'harlow_tot & bei.england', rolle: { captain: 'neu: harlow_bruder' }, t: `
@@ -146,8 +256,9 @@ captain: Danke. Meine Mutter wird das gern hören.
 { id: 'coventry', art: 'fest', zeit: '1940-11-14', bei: 'blitz', t: `
 @ luft nacht | glut 50 88 s110 | he111 24 26 s90 g-24 | he111 56 44 s140 g-24 | he111 84 24 s70 g-24
 > Unternehmen Mondscheinsonate. 515 Bomber, zehn Stunden lang, einer nach dem anderen. Du bist die Nummer 340 und brauchst kein Funkfeuer mehr. Man sieht Coventry vom Kanal aus brennen.
-? Auslösen. {coventry @Coventry #bordbuch, schuld +3, orden +1}
-? Über dem dunklen Rand auslösen. {coventry @Coventry #bordbuch, schuld +1, nerven +2}
+?? Noch eine Minute. Wo wirfst du?
+? Ins Feuer, wie die dreihundert vor dir. {coventry @Coventry #bordbuch, schuld +3, orden +1}
+? Weiter draußen, wo es noch dunkel ist. {coventry @Coventry #bordbuch, schuld +1, nerven +2}
 ` },
 { id: 'coventry_boden', art: 'fest', zeit: '1940-11-14', bei: 'england', wenn: 'held.fliegt', t: `
 @ strasse nacht | scheinwerfer 24 90 | tommy l helm ohr | du r
@@ -159,25 +270,28 @@ tommy: Und woher wissen Sie das?
 ` },
 { id: 'kreta_dorf', art: 'fest', zeit: '1941-06-02..1941-06-12', bei: 'kreta', t: `
 @ dorf | bauer 24 weit hebt | alter_ 34 weit hebt | bauer 44 weit hebt | soldat 60 weit helm +gewehr | offizier 72 weit +kamera | du r nah
-> In Kondomari haben Bauern sich gewehrt, mit Flinten und Sensen. Jetzt sollen alle Männer auf den Platz. Ein Offizier fotografiert. Auch die nächste Straße steht auf der Liste.
-? Zusehen. {kreta_dorf @Kreta #foto, schuld +3, wissen +2}
+> In Kondomari haben Bauern sich gewehrt, mit Flinten und Sensen. Zur Strafe sollen jetzt alle Männer auf den Platz und erschossen werden. Ein Offizier fotografiert. Auch das nächste Dorf steht auf der Liste.
+?? Du bist Flieger, dich hat keiner eingeteilt. Was tust du?
+? Stehen bleiben und zusehen. {kreta_dorf @Kreta #foto, schuld +3, wissen +2}
 ? In der Nacht in das nächste Dorf gehen und warnen. {kreta_gewarnt @Kreta, gerettet +2, akte +1, ruf_grund +1}
-? Auf dem Platz bleiben und Motoren richten. {kreta_dorf @Kreta, schuld +1, wissen +1}
+? Zum Flugplatz zurückgehen und Motoren richten. {kreta_dorf @Kreta, schuld +1, wissen +1}
 ` },
 { id: 'kalle_kreta', art: 'still', zeit: '1941-05-20..1941-05-28', held: 'alle', chance: .4, wenn: 'kalle.lebt & kalle.weg = segler & !kalle.vorsichtig', dann: 'stirbt kalle Kreta, kalle_tot, folge kalle_nachricht 1941-06..1942-03' },
 { id: 'kalle_nachricht', art: 'folge', zeit: '1941-06..1942-12', wenn: 'kalle_gelehrt', t: `
 = brief
 @ stube | du ml +brief traurig
-> Ein Brief kommt zurück, deiner. Auf dem Umschlag steht mit Blaustift: „Gefallen für Großdeutschland“. Innen steht noch: „Lieber Kalle, wenn du das liest, bist du wieder gelandet.“
-? Ihn der Mutter nach Flensburg schicken. {ruf_truppe +1}
-? Hinfahren. {nerven +1, ruf_truppe +1}
+> Ein Brief kommt zurück, deiner. Auf dem Umschlag steht mit Blaustift: „Gefallen für Großdeutschland“. Kalle ist tot. Innen steht noch, was du ihm geschrieben hast: „Lieber Kalle, wenn du das liest, bist du wieder gelandet.“
+?? Was machst du mit dem Brief?
+? Ihn seiner Mutter nach Flensburg schicken. {ruf_truppe +1}
+? Nach Flensburg fahren und ihn ihr selbst geben. {nerven +1, ruf_truppe +1}
 ? Ihn behalten. {brief_kalle #brief}
 ` },
 { id: 'tuer', art: 'fest', zeit: '1940-09..1941-05', bei: 'berlin', held: 'alle', wenn: 'jonas.da | dora.da | ruth.da', rolle: { gast: 'jude & da' }, t: `
 @ treppe nacht | gast l nah angst mantel | du r
-> Es klopft, zweimal kurz. $gast steht im Treppenhaus, ohne Koffer, damit niemand einen Koffer sieht.
+> Es klopft, zweimal kurz. $gast steht im Treppenhaus, ohne Koffer, damit niemand einen Koffer sieht. Heute war die Gestapo bei $ihm(gast). $Er(gast) war nicht zu Hause und kann nicht zurück.
 gast: Nur eine Nacht.
-? Zur Seite treten. {versteck ~kasulke, versteckt +1, gast.versteckt = 1, gast.bez +2, ruf_grund +2} -> ja
+?? Wer Juden versteckt, kommt selbst ins Lager. Lässt du $ihn(gast) herein?
+? Ja. Du trittst zur Seite. {versteck ~kasulke, versteckt +1, gast.versteckt = 1, gast.bez +2, ruf_grund +2} -> ja
 ? „Morgen. Heute geht es nicht.“ {versteck_nein, gast.bez -2, schuld +2} -> nein
 :ja
 @ stube nacht | gast 34 sitzt mantel muede | du r
@@ -197,15 +311,17 @@ schueler (angst): Was macht man, wenn der Befehl falsch ist?
 ` },
 { id: 'otto_akte', ort: 'Berlin', zeit: '1939-09..1941-05', wenn: 'otto.da & akte >= 1', t: `
 @ halle | motor 56 78 s120 | otto l | du r
-> Otto Pohl legt dir den Finger auf die Motorhaube, wie früher.
+> Otto Pohl, dein Mechaniker aus dem ersten Krieg, legt den Finger auf die Motorhaube, wie früher. Heute spricht er leise.
 otto: [wahr.otto = partei ? Ich habe geschrieben, dass du zuverlässig bist. Frag mich nicht, wem. | Da hat einer nach dir gefragt. Ich habe ihm vom Vergaser erzählt, eine Stunde lang.]
-? Ihm die Hand geben. {otto.bez +1}
-? Fragen, wer gefragt hat. {wissen +1}
+?? Jemand sammelt also, was man über dich weiß. Was tust du?
+? Ihm die Hand geben und nicht weiter fragen. {otto.bez +1}
+? Fragen, wer das war. {wissen +1}
 ` },
 { id: 'udet', zeit: '1940-07..1941-06', bei: 'berlin stab', wenn: 'ruf_presse >= 3 | siege >= 5', t: `
 @ buero nacht +schreibtisch | udet ml +pinsel muede | du r
 > Ernst Udet, inzwischen Generalluftzeugmeister, zeichnet auf der Rückseite eines Produktionsplans Karikaturen. Auf einer bist du, mit großen Ohren. Er sieht aus wie jemand, der nicht mehr schläft.
 udet: Bleiben Sie noch. Der Kaffee ist echt.
+?? Du weißt, dass viel zu wenige Flugzeuge gebaut werden und dass man ihm die Schuld geben wird. Was tust du?
 ? Bis zum Morgen mit ihm sitzen. {karikatur #zeichnung, ruf_presse +1}
 ? Ihn fragen, ob die Zahlen auf der Vorderseite stimmen. {wissen +2, karikatur #zeichnung}
 ` },
@@ -213,15 +329,17 @@ udet: Bleiben Sie noch. Der Kaffee ist echt.
 = formular
 @ kueche +tisch | kind1 l +brief | du r
 > Einberufung. $kind1 hält das Blatt so, dass du es nicht lesen musst. [kind1.fliegt ? Zur Luftwaffe, steht darauf. | Infanterie, steht darauf.]
-? „Komm zurück.“ {kind1.bez +1, kind1.front = 1}
-? Ihm zeigen, wie man sich krank macht. {kind1.bez +1, kind1.front = 0, akte +1}
-? Ihm die Hand geben. {kind1.front = 1}
+?? In einer Stunde geht der Zug. Was gibst du $ihm(kind1) mit?
+? Einen Satz: „Komm zurück.“ {kind1.bez +1, kind1.front = 1}
+? Einen Rat: wie man Fieber bekommt, wenn man es braucht. {kind1.bez +1, kind1.front = 0, akte +1}
+? Nichts. Du gibst $ihm(kind1) die Hand. {kind1.front = 1}
 ` },
 { id: 'juni22', art: 'fest', zeit: '1941-06-22', bei: 'ostv', t: `
 @ flugplatz | me109 60 26 s130 g-24 | me109 84 14 s80 g-24 | du l nah haube leder
 > Viertel nach drei, Morgendämmerung. Es geht gegen die Sowjetunion. Auf den Plätzen drüben stehen die Maschinen in Reihen, blank geputzt, und an der letzten Halle hängt jemand Wäsche auf.
-? Mitfliegen. {nerven +1, wissen +1} -> mit
-? Den Motor nicht anspringen lassen. {akte +1, ruf_grund +1} -> aus
+?? Es hat keine Kriegserklärung gegeben. Was tust du?
+? Mitfliegen, wie alle. {nerven +1, wissen +1} -> mit
+? Dafür sorgen, dass dein Motor heute nicht anspringt. {akte +1, ruf_grund +1} -> aus
 :mit
 % heil 74, gefangen 14 kann.haft, wund 8, gefallen 4
 :heil
@@ -248,14 +366,16 @@ udet: Bleiben Sie noch. Der Kaffee ist echt.
 ` },
 { id: 'isle_of_man', art: 'fest', zeit: '1940-05-20..1940-06', bei: 'ata', held: 'alle', t: `
 @ lager | herr l hebt zorn mantel barhaupt | alter_ 40 weit lacht | herr 52 weit lacht | tommy 72 weit helm lacht | du r
-> Hinter dem Draht auf der Isle of Man gibt es eine Universität, ein Streichquartett und einen Mann, der jeden Morgen Hitler nachmacht, um die Leute zum Aufstehen zu bringen. Die Posten finden es komisch. Ihr auch, bis zehn Uhr.
+> England hat auch die Deutschen eingesperrt, die vor Hitler geflohen sind, man kann ja nie wissen. Hinter dem Draht auf der Isle of Man gibt es eine Universität, ein Streichquartett und einen Mann, der jeden Morgen Hitler nachmacht, um die Leute zum Aufstehen zu bringen. Die Posten finden es komisch. Ihr auch, bis zehn Uhr.
+?? Der Tag hat danach noch vierzehn Stunden. Was machst du mit ihnen?
 ? Einen Kurs geben: Warum ein Flugzeug fliegt. {ruf_truppe +1, wissen +1}
 ? Am Zaun stehen und die Hurricanes zählen. {wissen +1}
 ` },
 { id: 'stadion', art: 'fest', zeit: '1939-09-10..1939-10', bei: 'frk', held: 'alle', t: `
 @ tribuene nacht | alter_ 38 sitzt zu tasche | du r sitzt
-> Neben dir schläft ein Philosoph auf seiner Aktentasche. Er lässt sie nicht einmal beim Essen los. Darin sei ein Manuskript, sagt er, es sei wichtiger als er.
-? Sie ihm eine Nacht lang bewachen. {ruf_truppe +1}
+> Frankreich sammelt alle Deutschen im Stadion, auch die Flüchtlinge. Neben dir schläft ein Philosoph auf seiner Aktentasche. Er lässt sie nicht einmal beim Essen los. Darin sei ein Manuskript, sagt er, es sei wichtiger als er.
+?? Er schreckt bei jedem Schritt hoch, weil er fürchtet, dass man sie ihm stiehlt. Was tust du?
+? Die Tasche bewachen, damit er eine Nacht durchschlafen kann. {ruf_truppe +1}
 ? Ihm sagen, dass nichts wichtiger ist als er. {ruf_grund +1}
 ` },
 { id: 'feld_zaehlen', art: 'fest', zeit: '1940-09..1941-05', bei: 'resf', held: 'alle', t: `
@@ -269,14 +389,16 @@ fremder: Eier und Hähnchen verstehe ich. Und was bedeutet das Mehl?
 @ amt +schreibtisch | tommy l schirm froh reicht | du r pullover barhaupt
 > Der Vernehmer weiß, wann du zuletzt Urlaub hattest und dass in eurer Messe der Kühlschrank kaputt ist. Er bietet dir eine Zigarette an.
 tommy (froh): Ich will gar nichts wissen. Ich will mich nur unterhalten.
-? Dich unterhalten. {ruf_truppe -1, wissen +1, abgehoert #abhoerprotokoll}
-? Name, Dienstgrad, Nummer. {ruf_truppe +1}
+?? Du sollst nur sagen, wer du bist, mehr nicht. Was tust du?
+? Dich mit ihm unterhalten. {ruf_truppe -1, wissen +1, abgehoert #abhoerprotokoll}
+? Name, Dienstgrad, Nummer. Sonst nichts. {ruf_truppe +1}
 {wenn poplar}? Ihn nach einer Schule in Poplar fragen. {nerven +1, wissen +1, poplar ~harlow_bruder}
 ` },
 { id: 'erbe_40', zeit: '1939-09..1941-06', bei: 'berlin', held: 'erben', t: `
 @ amt fahne +schreibtisch | beamter l +buch | du r
-> Auf dem Amt für Lebensmittelkarten sitzt Maaß' Neffe. Er zählt die Köpfe in eurem Haushalt und kommt auf einen weniger, als bei euch essen.
+> Auf dem Amt für Lebensmittelkarten sitzt Maaß' Neffe. Er zählt die Köpfe in eurem Haushalt und kommt auf einen weniger, als bei euch essen. Einer isst bei euch mit, der keine Karte hat, und das darf er nicht merken.
+?? Er will wissen, wo das ganze Brot bleibt. Was sagst du?
 ? „Wir haben Mäuse.“ {ruf_grund +1}
-? Ihm eine Marke zu viel hinlegen. {geld -1}
+? Nichts. Du lässt eine Fleischmarke auf seinem Tisch liegen. {geld -1}
 ` },
 ] });
