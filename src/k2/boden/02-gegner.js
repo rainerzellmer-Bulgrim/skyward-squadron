@@ -46,6 +46,7 @@ function gegnerTick(S, e, dt) {
   const h = S.held, g = S.egon, W = WAFFE[e.waffe], K = S.karte, frie = S.D.ohne, [HO, LAGE] = frie && !e.bleibt ? [24, 'steht'] : [15, 'kniet'], fix = e.fix && (!frie || e.bleibt); e.druck = Math.max(0, e.druck - dt * .24); e.takt = Math.max(0, (e.takt || 0) - dt); e.warte = Math.max(0, (e.warte || 0) - dt); e.seit = (e.seit || 0) + dt; let ho = 24, lage = 'steht';
   /* Was der Spieler von ihm sieht: Hannes oder Egon haben ihn im Blick, und es ist hell oder nah genug */
   e.licht = hell(S, e.x, e.y, boden(S, e) + e.hoch * .8); const siehtMich = m => { const d = abst(m, e); return d < 105 + 640 * e.licht && K.frei(m.x, m.y, auge(S, m) + (m === h && !m.zielt ? 3 : 0), e.x, e.y, boden(S, e) + e.hoch * .9); }, s = !h.tot && (e.fried ? abst(h, e) < 210 : siehtMich(h)) || g.da && !g.fort && !h.zieht && siehtMich(g); e.sicht = klemm(e.sicht + (s ? dt * 6 : -dt * 2.2), 0, 1); if (s) e.gemerkt = S.t;
+  if (e.liegt) { e.v = 0; e.lage = 'liegt'; e.hoch += (6 - e.hoch) * Math.min(1, dt * 7); return; }
   if (e.zustand === 'flieht') { const a = Math.atan2(e.y - h.y + 260, e.x - h.x), x = klemm(e.x + Math.cos(a) * 90, 30, K.w - 30); lauf(S, e, x, e.y + Math.sin(a) * 90 + 30, TEMPO.renn, dt); if (e.y > K.h - 40 || abst(e, h) > 560 && e.sicht < .1) { e.fort = 1; regie(S, 'weg'); } e.hoch += (24 - e.hoch) * Math.min(1, dt * 8); e.lage = 'steht'; return; }
   if (e.zustand === 'haende') { e.v = 0; e.lage = 'kniet'; e.hoch += (17 - e.hoch) * Math.min(1, dt * 8); drehe(e, Math.atan2(h.y - e.y, h.x - e.x), dt, 3); if (e.seit > 4 && (abst(e, h) > 190 || e.seit > 14)) { e.zustand = 'flieht'; S.verschont++; } return; }
   /* Handgranate in der Nähe: weg da */
@@ -54,7 +55,7 @@ function gegnerTick(S, e, dt) {
   if (e.mut < .36 && e.zustand === 'kampf') { if (abst(e, h) < 170 && e.sicht > .5 && zuf(S) < .7) { e.zustand = 'haende'; e.seit = 0; S.rufT = -9; ruf(S, e, eines(S, 'haende')); regie(S, 'haende'); } else { e.zustand = 'flieht'; ruf(S, e, eines(S, 'weg')); } S.geflohen++; return; }
   e.mut = Math.min(1, e.mut + dt * .008);
   /* Sehen */
-  if (!e.fried && (e.warte <= 0 || e.zustand !== 'kampf')) { let r = h.tot ? 0 : bemerkt(S, e, h), wen = h; if (g.da && !g.fort) { const q = bemerkt(S, e, g) * (g.feuert ? 2 : .8); if (q > r) { r = q; wen = g; } }
+  if (!e.fried && (e.warte <= 0 || e.zustand !== 'kampf')) { let r = h.tot ? 0 : bemerkt(S, e, h), wen = h; if (g.da && !g.fort) { const q = bemerkt(S, e, g) * (g.feuert ? 2 : .8); if (q > r) { r = q; wen = g; } } if (S.gspur) for (const p of gaeste(S)) if (abst(p, e) < 420) { const q = bemerkt(S, e, p); if (q > r) { r = q; wen = p; } }
     if (e.zustand === 'kampf') { if (r > (frie ? S.D.tarn ? .3 : .45 : .05)) { Object.assign(S.trupps[e.trupp], { x: wen.x, y: wen.y, t: S.t, wen: wen.id }); e.sah = S.t; } }
     else { e.merk = klemm(e.merk + (r > (frie ? .08 : .03) ? r * dt : -dt * .09), 0, 1); e.schaut = r; if (e.merk >= 1) return alarm(S, e, wen.x, wen.y, wen.id); if (e.merk > .42 && r > .03) horch(S, e, wen.x + zuf2(S) * 20, wen.y + zuf2(S) * 20); } }
   const licht = leuchtet(S);
@@ -73,6 +74,9 @@ function gegnerTick(S, e, dt) {
 function jagd(S, e, dt) {
   const T = S.trupps[e.trupp], h = S.held, d = abst(e, h), a = Math.atan2(T.y - e.y, T.x - e.x);
   if (d < 21 && S.karte.frei(e.x, e.y, auge(S, e), h.x, h.y, boden(S, h) + h.hoch)) { S.aus = S.D.fang || 'gefasst'; fx(S, 'gefasst', h.x, h.y); return [24, 'steht']; }
+  /* Wer aus dem Gefolge erwischt wird, den bringt er zurück */
+  if (S.gspur) for (const p of gaeste(S)) if (abst(e, p) < 21) { p.fort = 1; S.verloren++; fx(S, 'gefasst', p.x, p.y); regie(S, 'verloren'); e.zustand = 'weg'; e.merk = 0; e.warte = 5; return [24, 'steht']; }
+  if (e.schiesst && d > 70 && d < 420 && S.t - T.t < .4 && e.warte <= 0 && (e.zt = (e.zt || 0) + dt) > .5) { e.v *= .8; drehe(e, a, dt, 6); if (e.zt > 1.5) { e.zt = -1.6; feuer(S, e, 'enfield', e.a + zuf2(S) * .1, T.x, T.y, S.karte.z(T.x, T.y) + 14); } return [24, 'steht']; }
   if (S.t - T.t > 3.4) { e.zustand = 'such'; e.ziel = { x: T.x, y: T.y }; e.seit = 0; e.merk = .5; if (zuf(S) < .6) ruf(S, e, eines(S, 'verloren')); regie(S, 'entkommen'); return [24, 'steht']; }
   if (e.warte > 0) { e.v *= .8; drehe(e, a, dt, 5); return [24, 'steht']; }
   if (e.bleibt) { e.v *= .8; drehe(e, a, dt, 5); S.lt = Math.min(S.lt, .4); return [15, 'kniet']; } // Der Posten verlässt sein Loch nicht, er schießt Licht

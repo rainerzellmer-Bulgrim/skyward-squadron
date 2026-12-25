@@ -186,6 +186,20 @@ lehrerin: Sie sind Flieger. Dann wissen Sie, wie es von oben aussieht. Sagen Sie
 ? Aufstehen und gehen. {nerven +1}
 ?> An der Tür hörst du, wie sie zu zählen anfängt. Sie kommt nicht bis einunddreißig.
 ` },
+{ id: 'erwin36', ort: 'Berlin', art: 'folge', zeit: '1936-07..1937-03', wenn: 'erwin_geholt & held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
+@ stube abend | erwin36 l nah | koffer 50 94 s60 | du r barhaupt
+> Ein Mann um die dreißig steht vor der Tür, mit einem Pappkoffer. Über dem Arm trägt er eine alte Fliegerjacke. [willi_geholt ? Es ist deine. | Es ist die von Willi, und Willi hatte sie nie bezahlt.]
+erwin36: Lemke, Erwin. Bis hundert, wissen Sie noch? Von Willi soll ich Ihnen die Jacke bringen. Da, wo ich hinfahre, ist es warm.
+> Er sagt nicht, wohin. In den Zeitungen steht seit dem Sommer jeden Tag etwas über Spanien. Es ist nicht erlaubt, dorthin zu fahren, jedenfalls nicht auf seiner Seite.
+{wenn erwin_binde}> Er nimmt die Mütze ab. Im Futter steckt ein Stück roter Stoff, so klein gefaltet, dass es jeder für einen Flicken hält. „Der Hauptmann hat sie gefühlt“, sagt er. „Ich denke jeden Tag darüber nach.“
+?? Sein Zug nach Paris geht um zehn, und ihm fehlen vierzig Mark. Was tust du?
+? Ihm das Geld geben. {geld -1, ruf_grund +1, akte +1}
+?> Er schreibt dir einen Schuldschein. Im Februar kommt eine Karte ohne Absender, mit einer Zeichnung darauf: eine Hand, die bis fünf zählt.
+? Ihm die Jacke zurückgeben. „Nachts ist es dort kalt.“ {nerven -1}
+?> Er zieht sie an, noch im Treppenhaus. Von hinten sieht er aus wie jemand, der du einmal warst.
+? Ihm sagen, dass du davon nichts wissen willst. {schuld +1}
+?> „Verstehe“, sagt er und meint es auch so. Er hängt die Jacke an die Klinke. Du findest sie erst am Morgen.
+` },
 { id: 'willi_madrid', zeit: '1936-11..1937-12', bei: 'rep', wenn: 'willi.lebt & willi.weg = rot', gew: 2, t: `
 @ graben | willi l lacht +gewehr | du r leder
 > Willi liegt mit dem Thälmann-Bataillon am Manzanares. Er hat einen Zahn weniger und lacht deshalb mit der Hand vor dem Mund.

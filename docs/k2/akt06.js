@@ -514,5 +514,21 @@ resi: Siebenhundert Loopings seit Leipzig. Ich habe mitgezählt. Der erste, den 
 > Du drehst ihn um. Das Futter ist aus Tausendmarkscheinen, sauber versäubert, Kante an Kante. Auf jedem sieht dich derselbe Mann mit Pelzkragen an.
 {dann mantel_geld #mantel, nerven -2}
 ` },
+{ id: 'marta26', art: 'folge', zeit: '1926-02..1928', wenn: 'dorf_gewarnt & held = hannes & hannes.lebt & !bei.haft', t: `
+= brief
+@ klasse | marta26 l nah +brief | kind 58 weit | kind 70 weit | kind 82 weit
+~ Sehr geehrter Herr Wieland, ich weiß Ihren Namen von der Bahnstation, Sie haben dort unterschrieben. Wir haben wieder eine Schule, aus Stein. Lettland ist jetzt ein Staat und schickt uns Kreide.
+{wenn dorf_kind}~ Der Säugling von damals ist sieben. Er spricht spät und langsam, aber er spricht. Die Mutter hat nie wieder Mohn im Haus gehabt.
+{wenn dorf_kuh}~ Die Kuh hat noch vier Winter gelebt. Der Bauer hat ihr einen Namen gegeben, den ich Ihnen nicht übersetze. Es ist Ihrer.
+~ Von den anderen Häusern wissen wir nichts. Es hat danach geregnet, viele Tage. Die Kinder schreiben eine Chronik und fragen mich, wer der Deutsche war. Was soll ich ihnen sagen?
+~ Marta Ozola
+?? Du liest den Brief am Fenster, zweimal. Was antwortest du?
+? „Einer, der bei denen war und dann nicht mehr.“ {nerven -1}
+?> Sie schickt dir eine Abschrift der Seite. Dein Satz steht darin, auf Lettisch und auf Deutsch. Jemand hat eine Kuh danebengezeichnet.
+? „Schreiben Sie lieber die Namen der anderen auf.“ {nerven +1, wissen +1}
+?> Die Seite, die sie dir schickt, ist eine Liste. Es sind elf Namen. Ganz unten, mit Bleistift, steht noch ein zwölfter: „H. W., kam zu spät und kam.“
+? Du antwortest nicht. {schuld +1}
+?> Du hebst den Brief auf. Wegen der Marke, sagst du. Darauf ist eine Sonne mit drei Sternen.
+` },
 ] });
 })();

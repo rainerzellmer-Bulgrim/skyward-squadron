@@ -11,7 +11,7 @@
        graben: [{ p: [[x, y], …], b Breite, t Tiefe, wall }], damm: [{ p, b, h }] Sandsäcke, fest: [[x, y, r, h], …] Trümmer, klotz: [[x, y, Länge, Breite, Winkel, h], …] schräg liegende Kästen (Rumpf, Tank), wald: [[x0, y0, x1, y1, Anzahl]] Baumstümpfe,
        draht: [{ p, b, luecke: [[x, r], …] }],
        Stadt und Hafen (alles Rechtecke x0 y0 x1 y1): wasser: [[…]], steg: [[…]] Übergang über Wasser, bruecke: [[…]] gepflasterte Brücke, zille: [[…]] ein Kahn, der quer liegt und über den man gehen kann, pflaster: [[…]], schutt: [[…, Anzahl]] Trümmer eines Hauses,
-       kasten: [[…, Höhe, art]] Häuser, Schuppen, Wagen, Mauern, Stapel, Schiffe (art bestimmt nur das Bild, haus hat ein Satteldach), kohle: [[x, y, r, h]] Haufen, gleis: [[[x, y], …], …] } */
+       kasten: [[…, Höhe, art]] Häuser, Schuppen, Wagen, Mauern, Stapel, Schiffe (art bestimmt nur das Bild, haus hat ein Satteldach), kohle: [[x, y, r, h]] Haufen, dielen: [[…]] Zimmerboden, dach: [[…]] Dach zum Begehen, schacht: [[…]] Lichtschacht, in den man nicht fällt, weil man nicht hineingeht, stufen, weg: [[…]] nur gemalt, tannen: [[x, y, n]] Nadelbäume mit Krone (der Stamm ist fest), gleis: [[[x, y], …], …] } */
 const { wuerfler } = K2.werk, ZELLE = 3;
 const klemm = (v, a, b) => v < a ? a : v > b ? b : v, misch = (a, b, t) => a + (b - a) * t, sanft = (a, b, v) => { v = klemm((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
 const winkel = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
@@ -20,8 +20,8 @@ function vonLinie(p, x, y) {
   let m = 1e9; for (let i = 1; i < p.length; i++) { const [ax, ay] = p[i - 1], [bx, by] = p[i], dx = bx - ax, dy = by - ay, t = klemm(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1), 0, 1), d = Math.hypot(x - ax - dx * t, y - ay - dy * t); if (d < m) m = d; }
   return m;
 }
-const STOFF = { schlamm: 0, eis: 1, draht: 2, diele: 3, schutt: 4, wasser: 5, pflaster: 6, kohle: 7 };
-const LAUT = { 1: 1.9, 4: 1.5, 6: 1.12, 7: 1.7 }; // wie viel weiter man einen Schritt darauf hört
+const STOFF = { schlamm: 0, eis: 1, draht: 2, diele: 3, schutt: 4, wasser: 5, pflaster: 6, kohle: 7, dach: 8 };
+const LAUT = { 1: 1.9, 4: 1.5, 6: 1.12, 7: 1.7, 8: 1.25 }; // wie viel weiter man einen Schritt darauf hört
 class Karte {
   constructor(D) {
     const nx = this.nx = Math.ceil(D.w / ZELLE) + 1, ny = this.ny = Math.ceil(D.h / ZELLE) + 1, R = wuerfler(D.saat); this.D = D; this.w = D.w; this.h = D.h;
@@ -45,6 +45,7 @@ class Karte {
   hafen(D, R) {
     const feld = ([a, b, c, d], f) => { for (let j = Math.max(0, Math.ceil(b / ZELLE)); j <= Math.min(this.ny - 1, Math.floor(d / ZELLE)); j++) for (let i = Math.max(0, Math.ceil(a / ZELLE)); i <= Math.min(this.nx - 1, Math.floor(c / ZELLE)); i++) f(j * this.nx + i, i * ZELLE, j * ZELLE); };
     for (const q of D.pflaster || []) feld(q, i => { this.Z[i] *= .25; this.M[i] = STOFF.pflaster; });
+    for (const q of D.dielen || []) feld(q, i => { this.Z[i] = 0; this.M[i] = STOFF.diele; }); for (const q of D.schacht || []) feld(q, i => { this.Z[i] = -34; this.M[i] = STOFF.wasser; this.F[i] = 1; }); for (const q of D.dach || []) feld(q, i => { this.Z[i] = 0; this.M[i] = STOFF.dach; this.F[i] = 0; });
     for (const q of D.schutt || []) { const [a, b, c, d, n] = q; feld(q, i => { this.M[i] = STOFF.schutt; }); for (let k = 0; k < n; k++) { const r = 9 + R() * 15, h = 3 + R() * 9; this.kreis(a + r + R() * (c - a - 2 * r), b + r + R() * (d - b - 2 * r), r, (i, e) => { this.Z[i] += h * (1 - (e / r) ** 2); }); } }
     for (const [x, y, r, h] of D.kohle || []) this.kreis(x, y, r, (i, d, X, Y) => { const q = d / (r * (.9 + .1 * Math.sin(5 * Math.atan2(Y - y, X - x) + x))); if (q < 1) { this.Z[i] += h * (1 - q ** 1.5); this.M[i] = STOFF.kohle; } });
     for (const q of D.wasser || []) feld(q, i => { this.Z[i] = -20; this.M[i] = STOFF.wasser; this.F[i] = 1; });

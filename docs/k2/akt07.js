@@ -231,6 +231,7 @@ beamter: Wem gehört der?
 @ buero +schreibtisch | mann l nah froh | du r
 > Dietz, dein Führer aus dem Baltikum, trägt jetzt die schwarze Uniform der SS und hat zugenommen. Er legt ein Foto auf den Tisch: das Dorf im Baltikum, es brennt. Du stehst links[dorf.jahre >= 14 ? , fünfzehn Jahre jünger].
 mann (froh): Schöner Himmel, damals. Das gehört doch in ein Album. Oder in eine Akte.
+{wenn dorf_versucht}mann: Du und ich, wir wissen, was du dort wirklich wolltest. Aber auf dem Bild sieht man es nicht. Bilder sind dumm.
 ?? Er will Geld dafür, dass das Bild in seiner Tasche bleibt. Was tust du?
 ? Zahlen. {dorf_bezahlt ~dietz, geld -2, schulden +1}
 ?> Er zählt nicht nach. Beim nächsten Mal, sagt er, bringe er den Rahmen mit.

@@ -10,8 +10,10 @@ fakten: {
   beute_post: 'Du hast der Mutter von Aske die letzte Seite aus seinem Notizbuch geschickt.', beute_offen: 'Du hast der Mutter von Aske geschrieben, dass du ihn abgeschossen hast. Sie hat geantwortet.',
   tiedens_besuch: 'Der Luftschiffer Tiedens war 1922 an dem Stein für die sechzehn Toten von Goole und danach bei dir in Berlin.', tiedens_ohne: 'Der Luftschiffer Tiedens hat dir 1922 vom Stein in Goole geschrieben, und du hast nicht geantwortet.',
   becher_brot: 'Du hast 1923 deinen silbernen Siegesbecher gegen zwei Brote getauscht.',
+  dorf_gewarnt: 'Du hast 1919 im Baltikum nachts an die Türen eines Dorfes geklopft und Leute in den Wald geführt, bevor es brannte.', dorf_kuh: 'Du hast 1919 auch eine Kuh gerettet.', dorf_kind: 'Du hast 1919 einem Säugling Mohnsaft geben lassen, damit er nicht weint.', dorf_vorbei: 'Du bist 1919 an den Häusern eines Dorfes vorbeigegangen, das brennen sollte.', dorf_versucht: 'Du wolltest 1919 ein Dorf warnen und bist dabei erwischt worden.',
   dorf: 'Du warst dabei, als im Baltikum ein Dorf angezündet wurde.', dorf_gegangen: 'Du bist im Baltikum desertiert, als ein Dorf brennen sollte.', schmuggel: 'Du hast 1921 geschmuggelt.', kartoffeln: 'Du hast im Winter 1923 deine Kartoffeln mit Frau Kasulke geteilt.', kartoffeln_nein: 'Du hast im Winter 1923 Frau Kasulke vor der Tür stehen lassen.',
-  willi_geholt: 'Du hast Willi 1919 aus einem umstellten Haus geholt.', willi_gelassen: 'Du hast Willi 1919 in einem umstellten Haus gelassen.', spanisch: 'Du hast in Kolumbien Spanisch gelernt.', interview: 'Dora Lewin hat über dich geschrieben.',
+  willi_geholt: 'Du hast Willi 1919 aus einem umstellten Haus geholt.', willi_dach: 'Du bist 1919 mit Willi über die Dächer von Lichtenberg geflohen.', willi_abgefuehrt: 'Willi ist im März 1919 vor deinen Augen abgeführt worden. Du hattest versucht, ihn zu holen.',
+  hundert_mutter: 'Du hast 1919 in Lichtenberg eine Frau mit ihrem Kind unter den Fenstern hindurch aus einem umstellten Haus gebracht.', erwin_geholt: 'Du hast 1919 in Lichtenberg einen Jungen namens Erwin vor dem Standrecht gerettet.', erwin_gefasst: 'Der Junge Erwin Lemke ist im März 1919 auf einem Dach in Lichtenberg hinter dir zurückgeblieben.', erwin_binde: 'Du hast Erwin 1919 seine rote Armbinde unter die Mütze geschoben, statt sie wegzuwerfen.', willi_gelassen: 'Du hast Willi 1919 in einem umstellten Haus gelassen.', spanisch: 'Du hast in Kolumbien Spanisch gelernt.', interview: 'Dora Lewin hat über dich geschrieben.',
   odeonsplatz: 'Du warst am 9. November 1923 am Odeonsplatz.', vorstrafe: 'Du bist wegen Schmuggels vorbestraft.', helm_gesehen: 'Du hast 1920 zum ersten Mal das Zeichen auf den Helmen gesehen.', russisch: 'Du hast in Moskau Russisch gelernt.', geige: 'Du hast ein Wohnzimmer voller Sachen, die andere 1923 verkaufen mussten.',
   post_zeitung: 'Du hast im Februar 1919 mitten im Streik Zeitungen über Wittenberg abgeworfen.', post_durch: 'Du bist im Februar 1919 mit der ersten Luftpost durch den Schnee geflogen.', post_gewartet: 'Du hast im Februar 1919 mit der Luftpost auf einem Feld gewartet, bis der Schnee vorbei war.',
   kopf_bombe: 'Du hast am 6. März 1919 eine Bombe auf die Frankfurter Allee geworfen.', kopf_tor: 'Deine Bombe hat am 6. März 1919 eine Sperre getroffen, hinter der hundert Menschen standen.', kopf_zettel: 'Du hast am 6. März 1919 die Leute hinter einer Barrikade gewarnt, mit einem Zettel um deinen Schraubenschlüssel.', kopf_mit: 'Du hast am 6. März 1919 über Berlin den Bombenhebel nicht gezogen und gesagt, er klemme.',
@@ -111,6 +113,21 @@ einsaetze: {
     { g: 2, aus: 'knapp', w: 'bill_papier, bill_klavier', zahl: { gold: 15 }, t: 'Acht Kunden zwischen Januar und November. Der Fabrikant zahlt mit einem Scheck, und als die Bank ihn einlöst, reicht es für einen Hering. Der Pfarrer zahlt mit einem Klavier. Frau Kasulke bekommt ihre zweihundert Mark auf den Tisch. Eine Briefmarke kostet hundert Millionen.' },
     { g: 1.5, aus: 'knapp', w: 'bill_kasulke, bill_dollar', zahl: { gold: 11 }, t: 'Acht Kunden zwischen Januar und November. Einmal sind es sechs Dollar, und am selben Abend stehen zwei Herren in der Werkstatt und sehen in den Vergaser. Aber Frau Kasulke hat ihre Kohlen da schon im Keller.' },
     { g: 1.2, aus: 'pleite', w: 'bill_offen', zahl: { gold: 1 }, t: 'Acht Kunden zwischen Januar und November. Ihr nehmt Geld, weil es Geld ist, und legt es in die Kasse, weil man das so macht. Im Oktober passt es nicht mehr hinein. Im November braucht man es zum Anheizen.' } ] },
+  hundert: { modul: 'boden', n: 'Bis hundert', art: 'zu Fuß', wahl: ['Losgehen. Du führst Hannes selbst, ohne Waffe, und die Zeit läuft.', 'Den Abend nur erzählen lassen.'], laedt: 'Jemand räuspert sich und sagt: Eins …', probe: { stn: 'fabr', kennt: 'willi' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Abend im März 1919, wenn er in Berlin ist und Willi noch lebt.', meldet: 'erwin_geholt erwin_gefasst erwin_binde hundert_mutter', raffer: [
+    { g: 2.5, aus: 'tuer', w: 'erwin_geholt, erwin_binde, hundert_mutter', zahl: { zahl: 91 }, t: 'Du redest mit dem Hauptmann, und er zählt dabei weiter. Drei Zimmer weit kriechst du unter den Fenstern durch, bis in die Kammer. Willi geht nur, wenn der Junge mitgeht. Er bekommt deine Fliegerjacke. Dann geht ihr hinaus, vorn, zu fünft, an dem Maschinengewehr vorbei. Der Hauptmann riecht an Willis Händen. Bei einundneunzig sagt er: Zur Ecke. Nicht umdrehen.' },
+    { g: 1, aus: 'tuer', w: 'erwin_geholt', zahl: { zahl: 96 }, t: 'Du sagst dem Hauptmann, deine Mutter wohne im dritten Stock. Er glaubt es nicht, aber er tritt zur Seite. Zurück kommst du mit Willi in deiner Fliegerjacke und einem Jungen von fünfzehn Jahren. „Ihre Mutter hat sich verändert“, sagt der Hauptmann. Dann zählt er weiter, ab sechsundneunzig.' },
+    { g: 2.5, aus: 'dach', w: 'erwin_geholt', zahl: { zahl: 100 }, t: 'Durch den Hof, durch einen Kohlenkeller, drei Stockwerke hoch. Hinter Willis Bett geht eine Leiter zur Dachluke. Von Dach zu Dach liegen Bretter. Einmal kommt eine Maschine so tief, dass ihr euch zu dritt hinter einen Schornstein drückt. Als unter euch „hundert“ gerufen wird, seht ihr schon den Kohlenhof.' },
+    { g: 0.8, aus: 'dach', w: 'erwin_gefasst', zahl: { zahl: 100 }, t: 'Durch den Hof, durch einen Kohlenkeller, drei Stockwerke hoch und über die Dachluke hinaus. Bei hundert kommen sie hinter euch aus der Luke. Du siehst dich nicht um. Auf dem letzten Dach seid ihr nur noch zu zweit.' },
+    { g: 2, aus: 'spaet', w: '', zahl: { zahl: 100 }, t: 'Du redest mit dem Hauptmann, und er zählt dabei weiter. Du bist im zweiten Zimmer, unter dem Fenster, als es draußen still wird.' },
+    { g: 0.8, aus: 'gefasst', w: '', zahl: { zahl: 40 }, t: 'Du versuchst es hinten herum, durch den Hof. Dort steht auch einer.' },
+    { g: 0.6, aus: 'getroffen', w: '', zahl: { zahl: 60 }, t: 'Im zweiten Zimmer richtest du dich auf, nur einen Augenblick, weil dir das Knie einschläft. Unter dem Fenster steht ein Maschinengewehr, und der Mann daran hat auf diesen Augenblick gewartet.' } ] },
+  dorfweg: { modul: 'boden', n: 'Das Dorf', art: 'zu Fuß', wahl: ['Losgehen. Du führst Hannes selbst, von Tür zu Tür.', 'Die Nacht nur erzählen lassen.'], laedt: 'Im Lager wird die nächste Flasche aufgemacht …', probe: { stn: 'balt', r: { fuehrer: 'dietz' } },
+    schluss: 'Im Leben von Hannes Wieland kommt diese Nacht im Herbst 1919, wenn er mit den Freikorps ins Baltikum gegangen ist.', meldet: 'dorf_kuh dorf_kind', raffer: [
+    { g: 2.5, aus: 'wald', w: '', zahl: { heil: 5 }, t: 'In dem Haus mit Licht wohnt eine Lehrerin, die Schiller gelesen hat. Sie ruft durch die Türen, und du klopfst. Zwei Alte wollen ihr Bettzeug mitnehmen. Zwei Kinder kommen allein. Ihr geht hintereinander am Waldrand entlang, und jeder tritt in die Spur des anderen.' },
+    { g: 1.5, aus: 'wald', w: 'dorf_kuh, dorf_kind', zahl: { heil: 8 }, t: 'In dem Haus mit Licht wohnt eine Lehrerin, die Schiller gelesen hat. Sie ruft durch die Türen, und du klopfst. Einer geht nicht ohne seine Kuh. Eine Frau hat einen Säugling, und du sagst, man solle ihm einen Tropfen Mohnsaft geben. Zweimal gehst du vom Wald zurück ins Dorf. Beim zweiten Mal brennt das erste Dach.' },
+    { g: 1.5, aus: 'allein', w: '', zahl: { heil: 0 }, t: 'Du klopfst an die erste Tür. „Kas tur?“, fragt jemand. Du sagst Feuer, du sagst Wald, du zeigst, obwohl dich niemand sieht. Du klopfst an die zweite. Dann kommt eine Laterne die Straße herunter, und du läufst.' },
+    { g: 2, aus: 'gefasst', w: '', zahl: { heil: 0 }, t: 'Du kommst bis zu dem Haus mit Licht. Du hebst die Hand, um zu klopfen, und hinter dir sagt jemand deinen Namen.' } ] },
   /*EINS*/
 },
 stationen: {
@@ -315,25 +332,79 @@ august: Den hat mein Sohn verlegt.
 {dann schluessel_heim ~august, august.bez +2, nerven -1}
 > Als der Mann fort ist, feilt er weiter, als sei nichts gewesen. Am Abend steht an deinem Platz das Bier, das sonst an seinem steht.
 ` },
-{ id: 'willi_haus', art: 'fest', zeit: '1919-03-06..1919-03-13', bei: 'berlin', wenn: 'willi.lebt & willi.kennt', t: `
-@ strasse rauch | freikorps l zeigt helm | freikorps ml helm | freikorps m weit | du r
-> Willi sitzt im dritten Stock eines Hauses in Lichtenberg, bei den Aufständischen. Davor stehen Männer, die du aus dem Krieg kennst.
-freikorps (zorn): Ich zähle bis hundert. Dann räumen wir das Haus.
-?? Bis hundert ist nicht viel Zeit. Was tust du?
-? Hineingehen und ihn holen. {willi_geholt ~august, willi.bez +2, willi.schuld +2, willi.weg = keine} -> hol
-? Ihm durch das Fenster zurufen, er soll über das Dach. {willi.weg = rot, willi.bez +1, willi.schuld +1, ruf_grund +1} -> dach
+{ id: 'willi_haus', ort: 'Berlin', art: 'fest', zeit: '1919-03-08..1919-03-13', bei: 'berlin', wenn: 'willi.lebt & willi.kennt', t: `
+# Bis hundert
+@ kueche | mathilde l | pohl_krause ml nah angst | du r
+> Der Streik ist vorbei, aber in Lichtenberg wird noch geschossen. Willis Mutter sitzt bei euch in der Küche und hält eine Tasse, aus der sie nicht trinkt.
+pohl_krause: Er ist in der Möllendorffstraße, dritter Stock. Bei denen mit den roten Binden. Sie sagen, wer da drin ist, wird erschossen. Du kennst doch solche Leute, Hannes. Vom Krieg.
+@ strasse rauch | freikorps l zeigt helm | freikorps ml helm | freikorps m weit | du r leder
+> Du kennst solche Leute. Ein Freikorps hat die Straße abgesperrt, vor dem Haus steht ein Maschinengewehr. Der Hauptmann will die Aufständischen herausholen. Er wird laut zählen, sagt er, bis hundert, und dann hineingehen.
+?? Willi sitzt im dritten Stock, und bis hundert ist nicht viel Zeit. Was tust du?
+? Hineingehen und ihn holen. -> hinein
 ? Weitergehen. {willi_gelassen, willi.bez -3, willi.weg = braun, schuld +1} -> weg
-:hol
-@ strasse rauch | freikorps l helm seite | willi m weit leder geht angst | du 62 weit geht anzug | freikorps r helm
-> Du legst ihm deinen Mantel um und gehst mit ihm zwischen ihnen hindurch. Niemand schießt auf eine Fliegerjacke. Heute noch nicht.
--> ende
+:hinein
+! hundert
+:tuer
+{dann willi_geholt ~august, willi.bez +2, willi.schuld +2, willi.weg = keine, folge erwin36 1936-07..1936-12}
+@ strasse abend | willi ml nah leder barhaupt | erwin m halb | du r nah
+> Zwei Ecken weiter bleibt Willi stehen und übergibt sich gegen eine Litfaßsäule. Hinter euch zählt es noch. Dann zählt es nicht mehr.
+{wenn hier.hundert_mutter}> Frau Pohl gibt dir die Hand. Das Kind fragt, warum der Mann nicht weiter als hundert zählen kann.
+{wenn !hier.hundert_mutter}> Frau Pohl und das Kind sind oben geblieben. Willi sagt, denen tun sie nichts. Er sagt es dreimal.
+{wenn hier.hundert_wund}> Erst jetzt seht ihr, dass Erwin blutet, am Arm. Er hat es nicht gesagt, weil keiner gefragt hat.
+{wenn hier.erwin_binde}> Erwin nimmt die Mütze ab und sieht hinein. Die Binde ist noch da. Er setzt sie wieder auf, sehr gerade.
+{wenn !hier.erwin_binde}> „Hollmann“, sagt Erwin noch einmal. Drei Wochen später klingelt er dort und fragt nach seiner Binde. Sie haben einen Topflappen daraus gemacht und schenken ihm den.
+willi (muede): Die Jacke behalte ich noch. Bis Treptow.
+> Er behält sie sehr viel länger.
+-> nachwort
 :dach
-> Er springt zwei Dächer weiter in einen Kohlenhof. Am Abend liegt ein Zettel unter deiner Tür:
+{dann willi_dach, willi.weg = rot, willi.bez +1, willi.schuld +1, ruf_grund +1}
+{wenn !hier.erwin_gefasst}{dann folge erwin36 1936-07..1936-12}
+@ hof abend | willi l nah schieber | du r nah leder
+> Vier Meter tief, und unten liegen Kohlen. Willi springt zuerst, ohne hinzusehen. Danach seht ihr alle gleich aus.
+{wenn !hier.erwin_gefasst}> Erwin lacht, zum ersten Mal, und hält sich gleich die Hand vor den Mund. [hier.hundert_wund ? Die Hand ist rot. | Hinter euch auf den Dächern leuchtet jemand mit einer Lampe in die Schornsteine.]
+{wenn hier.erwin_gefasst}{dann schuld +2, nerven +2}
+{wenn hier.erwin_gefasst}> Ihr wartet. Es springt keiner mehr. Willi zählt, ohne es zu merken, und bei hundert hört er auf.
+{wenn hier.erwin_gefasst}> Im Mai hängt an allen Säulen in Lichtenberg ein Zettel: Wer hat Erwin Lemke gesehen, fünfzehn Jahre, Schiebermütze. Im Juni hängt er immer noch dort.
+> Zu Hause findest du abends eine Nachricht unter der Tür:
 ~ Genosse wäre zu viel gesagt. Danke. W.
--> ende
+-> nachwort
+:getroffen
+{dann verwundet +1}
+@ strasse rauch | freikorps l helm | du ml nah liegt verband | freikorps r helm
+> Ein Sanitäter legt dich auf den Gehsteig und bindet dir den Arm ab. Er fragt, zu wem du gehörst. Du weißt es nicht. Er schreibt „Zivilist“.
+-> haus
+:gefasst
+@ strasse rauch | freikorps l helm haelt | du ml nah | freikorps r helm
+> Zwei Mann stellen dich hinter die Absperrung, zu den Leuten, die zusehen. Einer von ihnen hält dich am Ärmel fest, aus Vorsicht, oder damit ihr beide etwas zu tun habt.
+-> haus
+:spaet
+@ strasse rauch | hauptmann l helm | freikorps ml helm | du r nah angst
+> „Hundert“, sagt der Hauptmann, nicht lauter als die anderen Zahlen. Dann laufen sie an dir vorbei ins Treppenhaus.
+:haus
+{dann willi_abgefuehrt, willi.weg = rot, schuld +1, nerven +1, folge willi_frei 1919-05..1920-03}
+@ strasse rauch | freikorps 34 weit helm | willi 48 weit hebt angst | erwin 60 weit hebt angst | freikorps 74 weit helm | du r nah
+> Sie führen sie heraus, einen nach dem anderen, die Hände oben. Der Hauptmann teilt sie in zwei Reihen. Nach welcher Ordnung, kann man von hier nicht erkennen. Willi kommt in die linke, Erwin in die rechte.
+> Willi sieht dich. Er schüttelt den Kopf, ganz wenig: Du kennst mich nicht. Die linke Reihe geht nach Moabit. Wohin die rechte geht, fragt keiner laut.
+-> nachwort
 :weg
 @ strasse rauch | freikorps 40 weit helm | willi 52 weit hebt angst | freikorps 64 weit helm | du r nah
 > Bei achtzig drehst du dich um. Sie führen ihn heraus, die Hände oben, und er sieht dich.
+:nachwort
+= druck
+# Was davon stimmt
+> Im März 1919 streikte Berlin, und bis zum 12. März wurde um Friedrichshain und Lichtenberg gekämpft, mit Artillerie, Minenwerfern und Flugzeugen. Eine Zeitung meldete, die Aufständischen hätten sechzig Polizisten ermordet. Das war falsch. Am 9. März befahl Reichswehrminister Gustav Noske, jeden sofort zu erschießen, der mit der Waffe in der Hand kämpfend angetroffen werde. Freikorps erschossen auch Leute, in deren Wohnung sie nur eine alte Handgranate fanden. Etwa 1.200 Menschen starben, 75 davon auf der Seite der Regierung. Das Haus, der Hauptmann, Erwin und der Weg über die Dächer sind erfunden.
+` },
+{ id: 'willi_frei', ort: 'Berlin', art: 'folge', zeit: '1919-05..1920-06', wenn: 'willi_abgefuehrt & willi.lebt & held = hannes & !bei.fern & !bei.haft', t: `
+@ strasse | willi l nah barhaupt muede | du r
+> Willi steht vor der Tür. Man hat ihm den Kopf geschoren, und vorn fehlen ihm zwei Zähne. Er war in Moabit, in einer Zelle für einen, zu sechst. Angeklagt haben sie ihn nie.
+willi: Du warst an dem Tag da. Ich hab dich gesehen. Du bist losgegangen.
+> Er sagt es nicht wie einen Vorwurf. Er hat es sich die ganze Zeit aufgehoben, um es dir zu sagen.
+willi: Der Kleine stand in der anderen Reihe. Ich war bei seiner Schwester. Ich hab gesagt, ich weiß nichts.
+?? Er sieht dich an, als könntest du ihm das abnehmen. Was sagst du?
+? „Du musst es ihr sagen.“ {willi.bez +1, nerven +1}
+?> Ihr geht zusammen hin. Sie hat es gewusst, sagt sie. Sie hat nur gewartet, ob es jemand ausspricht. Dann macht sie Kaffee, aus Gerste.
+? „Du kannst nichts dafür. Komm erst mal rein.“ {willi.bez +1, willi.schuld +1}
+?> Er isst vier Teller Suppe und schläft im Sitzen ein. Im Schlaf hebt er die Hände.
 ` },
 { id: 'willi_fern', zeit: '1919-04..1920-12', bei: 'balt schm post kol junk zirk osth mosk', wenn: 'willi.lebt & willi.kennt & !willi.weg', gew: 2, t: `
 = brief
@@ -388,25 +459,60 @@ osse: Kommen Sie mit in die Stadt? Dort wird jetzt aufgeräumt. Es gibt Listen.
 # Was davon stimmt
 > Am 22. Mai 1919 nahmen die Baltische Landeswehr und deutsche Freikorps Riga im Handstreich. Eine kleine Abteilung lief über die Holzbrücke der Düna, bevor sie zerstört werden konnte. Das Kampfgeschwader Sachsenberg flog dort Junkers-Flugzeuge ganz aus Metall. Kurz vorher hatten die Bolschewiki noch Geiseln erschossen. Danach erschossen die Sieger Tausende, oft nach Listen oder ganz ohne. Osse, der Flug und die Kolonne sind erfunden.
 ` },
-{ id: 'dorf', art: 'fest', zeit: '1919-07..1919-11', bei: 'balt', rolle: { fuehrer: 'neu: dietz' }, dann: 'trifft fuehrer', t: `
+{ id: 'dorf', ort: 'Kurland', art: 'fest', zeit: '1919-07..1919-11', bei: 'balt', rolle: { fuehrer: 'neu: dietz' }, dann: 'trifft fuehrer', t: `
+# Das Dorf
 @ dorf abend | fuehrer l zeigt | freikorps ml helm | du r
-> Aus einem Haus am Waldrand ist geschossen worden, sagt Dietz. Aus welchem, weiß er nicht. Einer seiner Leute hat einen Fotoapparat dabei.
-fuehrer: Dann eben alle Häuser.
-?? Sie holen Benzin. Was tust du?
+> Am Nachmittag ist aus einem Haus am Waldrand geschossen worden, sagt Dietz. Er führt den Trupp, dem man dich zugeteilt hat. Aus welchem Haus, weiß er nicht. Es sind sechs.
+fuehrer: Dann eben alle.
+> Das Benzin kommt mit dem Lastwagen, nach Mitternacht. Bis dahin wird getrunken. Einer hat einen Fotoapparat dabei.
+{wenn held = hannes}> Zwischen dem Lager und den Häusern liegen dreihundert Meter Wiese. In einem Fenster brennt noch Licht.
+?? In einer Stunde zünden sie das Dorf an. Was tust du?
+{wenn held = hannes}? Jetzt hinübergehen und klopfen, bevor sie kommen. -> klopfen
 ? Mitgehen, wie befohlen. {dorf ~dietz #foto, schuld +3, nerven +2, folge dorf_erpressung 1934-01..1934-11} -> mit
 ? An den Pferden bleiben und nicht hinsehen. {dorf ~dietz #foto, schuld +2, folge dorf_erpressung 1934-01..1934-11} -> pferde
 ? Dietz verlassen, noch in dieser Nacht und ohne Sold. {dorf_gegangen, nerven +1, dietz.bez -3} -> weg
 :mit
 @ dorf brand | freikorps 30 weit helm | fuehrer 42 weit | du 18 weit ernst
 > Man hört erst die Tiere. Auf dem Foto stehst du links, die Mütze im Nacken. Hinter dir ist der Himmel weiß vom Rauch.
--> ende
+-> nachwort
 :pferde
 @ dorf brand | pferd 34 92 s110 | du 58 halb traurig
 > Du hältst die Zügel und zählst Knöpfe. Auf dem Foto sieht man dich trotzdem.
--> ende
+-> nachwort
 :weg
 @ land abend | glut 24 42 s60 | du 72 weit hinten geht
 > Vierzig Kilometer bis zur Bahn. Am Morgen siehst du hinter dir den Rauch und weißt, dass du nichts verhindert hast.
+-> nachwort
+:klopfen
+! dorfweg
+:wald
+{dann dorf_gewarnt, dorf_gegangen, nerven +1, dietz.bez -3, folge marta26 1926-02..1927-05}
+@ wald nacht brand | marta19 l nah +lampe | lettin 44 halb | kind 56 weit | du r nah barhaupt
+> Hinter dem Wald liegt ein Moor, und im Moor gibt es einen Damm, den kein Deutscher kennt. Von hier sieht man über den Bäumen einen hellen Fleck. Er wird größer, dann wird er kleiner. Es dauert bis zum Morgen.
+{wenn hier.dorf_kuh}> Die Kuh ist die Einzige, die sich nicht umdreht. Um fünf muss sie gemolken werden. Alle trinken aus derselben Schulglocke.
+marta19: Mit mir sind es §§heil.
+{wenn hier.dorf_verloren}> Sie zählt zweimal. Beim zweiten Mal lässt sie an einer Stelle eine Lücke.
+> Sie nennt die Namen von allen, die nicht hier sind, einen nach dem anderen, leise, in der Reihenfolge der Häuser. Du verstehst kein Lettisch. Du verstehst, dass es eine Liste ist.
+{wenn hier.dorf_muetze}> Am Morgen hängt deine Mütze noch auf dem Zaunpfahl, erzählt später einer. Ringsum war alles schwarz.
+> Zu Dietz kannst du nicht zurück. Marta zeigt dir den Weg zur Bahn. Vierzig Kilometer. Sie gibt dir eine Joppe, die niemandem mehr gehört.
+-> nachwort
+:allein
+{dann dorf_gegangen, dorf_vorbei, nerven +2, schuld +1, dietz.bez -3}
+@ land abend | glut 24 42 s60 | du 72 weit hinten geht
+> Du bist an den Häusern vorbeigekommen und nicht stehen geblieben, oder du hast geklopft, und es hat keiner aufgemacht. In vierzig Kilometern wirst du nicht mehr genau wissen, wie es war.
+> Am Morgen siehst du hinter dir den Rauch.
+-> nachwort
+:gefasst
+{dann dorf ~dietz #foto, dorf_versucht, schuld +1, nerven +2, dietz.bez -2, folge dorf_erpressung 1934-01..1934-11}
+@ dorf brand | fuehrer l nah lacht +flasche | du ml nah barhaupt zorn | freikorps r helm +kamera
+fuehrer: Der Wieland wollte wohl allein anfangen! So einen Eifer lob ich mir.
+> Alle lachen. Er legt dir den Arm um die Schultern, fest, und dreht dich zum Apparat. Er weiß genau, was du dort gewollt hast. Er sagt es nur dir ins Ohr.
+fuehrer: Jetzt bist du mit drauf.
+> Hinter euch geht das erste Dach hoch. Auf dem Foto sieht es aus, als hättest du gelacht.
+:nachwort
+= druck
+# Was davon stimmt
+> Nach dem Waffenstillstand kämpften deutsche Freikorps im Baltikum weiter, erst mit Billigung der Alliierten gegen die Bolschewiki, seit dem Sommer 1919 gegen Letten und Esten und gegen den Befehl aus Berlin. Man hatte ihnen Land versprochen. Beim Vormarsch auf Riga im Oktober und auf dem Rückzug im November plünderten sie und brannten Höfe nieder. Der Schriftsteller Ernst von Salomon, der dabei war, hat das später selbst beschrieben. Dieses Dorf, Dietz, Marta Ozola und Hannes' Gang von Tür zu Tür sind erfunden.
 ` },
 { id: 'dora', ort: 'Berlin', art: 'fest', zeit: '1920-03..1922', rolle: { reporterin: 'neu: dora' }, dann: 'trifft reporterin', wenn: '!bei.ausland & !bei.haft & held = hannes', t: `
 # Vier Platten
