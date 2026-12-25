@@ -466,7 +466,7 @@ osse: Kommen Sie mit in die Stadt? Dort wird jetzt aufgeräumt. Es gibt Listen.
 # Was davon stimmt
 > Am 22. Mai 1919 nahmen die Baltische Landeswehr und deutsche Freikorps Riga im Handstreich. Eine kleine Abteilung lief über die Holzbrücke der Düna, bevor sie zerstört werden konnte. Das Kampfgeschwader Sachsenberg flog dort Junkers-Flugzeuge ganz aus Metall. Kurz vorher hatten die Bolschewiki noch Geiseln erschossen. Danach erschossen die Sieger Tausende, oft nach Listen oder ganz ohne. Osse, der Flug und die Kolonne sind erfunden.
 ` },
-{ id: 'dorf', ort: 'Kurland', art: 'fest', zeit: '1919-07..1919-11', bei: 'balt', rolle: { fuehrer: 'neu: dietz' }, dann: 'trifft fuehrer', t: `
+{ id: 'dorf', ort: 'Kurland', art: 'fest', zeit: '1919-09..1919-11', bei: 'balt', rolle: { fuehrer: 'neu: dietz' }, dann: 'trifft fuehrer', t: `
 # Das Dorf
 @ dorf abend | fuehrer l zeigt | freikorps ml helm | du r
 > Am Nachmittag ist aus einem Haus am Waldrand geschossen worden, sagt Dietz. Er führt den Trupp, dem man dich zugeteilt hat. Aus welchem Haus, weiß er nicht. Es sind sechs.

@@ -24,7 +24,7 @@ WERK.billionen = {
   /* { nimm: 'a'|'b' } Auftrag, { kauf: ware }, { gib: ware } an Frau Kasulke, { schein } zweihundert Mark hinlegen, { abend } */
   tick(S, E, dt) {
     const h = S.D.helfer, T = BTAGE[S.tag], eins = (k, t, w = h) => { if (!S['s_' + k]) { S['s_' + k] = 1; wsagt(S, w, t); } }, wuerfel = () => { S.R_ = (S.R_ * 1103515245 + 12345) & 0x7fffffff; return S.R_ / 0x7fffffff; };
-    if (!S.war) { S.war = 1; S.ziel = 'Geld wird jeden Tag weniger wert. Mach etwas daraus, bevor es zwölf schlägt'; wsagt(S, h, 'Kundschaft, Hannes. Für jeden Auftrag brauchst du eine Rolle Draht. Und was du verdienst, das gibst du aus. Sofort.'); }
+    if (!S.war) { S.war = 1; S.ziel = 'Geld wird jeden Tag weniger wert. Mach etwas daraus, bevor es zwölf schlägt'; wsagt(S, h, 'Jeder Auftrag kostet eine Rolle Draht. Und was du verdienst, gibst du aus. Sofort.'); }
     if (S.endet) { if (S.t - S.endet > 6.5) S.aus = S.erg; return; }
     if (S.ph === 'nacht') { if (S.t - S.phT > 3.4) morgen(); return; }
     if (S.weg) { /* unterwegs läuft die Uhr */ const v = Math.min(S.weg.bis - S.uhr, dt * 5); const vor = S.uhr; S.uhr += v; if (vor < 12 && S.uhr >= 12) { S.uhr = Math.max(S.uhr, 12); S.fx.push('zwoelf'); if (T.m > 1) { S.riss = S.t; if (S.geld > T.k * 2) eins('mittag', 'Zwölf. Der neue Kurs hängt an der Bank. Was wir noch in der Hand haben, ist eben geschmolzen.'); } } if (S.uhr >= S.weg.bis - 1e-6) { S.uhr = S.weg.bis; const f = S.weg; S.weg = null; f.tu(); } return; }
