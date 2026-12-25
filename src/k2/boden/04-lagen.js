@@ -5,7 +5,7 @@
      schuss [{ x0, y0, x1, y1, von [x, y], z, vor, n, ruhe, wenn }]: Wer in diesem Rechteck den Kopf hebt, auf den schießt jemand von dort (durch ein Fenster). Mit immer: 1 fliegt es ohne Ansehen der Person, von irgendwo auf der Strecke von … bis bis … Wer liegt, liegt darunter.
      flieger { takt [von, bis], wenn }: Eine Maschine kommt immer wieder und schießt einen Streifen. Schornsteine halten ab, was sie abhalten.
      gruppen { name: [Mensch, …] }: Leute, die Hannes in seiner Spur nachgehen. Anweisung „kommt name x y“; „zug wartet|folgt“, „zug hin x y“ (sie gehen dorthin und sind in Sicherheit, S.heil). Bedingung „heil 5“, „gefolge 1“, „gefolgenah x y r“. laut n: macht alle n Sekunden ein Geräusch, das ruft t.
-     Anweisung „brennt n“: Haus n (Nummer in kasten) brennt von jetzt an. „hinlegen trupp“, „auf trupp“, „egon da“.
+     Anweisung „brennt n“: Haus n (Nummer in kasten) brennt von jetzt an. „hinlegen trupp“, „auf trupp“, „egon da|fort“.
      Leute in trupps mit liegt: 1 liegen und bleiben liegen, mit blut: n verlieren sie Blut, bis die Arbeit mit derselben id getan ist, schiesst: 1 heißt, dass einer auf Flüchtende feuert. */
 const ZAHLWORT = n => { const e = ['', 'ein', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf', 'dreizehn', 'vierzehn', 'fünfzehn', 'sechzehn', 'siebzehn', 'achtzehn', 'neunzehn'], z = ['', '', 'zwanzig', 'dreißig', 'vierzig', 'fünfzig', 'sechzig', 'siebzig', 'achtzig', 'neunzig'], w = n > 99 ? 'hundert' : n < 20 ? n === 1 ? 'eins' : e[n] : (n % 10 ? e[n % 10] + 'und' : '') + z[n / 10 | 0]; return w[0].toUpperCase() + w.slice(1); };
 const gaeste = S => S.leute.filter(m => m.gast && !m.fort && !m.heil);

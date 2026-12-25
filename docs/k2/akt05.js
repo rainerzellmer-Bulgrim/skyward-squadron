@@ -14,7 +14,7 @@ fakten: {
   dorf: 'Du warst dabei, als im Baltikum ein Dorf angezündet wurde.', dorf_gegangen: 'Du bist im Baltikum desertiert, als ein Dorf brennen sollte.', schmuggel: 'Du hast 1921 geschmuggelt.', kartoffeln: 'Du hast im Winter 1923 deine Kartoffeln mit Frau Kasulke geteilt.', kartoffeln_nein: 'Du hast im Winter 1923 Frau Kasulke vor der Tür stehen lassen.',
   willi_geholt: 'Du hast Willi 1919 aus einem umstellten Haus geholt.', willi_dach: 'Du bist 1919 mit Willi über die Dächer von Lichtenberg geflohen.', willi_abgefuehrt: 'Willi ist im März 1919 vor deinen Augen abgeführt worden. Du hattest versucht, ihn zu holen.',
   hundert_mutter: 'Du hast 1919 in Lichtenberg eine Frau mit ihrem Kind unter den Fenstern hindurch aus einem umstellten Haus gebracht.', erwin_geholt: 'Du hast 1919 in Lichtenberg einen Jungen namens Erwin vor dem Standrecht gerettet.', erwin_gefasst: 'Der Junge Erwin Lemke ist im März 1919 auf einem Dach in Lichtenberg hinter dir zurückgeblieben.', erwin_binde: 'Du hast Erwin 1919 seine rote Armbinde unter die Mütze geschoben, statt sie wegzuwerfen.', willi_gelassen: 'Du hast Willi 1919 in einem umstellten Haus gelassen.', spanisch: 'Du hast in Kolumbien Spanisch gelernt.', interview: 'Dora Lewin hat über dich geschrieben.',
-  odeonsplatz: 'Du warst am 9. November 1923 am Odeonsplatz.', vorstrafe: 'Du bist wegen Schmuggels vorbestraft.', helm_gesehen: 'Du hast 1920 zum ersten Mal das Zeichen auf den Helmen gesehen.', russisch: 'Du hast in Moskau Russisch gelernt.', geige: 'Du hast ein Wohnzimmer voller Sachen, die andere 1923 verkaufen mussten.',
+  odeonsplatz: 'Du warst am 9. November 1923 am Odeonsplatz.', odeon_junge: 'Du hast am 9. November 1923 einen Jungen namens Toni aus dem Feuer gezogen.', odeon_polizist: 'Du hast am 9. November 1923 den Polizisten Alois Huber verbunden.', odeon_fahne: 'Du hast am 9. November 1923 einen Bäcker verbunden, der die Fahne der Putschisten getragen hat.', vorstrafe: 'Du bist wegen Schmuggels vorbestraft.', helm_gesehen: 'Du hast 1920 zum ersten Mal das Zeichen auf den Helmen gesehen.', russisch: 'Du hast in Moskau Russisch gelernt.', geige: 'Du hast ein Wohnzimmer voller Sachen, die andere 1923 verkaufen mussten.',
   post_zeitung: 'Du hast im Februar 1919 mitten im Streik Zeitungen über Wittenberg abgeworfen.', post_durch: 'Du bist im Februar 1919 mit der ersten Luftpost durch den Schnee geflogen.', post_gewartet: 'Du hast im Februar 1919 mit der Luftpost auf einem Feld gewartet, bis der Schnee vorbei war.',
   kopf_bombe: 'Du hast am 6. März 1919 eine Bombe auf die Frankfurter Allee geworfen.', kopf_tor: 'Deine Bombe hat am 6. März 1919 eine Sperre getroffen, hinter der hundert Menschen standen.', kopf_zettel: 'Du hast am 6. März 1919 die Leute hinter einer Barrikade gewarnt, mit einem Zettel um deinen Schraubenschlüssel.', kopf_mit: 'Du hast am 6. März 1919 über Berlin den Bombenhebel nicht gezogen und gesagt, er klemme.',
   dora_werkstatt: 'Dora Lewin hat 1920 aus der Luft fotografiert, wie dein Vater feilt.', dora_mauer: 'Dora Lewin hat 1920 mit dir die Friedhofsmauer von Lichtenberg fotografiert, an der im März 1919 Menschen erschossen wurden.', dora_brot: 'Dora Lewin hat 1920 mit dir die Brotschlange von oben fotografiert.',
@@ -128,7 +128,14 @@ einsaetze: {
     { g: 1.5, aus: 'wald', w: 'dorf_kuh, dorf_kind', zahl: { heil: 8 }, t: 'In dem Haus mit Licht wohnt eine Lehrerin, die Schiller gelesen hat. Sie ruft durch die Türen, und du klopfst. Einer geht nicht ohne seine Kuh. Eine Frau hat einen Säugling, und du sagst, man solle ihm einen Tropfen Mohnsaft geben. Zweimal gehst du vom Wald zurück ins Dorf. Beim zweiten Mal brennt das erste Dach.' },
     { g: 1.5, aus: 'allein', w: '', zahl: { heil: 0 }, t: 'Du klopfst an die erste Tür. „Kas tur?“, fragt jemand. Du sagst Feuer, du sagst Wald, du zeigst, obwohl dich niemand sieht. Du klopfst an die zweite. Dann kommt eine Laterne die Straße herunter, und du läufst.' },
     { g: 2, aus: 'gefasst', w: '', zahl: { heil: 0 }, t: 'Du kommst bis zu dem Haus mit Licht. Du hebst die Hand, um zu klopfen, und hinter dir sagt jemand deinen Namen.' } ] },
-  /*EINS*/
+  minute: { modul: 'boden', n: 'Eine Minute', art: 'zu Fuß', wahl: ['Dabeistehen. Du führst Hannes selbst.', 'Den Mittag nur erzählen lassen.'], laedt: 'Der Gesang kommt näher …', probe: { stn: 'zirk' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Mittag am 9. November 1923, wenn er mit dem Flugzirkus oder für Junkers unterwegs ist und nach München geht.', meldet: 'odeon_junge odeon_polizist odeon_fahne goering_geholfen', raffer: [
+    { g: 2, aus: 'heim', w: 'odeon_junge, odeon_polizist', zahl: {}, t: 'Der Junge läuft nach vorn, um besser zu sehen. Dann knallt es, und alle liegen. Du kriechst zu ihm, packst ihn am Kragen und ziehst ihn in eine Einfahrt. Eine Uhr schlägt. Du hast zwei Binden, eine davon ist dein Schal. Vor dir auf dem Pflaster fragt ein junger Polizist, ob er tot ist.' },
+    { g: 1.5, aus: 'heim', w: 'goering_geholfen, odeon_polizist', zahl: {}, t: 'Es knallt, und alle liegen. Du liegst in einer Einfahrt und zählst bis zweiundvierzig. Danach hast du zwei Binden für eine ganze Straße. Die eine bekommt ein Polizist. Die andere bekommt ein Mann im Ledermantel hinter einem Steinlöwen. Es ist Göring.' },
+    { g: 1.2, aus: 'heim', w: 'odeon_fahne, odeon_junge', zahl: {}, t: 'Der Junge läuft nach vorn, um besser zu sehen. Dann knallt es. Du ziehst ihn an den Füßen hinter einen Steinlöwen und dann in eine Einfahrt. Danach verbindest du den, der am nächsten liegt. Er hat eine Fahne unter sich und sagt, er sei Bäcker.' },
+    { g: 2, aus: 'heim', w: '', zahl: {}, t: 'Es knallt, und alle liegen. Du kriechst an der Hauswand entlang, bis die Hauswand aufhört. Hinter dir ruft ein Kind. Du bist schon um die Ecke, als du merkst, dass es dich gemeint hat.' },
+    { g: 0.8, aus: 'gefasst', w: 'odeon_polizist', zahl: {}, t: 'Es knallt, und alle liegen. Danach verbindest du einen Polizisten mit deinem Schal. Als du fertig bist, stehen fünf andere Polizisten um dich herum.' },
+    { g: 0.5, aus: 'getroffen', w: '', zahl: {}, t: 'Es knallt. Alle werfen sich hin. Du bleibst einen Augenblick zu lange stehen, weil du sehen willst, wer schießt.' } ] },
 },
 stationen: {
 post: { n: 'Luftpost Berlin–Weimar', zeit: '1919-02-06..1920-03', ort: 'Johannisthal', bei: 'berlin flug zivil', tuer: 'Luftpost fliegen.', ruf: 'Die Deutsche Luft-Reederei bringt Briefe und Zeitungen von Berlin nach Weimar. Zum ersten Mal fliegst du für den Frieden.', dann: 'geld +1, blind +1', weiter: 'kol junk zirk werkst', t: `
@@ -346,7 +353,7 @@ pohl_krause: Er ist in der Möllendorffstraße, dritter Stock. Bei denen mit den
 ! hundert
 :tuer
 {dann willi_geholt ~august, willi.bez +2, willi.schuld +2, willi.weg = keine, folge erwin36 1936-07..1936-12}
-@ strasse abend | willi ml nah leder barhaupt | erwin m halb | du r nah
+@ strasse abend | willi ml nah leder barhaupt | erwin 46 halb | du r nah
 > Zwei Ecken weiter bleibt Willi stehen und übergibt sich gegen eine Litfaßsäule. Hinter euch zählt es noch. Dann zählt es nicht mehr.
 {wenn hier.hundert_mutter}> Frau Pohl gibt dir die Hand. Das Kind fragt, warum der Mann nicht weiter als hundert zählen kann.
 {wenn !hier.hundert_mutter}> Frau Pohl und das Kind sind oben geblieben. Willi sagt, denen tun sie nichts. Er sagt es dreimal.
@@ -381,9 +388,9 @@ willi (muede): Die Jacke behalte ich noch. Bis Treptow.
 @ strasse rauch | hauptmann l helm | freikorps ml helm | du r nah angst
 > „Hundert“, sagt der Hauptmann, nicht lauter als die anderen Zahlen. Dann laufen sie an dir vorbei ins Treppenhaus.
 :haus
-{dann willi_abgefuehrt, willi.weg = rot, schuld +1, nerven +1, folge willi_frei 1919-05..1920-03}
+{dann willi_abgefuehrt, willi.weg = rot, schuld +1, nerven +1, folge willi_frei 1919-05..1919-09}
 @ strasse rauch | freikorps 34 weit helm | willi 48 weit hebt angst | erwin 60 weit hebt angst | freikorps 74 weit helm | du r nah
-> Sie führen sie heraus, einen nach dem anderen, die Hände oben. Der Hauptmann teilt sie in zwei Reihen. Nach welcher Ordnung, kann man von hier nicht erkennen. Willi kommt in die linke, Erwin in die rechte.
+> Sie führen sie heraus, einen nach dem anderen, die Hände oben. Hinter Willi geht ein Junge mit Schiebermütze, vielleicht fünfzehn. Der Hauptmann teilt sie in zwei Reihen. Nach welcher Ordnung, kann man von hier nicht erkennen. Willi kommt in die linke, der Junge in die rechte.
 > Willi sieht dich. Er schüttelt den Kopf, ganz wenig: Du kennst mich nicht. Die linke Reihe geht nach Moabit. Wohin die rechte geht, fragt keiner laut.
 -> nachwort
 :weg
@@ -399,7 +406,7 @@ willi (muede): Die Jacke behalte ich noch. Bis Treptow.
 > Willi steht vor der Tür. Man hat ihm den Kopf geschoren, und vorn fehlen ihm zwei Zähne. Er war in Moabit, in einer Zelle für einen, zu sechst. Angeklagt haben sie ihn nie.
 willi: Du warst an dem Tag da. Ich hab dich gesehen. Du bist losgegangen.
 > Er sagt es nicht wie einen Vorwurf. Er hat es sich die ganze Zeit aufgehoben, um es dir zu sagen.
-willi: Der Kleine stand in der anderen Reihe. Ich war bei seiner Schwester. Ich hab gesagt, ich weiß nichts.
+willi: Der Junge hinter mir, das war Erwin. Er hat nur Wasser getragen. Er stand in der anderen Reihe. Ich war bei seiner Schwester. Ich hab gesagt, ich weiß nichts.
 ?? Er sieht dich an, als könntest du ihm das abnehmen. Was sagst du?
 ? „Du musst es ihr sagen.“ {willi.bez +1, nerven +1}
 ?> Ihr geht zusammen hin. Sie hat es gewusst, sagt sie. Sie hat nur gewartet, ob es jemand ausspricht. Dann macht sie Kaffee, aus Gerste.
@@ -703,15 +710,45 @@ kommissar: Gut. Dann lege ich das einmal zu den Sachen, die Zeit haben.
 ?> Als du dich umdrehst, ist ihre Tür schon zu. Am nächsten Tag grüßt sie nicht.
 ` },
 { id: 'odeonsplatz', ort: 'München', art: 'tag', zeit: '1923-11-09', bei: 'zirk junk', wahl: 'In München sein, wo etwas geschehen soll.', t: `
-@ strasse rauch | goering ml weit sitzt wunde mantel | polizist 62 weit liegt | sa l weit | du r nah angst
-> Vor der Feldherrnhalle fallen Schüsse, eine Minute lang. Hitlers Leute wollten die Macht, die Polizei hat die Straße gesperrt. Ein Mann schleppt sich mit einer Wunde in der Hüfte hinter einen Steinlöwen. Es ist Göring[goering.merkt ? , dein letzter Kommandeur].
-?? Der Lärm ist vorbei, und niemand kümmert sich um die Verwundeten. Was tust du?
-? Für Göring einen Arzt holen. {odeonsplatz, goering_geholfen, goering.merkt = 2}
-?> Bis der Arzt kommt, hat ihn die Frau aus dem Haus nebenan schon verbunden. Sie heißt Ballin und ist Jüdin.
-? Dem jungen Polizisten helfen, der vor dir auf dem Pflaster liegt. {odeonsplatz, ruf_truppe +1}
-?> Er fragt, ob er tot ist. Nein, sagst du. Vier seiner Kameraden sind es.
-? Weggehen. {odeonsplatz}
-?> Hitler wird zu fünf Jahren verurteilt und ist nach neun Monaten wieder frei. Alle halten die Sache damit für erledigt.
+# Eine Minute
+@ strasse | buerger23 l | toni23 ml nah froh | frau r weit | du mr
+> In München ist an diesem Mittag die halbe Stadt auf der Straße. Vom Marienplatz kommt der Zug, zweitausend Mann, sagen die Leute, mit Hakenkreuzfahnen, und vorn der General Ludendorff. Du stehst in der Residenzstraße am Rand, neben einem Jungen mit einem leeren Einkaufsnetz.
+> Sie singen. Vorn, wo die Straße auf den Odeonsplatz mündet, stehen Polizisten mit Stahlhelmen quer über das Pflaster.
+! minute
+:heim
+{dann odeonsplatz}
+{wenn hier.goering_geholfen}{dann goering.merkt = 2}
+{wenn hier.odeon_polizist}{dann ruf_truppe +1}
+{wenn hier.odeon_polizist | hier.odeon_junge}{dann folge gassl35 1934-04..1937-10}
+@ strasse | frau 30 weit hinten | du 70 weit hinten geht
+> Hinter der Feldherrnhalle führt eine schmale Gasse in die nächste Straße. Dort kauft jemand Kastanien. Er hat es knallen gehört und dachte, es sei eine Fehlzündung.
+{wenn hier.odeon_junge}> Der Junge, der Toni heißt, hat einen Durchschuss im Oberarm und zwanzig Milliarden Mark in der Faust. Die Frau aus dem ersten Stock hat ihn verbunden. Sie ist einmal Krankenschwester gewesen. Dann hat sie den Nächsten verbunden, der hereingetragen wurde.
+{wenn hier.goering_geholfen}> Du hast Göring das Bein abgebunden, bis sie ihn in die Einfahrt trugen. Er hat dich angesehen, als müsste er sich etwas merken. Bei Göring weiß man nie, ob das gut ist.
+{wenn !hier.goering_geholfen}> Göring haben sie in eine Einfahrt getragen. Dort wohnt ein Möbelfabrikant namens Ballin. Er ist Jude. Er hat die Tür aufgemacht, und seine Frau hat den Mann verbunden.
+{wenn hier.odeon_polizist}> Der Polizist Huber lebt. Vier seiner Kameraden leben nicht.
+{wenn hier.odeon_fahne}> Der Mann mit der Fahne ist Bäcker. Um vier hat er keinen Teig gemacht, das weißt du, denn du hast ihn verbunden. Du hast nicht gefragt, was auf der Fahne steht.
+{wenn hier.odeon_polizist & hier.odeon_fahne}> Einen von dieser und einen von jener Seite. Es war Zufall, sie lagen am nächsten. So wirst du es jedenfalls erzählen.
+-> nachwort
+:gefasst
+{dann odeonsplatz, akte +1, nerven +1}
+{wenn hier.goering_geholfen}{dann goering.merkt = 2}
+{wenn hier.odeon_polizist}{dann ruf_truppe +1}
+{wenn hier.odeon_polizist | hier.odeon_junge}{dann folge gassl35 1934-04..1937-10}
+@ amt | beamter l | polizist r | du ml nah
+> Bis zum Abend sitzt du auf einer Bank im Polizeipräsidium, zwischen einem Studenten mit Hakenkreuzbinde und einer Frau, die nur ihren Hund gesucht hat. Ein Beamter fragt jeden: Auf welcher Seite haben Sie gestanden?
+held: Auf dem Gehsteig.
+> Er schreibt es auf. Dann lässt er dich gehen.
+-> nachwort
+:getroffen
+{dann odeonsplatz, verwundet +1, nerven +2}
+@ lazarett +betten | schwester l | du m nah liegt hemd verband
+> In der Klinik liegen sie nebeneinander, die mit den Binden und die mit den Helmen. Der Arzt geht von Bett zu Bett und fragt nicht, zu wem einer gehört.
+> Dich hat eine Kugel im Arm getroffen, und niemand weiß, von welcher Seite. In der Zeitung zählen beide dich zu den anderen.
+:nachwort
+> Hitler wird zu fünf Jahren verurteilt und ist nach neun Monaten wieder frei. Alle halten die Sache damit für erledigt.
+= druck
+# Was davon stimmt
+> Am 9. November 1923, gegen 12.45 Uhr, trafen in der Münchner Residenzstraße die Putschisten auf die Landespolizei. Wer zuerst schoss, wurde nie geklärt. Es dauerte weniger als eine Minute. Vier Polizisten, dreizehn Putschisten und ein Zuschauer starben dort, zwei weitere Putschisten beim Wehrkreiskommando. Göring wurde angeschossen und in das Haus des jüdischen Möbelfabrikanten Robert Ballin getragen. Dessen Frau Bella, eine frühere Krankenschwester, versorgte ihn. Die Ballins kamen 1938 trotzdem nach Dachau. Göring ließ sie nach einigen Tagen frei. Erst 1942 konnten sie Deutschland verlassen, und Bella Ballin starb im Januar 1943 auf dem Schiff. Hannes, Toni, Huber und der Bäcker sind erfunden.
 ` },
 { id: 'becher23', art: 'fest', zeit: '1923-08-20..1923-11-05', wenn: 'becher & !bei.fern & !bei.haft', t: `
 @ stube +tisch | herr l barhaupt +glas | du mr

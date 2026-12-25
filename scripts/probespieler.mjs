@@ -114,7 +114,15 @@ export const DORF = {
   rechts: { ein: 'dorfweg', weg: [...D_SCHULE, ...D_WALD, ['wart', 6], [380, 580], [560, 590], ['frei', 640, 690, 200, 20], [660, 780], [660, 1290], [660, 1494], [580, 1500], ['frei', 380, 1450, 160, 16], [484, 1494], [480, 1424], ['tu', 'k3'], [484, 1494], [660, 1494], [660, 1290], [660, 860], ['frei', 640, 690, 190, 20], [660, 780], [560, 590], [380, 560], [380, 420], ['wart', 9], [380, 300], [380, 140]], soll: 'wald' },
   allein: { ein: 'dorfweg', weg: [...D_SCHULE.slice(0, 4), ...D_WALD, ...D_ENDE], soll: 'allein' }, stur: { ein: 'dorfweg', weg: [[380, 2200], [380, 1530], [200, 1530], ['tu', 'k2'], [380, 1530], [380, 1420], [488, 1416], ['tu', 'k3'], [380, 1416], [380, 600], [380, 130]], stur: 1, soll: '' },
 };
-export const LAGEN = { hundert: HUNDERT, dorf: DORF };
+/* München: liegen, solange geschossen wird, dann zwei Leute verbinden und durch die Gasse */
+const M_ZIEH = (S, E, geh, dist) => { const e = S.egon, h = S.held; if (S.war.feuer === undefined || S.war.drin !== undefined) return 0; if (!h.liegt) { E.runter = 1; return 1; } if (!h.zieht) { if (geh(e.x, e.y, 1) < 32) E.egon = 1; } else if (h.y < 986) geh(268, 994, 1); else geh(160, 992, 1); return 1; }, M_WEG = [[268, 700], [268, 583], [50, 583]];
+const M_ABWART = [[262, 1010], [200, 992], ['wart', 54]];
+export const MINUTE = {
+  junge: { ein: 'minute', je: M_ZIEH, weg: [[262, 1010], ['wart', 18], 'a', ['wart', 2], [200, 992], ['wart', 14], [270, 992], [318, 616], ['tu', 'huber'], [384, 760], ['tu', 'fahne'], ...M_WEG], soll: 'heim' },
+  beide: { ein: 'minute', weg: [...M_ABWART, [270, 992], [430, 850], ['tu', 'goering'], [318, 616], ['tu', 'huber'], ...M_WEG], soll: 'heim' },
+  weg: { ein: 'minute', weg: [...M_ABWART, [270, 992], ...M_WEG], soll: 'heim' }, stur: { ein: 'minute', weg: [['wart', 16], [340, 1000], [330, 640], [330, 1000], [330, 640], [330, 1000], [268, 600], [50, 583]], stur: 1, soll: '' },
+};
+export const LAGEN = { hundert: HUNDERT, dorf: DORF, minute: MINUTE };
 export function lage(F, { ein, weg, wahl = {}, saat = 1, stur = 0, bis = 700, beiBild, je } = {}) {
   const S = F.neuerEinsatz(F.EINSAETZE[ein], saat), dt = 1 / 30, h = S.held, dist = (x, y) => Math.hypot(x - h.x, y - h.y); let i = 0, w = 0, fest = 0, lx = h.x, ly = h.y, liegt = 0;
   while (!S.aus && S.t < bis) {
@@ -128,7 +136,7 @@ export function lage(F, { ein, weg, wahl = {}, saat = 1, stur = 0, bis = 700, be
     else if (q[0] === 'wart') { if ((w += dt) > q[1]) { w = 0; i++; } }
     else if (q[0] === 'frei') { if (hetzt || !wach.some(m => Math.hypot(m.x - q[1], m.y - q[2]) < q[3]) || (w += dt) > (q[4] || 20)) { w = 0; i++; } }
     else { if (!!h.liegt !== !!(liegt || flug)) E.runter = 1; const d = geh(q[0], q[1], flug ? .1 : hetzt || S.w.hundert_oben ? 1 : .8); if (d < (q[2] || 14)) i++; }
-    if (dist(lx, ly) > 9 || S.tut || flug || q[0] === 'frei') { lx = h.x; ly = h.y; fest = S.t; } if (S.t - fest > 25) { i = Math.min(weg.length - 1, i + 1); fest = S.t; }
+    if (dist(lx, ly) > 9 || S.tut || flug || q[0] === 'frei' || q[0] === 'wart') { lx = h.x; ly = h.y; fest = S.t; } if (S.t - fest > 25) { i = Math.min(weg.length - 1, i + 1); fest = S.t; }
     F.tick(S, E, dt); if (S.fx.some(q => q.art === 'setz')) { const j = weg.indexOf('setz', i); if (j >= 0) i = j + 1; w = 0; liegt = 0; } beiBild?.(S, E, i); S.rufe.length = S.tipps.length = S.fx.length = 0;
   }
   return { S, aus: S.aus || 'zeit', zeit: S.t, alarme: S.alarme, wunden: h.wunden, zahl: S.z?.n || 0, heil: S.heil || 0, verloren: S.verloren || 0, x: h.x, y: h.y };

@@ -60,7 +60,7 @@ Die frühere Arcade-Fassung (Upgrades, Drohnen, Ultima-Waffen) liegt im Branch `
 
 ## Kampagne II „Bleihimmel“ (im Bau)
 
-Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1910 neben dem Flugplatz Johannisthal auf. In der Auswahl die untere Hälfte antippen. Akt I bis IV sind spielbar, danach geht das ganze Leben bis 1955 im Zeitraffer weiter, mit 178 Stationen, rund 340 Szenen und einem Fragebogen am Ende, der sich an alles erinnert. Jede Szene ist eine Tuschezeichnung mit den Beteiligten, gesprochen wird in Sprechblasen; die Zeichnungen entstehen auf dem Handy selbst, aus einer Zeile Bildangabe je Szene. Stirbt Hannes, führt jemand aus der Familie die Akte weiter. Die übrigen Akte werden nach und nach gebaut; Konzept und Bauplan stehen im [Konzeptdokument](https://claude.ai/artifact/6e9osEGSBh2sXVH1Cd7yyA).
+Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1910 neben dem Flugplatz Johannisthal auf. In der Auswahl die untere Hälfte antippen. Akt I bis V sind spielbar, danach geht das ganze Leben bis 1955 im Zeitraffer weiter, mit 178 Stationen, rund 365 Szenen und einem Fragebogen am Ende, der sich an alles erinnert. Jede Szene ist eine Tuschezeichnung mit den Beteiligten, gesprochen wird in Sprechblasen; die Zeichnungen entstehen auf dem Handy selbst, aus einer Zeile Bildangabe je Szene. Stirbt Hannes, führt jemand aus der Familie die Akte weiter. Die übrigen Akte werden nach und nach gebaut; Konzept und Bauplan stehen im [Konzeptdokument](https://claude.ai/artifact/6e9osEGSBh2sXVH1Cd7yyA).
 
 ### Akt I: Johannisthal (fliegen)
 
@@ -86,6 +86,14 @@ Dreizehn Flüge durch das Jahr, in dem ein neuer englischer Flieger an der Front
 ### Akt IV: Der schwarze Tag (1918)
 
 Zwölf Flüge durch das letzte Kriegsjahr: das Vergleichsfliegen in Adlershof, bei dem ein Fabrikant einen Umschlag auf den Flügel legt, eine Nacht in einem Riesenflugzeug mit vier Motoren, das man nach Funkpeilung über den Wolken steuert, das Nebelmeer über der Somme am 21. März, der 21. April 1918, ein Fallschirmsprung aus der brennenden Maschine, der neue Kommandeur Göring, vier Starts an einem einzigen Augusttag, sechs Schnellboote vor Ameland, eine Staffel mit Sprit für eine Stunde, ein Flug mit neununddreißig Grad Fieber, der letzte Luftsieg und die Übergabe in Darmstadt, heil oder als Kleinholz. Dazu drei Handwerksspiele: „Zwanzig Leinen“ (den eigenen Fallschirm packen, von dem später alles abhängt), „Der Flug auf der Kiste“ (einem Bäcker im Gefangenenlager das Fliegen beibringen, nur mit Rufen) und „Landmaschine“ (ein zerlegtes Jagdflugzeug im Heu verstecken).
+
+### Akt V: Splitter (1919 bis 1923)
+
+Zehn Flüge zwischen Kriegsende und Inflation: Luftpost über das streikende Land, eine Bombe über Berlin, die zu werfen man sich weigern kann, der Rückzug aus Riga, Gewehre für Litauen, vier Fahrgäste in der ersten Junkers aus Blech, Lohn für ein ganzes Werk, bevor er verfällt, der Magdalenenstrom, ein Flugtag und Landungen auf Kufen in Russland. Drei Werkbankspiele: „Die Kommission“ (was man vor den Kontrolleuren der Sieger versteckt), „Die Orgel“ und „Billionen“, eine kleine Wirtschaftssimulation der Inflation. Drei Einsätze zu Fuß, alle ohne Waffe:
+
+- „Bis hundert“ (Berlin-Lichtenberg, März 1919): Ein Hauptmann zählt laut bis hundert, dann wird das Haus geräumt. Willi sitzt im dritten Stock.
+- „Das Dorf“ (Kurland, Herbst 1919): In einer Stunde brennen die Häuser. Von Tür zu Tür, und die Leute im Gänsemarsch in den Wald.
+- „Eine Minute“ (München, 9. November 1923): Kreuzfeuer in der Residenzstraße, danach zwei Binden für eine ganze Straße.
 
 ### Achselstücke (zu Fuß)
 
@@ -120,7 +128,7 @@ Voraussetzung: Node.js 20 oder neuer, keine weiteren Abhängigkeiten.
 npm run build   # baut docs/index.html und docs/k2/ aus src/
 npm test        # Rauchtests ohne Browser
 npm run fuss    # Einsätze zu Fuß: Probespieler in dreiundzwanzig Spielweisen (-- leise 77 druckt einen Versuch, -- goole 8 spielt nur einen Einsatz)
-npm run flug    # Akt I bis IV: Probepilot fliegt jeden Einsatz auf jedem Weg
+npm run flug    # Akt I bis V: Probepilot fliegt jeden Einsatz auf jedem Weg
 npm run sim     # Kampagne II: 10.000 Zufallsleben durchspielen (-- 500 für weniger, -- --leben 4711 druckt eines)
 ```
 

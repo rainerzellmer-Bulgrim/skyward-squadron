@@ -187,7 +187,7 @@ lehrerin: Sie sind Flieger. Dann wissen Sie, wie es von oben aussieht. Sagen Sie
 ?> An der Tür hörst du, wie sie zu zählen anfängt. Sie kommt nicht bis einunddreißig.
 ` },
 { id: 'erwin36', ort: 'Berlin', art: 'folge', zeit: '1936-07..1937-03', wenn: 'erwin_geholt & held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
-@ stube abend | erwin36 l nah | koffer 50 94 s60 | du r barhaupt
+@ stube abend | erwin36 l nah | koffer 50 94 s60 | du r pullover barhaupt
 > Ein Mann um die dreißig steht vor der Tür, mit einem Pappkoffer. Über dem Arm trägt er eine alte Fliegerjacke. [willi_geholt ? Es ist deine. | Es ist die von Willi, und Willi hatte sie nie bezahlt.]
 erwin36: Lemke, Erwin. Bis hundert, wissen Sie noch? Von Willi soll ich Ihnen die Jacke bringen. Da, wo ich hinfahre, ist es warm.
 > Er sagt nicht, wohin. In den Zeitungen steht seit dem Sommer jeden Tag etwas über Spanien. Es ist nicht erlaubt, dorthin zu fahren, jedenfalls nicht auf seiner Seite.

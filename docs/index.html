@@ -9696,7 +9696,7 @@ if (typeof window !== 'undefined') Object.assign(window, { appBack, appPause, ap
    Kern, Oberfläche und Akte der zweiten Kampagne liegen in docs/k2 (gebaut aus src/k2) und kommen erst, wenn man sie braucht:
    der Kern mit der Auswahl (src/13-wahl.js, er druckt dort das Plakat), die Akte beim Öffnen.
    Klassische Skripte teilen sich den globalen Bereich, darum sieht die Oberfläche g, W, H, snd und die Funktionen hier. */
-const K2V='e3d24c044b',K2L={};let K2S='',K2F=0;
+const K2V='92130fee5f',K2L={};let K2S='',K2F=0;
 function k2Skript(n){return K2L[n]=K2L[n]||new Promise((ja,nein)=>{const s=document.createElement('script');s.src='k2/'+n+'.js?v='+K2V;s.onload=()=>ja();s.onerror=()=>{delete K2L[n];s.remove();nein(new Error(n))};document.head.appendChild(s)})}
 const k2Lade=nr=>k2Skript('akt'+String(nr).padStart(2,'0'));
 function k2Auf(){if(K2S==='lädt')return;K2S='lädt';k2Skript('kern').then(()=>Promise.all([k2Lade(0),k2Lade(1),k2Lade(2),K2.buehne.auf()])).then(()=>{K2S='';if(st==='wahl')WA.z=1}).catch(()=>{K2S='fehlt'})}
@@ -9738,7 +9738,7 @@ function wahlR(dt){wahlVor();const N=XT+H+XB;if(WA.q!==WA.z){const v=dt/.55;WA.q
   if(q>0){g.globalAlpha=e;const d=g.createLinearGradient(0,470,0,640);d.addColorStop(0,'rgba(20,24,26,0)');d.addColorStop(1,'rgba(20,24,26,.9)');g.fillStyle=d;g.fillRect(0,470,W,H+XB-470);g.globalAlpha=1}
   if(kn){g.globalAlpha=kn;const d=g.createLinearGradient(0,660,0,760);d.addColorStop(0,'rgba(20,24,26,0)');d.addColorStop(1,'rgba(20,24,26,.88)');g.fillStyle=d;g.fillRect(0,660,W,H+XB-660);
    g.fillStyle='rgba(30,27,23,.95)';g.strokeStyle='rgba(236,228,207,.55)';g.lineWidth=1.2;g.beginPath();g.roundRect(112,728,256,48,4);g.fill();g.stroke();g.textAlign='center';g.fillStyle='#ece4cf';g.font='800 18px "K2 Jost",system-ui,sans-serif';g.fillText(K2S==='lädt'?'WIRD GELADEN …':K2S==='fehlt'?'NICHT GEFUNDEN':'SPIELEN',240,750);
-   g.fillStyle='#b8a888';g.font='400 14px "K2 Jost",system-ui,sans-serif';g.fillText(K2S==='fehlt'?'Antippen für einen neuen Versuch':WA.sag||'Hannes Wieland, Akt I bis IV spielbar',240,768);if(WA.s>0)waRahmen(728);g.globalAlpha=1}
+   g.fillStyle='#b8a888';g.font='400 14px "K2 Jost",system-ui,sans-serif';g.fillText(K2S==='fehlt'?'Antippen für einen neuen Versuch':WA.sag||'Hannes Wieland, Akt I bis V spielbar',240,768);if(WA.s>0)waRahmen(728);g.globalAlpha=1}
   g.restore()}
  if(WA.z&&WA.q===WA.z)st=WA.z<0?'title':'k2'}
 const waRahmen=y=>{g.strokeStyle='#ece4cf';g.lineWidth=2;g.beginPath();g.roundRect(107,y-5,266,58,7);g.stroke()};

@@ -497,8 +497,11 @@ tommy (froh): Ich will gar nichts wissen. Ich will mich nur unterhalten.
 ?> Ihr redet über Kühlschränke, Motoren und das Wetter über Kent. Am Abend füllt jemand damit acht Seiten.
 ? Name, Dienstgrad, Nummer. Sonst nichts. {ruf_truppe +1}
 ?> Er schreibt es auf und steckt den Stift ein. „Schade“, sagt er. „Der Tee wäre noch besser geworden.“
-{wenn poplar}? Ihn nach einer Schule in Poplar fragen. {nerven +1, wissen +1, poplar ~harlow_bruder}
-?> Er lächelt nicht mehr. „Achtzehn Kinder“, sagt er. „Fragen Sie das hier niemanden sonst.“
+{wenn poplar | poplar_weiss | kam.lager17}? Ihn nach einer Schule in Poplar fragen. {nerven +1, wissen +1} -> schule
+-> ende
+:schule
+{wenn poplar}{dann poplar ~harlow_bruder}
+> Er lächelt nicht mehr. „Achtzehn Kinder“, sagt er. „Fragen Sie das hier niemanden sonst.“
 ` },
 { id: 'erbe_40', zeit: '1939-09..1941-06', bei: 'berlin', held: 'erben', t: `
 @ amt fahne +schreibtisch | beamter l +buch | du r

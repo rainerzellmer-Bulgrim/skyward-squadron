@@ -1,7 +1,7 @@
 // Einsätze zu Fuß (src/k2/boden): Karte und Drehbuch prüfen, ohne Bild durchspielen, Zwischenstand laden.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ladeBoden, versuch, schleiche, wrackgang, WEISEN, SCHLEICHEN, WRACK, ACHSEL } from '../scripts/probespieler.mjs';
+import { ladeBoden, versuch, schleiche, wrackgang, WEISEN, SCHLEICHEN, WRACK, ACHSEL, LAGEN, lage } from '../scripts/probespieler.mjs';
 
 const K = ladeBoden(), F = K.boden, szeneVon = id => Object.values(K.SZ).find(s => new RegExp(`^! ${id}$`, 'm').test(s.t)), LEER = { sx: 0, sy: 0 };
 
@@ -73,4 +73,15 @@ test('Zu Fuß: Durch Berlin kommt man über die Höfe, an der Hand des Vaters od
   const lauf = (n, z = 3) => Array.from({ length: z }, (_, i) => schleiche(F, { ...ACHSEL[n], ein: 'achsel', bis: 700, saat: 211 * (i + 1) }));
   for (const [n, merk] of [['hoefe', 'achsel_dran'], ['vater', 'achsel_vater'], ['naht', 'achselstuecke'], ['junge', 'achsel_junge'], ['umzug', '']]) { const h = lauf(n).filter(r => r.aus === 'heim'); assert.ok(h.length >= 2, `${n}: ${h.length} von 3`); for (const r of h) { if (merk) assert.ok(F.bericht(r.S, 'heim').w[merk], `${n}: ${merk}`); assert.equal(r.S.schuesse, 0); } }
   assert.equal(lauf('stur').filter(r => r.aus === 'heim').length, 0);
+});
+
+test('Zu Fuß: Bis hundert, Das Dorf und Eine Minute sind auf allen Wegen zu schaffen, nur nicht blindlings', () => {
+  const lauf = (k, n) => Array.from({ length: 3 }, (_, i) => lage(F, { ...LAGEN[k][n], saat: 211 * (i + 1) }));
+  for (const [k, l] of Object.entries(LAGEN)) for (const [n, o] of Object.entries(l)) { const r = lauf(k, n), a = r.map(q => q.aus); if (o.soll) assert.ok(a.filter(q => q === o.soll).length >= 2, `${k} ${n}: ${a}`); else assert.ok(!a.some(q => ['tuer', 'dach', 'wald', 'heim'].includes(q)), `${k} ${n}: ${a}`); }
+  const d = lauf('dorf', 'links')[0]; assert.ok(d.heil >= 3 && F.bericht(d.S, 'wald').w.dorf_gewarnt); const m = lauf('minute', 'junge')[0].S; assert.ok(m.w.odeon_junge && m.w.odeon_polizist && m.w.odeon_fahne && !m.w.goering_geholfen, 'zwei Binden, zwei Leute'); assert.equal(m.held.kohle, 0);
+});
+
+test('Zu Fuß: Wer an den Fenstern liegt, wird nicht getroffen, wer steht, schon', () => {
+  const D = F.EINSAETZE.hundert, steh = liegt => { const S = F.neuerEinsatz(D, 4); S.held.x = 500; S.held.y = 1500; for (let i = 0; i < 240 && !S.aus; i++) { S.szene = ''; F.tick(S, { ...LEER, runter: liegt && i === 0 }, 1 / 30); } return S.held.wunden; };
+  assert.equal(steh(1), 0); assert.ok(steh(0) > 0);
 });

@@ -523,5 +523,34 @@ kalle33: Flieger hab ich nie wieder einen gekriegt. Und jetzt dürfen Sie die ja
 ? „Wo sind die anderen elf Leutnants jetzt?“ {wissen +1, akte +1}
 ?> Er denkt nach. Dann zählt er sie auf, einen nach dem anderen: Bankangestellter, tot, Standartenführer, Oranienburg. Beim letzten Wort merkt er, was er gesagt hat, und klappt die Kiste zu.
 ` },
+{ id: 'gassl35', ort: 'München', art: 'folge', zeit: '1934-04..1937-12', wenn: 'odeonsplatz & held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
+# Die Gasse
+@ strasse fahne | posten35 24 weit | posten35 38 weit | dame 58 weit hinten | du r nah mantel
+> Du hast einen Tag in München zu tun. An der Feldherrnhalle hängt jetzt eine Tafel für die Putschisten von 1923, mit sechzehn Namen. Zwei Posten der SS stehen davor, und wer vorbeigeht, muss den rechten Arm heben.
+> Kurz davor geht links die schmale Gasse ab. Du kennst sie. Heute gehen dort auffällig viele Leute hindurch, die es eilig haben. Die Münchner nennen sie das Drückebergergassl.
+{wenn odeon_junge}@ strasse fahne | toni35 l nah | posten35 30 weit | du r mantel
+{wenn odeon_junge}> Dann siehst du den linken Posten an. Er ist zweiundzwanzig. Er hält den linken Arm ein wenig steif, und er sieht geradeaus, so wie man es ihnen beibringt. Es ist Toni.
+{wenn odeon_junge}> Einmal bewegt er die Augen. Er hat dich auch erkannt.
+?? Hinter dir warten Leute. Welchen Weg nimmst du?
+? Geradeaus, mit erhobenem Arm. {schuld +1, ruf_partei +1} -> tafel
+? Links durch die Gasse. {ruf_grund +1} -> links
+? Geradeaus, die Hände in den Taschen. {akte +2, ruf_grund +1} -> taschen
+:tafel
+> Es ist nur ein Arm. Er wiegt vier Kilo, hat dir einmal ein Arzt gesagt. [odeon_junge ? Toni sieht geradeaus. Sein Mund wird schmal, als hättest du ihn enttäuscht oder als hätte er gehofft, dass du es nicht tust. | Auf der Tafel suchst du vier Namen, die von den Polizisten. Sie stehen nicht darauf.]
+-> ende
+:links
+{wenn odeon_polizist}@ strasse | huber35 l nah | du r nah mantel
+{wenn odeon_polizist}> Am anderen Ende der Gasse steht ein Polizist mit einem Notizbuch. Er schreibt auf, wer hier zu oft geht. Er sieht dich an, dann deinen Schal, dann wieder dich.
+{wenn odeon_polizist}huber35: Huber, Alois. Sie haben damals gesagt, ich bin nicht tot.
+{wenn odeon_polizist}> Er klappt das Notizbuch zu. Der Bleistift war sowieso stumpf, sagt er. Er ist seit zwölf Jahren jeden Tag hier. Vier von seinen Leuten sind auf dem Platz geblieben, und über die darf man nicht mehr reden.
+{wenn !odeon_polizist}{dann akte +1}
+{wenn !odeon_polizist}@ strasse | polizist l nah | du r nah mantel
+{wenn !odeon_polizist}> Am anderen Ende der Gasse steht ein Polizist mit einem Notizbuch. Er fragt nach deinem Namen und schreibt ihn auf. Du hättest es wohl eilig, sagt er. Heute hätten es alle eilig.
+-> ende
+:taschen
+{wenn odeon_junge}> Der rechte Posten macht einen Schritt auf dich zu. Der linke sagt etwas, leise, ohne den Kopf zu bewegen. Der rechte bleibt stehen.
+{wenn odeon_junge}> Du gehst weiter. Zwölf Jahre, denkst du. Dafür hat er zwölf Jahre lang eine Schuld aufgehoben, und jetzt hat er sie für eine Handbreit Hosentasche ausgegeben.
+{wenn !odeon_junge}> Der rechte Posten macht einen Schritt auf dich zu und fragt, ob du krank bist. Ja, sagst du, am Arm, seit dem Krieg. Er lässt sich den Ausweis zeigen und liest ihn sehr langsam.
+` },
 ] });
 })();
