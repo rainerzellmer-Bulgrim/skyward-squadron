@@ -18,6 +18,10 @@ fakten: {
   nummer_verzicht: 'Du hast 1917 auf den Beweis für einen Luftsieg verzichtet und ihn dem Freund des Toten mitgegeben.', nummer_splitter: 'Du hast im Motor des Nieuport vom 20. Juni 1917 einen Splitter der Flak gefunden. Dein Luftsieg war es nicht.', nummer_ehrlich: 'Du hast der Flak einen Luftsieg überlassen, den dir jeder geglaubt hätte.', nummer_behalten: 'Du hast dir 1917 einen Luftsieg anerkennen lassen, der der Flak gehörte.', nummer_ungesehen: 'Du warst im Juni 1917 eine Nacht lang zwischen den Gräben, und niemand hat dich bemerkt.', nummer_zettel: 'Du hast 1917 über den englischen Gräben einen Zettel abgeworfen, damit sie dort wissen, was aus Pryce und Garland geworden ist.', garland_brief: 'Ein englischer Flieger hat dir 1917 einen Dankbrief über dem Platz abgeworfen, in einem Strumpf.',
   wappen_schluessel: 'Auf dem Rumpf deiner Maschine war 1917 ein Schraubenschlüssel, wie ihn dein Vater hat.', wappen_falke: 'Auf dem Rumpf deiner Maschine war 1917 ein Falke.', wappen_sauber: 'Du hast dein Zeichen selbst gemalt, und man erkannte es auf tausend Meter.', wappen_krumm: 'Du hast dein Zeichen selbst gemalt. Es war schief, und jeder kannte es.', wappen_gelb: 'Dein Zeichen war gelb.', wappen_rot: 'Dein Zeichen war rot.',
   tunnel_still: 'Du hast im September 1917 in einem englischen Lager die letzten zehn Meter eines Tunnels gegraben, und niemand hat dich gehört.', tunnel_verschuettet: 'Du warst im September 1917 in einem Tunnel in England verschüttet. An einem Seil haben sie dich herausgezogen.', tunnel_entdeckt: 'Im September 1917 hat ein Posten dich in einem Tunnel in England graben gehört. Du bekamst einundzwanzig Tage Einzelhaft.',
+  beute_schuss: 'Du hast am 26. April 1917 ein englisches Flugzeug abgeschossen, das sich kaum wehren konnte.', beute_alle: 'Du hast am 26. April 1917 drei wehrlose Zweisitzer nacheinander abgeschossen. Es war nicht schwer.', beute_gnade: 'Du hast am 26. April 1917 auf keinen der langsamen Engländer geschossen, die über der Scarpe das Feuer ihrer Geschütze lenkten.', beute_wieder: 'Du hast am 26. April 1917 einen Engländer nach Hause gewinkt. Er kam zurück, und du hast ihn abgeschossen.', beute_klebt: 'Du bist am 26. April 1917 so lange dicht neben einem Engländer geflogen, bis er aufgab. Du hast nicht geschossen, und die Batterie unter euch blieb heil.', beute_batterie: 'Du hast am 26. April 1917 nicht verhindert, dass eine deutsche Batterie getroffen wurde.',
+  beute_seite: 'Du hast aus dem Notizbuch eines toten Engländers eine Seite behalten: „Mutter sagen, hier oben ist es ganz sicher.“', beute_abwurf: 'Du hast 1917 die letzte Seite aus dem Notizbuch eines toten Engländers drüben abgeworfen.', beute_gestanden: 'Du hast dem Batteriechef Brandes gesagt, dass du nicht schießen wolltest. Er hatte die Liste seiner Toten dabei.', beute_hemmung: 'Du hast dem Batteriechef Brandes gesagt, deine Gewehre hätten geklemmt. Es stimmte nicht.',
+  zirkus_zug: 'Du bist im Juli 1917 für einen Film neben dem Zug von Richthofens Geschwader hergeflogen.', zirkus_film: 'Du hast im Juli 1917 für einen Film den Leutnant Pahl abgeschossen. Es war gespielt.', zirkus_schild: 'Du bist im Juli 1917 neben Leutnant Pahl durch das Feuer der eigenen Flak geflogen, bis sie dein Kreuz sah. Er hat überlebt.', zirkus_pahl: 'Im Juli 1917 hat die eigene Flak den Leutnant Pahl abgeschossen, während ihr einen Film gedreht habt.',
+  presse_luecke: 'Du hast der Presse im Juli 1917 gesagt, dass eure Tragflächen brechen. Gedruckt wurde eine weiße Lücke.', pahl_filmweg: 'Du hast dafür gesorgt, dass der Tod von Leutnant Pahl nicht ins Kino kommt.', pahl_still: 'Der Tod von Leutnant Pahl lief im Kino als Abschuss eines Engländers. Du hast es zugelassen.', pahl_gesagt: 'Du bist 1917 in einem Berliner Kino aufgestanden und hast gesagt, wer da wirklich fällt.',
   schueler_allein: 'Dein Schüler Kadow ist allein gelandet, weil du ihn gelassen hast.', freigabe_gut: 'Du hast einen Schüler zu früh an die Front freigegeben. Er hat überlebt.',
 },
 einsaetze: { // Schreibweise wie in akte/02.js: meldet = was der Einsatz in die Akte schreiben kann, raffer = wie er ausgeht, wenn man ihn nur erzählt bekommt
@@ -67,6 +71,23 @@ einsaetze: { // Schreibweise wie in akte/02.js: meldet = was der Einsatz in die 
     { g: .5, aus: 'not', w: '', zahl: {}, t: 'Der letzte Beobachter hat eine Platte in der einen Hand und das Gewehr in der anderen. Er trifft mit der falschen. Du landest zwischen zwei Rauchsäulen auf einem Acker.' },
     { g: .2, aus: 'bruch', w: '', zahl: { wunde: 1 }, t: 'Du bist viel schneller als er. Das merkst du erst, als er schon hinter dir ist und die Erde vor dir.' },
     { g: .1, aus: 'gefangen', w: '', zahl: {}, t: 'Der Letzte flieht nach Westen, und du willst sein Gesicht sehen. Dann steht dein Motor.' } ] },
+  beute: { modul: 'flug', n: 'Leichte Beute', art: 'Flug', wahl: ['Einsteigen. Du fliegst allein.', 'Den Nachmittag nur erzählen lassen.'], laedt: 'Am Telefon schlägt etwas ein, dann rauscht es nur noch …', probe: { stn: 'boel', kennt: '' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Nachmittag am 26. April 1917, wenn er an der Westfront in einer Jagdstaffel fliegt.', meldet: 'beute_schuss beute_alle beute_gnade beute_wieder beute_klebt beute_batterie', raffer: [
+    { g: 3, aus: 'heim', w: 'beute_schuss', zahl: { siege: 2 }, t: 'Er fährt Kreise wie eine Kuh am Pflock. Der Mann vorn sieht nach unten und zählt an den Fingern. Zwei Stöße, mehr braucht es nicht. Eine Minute später schicken sie den Nächsten. Der wehrt sich, bis die Trommel leer ist, und hebt dann die Hände, und du lässt ihn fliegen. Beim Dritten hebt keiner die Hände.' },
+    { g: 1.2, aus: 'heim', w: 'beute_schuss, beute_alle', zahl: { siege: 3 }, t: 'Er fährt Kreise wie eine Kuh am Pflock. Zwei Stöße, mehr braucht es nicht. Eine Minute später schicken sie den Nächsten, dann noch einen, alle auf denselben Kreis. Es ist keine Kunst. Nach dem Dritten bleibt der Himmel leer, und unten steht die Batterie noch.' },
+    { g: 1.5, aus: 'heim', w: 'beute_schuss, beute_wieder', zahl: { siege: 1 }, t: 'Du setzt dich so dicht neben ihn, dass du sein Gesicht siehst, und zeigst nach Westen. Er fliegt heim. Den Nächsten schickst du auch nach Hause. Dann kommt der Erste zurück, mit derselben Nummer am Rumpf. Er schüttelt den Kopf und dreht wieder seine Kreise. Unten laufen sie schon um ihr Leben. Du schießt.' },
+    { g: 2, aus: 'heim', w: 'beute_gnade, beute_klebt', zahl: {}, t: 'Du setzt dich so dicht neben ihn, dass du sein Gesicht siehst, und zeigst nach Westen. Er fliegt heim, und der Nächste auch. Dann kommt der Erste zurück und schüttelt den Kopf. Du bleibst neben ihm, Kreis um Kreis, so dicht, dass er keine Hand zum Funken frei hat. Irgendwann packt er die Karte ein.' },
+    { g: 2, aus: 'heim', w: 'beute_gnade, beute_batterie', zahl: {}, t: 'Er fährt Kreise wie eine Kuh am Pflock. Der Mann vorn sieht nach unten und zählt an den Fingern. Er ist höchstens zwanzig. Du hast ihn vor den Gewehren und drückst nicht ab, eine Runde lang, dann noch eine. Unten liegen die Einschläge immer näher. Dann trifft es die Munition.' },
+    { g: .4, aus: 'not', w: 'beute_schuss', zahl: { siege: 1 }, t: 'Der Erste merkt nichts. Der Zweite hat Angst und schießt, bevor er etwas sieht. Er trifft deinen Kühler. Du landest auf einem Acker, zwischen zwei Trichtern, die noch rauchen.' },
+    { g: .2, aus: 'bruch', w: '', zahl: { wunde: 1 }, t: 'Du bist doppelt so schnell wie er. Das ist kein Vorteil, wenn man so tief fliegt und nur auf ihn sieht.' },
+    { g: .1, aus: 'gefangen', w: 'beute_schuss', zahl: { siege: 1 }, t: 'Den Ersten hast du. Dem Zweiten fliegst du nach, viel zu weit nach Westen. Dann steht dein Motor.' } ] },
+  zirkus: { modul: 'flug', n: 'Der Zirkus', art: 'Flug', wahl: ['Einsteigen. Die Kamera läuft schon.', 'Den Tag nur erzählen lassen.'], laedt: 'Der Kameramann haucht auf die Linse …', probe: { stn: 'richt', kennt: '' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Tag am 2. Juli 1917, wenn er bei Richthofen oder in einer anderen Jagdstaffel fliegt.', meldet: 'zirkus_zug zirkus_film zirkus_schild zirkus_pahl', raffer: [
+    { g: 4, aus: 'heim', w: 'zirkus_zug, zirkus_film, zirkus_schild', zahl: {}, t: 'Du fliegst neben dem Zug her, so tief, dass du die Schwellen zählen könntest. Der Kameramann winkt, du sollst lachen. Danach stirbt Pahl im gestellten Luftkampf, mit einem Rauchtopf unter dem Sitz, und er macht es sehr gut. So gut, dass die Flak am Bahnhof mithilft. Du setzt dich dicht neben ihn und hältst ihnen dein Kreuz hin, bis sie aufhören.' },
+    { g: 2.2, aus: 'heim', w: 'zirkus_zug, zirkus_film, zirkus_pahl', zahl: {}, t: 'Du fliegst neben dem Zug her, so tief, dass du die Schwellen zählen könntest. Danach stirbt Pahl im gestellten Luftkampf, mit einem Rauchtopf unter dem Sitz, und er macht es sehr gut. So gut, dass die Flak am Bahnhof mithilft. Du brauchst eine halbe Minute, bis du begreifst, dass das echte Granaten sind. Dann brennt er wirklich.' },
+    { g: 1, aus: 'heim', w: 'zirkus_film, zirkus_schild', zahl: {}, t: 'Neben dem Zug bist du immer zu schnell, und der Kameramann legt ein Tuch über seinen Kasten. Den Luftkampf bekommt er. Pahl fällt mit einem Rauchtopf unter dem Sitz, und plötzlich schießt die Flak am Bahnhof auf ihn, weil er englische Kreise trägt. Du fliegst neben ihm, bis sie dein Kreuz sehen.' },
+    { g: .4, aus: 'not', w: 'zirkus_zug, zirkus_film, zirkus_schild', zahl: {}, t: 'Der Zug, der Luftkampf, alles ist auf dem Film. Dann hält die Flak am Bahnhof Pahl für einen echten Engländer. Du setzt dich neben ihn, bis sie dein Kreuz sehen. Ein Splitter findet deinen Motor, und du landest zwischen Kohlköpfen.' },
+    { g: .4, aus: 'bruch', w: 'zirkus_zug', zahl: {}, t: 'Neben dem Zug geht alles gut. Dann sollst du ganz tief über die Kamera fliegen. Du fliegst sehr tief.' } ] },
   folkestone: { modul: 'flug', n: 'Über die Nordsee', art: 'Flug', wahl: ['Einsteigen. Zwei Stunden Meer, dann England.', 'Den Tag nur erzählen lassen.'], laedt: 'Kolbe zieht das zweite Paar Handschuhe an …', probe: { stn: 'gotha', kennt: 'egon' },
     schluss: 'Im Leben von Hannes Wieland kommt dieser Tag am 25. Mai 1917, wenn er zum Englandgeschwader nach Gent gegangen ist.', meldet: 'folkestone', raffer: [
     { g: 6, aus: 'heim', w: 'folkestone', zahl: {}, t: 'London liegt unter einer weißen Decke. Also biegt der Verband nach Süden, über Hopfengärten und kleine Kirchen, bis zu einem Hafen mit einem Bahnhof. Auf das Zeichen fallen die Bomben. Von oben ist es, als hätte jemand Mehl verschüttet. Ein einzelner Jäger hängt sich an euch und lässt wieder los. Über dem Wasser kommen die nächsten, und die Maschine neben euch geht einfach hinunter.' },
@@ -351,6 +372,86 @@ englaender: Sie sind zu früh. Und Sie sind der Falsche.
 = druck
 # Was davon stimmt
 > Am Morgen des 13. April 1917 flogen sechs R.E.8 der 59. Squadron, um die Drocourt-Quéant-Linie zu fotografieren. Der versprochene Begleitschutz verfehlte sie. Alle sechs wurden in wenigen Minuten abgeschossen, die meisten der zwölf Männer fielen. Einer der sechs Abschüsse gilt als Richthofens einundvierzigster Luftsieg. Im April 1917 verloren die Briten rund 250 Flugzeuge, die Deutschen 66. In England heißt dieser Monat seither „Bloody April“. Hannes, sein Flug und das Formular mit dem abgeschnittenen Rand sind erfunden.
+` },
+{ id: 'beute', art: 'fest', zeit: '1917-04-26', bei: 'richt boel jasta', t: `
+# Leichte Beute
+@ messe +tisch | offizier l | flieger ml sitzt barhaupt muede | du r barhaupt
+> 26. April 1917. Seit Tagen hängen die Wolken auf fünfhundert Metern. Für euch Jäger ist da oben nichts zu holen, ihr spielt Karten. Die Engländer fliegen trotzdem. Unter den Wolken kreisen ihre Zweisitzer und melden ihren Geschützen über Funk, wo die Granaten einschlagen: zu kurz, zu weit, Treffer.
+> Das Feldtelefon klingelt. Es ist eine Batterie an der Scarpe, ein Oberleutnant Brandes. Man versteht ihn schlecht, weil bei ihm etwas explodiert.
+@ graben rauch | brandes mr ruft | soldat l zu
+brandes (ruft): Über uns kreist einer, seit einer halben Stunde! Mit jeder Runde liegen sie näher! Schicken Sie doch jemanden!
+@ messe +tisch | offizier l | du r barhaupt
+offizier: Eine alte B.E. Die ist so langsam, dass man aufpassen muss, sie nicht zu rammen. Leichte Beute, Wieland. Dafür brauchen Sie keinen zweiten Mann.
+! beute
+:heim
+{wenn hier.beute_schuss}-> tot
+{wenn hier.beute_batterie}-> brandes
+-> flasche
+:tot
+@ land abend | bruch 62 80 s110 | soldat l | du mr leder barhaupt
+> Am Abend fährst du hin. Das macht man so. [hier.siege >= 2 ? Zu dem, der dir am nächsten liegt. Zu den anderen fährst du nicht. | Es sind zwölf Minuten mit dem Wagen.]
+{wenn hier.beute_wieder}> Auf dem Rumpf steht die Nummer, die du dir gemerkt hast. Du hast ihm gezeigt, wo es nach Hause geht. Er ist auch hingeflogen. Dann hat ihn jemand wieder losgeschickt.
+{wenn hier.beute_batterie}> Der Batterie hat es nicht geholfen. Du hörst die Munition dort noch immer einzeln hochgehen.
+{wenn !hier.beute_batterie}> Auf der Straße kommt euch ein Kanonier entgegen und grüßt, als hättest du Geburtstag. Die Batterie steht noch.
+@ zelt nacht +tisch | offizier l +lampe | du r barhaupt +buch
+> Ihre Sachen liegen in einem Karton. Der Flugzeugführer war neunzehn und hatte dreiunddreißig Flugstunden im Buch, die von heute mitgezählt. Der Beobachter hieß Aske und wurde im März zwanzig.
+> Aske hatte ein Notizbuch. Vorn stehen Buchstaben und Zahlen, damit hat er gefunkt. Ganz hinten steht mit Bleistift noch etwas, das nicht zum Funken gehört.
+= brief
+~ An Mutter: Hier oben ist es ganz sicher. Kalt, aber man sieht sehr weit. Nichts vom Lärm schreiben.
+@ zelt nacht +tisch | offizier l reicht | du r barhaupt +buch
+?? Der Nachrichtenoffizier streckt die Hand aus. Mit dem Notizbuch kann er mithören, wohin sie morgen schießen. Was tust du?
+? Ihm das Buch geben, so wie es ist. {wissen +1, ruf_truppe +1}
+?> Zwei Tage lang wissen die Batterien vorher, wer an der Reihe ist. Dann ändern sie drüben die Zeichen. Das Buch geht nach Berlin, mit der letzten Seite.
+? Vorher die letzte Seite herausreißen und einstecken. {beute_seite, nerven +1}
+?> „Da fehlt etwas“, sagt er und fährt mit dem Daumen über die Kante. Du sagst, so sei es gefunden worden. Auf der Rückseite steht eine Adresse in Norwich.
+? Ihm das Buch geben und fragen, ob du die letzte Seite drüben abwerfen darfst. {beute_abwurf, nerven -1}
+?> „Für ein Stück Papier fliegen Sie durch die Flak?“ Am nächsten Morgen fällt über einem englischen Flugplatz eine Meldebüchse mit einem langen bunten Band. Darin sind zwei Namen, der Ort der Gräber und eine Seite aus einem Notizbuch. Niemand schießt auf dich.
+-> nachwort
+:brandes
+{dann nerven +1}
+@ flugplatz | brandes l verband +brief | flieger ml weit barhaupt | du r leder barhaupt
+> Zwei Tage später steht ein Oberleutnant der Artillerie auf eurem Platz. Seine Augenbrauen sind verbrannt. In der Hand hält er eine Liste.
+brandes: Brandes. Wir haben telefoniert. Meine Leute sagen, da oben war eine Albatros. Ganz nah an ihm dran, sagen sie, minutenlang.
+held: Das war ich.
+brandes: Warum haben Sie nicht geschossen?
+? „Beide Gewehre haben geklemmt.“ {beute_hemmung, schuld +1}
+?> Er nickt sofort, als hätte er darauf gehofft. „Ich sage es ihnen“, sagt er. „Sie haben gedacht, Sie wollten nicht.“ Er gibt dir die Hand, und du musst sie nehmen.
+? „Ich wollte nicht. Der war höchstens zwanzig.“ {beute_gestanden, nerven +1}
+?> Er sieht auf seine Liste und legt den Finger auf eine Zeile. „Zwanzig“, sagt er. Der Finger rutscht tiefer. „Neunzehn. Der hier achtzehn.“ Dann faltet er das Blatt zusammen, sehr genau, und steckt es dir in die Brusttasche. Es sind elf Namen.
+-> nachwort
+:flasche
+@ messe abend +tisch +glaeser | soldat l +flasche | offizier ml ernst | du r barhaupt
+> Am Abend bringt ein Kanonier eine Flasche Korn. Am Hals hängt ein Zettel von Oberleutnant Brandes: „Für den, der mit dem Tommy Karussell gefahren ist. Elf Mann an vier Geschützen, alle noch da.“
+> Der Staffelführer liest ihn auch. Dann legt er das Formular für den Tagesbericht neben die Flasche.
+offizier: Drei Mal eine B.E. vor den Gewehren, und kein einziger Abschuss. Was schreibe ich da hinein?
+? „Dass die Batterie noch steht.“ {meldung_ehrlich #meldung, nerven -1}
+?> Er schreibt es wirklich hin. Vom Stab kommt am nächsten Tag eine Rückfrage: ob das als Erfolg der Artillerie zu buchen sei.
+? „Schreiben Sie: Hemmungen.“ {ruf_truppe +1}
+?> „Dreimal?“, fragt er. „Dreimal“, sagst du. Er schreibt es und lässt am nächsten Morgen deine Gewehre auseinandernehmen, vor allen Leuten. Der Waffenmeister findet nichts und sagt nichts.
+-> nachwort
+:not
+@ land rauch | doppel 66 68 s120 boden steht kaputt | brandes l | du r leder haube
+> Es ist der Acker hinter der Batterie. Oberleutnant Brandes hat dich aus dem Sitz gezogen, bevor du dich selbst losgeschnallt hattest. [hier.beute_batterie ? Seine Hände sind schwarz. Er sieht nicht dich an, er zählt die Leute, die noch stehen. | Seine Hände sind schwarz, und er riecht nach Pulver.]
+{wenn hier.beute_batterie}brandes: Fragen Sie jetzt nichts.
+{wenn !hier.beute_batterie}brandes: Wir haben mitgezählt. Bei jeder Runde. Danke.
+-> nachwort
+:bruch
+{dann nerven +1}
+@ land rauch | bruch 60 80 s100 | soldat l | du mr verband muede
+> Zwei Kanoniere tragen dich zur Straße. Der eine sagt, so etwas Ungeschicktes habe er noch nie gesehen. Der andere sagt, immerhin habe der Engländer beim Zuschauen das Funken vergessen.
+-> nachwort
+:gefangen
+{dann nerven +1, nach lager17}
+@ front | tommy l +gewehr | englaender ml | du mr leder haube muede
+> Sie bringen dich an ihren Geschützen vorbei. Neben jedem steht ein Mann mit Kopfhörern oder einer Fahne und wartet auf den, der oben kreist. Als sie dich sehen, nimmt einer die Kopfhörer ab.
+:nachwort
+{wenn hier.siege >= 1}{dann siege +1, gemeldet +1}
+{wenn hier.siege >= 2}{dann siege +1, gemeldet +1}
+{wenn hier.siege >= 3}{dann siege +1, gemeldet +1, nerven +1}
+{wenn hier.wunde}{dann verwundet +1}
+= druck
+# Was davon stimmt
+> Ende April 1917 lenkten englische Staffeln unter tiefen Wolken das Feuer ihrer Artillerie, viele davon noch auf der B.E.2, die vor dem Krieg entworfen war. Der Beobachter saß vorn zwischen den Flächen und konnte kaum schießen. Rund sechzig dieser Maschinen gingen allein in diesem April verloren. Manche Flugzeugführer kamen mit kaum mehr als dreißig Flugstunden an die Front. Nachrichten über Gefallene warfen beide Seiten beim Gegner ab. Die Batterie, Brandes, Aske und dieser Flug sind erfunden.
 ` },
 { id: 'tuecher', ort: 'Vor Arras', art: 'fest', zeit: '1917-04-14..1917-04-22', bei: 'schl', t: `
 # Weiße Tücher
@@ -825,6 +926,103 @@ garland: He’s still out there. David Pryce. P, R, Y, C, E.
 ?> Keiner fragt danach. Nur der Koch will wissen, was mit dem Strumpf wird. Es ist gute Wolle.
 ? Den Strumpf zurückbringen, mit einer Antwort. {garland_brief, nerven -1, ruf_truppe +1}
 ?> „Ich hoffe es auch“, schreibst du. Der Koch steckt statt des Steins eine Dauerwurst hinein. Sie fällt gerader als jeder Stein.
+` },
+{ id: 'zirkus', art: 'fest', zeit: '1917-07-02', bei: 'richt jasta', t: `
+# Der Zirkus
+@ bahnhof | lok 74 92 s100 | richthofen l offizier schirm | flieger ml weit | du r barhaupt
+> Seit einer Woche fliegt eure Staffel nicht mehr für sich allein. Vier Staffeln sind jetzt ein Geschwader, eure ist eine davon, und Richthofen führt sie alle. Ihr sollt immer dort sein, wo es am schlimmsten ist. Darum wohnt ihr jetzt auf Rädern, mit eigenen Zügen, Zelten und Werkstattwagen.
+> Heute wird umgezogen, nach Marckebeke bei Kortrijk in Flandern. Ein Teil der Maschinen steht mit abgenommenen Flächen auf Flachwagen, rot, blau, gestreift, mit gelben Nasen. Die Engländer nennen euch den fliegenden Zirkus.
+@ bahnhof | kamera 30 94 s110 | filmmann l ruft | pahl mr lacht | du r barhaupt
+> Auf dem Bahnsteig baut ein Mann eine Kamera auf. Er kommt vom Bild- und Filmamt in Berlin, das es erst seit Januar gibt.
+filmmann: Ich brauche einen, der neben dem fahrenden Zug herfliegt! Dann einen, der mir den Hut vom Kopf holt! Und dann einen Luftkampf, und der Engländer verliert!
+pahl (lacht): Der Engländer bin ich. Sie haben mir einen erbeuteten Sopwith gegeben und die Kreise wieder draufgemalt. Ich sterbe um elf, und dann gibt es Kaffee.
+@ bahnhof | richthofen l offizier schirm | du r barhaupt
+richthofen: Er bekommt einen Vormittag. Machen Sie das, Wieland. Danach wird wieder geflogen.
+! zirkus
+:heim
+{wenn hier.zirkus_pahl}-> pahl
+-> kaffee
+:not
+@ land | doppel 66 68 s120 boden steht kaputt | bauer l | du r leder haube
+> Ein Bauer sieht erst den Kohl an, dann dich. Er will wissen, wer das bezahlt. Du sagst: das Bild- und Filmamt.
+{wenn hier.zirkus_pahl}-> pahl
+{wenn hier.zirkus_schild}-> kaffee
+-> nachwort
+:kaffee
+@ flugplatz | brite 66 64 s110 boden steht kaputt | pahl ml muede +flasche | flakleutnant l barhaupt | du r leder barhaupt
+{wenn hier.zirkus_schild}> Pahl sitzt neben seinem Sopwith im Gras. In den Flächen sind einundvierzig Löcher. Er hat sie gezählt, zweimal, weil er danach noch nicht aufstehen konnte. Ein Leutnant der Flak ist mit dem Fahrrad gekommen und findet kein Wort.
+{wenn !hier.zirkus_schild}> Pahl sitzt neben seinem Sopwith im Gras und trinkt den Kaffee, den er sich mit dem Sterben verdient hat.
+{wenn hier.zirkus_schild}pahl: Unsere schießen ja wirklich nicht schlecht. Das hätte man mir auch schreiben können.
+{wenn hier.zirkus_schild}filmmann: Das mit den Granaten war großartig! Kann man das noch einmal machen?
+{wenn hier.zirkus_schild}> Niemand lacht. Dann lacht Pahl, und er hört lange nicht auf.
+-> presse
+:pahl
+{dann nerven +2}
+@ flugplatz | rauch 78 40 s100 | flakleutnant l barhaupt traurig | filmmann ml barhaupt | du r leder barhaupt
+> Pahl liegt hinter dem Bahnhof, zwischen zwei Gleisen. Er war zwanzig und kam aus Göttingen. Ein Leutnant der Flak ist mit dem Fahrrad gekommen und sagt immer denselben Satz.
+flakleutnant: Er hatte doch englische Kreise.
+> Der Kameramann hat die Hand noch an der Kurbel. Er hat nicht aufgehört, das ist sein Beruf.
+filmmann (ernst): Ich habe alles. Wie er brennt, und wie er fällt. Man sieht nur einen Engländer, sonst nichts. So etwas hat noch keiner auf Film.
+?? Er fragt dich, ob er es verwenden darf. Du bist der Einzige, den er fragt. Was sagst du?
+? „Machen Sie den Kasten auf.“ {pahl_filmweg, ruf_presse -1}
+?> Er sieht dich lange an. Dann klappt er die Kamera auf, mitten in der Sonne, und zieht den Film heraus, Meter um Meter. Er wird schwarz, bevor er das Gras berührt.
+? „Fragen Sie den Kommandeur.“ {pahl_still, schuld +1}
+?> Er fragt niemanden. Am Abend geht eine Blechdose nach Berlin. Auf dem Etikett steht: „Luftsieg über Flandern“.
+-> presse
+:presse
+@ flugplatz +tisch | reporter l +buch | kamera 80 94 s90 | du r leder barhaupt
+> Am Nachmittag kommt die Presse, vier Herren in einem Wagen vom Stab. Einer von ihnen hat ein Heft auf den Knien und einen Bleistift hinter jedem Ohr.
+filmmann: Reden Sie, Herr Leutnant! Irgendetwas! Man hört es ja nicht!
+> Du siehst in das schwarze Loch der Kamera. Dir fällt nur ein, dass deine Stiefel nass sind, also sagst du das. Er hebt den Daumen.
+reporter: Herr Leutnant, unsere Leser fragen sich das alle: Was fühlt man, wenn man einen abgeschossen hat?
+? „Man ist froh, dass man es nicht selbst ist.“ {ruf_truppe +1}
+?> Drei Tage später steht es in der Zeitung, neben deinem Bild. „Man ist froh“, steht da. Dann kommt ein Punkt.
+? „Es gibt nichts Schöneres.“ {ruf_presse +2, nerven +1}
+?> Das drucken sie ganz. [mathilde.lebt ? Deine Mutter schneidet es aus und legt es in die Schublade zu den Lebensmittelkarten. Sie hat es nie erwähnt. | Lene schneidet es aus und legt es in die Schublade zu den Lebensmittelkarten. Sie hat es nie erwähnt.]
+? „Schreiben Sie, dass unsere Tragflächen brechen.“ {presse_luecke #zeitung, ruf_presse -1}
+?> In der Zeitung ist an dieser Stelle eine weiße Lücke, so groß wie ein Daumen. Dein Mechaniker hält sie gegen das Licht. Auf der Rückseite steht der Seifenpreis.
+-> nachwort
+:bruch
+{dann nerven +1}
+@ flugplatz | bruch 64 80 s110 | filmmann l lacht | kamera 40 94 s90 | du mr verband muede
+> Der Kameramann hilft dir aus dem Sitz. Er hat Tränen in den Augen, vor Freude.
+filmmann: Das glaubt mir in Berlin keiner! Ginge das heute Nachmittag noch einmal, bei besserem Licht?
+-> nachwort
+:nachwort
+{wenn hier.wunde}{dann verwundet +1}
+= druck
+# Was davon stimmt
+> Am 24. Juni 1917 wurden die Jagdstaffeln 4, 6, 10 und 11 zum Jagdgeschwader I zusammengefasst, am 2. Juli zogen sie nach Marckebeke bei Kortrijk. Der Name „Fliegender Zirkus“ kam von den bunten Maschinen und vom Umzug auf der Bahn, mit Zelten und Flachwagen. Richthofen wurde vier Tage später am Kopf verwundet. Gefilmt wurde das Geschwader wirklich, im September 1917 auch von Anthony Fokker mit eigener Kamera. Dieser Film, der Kameramann, Leutnant Pahl und der Irrtum der Flak sind erfunden.
+` },
+{ id: 'zirkus_kino', ort: 'Berlin', art: 'fest', zeit: '1917-09-10..1917-12', wenn: '(zirkus_zug | zirkus_film) & lene.lebt & !bei.haft', t: `
+@ kino | doppel 66 34 s110 | lene l seite | du ml nah hinten barhaupt
+> Zwei Tage Urlaub. Lene zieht dich ins Lichtspielhaus am Bahnhof Treptow. Auf dem Plakat steht: „Unsere Flieger in Flandern“. Elf Minuten, mit Klavier.
+{wenn zirkus_zug}> Da ist der Zug, und daneben bist du, klein und grau und ohne Motorlärm. Auf der Leinwand sieht es leicht aus.
+{wenn !zirkus_zug}> Da ist der Zug mit den Maschinen auf den Wagen. Sie sind alle grau. Neben dem Zug fliegt niemand, das hast du verdorben.
+{wenn zirkus_pahl & pahl_still}-> pahl
+{wenn zirkus_pahl}> Dann kommt der gestellte Luftkampf. Pahl dreht sich um und macht sein entsetztes Gesicht. Mitten im Bild wird es schwarz, und auf der Tafel steht: „Fortsetzung folgt.“ Der Saal murrt. Du bist der Einzige, der weiß, dass sie nicht folgt.
+{wenn !zirkus_pahl & zirkus_film}> Dann kommt der gestellte Luftkampf. Pahl dreht sich um, macht sein entsetztes Gesicht und stirbt, mit Rauch und allem. Der Saal klatscht. In der dritten Reihe pfeift einer auf den Fingern.
+@ kino | tafel 67 44 s120 | lene l seite | du ml nah hinten barhaupt
+> Zuletzt ist dein Gesicht auf der Leinwand, drei Meter hoch. Du redest, und man hört nichts. Dann kommt die Schrifttafel: „Vorwärts, immer vorwärts!“
+{wenn lene_liest}> Lene hat die Tafel nicht gelesen. Sie hat dir auf den Mund gesehen, wie immer. Sie stößt dich an und schreibt auf ihre Eintrittskarte: „Du hast gesagt: Meine Stiefel sind nass.“
+{wenn !lene_liest}> Lene sieht erst die Tafel an und dann dich. Sie zeigt auf deinen Mund und schüttelt den Kopf. Von den Lippen lesen kann sie nicht. Aber dass deine Lippen etwas anderes sagen als die Tafel, sieht sie sofort. Du weißt noch, was es war: „Meine Stiefel sind nass.“
+?? Um euch herum sind alle still und ergriffen. Lene hat recht. Was tust du?
+? Nicken. {lene.bez +1, nerven -1}
+?> Sie lacht so, wie nur sie lacht, sehr laut und ohne es zu wissen. Zwei Reihen drehen sich um. Du lachst mit, bis euch der Platzanweiser hinausbittet.
+? Den Finger auf den Mund legen. {ruf_presse +1}
+?> Sie steckt die Karte ein. Auf dem Heimweg geht sie einen halben Schritt vor dir, damit du nichts sagen kannst, was sie sehen müsste.
+-> ende
+:pahl
+{dann nerven +1}
+@ kino | brite 68 30 s120 g30 r-14 kaputt | rauch 74 22 s90 | lene l seite | du ml nah hinten barhaupt angst
+> Dann kommt der Luftkampf. Eine Maschine mit englischen Kreisen, sie raucht, und dann brennt sie. Sie fällt lange. Auf der Tafel steht: „Wieder einer!“
+> Der ganze Saal klatscht. Ein Mann hinter dir sagt: „Der hat genug.“
+> Lene klatscht nicht. Sie sieht dich an und dann deine Hände, die sich an der Lehne festhalten.
+?? Es ist Pahl, der da fällt, und außer dir weiß es niemand. Was tust du?
+? Aufstehen und es laut sagen: „Das ist Leutnant Pahl. Das war unsere Flak.“ {pahl_gesagt, ruf_presse -2, nerven -1, akte +1}
+?> Das Klavier hört auf. Jemand ruft: „Hinsetzen!“ Eine Frau in Schwarz ruft: „Lasst ihn reden!“ Dann geht das Licht an, und zwei Herren fragen dich nach deinem Truppenteil. Vier Tage später fehlt die Stelle in allen Kopien. An deiner Beförderung fehlt auch etwas.
+? Sitzen bleiben, bis das Licht angeht. {schuld +1, lene.bez +1}
+?> Lene löst deine Finger von der Lehne, einen nach dem anderen, und behält sie. Draußen stehen Leute für die nächste Vorstellung an.
 ` },
 { id: 'voss', art: 'tag', zeit: '1917-09-23', bei: 'jagd1', wahl: 'Am Abend noch einmal aufsteigen, obwohl der Dunst steht.', t: `
 # Voss allein

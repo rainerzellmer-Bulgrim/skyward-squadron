@@ -7,6 +7,7 @@ kalender: { // Tage, an denen man nur an einem Ort sein kann: [was los ist, Frag
   '1934-06-30': ['Hitlers eigene Schlägertruppe, die SA, ist ihm zu mächtig geworden. Seit dem Morgen werden ihre Führer verhaftet und erschossen. In Berlin ist es heiß, und die Leute packen die Badesachen ein.', 'Was tust du an diesem Samstag?'],
 },
 fakten: {
+  pahl_schwester: 'In einem Göttinger Kino hat dich die Schwester von Leutnant Pahl gefragt, wie ihr Bruder starb.', pahl_kino: 'Leutnant Pahl hatte nach dem Krieg ein Kino in Göttingen und starb dort jeden Abend um acht.',
   akte_gelesen: 'Du hast deine eigene Akte gelesen, weil ein Beamter für fünf Minuten Wasser holen ging.',
   parteibuch: 'Du bist in die NSDAP eingetreten.', kein_parteibuch: 'Du hast den Aufnahmeantrag der NSDAP nicht unterschrieben.', arm_oben: 'Du hast 1934 den Arm gehoben.', arm_unten: 'Du hast 1934 als Einziger in der Reihe den Arm nicht gehoben.',
   columbia_gesehen: 'Du hast vom Flugzeug aus in den Hof des Columbia-Hauses gesehen.', august_haft: 'Dein Vater war 1933 in Haft.', august_geholfen: 'Du hast für deinen Vater 1933 bei einem alten Kommandeur vorgesprochen.', lene_gerettet: 'Der alte Arztbrief hat Lene 1934 vor der Zwangssterilisation bewahrt.', lene_operiert: 'Lene wurde 1934 zwangssterilisiert.',
@@ -414,6 +415,31 @@ sa: Seine Großmutter ist Jüdin.
 -> ende
 :flug
 > Er bleibt fünf Stunden oben. Alle stehen unten und sehen hinauf, auch der Neue.
+` },
+{ id: 'pahl_wieder', ort: 'Göttingen', art: 'fest', zeit: '1934-02..1936-06', wenn: '(pahl_still | pahl_filmweg | zirkus_schild) & held = hannes & !bei.haft & !bei.fern & !bei.ausland', t: `
+{wenn zirkus_schild}-> lebt
+@ kino | brite 68 30 s120 g30 r-14 kaputt | pahlin l traurig | du r
+{wenn pahl_still}> Im Vorprogramm läuft jetzt oft „Heldenflieger“, lauter alte Aufnahmen aus dem Krieg, neu geschnitten. Sie haben Marschmusik darunter gelegt und Motorenlärm. Du siehst es in Göttingen, weil dein Zug erst um zehn geht.
+{wenn pahl_still}> Und da fällt er wieder, die Maschine mit den englischen Kreisen. Jetzt hört man sie sogar.
+{wenn pahl_still}> In der Reihe vor dir steht eine Frau auf. Sie trägt eine Brosche in Form eines Propellers. Sie sieht nicht auf die Leinwand, sie sieht dich an.
+{wenn pahl_filmweg}> In Göttingen läuft im Vorprogramm „Heldenflieger“, lauter alte Aufnahmen aus dem Krieg. Du siehst es, weil dein Zug erst um zehn geht. Pahl ist kurz im Bild, auf dem Bahnsteig, und lacht. Den Rest gibt es nicht, dafür hast du gesorgt.
+{wenn pahl_filmweg}> In der Reihe vor dir steht eine Frau auf. Sie trägt eine Brosche in Form eines Propellers. Sie hat dich im Bild daneben erkannt.
+pahlin: Sie sind doch der andere. Der neben meinem Bruder auf dem Bahnsteig steht. Man hat uns geschrieben, er sei im Luftkampf gefallen. Stimmt das?
+? „Nein. Es war unsere eigene Flak. Es war ein Irrtum.“ {pahl_schwester, nerven -1, akte +1}
+?> [pahl_still ? „Und das eben?“, fragt sie. Du sagst, das sei er. Sie setzt sich wieder und bleibt für die nächste Vorstellung, und für die übernächste. | „Ein Irrtum“, sagt sie. Sie sagt es noch ein paar Mal, um zu hören, wie es klingt.] Dein Zug fährt ohne dich.
+? „Ja. Er hat nichts gemerkt.“ {pahl_schwester, schuld +1}
+?> „Danke“, sagt sie. „Das hat der Pfarrer auch gesagt.“ Sie sieht dir an, dass es nicht stimmt, und gibt dir trotzdem die Hand.
+-> ende
+:lebt
+@ kino | brite 68 30 s120 g20 r-14 | pahl34 l lacht | du r
+> Leutnant Pahl hat in Göttingen ein Kino. Du findest es, weil dein Zug erst um zehn geht und draußen sein Name leuchtet. Im Vorprogramm läuft jetzt oft „Heldenflieger“, lauter alte Aufnahmen aus dem Krieg, mit Marschmusik darunter.
+pahl34: Ich sterbe jeden Abend um acht. Sonntags zweimal.
+> Ihr seht es euch zusammen an. Er macht das entsetzte Gesicht noch einmal, im Dunkeln, genau im selben Moment wie auf der Leinwand.
+pahl34 (ernst): Aus Berlin wollen sie, dass ich vor dem Film ein paar Worte sage. Als Frontkämpfer. Wie schön es war. Was sagst du denn, wenn dich einer fragt?
+? „Dass meine Stiefel nass waren.“ {nerven -1, pahl_kino}
+?> Er lacht. Am nächsten Abend stellt er sich vor die Leinwand und sagt: „Guten Abend. Meine Stiefel waren nass.“ Dann geht das Licht aus. Beschwert hat sich keiner, sie haben gedacht, das gehöre zum Film.
+? „Sag ihnen, was sie hören wollen. Du hast ein Kino zu verlieren.“ {pahl_kino, schuld +1}
+?> Er macht es, zweihundert Abende lang. Er sagt, mit der Zeit wisse er nicht mehr, was davon gespielt gewesen sei.
 ` },
 { id: 'zeuge_41', ort: 'Berlin', art: 'fest', zeit: '1935-04..1936-05', wenn: 'april_zeuge & !bei.haft & !bei.fern & !bei.ausland', t: `
 @ buero +schreibtisch | herr ml barhaupt +buch | du r barhaupt

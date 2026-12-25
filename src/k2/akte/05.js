@@ -5,6 +5,7 @@ kalender: { // Tage, an denen man nur an einem Ort sein kann: [was los ist, Frag
   '1923-11-09': ['Ein Brot kostet heute zweihundert Milliarden Mark, und morgen kostet es mehr. In München haben Hitler und seine Leute in der Nacht die Regierung für abgesetzt erklärt. Mittags wollen sie durch die Stadt marschieren.', 'Was tust du an diesem Freitag?'],
 },
 fakten: {
+  beute_post: 'Du hast der Mutter von Aske die letzte Seite aus seinem Notizbuch geschickt.', beute_offen: 'Du hast der Mutter von Aske geschrieben, dass du ihn abgeschossen hast. Sie hat geantwortet.',
   tiedens_besuch: 'Der Luftschiffer Tiedens war 1922 an dem Stein für die sechzehn Toten von Goole und danach bei dir in Berlin.', tiedens_ohne: 'Der Luftschiffer Tiedens hat dir 1922 vom Stein in Goole geschrieben, und du hast nicht geantwortet.',
   becher_brot: 'Du hast 1923 deinen silbernen Siegesbecher gegen zwei Brote getauscht.',
   dorf: 'Du warst dabei, als im Baltikum ein Dorf angezündet wurde.', dorf_gegangen: 'Du bist im Baltikum desertiert, als ein Dorf brennen sollte.', schmuggel: 'Du hast 1921 geschmuggelt.', kartoffeln: 'Du hast im Winter 1923 deine Kartoffeln mit Frau Kasulke geteilt.', kartoffeln_nein: 'Du hast im Winter 1923 Frau Kasulke vor der Tür stehen lassen.',
@@ -201,6 +202,18 @@ reporterin: Was denken Sie da oben?
 ?> Du liest ihn noch zweimal in diesem Jahr. Im nächsten steht der Name des Holzdampfers in der Zeitung, unter „Vermisst“.
 = druck
 > Den Stein gibt es wirklich. Er wurde am 12. Februar 1922 auf dem Friedhof von Goole enthüllt. Tiedens und sein Brief sind erfunden.
+` },
+{ id: 'beute_mutter', ort: 'Berlin', art: 'fest', zeit: '1920-01..1921-10', wenn: 'beute_seite & held = hannes & !bei.fern & !bei.haft', t: `
+@ stube nacht +tisch | du mr sitzt +brief | bett 24 94 s80
+> Im Futter deiner alten Fliegerjacke knistert etwas. Es ist die Seite aus dem Notizbuch von Aske, dem Beobachter, den du im April 1917 abgeschossen hast. „An Mutter: Hier oben ist es ganz sicher.“ Auf der Rückseite steht die Adresse in Norwich.
+> Post nach England geht wieder.
+?? Seine Mutter hat das hier nie bekommen. Was tust du mit der Seite?
+? Sie hinschicken, ohne Absender. {beute_post}
+?> Du kaufst einen Umschlag und gehst dreimal am Briefkasten vorbei. Danach hörst du nichts mehr davon. Das wolltest du ja.
+? Sie hinschicken und dazuschreiben, wer du bist. {beute_post, beute_offen, nerven +1}
+?> Nach sieben Wochen kommt ein Brief, mit Lineal geschrieben, damit die Zeilen gerade werden. „Er hat mir immer geschrieben, es sei sicher. Ich habe es ihm nie geglaubt. Hat er Angst gehabt?“ Du schreibst zurück, er habe bis zuletzt gezählt. Das ist wahr.
+? Sie zurück ins Futter stecken und die Naht zunähen. {}
+?> Du nähst schlecht. Man fühlt die Stelle mit dem Daumen, wenn man weiß, wo sie ist.
 ` },
 { id: 'egon_zurueck', ort: 'Berlin', art: 'fest', zeit: '1920-02..1923-06', wenn: 'egon.lebt & egon.fort', t: `
 @ strasse regen | egon l mantel barhaupt froh +stock | du r

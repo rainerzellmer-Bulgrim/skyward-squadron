@@ -20,6 +20,7 @@ const LUEGE = f => `
 `;
 K2.akt({ nr: 13, titel: 'Der Fragebogen', zeit: '1945-06..1955', frage: 'Bemerkungen',
 fakten: {
+  colley_wieder: 'Nach dem Krieg saß vor der Kammer ein englischer Major, den du im April 1917 nach Hause gewinkt hattest.',
   sow_name: 'Du hast im Lager im Osten einen Kameraden verraten.',
   persilschein: 'Du hast jemandem einen Persilschein geschrieben.', persil_nein: 'Du hast einen Persilschein verweigert.', itziar_antwort: 'Du hast der Lehrerin aus Guernica geantwortet.', luftbruecke: 'Du hast 1948 für Berlin Kohlen geflogen.', prozess: 'Du hast als Zeuge ausgesagt.', erzaehlt: 'Du hast deinem Kind alles erzählt.',
   dora_wieder: 'Du hast Dora wiedergesehen.', jonas_wieder: 'Du hast Jonas wiedergesehen.', harlow_wieder: 'Du hast Harlow wiedergesehen.', bemerkung: 'Du hast unter „Bemerkungen“ etwas geschrieben.', leer_abgegeben: 'Du hast „Bemerkungen“ leer gelassen.',
@@ -513,6 +514,26 @@ freund: Du schuldest mir einen Gleiter.
 ?> Er sieht dich lange an. „Of course it was“, sagt er und schiebt dir den Propeller hin.
 ? Ihm die andere Hälfte zeigen. {harlow_wieder ~harlow, harlow.bez +1}
 ?> Sie passen zusammen, bis auf einen Splitter, der fehlt. Keiner von euch fragt, wo er geblieben ist.
+` },
+{ id: 'colley_wieder', ort: 'Vor der Kammer', art: 'fest', zeit: '1946-05..1950', bei: 'bogen', wenn: 'beute_gnade & held = hannes & hannes.lebt', t: `
+@ gericht | colley l +zeitung | herr ml weit sitzt barhaupt | du r
+> Neben dem Vorsitzenden sitzt heute ein englischer Major und liest Zeitung. Bei deinem Namen lässt er sie sinken.
+colley: April 1917, an der Scarpe. Waren Sie da?
+held: Ja.
+colley: Dann haben Sie so gemacht.
+> Er streckt den Arm aus und zeigt zum Fenster, nach Westen. Er macht es sehr genau. Sein Name ist Colley. Er saß damals hinten, er war der Flugzeugführer.
+{wenn beute_klebt}colley: Ich habe Sie verflucht. Eine Viertelstunde Karussell, und Sie immer daneben, wie ein Schwager. Drüben habe ich gesagt, der Funk sei kaputt.
+{wenn beute_batterie}colley: Ich habe die Batterie an dem Tag noch erwischt. Dafür gab es einen Orden. Meine Kinder wollen immer wissen, wofür.
+{wenn beute_batterie}?? Unten in der Batterie sind damals elf Mann gestorben, weil du nicht geschossen hast. Er weiß das nicht. Was sagst du?
+{wenn !beute_batterie}?? Er wartet, ob du auch etwas dazu sagst. Was sagst du?
+{wenn beute_batterie}? „Elf Mann. Einer war achtzehn.“ {schuld -1, colley_wieder}
+?> Er sagt lange nichts. Dann schreibt er etwas auf den Rand seiner Zeitung. Du siehst, dass es eine Zahl ist.
+{wenn beute_batterie}? „Sagen Sie ihnen, Sie hatten gutes Wetter.“ {colley_wieder, nerven +1}
+?> „Es war scheußliches Wetter“, sagt er. „Ich weiß“, sagst du. Der Vorsitzende fragt, ob das ins Protokoll soll.
+{wenn !beute_batterie}? „Ist der Funk wieder heil?“ {colley_wieder, nerven -1}
+?> Er lacht so laut, dass der Vorsitzende um Ruhe bittet. Dann bittet er um Verzeihung, auf Deutsch, und liest weiter Zeitung. Umgeblättert hat er bis zum Schluss nicht.
+{wenn !beute_batterie}? „Ich hatte an dem Tag einfach keine Lust.“ {colley_wieder}
+?> „Nein“, sagt Major Colley. „Ich auch nicht.“
 ` },
 { id: 'marcel_wieder', ort: 'Clermont', zeit: '1946..1955', bei: 'bogen', wenn: 'marcel.lebt & marcel.kennt', gew: 1, t: `
 @ werkstatt +werkbank | motor 56 78 s100 | marcel l | du r

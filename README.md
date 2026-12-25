@@ -81,7 +81,7 @@ Fünfzehn Flüge vom ersten Winter, in dem Aufklärer einander noch zuwinken, bi
 
 ### Akt III: Blut im April (1917)
 
-Elf Flüge durch das Jahr, in dem ein neuer englischer Flieger an der Front oft nur ein paar Wochen lebte: der Albatros, dem im Sturzflug der Flügel reißt, ein Tag im April neben Richthofen, der einundvierzigste Luftsieg eines anderen, mit den Gothas nach Folkestone und nach London, ein Nachtangriff bei Mondschein, Voss allein gegen sieben, zwei Mann im Wasser vor Zeebrugge, weiße Tücher über dem Schlamm von Flandern, die Panzer von Cambrai und eine Fliegerschule, in der niemand mehr Zeit hat. Dazu zwei Handwerksspiele: „Das Wappen“, bei dem man sein Zeichen mit dem Finger auf den Rumpf malt und danach damit fliegt, und „Zweiundzwanzig“, die letzten zehn Meter eines Tunnels aus einem englischen Lager.
+Dreizehn Flüge durch das Jahr, in dem ein neuer englischer Flieger an der Front oft nur ein paar Wochen lebte: der Albatros, dem im Sturzflug der Flügel reißt, langsame Aufklärer über Arras, die man abschießen oder heimwinken kann, ein Tag im April neben Richthofen, der einundvierzigste Luftsieg eines anderen, mit den Gothas nach Folkestone und nach London, ein Filmdreh neben dem fahrenden Zug des „Fliegenden Zirkus“, ein Nachtangriff bei Mondschein, Voss allein gegen sieben, zwei Mann im Wasser vor Zeebrugge, weiße Tücher über dem Schlamm von Flandern, die Panzer von Cambrai und eine Fliegerschule, in der niemand mehr Zeit hat. Dazu zwei Handwerksspiele: „Das Wappen“, bei dem man sein Zeichen mit dem Finger auf den Rumpf malt und danach damit fliegt, und „Zweiundzwanzig“, die letzten zehn Meter eines Tunnels aus einem englischen Lager.
 
 ### Die Nummer am Wrack (zu Fuß)
 
