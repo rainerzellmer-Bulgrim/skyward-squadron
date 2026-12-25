@@ -40,7 +40,7 @@ test('K2: Ein geladenes Leben geht genauso weiter wie ein ungespeichertes', () =
 test('K2: Kein echter Mensch besetzt eine Rolle oder spricht nach seinem Tod', () => {
   for (const s of Object.values(K.SZ)) for (const m of (s.t || '').matchAll(/^(?:\{[^}]*\})?\s*([a-z_]+): /gm)) {
     const p = K.LEUTE[m[1]]; if (!p?.real) continue;
-    const ende = s.z[1]; assert.ok(p.tod > s.z[0] || (s.art === 'tag' && p.tod === s.z[0]), // am letzten Tag spricht er noch
+    const ende = s.z[1]; assert.ok(p.tod > s.z[0] || ((s.art === 'tag' || s.z[0] === s.z[1] && m.index < s.t.indexOf('\n! ')) && p.tod === s.z[0]), // am letzten Tag spricht er noch
        `${p.n} spricht in ${s.id} nach dem Tod (${ende})`);
   }
 });
@@ -85,7 +85,7 @@ test('K2: Auswahl öffnet die zweite Kampagne, Akte kommen erst bei Bedarf, ganz
     let blatt = 0, heft = 0, letzt = 0;
     for (let n = 0; n < 6000 && B.m !== 'ende'; n++) {
       if (B.m === 'warten') { await ruhe(); if (B.sagt) await warte(); continue; }
-      if (B.m === 'einsatz') { const q = B.mod.lauf.S; q.aus = q.D?.werk ? { motor: ['gehoert', 'gefunden'], draehte: ['gut', 'schief'], takt: ['gut', 'knapp', 'schief'], farbe: ['sauber', 'krumm', 'halb'], tunnel: ['durch', 'entdeckt'] }[q.D.werk][n % 2] : q.D.ausgaenge[n % 2]; for (let i = 0; i < 90 && B.m === 'einsatz'; i++) U.zeig(.05); assert.equal(B.m, 'blatt'); continue; } // eine Nacht zu Fuß oder ein Abend an der Werkbank, hier im Zeitraffer; Flüge werden ohne WebGL erzählt
+      if (B.m === 'einsatz') { const q = B.mod.lauf.S; q.aus = q.D?.werk ? { motor: ['gehoert', 'gefunden'], draehte: ['gut', 'schief'], takt: ['gut', 'knapp', 'schief'], farbe: ['sauber', 'krumm', 'halb'], tunnel: ['durch', 'entdeckt'], schirm: ['gut', 'eilig'], scheune: ['ganz', 'halb'], stuhl: ['gelandet', 'zerschellt'] }[q.D.werk][n % 2] : q.D.ausgaenge[n % 2]; for (let i = 0; i < 90 && B.m === 'einsatz'; i++) U.zeig(.05); assert.equal(B.m, 'blatt'); continue; } // eine Nacht zu Fuß oder ein Abend an der Werkbank, hier im Zeitraffer; Flüge werden ohne WebGL erzählt
       if (B.m === 'akt') { B.pl = null; U.tipp(240, 300); continue; } // Drucken dauert ohne Grafikkarte zu lang
       for (const z of B.z) z.s = z.n; B.auf = 1;
       if (n % 40 === 0) { spiel.k2R(); B.auf = 1; }
@@ -149,8 +149,8 @@ test('K2: Die Probe „Niemandsland“ läuft aus dem Menü bis zur Meldung und 
 
 test('K2: Alle Blätter des Einsatzes lassen sich in jeder Antwort zu Ende spielen, auch die davor und danach', () => {
   const Z = {}; new Function('K2', bundleK2().boden)(Object.assign(Z, K)); let n = 0;
-  for (const id in Z.boden.EINSAETZE) {
-    const D = Z.boden.EINSAETZE[id], leben = vor => { const L = K.neuesLeben(3); L.d = K.SZ[id].z[0]; L.akt = L.d < '1917' ? 2 : 3; L.stn = { goole: 'gefa', nummer: 'boel' }[id] || 'kag'; L.leute.egon = { kennt: 1 }; for (const k of vor) L.buch[k] = { d: L.d }; return L; };
+  for (const e in Z.boden.EINSAETZE) {
+    const D = Z.boden.EINSAETZE[e], id = Object.values(K.SZ).find(s => new RegExp(`^! ${e}$`, 'm').test(s.t)).id, leben = vor => { const L = K.neuesLeben(3); L.d = K.SZ[id].z[0]; L.akt = L.d < '1917' ? 2 : L.d < '1918' ? 3 : 4; L.stn = { goole: 'gefa', nummer: 'boel', neunter_november: 'abst' }[id] || 'kag'; L.leute.egon = { kennt: 1 }; for (const k of vor) L.buch[k] = { d: L.d }; return L; };
     const spiel = (a, w, m) => { let z = 0; for (let q; q = a.weiter();) { z++; if (q.t && q.k !== 'bild') assert.doesNotMatch(q.t, /[§$[\]{}|]|undefined/); if (q.k === 'wahl') a.waehle(Math.min(w, q.o.length - 1)); if (q.k === 'einsatz' && m) a.melde(m); } n++; return z; };
     for (const [name, t] of Object.entries(D.szenen)) for (const vor of id === 'goole' ? [[], ['goole_gesagt'], ['goole_verschwiegen']] : [[], ['nl_egonweg'], ['bruch_geholfen']]) for (let w = 0; w < 3; w++) assert.ok(spiel(K.ablauf(leben(vor), t, {}), w) > 1, name);
     if (id === 'goole') { for (const aus of D.ausgaenge) for (const w of [{ goole_gesagt: 1, goole_stellt: 1, goole_hand: 1 }, { goole_gesagt: 1, goole_stellt: 1, goole_ungesehen: 1 }, { goole_verschwiegen: 1, goole_rutsche: 1 }, {}]) for (const i of [0, 1]) { const L = leben(['feuerschiff']); assert.ok(spiel(K.spiele(L, { art: 'szene', id, r: {} }), i, { aus, w, zahl: {} }) > 8, aus); assert.equal(Boolean(L.buch.flucht_heim), aus === 'heim'); assert.equal(L.bis, L.d, 'danach geht es weiter'); assert.equal(Boolean(L.buch.goole_hand), false); }
@@ -158,6 +158,8 @@ test('K2: Alle Blätter des Einsatzes lassen sich in jeder Antwort zu Ende spiel
     if (id === 'nummer') { for (const aus of D.ausgaenge) for (const wie of ['hilfe', 'lassen', 'fang']) for (const splitter of [0, 1]) for (const i of [0, 1]) { const L = leben([]), w = { ['nummer_' + wie]: 1, ...splitter && { nummer_splitter: 1 }, ...aus === 'heim' ? { nummer: 1 } : aus === 'leer' && wie === 'hilfe' ? { nummer_verzicht: 1 } : {} }; assert.ok(spiel(K.spiele(L, { art: 'szene', id, r: {} }), i, { aus, w, zahl: { zeit: 30 } }) > 8, aus);
         assert.equal(L.w.siege || 0, aus === 'heim' && !(splitter && i === 0) ? 1 : 0, `${aus} ${wie} ${splitter} ${i}`); assert.equal(Boolean(L.buch.nummer_behalten), Boolean(aus === 'heim' && splitter && i)); assert.equal(Boolean(L.buch.nummer_zettel), aus !== 'gefangen' && wie === 'fang' && i === 0); if (aus === 'gefangen') assert.equal(L.nach, 'lager17', 'danach geht es ins Lager'); }
       const B = leben([]); spiel(K.spiele(B, { art: 'szene', id, r: {} }), 2); assert.ok(!B.buch.nummer && !B.ges.nummer_post, 'wer nicht geht, holt auch nichts'); for (let i = 0; i < 20; i++) { const L = leben([]); L.r = i * 7919; spiel(K.spiele(L, { art: 'szene', id, r: {} }), 1); assert.ok(['nummer_hilfe', 'nummer_lassen', 'nummer_fang'].some(f => L.buch[f])); } continue; }
+    if (e === 'achsel') { for (const [aus, w] of [['heim', { achselstuecke: 1 }], ['heim', { achselstuecke: 1, achsel_junge: 1 }], ['heim', { achselstuecke: 1, achsel_vater: 1 }], ['heim', { achsel_durch: 1, achsel_dran: 1 }], ['heim', { achsel_dran: 1 }], ['gefasst', { achselstuecke_gerissen: 1 }]]) for (const i of [0, 1]) { const L = leben([]); assert.ok(spiel(K.spiele(L, { art: 'szene', id, r: {} }), i, { aus, w, zahl: { zeit: 60 } }) > 8, aus); for (const f in w) assert.ok(L.buch[f], f); assert.equal(Boolean(L.ges.kalle_wieder || JSON.stringify(L).includes('kalle_wieder')), Boolean(w.achsel_junge), 'nur der Junge bringt sie wieder'); }
+      for (let i = 0; i < 20; i++) { const L = leben([]); L.r = i * 7919; spiel(K.spiele(L, { art: 'szene', id, r: {} }), i % 2); assert.ok(['achselstuecke', 'achsel_dran', 'achselstuecke_gerissen'].some(f => L.buch[f])); } continue; }
     for (const aus of ['heim', 'allein', 'gefangen']) for (const w of [{ nl_bein: 1, nl_wasser: 1 }, { nl_beinab: 1, nl_granaten: 1, nl_wehrlos: 1, nl_wunden: 1 }, { nl_egonweg: 1, nl_keinschuss: 1 }]) for (const i of [0, 1]) assert.ok(spiel(K.spiele(leben([]), { art: 'szene', id, r: {} }), i, { aus, w, zahl: { zeit: 40 } }) > 8, aus);
     for (let i = 0; i < 20; i++) { const L = leben([]); L.r = i * 7919; spiel(K.spiele(L, { art: 'szene', id, r: {} }), i % 2); assert.ok(['nl_bein', 'nl_beinab', 'nl_egonweg', 'nl_gefangen'].some(f => L.buch[f]), 'auch erzählt hat die Nacht einen Ausgang'); }
   }

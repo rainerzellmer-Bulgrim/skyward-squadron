@@ -60,7 +60,7 @@ Die frühere Arcade-Fassung (Upgrades, Drohnen, Ultima-Waffen) liegt im Branch `
 
 ## Kampagne II „Bleihimmel“ (im Bau)
 
-Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1910 neben dem Flugplatz Johannisthal auf. In der Auswahl die untere Hälfte antippen. Akt I bis III sind spielbar, danach geht das ganze Leben bis 1955 im Zeitraffer weiter, mit 178 Stationen, rund 300 Szenen und einem Fragebogen am Ende, der sich an alles erinnert. Jede Szene ist eine Tuschezeichnung mit den Beteiligten, gesprochen wird in Sprechblasen; die Zeichnungen entstehen auf dem Handy selbst, aus einer Zeile Bildangabe je Szene. Stirbt Hannes, führt jemand aus der Familie die Akte weiter. Die übrigen Akte werden nach und nach gebaut; Konzept und Bauplan stehen im [Konzeptdokument](https://claude.ai/artifact/6e9osEGSBh2sXVH1Cd7yyA).
+Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1910 neben dem Flugplatz Johannisthal auf. In der Auswahl die untere Hälfte antippen. Akt I bis IV sind spielbar, danach geht das ganze Leben bis 1955 im Zeitraffer weiter, mit 178 Stationen, rund 340 Szenen und einem Fragebogen am Ende, der sich an alles erinnert. Jede Szene ist eine Tuschezeichnung mit den Beteiligten, gesprochen wird in Sprechblasen; die Zeichnungen entstehen auf dem Handy selbst, aus einer Zeile Bildangabe je Szene. Stirbt Hannes, führt jemand aus der Familie die Akte weiter. Die übrigen Akte werden nach und nach gebaut; Konzept und Bauplan stehen im [Konzeptdokument](https://claude.ai/artifact/6e9osEGSBh2sXVH1Cd7yyA).
 
 ### Akt I: Johannisthal (fliegen)
 
@@ -82,6 +82,14 @@ Fünfzehn Flüge vom ersten Winter, in dem Aufklärer einander noch zuwinken, bi
 ### Akt III: Blut im April (1917)
 
 Dreizehn Flüge durch das Jahr, in dem ein neuer englischer Flieger an der Front oft nur ein paar Wochen lebte: der Albatros, dem im Sturzflug der Flügel reißt, langsame Aufklärer über Arras, die man abschießen oder heimwinken kann, ein Tag im April neben Richthofen, der einundvierzigste Luftsieg eines anderen, mit den Gothas nach Folkestone und nach London, ein Filmdreh neben dem fahrenden Zug des „Fliegenden Zirkus“, ein Nachtangriff bei Mondschein, Voss allein gegen sieben, zwei Mann im Wasser vor Zeebrugge, weiße Tücher über dem Schlamm von Flandern, die Panzer von Cambrai und eine Fliegerschule, in der niemand mehr Zeit hat. Dazu zwei Handwerksspiele: „Das Wappen“, bei dem man sein Zeichen mit dem Finger auf den Rumpf malt und danach damit fliegt, und „Zweiundzwanzig“, die letzten zehn Meter eines Tunnels aus einem englischen Lager.
+
+### Akt IV: Der schwarze Tag (1918)
+
+Zwölf Flüge durch das letzte Kriegsjahr: das Vergleichsfliegen in Adlershof, bei dem ein Fabrikant einen Umschlag auf den Flügel legt, eine Nacht in einem Riesenflugzeug mit vier Motoren, das man nach Funkpeilung über den Wolken steuert, das Nebelmeer über der Somme am 21. März, der 21. April 1918, ein Fallschirmsprung aus der brennenden Maschine, der neue Kommandeur Göring, vier Starts an einem einzigen Augusttag, sechs Schnellboote vor Ameland, eine Staffel mit Sprit für eine Stunde, ein Flug mit neununddreißig Grad Fieber, der letzte Luftsieg und die Übergabe in Darmstadt, heil oder als Kleinholz. Dazu drei Handwerksspiele: „Zwanzig Leinen“ (den eigenen Fallschirm packen, von dem später alles abhängt), „Der Flug auf der Kiste“ (einem Bäcker im Gefangenenlager das Fliegen beibringen, nur mit Rufen) und „Landmaschine“ (ein zerlegtes Jagdflugzeug im Heu verstecken).
+
+### Achselstücke (zu Fuß)
+
+Berlin, November 1918, vom Schlesischen Tor nach Treptow. An jeder Brücke stehen Leute mit roten Armbinden und Scheren und suchen Offiziere. Hier schießt keiner. Man kann durch die Höfe schleichen, im Umzug mitgehen, sich beim Bäcker anstellen oder über das Wehr, oder man trennt sie sich selbst ab und geht mitten auf der Straße. An der zweiten Brücke steht der eigene Vater.
 
 ### Die Nummer am Wrack (zu Fuß)
 
@@ -111,8 +119,8 @@ Voraussetzung: Node.js 20 oder neuer, keine weiteren Abhängigkeiten.
 ```sh
 npm run build   # baut docs/index.html und docs/k2/ aus src/
 npm test        # Rauchtests ohne Browser
-npm run fuss    # Einsätze zu Fuß: Probespieler in sechzehn Spielweisen (-- leise 77 druckt einen Versuch)
-npm run flug    # Akt I bis III: Probepilot fliegt jeden Einsatz auf jedem Weg
+npm run fuss    # Einsätze zu Fuß: Probespieler in dreiundzwanzig Spielweisen (-- leise 77 druckt einen Versuch, -- goole 8 spielt nur einen Einsatz)
+npm run flug    # Akt I bis IV: Probepilot fliegt jeden Einsatz auf jedem Weg
 npm run sim     # Kampagne II: 10.000 Zufallsleben durchspielen (-- 500 für weniger, -- --leben 4711 druckt eines)
 ```
 

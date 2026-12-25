@@ -196,10 +196,12 @@ herr: Dann morgen.
 :raus
 @ kueche nacht +tisch | august ml muede wunde barhaupt | mathilde l traurig | du r
 > Er kommt nach neun Tagen. Er will wissen, was du dafür unterschrieben hast. Er isst mit der linken Hand.
+{wenn (achsel_vater | achsel_durch) & held = hannes}august: Achtzehn, auf der Brücke, da hatte ich die Schere. Weißt du noch? Ich hab mich so gefürchtet, dass einer davon meiner ist.
 -> ende
 :tor
 @ strasse | august ml muede barhaupt mantel | du mr
 > Nach sechs Wochen lassen sie ihn gehen. Er hat dich jeden Tag gehört, sagt er. Das ist nicht möglich, die Fenster gehen zum Hof.
+{wenn (achsel_vater | achsel_durch) & held = hannes}august: Achtzehn, auf der Brücke, da hab ich auf dich gewartet. Jetzt sind wir quitt.
 -> ende
 :wart
 @ werkstatt | august l seite muede barhaupt | du r
@@ -346,9 +348,10 @@ beamter: Das andere müssen wir klären.
 { id: 'scheune_reliquie', ort: 'Berlin', art: 'folge', zeit: '1935-03..1936-06', wenn: 'willi.lebt & scheune', t: `
 @ scheune | doppel 60 74 s150 boden steht | herr l froh | du r
 > Ein Herr vom Museum hat gehört, es gebe noch eine echte Fokker. Er will sie in einer Halle aufhängen, mit Beleuchtung. Er hat eine Urkunde und einen Fotografen dabei.
+{wenn scheune_gesehen}> Den Hinweis hat er aus einem alten Dienstbuch der Gendarmerie: „Licht in Scheune, angeblich Kuh.“
 ?? Es ist die Fokker, die du 1918 mit Willi versteckt hast. Was sagst du ihm?
 ? Du zeigst sie ihm und gibst sie her. {scheune_abgegeben #urkunde, ruf_partei +2, ruf_presse +2}
-?> Sie hängt jetzt an Stahlseilen, frisch gestrichen, in den falschen Farben. Auf dem Schild steht dein Name.
+?> Sie hängt jetzt an Stahlseilen, frisch gestrichen, in den falschen Farben. [scheune_halb ? Was fehlte, hat ein Bühnentischler aus Pappe ergänzt. | Es fehlt keine einzige Schraube.] Auf dem Schild steht dein Name.
 ? „Die Scheune ist leer. Bis auf die Ratten.“ {scheune_leer ~willi, akte +1}
 ?> Er sieht auf das Stroh an deinem Ärmel und schreibt etwas in sein Buch. Der Fotograf macht ein Bild von der Scheune, von außen.
 ` },
@@ -502,5 +505,19 @@ sa (froh): Der Hannes Wieland, der hätte das verstanden.
 ?> Er macht einen Haken hinter euren Namen und steckt dir ein Abzeichen an. Es ist aus Blech und wiegt fast nichts.
 ? „Der Hannes Wieland hat Ihnen einmal Geld geliehen.“ {ruf_grund +1, akte +1}
 ?> Er blättert in seiner Liste, wird rot und findet nichts. Dann schreibt er etwas auf, und es ist länger als euer Name.
+` },
+{ id: 'kalle_wieder', ort: 'Berlin', art: 'folge', zeit: '1933-10..1936-07', wenn: 'achsel_junge & held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
+@ stube | kalle33 l froh | kiste 50 94 s60 | du r barhaupt
+> Ein junger Mann in brauner Uniform steht vor der Tür. Er heißt Karl, sagt er, und ihr kennt euch aus der Schlesischen Straße. Unter dem Arm hat er eine Zigarrenkiste.
+> Sie liegen noch alle darin, nach Rang sortiert, jeder in seinem Fach. Deine auch. Er hat sie jedes Jahr mit Backpulver geputzt.
+kalle33: Flieger hab ich nie wieder einen gekriegt. Und jetzt dürfen Sie die ja bald wieder tragen. Da hab ich gedacht, ich bring sie zurück.
+> Er sagt es stolz, wie einer, der einen gefundenen Geldbeutel abgibt. Er wartet darauf, dass du dich freust.
+?? Er legt dir die beiden Achselstücke auf den Tisch. Was sagst du?
+? „Behalt sie, Kalle. Sie sind bei dir gut aufgehoben.“ {nerven -1}
+?> Er sieht enttäuscht aus, und dann wieder zehn Jahre alt. An der Tür dreht er sich um. „Die Rübe“, sagt er, „die hab ich damals allein gegessen. Das wollt ich Ihnen immer sagen.“
+? Du nimmst sie und dankst ihm. {ruf_partei +1, nerven +1}
+?> Sie sind blanker als an dem Tag, an dem du sie bekommen hast. Du legst sie in die Schublade, ganz nach hinten, und hörst sie dort noch eine Weile.
+? „Wo sind die anderen elf Leutnants jetzt?“ {wissen +1, akte +1}
+?> Er denkt nach. Dann zählt er sie auf, einen nach dem anderen: Bankangestellter, tot, Standartenführer, Oranienburg. Beim letzten Wort merkt er, was er gesagt hat, und klappt die Kiste zu.
 ` },
 ] });

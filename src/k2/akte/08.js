@@ -384,4 +384,16 @@ tiedens38 (froh): Die Nadel für Hull habe ich selbst gesteckt. Ich bin ja der E
 ? Versprechen, dass du den Nachweis bringst, und hoffen, dass der Strich niemandem auffällt. {ruf_partei +1}
 ?> Zweimal mahnen sie. Dann kommt der nächste Krieg, und niemand benennt mehr Straßen nach den Toten des letzten.
 ` },
+{ id: 'boot_kiel', art: 'folge', zeit: '1936-08-04..1937-06', wenn: 'boote_gewinkt & held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
+@ stube | englaender36 l nah froh | du r barhaupt
+> Ein Engländer sucht dich, seit er in Kiel bei den olympischen Regatten zugesehen hat. Er ist braun gebrannt und zieht ein Bein nach. Er hat ein Stück Holz unter dem Arm, in Packpapier gewickelt.
+englaender36: Sie sind in Borkum gewesen, im August achtzehn? Ein Zweisitzer, ganz tief? Sie haben nach Süden gezeigt.
+> In dem Papier ist ein Bodenbrett. An einem Ende ist es ausgefranst, weil man damit vier Stunden gepaddelt hat. Drei Namen sind hineingeschnitzt.
+englaender36: Wir haben gewettet, ob Sie uns herausholen oder umbringen. Ich habe verloren. Zehn Schilling.
+?? Er fragt, warum du nicht geschossen hast. Was antwortest du?
+? „Sie hatten kein Hemd an.“ {nerven -2, englisch}
+?> Er lacht so laut, dass im Nebenzimmer jemand die Tür aufmacht. Das Brett lässt er dir da. Es lehnt jahrelang neben dem Ofen, und keiner verheizt es.
+? „Ich weiß es nicht.“ {nerven -1}
+?> Er nickt, als wäre das die richtige Antwort gewesen. Dann stellt er dir zehn Schilling auf den Tisch, in vier Türmchen.
+` },
 ] });

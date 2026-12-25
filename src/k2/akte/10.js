@@ -450,6 +450,8 @@ hauptmann: Es brennt gerade kein Flugzeug. Also: Wie soll ich Sie rufen?
 { id: 'scheune_flucht', ort: 'Mark Brandenburg', art: 'folge', zeit: '1943-02..1943-06', wenn: 'scheune & !scheune_abgegeben & held.fliegt & !bei.haft & (bei.berlin | bei.erprobung) & (jonas.da | dora.da | versteckt >= 1)', rolle: { gast: '?jude & da' }, t: `
 @ scheune nacht | doppel 58 70 s160 boden steht | otto l +lampe | du r
 > Unter dem Stroh steht sie noch, die Fokker von 1918. Der Lack ist blind, die Mäuse haben den Sitz gefressen. Otto sagt, das Lager sei krank, aber es werde noch einmal gesund. Bis Schweden sind es zweihundert Kilometer. Dort sucht niemand nach Juden.
+{wenn scheune_halb}> Was ihr damals hinter der Scheune verbrannt habt, hat Otto nachgebaut, aus Bettlatten und dem Rohr eines Kinderwagens. Er hat drei Winter dafür gebraucht und nie etwas davon gesagt.
+{wenn scheune_ganz}> Es fehlt nichts. Ihr habt in jener Nacht wirklich alles unter das Heu bekommen, bis zur letzten Schraube.
 ?? Sie trägt zwei, vielleicht drei Leute. Was habt ihr mit ihr vor?
 {wenn gast}? Mit $gast auf dem Schoß starten, im Mondschein. {scheune_geflogen ~otto+willi, gerettet +1, gast.weg = schweden, fort gast, gast.schuld +3, nerven +2, versteckt -1} -> flug
 {wenn !gast | versteckt >= 2}? Die zwei aus deinem Versteck in den Rumpf legen und starten. {scheune_geflogen ~otto+willi, gerettet +2, nerven +2, versteckt = 0} -> flug

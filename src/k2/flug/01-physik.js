@@ -17,8 +17,16 @@ function windBei(W, x, y, h, t) {
 
 const SEE_ = { r: .07 }, LAND_ = { r: .5, hart: 1 }, rollt = (m, gr) => m.see ? gr === 'wasser' ? SEE_ : LAND_ : GRUND[gr] || GRUND.gras; // Schwimmer brauchen Wasser, Räder Land
 /* E: { x -1…1 Querruder, y -1…1 Höhenruder (1 zieht), gas 0/1 }. W: { w, a, boe }. K: Karte (grund, hoch) */
+/* Mensch ohne Flugzeug: erst der freie Fall, dann hängt er an sieben Metern Seide. auf 0…1 ist die Kappe, zu ab wann sie sich öffnet (Sekunden), dreh_ verdrehte Leinen. Am Gurt ziehen lässt sie rutschen, und sie pendelt */
+function schwebt(p, E, W, K, dt) {
+  p.t += dt; p.sx = misch_(p.sx, lage(E.x, -1, 1), Math.min(1, dt * 5)); p.sy = misch_(p.sy, lage(E.y, -1, 1), Math.min(1, dt * 5)); p.an = 0; p.dreh = 0; const [wx, wy] = windBei(W, p.x, p.y, p.h, p.t + (p.saat || 0)); p.wx = wx; p.wy = wy; p.kraft = 0; if (p.boden) { p.rollt = 0; p.v = 0; p.q = misch_(p.q, 0, dt * 4); p.th = misch_(p.th, 0, dt * 4); p.gelegt = Math.min(1, (p.gelegt || 0) + dt * .5); return p; }
+  p.luft = (p.luft || 0) + dt; const zu = p.zu ?? 2.2; if (p.luft > zu && !(p.dreh_ > 0)) { if (!p.auf_) { p.auf_ = .02; if (p.er) p.er('schirmauf'); } p.auf_ = Math.min(1, p.auf_ + dt * 1.4); } if (p.dreh_ > 0) p.dreh_ -= dt * (.35 + Math.abs(p.sx) * 1.1);
+  const u = p.auf_ || 0, soll = misch_(52, 5.6 + Math.max(0, Math.hypot(p.sx, p.sy) - .2) * 1.6, u); p.vz = p.vz > -soll ? Math.max(-soll, p.vz - G * dt) : misch_(p.vz, -soll, Math.min(1, dt * 2.6 * (.2 + u))); p.ex = misch_(p.ex ?? Math.sin(p.k) * p.v, (p.sx * Math.cos(p.k) + p.sy * Math.sin(p.k)) * 3.6 * u, Math.min(1, dt * (.25 + u * .9))); p.ey = misch_(p.ey ?? Math.cos(p.k) * p.v, (-p.sx * Math.sin(p.k) + p.sy * Math.cos(p.k)) * 3.6 * u, Math.min(1, dt * (.25 + u * .9)));
+  p.pq = (p.pq || 0) + ((-p.q * 2.1 - p.sx * .5) * u - (p.pq || 0) * .5) * dt; p.q = u > .05 ? lage(p.q + p.pq * dt, -.7, .7) : p.q + dt * .8 * (1 - u); p.th = u > .05 ? misch_(p.th, -p.sy * .22 + .1 * Math.sin(p.t * 1.3), dt * 2) : misch_(p.th, -.9, dt); if (u <= .05) p.k += dt * .5; p.x += (p.ex + wx) * dt; p.y += (p.ey + wy) * dt; p.h += p.vz * dt; p.v = Math.hypot(p.ex, p.ey, p.vz); p.g = Math.atan2(p.vz, Math.hypot(p.ex, p.ey) + .01); p.rollt = Math.hypot(p.ex + wx, p.ey + wy); p.n = 1;
+  if (p.h <= 0) { p.h = 0; const gr = K.grund(p.x, p.y); p.auf = { s: -p.vz, gr, t: p.t }; if (-p.vz > 11) return bricht(p, 'sturz', 3); p.gr = gr; p.wucht = -p.vz + Math.abs(p.q) * 5 + p.rollt * .25; p.boden = 1; p.g = 0; p.vz = 0; if (p.er) p.er('gelandet'); } return p;
+}
 function fliege(p, E, W, K, dt) {
-  const m = p.m; p.t += dt; p.sx = misch_(p.sx, lage(E.x, -1, 1), Math.min(1, dt * 7)); p.sy = misch_(p.sy, lage(E.y, -1, 1), Math.min(1, dt * 7));
+  const m = p.m; if (m.schirm) return schwebt(p, E, W, K, dt); p.t += dt; p.sx = misch_(p.sx, lage(E.x, -1, 1), Math.min(1, dt * 7)); p.sy = misch_(p.sy, lage(E.y, -1, 1), Math.min(1, dt * 7));
   p.an = E.gas && p.kraft > 0 ? 1 : 0; // am Hang trägt der Wind nach oben (wz)
   p.dreh = misch_(p.dreh, p.an ? .35 + .65 * p.kraft : p.boden && !p.steht ? 0 : p.v > m.vs * .5 && !p.steht ? .22 : 0, Math.min(1, dt * (p.an ? 1.6 : 1.1)));
   const wi = windBei(W, p.x, p.y, p.h, p.t + (p.saat || 0)), [wx, wy] = wi, wz = wi[2] + (K.D?.huegel ? ((K.hoch(p.x + 9, p.y) - K.hoch(p.x - 9, p.y)) * wx + (K.hoch(p.x, p.y + 9) - K.hoch(p.x, p.y - 9)) * wy) / 18 * Math.exp(-p.h / 45) : 0), sk = Math.sin(p.k), ck = Math.cos(p.k), schub = p.an ? Math.max(0, m.t0 - m.t1 * p.v) * p.kraft * lage((p.dreh - .3) / .5, 0, 1) : 0;

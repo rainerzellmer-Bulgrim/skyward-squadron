@@ -10,7 +10,7 @@
        trichter: [[x, y, r, tiefe, eis?], …], streu: [[y0, y1, Anzahl, rmin, rmax], …],
        graben: [{ p: [[x, y], …], b Breite, t Tiefe, wall }], damm: [{ p, b, h }] Sandsäcke, fest: [[x, y, r, h], …] Trümmer, klotz: [[x, y, Länge, Breite, Winkel, h], …] schräg liegende Kästen (Rumpf, Tank), wald: [[x0, y0, x1, y1, Anzahl]] Baumstümpfe,
        draht: [{ p, b, luecke: [[x, r], …] }],
-       Stadt und Hafen (alles Rechtecke x0 y0 x1 y1): wasser: [[…]], steg: [[…]] Übergang über Wasser, pflaster: [[…]], schutt: [[…, Anzahl]] Trümmer eines Hauses,
+       Stadt und Hafen (alles Rechtecke x0 y0 x1 y1): wasser: [[…]], steg: [[…]] Übergang über Wasser, bruecke: [[…]] gepflasterte Brücke, zille: [[…]] ein Kahn, der quer liegt und über den man gehen kann, pflaster: [[…]], schutt: [[…, Anzahl]] Trümmer eines Hauses,
        kasten: [[…, Höhe, art]] Häuser, Schuppen, Wagen, Mauern, Stapel, Schiffe (art bestimmt nur das Bild, haus hat ein Satteldach), kohle: [[x, y, r, h]] Haufen, gleis: [[[x, y], …], …] } */
 const { wuerfler } = K2.werk, ZELLE = 3;
 const klemm = (v, a, b) => v < a ? a : v > b ? b : v, misch = (a, b, t) => a + (b - a) * t, sanft = (a, b, v) => { v = klemm((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
@@ -49,6 +49,8 @@ class Karte {
     for (const [x, y, r, h] of D.kohle || []) this.kreis(x, y, r, (i, d, X, Y) => { const q = d / (r * (.9 + .1 * Math.sin(5 * Math.atan2(Y - y, X - x) + x))); if (q < 1) { this.Z[i] += h * (1 - q ** 1.5); this.M[i] = STOFF.kohle; } });
     for (const q of D.wasser || []) feld(q, i => { this.Z[i] = -20; this.M[i] = STOFF.wasser; this.F[i] = 1; });
     for (const q of D.steg || []) feld(q, i => { this.Z[i] = 1; this.M[i] = STOFF.diele; this.F[i] = 0; });
+    for (const q of D.zille || []) feld(q, i => { this.Z[i] = 3; this.M[i] = STOFF.diele; this.F[i] = 0; });
+    for (const q of D.bruecke || []) feld(q, i => { this.Z[i] = 1; this.M[i] = STOFF.pflaster; this.F[i] = 0; });
     for (const q of D.kasten) { const [a, b, c, d, h, art] = q, quer = c - a > d - b; feld(q, (i, x, y) => { const m = quer ? 1 - Math.abs((y - (b + d) / 2) / ((d - b) / 2)) : 1 - Math.abs((x - (a + c) / 2) / ((c - a) / 2)); this.Z[i] = (this.M[i] === STOFF.wasser ? -4 : 0) + (art === 'haus' ? h * (.68 + .32 * m) : h); this.F[i] = 1; }); }
   }
   /* Trichter: Schüssel mit aufgeworfenem Rand, unregelmäßig; tief genug steht Wasser darin, und das ist gefroren */

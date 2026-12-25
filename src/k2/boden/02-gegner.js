@@ -9,7 +9,7 @@ const eines = (S, k) => { const l = S.D.rufen?.[k] || RUFE[k]; return l[zuf(S) *
 const RUFE = { horch: ['Hear that?', 'What was that?', 'Quiet!'], alarm: ['There! Jerry!', 'Over there!', 'There they are!'], bombe: ['Bomb!'], verloren: ['Lost him.', 'Where did he go?'], laden: ['Loading!', 'New drum!'], vor: ['Cover me!', 'Going round!'], unten: ['Keep down!', 'Christ!'], haende: ['Don’t shoot!', 'Kamerad! Kamerad!'], weg: ['Back! Get back!'], egon: ['Here’s one!'] };
 
 function hoert(S, e, x, y, art, st) {
-  if (!da(e) || e.fried || ['flieht', 'haende', 'kampf'].includes(e.zustand)) return;
+  if (!da(e) || e.fried || ['flieht', 'haende', 'kampf'].includes(e.zustand) || S.D.ohne && art !== 'stein' && inMenge(S, S.held)) return;
   const nah = Math.hypot(e.x - x, e.y - y); if (art === 'schuss' || art === 'knall') { if (nah < 430) return alarm(S, e, x + zuf2(S) * 60, y + zuf2(S) * 60); e.merk = Math.max(e.merk, .5); } else if (art === 'stein') { e.merk = klemm(e.merk + .1, .5, .7); e.schau = 1; return horch(S, e, x, y); } else e.merk = Math.min(.95, e.merk + .1 + .34 * st);
   if (e.merk > .35) horch(S, e, x + zuf2(S) * 34, y + zuf2(S) * 34); if (e.bleibt && e.merk > .7) meldet(S, e, x, y);
 }
@@ -18,16 +18,18 @@ function meldet(S, e, x, y) {
   if (S.t - (S.gemeldet ?? -99) < 7) return; S.gemeldet = S.t; S.meldungen = (S.meldungen || 0) + 1; S.lt = Math.min(S.lt, .5); S.rufT = -9; ruf(S, e, eines(S, 'alarm'));
   for (const g of S.leute) if (g.ki && da(g) && !g.bleibt && !g.fried && abst(g, e) < 800 && !['kampf', 'flieht', 'haende'].includes(g.zustand)) { g.merk = Math.max(g.merk, .6); g.schau = 1; horch(S, g, x + zuf2(S) * 60, y + zuf2(S) * 60); }
 }
-function horch(S, e, x, y) { e.ziel = { x, y }; if (e.zustand === 'horch' || e.zustand === 'such') { e.seit = Math.min(e.seit, 1); return; } e.alt = e.zustand; e.zustand = 'horch'; e.seit = 0; fx(S, 'horcht', e.x, e.y, { wer: e.id }); if (zuf(S) < .6) ruf(S, e, eines(S, 'horch')); }
+function horch(S, e, x, y) { if (e.zustand === 'kampf') return; e.ziel = { x, y }; if (e.zustand === 'horch' || e.zustand === 'such') { e.seit = Math.min(e.seit, 1); return; } e.alt = e.zustand; e.zustand = 'horch'; e.seit = 0; fx(S, 'horcht', e.x, e.y, { wer: e.id }); if (zuf(S) < .6) ruf(S, e, eines(S, 'horch')); }
 function alarm(S, e, x, y, wen = 'held') {
   const T = S.trupps[e.trupp] ??= {}, neu = !(T.t > S.t - 12); Object.assign(T, { x, y, t: S.t, wen });
   for (const g of S.leute) if (g.ki && da(g) && g.trupp === e.trupp && (g === e || abst(g, e) < 380) && !['kampf', 'flieht', 'haende'].includes(g.zustand)) { g.alt = g.zustand === 'horch' || g.zustand === 'such' ? g.alt : g.zustand; g.zustand = 'kampf'; g.warte = (g === e ? .35 : .6) + zuf(S) * .7; g.merk = 1; g.deckung = null; g.zt = 0; }
   if (neu) { S.alarme++; ruf(S, e, eines(S, 'alarm')); fx(S, 'alarm', e.x, e.y, { wer: e.id }); regie(S, 'alarm'); if (S.D.ohne) for (const g of S.leute) if (g.ki && da(g) && !g.fried && g.trupp !== e.trupp && abst(g, e) < 420) { g.merk = Math.max(g.merk, .6); horch(S, g, x, y); } }
 }
+/* Mitten unter Leuten mit deckt: 1 (Umzug, Schlange) fällt einer nicht auf, solange er weder rennt noch kriecht */
+const inMenge = (S, m) => { if (m.v > 65 || m.lage === 'liegt') return false; let n = 0; for (const g of S.leute) if (g.deckt && da(g) && abst(g, m) < 58 && ++n > 2) return true; return false; };
 /* Wie schnell e den m bemerkt, je Sekunde */
 function bemerkt(S, e, m) {
-  const d = abst(e, m); if (d > 470) return 0; const w = Math.abs(winkel(Math.atan2(m.y - e.y, m.x - e.x) - e.a)), k = w < .95 ? 1 : w < 1.6 ? .35 : d < 46 ? .5 : 0; if (!k || !sieht(S, e, m)) return 0;
-  const f = klemm(1.25 - d / (95 + 430 * (m.licht || 0)), 0, 1.1); if (S.D.tarn) return 2.2 * (m.auffaellig || 0) * f * k * (d < 80 ? 1 + (80 - d) / 40 : 1) + (d < 40 ? 2.2 * k : 0); return 2.5 * (m.auffaellig || 0) * f * k + (d < 34 ? 1.8 * k : 0);
+  const d = abst(e, m); if (d > 470 || S.D.ohne && d > 12 && inMenge(S, m)) return 0; const w = Math.abs(winkel(Math.atan2(m.y - e.y, m.x - e.x) - e.a)), k = w < .95 ? 1 : w < 1.6 ? .35 : d < 46 ? .5 : 0; if (!k || !sieht(S, e, m)) return 0;
+  const f = klemm(1.25 - d / (95 + 430 * (m.licht || 0)), 0, 1.1); if (S.D.tarn) return (S.D.scharf || 1) * 2.2 * (m.auffaellig || 0) * f * k * (d < 80 ? 1 + (80 - d) / 40 : 1) + (d < 40 ? 2.2 * k : 0); return 2.5 * (m.auffaellig || 0) * f * k + (d < 34 ? 1.8 * k : 0);
 }
 function deckungFuer(S, e, z, vor) {
   let b = null, bw = 1e9; const soll = vor ? 105 : 190, zz = S.karte.z(z.x, z.y) + 20;
@@ -57,7 +59,7 @@ function gegnerTick(S, e, dt) {
     else { e.merk = klemm(e.merk + (r > (frie ? .08 : .03) ? r * dt : -dt * .09), 0, 1); e.schaut = r; if (e.merk >= 1) return alarm(S, e, wen.x, wen.y, wen.id); if (e.merk > .42 && r > .03) horch(S, e, wen.x + zuf2(S) * 20, wen.y + zuf2(S) * 20); } }
   const licht = leuchtet(S);
   switch (e.zustand) {
-    case 'weg': { if (licht && !e.fix) { e.v *= .8; ho = 6; lage = 'liegt'; break; } const p = e.pfad?.[e.pi || 0]; if (!p) { e.zustand = 'wacht'; e.a0 = e.a; break; } if (e.rast > 0) { e.rast -= dt; e.v *= .8; ho = HO; lage = LAGE; drehe(e, (e.a0 ?? e.a) + Math.sin(S.t * .9 + e.nr) * .9, dt, 1.6); break; } ho = frie ? 24 : 20; if (lauf(S, e, p[0] + (S.D.tarn || e.fried ? 0 : (e.nr % 3 - 1) * 26), p[1] + (S.D.tarn || e.fried ? 0 : (e.nr * 7 % 3 - 1) * 20), TEMPO.weg * (p[3] || 1), dt)) { e.a0 = e.a; e.rast = p[2] ?? 1.2; e.pi = (e.pi || 0) + 1; if (e.pi >= e.pfad.length) e.pi = e.rund ? 0 : e.pfad.length; } break; }
+    case 'weg': { if (licht && !e.fix) { e.v *= .8; ho = 6; lage = 'liegt'; break; } const p = e.pfad?.[e.pi || 0]; if (!p && e.geht) { e.fort = 1; break; } if (!p) { e.zustand = 'wacht'; e.a0 = e.a; break; } if (e.rast > 0) { e.rast -= dt; e.v *= .8; ho = HO; lage = LAGE; drehe(e, (e.a0 ?? e.a) + Math.sin(S.t * .9 + e.nr) * .9, dt, 1.6); break; } ho = frie ? 24 : 20; if (lauf(S, e, p[0] + (S.D.tarn || e.fried ? 0 : (e.nr % 3 - 1) * 26), p[1] + (S.D.tarn || e.fried ? 0 : (e.nr * 7 % 3 - 1) * 20), TEMPO.weg * (p[3] || 1), dt)) { e.a0 = e.a; e.rast = p[2] ?? 1.2; e.pi = (e.pi || 0) + 1; if (e.pi >= e.pfad.length) e.pi = e.rund ? 0 : e.pfad.length; } break; }
     case 'wacht': ho = e.tief ? 6 : HO; lage = e.tief ? 'liegt' : LAGE; if (frie && e.fix && Math.hypot(e.posten[0] - e.x, e.posten[1] - e.y) > 9) { lauf(S, e, ...e.posten, TEMPO.weg, dt); break; } e.v *= .8; drehe(e, (e.a0 ??= e.a) + Math.sin(S.t * .55 + e.nr * 2) * (e.schwenk ?? .75), dt, 1.4); if (e.pfad && e.pi < e.pfad.length) e.zustand = 'weg'; break;
     case 'horch': e.v *= .8; ho = HO; lage = LAGE; drehe(e, Math.atan2(e.ziel.y - e.y, e.ziel.x - e.x), dt, 3.4); if (e.seit > 2 + e.nr % 3 * .5) { e.zustand = fix || e.merk < .3 && !e.schau ? e.alt || 'weg' : 'such'; e.schau = 0; e.seit = 0; } break;
     case 'such': if (licht) { ho = 6; lage = 'liegt'; e.v *= .8; break; } ho = 20; if (Math.hypot(e.ziel.x - e.x, e.ziel.y - e.y) < 26) { e.v *= .8; ho = HO; lage = LAGE; drehe(e, e.a + Math.sin(S.t * 2 + e.nr) * 2, dt, 2); e.dort = (e.dort || 0) + dt; if (e.dort > 3.2) { e.dort = 0; e.merk = Math.min(e.merk, .2); e.zustand = e.alt || 'weg'; } } else lauf(S, e, e.ziel.x, e.ziel.y, TEMPO.such, dt); if (e.seit > (S.D.tarn ? 13 : 17)) { e.zustand = e.alt || 'weg'; e.merk = .1; } break;

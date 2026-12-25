@@ -41,6 +41,16 @@ const MASCHINEN = {
   rumpler: { n: 'Rumpler 6B', vs: KMH(80), vmax: KMH(153), e: 7, steig: 2.6, quer: 54, traege: .5, hart: 2.6, spann: 12.1, ps: 160, motor: 'reihe', mannschaft: 1, see: 1, nick: [19, 30], zaeh: 24 },
   short184: { n: 'Short 184', vs: KMH(66), vmax: KMH(121), e: 6.5, steig: .9, quer: 26, traege: 1.2, hart: 2.6, spann: 19.36, ps: 225, motor: 'reihe', mannschaft: 2, see: 1, zaeh: 34, bogen: [[60, 180, -10, 70], [-180, -60, -10, 70]] },
   riese: { n: 'Staaken V.G.O.', vs: KMH(76), vmax: KMH(110), e: 7, steig: .9, quer: 14, traege: 2.6, hart: 2.6, spann: 42.2, ps: 720, motor: 'reihe', mannschaft: 7, zaeh: 90, bogen: [[-180, 180, -30, 80]] },
+  /* 1918. Fokker D.VII: dicke Flächen ohne Spanndrähte, hängt noch am Propeller, wenn andere längst abschmieren. v11 ist der Prototyp vom Januar, nr9 ein erfundener Mitbewerber */
+  d7: { n: 'Fokker D.VII', vs: KMH(76), vmax: KMH(189), e: 8.2, steig: 5.6, quer: 70, traege: .3, hart: 2.5, spann: 8.9, ps: 185, motor: 'reihe', mannschaft: 1, nick: [27, 42], zaeh: 32 },
+  v11: { n: 'Fokker V.11', bild: 'd7', vs: KMH(76), vmax: KMH(187), e: 8.2, steig: 5.3, quer: 70, traege: .27, hart: 2.5, spann: 8.9, ps: 160, motor: 'reihe', mannschaft: 1, nick: [27, 42], zaeh: 32 },
+  nr9: { n: 'Die Nummer 9', vs: KMH(88), vmax: KMH(196), e: 8.4, steig: 4.2, quer: 62, traege: .3, hart: 2.3, spann: 8.4, ps: 160, motor: 'reihe', mannschaft: 1, nick: [20, 40], zaeh: 20 },
+  spad13: { n: 'Spad XIII', vs: KMH(92), vmax: KMH(211), e: 7.2, steig: 5.6, quer: 64, traege: .36, hart: 2.5, spann: 8.25, ps: 220, motor: 'reihe', mannschaft: 1, nick: [21, 44], zaeh: 30 },
+  dh9: { n: 'D.H.9', vs: KMH(82), vmax: KMH(178), e: 8.2, steig: 2.3, quer: 46, traege: .58, hart: 2.6, spann: 12.92, ps: 230, motor: 'reihe', mannschaft: 2, nick: [18, 30], zaeh: 28, bogen: [[80, 180, -6, 75], [-180, -80, -6, 75]] },
+  w29: { n: 'Hansa-Brandenburg W.29', vs: KMH(84), vmax: KMH(175), e: 7.6, steig: 3.4, quer: 56, traege: .44, hart: 2.8, spann: 13.5, ps: 150, motor: 'reihe', mannschaft: 2, nick: [20, 32], see: 1, zaeh: 30, bogen: [[40, 180, -25, 75], [-180, -40, -25, 75]] },
+  r6: { n: 'Staaken R.VI', vs: KMH(80), vmax: KMH(135), e: 7.5, steig: 1, quer: 15, traege: 2.4, hart: 2.7, spann: 42.2, ps: 980, motor: 'reihe', mannschaft: 9, zaeh: 110, bogen: [[-180, 180, -30, 80]] },
+  /* Ein Mensch in der Luft: fällt, bis der Schirm aufgeht, danach pendelt er (siehe schwebt in 01-physik.js) */
+  schirm: { n: 'Heinecke-Fallschirm', vs: KMH(20), vmax: KMH(200), e: 1, steig: 0, quer: 25, traege: .5, hart: 7, spann: 3, ps: 0, motor: 'keiner', mannschaft: 1, schirm: 1, zaeh: 9 },
   gleiter: { n: 'Hängegleiter', vs: KMH(30), vmax: KMH(62), e: 5.2, steig: 0, quer: 20, traege: .5, hart: 2.4, spann: 7, ps: 0, motor: 'keiner', mannschaft: 1, lauf: 1 },
 };
 for (const k in MASCHINEN) { // Aus den Eckwerten die Beiwerte: Widerstand (Form d0, Auftrieb k), Schub bei Stillstand t0 und seine Abnahme mit der Fahrt

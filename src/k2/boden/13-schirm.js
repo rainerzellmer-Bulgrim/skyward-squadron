@@ -9,7 +9,7 @@ function starte(D, { szene, fertig, saat, touch = true }) {
 }
 let A0 = null; // Das Gelände bleibt zwischen zwei Versuchen liegen
 function zurueckZu(txt) { const S = lade(A.D, txt); A.S = S; A.teile = []; A.spuren = []; A.blasen.clear(); A.finger = {}; A.pause = 0; A.ende = 0; A.blende = 1; A.k = { x: S.held.x, y: S.held.y - 60 }; A.boden.neu(S); A.E = { sx: 0, sy: 0 }; A.szeneAn = 0; A.n = 0; }
-function schluss(wie) { for (const k of ['b_wind', A.D.tarn ? 'b_winde' : 'b_front']) lpOff(k, 1); const a = A; a.pause = a.ende = 0; a.fertig(a.S, wie); }
+function schluss(wie) { for (const k of ['b_wind', A.D.tarn ? 'b_winde' : 'b_front', ...(A.D.zugbahn ? ['b_bahn', 'b_leier'] : [])]) lpOff(k, 1); const a = A; a.pause = a.ende = 0; a.fertig(a.S, wie); }
 const vonVorn = () => { const S = neuerEinsatz(A.D, Math.random() * 1e9 | 0); A.stand = sichere(S); zurueckZu(A.stand); };
 
 /* ----- Ablauf eines Bildes ----- */
@@ -47,7 +47,13 @@ function bild(S, dt) {
   g.save(); g.translate(240, 400); g.scale(A.zoom, A.zoom); g.translate(-A.k.x - bx, -A.k.y - by); const da_ = (x, y, r = 60) => x > x0 - r && x < x0 + w + r && y > y0 - r && y < y0 + hh + r;
   spuren(S); dinge(S); for (const q of S.laut) if (!q.eigen || q.r > 60) ring(S, q);
   for (const m of S.leute) if (m.tot && da_(m.x, m.y) && (m.ki || m === h)) figur(S, m); if (S.egon.da && !S.egon.fort) figur(S, S.egon); if (S.mit && !S.mit.fort) figur(S, S.mit); for (const m of S.leute) if (m.ki && da(m) && m.sicht > .02 && da_(m.x, m.y)) figur(S, m); if (!h.tot) figur(S, h);
-  zielkegel(S); geschosse(S, dt); teilchen(S, dt); leuchten(S); g.restore(); koepfe(S); rufe(S);
+  if (S.D.zugbahn) hochbahn(S); zielkegel(S); geschosse(S, dt); teilchen(S, dt); leuchten(S); g.restore(); koepfe(S); rufe(S);
+}
+/* Die Hochbahn: drei gelbe Wagen mit hellen Fenstern fahren über den Viadukt, solange man sie hört */
+function hochbahn(S) {
+  const w = S.wi.find((_, i) => S.D.winden[i][5] === 'bahn'), D = S.D.winden.find(q => q[5] === 'bahn'), { y, x0, x1 } = S.D.zugbahn; if (!w?.an) return; const u = 1 - w.t / D[4], x = x0 + (x1 - x0) * u;
+  g.save(); g.globalCompositeOperation = 'lighter'; const l = g.createLinearGradient(0, y - 90, 0, y - 20); l.addColorStop(0, 'rgba(255,206,120,0)'); l.addColorStop(1, 'rgba(255,206,120,.2)'); g.fillStyle = l; g.fillRect(x - 330, y - 90, 330, 70); g.restore();
+  for (let i = 0; i < 3; i++) { const a = x - 112 - i * 114; g.fillStyle = '#0f0e0d'; g.fillRect(a - 2, y - 24, 110, 48); g.fillStyle = i === 1 ? '#7d3527' : '#a98436'; g.fillRect(a, y - 22, 106, 44); g.fillStyle = '#4c4a43'; g.fillRect(a + 3, y - 15, 100, 30); g.fillStyle = 'rgba(15,14,13,.7)'; for (let q = 0; q < 4; q++) g.fillRect(a + 14 + q * 25, y - 5, 10, 10); g.fillStyle = '#ffdf98'; for (let q = 0; q < 8; q++) { g.fillRect(a + 5 + q * 12.4, y - 22, 8.6, 4); g.fillRect(a + 5 + q * 12.4, y + 18, 8.6, 4); } }
 }
 function figur(S, m) {
   if (m.last) zeltbahn(S, m);
@@ -141,7 +147,7 @@ function anzeigen(S, dt) {
   W2.schreib(S.ziel, 14, o + 25, 17, 'jost', BLASS, 'left', 800); const m = Math.max(0, Math.round((S.ende ? Math.abs(h.y - S.ende.y) : h.y - A.D.ende.y) / 18)); W2.schreib(m > 0 ? `noch ${m} Meter` : (S.ende || A.D.ende).t, 14, o + 45, 15, 'jost', '#b8a888');
   g.strokeStyle = BLASS; g.lineWidth = 3; g.beginPath(); g.moveTo(449, o + 15); g.lineTo(449, o + 33); g.moveTo(458, o + 15); g.lineTo(458, o + 33); g.stroke();
   /* Patronen, Wunden, Egon */
-  if (S.D.ohne) { const y = o + 60, laut = getoese(S, h.x, h.y), D = S.D; W2.schreib(D.wurf?.n || 'Kohle', 14, y + 13, 14.5, 'jost', '#b8a888', 'left', 800); for (let i = 0; i < 4; i++) { g.fillStyle = i < h.kohle ? '#0d0c0b' : 'rgba(236,228,207,.14)'; g.strokeStyle = i < h.kohle ? '#b8a888' : 'rgba(236,228,207,.25)'; g.lineWidth = 1.2; g.beginPath(); for (const [a, r] of [[0, 5], [1.1, 6], [2.3, 5], [3.3, 6], [4.4, 5], [5.3, 6]]) g.lineTo((D.wurf ? 72 : 66) + i * 15 + Math.cos(a) * r, y + 8 + Math.sin(a) * r); g.closePath(); g.fill(); g.stroke(); } if (D.mg) for (let i = 0; i < 4; i++) { g.fillStyle = i < 4 - h.wunden ? BLASS : '#a5361f'; g.beginPath(); g.arc(142 + i * 12, y + 8, 4, 0, 7); g.fill(); } W2.schreib(laut ? D.laut || 'Die Winde läuft: Man hört dich kaum' : S.leute.some(m => m.ki && da(m) && m.zustand === 'kampf') ? 'Gesehen! Lauf ins Dunkle' : '', D.mg ? 200 : 142, y + 13, 14.5, 'jost', laut ? '#d9b878' : '#d9674a', 'left', 800); }
+  if (S.D.ohne) { const y = o + 60, laut = getoese(S, h.x, h.y), D = S.D; W2.schreib(D.wurf?.n || 'Kohle', 14, y + 13, 14.5, 'jost', '#b8a888', 'left', 800); for (let i = 0; i < 4; i++) { g.fillStyle = i < h.kohle ? '#0d0c0b' : 'rgba(236,228,207,.14)'; g.strokeStyle = i < h.kohle ? '#b8a888' : 'rgba(236,228,207,.25)'; g.lineWidth = 1.2; g.beginPath(); for (const [a, r] of [[0, 5], [1.1, 6], [2.3, 5], [3.3, 6], [4.4, 5], [5.3, 6]]) g.lineTo((D.wurf ? 84 : 66) + i * 15 + Math.cos(a) * r, y + 8 + Math.sin(a) * r); g.closePath(); g.fill(); g.stroke(); } if (D.mg) for (let i = 0; i < 4; i++) { g.fillStyle = i < 4 - h.wunden ? BLASS : '#a5361f'; g.beginPath(); g.arc(142 + i * 12, y + 8, 4, 0, 7); g.fill(); } W2.schreib(laut ? D.laut || 'Die Winde läuft: Man hört dich kaum' : S.leute.some(m => m.ki && da(m) && m.zustand === 'kampf') ? 'Gesehen! Lauf ins Dunkle' : '', D.mg ? 200 : D.wurf ? 156 : 142, y + 13, 14.5, 'jost', laut ? '#d9b878' : '#d9674a', 'left', 800); }
   let x = 14; const y = o + 60; if (!S.D.ohne) { for (let i = 0; i < 8; i++) { g.fillStyle = i < h.mag ? '#d9b878' : 'rgba(236,228,207,.22)'; g.fillRect(x, y + 3, 4, 10); if (i < h.mag) { g.fillStyle = '#9b6b46'; g.beginPath(); g.arc(x + 2, y + 3, 2, 3.14, 6.29); g.fill(); } x += 7; } W2.schreib(h.laedt > 0 ? 'lädt …' : h.vorrat ? `+ ${h.vorrat}` : h.mag ? '' : 'leer', x + 4, y + 13, 14.5, 'jost', h.mag || h.vorrat ? '#b8a888' : '#d9674a', 'left', 800);
   W2.schreib('Hannes', 142, y + 13, 14.5, 'jost', '#b8a888', 'left', 800); for (let i = 0; i < 4; i++) { g.fillStyle = i < 4 - h.wunden ? BLASS : '#a5361f'; g.beginPath(); g.arc(203 + i * 13, y + 8, 4, 0, 7); g.fill(); } if (e.da) { W2.schreib(e.fort ? 'Egon: weg' : 'Egon', 270, y + 13, 14.5, 'jost', e.fort ? '#d9674a' : '#b8a888', 'left', 800); if (!e.fort) { g.fillStyle = 'rgba(236,228,207,.22)'; g.fillRect(308, y + 4, 76, 8); g.fillStyle = e.blut < 40 ? '#c04a30' : e.blut < 62 ? '#b98d52' : BLASS; g.fillRect(308, y + 4, 76 * e.blut / 100, 8); if (e.verbunden) W2.schreib('verbunden', 392, y + 13, 13, 'jost', '#b8a888'); } } }
   /* Hinweis */

@@ -354,5 +354,45 @@ alte: Werden Sie sie manchmal spielen?
 ? Ihr die Butter schenken. {geld -1, ruf_truppe +1}
 ?> Dafür spielt sie dir etwas vor, im Stehen, im Mantel. Dann legt sie die Butter in den Geigenkasten.
 ` },
+{ id: 'klara_brief', art: 'folge', zeit: '1919-03..1921-06', wenn: 'grippe_klara & held = hannes & hannes.lebt', t: `
+= brief
+@ [bei.haft ? lager | stube] | du ml +brief barhaupt
+~ Sehr geehrter Herr Wieland, ich bin die Schwester, die Sie nicht mitnehmen sollten. Ich arbeite wieder, in Osnabrück, auf der Kinderstation.
+~ Ich habe Bett für Bett aufgeschrieben, was in dem Zelt war. Der Junge auf der Trage hieß Anton Vogt. Er ist in derselben Nacht gestorben, gegen vier. Das schreibe ich nicht, um Ihnen wehzutun. Ich wollte nur nicht die Einzige sein, die es weiß.
+~ Hier liegen heute vierzehn Kinder. Neun davon gehen am Sonntag nach Hause. Klara Brandt
+?? Du musst nichts darauf antworten. Was tust du mit dem Brief?
+? Du schreibst ihr, dass du es noch einmal so machen würdest. {nerven -1}
+?> Zu Weihnachten kommt ein Blatt mit vierzehn Kinderhänden, in blauer Tinte. Eine davon hat sechs Finger, weil das Kind gewackelt hat.
+? Du schreibst dir den Namen auf: Anton Vogt. {wissen +1, nerven +1}
+?> Er steht auf einem Zettel in deinem Portemonnaie, hinter den Fahrscheinen. Wenn du das Portemonnaie wechselst, wechselt er mit.
+` },
+{ id: 'vogt_brief', art: 'folge', zeit: '1919-03..1921-06', wenn: 'grippe_vogt & held = hannes & hannes.lebt', t: `
+= brief
+@ [bei.haft ? lager | stube] | du ml +brief barhaupt
+~ Lieber Herr Leutnant! Hier schreibt Anton Vogt, der hinten drin lag. Ich habe nur noch eine Lunge, aber die ist gut. Ich lerne Uhrmacher, da braucht man nicht viel Luft.
+~ Eins, drei, fünf, sieben. Zwei, vier, sechs. Das sage ich mir heute noch auf, wenn ich nicht schlafen kann.
+~ Ich habe nach der Schwester gefragt, die damals am Pfosten stand. Klara Brandt hieß sie. Sie ist am nächsten Morgen gestorben, zwischen zwei Betten. Meine Mutter hat für Sie beide eine Kerze angezündet, für die Schwester und für Sie. Ich habe ihr gesagt, dass Sie noch leben. Sie sagt, das macht nichts.
+> In dem Päckchen liegt eine Taschenuhr, alt und geputzt. Sie geht zwei Minuten vor. Auf einem Zettel steht: „Absicht. Dann kommen Sie nie zu spät.“
+{dann nerven -1}
+` },
+{ id: 'seide_brief', art: 'folge', zeit: '1919-09..1922-12', wenn: 'schirm_seide & held = hannes & hannes.lebt', t: `
+= brief
+@ [bei.haft ? lager | stube] | du ml +brief barhaupt froh
+> Ein Umschlag ohne Absender, mit einer Fotografie darin. Ein kleiner Mann im geliehenen Anzug, neben ihm eine Frau, die einen Kopf größer ist als er. Ihr Kleid ist weiß und hat ungewöhnlich viele Nähte. Sie laufen alle oben zusammen, wie bei einem Regenschirm.
+~ Es hat für das Kleid gereicht, für zwei Hemden und für ein Taufkissen. Der Pfarrer hat gefragt, woher so viel Seide kommt. Wir haben gesagt: von oben. Anna und Emil
+{dann nerven -2}
+> Du siehst dir das Kleid lange an. Unten am Saum, dort, wo er im Schatten liegt, ist ein kleiner Brandfleck. Sie hat ihn nicht herausgeschnitten.
+` },
+{ id: 'paulsen_rhoen', ort: 'Wasserkuppe, Rhön', art: 'folge', zeit: '1922-08-10..1922-09-10', wenn: '(kiste_gelandet | kiste_umgefallen) & held = hannes & hannes.lebt', t: `
+@ huegel | segler 62 34 s130 g-6 | paulsen20 l nah froh | junge_ ml | [bei.fern | bei.haft ? junge_ | du] r weit
+{wenn bei.fern | bei.haft}> Eine Ansichtskarte erreicht dich über drei Adressen: ein kahler Berg, viele Zelte, ein Segelflugzeug. Paulsen hat eine Lupe nötig gehabt, um so klein zu schreiben.
+{wenn !bei.fern & !bei.haft}> Die Karte war sehr kurz: „Wasserkuppe, Sonntag. Kommen Sie.“ Auf dem kahlen Berg stehen Zelte und Segelflugzeuge aus Latten und Leinwand. Motoren hat man den Deutschen verboten. Wind nicht. Vor einem der Zelte verkauft ein Bäcker Rundstücke.
+paulsen20: Zwanzig Sekunden, Herr Leutnant! Ich bin zwanzig Sekunden geflogen! Ganz ohne Kiste!
+{wenn kiste_gelandet}paulsen20: Und beim Landen hab ich gewartet, bis das Gras einzelne Halme hatte. Genau wie Sie gerufen haben.
+{wenn kiste_umgefallen}paulsen20: Und beim Landen bin ich umgefallen. Genau wie bei Ihnen. Aber diesmal war es richtig.
+{dann nerven -2, motor +1}
+{wenn !bei.fern & !bei.haft}> Am Abend sitzt er mit zwanzig Studenten am Feuer und zeigt ihnen, wie man sich in die Kurve legt. Er hat dafür eine Kiste mitgebracht.
+{wenn bei.fern | bei.haft}> Auf dem Rand steht noch ein Satz, quer: „Die Studenten hier haben kein Geld für Flugstunden. Ich habe ihnen eine Kiste hingestellt.“
+` },
 ] });
 })();

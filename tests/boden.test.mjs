@@ -1,9 +1,9 @@
 // Einsätze zu Fuß (src/k2/boden): Karte und Drehbuch prüfen, ohne Bild durchspielen, Zwischenstand laden.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ladeBoden, versuch, schleiche, wrackgang, WEISEN, SCHLEICHEN, WRACK } from '../scripts/probespieler.mjs';
+import { ladeBoden, versuch, schleiche, wrackgang, WEISEN, SCHLEICHEN, WRACK, ACHSEL } from '../scripts/probespieler.mjs';
 
-const K = ladeBoden(), F = K.boden, LEER = { sx: 0, sy: 0 };
+const K = ladeBoden(), F = K.boden, szeneVon = id => Object.values(K.SZ).find(s => new RegExp(`^! ${id}$`, 'm').test(s.t)), LEER = { sx: 0, sy: 0 };
 
 test('Zu Fuß: Drehbuch, Funde und Wege sind in sich stimmig', () => {
   for (const D of Object.values(F.EINSAETZE)) {
@@ -21,7 +21,7 @@ test('Zu Fuß: Drehbuch, Funde und Wege sind in sich stimmig', () => {
 
 test('Zu Fuß: Was ein Einsatz meldet, kennt die Akte, und jeder Ausgang hat dort seine Marke', () => {
   for (const id in F.EINSAETZE) {
-    const E = K.EINS[id], T = K.liesText(K.SZ[id].t), kennt = E.meldet.split(' '), aus = new Set(F.EINSAETZE[id].ausgaenge); assert.ok(aus.size > 1); for (const a of aus) assert.ok(a in T.marke, a); for (const d of F.EINSAETZE[id].ablauf) for (const t of d.tu) if (t.startsWith('aus ')) assert.ok(aus.has(t.slice(4)), t); for (const z of E.raffer) assert.ok(aus.has(z.aus), z.aus); assert.ok(T.ops.some(o => o.k === 'einsatz' && o.e === id)); for (const f of kennt) assert.ok(K.FAKTEN[f], f);
+    const E = K.EINS[id], T = K.liesText(szeneVon(id).t), kennt = E.meldet.split(' '), aus = new Set(F.EINSAETZE[id].ausgaenge); assert.ok(aus.size > 1); for (const a of aus) assert.ok(a in T.marke, a); for (const d of F.EINSAETZE[id].ablauf) for (const t of d.tu) if (t.startsWith('aus ')) assert.ok(aus.has(t.slice(4)), t); for (const z of E.raffer) assert.ok(aus.has(z.aus), z.aus); assert.ok(T.ops.some(o => o.k === 'einsatz' && o.e === id)); for (const f of kennt) assert.ok(K.FAKTEN[f], f);
     if (id !== 'niemandsland') continue;
     for (const wie of aus) for (const blut of [80, 10]) { const S = F.neuerEinsatz(F.EINSAETZE[id], 1); Object.assign(S.w, { nl_wasser: 1, nl_laut: 1, wehrlos: 1 }); S.egon.blut = blut; S.held.wunden = 3; const b = F.bericht(S, wie), da = Object.keys(b.w).filter(f => K.FAKTEN[f]); assert.ok(da.every(f => kennt.includes(f)), da.join(' ')); assert.equal(da.includes('nl_bein'), wie === 'heim' && blut > 40); assert.equal(da.includes('nl_beinab'), wie === 'heim' && blut < 40); assert.equal(da.includes('nl_egonweg'), wie === 'allein'); }
   }
@@ -67,4 +67,10 @@ test('Zu Fuß: Zum Wrack und zurück kommt, wer liegt, wenn es hell wird, und ar
   const lauf = n => Array.from({ length: 5 }, (_, i) => wrackgang(F, { ...WRACK[n], saat: 211 * (i + 1) }));
   for (const [n, merk, nicht] of [['hilfe', 'nummer_hilfe', 'nummer_fang'], ['selbst', 'nummer_lassen', 'nummer_hilfe'], ['fang', 'nummer_fang', 'nummer_hilfe'], ['ansehen', 'nummer_splitter', 'nummer_fang']]) { const l = lauf(n), h = l.filter(r => r.aus === 'heim'); assert.ok(h.length >= 4, `${n}: ${l.map(r => r.aus)}`); for (const r of h) { assert.ok(r.zeit > 90 && r.zeit < 420, `${n}: ${r.zeit | 0} s`); const w = F.bericht(r.S, 'heim').w; assert.ok(w.nummer && w[merk] && !w[nicht], n); } }
   assert.equal(lauf('laut').filter(r => r.aus === 'heim').length, 0, 'wer nur rennt und schneidet, wird gefangen');
+});
+
+test('Zu Fuß: Durch Berlin kommt man über die Höfe, an der Hand des Vaters oder im Umzug, nur nicht geradeaus', () => {
+  const lauf = (n, z = 3) => Array.from({ length: z }, (_, i) => schleiche(F, { ...ACHSEL[n], ein: 'achsel', bis: 700, saat: 211 * (i + 1) }));
+  for (const [n, merk] of [['hoefe', 'achsel_dran'], ['vater', 'achsel_vater'], ['naht', 'achselstuecke'], ['junge', 'achsel_junge'], ['umzug', '']]) { const h = lauf(n).filter(r => r.aus === 'heim'); assert.ok(h.length >= 2, `${n}: ${h.length} von 3`); for (const r of h) { if (merk) assert.ok(F.bericht(r.S, 'heim').w[merk], `${n}: ${merk}`); assert.equal(r.S.schuesse, 0); } }
+  assert.equal(lauf('stur').filter(r => r.aus === 'heim').length, 0);
 });

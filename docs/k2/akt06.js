@@ -435,5 +435,40 @@ fabrikant (froh): Was könnte Ihr Entwurf tragen? Nur falls einmal jemand fragt.
 ? Den Brief zu den anderen legen. {}
 ?> Es werden mit den Jahren mehr. Alle schreiben, er sei ein guter Kamerad gewesen. Keiner schreibt, was das heißt.
 ` },
+{ id: 'zettel_wieder', ort: 'Berlin', art: 'folge', zeit: '1928-03..1932-12', wenn: 'nebel_zettel & held = hannes & hannes.lebt', t: `
+= brief
+@ stube | du ml +brief barhaupt
+~ Dear Sir, mein Name ist Whitlock. Am 21. März 1918 war ich Gefreiter im sechzehnten Manchester. Eine Stelle in Potsdam hat mir geschrieben, dass an diesem Tag wohl nur eine Besatzung in Frage kommt.
+~ Sie haben uns damals einen Zettel geschickt. Ich habe ihn aufgehoben, weil ich gerade nichts zu lesen hatte. Er lag vierzehn Monate im Lager in meinem Brotbeutel und liegt jetzt in meiner Bibel, beim Buch Hiob, wo ich nie weiterkomme.
+~ Mein Sohn lernt Deutsch und sagt, der Satz sei voller Fehler. Ich habe ihm gesagt, es war der höflichste Satz, den ich an diesem Tag gelesen habe.
+?? Er bittet dich um nichts. Antwortest du ihm?
+? Ja. Du berichtigst die Fehler und schickst ihm den Satz zurück. {englisch, nerven -1}
+?> Zu Weihnachten kommt eine Karte. Der Sohn hat eine Eins bekommen. In Deutsch, schreibt er, nicht in Geschichte.
+? Du legst den Brief zu den anderen, die du nicht beantwortest. {nerven +1}
+?> Manchmal, beim Suchen nach etwas anderem, fällt er dir in die Hand. Dann liest du ihn noch einmal und legst ihn wieder nach unten.
+` },
+{ id: 'rehm_wieder', art: 'folge', zeit: '1926-04..1932-12', wenn: 'neuling_lebt & held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
+@ flugplatz | doppel 60 60 s130 boden steht | rehm27 l nah froh | du r mantel
+> Ein Verkehrsflieger der Lufthansa steigt aus, nimmt die Mütze ab und bleibt vor dir stehen. Er ist breiter geworden. Aber er steckt zwei Finger durch einen Ärmel, der gar kein Loch hat, und wackelt damit.
+rehm27: Vierhunderttausend Kilometer, Herr Leutnant. Und bei Rot halte ich an, das hab ich mir gemerkt.
+> Er hat eine Frau, zwei Töchter und eine Glatze. Die ältere Tochter heißt Hanna. Er sagt, das sei Zufall, und wird rot dabei.
+?? Er fragt, ob du mitkommen willst, nach Königsberg, ein Platz ist frei. Fliegst du mit?
+? Ja, vorn, neben ihm. {nerven -2, blind +1}
+?> Ihr redet drei Stunden lang über Zündkerzen. Beim Aussteigen gibt er dir die Hand, und keiner von euch erwähnt den Kerl mit dem weißen Flugzeug.
+? Nein. Du hast hier zu tun. {nerven -1}
+?> Er versteht das. Beim Start wackelt er mit den Flächen, genau so lange, wie es die Vorschrift gerade noch nicht verbietet.
+` },
+
+{ id: 'heimfeuer', ort: 'Berlin', art: 'folge', zeit: '1926-01..1932-10', wenn: 'riese_bombe & lene.lebt & held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
+@ stube nacht | lene l nah froh | grammophon 50 82 s80 | du r nah barhaupt
+> Der Rundfunk überträgt an diesem Abend aus London. Ein Männerchor singt etwas Langsames, auf Englisch. Lene hat die flache Hand auf den Lautsprecher gelegt. So hört sie Musik, und sie sagt, bei Chören summt es am schönsten.
+> Dann spricht der Ansager. Das Lied heißt „Keep the Home Fires Burning“, haltet die Feuer zu Hause am Brennen. Den Text schrieb eine Mrs. Lena Ford. Sie starb am 7. März 1918 in ihrem Haus in London, mit ihrem Sohn, durch eine deutsche Bombe.
+> Der Chor fängt noch einmal von vorn an. Lene hat dein Gesicht gesehen. Sie schreibt auf den Rand der Programmzeitung: „Was singen sie?“
+?? Es war dieselbe Nacht, und es war eine einzige große Bombe. Ob es deine war, wird dir nie jemand sagen. Was schreibst du ihr auf?
+? Alles: die Wolke, den Hebel, das Licht. {lene.bez +1, nerven -1, schuld +1}
+?> Sie liest es zweimal. Dann nimmt sie deine Hand, legt sie auf den Lautsprecher und ihre darüber, bis das Lied zu Ende ist.
+? „Ein Lied über das Heimkommen.“ {nerven +1}
+?> Sie nickt und lächelt. Es stimmt ja auch. Sie lässt die Hand auf dem Lautsprecher liegen, bis das Summen aufhört.
+` },
 ] });
 })();

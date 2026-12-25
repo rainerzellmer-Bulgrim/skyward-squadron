@@ -9,7 +9,7 @@
 const HUETE = 'schieber schirm feld schiff haube haube0 zylinder homburg damenhut melone kopftuch schwester baske pelzmuetze helm pickel tellerhelm adrian verband barhaupt'.split(' ');
 const MIENEN = 'ernst froh zorn angst traurig muede lacht ruft spricht zu schlaf'.split(' ');
 const DINGE = 'brief umschlag zeitung hut schluessel kanne lampe glas spritze koffer kamera schere gewehr buch kerze pinsel propeller geige stock flasche handschuh'.split(' ');
-const PLATZ = { l: 17, ml: 34, m: 50, mr: 66, r: 83 }, WETTER = 'nacht abend regen schnee rauch brand birken fahne'.split(' ');
+const PLATZ = { l: 17, ml: 34, m: 50, mr: 66, r: 83 }, WETTER = 'mondlos nacht abend regen schnee rauch brand birken fahne'.split(' ');
 /* Was sie tragen: [bis Jahr, Kleid und Hut], der letzte Eintrag gilt weiter */
 const MODE = {
   august: [[1950, 'weste schieber']], mathilde: [[1950, 'kuechenkleid']], lene: [[1919, 'kinderkleid'], [1960, 'kleid']], jonas: [[1914, 'anzug'], [1918, 'feldgrau feld'], [1960, 'anzug']], kaethe: [[1914, 'bluse'], [1960, 'leder']], willi: [[1914, 'schuerze schieber'], [1918, 'feldgrau feld'], [1960, 'kittel schieber']], egon: [[1918, 'offizier schirm'], [1934, 'anzug'], [1945, 'luftwaffe schirm'], [1960, 'anzug']], otto: [[1918, 'kittel'], [1960, 'kittel schieber']], viktor: [[1918, 'feldgrau'], [1960, 'pullover']], lohmann: [[1918, 'offizier'], [1960, 'luftwaffe schirm']], dora: [[1960, 'kleid']], elsbeth: [[1960, 'sommerkleid']], martha: [[1960, 'schwester schwester']], kalle: [[1936, 'pullover'], [1945, 'luftwaffe schiff'], [1960, 'pullover']],
@@ -60,7 +60,7 @@ const BEINE = ['steht', 'geht', 'sitzt', 'kniet'], GROESSE = ['nah', 'halb', 'we
 /* Bildangabe lesen. wer(name) löst Rollen auf */
 function liesBild(t, wer = p => p) {
   const teile = t.split('|').map(x => x.trim().split(/\s+/)), [o, ...rest] = teile, b = { ort: o[0], t: {}, vorn: [], hoch: 0, leute: [], sachen: [], fehler: [] };
-  if (!ORTE[b.ort]) b.fehler.push('Ort ' + b.ort); for (const q of o.slice(1)) if (WETTER.includes(q)) b.t[q] = 1; else if (q[0] === '+' && VORN[q.slice(1)]) b.vorn.push(q.slice(1)); else if (q === 'hoch') b.hoch = 1; else if (q === 'flach') b.hoch = -1; else b.fehler.push('Ort: ' + q);
+  if (!ORTE[b.ort]) b.fehler.push('Ort ' + b.ort); for (const q of o.slice(1)) if (q === 'mondlos') b.t.mond = 0; else if (WETTER.includes(q)) b.t[q] = 1; else if (q[0] === '+' && VORN[q.slice(1)]) b.vorn.push(q.slice(1)); else if (q === 'hoch') b.hoch = 1; else if (q === 'flach') b.hoch = -1; else b.fehler.push('Ort: ' + q);
   for (const [n, ...w] of rest) {
     const zahl = w.filter(x => /^-?\d+$/.test(x)).map(Number);
     if (SACHE[n] || FLUG[n]) { const s = { n, x: zahl[0] ?? 50, y: zahl[1] ?? 80 }; for (const q of w) { const m = q.match(/^([sgrnh])(-?\d+)$/); if (m) s[{ s: 's', g: 'gier', r: 'roll', n: 'nick', h: 'hoch' }[m[1]]] = +m[2]; else if (['boden', 'steht', 'brennt', 'kaputt', 'vorn', 'links'].includes(q)) s[q] = 1; else if (!/^-?\d+$/.test(q)) b.fehler.push(n + ': ' + q); } b.sachen.push(s); continue; }
