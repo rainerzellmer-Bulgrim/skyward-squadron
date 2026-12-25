@@ -507,4 +507,18 @@ tommy (froh): Ich will gar nichts wissen. Ich will mich nur unterhalten.
 ? Nichts. Du lässt eine Fleischmarke auf seinem Tisch liegen. {geld -1}
 ?> Er sieht sie nicht an und legt den Ellenbogen darauf. Dann stimmt euer Haushalt wieder.
 ` },
+{ id: 'peeters40', ort: 'Dinant', art: 'folge', zeit: '1940-05-25..1941-05', wenn: 'hannes.lebt & held = hannes & bei.soldat & bei.front2 & !bei.haft', t: `
+@ bahnhof | alter_ l nah +stock | landser 60 weit | du r +koffer
+> Der Zug steht in Dinant und fährt nicht weiter. Auf der Bank sitzt ein alter Mann mit einem Stock und sieht in den Himmel. Seine Lippen bewegen sich. Er zählt.
+alter_: Einundsechzig heute. Wissen Sie, wie viele es 1921 waren, in ganz Deutschland? Null. Ich habe es selbst aufgeschrieben.
+{wenn komm_nichts}> Du erkennst ihn an der Art, wie er dabei riecht, nicht dich an, sondern die Luft um dich. Commandant Peeters. Zweimal Zucker.
+{wenn komm_teile}> Du erkennst ihn an der Hand, mit der er das Kreuz in die Luft macht, bei jeder Maschine eins. Commandant Peeters. Er hatte Kreide dabei.
+?? Er hat dich nicht erkannt. Sagst du ihm, wer du bist?
+{wenn komm_nichts}? Ja. „Der Motor stand immer genau einen Raum hinter Ihnen.“ {peeters_ja, nerven +1}
+?> Er lacht nicht. Er nickt, als hätte ihm jemand nach neunzehn Jahren eine Rechnung bestätigt. Ich habe es gerochen, sagt er. Ich war nur müde.
+{wenn komm_teile}? Ja. „Sie haben bei uns einen Motor zerschlagen lassen.“ {nerven +1}
+?> Einen, sagt er. Er sieht wieder nach oben. Einen.
+? Nein. Du nimmst deinen Koffer. {schuld +1}
+?> Als der Zug anfährt, zählt er noch. Du siehst an seinem Finger, dass er dich mitgezählt hat.
+` },
 ] });

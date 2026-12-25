@@ -296,7 +296,8 @@ feldwebel: Besser so.
 :gut
 @ treppe | kasulke l nah | du r
 > Die Herren gehen. Frau Kasulke bleibt noch eine Weile stehen.
-kasulke: Der Winter dreiundzwanzig. Da hatte ich Hunger. Und Sie hatten Kartoffeln.
+{wenn kartoffeln | !bill_kasulke}kasulke: Der Winter dreiundzwanzig. Da hatte ich Hunger. Und Sie hatten Kartoffeln.
+{wenn !kartoffeln & bill_kasulke}kasulke: Der Winter dreiundzwanzig. Alle haben mit Papier bezahlt. Und Sie mit Kohlen.
 > Mehr sagt sie nicht. [wahr.kasulke = ja ? [held = lene ? Über dir schwankt die Lampe, obwohl dort niemand wohnt. | Über deiner Decke knarrt es, wo niemand wohnt.] | ]
 {dann kasulke.schuld -1, kasulke_geholfen}
 -> ende

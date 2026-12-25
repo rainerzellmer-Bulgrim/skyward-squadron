@@ -143,8 +143,9 @@ szenen: [
 ?> Sie stehen sehr gerade. Am Nachmittag kommen elf zurück.
 ` },
 { id: 'ostsee_flug', art: 'fest', zeit: '1945-02..1945-04', bei: 'ostsee', t: `
-@ hafen schnee | kind l mantel angst | kind 24 mantel | schwester 36 | herr 55 mantel homburg +koffer | du r
+@ hafen schnee | kind l mantel angst | kind 24 mantel | schwester 36 | herr 55 mantel homburg +koffer | [riga_kolonne & held = hannes ? handwagen 70 60 s50 | koffer 70 60 s50] | du r
 > Mit dem Flugboot holst du Menschen aus dem Kessel über die Ostsee. Zwanzig Kinder aus einem Heim, eine Schwester und ein Mann mit goldenem Parteiabzeichen, der zuerst einsteigt. Das Boot liegt schon bis zu den Fenstern im Wasser. Es ist einer zu viel.
+{wenn riga_kolonne & held = hannes}> Am Kai steht ein Handwagen quer, mit Bettzeug darauf und einer Küchenuhr. Es ist nicht derselbe. Riga ist sechsundzwanzig Jahre her.
 ?? Am Ufer schlagen Granaten ein. Was tust du?
 ? Den Mann mit dem Abzeichen wieder hinauswerfen. {ostsee_gerettet ~martha, gerettet +4, akte +1, ruf_truppe +1} -> flug
 ? Alle mitnehmen und hoffen, dass es abhebt. {ostsee_gerettet ~martha, gerettet +4, nerven +2} -> schwer

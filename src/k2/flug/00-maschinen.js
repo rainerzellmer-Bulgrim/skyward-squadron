@@ -49,6 +49,11 @@ const MASCHINEN = {
   dh9: { n: 'D.H.9', vs: KMH(82), vmax: KMH(178), e: 8.2, steig: 2.3, quer: 46, traege: .58, hart: 2.6, spann: 12.92, ps: 230, motor: 'reihe', mannschaft: 2, nick: [18, 30], zaeh: 28, bogen: [[80, 180, -6, 75], [-180, -80, -6, 75]] },
   w29: { n: 'Hansa-Brandenburg W.29', vs: KMH(84), vmax: KMH(175), e: 7.6, steig: 3.4, quer: 56, traege: .44, hart: 2.8, spann: 13.5, ps: 150, motor: 'reihe', mannschaft: 2, nick: [20, 32], see: 1, zaeh: 30, bogen: [[40, 180, -25, 75], [-180, -40, -25, 75]] },
   r6: { n: 'Staaken R.VI', vs: KMH(80), vmax: KMH(135), e: 7.5, steig: 1, quer: 15, traege: 2.4, hart: 2.7, spann: 42.2, ps: 980, motor: 'reihe', mannschaft: 9, zaeh: 110, bogen: [[-180, 180, -30, 80]] },
+  /* 1919 bis 1923. LVG C.VI: Postmaschine der Deutschen Luft-Reederei. Junkers CL.I (J 10) und F 13: Tiefdecker aus Wellblech, ohne Drähte und ohne Leinen; f13s steht auf Schwimmern */
+  lvg: { n: 'LVG C.VI', vs: KMH(72), vmax: KMH(170), e: 7.2, steig: 2.7, quer: 48, traege: .56, hart: 2.7, spann: 13, ps: 200, motor: 'reihe', mannschaft: 2, nick: [18, 28], zaeh: 28 },
+  cl1: { n: 'Junkers CL.I', vs: KMH(84), vmax: KMH(161), e: 8.4, steig: 3, quer: 52, traege: .48, hart: 2.8, spann: 12.04, ps: 180, motor: 'reihe', mannschaft: 2, nick: [20, 34], zaeh: 46, bogen: [[60, 180, -14, 75], [-180, -60, -14, 75]] },
+  f13: { n: 'Junkers F 13', vs: KMH(82), vmax: KMH(173), e: 7.4, steig: 2.3, quer: 38, traege: .78, hart: 3, spann: 14.8, ps: 185, motor: 'reihe', mannschaft: 2, zaeh: 50 },
+  f13s: { n: 'Junkers F 13 auf Schwimmern', vs: KMH(84), vmax: KMH(160), e: 7, steig: 2, quer: 36, traege: .82, hart: 3, spann: 14.8, ps: 185, motor: 'reihe', mannschaft: 2, see: 1, zaeh: 50 },
   /* Ein Mensch in der Luft: fällt, bis der Schirm aufgeht, danach pendelt er (siehe schwebt in 01-physik.js) */
   schirm: { n: 'Heinecke-Fallschirm', vs: KMH(20), vmax: KMH(200), e: 1, steig: 0, quer: 25, traege: .5, hart: 7, spann: 3, ps: 0, motor: 'keiner', mannschaft: 1, schirm: 1, zaeh: 9 },
   gleiter: { n: 'Hängegleiter', vs: KMH(30), vmax: KMH(62), e: 5.2, steig: 0, quer: 20, traege: .5, hart: 2.4, spann: 7, ps: 0, motor: 'keiner', mannschaft: 1, lauf: 1 },

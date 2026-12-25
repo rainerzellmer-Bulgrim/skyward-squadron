@@ -190,7 +190,7 @@ function einsatz(M, id, ab) {
 }
 function raus() { B.probe = 0; B.nachher = null; B.sagt = ''; b_lies(); menue(); } // zurück ins Menü, das Leben steht wieder dort, wo es gespeichert ist
 /* Alle Einsätze der gebauten Akte, der Reihe nach: { id, akt, d, n Name, art }. B.pakt ist der aufgeschlagene Akt */
-const PROBEN_AKTE = 4, einsatzSzene = id => Object.values(SZ).find(s => new RegExp(`^! ${id}$`, 'm').test(s.t));
+const PROBEN_AKTE = 5, einsatzSzene = id => Object.values(SZ).find(s => new RegExp(`^! ${id}$`, 'm').test(s.t));
 function proben() {
   B.m = 'warten'; Promise.all(Array.from({ length: PROBEN_AKTE + 1 }, (_, i) => k2Lade(i))).then(() => { if (B.m !== 'warten') return; B.proben = Object.entries(EINS).map(([id, E]) => ({ id, akt: einsatzSzene(id).akt, d: E.probe?.d || einsatzSzene(id).z[0], n: E.n, art: E.art })).sort((a, b) => a.d < b.d ? -1 : 1); B.m = 'proben'; }, () => fehler('Die Akten ließen sich nicht laden. Bitte die Verbindung prüfen.', proben));
 }

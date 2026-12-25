@@ -14,7 +14,8 @@
      1918: umsteigen fokd7 (gilt ab dem nächsten sprung) · aussteigen (Hannes springt ab, die Maschine stürzt als „huelle“, danach fliegt er als schirm, siehe schwebt in 01-physik.js) · nebel 45 .95|weg (Nebelmeer bis in diese Höhe) · fieber .6 (das Bild schwimmt, die Uhren lügen) · muede .05 (die Lider fallen zu, je Sekunde; Bewegung hält wach) · tank 60 (Benzin in Sekunden, zeigt die Uhr) · maschinist 2 leck|tot|heil (einer der vier Motoren)
            wann: wucht 6 (so hart war die Landung) · schirmauf · peilung (der Funker hat ein Ergebnis) · gelandetin wald
      auto (wer sonst fliegt): weg x y h x y h … · kreis x y r h · land x y kurs · halt · los (Hannes hat das Steuer) · sturz · kunst x y h · schueler (fliegt, wie schueler(S, p, a) am Flug es sagt)
-   Am Flug dazu: tank Sekunden Benzin · telegraf 1 (vier Motoren, jeder auf halber oder voller Kraft: voll steigt sie und wird heiß) · peil { stationen [[x, y], …], karte [x0, y0, x1, y1], kueste [[x, y, …], …], streu m } Funkpeilung · nebel [h, dichte] · looks { Maschine: aussehen } nach umsteigen · wolken [[x, y, h, r, n], …] Wolkenhaufen (n Ballen) */
+   Am Flug dazu: tank Sekunden Benzin · telegraf 1 (vier Motoren, jeder auf halber oder voller Kraft: voll steigt sie und wird heiß) · peil { stationen [[x, y], …], karte [x0, y0, x1, y1], kueste [[x, y, …], …], streu m } Funkpeilung · nebel [h, dichte] · looks { Maschine: aussehen } nach umsteigen · wolken [[x, y, h, r, n], …] Wolkenhaufen (n Ballen)
+   1919 bis 1923: liegen 'reisig' (so liegt da, was als Sack gefallen ist) · S.vereist 1 (der Höhenmesser klemmt) · ring_(S, Füllung, Text, Zeichen, Warnung) im takt zeigt einen Ring oben im Bild · kolTreffer(S) zählt Schüsse auf die Kolonne (beide in 45-post19.js) */
 const ZAHL_ = /^-?\d/;
 function ortVon(S, n) { const o = S.D.orte?.[n]; if (o) return o; if (n === 'du') return [S.p.x, S.p.y]; const a = S.andere[n]?.p || S.figuren[n]; if (a) return [a.x, a.y]; if (S.D.figuren?.[n] || S.D.andere?.[n]) return [1e6, 1e6]; throw new Error('Ort unbekannt: ' + n); }
 const weg_ = (a, b, x, y) => Math.hypot(a - x, b - y);
@@ -52,7 +53,7 @@ function mach(S, a) {
   }
 }
 /* Marschkolonne: Länge der Teile in Metern, Ort auf der Straße */
-const KOL = { zug: 34, marsch: 34, lkw: 13, klavier: 13, lauf: 30, geschuetz: 17, wagen: 13, reiter: 7, luecke: 26, lok: 17, personen: 13, gueter: 9, zeltwagen: 11, filmwagen: 11, kisten: 11, flachrot: 11, flachgelb: 11, flachspirale: 11, flachstreif: 11, flachblau: 11 };
+const KOL = { zug: 34, marsch: 34, lkw: 13, klavier: 13, lauf: 30, geschuetz: 17, wagen: 13, reiter: 7, luecke: 26, lok: 17, personen: 13, gueter: 9, zeltwagen: 11, filmwagen: 11, kisten: 11, flachrot: 11, flachgelb: 11, flachspirale: 11, flachstreif: 11, flachblau: 11, demo: 34, fluecht: 30 };
 const kolOrt = (S, s) => streckenort(S.D.kolonne.p, s);
 function streckenort(P, s) { for (let i = 0; i + 3 < P.length; i += 2) { const dx = P[i + 2] - P[i], dy = P[i + 3] - P[i + 1], l = Math.hypot(dx, dy); if (s <= l || i + 5 > P.length) return [P[i] + dx * s / l, P[i + 1] + dy * s / l, Math.atan2(dx, dy)]; s -= l; } }
 const er = (S, was, o = {}) => { S.er[was] = S.t; S.fx.push({ art: was, x: S.p.x, y: S.p.y, h: S.p.h, ...o }); };

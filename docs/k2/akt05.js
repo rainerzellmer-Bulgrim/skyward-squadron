@@ -1,10 +1,10 @@
 (() => {
 'use strict';
-/* Akt V: Splitter, 1919–1923. Zeitraffer-Fassung.
+/* Akt V: Splitter, 1919 bis 1923. Zehn Flüge, drei Einsätze zu Fuß und drei Handwerksspiele; je nach Station kommen andere davon vor.
    erbe: Wege für alle, die nach dem Tod von Hannes die Akte weiterführen (Lene, Partner, Kinder). */
 K2.akt({ nr: 5, titel: 'Splitter', zeit: '1919-02..1923', frage: 'Wovon haben Sie gelebt?',
 kalender: { // Tage, an denen man nur an einem Ort sein kann: [was los ist, Frage]
-  '1923-11-09': ['Ein Brot kostet heute zweihundert Milliarden Mark, und morgen kostet es mehr. In München haben Hitler und seine Leute in der Nacht die Regierung für abgesetzt erklärt. Mittags wollen sie durch die Stadt marschieren.', 'Was tust du an diesem Freitag?'],
+  '1923-11-09': ['Ein Brot kostet heute hundertvierzig Milliarden Mark, und morgen kostet es mehr. In München haben Hitler und seine Leute in der Nacht die Regierung für abgesetzt erklärt. Mittags wollen sie durch die Stadt marschieren.', 'Was tust du an diesem Freitag?'],
 },
 fakten: {
   beute_post: 'Du hast der Mutter von Aske die letzte Seite aus seinem Notizbuch geschickt.', beute_offen: 'Du hast der Mutter von Aske geschrieben, dass du ihn abgeschossen hast. Sie hat geantwortet.',
@@ -13,6 +13,105 @@ fakten: {
   dorf: 'Du warst dabei, als im Baltikum ein Dorf angezündet wurde.', dorf_gegangen: 'Du bist im Baltikum desertiert, als ein Dorf brennen sollte.', schmuggel: 'Du hast 1921 geschmuggelt.', kartoffeln: 'Du hast im Winter 1923 deine Kartoffeln mit Frau Kasulke geteilt.', kartoffeln_nein: 'Du hast im Winter 1923 Frau Kasulke vor der Tür stehen lassen.',
   willi_geholt: 'Du hast Willi 1919 aus einem umstellten Haus geholt.', willi_gelassen: 'Du hast Willi 1919 in einem umstellten Haus gelassen.', spanisch: 'Du hast in Kolumbien Spanisch gelernt.', interview: 'Dora Lewin hat über dich geschrieben.',
   odeonsplatz: 'Du warst am 9. November 1923 am Odeonsplatz.', vorstrafe: 'Du bist wegen Schmuggels vorbestraft.', helm_gesehen: 'Du hast 1920 zum ersten Mal das Zeichen auf den Helmen gesehen.', russisch: 'Du hast in Moskau Russisch gelernt.', geige: 'Du hast ein Wohnzimmer voller Sachen, die andere 1923 verkaufen mussten.',
+  post_zeitung: 'Du hast im Februar 1919 mitten im Streik Zeitungen über Wittenberg abgeworfen.', post_durch: 'Du bist im Februar 1919 mit der ersten Luftpost durch den Schnee geflogen.', post_gewartet: 'Du hast im Februar 1919 mit der Luftpost auf einem Feld gewartet, bis der Schnee vorbei war.',
+  kopf_bombe: 'Du hast am 6. März 1919 eine Bombe auf die Frankfurter Allee geworfen.', kopf_tor: 'Deine Bombe hat am 6. März 1919 eine Sperre getroffen, hinter der hundert Menschen standen.', kopf_zettel: 'Du hast am 6. März 1919 die Leute hinter einer Barrikade gewarnt, mit einem Zettel um deinen Schraubenschlüssel.', kopf_mit: 'Du hast am 6. März 1919 über Berlin den Bombenhebel nicht gezogen und gesagt, er klemme.',
+  dora_werkstatt: 'Dora Lewin hat 1920 aus der Luft fotografiert, wie dein Vater feilt.', dora_mauer: 'Dora Lewin hat 1920 mit dir die Friedhofsmauer von Lichtenberg fotografiert, an der im März 1919 Menschen erschossen wurden.', dora_brot: 'Dora Lewin hat 1920 mit dir die Brotschlange von oben fotografiert.',
+  riga_kolonne: 'Du hast im Mai 1919 hinter Riga eine Straße beschossen, auf der auch Flüchtlinge gingen.', riga_gelassen: 'Du hast im Mai 1919 hinter Riga nicht auf die Straße geschossen, auf der auch Flüchtlinge gingen.',
+  kaunas_geliefert: 'Du hast 1921 Gewehre nach Litauen geflogen und gewusst, dass es Gewehre sind.', kaunas_memel: 'Du hast 1921 vier Kisten Gewehre in die Memel geworfen.', kaunas_zurueck: 'Du hast 1921 vier Kisten Gewehre zurückgebracht.', kaunas_wache: 'Die litauische Grenzwache hat dich 1921 mit Gewehren an Bord erwischt.',
+  fahrgaeste_durch: 'Du bist 1922 mit vier Fahrgästen durch ein Gewitter geflogen.', fahrgaeste_ruhig: 'Du hast 1922 vier Fahrgäste so ruhig geflogen, dass sie es kaum gemerkt haben.', fahrgaeste_elend: 'Bei dir haben 1922 alle vier Fahrgäste die Tüte gebraucht.',
+  lohn_frueh: 'Du hast am 9. November 1923 den Lohn für ein ganzes Werk gebracht, bevor er verfiel.', lohn_spaet: 'Du hast am 9. November 1923 den Lohn für ein ganzes Werk gebracht, als er schon verfallen war.',
+  fluss_geholt: 'Du hast auf dem Magdalena einen Käfersammler von einer Sandbank geholt.', fluss_post: 'Du hast auf dem Magdalena einem Mann den Postsack zugeworfen, und er hat damit ein Krokodil vertrieben.', fluss_vorbei: 'Du bist auf dem Magdalena an einem Mann vorbeigeflogen, der um Hilfe winkte.',
+  flugtag_gestoppt: 'Du hast 1922 die Kunstfliegerin Resi Thaler heruntergewinkt, bevor ihr die Fläche brach.', flugtag_absturz: 'Du hast 1922 gesehen, dass an Resi Thalers Maschine ein Draht gerissen war. Sie ist abgestürzt.', flugtag_leine: 'Du bist 1922 unter einer Wimpelleine hindurchgeflogen.', flugtag_mehl: 'Du hast 1922 vor Publikum einen Mehlsack genau in den Kreis geworfen.',
+  kufen_serum: 'Du hast im Februar 1923 Serum in ein eingeschneites russisches Dorf geflogen. Fünf Kinder hatten Diphtherie.', kufen_kalt: 'Dir ist im Februar 1923 in einem russischen Dorf der Motor eingefroren.',
+  komm_nichts: 'Die Kommission hat 1921 in eurer Werkstatt nichts gefunden, obwohl alles da war.', komm_teile: 'Die Kommission hat 1921 in eurer Werkstatt verbotene Flugzeugteile gefunden.',
+  orgel_gut: 'Du hast 1922 mit deinem Vater und Lene eine Orgel gestimmt. Sie klang rein.', orgel_schief: 'Du hast 1922 mit deinem Vater und Lene eine Orgel gestimmt. Nicht jede Pfeife stimmte danach.',
+  bill_kasulke: 'Du hast Frau Kasulke 1923 ihre zweihundert Mark in Kohlen und Kartoffeln zurückgezahlt, nach dem alten Wert.', bill_papier: 'Du hast Frau Kasulke 1923 ihre zweihundert Mark in Papier zurückgezahlt, als sie nichts mehr wert waren.', bill_offen: 'Du bist Frau Kasulke 1923 zweihundert Mark schuldig geblieben.',
+  bill_witwe: 'Du hast 1923 einer Näherin die Maschine umsonst gerichtet.', bill_klavier: 'Du hast 1923 eine Orgel repariert und dafür ein Klavier bekommen.', bill_dollar: 'Bei euch wurden 1923 verbotene Dollars gefunden.', peeters_ja: 'Du hast dem Belgier Peeters 1940 gesagt, wo ihr 1921 den Motor versteckt hattet.', mantel_geld: 'In deinem Wintermantel ist ein Futter aus Tausendmarkscheinen.',
+  resi_wieder: 'Resi Thaler hat dir die Hälfte des Drahtes geschenkt, der sie 1922 fast umgebracht hätte.', kaefer: 'In Bogotá steckt ein Käfer im Museum, der nach dir heißt.', ei: 'Ein Arzt im Lager war eines der fünf Kinder, denen du 1923 das Serum gebracht hast.', schluessel_heim: 'Dein Schraubenschlüssel aus der Frankfurter Allee ist zu deinem Vater zurückgekommen.',
+},
+einsaetze: {
+  post19: { modul: 'flug', n: 'Post nach Weimar', art: 'Flug', wahl: ['Einsteigen. Zwei Säcke, ein Bündel, immer den Gleisen nach.', 'Den Vormittag nur erzählen lassen.'], laedt: 'Jemand knotet die Säcke mit Hosenträgern fest …', probe: { stn: 'post' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Vormittag am 26. Februar 1919, wenn er zur Luftpost gegangen ist.', meldet: 'post_zeitung post_durch post_gewartet', raffer: [
+    { g: 4, aus: 'heim', w: 'post_zeitung, post_durch', zahl: {}, t: 'Kein Zug fährt, kein Schlot raucht. Über Wittenberg wirfst du das Zeitungsbündel ab, und ein Junge fängt es auf der Wiese. Dann kommt der Schnee wie eine Wand. Irgendwo darin stehen neun Schlote, hundert Meter hoch. Du siehst sie, als du sie riechst. In Weimar ist es fast Mittag.' },
+    { g: 2, aus: 'spaet', w: 'post_zeitung, post_gewartet', zahl: {}, t: 'Kein Zug fährt, kein Schlot raucht. Über Wittenberg wirfst du das Zeitungsbündel ab. Dann kommt der Schnee wie eine Wand. Du landest auf einem Acker, sitzt eine Stunde unter der Fläche und isst Rübensirup mit einem Bauern. In Weimar ist es Abend, als du ankommst.' },
+    { g: 0.6, aus: 'not', w: 'post_durch', zahl: {}, t: 'Im Schnee verlierst du die Gleise. Als der Motor zu stottern beginnt, nimmst du das erste Feld, das weit genug ist.' },
+    { g: 0.3, aus: 'bruch', w: '', zahl: {}, t: 'Im Schnee siehst du das Feld, die Hecke aber erst danach.' } ] },
+  koepfe: { modul: 'flug', n: 'Kopfzahlen', art: 'Flug', wahl: ['Einsteigen und zählen.', 'Den Mittag nur erzählen lassen.'], laedt: 'Der Hauptmann spitzt seinen Bleistift …', probe: { stn: 'poli' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Mittag am 6. März 1919, wenn er zu den Fliegern der Polizei gegangen ist.', meldet: 'kopf_bombe kopf_tor kopf_zettel kopf_mit', raffer: [
+    { g: 2, aus: 'heim', w: 'kopf_mit', zahl: {}, t: 'Du kreist über der Frankfurter Allee, und der Hauptmann zählt. Vor einer umgestürzten Straßenbahn soll der Zug der Arbeiter stehen bleiben, und unter deinen Flächen hängen zwei Bomben. Der Hebel klemmt, sagst du. Er schreibt es auf, und deinen Namen daneben.' },
+    { g: 1.5, aus: 'heim', w: 'kopf_zettel', zahl: {}, t: 'Du kreist über der Frankfurter Allee, und der Hauptmann zählt. Hinter einer umgestürzten Straßenbahn stehen hundert Mann. Unter deinen Flächen hängen zwei Bomben. Du wickelst einen Zettel um deinen Schraubenschlüssel und wirfst den. Von oben siehst du, wie einer ihn aufhebt und wie sie anfangen zu laufen.' },
+    { g: 1.2, aus: 'heim', w: 'kopf_bombe, kopf_tor', zahl: {}, t: 'Du kreist über der Frankfurter Allee, und der Hauptmann zählt. Hinter einer umgestürzten Straßenbahn stehen hundert Mann. Er zeigt auf den Hebel. Du ziehst ihn. Wo eben noch Leute standen, ist ein heller Fleck auf dem Pflaster.' },
+    { g: .7, aus: 'heim', w: 'kopf_bombe', zahl: {}, t: 'Du kreist über der Frankfurter Allee, und der Hauptmann zählt. Hinter einer umgestürzten Straßenbahn stehen hundert Mann. Er zeigt auf den Hebel. Du ziehst ihn, eine halbe Sekunde zu spät. Sie schlägt in ein Dach. Da wohnt jemand, sagt der Hauptmann, schade.' },
+    { g: .4, aus: 'not', w: '', zahl: {}, t: 'Aus einem Dachfenster schießt jemand auf euch, und er trifft den Kühler. Ihr kommt bis zu einem Rieselfeld.' },
+    { g: 0.3, aus: 'bruch', w: '', zahl: {}, t: 'Aus einem Dachfenster schießt jemand auf euch. Du kommst bis zum Platz, aber nicht ganz auf ihn hinauf.' } ] },
+  dora: { modul: 'flug', n: 'Vier Platten', art: 'Flug', wahl: ['Einsteigen und ihr Berlin zeigen.', 'Den Vormittag nur erzählen lassen.'], laedt: 'Sie bindet sich die Haube zu, falsch herum …', probe: { stn: 'werkst', r: { reporterin: 'dora' } },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Vormittag zwischen 1920 und 1922, wenn er in der Nähe von Berlin ist.', meldet: 'dora_werkstatt dora_mauer dora_brot', raffer: [
+    { g: 2, aus: 'heim', w: 'dora_werkstatt, dora_mauer', zahl: {}, t: 'Vier Platten, eine halbe Stunde Benzin. Du zeigst ihr den Hof in Treptow, in dem dein Vater feilt und nicht hochsieht. Dann fragt sie nach der Friedhofsmauer in Lichtenberg. Davor liegen Blumen. Darin sind Löcher, in Brusthöhe. Noch einmal, sagt sie. Tiefer.' },
+    { g: 2, aus: 'heim', w: 'dora_werkstatt, dora_brot', zahl: {}, t: 'Vier Platten, eine halbe Stunde Benzin. Du zeigst ihr den Hof in Treptow, in dem dein Vater feilt und nicht hochsieht. Dann eine Schlange vor einem Bäcker, um zwei Ecken herum. Die vorn stehen, stehen seit fünf, sagt sie. Sie stand gestern selbst dort.' },
+    { g: 1.5, aus: 'heim', w: 'dora_mauer, dora_brot', zahl: {}, t: 'Vier Platten, eine halbe Stunde Benzin. Sie will die Friedhofsmauer in Lichtenberg sehen, mit den Löchern in Brusthöhe, und danach die Schlange vor einem Bäcker, um zwei Ecken herum. Vom Rest der Stadt fotografiert sie nur deinen Hinterkopf.' },
+    { g: 0.5, aus: 'not', w: 'dora_mauer', zahl: {}, t: 'Sie sagt: noch einmal, tiefer. Du fliegst noch einmal, tiefer. Danach ist der Tank leer, und ihr steht auf einem Kartoffelfeld und lacht, sie zuerst.' },
+    { g: 0.2, aus: 'bruch', w: '', zahl: {}, t: 'Beim Landen reißt ein Rad ab. Ihr Apparat ist heil, denn sie hat sich darum herumgelegt.' } ] },
+  riga19: { modul: 'flug', n: 'Die Brücke', art: 'Flug', wahl: ['Einsteigen, mit Osse hinten am Gewehr.', 'Den Mittag nur erzählen lassen.'], laedt: 'Das Wellblech ist heiß von der Sonne …', probe: { stn: 'balt' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Mittag am 22. Mai 1919, wenn er ins Baltikum gegangen ist. Riga fällt an diesem Tag in jedem Fall.', meldet: 'riga_kolonne riga_gelassen', raffer: [
+    { g: 3, aus: 'heim', w: 'riga_gelassen', zahl: {}, t: 'Die Holzbrücke über die Düna steht noch. Ihr haltet die Gewehre am Ufer nieder, und unter euch läuft die Landeswehr hinüber. Dahinter ist die Landstraße voll. Osse sagt, das seien Rote. Du siehst einen Handwagen, Bettzeug und eine Frau mit einem Kind. Du sagst, das Gewehr klemmt.' },
+    { g: 2.5, aus: 'heim', w: 'riga_kolonne', zahl: {}, t: 'Die Holzbrücke über die Düna steht noch. Ihr haltet die Gewehre am Ufer nieder, und unter euch läuft die Landeswehr hinüber. Dahinter ist die Landstraße voll. Osse sagt, das seien Rote, und du fliegst der Länge nach darüber. Ein Handwagen bleibt quer stehen. Daneben steht jemand, der nicht in den Graben gelaufen ist.' },
+    { g: 0.5, aus: 'not', w: 'riga_gelassen', zahl: {}, t: 'Über der Brücke trifft euch das dritte Gewehr. Ihr landet auf einer Wiese bei den eigenen Leuten.' },
+    { g: 0.3, aus: 'bruch', w: '', zahl: {wunde: 1}, t: 'Über der Brücke trifft euch das dritte Gewehr. Wellblech brennt nicht, sagt Osse, als ihr daneben im Gras liegt. Es verbiegt sich nur.' } ] },
+  kaunas: { modul: 'flug', n: 'Ladung für Kaunas', art: 'Flug', wahl: ['Einsteigen, ohne Licht.', 'Die Nacht nur erzählen lassen.'], laedt: 'Vier Kisten, und der Schwanz hängt durch …', probe: { stn: 'osth', r: { kommissar: 'maass' } },
+    schluss: 'Im Leben von Hannes Wieland kommt diese Nacht 1921, wenn er knapp bei Kasse ist oder zu gut bei Kasse. Danach steht Kommissar Maaß an der Halle.', meldet: 'kaunas_geliefert kaunas_memel kaunas_zurueck kaunas_wache', raffer: [
+    { g: 3, aus: 'heim', w: 'kaunas_geliefert', zahl: {}, t: 'Über der Grenze macht es hinter dir klonk. Eine Kiste ist aufgegangen, und darin liegen keine Nähmaschinen, sondern Gewehre. Drei Lampen brennen im Dreieck auf einer Wiese. Du landest. Keiner sagt etwas. Vier Kisten, vier Mal ein Ächzen, ein Umschlag.' },
+    { g: 2, aus: 'heim', w: 'kaunas_memel', zahl: {}, t: 'Über der Grenze macht es hinter dir klonk. Eine Kiste ist aufgegangen, und darin liegen keine Nähmaschinen, sondern Gewehre. Über der Memel ziehst du den Riegel. Eins, zwei, drei, vier. Von oben hört man nicht einmal, wie es klatscht.' },
+    { g: 1.5, aus: 'heim', w: 'kaunas_zurueck', zahl: {}, t: 'Über der Grenze macht es hinter dir klonk. Eine Kiste ist aufgegangen, und darin liegen keine Nähmaschinen, sondern Gewehre. Du drehst um. Soll er sie selbst hinübertragen, seine Nähmaschinen.' },
+    { g: 1, aus: 'erwischt', w: 'kaunas_wache', zahl: {}, t: 'Drei Lampen im Dreieck, hat der Mann gesagt. Es sind zwei. Du siehst es, als die Räder schon rollen. Dahinter stehen Männer mit einem Reiter auf der Mütze.' },
+    { g: 0.4, aus: 'not', w: '', zahl: {}, t: 'Der Motor verträgt hundertfünfzig Kilo zu viel nicht. Er setzt über einem Rübenfeld aus, zum Glück diesseits der Grenze.' },
+    { g: 0.2, aus: 'bruch', w: '', zahl: {}, t: 'Mit so viel Last am Schwanz kommt das Ende der Wiese früher, als du gedacht hast.' } ] },
+  fahrgaeste: { modul: 'flug', n: 'Vier Fahrgäste', art: 'Flug', wahl: ['Einsteigen. Hinten sitzen Leute.', 'Den Nachmittag nur erzählen lassen.'], laedt: 'Vier Tüten, vier Portionen Watte …', probe: { stn: 'junk' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Nachmittag im Juli 1922, wenn er bei Junkers Fahrgäste fliegt.', meldet: 'fahrgaeste_durch fahrgaeste_ruhig fahrgaeste_elend', raffer: [
+    { g: 3, aus: 'heim', w: 'fahrgaeste_ruhig', zahl: {}, t: 'Über dem Fläming steht es schwarz, genau auf der Linie. Du fliegst außen herum. Der Kommerzienrat sieht auf die Uhr, der Dackel schläft, und Frau Schulze entdeckt den Müggelsee.' },
+    { g: 2, aus: 'heim', w: 'fahrgaeste_durch, fahrgaeste_elend', zahl: {}, t: 'Über dem Fläming steht es schwarz, genau auf der Linie. Der Kommerzienrat hat um fünf einen Termin, also fliegst du hindurch. Danach fragt er nicht mehr nach der Uhr. Er fragt nach einer Bank zum Sitzen.' },
+    { g: 0.5, aus: 'not', w: '', zahl: {}, t: 'Über dem Fläming schlägt der Hagel den Vergaser zu. Du setzt alle vier auf eine Wiese. Frau Schulze pflückt Kamille, bis der Mechaniker kommt.' },
+    { g: 0.2, aus: 'bruch', w: 'fahrgaeste_elend', zahl: {}, t: 'Zu schräg, zu schnell, zu spät. Die Kabine hält. Das ist das Gute an Wellblech.' } ] },
+  lohngeld: { modul: 'flug', n: 'Lohngeld', art: 'Flug', wahl: ['Einsteigen. Um zwei kommt der neue Kurs.', 'Den Mittag nur erzählen lassen.'], laedt: 'Neun Kisten, und die Farbe klebt noch …', probe: { stn: 'junk' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Mittag am 9. November 1923, wenn er bei Junkers ist und nicht nach München fährt.', meldet: 'lohn_frueh lohn_spaet', raffer: [
+    { g: 3, aus: 'heim', w: 'lohn_frueh', zahl: {brote: 8000}, t: 'Neun Kisten voller Geld, und jede Minute ist es weniger wert. Über dem Fläming liegt die Wolke auf den Bäumen. Du fliegst darunter hindurch, dicht über den Wipfeln, und hinten schneit es Milliarden. Fünf Minuten vor dem neuen Kurs rollst du vor das Tor.' },
+    { g: 2, aus: 'heim', w: 'lohn_spaet', zahl: {brote: 5000}, t: 'Neun Kisten voller Geld, und jede Minute ist es weniger wert. Über dem Fläming liegt die Wolke auf den Bäumen. Du fliegst im Norden herum. Als du vor das Tor rollst, hat der Bäcker gerade die Tafel gewischt.' },
+    { g: 0.5, aus: 'not', w: 'lohn_spaet', zahl: {brote: 2000}, t: 'Im Nebel nimmst du die erste Lichtung. Der Kassierer hält einen Bauern mit Pferdewagen an und bietet ihm zwei Billionen. Der Bauer will lieber seine Schuhe.' },
+    { g: 0.2, aus: 'bruch', w: 'lohn_spaet', zahl: {brote: 0}, t: 'Zwischen den Tannen war Platz für ein Flugzeug. Zwischen der letzten und der vorletzten nicht.' } ] },
+  magdalena: { modul: 'flug', n: 'Río Magdalena', art: 'Flug', wahl: ['Einsteigen, den Fluss hinauf.', 'Den Morgen nur erzählen lassen.'], laedt: 'Der Mechaniker zählt die Schwimmer, es sind zwei …', probe: { stn: 'kol' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Morgen zwischen 1920 und 1923, wenn er nach Kolumbien gegangen ist.', meldet: 'fluss_geholt fluss_post fluss_vorbei', raffer: [
+    { g: 3, aus: 'heim', w: 'fluss_geholt', zahl: {}, t: 'Du setzt auf dem braunen Wasser auf, zwischen treibenden Stämmen, und stellst den Motor ab, damit er sich herantraut. Der Mann watet los. Etwas neben ihm watet auch. Ihr zieht ihn auf den Schwimmer, mitsamt seinem Buch.' },
+    { g: 2, aus: 'heim', w: 'fluss_post', zahl: {}, t: 'Zu viel Holz im Wasser. Du fliegst tief über die Sandbank und wirfst ihm den Postsack zu, zwanzig Kilo Briefe. Er schwingt ihn wie einen Hammer. In Calamar schicken sie ein Boot.' },
+    { g: 0.8, aus: 'heim', w: 'fluss_vorbei', zahl: {}, t: 'Zu viel Holz im Wasser, zu viel Post an Bord. Du wackelst mit den Flächen, damit er weiß, dass ihr ihn gesehen habt. In Calamar schicken sie ein Boot.' },
+    { g: 0.4, aus: 'not', w: '', zahl: {}, t: 'Der Motor setzt aus. Ein Fluss ist eine lange Landebahn. Vier Stunden später schleppt euch ein Raddampfer ab, und der Kapitän spricht von Fracht.' },
+    { g: 0.2, aus: 'bruch', w: '', zahl: {}, t: 'Einer der Stämme war länger, als er aussah.' } ] },
+  flugtag: { modul: 'flug', n: 'Flugtag', art: 'Flug', wahl: ['Einsteigen. Zehntausend sehen zu.', 'Den Sonntag nur erzählen lassen.'], laedt: 'Die Kapelle stimmt, der Direktor auch, seine Stimme …', probe: { stn: 'zirk' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Sonntag im August 1922, wenn er mit dem Flugzirkus zieht.', meldet: 'flugtag_gestoppt flugtag_absturz flugtag_leine flugtag_mehl', raffer: [
+    { g: 3, aus: 'heim', w: 'flugtag_gestoppt, flugtag_mehl', zahl: {}, t: 'Vier Ballons, ein Mehlsack genau in den Kreis. Dann fliegst du neben Resi her und siehst den Draht, der flattert, wo keiner flattern dürfte. Daumen nach unten. Noch einmal, größer. Sie hört auf zu lachen und landet.' },
+    { g: 1.5, aus: 'heim', w: 'flugtag_absturz, flugtag_leine', zahl: {}, t: 'Vier Ballons, einmal unter der Wimpelleine durch. Dann fliegst du neben Resi her und siehst den Draht, der flattert, wo keiner flattern dürfte. Du denkst, sie weiß es. Sie zieht hoch zum Looping, und oben faltet sich die Fläche zusammen wie ein Brief.' },
+    { g: 0.4, aus: 'not', w: '', zahl: {}, t: 'Der dritte Ballon wickelt sich um deinen Vergaser. Die Menge hält es für einen Teil des Programms.' },
+    { g: 0.2, aus: 'bruch', w: 'flugtag_leine', zahl: {}, t: 'Unter der Wimpelleine durch. Die Leine kommt mit.' } ] },
+  kufen: { modul: 'flug', n: 'Auf Kufen', art: 'Flug', wahl: ['Einsteigen. Eine Ärztin, eine Kiste, einunddreißig Grad Kälte.', 'Den Tag nur erzählen lassen.'], laedt: 'Das Öl kommt vom Ofen und riecht nach Suppe …', probe: { stn: 'mosk' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Tag im Februar 1923, wenn er für Junkers nach Moskau gegangen ist.', meldet: 'kufen_serum kufen_kalt', raffer: [
+    { g: 3, aus: 'heim', w: 'kufen_serum', zahl: {}, t: 'Oben weiß, unten weiß, und der Höhenmesser ist eingefroren. Die Ärztin wirft Tannenzweige ab, damit du siehst, wo unten ist. Neben den Zweigen setzt du auf. Du lässt den Motor laufen, bis sie bei allen fünf Kindern war. Zum Abschied legt dir ein Alter ein Ei in den Schoß, noch warm.' },
+    { g: 1.5, aus: 'bleibt', w: 'kufen_serum, kufen_kalt', zahl: {}, t: 'Oben weiß, unten weiß. Neben den Tannenzweigen setzt du auf. Du stellst den Motor ab, um zu tragen zu helfen, und danach dreht er sich nicht mehr, als hätte ihn jemand in Beton gegossen.' },
+    { g: 0.5, aus: 'not', w: '', zahl: {}, t: 'Der Vergaser vereist über dem Wald. Du setzt auf einen zugefrorenen Fluss, und die Ärztin geht die letzten Werst zu Fuß, die Kiste unter dem Mantel.' },
+    { g: 0.2, aus: 'bruch', w: '', zahl: {}, t: 'Weiß ist keine Farbe, in der man Entfernungen sieht.' } ] },
+  kommission: { modul: 'flug', n: 'Die Kommission', art: 'Handwerk', wahl: ['Tragen helfen, immer einen Raum voraus.', 'Den Vormittag nur erzählen lassen.'], laedt: 'Ein Wagen mit belgischem Wimpel biegt in den Hof …', probe: { stn: 'werkst' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Vormittag im Juni 1921, wenn er mit seinem Vater die Werkstatt hat oder in Berlin in der Fabrik arbeitet.', meldet: 'komm_nichts komm_teile', raffer: [
+    { g: 2.5, aus: 'sauber', w: 'komm_nichts', zahl: { fund: 0 }, t: 'Er geht von der Halle ins Lager, vom Lager in den Keller, vom Keller in die Schmiede. Ihr geht immer einen Raum voraus, mit einem Motor zwischen euch. Zweimal bietet dein Vater ihm Kaffee an. Er nimmt beide Male Zucker.' },
+    { g: 3, aus: 'halb', w: 'komm_teile', zahl: { fund: 2 }, t: 'Ihr tragt einen Motor zweimal im Kreis um ihn herum. Beim dritten Mal dreht er sich um und sieht zur falschen Tür. Zwei Kreidekreuze.' },
+    { g: 1, aus: 'voll', w: 'komm_teile', zahl: { fund: 4 }, t: 'Ihr stellt alles in den Kohlenkeller, und dort geht er zuerst hin.' } ] },
+  orgel: { modul: 'flug', n: 'Pfeifen aus Zink', art: 'Handwerk', wahl: ['Selbst stimmen. Man kann es hören, und man kann es sehen.', 'Den Abend auf der Empore nur erzählen lassen.'], laedt: 'Lene legt die Hand an die größte Pfeife …', probe: { stn: 'werkst' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Abend im Herbst 1922, wenn er mit seinem Vater die Werkstatt hat oder in Berlin in der Fabrik arbeitet.', meldet: 'orgel_gut orgel_schief', raffer: [
+    { g: 3, aus: 'rein', w: 'orgel_gut', zahl: { schief: 0 }, t: 'Zwei Töne, die streiten, zittern. Du schiebst den Ring, und das Zittern wird langsamer, bis es atmet, und dann steht es still. Lene hat die Hand an der Pfeife und nickt jedes Mal ein wenig früher, als dein Vater es hört.' },
+    { g: 1.5, aus: 'schief', w: 'orgel_schief', zahl: { schief: 1 }, t: 'Zwei Töne, die streiten, zittern. Bei der letzten Pfeife sind deine Hände müde, und das Zittern hört nicht ganz auf. Lene hebt einen Finger. Es wird dunkel, und morgen ist Erntedank.' } ] },
+  billionen: { modul: 'flug', n: 'Billionen', art: 'Wirtschaft', wahl: ['Das Kassenbuch aufschlagen und selbst rechnen.', 'Das Jahr nur erzählen lassen.'], laedt: 'Dein Vater spitzt den Bleistift und schreibt eine Null …', probe: { stn: 'werkst', r: { nachbarin: 'kasulke' } },
+    schluss: 'Im Leben von Hannes Wieland kommt dieses Buch im November 1923, wenn er mit seinem Vater die Werkstatt hat oder in Berlin in der Fabrik arbeitet.', meldet: 'bill_kasulke bill_papier bill_offen bill_witwe bill_klavier bill_dollar', raffer: [
+    { g: 2, aus: 'satt', w: 'bill_kasulke, bill_witwe', zahl: { gold: 31 }, t: 'Acht Kunden zwischen Januar und November. Ihr nehmt Kartoffeln, Kohlen und Draht, und was an Geld kommt, ist vor zwölf wieder draußen. Frau Kasulke bekommt ihre zweihundert Mark in Kohlen, Zentner für Zentner.' },
+    { g: 2, aus: 'knapp', w: 'bill_papier, bill_klavier', zahl: { gold: 15 }, t: 'Acht Kunden zwischen Januar und November. Der Fabrikant zahlt mit einem Scheck, und als die Bank ihn einlöst, reicht es für einen Hering. Der Pfarrer zahlt mit einem Klavier. Frau Kasulke bekommt ihre zweihundert Mark auf den Tisch. Eine Briefmarke kostet hundert Millionen.' },
+    { g: 1.5, aus: 'knapp', w: 'bill_kasulke, bill_dollar', zahl: { gold: 11 }, t: 'Acht Kunden zwischen Januar und November. Einmal sind es sechs Dollar, und am selben Abend stehen zwei Herren in der Werkstatt und sehen in den Vergaser. Aber Frau Kasulke hat ihre Kohlen da schon im Keller.' },
+    { g: 1.2, aus: 'pleite', w: 'bill_offen', zahl: { gold: 1 }, t: 'Acht Kunden zwischen Januar und November. Ihr nehmt Geld, weil es Geld ist, und legt es in die Kasse, weil man das so macht. Im Oktober passt es nicht mehr hinein. Im November braucht man es zum Anheizen.' } ] },
+  /*EINS*/
 },
 stationen: {
 post: { n: 'Luftpost Berlin–Weimar', zeit: '1919-02-06..1920-03', ort: 'Johannisthal', bei: 'berlin flug zivil', tuer: 'Luftpost fliegen.', ruf: 'Die Deutsche Luft-Reederei bringt Briefe und Zeitungen von Berlin nach Weimar. Zum ersten Mal fliegst du für den Frieden.', dann: 'geld +1, blind +1', weiter: 'kol junk zirk werkst', t: `
@@ -115,7 +214,7 @@ herr: Ich schließe hier bald ab. Aber vierhundert Kilometer weiter richtet die 
 ?? Bleibst du in Russland?` },
 werkst: { n: 'Eigene Werkstatt', zeit: '1920-06..1923', ort: 'Johannisthal', bei: 'berlin werkstatt', tuer: 'Mit dem Vater eine eigene Werkstatt aufmachen.', ruf: 'Motorräder, Pumpen, alles mit einem Motor. Auf dem Schild steht „Wieland & Sohn“.', dann: 'motor +1, august.bez +2, schulden +1', weiter: 'eig bau seg film', erbe: 'bau seg', t: `
 @ werkstatt +werkbank | motor 54 56 s70 | august l froh | du r
-> [held = hannes ? Auf dem Schild steht „Wieland & Sohn“. Dein Vater hat es selbst gemalt und steht jeden Morgen kurz davor. | Auf dem Schild steht „Wieland & Sohn“. Niemand nimmt es ab. Du machst die Bücher und lernst, einen Vergaser zu reinigen.] Ihr repariert Motorräder, Pumpen und einmal eine Orgel.`, weg: `
+> [held = hannes ? Auf dem Schild steht „Wieland & Sohn“. Dein Vater hat es selbst gemalt und steht jeden Morgen kurz davor. | Auf dem Schild steht „Wieland & Sohn“. Niemand nimmt es ab. Du machst die Bücher und lernst, einen Vergaser zu reinigen.] Ihr repariert Motorräder, Pumpen und Nähmaschinen.`, weg: `
 @ werkstatt abend | august l +schluessel | du mr
 > Ihr habt die Inflation überstanden, weil ihr in Eiern, Kohlen und einmal in einem Klavier bezahlt worden seid. Seit Dezember ist das Geld wieder etwas wert. Jetzt wollen alle ihre Rechnungen bezahlen, und niemand hat welches.
 {wenn august.lebt & held = hannes}august: Der Schuppen trägt einen von uns, nicht zwei. Du hast noch einen Entwurf in der Schublade, ich habe ihn gesehen. Bau das Ding.
@@ -125,6 +224,97 @@ werkst: { n: 'Eigene Werkstatt', zeit: '1920-06..1923', ort: 'Johannisthal', bei
 ?? Wohin gehst du?` },
 },
 szenen: [
+{ id: 'post19', ort: 'Johannisthal', art: 'fest', zeit: '1919-02-26', bei: 'post', t: `
+# Post nach Weimar
+@ flugplatz schnee | monteur ml reicht +koffer | doppel 74 66 s110 boden steht | du l leder haube
+> 26. Februar 1919. Die Nationalversammlung ist nach Weimar gezogen, weil in Berlin geschossen wird. Seit drei Wochen fliegt die Deutsche Luft-Reederei ihr jeden Tag Briefe und Zeitungen hinterher, mit Maschinen, die bis November Bomben getragen haben.
+> Seit Montag wird in Halle gestreikt, und nun fährt auch die Bahn nicht mehr. Was in Weimar heute gelesen wird, liegt in zwei Säcken auf dem Platz des Beobachters. Der Mechaniker hat sie angeschnallt.
+monteur: Den Mann hätte man wecken müssen, wenn er einschläft. Die Säcke sind pflegeleicht.
+! post19
+:heim
+@ flugplatz schnee | beamter l nah mantel +brief | arbeiter mr weit | doppel 80 62 s90 boden steht | du m leder muede
+{wenn hier.post_durch}> Fünfzig Minuten durch eine weiße Wand, und im Mund schmeckt es noch nach Ruß. Der Beamte quittiert dir zwei Säcke, einmal nass, einmal sehr nass.
+{wenn !hier.post_durch}> Der Beamte quittiert dir zwei Säcke.
+-> zaun
+:spaet
+@ flugplatz abend schnee | beamter l nah mantel +lampe | arbeiter mr weit | doppel 80 62 s90 boden steht | du m leder muede
+> Es ist schon fast dunkel. Der Beamte hat eine Laterne auf einen Pfahl gehängt und zwei Stunden daneben gestanden. Die Zeitungen von heute Morgen werden nun die von gestern sein. Er unterschreibt trotzdem, als hättest du ihm Brot gebracht.
+:zaun
+> Am Zaun steht ein Eisenbahner mit einer roten Binde am Arm und sieht zu, wie sie die Säcke abladen.
+arbeiter: Kein Zug fährt, weil wir es so wollen. Und dann kommst du oben drüber. Weißt du, wie man so einen nennt?
+?? Er meint es ernst. Was sagst du ihm?
+? „In den Säcken steht auch, warum ihr streikt.“ {ruf_grund +1, wissen +1}
+?> Er lässt sich eine Zeitung geben und sucht die Stelle. Sie steht auf der vierten Seite, unter den Pferdemärkten. Er faltet das Blatt sehr klein zusammen. „Dann bring morgen eine andere“, sagt er.
+? „Mein Vater hätte dasselbe gefragt.“ {august.bez +1}
+?> „Und was hättest du dem gesagt?“ Du weißt es nicht. Er gibt dir Feuer. Mehr wird an diesem Tag zwischen euch nicht verhandelt.
+? „Einen, der Miete zahlt.“ {geld +1, ruf_grund -1}
+?> Er spuckt aus, aber höflich, zur Seite. Auf dem Rückflug liegen in Halle Steine auf der Landewiese, in einer sauberen Reihe.
+-> nachwort
+:not
+@ land schnee | doppel 70 62 s110 boden steht | bauer l | du ml leder haube +koffer
+> Ein Bauer leiht dir seinen Schlitten und sein zweitbestes Pferd. Du kommst in der Nacht nach Weimar, mit zwei Säcken auf den Knien. Der Beamte hat schon das Licht gelöscht. Er macht es wieder an.
+-> nachwort
+:bruch
+{dann nerven +1}
+@ land schnee | bruch 66 78 s110 | bauer l | du ml leder verband
+> Die Säcke sind heil. Du ziehst sie unter der Fläche hervor und setzt dich darauf, bis jemand kommt. Es kommt lange niemand. Du liest drei Zeitungen und einen Brief, der nicht zugeklebt war. Er ist von einem Abgeordneten an seine Frau und handelt von Socken.
+:nachwort
+= druck
+# Was davon stimmt
+> Ab dem 6. Februar 1919 flog die Deutsche Luft-Reederei täglich Post zwischen Berlin-Johannisthal und Weimar, als dort die Nationalversammlung zusammentrat. Benutzt wurden umgebaute Kriegsflugzeuge, darunter die LVG C.VI. Am 24. Februar begann in Halle und im mitteldeutschen Bergbau ein Generalstreik, dem sich auch Eisenbahner anschlossen. Hannes, sein Flug und das Bündel für Wittenberg sind erfunden.
+` },
+{ id: 'koepfe', ort: 'Berlin', art: 'fest', zeit: '1919-03-06', bei: 'poli', t: `
+# Kopfzahlen
+@ flugplatz | hauptmann l nah +brief | doppel 74 66 s110 boden steht | du mr leder haube
+> 6. März 1919. Seit Montag ist in Berlin Generalstreik, seit Dienstag wird geschossen. Regierungstruppen und Freikorps rücken Straße um Straße nach Osten vor. Eure Staffel heißt jetzt Polizei. Die Maschinen sind dieselben wie im November, nur die Kreuze sind übermalt.
+> Der Hauptmann, der heute hinten sitzt, war im Krieg Beobachter bei Verdun. Er hat drei Bleistifte dabei und zwei Bomben unter die Flächen hängen lassen.
+hauptmann: Aufklärung, Wieland. Wir zählen nur. Die beiden Dinger sind für den Fall, dass uns einer nicht zählen lässt.
+{wenn august.lebt}> Dein Vater ist um sechs aus dem Haus gegangen. Er hat nicht gesagt, wohin. Du hast ihm auch nicht gesagt, wohin du gehst.
+! koepfe
+:heim
+@ flugplatz abend | hauptmann l nah +brief | doppel 74 66 s110 boden steht | du mr leder barhaupt muede
+{wenn hier.kopf_bombe}{dann schuld +2, nerven +1}
+{wenn hier.kopf_bombe}> Der Hauptmann schreibt noch im Stehen. „Eine Bombe, gut liegend“, liest er vor. Auf dem Blatt steht nicht, worauf.
+{wenn hier.kopf_zettel}{dann ruf_truppe -1}
+{wenn hier.kopf_zettel}> Der Hauptmann sagt kein Wort, bis der Propeller steht. Dann sagt er, ein Schraubenschlüssel sei Eigentum des Reiches und werde dir vom Sold abgezogen. Es war der deines Vaters. Das sagst du ihm nicht.
+{wenn hier.kopf_mit}> Der Mechaniker prüft den Bombenhebel. Er zieht ihn dreimal, und dreimal geht er. „Klemmt“, sagt er zu dem Hauptmann und sieht dich dabei nicht an.
+> Dann hält dir der Hauptmann die Meldung hin. „Vor Lichtenberg rund dreitausend Bewaffnete“, steht darin.
+hauptmann: Unterschreiben Sie, Wieland. Sie haben es ja gesehen.
+?? Du hast dreitausend Menschen gesehen und vielleicht hundert Gewehre. Nach diesem Blatt richtet sich morgen die Artillerie. Unterschreibst du?
+? Ja. Es ist seine Zahl, nicht deine. {schuld +2, ruf_truppe +1}
+?> Drei Tage später gibt der Minister Noske bekannt, dass jeder erschossen wird, den man mit einer Waffe antrifft. In der Begründung steht etwas von starken bewaffneten Banden. Woher er die Zahl hat, steht nicht dabei.
+? Du streichst „Bewaffnete“ und schreibst „Leute“ darüber. {ruf_truppe -1, ruf_grund +1}
+?> Er nimmt das Blatt, liest es und schreibt es ab, mit seinem Wort. Deines wirft er in den Ofen. „Schöne Handschrift“, sagt er.
+? Nein. Du gehst nach Hause. {ruf_truppe -2, nerven -1}
+?> Du bekommst eine Woche keinen Flug. In dieser Woche sterben in Berlin mehr als tausend Menschen, und du musst keinen davon zählen.
+{wenn august.lebt}@ kueche nacht +tisch | august l nah muede | du r barhaupt
+{wenn august.lebt}> Dein Vater sitzt am Küchentisch, noch im Mantel. In seinem Haar ist weißer Staub, wie von Putz.
+{wenn august.lebt}august: Um halb eins ist einer über uns gekreist. Ganz langsam. Er hatte einen Motor, der auf dem dritten Zylinder schlecht zündet. Den solltest du dir morgen ansehen.
+{wenn hier.kopf_zettel & august.lebt}{dann folge schluessel19 1919-04..1920-02}
+-> nachwort
+:not
+{dann nerven +1}
+@ land rauch | doppel 70 62 s110 boden steht | hauptmann l nah +brief | du ml leder haube
+> Der Hauptmann steht bis zu den Knöcheln in einem Rieselfeld und zählt weiter. Vierhundert, sagt er, vierhundertfünfzig. Du siehst niemanden. Nach einer Weile verstehst du, dass er nicht aufhören kann.
+-> nachwort
+:bruch
+{dann nerven +1, verwundet +1}
+@ flugplatz | bruch 66 78 s110 | hauptmann l verband +brief | du ml leder verband
+> Man zieht euch beide aus dem Rumpf. Der Hauptmann hält seine Zettel hoch, damit kein Öl darankommt.
+:nachwort
+= druck
+# Was davon stimmt
+> Vom 3. bis 8. März 1919 wurde in Berlin gestreikt. Regierungstruppen und Freikorps kämpften bis zum 12. März um den Osten der Stadt, mit Artillerie, Panzerwagen und Flugzeugen, die auch Bomben warfen. Am 9. März erließ der Reichswehrminister Gustav Noske den Befehl, jeden zu erschießen, der mit der Waffe in der Hand kämpfend angetroffen werde. Etwa 1.200 Menschen starben, 75 davon auf der Seite der Regierung. Der Hauptmann, die Straßenbahn und dieser Flug sind erfunden.
+` },
+{ id: 'schluessel19', ort: 'Berlin', art: 'folge', zeit: '1919-04..1920-02', wenn: 'kopf_zettel & held = hannes & august.lebt & !bei.fern', t: `
+@ werkstatt +werkbank | august ml +schluessel | arbeiter l barhaupt | du r
+> In der Werkstatt steht ein Mann mit einem steifen Arm. Er legt einen Schraubenschlüssel auf die Bank. In den Griff ist ein W geschlagen, mit einem krummen Fuß. So schlägt es nur einer.
+arbeiter: Der kam im März vom Himmel. Mit einem Zettel darum. Wir sind dann gelaufen, hundert Mann. Zehn Minuten später gab es die Barrikade nicht mehr. Ich gehe seitdem jede Schlosserei ab und frage, wem er gehört.
+> Dein Vater dreht den Schlüssel um und legt ihn an seinen Platz an der Wand. Dort war seit März ein leerer Umriss.
+august: Den hat mein Sohn verlegt.
+{dann schluessel_heim ~august, august.bez +2, nerven -1}
+> Als der Mann fort ist, feilt er weiter, als sei nichts gewesen. Am Abend steht an deinem Platz das Bier, das sonst an seinem steht.
+` },
 { id: 'willi_haus', art: 'fest', zeit: '1919-03-06..1919-03-13', bei: 'berlin', wenn: 'willi.lebt & willi.kennt', t: `
 @ strasse rauch | freikorps l zeigt helm | freikorps ml helm | freikorps m weit | du r
 > Willi sitzt im dritten Stock eines Hauses in Lichtenberg, bei den Aufständischen. Davor stehen Männer, die du aus dem Krieg kennst.
@@ -158,7 +348,47 @@ freikorps (zorn): Ich zähle bis hundert. Dann räumen wir das Haus.
 ? Nichts. Du kommst nicht dazu. {willi.weg = braun, willi.bez -1}
 ?> Im nächsten Brief steht keine Frage mehr. Er habe jetzt Stiefel, schreibt er, neue.
 ` },
-{ id: 'dorf', art: 'fest', zeit: '1919-05..1919-11', bei: 'balt', rolle: { fuehrer: 'neu: dietz' }, dann: 'trifft fuehrer', t: `
+{ id: 'riga19', ort: 'Riga', art: 'fest', zeit: '1919-05-22', bei: 'balt', t: `
+# Die Brücke
+@ flugplatz | osse l nah +brief | doppel 74 66 s110 boden steht | freikorps ml weit | du mr leder haube
+> 22. Mai 1919. Der Krieg ist seit einem halben Jahr vorbei, nur nicht hier. In Riga sitzen seit Januar die Bolschewiki. Davor stehen eine deutsche Division, die niemand mehr bezahlt, baltische Freiwillige und ihr, mit den neuesten Flugzeugen der Welt. In Deutschland müssten sie verschrottet werden.
+> Osse, dein Beobachter, war Lehrer für Erdkunde. Er zeigt auf einen Strich in seiner Karte, der über einen sehr breiten blauen Strich führt.
+osse: Das ist alles. Eine einzige Holzbrücke. Haben wir die, haben wir Riga.
+! riga19
+:heim
+@ strasse abend rauch | freikorps l weit helm froh | osse ml nah leder froh +flasche | menge 40 94 s90 | du r leder barhaupt
+> Am Abend läuten in Riga alle Glocken. Leute küssen Soldaten, die sie nicht kennen. Aus dem Zentralgefängnis kommen die, die noch leben. Einige hat man in der letzten Stunde erschossen, darunter Pfarrer.
+{wenn hier.riga_kolonne}{dann schuld +3, nerven +1}
+{wenn hier.riga_kolonne}> In Osses Meldung steht: „Kolonne auf der Landstraße mit gutem Erfolg angegriffen.“ Von einem Handwagen steht nichts darin.
+{wenn hier.riga_gelassen}> In Osses Meldung steht: „Ladehemmung.“ Er hat dich dabei angesehen, nicht böse. Eher wie einen Schüler, der sich verrechnet hat.
+osse: Kommen Sie mit in die Stadt? Dort wird jetzt aufgeräumt. Es gibt Listen.
+?? Von der Zitadelle her hörst du Salven, in gleichmäßigen Abständen. Was tust du?
+? Mitgehen. Du willst wissen, was sie mit den Listen machen. {schuld +1, wissen +1, nerven +1}
+?> Ein Fähnrich, höchstens siebzehn, liest Namen vor und macht Häkchen. Eine Frau mit kurzen Haaren steht in der Reihe, weil sie kurze Haare hat. Als du ihn fragst, was sie getan habe, sieht er auf die Liste, dann auf die Haare, dann auf dich.
+? Bei der Maschine bleiben. {nerven +1}
+?> Du liegst unter der Fläche und zählst die Pausen zwischen den Salven. Gegen drei werden sie länger. Um vier hört es auf, und dann singt eine Amsel, unverschämt laut.
+? Allein hinausgehen, zu der Landstraße hinter der Stadt. {nerven +1, schuld -1} -> strasse
+-> nachwort
+:strasse
+@ land nacht | alte l | handwagen 60 88 s100 | du r leder barhaupt
+{wenn hier.riga_kolonne}> Der Handwagen liegt noch da. Jemand hat das Bettzeug mitgenommen und die Uhr dagelassen, eine Küchenuhr, sie geht. Du stellst den Wagen wieder auf die Räder. Es ist das Einzige, was dir einfällt.
+{wenn !hier.riga_kolonne}> Am Straßenrand sitzt eine alte Frau auf einem Handwagen und wartet darauf, dass es hell wird. Sie bietet dir ein Stück Brot an. Sie hält dich für jemanden, der auch auf der Flucht ist.
+-> nachwort
+:not
+@ land rauch | doppel 70 62 s110 boden steht | osse ml leder haube | freikorps l helm | du r leder haube
+> Vom Feld aus hört ihr, wie die Stadt genommen wird. Es klingt wie ein Gewitter, das nicht weiterzieht. Dann läuten Glocken. Dann kommt wieder etwas, in gleichmäßigen Abständen, und Osse sagt, das seien keine Glocken.
+{dann nerven +1}
+-> nachwort
+:bruch
+{dann verwundet +1, nerven +1}
+@ lazarett +betten | osse l verband | du r verband
+> Im Lazarett liegt neben euch einer von der Brücke. Er war der Dritte, der drüben ankam. Der Erste, erzählt er, war ein Leutnant, der hat noch „Hurra“ gerufen und sich dann hingesetzt.
+:nachwort
+= druck
+# Was davon stimmt
+> Am 22. Mai 1919 nahmen die Baltische Landeswehr und deutsche Freikorps Riga im Handstreich. Eine kleine Abteilung lief über die Holzbrücke der Düna, bevor sie zerstört werden konnte. Das Kampfgeschwader Sachsenberg flog dort Junkers-Flugzeuge ganz aus Metall. Kurz vorher hatten die Bolschewiki noch Geiseln erschossen. Danach erschossen die Sieger Tausende, oft nach Listen oder ganz ohne. Osse, der Flug und die Kolonne sind erfunden.
+` },
+{ id: 'dorf', art: 'fest', zeit: '1919-07..1919-11', bei: 'balt', rolle: { fuehrer: 'neu: dietz' }, dann: 'trifft fuehrer', t: `
 @ dorf abend | fuehrer l zeigt | freikorps ml helm | du r
 > Aus einem Haus am Waldrand ist geschossen worden, sagt Dietz. Aus welchem, weiß er nicht. Einer seiner Leute hat einen Fotoapparat dabei.
 fuehrer: Dann eben alle Häuser.
@@ -178,16 +408,43 @@ fuehrer: Dann eben alle Häuser.
 @ land abend | glut 24 42 s60 | du 72 weit hinten geht
 > Vierzig Kilometer bis zur Bahn. Am Morgen siehst du hinter dir den Rauch und weißt, dass du nichts verhindert hast.
 ` },
-{ id: 'dora', ort: 'Berlin', art: 'fest', zeit: '1919-04..1922', rolle: { reporterin: 'neu: dora' }, dann: 'trifft reporterin', wenn: '!bei.ausland', t: `
-@ luft | reporterin l nah haube leder froh | du r nah haube leder
-> Eine Reporterin der Vossischen will mitfliegen. Sie heißt Dora Lewin, trägt Männerschuhe und schreibt im Sturzflug weiter.
-reporterin: Was denken Sie da oben?
+{ id: 'dora', ort: 'Berlin', art: 'fest', zeit: '1920-03..1922', rolle: { reporterin: 'neu: dora' }, dann: 'trifft reporterin', wenn: '!bei.ausland & !bei.haft & held = hannes', t: `
+# Vier Platten
+@ flugplatz | reporterin l nah haube leder froh +kamera | doppel 74 66 s110 boden steht | du mr leder haube
+> Eine Reporterin der Vossischen Zeitung will mitfliegen. Sie heißt Dora Lewin, ist kaum älter als zwanzig und trägt Männerschuhe. Um den Hals hängt ihr ein Apparat, der so viel wiegt wie ein Backstein. Die Maschine habt ihr euch geliehen, das Benzin hat sie bezahlt.
+reporterin: Alle schreiben, wie Berlin aussieht, wenn man darin herumläuft. Ich will wissen, wie es aussieht, wenn man nichts mehr machen kann, nur noch hinschauen.
+! dora
+:heim
+@ flugplatz | reporterin l nah barhaupt froh +kamera | doppel 78 64 s100 boden steht | du mr leder barhaupt
+{wenn hier.dora_mauer}{dann dora.bez +1}
+{wenn hier.dora_mauer}> Sie ist still geworden. Die Platte mit der Friedhofsmauer hat sie in ihr Halstuch gewickelt, getrennt von den anderen.
+{wenn !hier.dora_mauer}> Sie steigt aus wie jemand, der aus der Badewanne steigt, und tropft auch so. Der Kühler hat geleckt, die ganze Zeit, auf ihr Heft.
+{wenn hier.dora_werkstatt & august.lebt}> Das Bild von deinem Vater, wie er feilt und nicht hochsieht, will sie dir schenken, wenn es etwas geworden ist.
+-> frage
+:not
+@ land | reporterin l nah barhaupt lacht +kamera | doppel 72 62 s110 boden steht | du mr leder barhaupt froh
+> Der Tank ist leer. Ihr geht vier Kilometer zu Fuß bis zur nächsten Straßenbahn, du trägst den Apparat und sie die Schuhe. Unterwegs schreibt sie.
+:frage
+reporterin: Eine Frage noch. Was denken Sie da oben?
 ? „Dass der Motor halten soll.“ {dora.bez +2, interview #zeitung}
 ?> Am Sonntag steht es in der Vossischen, als Überschrift. Es ist der erste Satz über das Fliegen, den in deiner Straße alle verstehen.
 ? „Schreiben Sie, dass es herrlich ist.“ {dora.bez +1, ruf_presse +1, interview #zeitung}
 ?> Sie schreibt es auf und malt ein Fragezeichen dahinter. Gedruckt wird es ohne.
 ? „Nichts für die Zeitung.“ {dora.bez +2}
 ?> Sie klappt das Heft zu und steckt sich den Stift hinter das Ohr. „Dann erzählen Sie es eben mir“, sagt sie.
+{wenn hier.dora_mauer}= zeitung
+{wenn hier.dora_mauer}# Vossische Zeitung, Seite 7
+{wenn hier.dora_mauer}> Ihr Bild von der Mauer erscheint nicht. Der Redakteur findet, man müsse die Dinge auch einmal ruhen lassen. Es erscheint ein anderes, von einem Fliederbusch, mit der Unterschrift „Frühling in Lichtenberg“. Wenn man weiß, wo man hinsehen muss, sieht man dahinter die Löcher.
+-> nachwort
+:bruch
+{dann verwundet +1, dora.bez +1}
+@ flugplatz | bruch 66 78 s110 | reporterin l nah verband froh +kamera | du ml leder verband
+> Sie hat sich um den Apparat herumgelegt wie um ein Kind. Die Platten sind heil, ihr Schlüsselbein nicht. „Jetzt weiß ich, was Sie da oben denken“, sagt sie. „Sie denken: hoffentlich nicht.“
+{dann interview #zeitung}
+:nachwort
+= druck
+# Was davon stimmt
+> An der Mauer des Friedhofs in Berlin-Lichtenberg wurden im März 1919 gefangene Arbeiter und Matrosen erschossen. Eine Tafel erinnert heute an die „Blutmauer“. Die Vossische Zeitung gab es bis 1934. Dass die Deutschen ihre Kriegsflugzeuge zerlegen mussten und dass jemand die Haufen kontrollierte, stimmt auch. Dora Lewin, ihre Platten und dieser Flug sind erfunden.
 ` },
 { id: 'goole_stein', art: 'fest', zeit: '1922-02-25..1922-08', wenn: 'goole_stellt & held = hannes', t: `
 = brief
@@ -273,22 +530,66 @@ egon (ernst): Ja. Mein eigener. Das ist ja das Dumme daran.
 {wenn august.lebt}? Mit deinem Vater streiken. {helm_gesehen, august.bez +2, ruf_grund +1}
 ?> Vier Tage lang gibt es kein Licht, kein Wasser und keine Bahn. Dann ziehen sie ab. Dein Vater schließt die Werkstatt auf und sagt, so viel habe er noch nie mit Nichtstun erreicht.
 ` },
-{ id: 'maass', art: 'fest', zeit: '1921-02..1921-11', bei: 'osth schm werkst zirk', rolle: { kommissar: 'neu: maass' }, dann: 'trifft kommissar', wenn: 'geld >= 2 | scheune', t: `
-@ halle nacht | kommissar ml | kiste 56 92 s110 | du r leder
-> Eine Ladung für Kaunas. Auf dem Zettel steht „Nähmaschinen“, aber so schwer sind Nähmaschinen nicht. Du hast sie trotzdem geflogen. Bei der Rückkehr steht ein Kriminalkommissar an der Halle. Er heißt Maaß, putzt sich die Brille und wartet, bis du von selbst redest.
-?? Er weiß, dass etwas in den Kisten war, aber nicht was: Gewehre. Was sagst du ihm?
+{ id: 'maass', ort: 'Königsberg', art: 'fest', zeit: '1921-02..1921-11', bei: 'osth schm werkst zirk', rolle: { kommissar: 'neu: maass' }, dann: 'trifft kommissar', wenn: '(geld >= 2 | scheune) & held = hannes', t: `
+# Ladung für Kaunas
+@ halle nacht | herr l nah homburg +lampe | kiste 56 92 s110 | kiste 70 92 s100 | du r leder
+> 1921. Ein Herr mit Pelzkragen hat dir einen Brief geschrieben, den man nach dem Lesen verbrennen sollte. [scheune ? Er weiß, dass du mit einem Flugzeug umgehen kannst, das es nicht geben dürfte. | Er weiß, dass du nachts landen kannst.] Für einen Flug über die Grenze bietet er so viel, wie dein Vater in einem Jahr verdient, und zwar in Dollar.
+herr: Vier Kisten für Kaunas. Nähmaschinen. Die Litauer haben jetzt einen Staat und keine Hosen.
+> Zu dritt hebt ihr die erste in den Rumpf. Du hast in einer Schlosserei gelernt, was Eisen wiegt. Du sagst nichts. Er auch nicht.
+! kaunas
+:heim
+@ halle nacht | kommissar ml | [hier.kaunas_zurueck ? kiste 56 92 s110 | doppel 60 70 s90 boden steht] | du r leder
+{wenn hier.kaunas_geliefert}{dann geld +2, schuld +1, folge memel23 1923-01-16..1923-02-20}
+{wenn hier.kaunas_geliefert}> Du bist zurück, bevor es hell wird. In deinem Handschuh steckt ein Umschlag, und an der Halle steht einer, der nicht der Herr mit dem Pelzkragen ist.
+{wenn hier.kaunas_memel}{dann nerven -1, folge memel23 1923-01-16..1923-02-20}
+{wenn hier.kaunas_memel}> Du bist zurück, bevor es hell wird, leicht wie eine Feder. An der Halle steht einer, der nicht der Herr mit dem Pelzkragen ist. Der ist, wie sich herausstellt, schon verhaftet.
+{wenn hier.kaunas_zurueck}> Du rollst vor die Halle, mit allen vier Kisten. Dort steht einer, der nicht der Herr mit dem Pelzkragen ist. Er sieht zu, wie du aussteigst, und dann sieht er die Kisten an.
+> Er heißt Maaß, ist Kriminalkommissar und putzt sich die Brille. Er wartet, bis du von selbst redest.
+-> frage
+:erwischt
+{dann geld -2, nerven +2}
+@ zelle | grenzer l weit | du r muede
+> Drei Wochen sitzt du in Kaunas in einer Zelle mit einem Mann, der Pferde gestohlen hat, und einem Pferd, das er nicht hergeben wollte. Dann tauscht man dich gegen einen litauischen Schmuggler aus, mitten auf einer Brücke.
+@ halle nacht | kommissar ml | du r leder
+> Auf der deutschen Seite wartet ein Kriminalkommissar. Er heißt Maaß, putzt sich die Brille und wartet, bis du von selbst redest.
+-> frage
+:not
+@ land nacht | kommissar ml +lampe | doppel 74 62 s110 boden steht | du l leder
+> Gegen Morgen kommt jemand mit einer Laterne über das Rübenfeld. Er heißt Maaß und ist Kriminalkommissar. Er leuchtet in den Rumpf, sieht die Kisten, putzt sich die Brille und wartet, bis du von selbst redest.
+-> frage
+:bruch
+{dann verwundet +1}
+@ lazarett +betten | kommissar l | du r verband
+> Als du aufwachst, sitzt ein Mann an deinem Bett. Er heißt Maaß und ist Kriminalkommissar. Er putzt sich die Brille und wartet, bis du von selbst redest.
+:frage
+?? Er weiß, dass etwas in den Kisten war, und er weiß, dass es Gewehre waren. Er weiß nur noch nicht, ob du es gewusst hast. Was sagst du ihm?
 ? Nichts. {schmuggel ~maass #akte, maass.weiss = 1} -> still
-? Den Namen eines anderen. {schmuggel ~maass #akte, schuld +1, maass.weiss = 2}
+? Den Namen des Herrn mit dem Pelzkragen. {schmuggel ~maass #akte, schuld +1, maass.weiss = 2}
 ?> Er schreibt ihn auf. Er schreibt auch auf, wie lange du gezögert hast.
-? Die Wahrheit. Du hast geflogen, und du hast es geahnt. {schmuggel ~maass #akte, vorstrafe #strafregister, geld -1}
+? Die Wahrheit. Du bist geflogen, und du hast es geahnt. {schmuggel ~maass #akte, vorstrafe #strafregister, geld -1}
 ?> Er setzt die Brille auf und schreibt mit. Es gibt eine Geldstrafe und einen Eintrag im Strafregister. Zum Abschied gibt er dir die Hand.
--> ende
+-> nachwort
 :still
 kommissar: Gut. Dann lege ich das einmal zu den Sachen, die Zeit haben.
+:nachwort
+= druck
+# Was davon stimmt
+> Deutschland musste nach dem Krieg Millionen Gewehre abliefern. Viele verschwanden vorher. Litauens Schützenbund, eine Miliz aus Freiwilligen, kaufte in Deutschland Waffen, wo er konnte, und ein Reiter ist wirklich das Wappen des Landes. Der Herr mit dem Pelzkragen, die Kisten und Kommissar Maaß sind erfunden.
+` },
+{ id: 'memel23', art: 'folge', zeit: '1923-01-16..1923-02-20', wenn: '(kaunas_geliefert | kaunas_memel) & held = hannes & hannes.lebt', t: `
+= zeitung
+@ [bei.fern ? stube schnee | strasse schnee] | fremder l weit +gewehr | fremder 30 weit +gewehr | fremder 44 weit +gewehr | du r +zeitung
+# Memel von bewaffneten Zivilisten besetzt. Frankreichs Garnison übergibt die Stadt
+> Tausend Männer sind über die Grenze gekommen, heißt es, in Bauernmänteln, mit grünen Bändern am Arm. Sie sagen, sie seien Aufständische aus der Gegend. Sie sprechen aber alle Litauisch, wie man es in Kaunas spricht. Die Gewehre, schreibt der Berichterstatter, seien deutsche.
+{wenn kaunas_geliefert}> Du liest den Satz zweimal. Zwanzig Tote stehen darunter, von drei Seiten. Vierzig, fünfzig Gewehre waren in deinen Kisten. Man kann es nicht ausrechnen. Du versuchst es trotzdem.
+{wenn kaunas_geliefert}{dann nerven +1}
+{wenn kaunas_memel}> Du liest den Satz zweimal. Ein paar Gewehre fehlen ihnen dort. Die liegen dreißig Kilometer weiter im Fluss, und die Hechte wissen nichts damit anzufangen.
+= druck
+> Im Januar 1923 besetzten litauische Freiwillige das Memelland, das unter französischer Verwaltung stand. Litauen gab sie als Aufständische aus. 1.500 Gewehre dafür hatte der Schützenbund billig in Deutschland gekauft, mit Wissen der Reichswehr.
 ` },
 { id: 'kasulke', art: 'fest', zeit: '1923-11-10..1923-12-20', bei: 'berlin', held: 'alle', rolle: { nachbarin: 'neu: kasulke' }, dann: 'trifft nachbarin', t: `
 @ treppe | nachbarin l | du r tasche
-> Frau Kasulke von gegenüber steht im Treppenhaus. Sie bittet nicht. Sie sieht nur auf den Sack Kartoffeln, den du die Treppe hochträgst. Ihre Ersparnisse reichen seit letzter Woche noch für ein Brot.
+> Frau Kasulke von gegenüber steht im Treppenhaus. [kopf_bombe & !kopf_tor ? Sie wohnt erst seit vier Jahren hier. Vorher hatte sie eine Dachwohnung an der Frankfurter Allee. |] Sie bittet nicht. Sie sieht nur auf den Sack Kartoffeln, den du die Treppe hochträgst. [bill_kasulke ? Kohlen hat sie. Essen kann man sie nicht. | Ihre Ersparnisse reichen seit letzter Woche noch für ein Brot.]
 ?? Was tust du?
 ? Ihr die Hälfte der Kartoffeln geben. {kartoffeln ~kasulke, kasulke.bez +3}
 ?> Sie hält die Schürze auf und zählt nicht nach. Am Abend riecht das ganze Treppenhaus nach Bratkartoffeln.
@@ -316,7 +617,7 @@ herr: Zwei Brote. Morgen sind es anderthalb.
 ? Nein. Du nimmst ihn wieder mit. {nerven +1}
 ?> Zu Hause trinkst du Wasser daraus, denn sonst ist nichts da. Es schmeckt nach Silber.
 ` },
-{ id: 'november23', art: 'tag', zeit: '1923-11-09', bei: 'zirk junk', wahl: 'Den Lohn abholen, bevor er nichts mehr wert ist.', t: `
+{ id: 'november23', art: 'tag', zeit: '1923-11-09', bei: 'zirk', wahl: 'Den Lohn abholen, bevor er nichts mehr wert ist.', t: `
 @ strasse | du ml tasche geht weit | koffer 40 92 s110 | koffer 52 92 s110 | frau r
 > Der Lohn füllt zwei Säcke. Jetzt am Mittag reicht er für ein Paar Schuhe, am Abend nur noch für Schnürsenkel.
 ?? Der Händler hat noch zwei Paar. Welches nimmst du?
@@ -325,16 +626,306 @@ herr: Zwei Brote. Morgen sind es anderthalb.
 ? Das große, für dich. {}
 ?> Auf dem Preiszettel stehen zwölf Nullen. Die Schuhe halten sieben Jahre.
 ` },
-{ id: 'fluss', art: 'fest', zeit: '1920-09..1923', bei: 'kol', t: `
-@ fluss | see 66 36 s110 g200 | krokodil 40 90 s100 | fremder 22 weit hemd barhaupt winkt
-> Der Magdalena führt Hochwasser. Auf einer Sandbank winkt ein Mann mit einem Hemd. Neben ihm liegt etwas, das ein Baumstamm sein könnte und keiner ist. Es ist ein Krokodil.
-?? Du fliegst die Post, und das Wasser treibt voller Holz. Wie hilfst du ihm?
-? Auf dem Wasser aufsetzen und ihn holen. {gerettet +1, kunst +1} -> ja
-? Ihm den Postsack hinunterwerfen, damit er sich wehren kann, und Hilfe schicken. {ruf_truppe +1}
-?> Du siehst noch, dass er trifft. Am Abend holt ihn ein Boot. Sieben Briefe haben Bissspuren.
--> ende
-:ja
-> Er heißt Aurelio, hat Fieber und ein Notizbuch voller Käfer. Einen davon schenkt er dir. Der Käfer sitzt noch heute auf dem Armaturenbrett.
+{ id: 'kommission', ort: 'Johannisthal', art: 'fest', zeit: '1921-06', bei: 'werkst fabr', wenn: 'august.lebt & held = hannes', t: `
+# Die Kommission
+@ werkstatt | august l nah +schluessel | kiste 60 88 s110 | du r
+> Juni 1921. In der Werkstatt deines Vaters steht ein Flugmotor von Mercedes. Er steht dort nicht, sagt dein Vater. Nach dem Friedensvertrag hätte er längst zerschlagen sein müssen, so wie die Tragfläche im Kohlenkeller und das Gewehr, das ein Kunde nie abgeholt hat.
+{wenn stn = fabr}> Du bist am Sonnabend nach der Schicht gekommen, um beim Tragen zu helfen. Er will alles aufs Land bringen, nächste Woche.
+> Dann hält ein Wagen im Hof. Ein belgischer Offizier steigt aus, mit einer Liste. In ganz Deutschland gehen sie so von Tür zu Tür.
+august: Er sieht einen Raum nach dem anderen an. Wir haben vier. Verstehst du, was ich sage?
+! kommission
+:sauber
+@ werkstatt | peeters l +buch | august ml froh | du r
+> Er steht im Hof und sieht noch einmal zurück, auf vier Türen, die alle offen sind. Dein Vater hat Schweiß auf der Oberlippe und hält eine leere Tasse.
+peeters: Ich komme nicht wieder. Es sind zu viele Türen in diesem Land. Aber ich weiß, wie ein Motor riecht, Herr Wieland.
+> Am Abend wickelt ihr den Mercedes in Öltuch. Dein Vater redet dabei mit ihm.
+{dann motor +1, geld +1, folge peeters40 1940-05-25..1941-05}
+-> nachwort
+:halb
+@ werkstatt | peeters l +buch | august ml ernst | du r
+> Zwei Männer mit einem Vorschlaghammer kommen am Nachmittag. Dein Vater besteht darauf, den Hammer selbst zu nehmen. Er schlägt einmal, daneben, und dann gibt er ihn dir.
+{dann nerven +1, folge peeters40 1940-05-25..1941-05}
+-> nachwort
+:voll
+@ werkstatt | peeters l +buch | gendarm ml weit | august 60 traurig | du r
+> Es dauert bis zum Abend, alles zu zerschlagen, und dann kommt noch eine Rechnung über die Strafe. Dein Vater hängt sie neben das Schild „Wieland & Sohn“.
+august: Eingerahmt hätte ich sie, wenn der Rahmen nicht so teuer wäre.
+{dann schulden +1, nerven +1, folge peeters40 1940-05-25..1941-05}
+:nachwort
+= druck
+# Was davon stimmt
+> Nach dem Vertrag von Versailles musste Deutschland alle Militärflugzeuge und Flugmotoren abliefern. Offiziere aus den Siegerländern suchten danach, über 33.000 Mal, an manchen Tagen dreißigmal. Vieles wurde versteckt, in Scheunen, Kellern und unter Heu. Der Commandant Peeters und dieser Vormittag sind erfunden. Dinant ist es nicht: Dort erschossen deutsche Truppen im August 1914 mehr als sechshundert Einwohner.
+` },
+{ id: 'orgel', ort: 'Johannisthal', art: 'fest', zeit: '1922-09-20..1922-10-01', bei: 'werkst fabr', wenn: 'august.lebt & lene.lebt & held = hannes', t: `
+# Pfeifen aus Zink
+@ kirche abend | pfarrer l nah | august ml +schluessel | du r | lene 62 weit
+> Die Kirche hat seit fünf Jahren eine Lücke. 1917 kamen Männer mit Säcken und nahmen die Zinnpfeifen aus der Orgel mit, für den Krieg. Jetzt hat die Gemeinde neue gekauft, aus Zink, weil Zinn niemand bezahlen kann.
+> Das Gebläse habt ihr gerichtet, dein Vater und du. Der Orgelbauer für den Rest hat abgesagt, sein Preis galt nur bis Dienstag.
+pfarrer: Morgen ist Erntedank. Sie hören doch auch, ob ein Motor rund läuft, Herr Wieland?
+> Lene ist mitgekommen. Sie hört die Orgel nicht. Aber sie legt die flache Hand an das Holz, wie man eine Hand an ein Pferd legt, und wartet.
+! orgel
+:rein
+@ kirche | lene l nah froh | august 34 weit | pfarrer 56 weit | du r
+> Am Sonntag sitzt ihr in der letzten Reihe. Die Orgel fängt an, und es ist, als ginge irgendwo eine Tür auf. Lene hat beide Hände auf der Bank vor ihr, und du siehst an ihren Fingern, was gespielt wird.
+lene (froh): Das Tiefe ist im Holz. Das Hohe ist nur in den Zähnen.
+> Dein Vater sagt nichts. Er sieht auf seine Schuhe, und seine Uhr hat er zum ersten Mal zu Hause gelassen.
+{dann nerven -2, august.bez +1, lene.bez +2}
+-> nachwort
+:schief
+@ kirche | lene l nah lacht | august 34 weit | pfarrer 56 weit | du r
+> Am Sonntag sitzt ihr in der letzten Reihe. Bei „Nun danket alle Gott“ jault es, einmal in jeder Strophe, immer an derselben Stelle. Der Pfarrer singt lauter.
+> Lene merkt es an den Gesichtern. Sie beißt sich in den Handschuh, dann dein Vater, dann du. Ihr müsst vor dem Segen hinausgehen.
+{dann nerven -1, august.bez +1, lene.bez +2}
+:nachwort
+= druck
+# Was davon stimmt
+> 1917 beschlagnahmte die Heeresverwaltung die sichtbaren Zinnpfeifen vieler Orgeln, und auch die Glocken holte sie. Danach setzte man oft billigere Pfeifen aus Zink ein. Stimmen zwei Töne fast überein, schwillt ihr Klang an und ab, das nennt man Schwebung. Man kann sie mit der Hand spüren, und Orgeln werden bis heute danach gestimmt. Diese Orgel und dieser Abend sind erfunden.
+` },
+{ id: 'billionen', ort: 'Johannisthal', art: 'fest', zeit: '1923-11-15..1923-11-22', bei: 'werkst fabr', wenn: 'august.lebt & held = hannes', rolle: { nachbarin: 'neu: kasulke' }, dann: 'trifft nachbarin', t: `
+# Billionen
+@ werkstatt abend +tisch | august l nah +buch | du r
+> November 1923. Seit dem 15. gibt es eine neue Mark, und für eine davon wollen sie eine Billion von den alten. Dein Vater schlägt das Kassenbuch zu. Vorher blättert er es noch einmal durch, von Januar an.
+{wenn stn = fabr}> Du kennst jede Seite. Abends nach der Fabrik hast du bei ihm weitergearbeitet, weil ein Lohn allein nicht mehr reichte.
+> Ein Name steht vorn auf dem Deckel, mit Bleistift. Frau Kasulke von gegenüber hat ihm im Sommer 1920 zweihundert Mark geliehen, ihr ganzes Sterbegeld. Damals bekam man dafür elf Zentner Kohlen.
+august: Geld zurückgeben ist leicht, Hannes. Die Frage war das ganze Jahr nur, welches.
+! billionen
+:satt
+@ werkstatt | august l froh +schluessel | mathilde ml | du r
+> Ihr macht Inventur. Es sind Dinge da, die man anfassen kann. Dein Vater schreibt sie auf eine neue Seite, und die Zahlen sind auf einmal so kurz, dass er hinter jede einen Strich macht, damit sie nicht so allein dasteht.
+{dann geld +2, schulden -1, august.bez +1}
+-> folgen
+:knapp
+@ werkstatt | august l muede +schluessel | mathilde ml | du r
+> Ihr macht Inventur, und sie dauert nicht lange. Das Schild hängt noch. Deine Mutter hat ihren Ehering noch, das hatte sie im Oktober schon anders beschlossen.
+{dann august.bez +1}
+-> folgen
+:pleite
+@ werkstatt | august l traurig | mathilde ml traurig | kiste 60 88 s80 | du r
+> Mit dem Papier aus der Kasse kann man den Ofen genau einen Abend lang heizen. Es brennt schlecht, sagt deine Mutter, das sei die Farbe. Die Drehbank holt am Montag ein Händler.
+{dann geld -2, schulden +1, nerven +1}
+:folgen
+{wenn hier.bill_dollar}> Wegen der Dollars kommt noch ein Brief vom Amt. Die Strafe steht in alter Mark darin. Dein Vater bezahlt sie mit einem einzigen Schein und lässt sich eine Quittung geben.
+{wenn hier.bill_dollar}{dann akte +1}
+{wenn hier.bill_klavier}> Das Klavier steht jetzt in der Küche, weil die Treppe es nicht weiter hinaufließ. Deine Mutter kann drei Lieder. Sie spielt sie leise, und bei jedem Fehler sagt sie Entschuldigung.
+{wenn hier.bill_klavier}{dann mathilde.bez +1}
+{wenn hier.bill_witwe}{dann ruf_grund +1, folge naehmantel 1924-01..1924-12}
+{wenn hier.bill_kasulke}@ treppe | nachbarin l nah | du r | kiste 60 88 s60
+{wenn hier.bill_kasulke}> Frau Kasulke hat im Keller einen Zettel an die Kohlen gehängt: „Bezahlt. Wieland.“ Es sieht aus, als wäre es eine Warnung.
+{wenn hier.bill_kasulke}{dann nachbarin.bez +3, geld -1}
+{wenn hier.bill_papier}@ treppe | nachbarin l nah traurig | du r
+{wenn hier.bill_papier}> Frau Kasulke hat die zwei Hunderter in ihren Türrahmen geklebt, von innen, gegen den Zug. Man sieht sie, wenn sie die Tür aufmacht. Sie macht sie jetzt selten auf.
+{wenn hier.bill_papier}{dann nachbarin.bez -3, schuld +1}
+{wenn hier.bill_offen}> Frau Kasulke hat nicht noch einmal gefragt. Dein Vater radiert ihren Namen auf dem Deckel nicht aus.
+{wenn hier.bill_offen}{dann nachbarin.bez -1, schuld +1}
+= druck
+# Was davon stimmt
+> Die Dollarkurse am Morgen sind die echten, die am Nachmittag geschätzt. Viele Geschäfte schlossen über Mittag und öffneten mit neuen Preisen. Handwerker ließen sich in Kohlen, Eiern und Klavieren bezahlen. Vor Gericht galt fast bis zuletzt: Mark ist gleich Mark. Wer Schulden hatte, war sie los, und wer gespart hatte, stand vor dem Nichts. Erst 1925 gab ein Gesetz den Gläubigern einen kleinen Teil zurück. Das Kassenbuch und die Kunden sind erfunden.
+` },
+{ id: 'lohngeld', ort: 'Dessau', art: 'tag', zeit: '1923-11-09', bei: 'junk', wahl: 'Das Lohngeld fliegen, von Berlin nach Dessau, bevor es nichts mehr wert ist.', t: `
+# Lohngeld
+@ flugplatz | kassierer l nah | kiste 40 92 s100 | kiste 52 92 s90 | f13 76 66 s120 boden steht | du mr leder haube
+> 9. November 1923. In Dessau warten die Arbeiter der Junkers-Werke auf ihren Lohn. Er liegt in Berlin in der Reichsbank, in neun Waschkörben, die der Kassierer in Kisten umgepackt hat. Mit der Bahn käme er am Abend an. Dann wäre er noch die Hälfte wert.
+kassierer: Um zwei wird der Dollar neu festgesetzt. Bis dahin ist das hier Brot. Danach ist es Tapete.
+> Er steigt ein und setzt sich auf zwölfhundert Billionen. An seinen Schuhen fehlen die Sohlen, er hat Pappe hineingelegt.
+! lohngeld
+:heim
+@ fabrik | pfoertner l weit | menge 40 94 s90 | kassierer mr | du r leder barhaupt
+{wenn hier.lohn_frueh}{dann ruf_truppe +2, ruf_grund +1}
+{wenn hier.lohn_frueh}> Sie bilden eine Kette vom Flugzeug bis zum Tor. Der Kassierer zahlt im Laufen aus, bündelweise, ohne zu zählen, denn Zählen dauert zu lange. Die Frauen stehen mit Körben bereit und rennen. Als um zwei die Tafel beim Bäcker gewischt wird, ist sein Laden schon leer. §brote Brote. Eine der Frauen gibt dir im Vorbeirennen einen Kuss und einen Kanten.
+{wenn hier.lohn_spaet}> Der Bäcker hat den Schwamm noch in der Hand. Auf der Tafel steht die neue Zahl, sie passt nicht mehr in eine Zeile. Der Kassierer zahlt aus. Niemand rennt. Eine Frau legt ihr Bündel in den Kinderwagen und deckt es zu, als könnte es frieren. §brote Brote sind es noch.
+> Als alle fort sind, findest du unter dem hinteren Sitz ein Bündel, das aus der offenen Kiste gerutscht ist. Es sind drei Billionen.
+?? Niemand vermisst es. In vier Tagen ist es Papier. Was machst du damit?
+? Dem Kassierer hinterhertragen. {ruf_truppe +1}
+?> Er steht im leeren Büro und rechnet. Drei Billionen haben ihm gefehlt, und er hätte sie morgen von seinem Gehalt ersetzt. Er sagt nicht danke. Er setzt sich.
+? Davon Schuhe kaufen, bevor der Laden schließt. {lene.bez +1, schuld +1}
+?> Es ist ein kleines Paar, das einzige, das er noch hat. Du schickst es Lene. Sie stopft Zeitung hinein und zieht es drei Tage lang nicht aus.
+? Dem Kassierer davon Sohlen machen lassen und ihm sagen, es sei von allen. {geld -1, ruf_truppe +1, nerven -1}
+?> Er trägt die Schuhe am Montag und geht darin wie auf Eiern. Am Dienstag fragt er, wer „alle“ seien. Du sagst, du hättest die Liste verlegt.
+-> nachwort
+:not
+@ land rauch | f13 70 66 s120 boden steht | kassierer l weit geht +koffer | bauer 34 weit | pferd 46 88 s80 | du r leder haube
+> Der Kassierer fährt auf dem Mistwagen mit den Kisten davon, aufrecht wie ein General. Am Abend schickt er dir ein Telegramm: „Angekommen. Reicht für Streichhölzer. Danke.“ Das Telegramm hat fünfzig Milliarden gekostet.
+-> nachwort
+:bruch
+{dann verwundet +1, nerven +1}
+@ wald | bruch 66 82 s110 | kassierer l verband | du r leder verband
+> Zwischen den Bäumen hängen Geldscheine, tausende, bis hoch in die Wipfel. Am Nachmittag kommen Kinder und lesen sie auf, zum Basteln.
+:nachwort
+= druck
+# Was davon stimmt
+> Am 9. November 1923 kostete ein Dollar 628 Milliarden Mark, am 15. November 4,2 Billionen. Löhne wurden in Körben ausgezahlt, zuletzt jeden Tag, und mittags warteten die Familien am Werkstor. Hunderte Städte und Firmen druckten sich eigenes Notgeld, weil das staatliche nicht reichte. Dieser Flug und der Kassierer sind erfunden. Sechs Tage später kam die Rentenmark: eine neue für eine Billion alte.
+` },
+{ id: 'fahrgaeste', ort: 'Dessau', art: 'fest', zeit: '1922-07', bei: 'junk', t: `
+# Vier Fahrgäste
+@ flugplatz | rat l nah +hut | schulze 32 nah froh | dame 47 | f13 76 66 s120 boden steht | du r leder haube
+> Juli 1922, kurz vor vier. Vier Leute steigen in dein Flugzeug: ein Kommerzienrat, der um fünf in Berlin sein muss. Ein Filmschauspieler mit Schal. Eine Dame mit Dackel. Und Frau Schulze aus Roßlau, siebzig, die noch nie im Leben Eisenbahn gefahren ist. Den Flug hat ihr der Schwiegersohn geschenkt. Er hofft nichts, sagt er, er meint es gut.
+schulze: Wo kann man hier das Fenster aufmachen?
+! fahrgaeste
+:heim
+@ flugplatz | rat l nah zorn | schulze ml froh | dame 48 weit | f13 78 64 s100 boden steht | du r leder barhaupt
+{wenn hier.fahrgaeste_elend}{dann ruf_presse -1}
+{dann folge schulze27 1926-05..1928}
+{wenn hier.fahrgaeste_elend}> Der Filmschauspieler küsst den Boden, so wie er es in „Der schwarze Falke“ gemacht hat, nur echter. Der Dackel läuft im Kreis. Frau Schulze ist die Einzige, die noch Farbe hat.
+{wenn hier.fahrgaeste_ruhig}{dann ruf_presse +1}
+{wenn hier.fahrgaeste_ruhig}> Der Dackel muss geweckt werden. Der Filmschauspieler gibt dir ein Autogramm, um das du nicht gebeten hast.
+{wenn !hier.fahrgaeste_durch}> Aber es ist zehn nach fünf, und der Kommerzienrat steht vor dir, die Uhr in der Hand.
+{wenn !hier.fahrgaeste_durch}rat: Dieser Termin war vierhunderttausend Mark wert, junger Mann! Was gedenken Sie dazu zu sagen?
+{wenn hier.fahrgaeste_durch}> Es ist zehn vor fünf. Der Kommerzienrat ist pünktlich. Er steht vor dir und hält den Hut so, dass man seine Weste nicht sieht.
+{wenn hier.fahrgaeste_durch}rat: So kann ich mich dort nicht zeigen! Was gedenken Sie dazu zu sagen?
+? „Ihr Hut sitzt tadellos.“ {ruf_presse +1}
+?> Er öffnet den Mund, schließt ihn, setzt den Hut auf und geht. Am Zaun dreht er sich um. „Dienstag“, ruft er. „Dieselbe Uhrzeit. Und ohne den Hund!“
+? Dich entschuldigen und ihm die Fahrt zur Bank bezahlen. {geld -1, ruf_presse +1}
+?> Die Droschke kostet dich einen halben Wochenlohn. Im August steht in der Zeitung, dass die Bank, bei der er war, geschlossen hat. Er schickt dir eine Kiste Zigarren ohne Brief.
+? „Der Himmel hat keinen Fahrplan, Herr Kommerzienrat. Nur wir.“ {}
+?> Der Satz spricht sich herum. Im Herbst hängt er im Büro in Dessau an der Wand, und der Direktor behauptet, er sei von ihm.
+@ flugplatz | schulze ml nah froh | du mr leder barhaupt
+schulze: Und wann geht es zurück? Mein Schwiegersohn holt mich nämlich nicht ab. Der hat gar nicht damit gerechnet.
+-> nachwort
+:not
+@ land regen | f13 72 66 s120 boden steht | rat l zorn | schulze ml froh | du r leder haube
+> Der Kommerzienrat geht auf der Wiese auf und ab und schreibt im Kopf Briefe. Der Filmschauspieler hält die Kuh für einen Stier. Frau Schulze findet, so eine Landpartie hätte sie sich allein nie geleistet.
+-> nachwort
+:bruch
+{dann nerven +1, ruf_presse -1}
+@ flugplatz | f13 66 74 s120 boden steht kaputt | schulze l | rat ml verband zorn | du r leder verband
+> Alle vier gehen auf eigenen Beinen davon, der Dackel voran. Frau Schulze gibt dir die Hand. „Das nächste Mal machen Sie es bestimmt besser“, sagt sie. Du merkst, dass sie das wirklich glaubt.
+:nachwort
+= druck
+# Was davon stimmt
+> Die Junkers F 13 von 1919 war das erste Verkehrsflugzeug ganz aus Metall. Vier Fahrgäste saßen in einer geheizten Kabine mit Gurten und Polstern, die beiden Flieger davor im Freien. Ein Flugschein kostete mehr als eine Bahnkarte erster Klasse. Tüten lagen bereit. Der Flug, die Fahrgäste und der Film sind erfunden.
+` },
+{ id: 'fluss', ort: 'Río Magdalena', art: 'fest', zeit: '1920-10..1923', bei: 'kol', t: `
+# Río Magdalena
+@ hafen | mecha l nah | see 72 66 s120 boden steht | du mr hemd barhaupt
+> Der Magdalena führt Hochwasser und trägt halbe Wälder zum Meer. Ihr fliegt trotzdem. Unter dem Sitz liegen vierzig Kilo Post, für die der Dampfer eine Woche braucht. Oben bekommt sie nasse Ecken, unten bekäme sie Krokodile.
+mecha: Wenn ein Baumstamm Augen hat, Hannes, dann ist es keiner. Das ist die ganze Navigation.
+! magdalena
+:heim
+{wenn hier.fluss_geholt}-> geholt
+{wenn hier.fluss_post}-> post
+{dann nerven +1}
+@ fluss abend | mecha l | du r hemd barhaupt
+> In Calamar schicken sie ein Boot. Es kommt am nächsten Morgen zurück, leer. Auf der Sandbank habe ein Hemd gelegen, sagen sie, ordentlich zusammengefaltet. Vielleicht hat ihn ein Fischer geholt. Man sagt dir das so oft, bis du aufhörst zu fragen.
+-> nachwort
+:post
+{dann ruf_truppe +1}
+@ fluss | fremder l weit hemd barhaupt | krokodil 60 88 s90 | du r hemd barhaupt
+> Am Abend holt ihn ein Boot. Er sitzt auf dem Postsack und will ihn nicht hergeben. Sieben Briefe haben Bissspuren. Du stempelst sie selbst: „Durch Krokodil beschädigt.“ Zwei Empfänger lassen sie rahmen.
+-> nachwort
+:geholt
+{dann gerettet +1, kunst +1}
+@ hafen abend | aurelio l sitzt nah +buch | mecha ml | du r hemd barhaupt
+> Er heißt Aurelio, ist Lehrer in Mompox und sammelt Käfer. Sein Boot ist gekentert, seine Leute sind weitergerudert. Er hat vier Tage auf der Sandbank gesessen und die Zeit genutzt: In dem Notizbuch sind dreiundvierzig Käfer, jeder mit der Lupe gezeichnet, jeder mit einer Nadel an seiner Seite.
+> Einen schenkt er dir, grün wie eine Flasche. Er sitzt noch heute auf dem Armaturenbrett. Den vierundvierzigsten hält er lange ins Licht.
+aurelio: Den hier kennt niemand. Er müsste nach Bogotá, ins Museum. Aber für ein Paket habe ich kein Geld, señor. Nicht einmal für einen Brief.
+?? Fremde Fracht ohne Marke ist verboten, und du hast drei Kilo zu viel an Bord. Nimmst du den Käfer mit?
+? Ja, in deiner Brusttasche. {folge kaefer 1926-03..1931, ruf_truppe +1}
+?> In einer Streichholzschachtel, mit einem Zettel: „Zerbrechlich. Hat Flügel, darf nicht fliegen.“ Du gibst sie in Girardot dem Schaffner der Bahn, und der trägt sie weiter, ebenfalls in der Brusttasche.
+? Nein. Vorschrift ist Vorschrift. {}
+?> Er nickt und legt den Käfer zurück ins Buch, zwischen zwei Seiten. „Er hat Zeit“, sagt er. „Er ist sehr alt, als Art.“
+-> nachwort
+:not
+@ fluss | see 70 64 s110 boden steht | mecha l | du ml hemd barhaupt
+> Der Kapitän des Raddampfers zieht euch an einem Tau hinter sich her und lässt an Deck Kaffee servieren. Er hat acht Jahre lang gehört, dass Flugzeuge die Zukunft sind. Er fährt so langsam, wie es nur geht.
+-> nachwort
+:bruch
+{dann verwundet +1, nerven +1}
+@ fluss | bruch 66 76 s110 | mecha l | du ml hemd verband
+> Ihr sitzt auf dem einen Schwimmer, der noch oben ist, und singt, damit nichts näher kommt. Euch gehen die Lieder aus, kurz bevor das Boot da ist.
+:nachwort
+= druck
+# Was davon stimmt
+> Die SCADTA, 1919 in Barranquilla von Deutschen und Kolumbianern gegründet, war eine der ersten Fluggesellschaften der Welt. Ihre Junkers F 13 auf Schwimmern folgten dem Magdalena ins Landesinnere und brauchten dafür Stunden, die Dampfer eine Woche und mehr. Aurelio, seine Käfer und die Bissspuren sind erfunden.
+` },
+{ id: 'flugtag', ort: 'Leipzig', art: 'fest', zeit: '1922-08', bei: 'zirk', t: `
+# Flugtag
+@ tribuene | direktor l nah spricht | resi ml nah leder froh | menge 46 98 s90 vorn | du r leder haube
+> Ein Sonntag im August 1922 auf der Wiese von Mockau. Zehntausend Leute, eine Kapelle, Bier. Auf dem Plakat stehst du oben und Resi Thaler darunter, obwohl sie besser fliegt. Sie ist dreiundzwanzig und hat das Fliegen gelernt, indem sie zwei Jahre lang Flugzeuge geputzt hat.
+direktor: Ballons, Mehl, Leine, dann ihr beide zusammen, dann der Looping! Ohne Looping keine Gage! Der Looping steht auf dem Plakat!
+resi (froh): Er sagt das jeden Sonntag. Wenn er stirbt, schreiben wir es ihm auf den Stein.
+! flugtag
+:heim
+{wenn hier.flugtag_absturz}-> absturz
+{wenn hier.flugtag_gestoppt}-> draht
+@ zelt abend +tisch | direktor l nah | resi ml leder | du r leder barhaupt
+> Der Direktor zählt Scheine und ist mit der Hälfte zufrieden. Mehr war er noch nie.
+-> nachwort
+:draht
+{dann folge resi_wieder 1926-04..1932}
+@ flugplatz | resi ml nah leder ernst | direktor l zorn | doppel 76 64 s100 boden steht | du r leder barhaupt
+> Resi steht neben ihrer Maschine und hält den Draht in der Hand. Er war bis auf zwei Fasern durch. Hinter dem Zaun pfeift das Publikum. Man will den Looping sehen oder das Geld.
+direktor (zorn): Zehntausend Leute! Wer bezahlt mir das?
+? „Ich. Zieh es mir ab.“ {geld -1, ruf_presse +1}
+?> Er zieht es dir ab, bis auf den letzten Pfennig. Abends steht vor deinem Wohnwagen ein Teller mit Spiegeleiern, darauf eine Serviette mit einem Kreuz aus Draht.
+? Auf den Kasten steigen und den Leuten den Draht zeigen. {kunst +1, ruf_presse +2}
+?> Du hältst ihn hoch und sagst nur, was es ist. Es wird sehr still. Dann fängt einer an zu klatschen, ein Dachdecker, wie sich herausstellt. Er hat gewusst, was das heißt.
+? „Du. Und den neuen Draht auch.“ {geld -1, ruf_truppe +1}
+?> Er kürzt dir die Gage und kauft den Draht. Er kauft den billigsten. Resi bringt ihn zurück und kauft einen anderen.
+-> nachwort
+:absturz
+{dann nerven +2, schuld +2, folge resi_haube 1924-08..1930}
+@ tribuene | menge 40 98 s90 vorn | direktor l nah angst | bruch 66 70 s80 | du r leder barhaupt
+> Die Kapelle spielt weiter, weil ihr niemand gesagt hat, dass sie aufhören soll. Auf der Wiese stehen vier Männer mit einer Plane. Ein Kind fragt, ob das zum Programm gehört.
+direktor: Sie müssen noch einmal hinauf, Wieland. Irgendetwas. Eine Runde. Man kann die Leute doch nicht so nach Hause schicken!
+?? Er weint, während er es sagt. Was tust du?
+? Du fliegst eine Runde. Ganz ohne Kunst. {nerven +1, kunst +1}
+?> Eine einzige, flach und langsam. Unten nehmen sie die Hüte ab, erst ein paar, dann alle. Von oben sieht es aus, als würde die Wiese heller.
+? Nein. Du gehst zu der Plane. {nerven +1}
+?> Ihre rote Haube liegt daneben, ganz sauber. Du nimmst sie mit, weil sonst jemand darauftritt.
+-> nachwort
+:not
+@ land | doppel 70 62 s110 boden steht | junge_ l lacht | du ml leder haube
+> Am Vergaser klebt ein Fetzen blauer Gummi. Zwanzig Kinder kommen über das Feld gerannt und wollen wissen, wie der Trick geht. Resi fliegt ihren Looping an diesem Tag nicht, weil sie dich suchen geht. Am Abend findet sie den Draht.
+-> nachwort
+:bruch
+{dann verwundet +1}
+@ tribuene | bruch 64 74 s110 | menge 40 98 s90 vorn | resi l nah leder | du ml leder verband
+> Du hängst kopfüber in den Gurten, geschmückt wie ein Weihnachtsbaum. Das Publikum tobt. Resi schneidet dich los und findet dabei an ihrer eigenen Maschine einen Draht, der auch fast durch ist.
+:nachwort
+= druck
+# Was davon stimmt
+> Nach 1919 zogen arbeitslose Kampfflieger als Kunstflieger durch das Land, mit alten Maschinen, für die es keine Ersatzteile gab. Zehntausende kamen, und Abstürze vor Publikum waren häufig. Auch Frauen flogen Kunstflug, Thea Rasche und Liesel Bach ein paar Jahre später mit großem Erfolg. Resi Thaler, der Direktor und dieser Sonntag sind erfunden.
+` },
+{ id: 'kufen', ort: 'Fili bei Moskau', art: 'fest', zeit: '1923-02', bei: 'mosk', t: `
+# Auf Kufen
+@ halle schnee | wera l nah +koffer | arbeiter ml kittel pelzmuetze +kanne | f13 72 70 s120 boden steht | du r mantel pelzmuetze
+> Februar 1923, einunddreißig Grad Kälte. Am Hallentor steht eine Ärztin mit einer Kiste, in Watte gepackt. Wera Pawlowna ist vier Stunden durch den Schnee gegangen. In einem Dorf hinter Swenigorod haben fünf Kinder Diphtherie, eine Krankheit, bei der einem der Hals zuwächst. In der Kiste ist Serum. Der Schlitten dorthin braucht zwei Tage. Die Kinder haben einen.
+> Der Werkleiter ist in Moskau. Fragen kann man ihn nicht. Der Schmied gießt schon heißes Öl in den Motor.
+! kufen
+:heim
+{dann gerettet +1, nerven -1, folge sow_ei 1945-12..1948-12}
+@ buero schnee | herr l nah | reporter ml +brief | du r mantel pelzmuetze
+> Drei Tage später sitzt der Werkleiter hinter seinem Schreibtisch, und neben ihm steht ein Mann von der Zeitung. In Moskau erzählt man sich, ein Flugzeug ohne Räder habe fünf Kinder gerettet.
+herr: Ich habe dem Genossen schon erklärt, dass es hier kein Flugzeugwerk gibt und folglich auch kein Flugzeug. Nicht wahr, Herr Wieland? Wo waren Sie am Mittwoch?
+-> frage
+:bleibt
+{dann gerettet +1, nerven -1, folge sow_ei 1945-12..1948-12}
+@ stube schnee | alter_ l | mutter_ ml | kind m sitzt froh | du r mantel barhaupt
+> Vier Tage bist du eingeschneit. Du schläfst auf dem Ofen, zwischen einem Huhn und einem Großvater. Am zweiten Tag trinkt der Kleinste wieder. Am dritten sitzt er auf deinem Schoß und dreht an deiner Fliegerbrille. Am vierten machen zwölf Männer unter dem Motor ein Feuer, tragen ihn beinahe, und er springt an.
+@ buero schnee | herr l nah | reporter ml +brief | du r mantel pelzmuetze
+> In Fili sitzt der Werkleiter hinter seinem Schreibtisch, und neben ihm steht ein Mann von der Zeitung.
+herr: Ich habe dem Genossen schon erklärt, dass es hier kein Flugzeugwerk gibt und folglich auch kein Flugzeug. Nicht wahr, Herr Wieland? Wo waren Sie die ganze Woche?
+:frage
+?? Der Mann von der Zeitung hat den Bleistift gespitzt. Der Werkleiter sieht dich an wie jemand, der gleich niest. Was sagst du?
+? „Im Bett. Ich hatte Schnupfen.“ {ruf_truppe +1}
+?> Der Mann von der Zeitung schreibt es auf. Er heißt Mischa, erfährst du beim Hinausgehen, und seine Schwester wohnt hinter Swenigorod. Er schüttelt dir die Hand, bis sie wehtut.
+? „In einem Dorf. Fragen Sie Wera Pawlowna.“ {ruf_presse +1, ruf_truppe -1}
+?> Am Sonntag steht es in der Zeitung, mit einer Zeichnung, auf der das Flugzeug lacht. Die Siegermächte fragen in Berlin an, was für ein Flugzeug das sei. Berlin antwortet, die Russen hätten schon immer viel Phantasie gehabt.
+? „Wenn es kein Flugzeug gibt, war ich auch nirgends.“ {kunst +1}
+?> Der Mann von der Zeitung lacht als Erster. Der Werkleiter überlegt noch zwei Tage, ob das jetzt frech war.
+-> nachwort
+:not
+@ schnee | f13 70 66 s110 boden steht | wera l weit geht +koffer | du r mantel pelzmuetze
+> Sie ist die ganze Nacht gegangen. Eines der Kinder hat sie nicht mehr rechtzeitig erreicht, die anderen vier leben. Sie schreibt dir das auf einer Karte und setzt darunter: „Zu Fuß wären es fünf gewesen.“ Du brauchst eine Weile, bis du verstehst, dass sie sich bedankt.
+-> nachwort
+:bruch
+{dann verwundet +1, nerven +1}
+@ schnee | bruch 66 78 s110 | wera l nah +koffer | du ml mantel verband
+> Wera Pawlowna klettert aus dem Schnee, schüttelt die Kiste, horcht und nickt. Nichts zerbrochen. Dann verbindet sie dir den Kopf und geht los. Bauern holen sie unterwegs mit einem Schlitten ein. Vier der fünf Kinder leben.
+:nachwort
+= druck
+# Was davon stimmt
+> Junkers unterschrieb im Dezember 1922 in Moskau einen Vertrag und übernahm in Fili eine leere Fabrik, um dort Flugzeuge für die Rote Armee zu bauen. In Deutschland war das verboten. Beide Seiten hielten es so geheim, wie es ging. Die F 13 gab es mit Rädern, Schwimmern und Kufen, und in Russland flog sie auch als Ambulanz. An Diphtherie starben damals jedes Jahr Zehntausende Kinder, das Serum gab es seit 1894. Wera Pawlowna, das Dorf und dieser Flug sind erfunden.
 ` },
 { id: 'schmied', art: 'fest', zeit: '1922-06..1923', bei: 'mosk', t: `
 @ werkstatt schnee | arbeiter l lacht pelzmuetze | du r

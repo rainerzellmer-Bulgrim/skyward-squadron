@@ -470,5 +470,49 @@ rehm27: Vierhunderttausend Kilometer, Herr Leutnant. Und bei Rot halte ich an, d
 ? „Ein Lied über das Heimkommen.“ {nerven +1}
 ?> Sie nickt und lächelt. Es stimmt ja auch. Sie lässt die Hand auf dem Lautsprecher liegen, bis das Summen aufhört.
 ` },
+{ id: 'schulze27', ort: 'Berlin-Tempelhof', art: 'folge', zeit: '1926-05..1928', wenn: '(fahrgaeste_ruhig | fahrgaeste_elend) & (stn = lh | stn = eig) & held = hannes & hannes.lebt', t: `
+@ flugplatz | schulze l nah froh +koffer | maedchen ml | du r leder barhaupt
+> An der Sperre steht eine alte Frau mit einem Koffer, den du kennst, und einem Hut, den du auch kennst. Frau Schulze aus Roßlau. Dein erster Winter mit Fahrgästen ist lange her, aber den Dackel im Gewitter vergisst man nicht.
+schulze: Meine Enkelin wollte es nicht glauben. Jetzt habe ich zwei Karten gekauft. Fliegen Sie heute wieder so schön[fahrgaeste_elend ? durcheinander | langweilig]?
+{dann nerven -1}
+> Das Mädchen sitzt am Fenster und sagt vierzig Minuten lang kein Wort. Bei der Landung fragt es, ob man das lernen kann oder ob man dafür ein Mann sein muss. Frau Schulze antwortet, bevor du es kannst.
+schulze: Lernen, Kind. Der hier hat es doch auch gelernt.
+` },
+{ id: 'resi_wieder', ort: 'Berlin', art: 'folge', zeit: '1926-04..1932', wenn: 'flugtag_gestoppt & held = hannes & hannes.lebt & !bei.haft & !bei.fern & !bei.ausland', t: `
+@ flugplatz | resi ml nah leder froh | doppel 74 64 s110 boden steht | du r leder barhaupt
+> Auf der Rückseite der Zeitung ist ein Bild von Resi Thaler, kopfüber, in Chicago. Zwei Wochen später steht sie vor dir, richtig herum. Sie trägt einen Pelz und darunter dieselbe alte Lederjacke.
+resi: Siebenhundert Loopings seit Leipzig. Ich habe mitgezählt. Der erste, den ich nicht geflogen bin, war der beste.
+> Sie hat einen kleinen Rahmen dabei. Hinter Glas liegt ein Stück Draht, mittendurch geschnitten. Die andere Hälfte, sagt sie, hängt bei ihr, über dem Bett, neben ihrer Mutter.
+{dann resi_wieder #draht, nerven -2, ruf_presse +1}
+` },
+{ id: 'resi_haube', ort: 'Leipzig', art: 'folge', zeit: '1924-08..1930', wenn: 'flugtag_absturz & held = hannes & hannes.lebt & !bei.haft', t: `
+= brief
+@ [bei.ausland ? stube | friedhof] | frau l weit | [bei.ausland ? kiste 60 90 s60 | du r nah barhaupt]
+~ Sehr geehrter Herr Wieland, ich räume die Sachen meiner Schwester Theresia auf. Ich habe ein Heft gefunden, in dem sie jeden Flug bewertet hat, mit Schulnoten. Bei Ihnen steht meistens eine Zwei. Einmal steht: „Hannes sieht alles. Beruhigend.“
+~ Man hat uns gesagt, es sei ein Draht gewesen, und niemand habe es sehen können. Ich wollte Sie fragen, ob das stimmt.
+?? Du bist neben ihr geflogen und hast den Draht gesehen. Was schreibst du ihrer Schwester?
+? Dass es stimmt. Niemand hat es sehen können. {schuld +2}
+?> Sie bedankt sich mit einer Karte. Es sei gut, das zu wissen. Du legst sie so weg, dass du sie nicht versehentlich findest.
+? Dass es nicht stimmt. {schuld -2, nerven +1}
+?> Es kommt kein Brief mehr. Nach einem Jahr kommt das Heft, ohne ein Wort dazu. Auf der letzten Seite steht der Tag in Leipzig, von Resi am Morgen eingetragen. Das Feld für die Note ist leer.
+` },
+{ id: 'kaefer', art: 'folge', zeit: '1926..1931', t: `
+= brief
+@ [bei.haft ? zelle | stube] +tisch | du mr +brief froh
+> Ein dicker Umschlag aus Bogotá, mit elf Briefmarken, auf jeder ein Flugzeug. Darin liegt ein Sonderdruck in Spanisch und Latein, „Neue Käfer vom unteren Magdalena“, Seite 212 bis 230. Auf Seite 219 ist einer rot angestrichen.
+# Phanaeus wielandi, nov. spec.
+> „Benannt nach dem Flieger Juan Wieland, der das einzige bekannte Stück in seiner Brusttasche transportierte. Glänzend, kräftig, etwas schwerfällig im Flug.“
+~ Lieber Freund, ich bin jetzt Assistent am Museum. Der Käfer ist ein Mistkäfer, das hätte ich Ihnen vielleicht damals schon sagen sollen. Ihr Aurelio
+{dann kaefer #sonderdruck, nerven -2}
+> Du liest den Satz mit dem Flug noch einmal. Schwerfällig. Der Mann ist nur einmal mit dir geflogen, und er hatte Fieber.
+` },
+{ id: 'naehmantel', art: 'folge', zeit: '1924-01..1924-12', wenn: 'hannes.lebt & held = hannes', t: `
+= brief
+@ [bei.haft ? zelle | stube] | kiste 66 88 s60 | du ml nah +brief
+> Ein Paket von der Näherin, deren Maschine du im Oktober umsonst gerichtet hast. Darin liegt ein Wintermantel, aus einer Pferdedecke geschneidert. Er passt, obwohl sie nie Maß genommen hat.
+~ Damit wir quitt sind. Das Futter war das Billigste, was ich hatte.
+> Du drehst ihn um. Das Futter ist aus Tausendmarkscheinen, sauber versäubert, Kante an Kante. Auf jedem sieht dich derselbe Mann mit Pelzkragen an.
+{dann mantel_geld #mantel, nerven -2}
+` },
 ] });
 })();

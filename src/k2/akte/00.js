@@ -497,6 +497,8 @@ dora: Setz dich. Du siehst aus wie jemand, der gleich wieder geht.
 {wenn (held = hannes | held = lene) & august.tot & mathilde.tot}> Beide sind jetzt fort, der Vater und die Mutter.
 {wenn (held = hannes | held = lene) & august.tot & !mathilde.tot}> Dein Vater ist tot. Er hat bis zuletzt gehört, ob ein Motor rund läuft.
 {wenn held = hannes & motor_gehoert & august.tot & !mathilde.tot}> In der Werkstatt hat er jahrelang erzählt, dass du mit zwölf beim ersten Hinhören den richtigen Zylinder genannt hast. Dir hat er es nie gesagt.
+{wenn !bei.fern & lene.lebt & held = hannes & orgel_gut & august.tot & !mathilde.tot}> In der Kirche spielt die Orgel, die ihr 1922 gestimmt habt. Lene legt die Hand an das Holz. Still, sagt sie mit den Fingern. Sie steht noch ganz still.
+{wenn !bei.fern & lene.lebt & held = hannes & orgel_schief & august.tot & !mathilde.tot}> In der Kirche jault die Orgel, einmal in jeder Strophe, an derselben Stelle wie 1922. Lene sieht es an deinem Gesicht. Dann lacht ihr beide, in Schwarz, in der ersten Reihe, und könnt nicht aufhören.
 {wenn (held = hannes | held = lene) & mathilde.tot & !august.tot}> Deine Mutter ist tot.
 {wenn !(held = hannes | held = lene)}> [august.tot & mathilde.tot ? August und Mathilde Wieland liegen jetzt nebeneinander. | [august.tot ? August Wieland ist tot. Er hat bis zuletzt gehört, ob ein Motor rund läuft. | Mathilde Wieland ist tot. Den Nähkorb will niemand wegstellen.]]
 {wenn held = hannes & mathilde.tot & !grossvater_brief & !grossvater_verbrannt}> [bei.fern ? Zur Beerdigung kommst du nicht. Auf Umwegen erreicht dich, was in ihrem Nähkorb lag: ein verschlossener Umschlag | In ihrem Nähkorb liegt ein verschlossener Umschlag], auf dem dein Name steht.

@@ -289,10 +289,14 @@ ${LUEGE('schmuggel').replace(/:leer[^]*$/, '')}` },
 ?> Der Beisitzer fragt, was Deutsche 1925 in Russland zu fliegen hatten. Du sagst es ihm. Er schreibt es nicht auf, weil es ihm keiner glauben würde.
 ? „Nein.“ -> luege
 ${LUEGE('falscher_name').replace(/:leer[^]*$/, '')}` },
-{ id: 'saal_gut', ort: 'Vor der Kammer', zeit: '1946..1955', bei: 'bogen', held: 'alle', gew: 3, wenn: 'beutefallschirm | ostsee_gerettet | rammen_verhindert | kreta_gewarnt | november_geholfen | freigabe_nein | mutter_gesagt | liste_verbrannt | weisse_fahne | schueler_verteidigt | hat_mitgenommen | grippe_geflogen | bruch_geholfen | nl_wasser & wahr.arthur = ja | (nl_bein | nl_beinab) & elsbeth.da & held != elsbeth & ehe != elsbeth & !egon_verraten & !egon_gemeldet', t: `
+{ id: 'saal_gut', ort: 'Vor der Kammer', zeit: '1946..1955', bei: 'bogen', held: 'alle', gew: 3, wenn: 'schluessel_heim | beutefallschirm | ostsee_gerettet | rammen_verhindert | kreta_gewarnt | november_geholfen | freigabe_nein | mutter_gesagt | liste_verbrannt | weisse_fahne | schueler_verteidigt | hat_mitgenommen | grippe_geflogen | bruch_geholfen | nl_wasser & wahr.arthur = ja | (nl_bein | nl_beinab) & elsbeth.da & held != elsbeth & ehe != elsbeth & !egon_verraten & !egon_gemeldet', t: `
 @ gericht | herr 24 weit sitzt hinten barhaupt | frau 36 weit sitzt hinten | du r nah
 > Hinten im Raum steht jemand auf und wartet, bis es still ist.
-% flieger 9 beutefallschirm, kind 9 ostsee_gerettet, junge 9 rammen_verhindert, kreta 9 kreta_gewarnt, dame 9 november_geholfen, schueler 6 freigabe_nein, mutter 6 mutter_gesagt, liste 9 liste_verbrannt, dorf 9 weisse_fahne, segler 6 schueler_verteidigt, kiste 6 hat_mitgenommen, serum 3 grippe_geflogen, moor 3 bruch_geholfen, flasche 9 nl_wasser&wahr.arthur=ja, bein 9 (nl_bein|nl_beinab)&elsbeth.da&held!=elsbeth&ehe!=elsbeth&!egon_verraten&!egon_gemeldet
+% zettel 9 schluessel_heim, flieger 9 beutefallschirm, kind 9 ostsee_gerettet, junge 9 rammen_verhindert, kreta 9 kreta_gewarnt, dame 9 november_geholfen, schueler 6 freigabe_nein, mutter 6 mutter_gesagt, liste 9 liste_verbrannt, dorf 9 weisse_fahne, segler 6 schueler_verteidigt, kiste 6 hat_mitgenommen, serum 3 grippe_geflogen, moor 3 bruch_geholfen, flasche 9 nl_wasser&wahr.arthur=ja, bein 9 (nl_bein|nl_beinab)&elsbeth.da&held!=elsbeth&ehe!=elsbeth&!egon_verraten&!egon_gemeldet
+:zettel
+@ gericht | arbeiter l alt | du r
+> Ein Mann mit einem steifen Arm. Er faltet einen Zettel auseinander, der an den Kanten durchsichtig geworden ist. „Geht heim“, liest er vor, „ihr werdet beschossen, heute noch.“ Neunundneunzig andere, sagt er, hätten das auch gern hier vorgelesen. Manche leben sogar noch.
+-> ende
 :flieger
 @ gericht | ami l schiff froh | du r
 > Ein Mann aus Ohio. Er sagt, er sei wegen eines Apfelbaums gekommen.
@@ -353,13 +357,21 @@ ${LUEGE('falscher_name').replace(/:leer[^]*$/, '')}` },
 @ gericht | elsbeth l | du r
 > Elsbeth von Rathen. Ihr Bruder, sagt sie, habe in zwei Kriegen kaum jemandem getraut. Einem schon. Der habe ihn hundertdreißig Meter weit gezogen und danach nie davon geredet.
 ` },
-{ id: 'saal_schlecht', ort: 'Vor der Kammer', zeit: '1946..1955', bei: 'bogen', held: 'alle', gew: 3, wenn: 'mob | rammen_erlaubt | landstrasse | freigabe | egon_verraten | willi_gelassen | dorf_akte | lene_operiert | sieg_behalten | versteck_nein | protokoll_schoen | egon_gemeldet | nl_wehrlos | nl_egonweg & elsbeth.da & held != elsbeth & ehe != elsbeth & egon.bez < 1', t: `
+{ id: 'saal_schlecht', ort: 'Vor der Kammer', zeit: '1946..1955', bei: 'bogen', held: 'alle', gew: 3, wenn: 'riga_kolonne | kopf_bombe & !kopf_tor & kasulke.da | mob | rammen_erlaubt | landstrasse | freigabe | egon_verraten | willi_gelassen | dorf_akte | lene_operiert | sieg_behalten | versteck_nein | protokoll_schoen | egon_gemeldet | nl_wehrlos | nl_egonweg & elsbeth.da & held != elsbeth & ehe != elsbeth & egon.bez < 1', t: `
 @ gericht | herr 24 weit sitzt hinten barhaupt | frau 36 weit sitzt hinten | du r nah angst
 > Hinten im Raum steht jemand auf. Du weißt sofort, warum.
-% baum 9 mob, bild 9 rammen_erlaubt, strasse 9 landstrasse, schuhe 6 freigabe, saal 9 egon_verraten&elsbeth.da, achtzig 9 willi_gelassen&willi.da, foto 9 dorf_akte, lene 9 lene_operiert&lene.da&held!=lene, sieg 3 sieg_behalten&lohmann.da, tuer 9 versteck_nein, bericht 5 protokoll_schoen, saal 9 egon_gemeldet&elsbeth.da, haende 9 nl_wehrlos, handschuh 9 nl_egonweg&elsbeth.da&held!=elsbeth&ehe!=elsbeth&egon.bez<1, irrtum 0.01
+% uhr 9 riga_kolonne, dach 9 kopf_bombe&!kopf_tor&kasulke.da, baum 9 mob, bild 9 rammen_erlaubt, strasse 9 landstrasse, schuhe 6 freigabe, saal 9 egon_verraten&elsbeth.da, achtzig 9 willi_gelassen&willi.da, foto 9 dorf_akte, lene 9 lene_operiert&lene.da&held!=lene, sieg 3 sieg_behalten&lohmann.da, tuer 9 versteck_nein, bericht 5 protokoll_schoen, saal 9 egon_gemeldet&elsbeth.da, haende 9 nl_wehrlos, handschuh 9 nl_egonweg&elsbeth.da&held!=elsbeth&ehe!=elsbeth&egon.bez<1, irrtum 0.01
 :irrtum
 @ gericht | herr l homburg | du r
 > Er wollte nur gehen. Es dauert eine Weile, bis du weiterschreiben kannst.
+-> ende
+:uhr
+@ gericht | alte l mantel | du r
+> Eine Frau aus Riga, die ein halbes Leben lang nirgends geblieben ist. Sie stellt eine Küchenuhr auf den Tisch. Die Uhr lag auf dem Handwagen, sagt sie, an dem Tag, an dem das Flugzeug kam. Sie fragt nicht, ob du es warst. Sie fragt, wie spät es ist.
+-> ende
+:dach
+@ gericht | kasulke l mantel | du r
+> Frau Kasulke von gegenüber. Sie habe bis 1919 an der Frankfurter Allee gewohnt, sagt sie, unter dem Dach. Mehr sagt sie nicht. Sie hat dich zwanzig Jahre lang im Treppenhaus gegrüßt und die ganze Zeit gewusst, bei welcher Staffel du warst.
 -> ende
 :haende
 @ gericht | herr l barhaupt hebt | du r
@@ -429,6 +441,16 @@ ${LUEGE('falscher_name').replace(/:leer[^]*$/, '')}` },
 -> ende
 :eigen
 > Er schreibt ihn auf, zum neunzigsten Mal, und trinkt den Tee selbst.
+` },
+{ id: 'sow_ei', art: 'folge', zeit: '1945-12..1948-12', bei: 'sow', wenn: 'kufen_serum & held = hannes & hannes.lebt', t: `
+= maschine
+@ lager schnee | arztmischa l nah | du r muede
+> Der neue Lagerarzt ist jung und trägt den Mantel offen, bei dreißig Grad Kälte. Er geht die Liste der Kranken durch und bleibt bei deinem Namen stehen. Dann bei dem Wort dahinter: Flieger.
+arztmischa: Sie sprechen Russisch wie einer aus Fili. Waren Sie vor dem Krieg schon einmal hier? Im Winter? Mit einem Flugzeug ohne Räder?
+> Du sagst, das sei lange her. Du sagst den Namen der Ärztin. Er knöpft den Kragen auf und zeigt dir am Hals eine Narbe, so klein wie eine Linse. Er war der, der nicht mehr schlucken konnte. Seine Mutter hat ihm die Geschichte jeden Winter erzählt, bis er Arzt wurde, damit sie damit aufhört.
+{dann ei, nerven -3}
+@ lager schnee nacht | du m nah sitzt
+> Gesagt wird danach nichts mehr davon. Es wäre für beide gefährlich. Aber von da an stehst du auf der Liste für die Küche und nicht mehr auf der für den Wald. Und einmal, im Februar, liegt unter deiner Decke etwas in ein Tuch gewickelt. Es ist noch warm.
 ` },
 { id: 'sow_karte', zeit: '1946-06..1949-08', bei: 'sow', gew: 1, t: `
 @ lager | haeftling 20 weit | haeftling 34 weit | du r +brief
