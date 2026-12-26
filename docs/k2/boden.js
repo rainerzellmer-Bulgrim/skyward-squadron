@@ -389,8 +389,8 @@ function kampf(S, e, dt, W) {
        lampen [[x, y, Höhe, Kraft, Reichweite, flackert]], winden [[x, y, Reichweite, Ruhe, Lauf]] (Lärm, der Schritte schluckt), mit { id, x, y } ein Begleiter, der in Hannes' Spur geht, rufen { anlass: [Ruf, …] };
        Leute in trupps mit tracht (siehe TRACHT) und licht: 1 (trägt eine Laterne). leucht, mg, stoer und egon dürfen dann fehlen.
    Ereignis { id, wann, tu, oft (nach so vielen Sekunden wieder möglich) }: wann ist eine Liste von Bedingungen, alle müssen gelten, tu eine Liste von Anweisungen, beides als Wörter.
-     wann: zeit 5 · seit id 4 · oben 2000 (Hannes ist nördlich davon) · unten 2000 · nah egon 40 · nah x y r · egonnah x y r · egonoben 200 · merk name · nicht name · ruhig · fertig trupp (tot oder geflohen) · war anlass (einmal gemeldet) · zieht · mitnah x y r · folgt (der Begleiter geht mit) · winde n (läuft gerade) · getan arbeit · fertige n (so viele Arbeiten sind getan) · gesehen (jemand jagt dich) · zahl n · heil n · gefolge n · fort wer (weggebracht) · gefolgenah x y r (siehe 04-lagen.js)
-     tu:   sag wer Text · ziel Text · tipp Text · punkt (hier geht es nach einem Scheitern weiter) · blatt name (Szene) · merk name · vergiss name · rein trupp · leucht x0 y0 x y Dauer · granate x y · geh trupp x y · stoer an|aus · mit folgt|wartet|weg · mitgeh x y (danach wartet er) · lampe n an|aus · fort trupp · frieden trupp|alle (niemand sucht mehr, auch wer erst noch kommt) · tracht wer name · winde n aus · last trupp (zieht eine Zeltbahn hinter sich her) · ende y Text oder ende x,y Text (neues Ziel für die Meterzahl) · setz x y · zaehl an|aus|+20 · kommt gruppe x y · zug folgt|wartet|hin x y · brennt n · hinlegen|auf trupp · egon da · mond n · aus heim|gefangen
+     wann: zeit 5 · seit id 4 · oben 2000 (Hannes ist nördlich davon) · unten 2000 · nah egon 40 · nah x y r · egonnah x y r · egonoben 200 · merk name · nicht name · ruhig · fertig trupp (tot oder geflohen) · war anlass (einmal gemeldet) · zieht · mitnah x y r · folgt (der Begleiter geht mit) · winde n (läuft gerade) · getan arbeit · tut arbeit, nichttut arbeit (er ist gerade dabei) · fertige n (so viele Arbeiten sind getan) · gesehen (jemand jagt dich) · zahl n · heil n · gefolge n · fort wer (weggebracht) · gefolgenah x y r (siehe 04-lagen.js)
+     tu:   sag wer Text · ziel Text · tipp Text · punkt (hier geht es nach einem Scheitern weiter) · blatt name (Szene) · merk name · vergiss name · rein trupp · leucht x0 y0 x y Dauer · granate x y · geh trupp x y · stoer an|aus · mit folgt|wartet|weg · mitgeh x y (danach wartet er) · lampe n an|aus · fort trupp · frieden trupp|alle (niemand sucht mehr, auch wer erst noch kommt) · tracht wer name · winde n aus · lass arbeit (er hört damit auf und fängt später von vorn an) · last trupp (zieht eine Zeltbahn hinter sich her) · ende y Text oder ende x,y Text (neues Ziel für die Meterzahl) · setz x y · zaehl an|aus|+20 · kommt gruppe x y · zug folgt|wartet|hin x y · brennt n · hinlegen|auf trupp · egon da · mond n · aus heim|gefangen
    Szenen setzen Tatsachen; die gelten als Merker (merk). Ins Logbuch kommen nur die, die einen Satz in fakten haben. Was vorher und nachher geschieht, steht in der Akte (Zeile „! name“, siehe kern/03-text.js). */
 function wahrheit(S, c) {
   const [w, ...r] = c.split(' '), h = S.held, e = S.egon, n = r.map(Number);
@@ -398,7 +398,7 @@ function wahrheit(S, c) {
     case 'zeit': return S.t >= n[0]; case 'seit': return S.war[r[0]] !== undefined && S.t - S.war[r[0]] >= n[1]; case 'oben': return h.y < n[0]; case 'unten': return h.y > n[0];
     case 'nah': return r[0] === 'egon' ? e.da && !e.fort && abst(h, e) < n[1] : Math.hypot(h.x - n[0], h.y - n[1]) < n[2]; case 'egonnah': return e.da && !e.fort && Math.hypot(e.x - n[0], e.y - n[1]) < n[2];
     case 'egonoben': return e.da && !e.fort && e.y < n[0]; case 'merk': return !!S.w[r[0]]; case 'nicht': return !S.w[r[0]]; case 'ruhig': return !S.leute.some(m => m.ki && da(m) && m.zustand === 'kampf'); case 'fertig': return !!S.drin[r[0]] && !S.leute.some(m => m.trupp === r[0] && da(m)); case 'war': return S.er[r[0]] !== undefined; case 'zieht': return !!h.zieht;
-    case 'getan': return S.getan[r[0]] !== undefined; case 'fertige': return Object.keys(S.getan).length >= n[0]; case 'mitnah': return !!S.mit && !S.mit.fort && Math.hypot(S.mit.x - n[0], S.mit.y - n[1]) < n[2]; case 'folgt': return !!S.mit?.folgt; case 'winde': return !!S.wi?.[n[0]].an; case 'gesehen': return S.leute.some(m => m.ki && da(m) && m.zustand === 'kampf');
+    case 'getan': return S.getan[r[0]] !== undefined; case 'tut': return S.tut === r[0]; case 'nichttut': return S.tut !== r[0]; case 'fertige': return Object.keys(S.getan).length >= n[0]; case 'mitnah': return !!S.mit && !S.mit.fort && Math.hypot(S.mit.x - n[0], S.mit.y - n[1]) < n[2]; case 'folgt': return !!S.mit?.folgt; case 'winde': return !!S.wi?.[n[0]].an; case 'gesehen': return S.leute.some(m => m.ki && da(m) && m.zustand === 'kampf');
     case 'zahl': return !!S.z && S.z.n >= n[0]; case 'heil': return (S.heil || 0) >= n[0]; case 'fort': return S.leute.some(m => m.id === r[0] && m.fort && !m.heil); case 'gefolge': return gaeste(S).length >= n[0]; case 'gefolgenah': return gaeste(S).some(m => Math.hypot(m.x - n[0], m.y - n[1]) < n[2]);
     default: throw new Error('Bedingung unbekannt: ' + c);
   }
@@ -412,7 +412,7 @@ function tu(S, a) {
     case 'leucht': leucht(S, n[0], n[1], n[2], n[3], n[4] || 7.5, n[1] < S.karte.h / 2 ? 'd' : 'b'); break; case 'granate': S.bomben.push({ art: 'granate', x: n[0], y: n[1], z: 0, t: 0, lunte: 1.9 }); fx(S, 'heult', n[0], n[1]); break;
     case 'geh': for (const m of S.leute) if (m.trupp === r[0] && da(m)) { m.pfad = [[n[1], n[2], 2]]; m.pi = 0; m.rast = 0; m.rund = 0; m.posten = [n[1], n[2]]; if (m.zustand === 'wacht') m.zustand = 'weg'; } break;
     case 'stoer': S.stoer = r[0] === 'an' ? 1.5 : 0; break; case 'aus': S.aus = rest; break;
-    case 'mit': { const m = S.mit; m.folgt = rest === 'folgt' ? 1 : 0; m.ziel = null; if (m.folgt) S.spur = []; if (rest === 'weg') m.fort = 1; break; } case 'mitgeh': S.mit.folgt = 0; S.mit.ziel = [n[0], n[1]]; break;
+    case 'lass': S.tut = ''; if (S.werk) delete S.werk[rest]; break; case 'mit': { const m = S.mit; m.folgt = rest === 'folgt' ? 1 : 0; m.ziel = null; if (m.folgt) S.spur = []; if (rest === 'weg') m.fort = 1; break; } case 'mitgeh': S.mit.folgt = 0; S.mit.ziel = [n[0], n[1]]; break;
     case 'lampe': S.lichter.filter(q => q.art === 'lampe')[n[0]].aus = r[1] === 'aus' ? 1 : 0; break; case 'winde': Object.assign(S.wi[n[0]], { an: 0, zu: 1 }); fx(S, 'lageaus', 0, 0); break; case 'last': for (const m of S.leute) if (m.trupp === r[0]) m.last = 1; break; case 'ende': S.ende = { x: r[0].includes(',') ? +r[0].split(',')[0] : undefined, y: +r[0].split(',').at(-1), t: rest.slice(r[0].length + 1) }; break; case 'fort': for (const m of S.leute) if (m.trupp === r[0]) m.fort = 1; break;
     case 'frieden': if (rest === 'alle') S.frieden = 1; for (const m of S.leute) if (m.ki && (rest === 'alle' || m.trupp === rest)) { m.fried = 1; m.merk = 0; if (['kampf', 'horch', 'such'].includes(m.zustand)) m.zustand = m.pfad ? 'weg' : 'wacht'; } break; case 'tracht': S.leute.find(m => m.id === r[0]).tracht = r[1]; break;
     case 'setz': { const h = S.held; h.x = n[0]; h.y = n[1]; h.liegt = 0; for (const m of gaeste(S)) if (S.gfolgt && !m.hin) { m.x = n[0] + (m.nr % 2 ? 9 : -9); m.y = n[1] + 5; } if (S.gspur) { S.gab = (S.gab || 0) + S.gspur.length; S.gspur = [[n[0], n[1], 0]]; for (const m of gaeste(S)) delete m.sp; } S.kugeln = []; fx(S, 'setz', n[0], n[1]); break; }
@@ -702,6 +702,8 @@ const TRACHT = {
   balte: { mantel: '#666b5e', arm: '#72786a', hose: '#4c5048', kopf: '#5f6458', muetze: 1, haut: '#b79a7c', schal: '#8d8471' }, marta: { mantel: '#54606b', arm: '#606d78', hose: '#3a4048', kopf: '#c9b98c', haut: '#c8a98c', schal: '#ddd3bb' }, pelz: { mantel: '#8b7d62', arm: '#968769', hose: '#4a4236', kopf: '#4c3d2d', haut: '#a98c6e', kragen: '#b8ac90' }, baeuerin: { mantel: '#6d5a4a', arm: '#6d5a4a', hose: '#4a3f36', kopf: '#ddd3bb', haut: '#c0a386' }, kuh: { mantel: '#6d4632', arm: '#6d4632', hose: '#4a2f22', kopf: '#6d4632', haut: '#b79a7c', kuh: 1 },
   /* München 1923: Marschierer in Windjacke, Landespolizei, Bürger mit Hut, der Junge mit Schulmütze, der Verwundete im Ledermantel */
   marsch: { mantel: '#7d7862', arm: '#88826b', hose: '#5a5646', kopf: '#6f6b56', muetze: 1, haut: '#b2947a', hakenbinde: 1, gurt: '#3a2a1c' }, polizei23: { mantel: '#46564a', arm: '#516256', hose: '#333c35', kopf: '#4c554a', stahl: 1, haut: '#b2947a', gurt: '#1b1713' }, buerger: { mantel: '#4c4841', arm: '#575249', hose: '#35322d', kopf: '#38342e', hut: 1, haut: '#b79a7c' }, dame: { mantel: '#6a4f4a', arm: '#755852', hose: '#3a2f2d', kopf: '#54414a', hut: 1, haut: '#c8a98c' }, junge23: { mantel: '#5c5a4c', arm: '#676556', hose: '#8b8168', kopf: '#6d2f2a', muetze: 1, haut: '#cbab8e', klein: 1, verbandarm: 1 }, leder23: { mantel: '#3a2c22', arm: '#463528', hose: '#5a5646', kopf: '#59604f', stahl: 1, haut: '#b79a7c', hakenbinde: 1, gurt: '#1b130d' },
+  /* Wedding 1929: Schutzpolizei in Blau mit Tschako, die Ärztin im hellen Mantel mit Tasche */
+  schupo: { mantel: '#33405a', arm: '#3c4a66', hose: '#262e40', kopf: '#1c2026', stahl: 1, haut: '#b2947a', gurt: '#101215' }, aerztin: { mantel: '#b9b09c', arm: '#c4bba6', hose: '#4a4440', kopf: '#3a2a22', haut: '#c8a98c', schal: '#7d3a34' },
   b: { mantel: '#776b4c', arm: '#85784f', hose: '#6a6148', kopf: '#6d6a50', helm: 1, haut: '#a98c6e', gurt: '#4a412c' },
 };
 /* o: { wer, l, gewehr, tot, t } */
@@ -1169,6 +1171,12 @@ function lagenAnzeige(S) {
   if (S.gspur && S.D.gruppenwort && (gaeste(S).length || S.heil)) { const n = gaeste(S).length; W2.schreib(`${S.D.gruppenwort[0]} ${n}${S.D.gruppenwort[1] ? `, ${S.D.gruppenwort[1]} ${S.heil}` : ''}`, 14, o + 94, 14.5, 'jost', '#d9b878', 'left', 800); }
   const h = S.held; for (const m of S.leute) if (m.ki && m.blut !== undefined && !m.fort && !m.ruhig && (m.gemerkt > S.t - 3 || abst(m, h) < 260) && S.war[S.D.blutab] !== undefined) { const [x, y] = schirm(m.x, m.y); if (y < o + 70 || y > unten() - 80) continue; g.fillStyle = 'rgba(14,12,10,.75)'; g.fillRect(x - 21, y - 32, 42, 7); g.fillStyle = m.blut < 35 ? '#c04a30' : m.blut < 60 ? '#b98d52' : BLASS; g.fillRect(x - 20, y - 31, 40 * m.blut / 100, 5); }
 }
+/* ===== ZU FUSS: Bilder zur Kösliner Straße 1929 =====
+   Der Panzerwagen der Schutzpolizei und Kanalrohre am Baugraben. Alles andere steht in 17-lagenbild.js */
+Object.assign(KASTEN, {
+  panzerwagen(k, [a, b, c, d], { INK, voll, linie, flaeche, rund, rand }) { const y = (b + d) / 2; for (const x of [a + 16, c - 20]) for (const q of [b - 3, d - 7]) voll(x - 10, q, x + 10, q + 10, INK); voll(a + 4, b + 2, c, d - 2, INK); flaeche(k, [[a + 2, y - 13], [a + 20, b + 5], [c - 3, b + 5], [c - 3, d - 5], [a + 20, d - 5], [a + 2, y + 13]], '#4b5a6e'); flaeche(k, [[a + 2, y - 13], [a + 20, b + 5], [a + 20, d - 5], [a + 2, y + 13]], '#64748a'); linie(k, a + 20, b + 5, a + 20, d - 5, 2, 'gleich', INK); for (let x = a + 26; x < c - 4; x += 8) for (const q of [b + 8, d - 8]) flaeche(k, rund(x, q, 1.1, 1.1, 6), '#1b2028'); for (const x of [a + 38, c - 22]) { flaeche(k, rund(x, y, 13, 13, 14), INK); flaeche(k, rund(x, y, 11, 11, 14), '#5d6d83'); flaeche(k, rund(x - 2, y - 2, 6, 6, 10), '#7b8ba0'); linie(k, x - 10, y, x - 27, y, 5, 'gleich', INK); linie(k, x - 10, y, x - 26, y, 2.4, 'gleich', '#8c8a80'); } for (const q of [y - 9, y + 9]) { flaeche(k, rund(a + 2, q, 4.6, 4.6, 9), INK); flaeche(k, rund(a + 1.4, q, 3.2, 3.2, 9), '#f2e4b8'); } },
+  rohre(k, [a, b, c, d], { INK, voll, linie, flaeche, rund }) { const q = c - a, n = Math.max(2, Math.round((d - b) / 14)); for (let i = 0; i < n; i++) { const y = b + (i + .5) * (d - b) / n; voll(a, y - 7, c, y + 7, INK); voll(a + 1.5, y - 5.6, c - 1.5, y + 5.6, '#8b6350'); voll(a + 1.5, y - 5.6, c - 1.5, y - 2.4, '#a97c64'); linie(k, c - 9, y - 6, c - 9, y + 6, 3.4, 'gleich', '#6d4a3a'); flaeche(k, rund(a + 1, y, 3, 5.4, 9), '#15110f'); } linie(k, a + q * .3, b - 2, a + q * .3, d + 2, 2.6, 'gleich', '#b9a272'); },
+});
 /* ===== Einsatz „Niemandsland“, 16. November 1916, an der Ancre =====
    Belegt: An diesem Tag fingen sechs britische Flugzeuge drei deutsche Zweisitzer ab, die britische Artillerieflieger vertreiben sollten, und schossen
    alle drei ab. Vom 16. auf den 17. November war es klar und frostig, der erste Schnee fiel in der Nacht auf den 18. (Wikipedia „Battle of the Ancre“).
@@ -2096,6 +2104,124 @@ EINSAETZE.minute = {
   bericht(S, w, aus) { for (const k of ['odeon_feuer', 'odeon_still', 'odeon_getragen']) delete w[k]; if (aus === 'getroffen') for (const k of ['odeon_junge', 'odeon_polizist', 'odeon_fahne', 'goering_geholfen']) delete w[k]; },
   rufen: { horch: ['He!'], alarm: ['Halt!'], verloren: ['Weiter.'] }, rufe: { wund: ['held: Das war keiner, der mich meinte.', 'held: Unten bleiben. Unten bleiben.'], egonwund: ['egon: Au! Schon wieder!'] },
   szenen: {},
+};
+/* ===== Einsatz „Licht aus“, Berlin-Wedding, Kösliner Straße, 2. Mai 1929 =====
+   Belegt: Der Polizeipräsident Zörgiebel (SPD) hatte alle Umzüge zum 1. Mai verboten, die KPD rief trotzdem dazu auf. Drei Tage lang riegelte die Polizei die Kösliner Straße im Wedding und Teile von Neukölln ab, mit Panzerwagen und Maschinengewehren. Es gab Barrikaden aus Baumaterial, Haussuchungen und das „Verkehrs- und Lichtverbot“: Fenster zu, kein Licht zur Straße. Auf Fenster wurde geschossen.
+   Etwa 33 Zivilisten starben, viele davon in ihrer Wohnung oder vor der Haustür. Die Polizei verschoss rund 11.000 Patronen, keiner ihrer Leute wurde nachweislich von Demonstranten erschossen, kein Polizist kam vor Gericht.
+   Erfunden: die Ärztin Rosa Hirsch, Erna Lemke und ihre Mutter, der alte Mann am Fenster, der Wachtmeister, der Baugraben an dieser Stelle und Hannes' Weg.
+   Hannes hat keine Waffe, sondern eine Ärztin bei sich. Zwei Teile der Karte: Höfe und Straße, die Küche im zweiten Stock. */
+EINSAETZE.lichtaus = {
+  id: 'lichtaus', name: 'Licht aus', ort: 'Berlin-Wedding, Kösliner Straße', wann: '2. Mai 1929, kurz vor Mitternacht', mond: [.2, .2, 300], ohne: 2, tarn: 1, scharf: .7, fang: 'gefasst', schwer: 'getroffen', wurf: { n: 'Steine' }, flucht: 'Gesehen! In den Schatten',
+  gruppenwort: ['Bei dir:'],
+  zonen: [[0, 876, 720, 2320], [100, 100, 620, 660]],
+  karte: {
+    w: 720, h: 2320, saat: 529, wellen: [[190, 1.2], [64, .7], [21, .4]],
+    pflaster: [[0, 1180, 720, 1480], [320, 1480, 390, 1660], [440, 1130, 500, 1180], [60, 1130, 120, 1180]], kohle: [[640, 1720, 24, 10], [70, 1760, 22, 9]],
+    dielen: [[110, 110, 610, 640]], graben: [{ p: [[250, 1476], [300, 1400], [400, 1290], [470, 1186]], b: 62, t: 27, wall: 8 }], draht: [],
+    kasten: [
+      /* Südlicher Block: zwei Höfe, eine Durchfahrt zur Straße */
+      [0, 2270, 720, 2320, 60, 'haus'], [0, 1660, 24, 2150, 60, 'haus'], [696, 1660, 720, 2270, 60, 'haus'], [0, 1480, 320, 1660, 60, 'haus'], [390, 1480, 720, 1660, 60, 'haus'], [350, 1660, 362, 1860, 30, 'mauer'], [350, 1930, 362, 2270, 30, 'mauer'],
+      [24, 1960, 210, 1990, 30, 'schuppen'], [150, 2090, 200, 2130, 24, 'kiste'], [236, 2110, 296, 2150, 20, 'karren'], [250, 1790, 310, 1830, 26, 'holz'], [130, 1840, 180, 1872, 24, 'kiste'], [440, 2010, 500, 2050, 26, 'holz'], [560, 1880, 640, 1920, 30, 'schuppen'], [430, 1760, 480, 1792, 24, 'kiste'], [600, 2110, 660, 2140, 20, 'karren'],
+      /* Straße: Panzerwagen, Reste der Barrikade, Kanalrohre */
+      [628, 1290, 716, 1356, 40, 'panzerwagen'], [130, 1330, 210, 1390, 22, 'sperre'], [500, 1400, 560, 1452, 22, 'rohre'], [330, 1210, 384, 1250, 22, 'rohre'],
+      /* Nördlicher Block: Haustür rechts, zweite Haustür links, dahinter ein Hof */
+      [0, 1100, 60, 1180, 60, 'haus'], [120, 1100, 440, 1180, 60, 'haus'], [500, 1100, 720, 1180, 60, 'haus'], [0, 880, 130, 916, 60, 'haus'], [190, 880, 720, 916, 60, 'haus'], [130, 876, 190, 884, 60, 'haus'], [0, 916, 20, 1100, 60, 'haus'], [700, 916, 720, 1100, 60, 'haus'], [280, 960, 330, 996, 24, 'kiste'], [560, 1010, 620, 1046, 26, 'holz'], [380, 1040, 420, 1076, 20, 'karren'], [622, 902, 662, 916, 60, 'eingang'], [130, 902, 190, 916, 11, 'fenster'],
+      /* Küche im zweiten Stock */
+      [100, 100, 620, 116, 60, 'wand'], [100, 100, 116, 660, 60, 'wand'], [604, 100, 620, 660, 60, 'wand'], [100, 640, 200, 660, 60, 'wand'], [270, 640, 440, 660, 60, 'wand'], [510, 640, 620, 660, 60, 'wand'], [200, 640, 270, 660, 11, 'fenster'], [440, 640, 510, 660, 11, 'fenster'],
+      [330, 330, 420, 384, 14, 'tisch'], [120, 120, 170, 170, 34, 'ofen'], [230, 118, 340, 146, 40, 'schrank'], [560, 200, 602, 320, 18, 'bett'],
+    ],
+  },
+  held: { x: 60, y: 2210, a: -.3, tracht: 'zivil19' },
+  lampen: [[330, 1200, 46, .5, 230, 1], [160, 925, 26, .6, 240], [560, 1322, 34, .62, 330], [350, 300, 34, 0, 330], [560, 160, 26, .16, 240]],
+  schuss: [
+    { x0: 30, y0: 1192, x1: 622, y1: 1472, von: [640, 1322], z: 26, zz: 17, n: 10, ruhe: .7, vor: .5, streu: .045, wenn: 'nicht licht_frei_' },
+    { x0: 134, y0: 906, x1: 186, y1: 920, von: [250, 1070], z: 22, zz: 24, n: 3, ruhe: 30, art: 'gewehr', immer: 1, wenn: 'merk licht_peng_' },
+    { x0: 340, y0: 380, x1: 410, y1: 440, von: [236, 760], z: 24, zz: 17, n: 7, ruhe: .3, immer: 1, wenn: 'merk licht_leck0_' }, { x0: 340, y0: 380, x1: 410, y1: 440, von: [474, 760], z: 24, zz: 17, n: 7, ruhe: .3, immer: 1, wenn: 'merk licht_leck1_' },
+  ],
+  gruppen: { arzt: [{ id: 'rosa', tracht: 'aerztin', laut: 26, weit: 70, ruft: ['Moment. Die Tasche.', 'Ich bin hinter Ihnen.'] }], bahre: [{ id: 'mutter', tracht: 'frau19' }] },
+  trupps: {
+    hof1: [{ waffe: 'laterne', licht: 1, tracht: 'schupo', x: 240, y: 1900, a: 3, rund: 1, pfad: [[80, 1890, 5], [240, 1890, 2], [230, 2050, 3], [230, 1880, 1]] }],
+    hof2: [{ waffe: 'enfield', tracht: 'schupo', x: 660, y: 1990, a: -1.6, rund: 1, pfad: [[660, 1700, 3], [660, 2200, 3.4], [540, 2220, 2.4]] }],
+    wagen: [{ waffe: 'enfield', fix: 1, bleibt: 1, schwenk: .5, tracht: 'schupo', x: 690, y: 1390, a: 3 }, { id: 'wacht', waffe: 'knueppel', fried: 1, fix: 1, schwenk: .3, tracht: 'schupo', x: 648, y: 1250, a: 2.8 }],
+    hof3: [{ id: 'streife', waffe: 'laterne', licht: 1, tracht: 'schupo', x: 280, y: 1070, a: -2.6, rund: 1, pfad: [[240, 1066, 6], [440, 960, 2.4], [650, 1070, 6], [440, 960, 2]] }],
+    alter: [{ id: 'paul', waffe: 'knueppel', fried: 1, fix: 1, tracht: 'alter', x: 160, y: 894, a: 1.57 }],
+    kueche: [liegt_('erna', 'frau19', 376, 356, 0), { id: 'lemke', waffe: 'knueppel', fried: 1, fix: 1, tracht: 'frau19', x: 440, y: 330, a: 2.9 }],
+  },
+  arbeit: [
+    { id: 'klopf', x: 160, y: 944, r: 32, dauer: 2, takt: .7, laut: 90, knopf: 'KLOPFEN', b: 'heben' },
+    { id: 'decke0', x: 236, y: 610, r: 36, dauer: 3, takt: 1, laut: 0, knopf: 'DECKE VOR', b: 'heben', wenn: 'merk licht_tisch' }, { id: 'decke1', x: 474, y: 610, r: 36, dauer: 3, takt: 1, laut: 0, knopf: 'DECKE VOR', b: 'heben', wenn: 'merk licht_tisch' },
+    { id: 'lampe', x: 376, y: 412, r: 34, dauer: 15, takt: 3, laut: 0, knopf: 'LAMPE HALTEN', b: 'heben', wenn: 'merk licht_tisch' },
+  ],
+  dinge: [],
+  ablauf: [
+    { id: 'los', wann: ['zeit .5'], tu: ['ziel Mit der Ärztin durch die Höfe zur Kösliner Straße', 'ende 355,1600 an der Durchfahrt', 'rein hof1', 'rein hof2', 'rein wagen', 'rein hof3', 'rein alter', 'kommt arzt 40 2224', 'tipp gehen'] },
+    { id: 'l1', wann: ['seit los 1.5'], tu: ['sag rosa Zweiter Stock, drüben, Hinterhaus. Das Mädchen verliert seit einer Stunde Blut.'] }, { id: 'l2', wann: ['seit los 8'], tu: ['sag rosa Ich habe es mit der weißen Binde versucht. Sie haben gesagt, heute gibt es hier keine Ärzte.'] },
+    { id: 'mauer', wann: ['oben 1930'], tu: ['punkt'] }, { id: 'tor', wann: ['nah 355 1600 60'], tu: ['punkt', 'ziel Über die Straße, zur offenen Haustür', 'ende 470,1150 zur Haustür', 'sag held Ein Panzerwagen. Der Scheinwerfer steht still, das Gewehr nicht.', 'tipp strasse'] },
+    { id: 'graben', wann: ['nah 290 1420 60'], tu: ['sag rosa Ein Rohrgraben. Seit März. Ich habe mich jeden Tag über den geärgert.'] },
+    { id: 'drueben', wann: ['nah 470 1140 40', 'gefolgenah 470 1140 130'], tu: ['punkt', 'ziel Über den Hof zur Treppe', 'ende 642,930 zur Treppe', 'sag rosa Hinten rechts ist die Treppe.'] },
+    { id: 'fenster', wann: ['seit drueben 3'], tu: ['sag streife Fenster zu! Licht aus! Zum letzten Mal!'] }, { id: 'fenster2', wann: ['seit drueben 7', 'nicht licht_klopf'], tu: ['sag rosa Das ist der alte Paul. Der hört nichts. Der hat noch nie etwas gehört.', 'tipp klopfen'] },
+    { id: 'klopft', wann: ['getan klopf', 'nicht licht_schuss'], tu: ['merk licht_klopf', 'lampe 1 aus', 'sag paul Wie? … Ach so. Ach so. Danke, junger Mann.', 'fort alter'] },
+    { id: 'klopft2', wann: ['seit klopft 4', 'nicht licht_drin'], tu: ['geh hof3 120 1076', 'sag streife Na also. Geht doch.'] }, { id: 'peng', wann: ['seit drueben 46', 'nicht licht_klopf'], tu: ['merk licht_schuss', 'merk licht_peng_', 'sag streife Licht aus!'] }, { id: 'peng2', wann: ['seit peng 1.1'], tu: ['vergiss licht_peng_', 'lampe 1 aus', 'fort alter', 'geh hof3 120 1076'] }, { id: 'peng3', wann: ['seit peng 3.4'], tu: ['sag rosa Er hat die Zeitung gelesen. Er hat nur die Zeitung gelesen.'] },
+    { id: 'treppe', wann: ['nah 642 930 30', 'gefolgenah 642 930 110'], tu: ['merk licht_drin', 'setz 560 560', 'mond .5', 'rein kueche', 'punkt', 'ziel Zum Tisch', 'ende 376,412 am Tisch'] }, { id: 'eilig', wann: ['seit treppe .1', 'nicht licht_klopf', 'nicht licht_schuss'], tu: ['merk licht_vorbei', 'sag held Im Hof fällt ein Schuss. Dann wird es dunkel da unten.', 'merk licht_schuss'] },
+    { id: 'tisch', wann: ['nah 376 412 70', 'merk licht_drin'], tu: ['blatt kueche'] },
+    { id: 'naehen', wann: ['merk licht_tisch'], tu: ['ziel Erst die Decken vor beide Fenster, dann die Lampe halten', 'ende 236,610 am linken Fenster', 'sag rosa Ohne Licht kann ich nicht nähen. Mit Licht schießen sie. Also: Decken.', 'tipp decken', 'punkt'] },
+    { id: 'd0', wann: ['getan decke0'], tu: ['merk licht_d0_', 'vergiss licht_leck0_'] }, { id: 'd1', wann: ['getan decke1'], tu: ['merk licht_d1_', 'vergiss licht_leck1_'] }, { id: 'd2', wann: ['merk licht_d0_', 'merk licht_d1_'], tu: ['ziel Halt ihr die Lampe', 'ende 376,412 am Tisch', 'sag lemke Das ist mein Brautbett, das da hängt.'] },
+    { id: 'an', wann: ['tut lampe'], tu: ['lampe 3 an'], oft: 1 }, { id: 'tiefer', wann: ['tut lampe', 'merk licht_d0_', 'merk licht_d1_'], tu: ['sag rosa Tiefer. Noch tiefer. Und jetzt nicht atmen, Herr Wieland, das wackelt.'] }, { id: 'leck0', wann: ['tut lampe', 'nicht licht_d0_'], tu: ['merk licht_leck0_', 'sag streife Da oben! Licht aus!'], oft: 6 }, { id: 'leck1', wann: ['tut lampe', 'nicht licht_d1_'], tu: ['merk licht_leck1_', 'sag streife Da oben! Licht aus!'], oft: 6 }, { id: 'lecka', wann: ['merk licht_leck0_', 'seit leck0 1.6'], tu: ['lass lampe', 'lampe 3 aus', 'vergiss licht_leck0_', 'sag rosa Aus! Machen Sie aus! Erst die Fenster!'], oft: 1 }, { id: 'leckb', wann: ['merk licht_leck1_', 'seit leck1 1.6'], tu: ['lass lampe', 'lampe 3 aus', 'vergiss licht_leck1_'], oft: 1 },
+    { id: 'fertig', wann: ['getan lampe'], tu: ['vergiss licht_leck0_', 'vergiss licht_leck1_', 'sag rosa Neun Stiche. Sie können jetzt atmen. Sie auch, Erna.', 'ziel '] }, { id: 'fertig2', wann: ['seit fertig 4.5'], tu: ['aus tisch'] },
+    { id: 'raus', wann: ['merk licht_laken'], tu: ['fort kueche', 'merk licht_frei_', 'frieden alle', 'setz 90 1200', 'kommt bahre 70 1190', 'mond .25', 'ziel Mitten auf der Straße. Langsam bis zum Wagen', 'ende 560,1300 bis zum Wagen', 'sag wacht Halt! Wer da? Stehen bleiben!'] },
+    { id: 'raus2', wann: ['seit raus 5'], tu: ['sag rosa Ärztin! Eine Verwundete! Schießen Sie ruhig, dann haben Sie drei!'] }, { id: 'raus3', wann: ['merk licht_laken', 'nah 380 1300 90'], tu: ['sag held Das Laken zittert. Das bin ich.'] }, { id: 'raus4', wann: ['merk licht_laken', 'nah 560 1300 84'], tu: ['blatt wagen'] }, { id: 'raus5', wann: ['merk licht_durch'], tu: ['aus laken'] },
+    { id: 'weg', wann: ['fort rosa'], tu: ['aus gefasst'] },
+  ],
+  tipps: {
+    gehen: ['Linker Daumen: gehen. Rechter Daumen: einen Stein werfen, der sie weglockt. Sie geht in deiner Spur.', 'W A S D: gehen. Maustaste: einen Stein werfen, der sie weglockt. Sie geht in deiner Spur.'],
+    strasse: ['Wer aufrecht über die Straße geht, auf den schießen sie. HINLEGEN und durch den Rohrgraben kriechen.', 'Wer aufrecht über die Straße geht, auf den schießen sie. Mit der Leertaste hinlegen und durch den Rohrgraben kriechen.'],
+    klopfen: ['Links leuchtet ein Fenster. Du kannst hingehen und klopfen. Oder gleich zur Treppe, das Mädchen wartet.', 'Links leuchtet ein Fenster. Du kannst hingehen und klopfen. Oder gleich zur Treppe, das Mädchen wartet.'],
+    decken: ['An jedem Fenster den Knopf drücken und warten. Wer die Lampe vorher anmacht, den sieht man von unten.', 'An jedem Fenster E halten. Wer die Lampe vorher anmacht, den sieht man von unten.'], kohle: ['Kohlen, zum Werfen.', 'Kohlen, zum Werfen.'],
+  },
+  ausgaenge: ['tisch', 'laken', 'gefasst', 'getroffen'],
+  tafel: { gefasst: ['Festgehalten', '„Hier ist Sperrgebiet!“ Die Tasche mit den Instrumenten nehmen sie als Beweis.'], getroffen: ['Getroffen', 'Rosa Hirsch bindet dir den Arm ab. Mit dem Verband, der für Erna war.'] },
+  ende: { y: 1600, t: 'an der Durchfahrt' },
+  bericht(S, w, aus) { if (!['tisch', 'laken'].includes(aus)) { delete w.licht_klopf; delete w.licht_schuss; delete w.licht_tisch; delete w.licht_laken; } if (w.licht_klopf) delete w.licht_schuss; },
+  rufen: { horch: ['Wer da?', 'Fenster zu!', 'War da was?'], alarm: ['Halt! Stehen bleiben!', 'Da läuft einer!', 'Hände hoch!'], verloren: ['Weg ist er.', 'Wieder eine Katze.'] },
+  rufe: { alarm: ['held: Hinter mich!', 'rosa: Nicht stehen bleiben!'], entkommen: ['rosa: Ich bin zu alt für so etwas. Ich bin vierunddreißig.'], wund: ['held: Es geht. Weiter.', 'rosa: Das sehe ich mir nachher an.'], gastwund: ['rosa: Nur der Mantel. Weiter!'] },
+  szenen: {
+    kueche: `
+@ stube nacht | erna29 ml liegt barhaupt | lemke29 l nah angst | rosa29 r nah ernst | du mr hinten schieber
+> Erna Lemke liegt auf dem Küchentisch, neunzehn Jahre alt, Näherin. Sie wollte das Fenster zumachen, wie befohlen. Die Kugel ist durch die Schulter gegangen und in der Kaffeemühle stecken geblieben.
+lemke29: Sie haben „Fenster zu“ gerufen. Sie hat es doch zugemacht!
+> Rosa Hirsch sieht unter das Handtuch und legt es wieder hin.
+rosa29: Eine Ader. Bis zum Morgen hält sie das nicht aus. Entweder ich nähe hier, dann brauche ich Licht. Oder wir tragen sie hinaus, dann brauchen wir Glück.
+?? Unten geht die Streife vorbei. Was macht ihr?
+? Hier nähen. Decken vor die Fenster, und du hältst die Lampe. {licht_tisch} -> tisch
+? Ein weißes Laken an den Besen, und dann mitten auf der Straße zum Wagen. {licht_laken} -> laken
+:tisch
+rosa29: Gut. Haben Sie eine ruhige Hand?
+held: Früher schon.
+-> ende
+:laken
+rosa29: Aufrecht und langsam. Wer rennt, ist einer von denen. Wer kriecht, auch.
+> Frau Lemke zieht das Laken von ihrem eigenen Bett. Es ist geflickt, aber es ist weiß.`,
+    wagen: `
+@ strasse nacht | wacht29 l nah ernst | lemke29 26 weit angst | rosa29 ml nah zorn | du r nah schieber
+> Der Scheinwerfer ist so hell, dass du den Mann dahinter nur hörst. Dann tritt er davor. Er ist Wachtmeister, um die fünfzig, unrasiert. Er sieht das Laken an und dann das Blut darauf.
+wacht29: Was ist mit der?
+rosa29 (zorn): Sie hat das Fenster zugemacht.
+?? Er sagt nichts. Hinter ihm liegt einer am Gewehr und wartet, was er sagt. Was sagst du?
+? „Drei Straßen weiter ist ein Krankenhaus. Wir wollen nur vorbei.“ {licht_durch} -> vorbei
+? „Waren Sie im Krieg?“ {licht_durch, licht_krieg_} -> krieg
+? Nichts. Du gehst weiter, um ihn herum. {licht_durch} -> herum
+:vorbei
+wacht29: Namen. Alle vier.
+> Er schreibt sie auf, mit einem Bleistift, den er zweimal anleckt. Dann ruft er nach hinten, man soll nicht schießen. Er muss es zweimal rufen.
+-> ende
+:krieg
+wacht29: Verdun.
+held: Dann wissen Sie, was ein Laken ist.
+> Er braucht eine Weile. Dann dreht er sich um und stellt sich vor das Gewehr, mit dem Rücken zu euch, bis ihr vorbei seid. Eure Namen schreibt ein Jüngerer auf.
+-> ende
+:herum
+> Du machst einen Bogen um ihn wie um eine Laterne. „Halt“, sagt er, aber leise, als hätte er es nur sagen müssen. Ein Jüngerer läuft euch nach und schreibt eure Namen auf.`,
+  },
 };
 /* ===== ZU FUSS: Schnittstelle ===== */
 /* Was am Ende in die Geschichte geht: Tatsachen und Zahlen für die Meldung. Was ein Einsatz daraus macht, steht bei ihm (bericht) */

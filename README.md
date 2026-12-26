@@ -60,7 +60,7 @@ Die frühere Arcade-Fassung (Upgrades, Drohnen, Ultima-Waffen) liegt im Branch `
 
 ## Kampagne II „Bleihimmel“ (im Bau)
 
-Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1910 neben dem Flugplatz Johannisthal auf. In der Auswahl die untere Hälfte antippen. Akt I bis V sind spielbar, danach geht das ganze Leben bis 1955 im Zeitraffer weiter, mit 178 Stationen, rund 365 Szenen und einem Fragebogen am Ende, der sich an alles erinnert. Jede Szene ist eine Tuschezeichnung mit den Beteiligten, gesprochen wird in Sprechblasen; die Zeichnungen entstehen auf dem Handy selbst, aus einer Zeile Bildangabe je Szene. Stirbt Hannes, führt jemand aus der Familie die Akte weiter. Die übrigen Akte werden nach und nach gebaut; Konzept und Bauplan stehen im [Konzeptdokument](https://claude.ai/artifact/6e9osEGSBh2sXVH1Cd7yyA).
+Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1910 neben dem Flugplatz Johannisthal auf. In der Auswahl die untere Hälfte antippen. Akt I bis VI sind spielbar, danach geht das ganze Leben bis 1955 im Zeitraffer weiter, mit 178 Stationen, rund 365 Szenen und einem Fragebogen am Ende, der sich an alles erinnert. Jede Szene ist eine Tuschezeichnung mit den Beteiligten, gesprochen wird in Sprechblasen; die Zeichnungen entstehen auf dem Handy selbst, aus einer Zeile Bildangabe je Szene. Stirbt Hannes, führt jemand aus der Familie die Akte weiter. Die übrigen Akte werden nach und nach gebaut; Konzept und Bauplan stehen im [Konzeptdokument](https://claude.ai/artifact/6e9osEGSBh2sXVH1Cd7yyA).
 
 ### Akt I: Johannisthal (fliegen)
 
@@ -128,7 +128,7 @@ Voraussetzung: Node.js 20 oder neuer, keine weiteren Abhängigkeiten.
 npm run build   # baut docs/index.html und docs/k2/ aus src/
 npm test        # Rauchtests ohne Browser
 npm run fuss    # Einsätze zu Fuß: Probespieler in dreiundzwanzig Spielweisen (-- leise 77 druckt einen Versuch, -- goole 8 spielt nur einen Einsatz)
-npm run flug    # Akt I bis V: Probepilot fliegt jeden Einsatz auf jedem Weg
+npm run flug    # Akt I bis VI: Probepilot fliegt jeden Einsatz auf jedem Weg
 npm run sim     # Kampagne II: 10.000 Zufallsleben durchspielen (-- 500 für weniger, -- --leben 4711 druckt eines)
 ```
 

@@ -55,6 +55,7 @@ const ALLG = { // Hinweise: Finger, Tastatur, Finger mit umgedrehtem Knüppel
   landen: ['Motor aus und gleiten lassen. Das Kreidekreuz zeigt, wo du ankommst. Kurz über dem Gras sanft abfangen.', 'Motor aus (Leertaste) und gleiten lassen. Das Kreidekreuz zeigt, wo du ankommst. Kurz über dem Gras sanft abfangen.'], umsehen: ['Zieh mit dem Daumen und sieh dich um.', 'Mit den Pfeilen siehst du dich um.'], laufen: ['Daumen aufsetzen und ziehen: Hannes läuft. Weit ziehen, und er rennt.', 'Pfeile oder WASD: Hannes läuft.'],
   feuer: ['Rechts unten der Abzug: halten heißt schießen. Bring den hellen Punkt in den Ring.', 'Die Leertaste ist der Abzug. Bring den hellen Punkt in den Ring.'],
   bombe: ['Links unten der Bombenhebel. Der helle Ring am Boden zeigt, wohin sie fällt.', 'F wirft eine Bombe. Der helle Ring am Boden zeigt, wohin sie fällt.'],
+  sack: ['Links unten der Knopf für die Zeitungen. Der helle Ring am Boden zeigt, wohin das Bündel fällt.', 'F wirft ein Bündel Zeitungen. Der helle Ring am Boden zeigt, wohin es fällt.'],
   langsam: ['Zu langsam! Nachlassen, Nase runter, Fahrt holen.', 'Zu langsam! Nachlassen, Nase runter, Fahrt holen.'],
 };
 

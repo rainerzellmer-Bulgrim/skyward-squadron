@@ -10,7 +10,7 @@ test('Zu Fuß: Drehbuch, Funde und Wege sind in sich stimmig', () => {
     const S = F.neuerEinsatz(D, 1), k = S.karte, frei = (x, y, was) => assert.ok(!k.fest(x, y) && k.stoff(x, y) !== F.STOFF.draht, `${was} liegt frei (${x}, ${y})`), marken = new Set(D.ablauf.map(q => q.id)), geben = new Set();
     for (const [n, t] of Object.entries(D.szenen)) for (const o of K.liesText(t.replace(/§\w+/g, '1')).ops) { if (o.k === 'wahl') for (const q of o.o) for (const w of (q.e || '').split(',')) if (w.trim()) geben.add(w.trim()); if (o.k === 'dann') geben.add(o.e.trim()); if (o.k === 'bild') assert.deepEqual(K.pruefeBild(o.t), [], n); }
     frei(D.held.x, D.held.y, 'Hannes'); for (const q of [D.egon, D.mit]) if (q) frei(q.x, q.y, 'Begleiter'); for (const q of D.dinge) { frei(q.x, q.y, q.art); if (q.wenn) assert.ok(geben.has(q.wenn.split(' ')[1]), q.wenn); }
-    for (const [n, l] of Object.entries(D.trupps)) for (const m of l) { assert.ok(F.WAFFE[m.waffe], m.waffe); if (m.y < k.h - 20 && m.x < k.w - 20) frei(m.x, m.y, n); for (const [x, y] of m.pfad || []) frei(x, y, n); }
+    for (const [n, l] of Object.entries(D.trupps)) for (const m of l) { assert.ok(F.WAFFE[m.waffe], m.waffe); if (!m.liegt && m.y < k.h - 20 && m.x < k.w - 20) frei(m.x, m.y, n); for (const [x, y] of m.pfad || []) frei(x, y, n); }
     for (const q of D.ablauf) for (const t of q.tu) if (t.startsWith('merk ')) geben.add(t.split(' ')[1]);
     for (const q of D.ablauf) { for (const c of q.wann) { const [w, a] = c.split(' '); if (w === 'seit') assert.ok(marken.has(a), c); if (w === 'merk') assert.ok(geben.has(a), c); }
       for (const t of q.tu) { const [w, a] = t.split(' '); if (w === 'rein') assert.ok(D.trupps[a], t); if (w === 'blatt') assert.ok(D.szenen[a], t); if (w === 'tipp' && !t.includes(' ', 5)) assert.equal(D.tipps[a]?.length, 2, t); } }
@@ -77,7 +77,7 @@ test('Zu Fuß: Durch Berlin kommt man über die Höfe, an der Hand des Vaters od
 
 test('Zu Fuß: Bis hundert, Das Dorf und Eine Minute sind auf allen Wegen zu schaffen, nur nicht blindlings', () => {
   const lauf = (k, n) => Array.from({ length: 3 }, (_, i) => lage(F, { ...LAGEN[k][n], saat: 211 * (i + 1) }));
-  for (const [k, l] of Object.entries(LAGEN)) for (const [n, o] of Object.entries(l)) { const r = lauf(k, n), a = r.map(q => q.aus); if (o.soll) assert.ok(a.filter(q => q === o.soll).length >= 2, `${k} ${n}: ${a}`); else assert.ok(!a.some(q => ['tuer', 'dach', 'wald', 'heim'].includes(q)), `${k} ${n}: ${a}`); }
+  for (const [k, l] of Object.entries(LAGEN)) for (const [n, o] of Object.entries(l)) { const r = lauf(k, n), a = r.map(q => q.aus); if (o.soll) assert.ok(a.filter(q => q === o.soll).length >= 2, `${k} ${n}: ${a}`); else assert.ok(!a.some(q => ['tuer', 'dach', 'wald', 'heim', 'tisch', 'laken'].includes(q)), `${k} ${n}: ${a}`); }
   const d = lauf('dorf', 'links')[0]; assert.ok(d.heil >= 3 && F.bericht(d.S, 'wald').w.dorf_gewarnt); const m = lauf('minute', 'junge')[0].S; assert.ok(m.w.odeon_junge && m.w.odeon_polizist && m.w.odeon_fahne && !m.w.goering_geholfen, 'zwei Binden, zwei Leute'); assert.equal(m.held.kohle, 0);
 });
 

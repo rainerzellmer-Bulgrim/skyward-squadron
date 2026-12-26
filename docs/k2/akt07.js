@@ -7,6 +7,7 @@ kalender: { // Tage, an denen man nur an einem Ort sein kann: [was los ist, Frag
   '1934-06-30': ['Hitlers eigene Schlägertruppe, die SA, ist ihm zu mächtig geworden. Seit dem Morgen werden ihre Führer verhaftet und erschossen. In Berlin ist es heiß, und die Leute packen die Badesachen ein.', 'Was tust du an diesem Samstag?'],
 },
 fakten: {
+  rosa_fort: 'Die Ärztin Rosa Hirsch ist 1933 nach Haifa gegangen, und du hast sie zum Zug gebracht.', rosa_blieb: 'Die Ärztin Rosa Hirsch ist 1933 in Berlin geblieben.', himmel_foto: 'In der Bibel deiner Mutter liegt ein Foto vom Himmel, auf dem HUNGER steht.',
   pahl_schwester: 'In einem Göttinger Kino hat dich die Schwester von Leutnant Pahl gefragt, wie ihr Bruder starb.', pahl_kino: 'Leutnant Pahl hatte nach dem Krieg ein Kino in Göttingen und starb dort jeden Abend um acht.',
   akte_gelesen: 'Du hast deine eigene Akte gelesen, weil ein Beamter für fünf Minuten Wasser holen ging.',
   parteibuch: 'Du bist in die NSDAP eingetreten.', kein_parteibuch: 'Du hast den Aufnahmeantrag der NSDAP nicht unterschrieben.', arm_oben: 'Du hast 1934 den Arm gehoben.', arm_unten: 'Du hast 1934 als Einziger in der Reihe den Arm nicht gehoben.',
@@ -187,6 +188,59 @@ szenen: [
 :spaeter
 herr: Dann morgen.
 > Morgen bist du in Königsberg und übermorgen ist die Liste geschlossen.
+` },
+{ id: 'rosa33', ort: 'Berlin', art: 'folge', zeit: '1933-04-24..1933-09', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern & !bei.ausland', t: `
+@ treppe | rosa29 l nah ernst +koffer | sa mr weit | du r mantel
+> Wiesenstraße, dritter Stock. Du bist auf der Treppe, weil Erna Lemke dir geschrieben hat. Das Schild „Dr. med. R. Hirsch, alle Kassen“ hängt noch, aber jemand hat die letzten zwei Wörter überklebt. Seit dem 22. April dürfen jüdische Ärzte nicht mehr für die Krankenkassen arbeiten. Im Wedding hat niemand Geld für einen Arzt ohne Kasse.
+{wenn licht_laken}> Auf dem Bescheid steht noch etwas: „betätigte sich im Mai 1929 für die Kommune“. Sie hat damals ein Laken durch einen Scheinwerfer getragen, und einer hat ihren Namen aufgeschrieben. Die Liste hat die Regierung überlebt, die sie angelegt hat.
+{wenn licht_tisch}> „Von dem Küchentisch damals weiß keiner“, sagt sie. „Das hilft mir nicht. Für das, was sie mir vorwerfen, musste ich nichts tun.“
+rosa29: Eine Kollegin in Haifa schreibt, sie brauchen dort Chirurgen. Eine in Prag schreibt, sie brauchen keine. Ich habe elf Frauen, die im Sommer niederkommen. Was meinen Sie?
+?? Sie meint die Frage ernst. Unten vor dem Haus steht ein SA-Mann und liest die Türschilder. Was rätst du ihr?
+? „Haifa. Ich bringe Sie zum Zug.“ {rosa_fort, geld -1, ruf_grund +1, folge rosa46 1946-05..1947-06}
+?> Am Anhalter Bahnhof stehen neun von den elf Frauen, die meisten sehr rund. Sie gibt jeder einen Zettel mit einer Adresse. Dir gibt sie ihre weiße Binde. „Falls Sie wieder einmal wo durchmüssen.“
+? „Bis zum Herbst ist der Spuk vorbei.“ {rosa_blieb, folge rosa46 1946-05..1947-06}
+?> Sie nickt langsam, wie bei einem Kranken, der sagt, es gehe ihm schon besser. Dann schließt sie die Tür auf und ruft die Nächste herein.
+? „Ich weiß es nicht.“ {rosa_blieb, nerven +1, folge rosa46 1946-05..1947-06}
+?> „Danke“, sagt sie. „Alle anderen wussten es.“ Sie bringt in diesem Sommer alle elf Kinder zur Welt. Für neun bekommt sie Kartoffeln.
+` },
+{ id: 'himmel33', ort: 'Berlin', art: 'folge', zeit: '1933-03..1933-08', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern & !bei.ausland', t: `
+@ treppe | sa l nah | sa ml weit | du r hemd barhaupt
+{wenn schrift_hunger}-> hunger
+> Zwei Männer in Braun stehen vor der Tür. Du brauchst einen Moment, bis du merkst, dass sie sich freuen.
+sa: Sie sind das! Der vom Tempelhofer Feld! Sie haben ihn an den Himmel geschrieben, als es noch etwas gekostet hat!
+> Zum Erntedank soll er wieder dort stehen, größer. Sie haben eine Urkunde dabei. Auf der Treppe über euch bleibt jemand stehen und geht dann sehr leise weiter.
+?? Sie halten dir die Urkunde hin und warten auf ein Datum. Was sagst du?
+? Die Urkunde nehmen und sagen, du hättest es an der Lunge. Vom Rauch. {ruf_partei +1, schuld +1, luegen +1}
+?> Sie wünschen gute Besserung. Von da an grüßt dich das halbe Haus freundlicher und die andere Hälfte gar nicht mehr.
+? „Ich habe es für das Dreifache geschrieben. Für nichts anderes.“ {ruf_partei -1, nerven +1}
+?> Der Jüngere lacht, weil er es für einen Witz hält. Der Ältere rollt die Urkunde wieder zusammen.
+-> ende
+:hunger
+> Zwei Männer in Braun stehen vor der Tür. Einer hat ein Zeitungsfoto in der Hand. Darauf ist der Himmel über Tempelhof und das Wort HUNGER.
+sa: Schöne Handschrift. Wir haben fast ein Jahr gesucht. Ihr Kunde von damals sitzt jetzt im Rathaus.
+{dann akte +1, verwundet +1}
+> Es dauert nicht lange. Sie sind nicht einmal wütend. Danach fegt Frau Kasulke von gegenüber das Glas auf, ohne ein Wort zu sagen, und bringt dir ein Stück Fleisch für das Auge. Es ist Sonntag, sie hat nur das eine.
+?? Der Ältere hat das Foto auf der Treppe verloren. Was machst du damit?
+? Verbrennen. {nerven +1}
+?> Es brennt grün, wegen der Druckfarbe. Das Wort bleibt am längsten stehen.
+? Aufheben. {himmel_foto #zeitung, ruf_grund +1}
+?> Du legst es in die Bibel. Dort sieht nie jemand nach, sagt deine Mutter immer.
+` },
+{ id: 'kessler34', ort: 'Berlin', art: 'folge', zeit: '1934-01..1935-12', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern & !bei.ausland', t: `
+@ amt | kessler34 l nah +buch | du r mantel barhaupt
+> Eine Vorladung ohne Grund. Hinter dem Schreibtisch sitzt der junge Mann, der im April 1932 neben dir im Flugzeug saß. Er trägt jetzt Schwarz und hat ein Vorzimmer.
+kessler34: Kessler. Sie erinnern sich? Ich habe damals gesagt, wir haben Zeit.
+{wenn motorschaden}> Er schlägt eine Mappe auf. Darin liegt ein Gutachten über zwei Ölhähne, eine Karte mit einem Kartoffelacker und deine Unterschrift von 1932, vergrößert.
+{wenn wahl_ertappt}> Er schlägt eine Mappe auf. Darin liegt eine einzige Seite, eng beschrieben, mit Datum und Uhrzeit. Er hat sie damals im Flugzeug angefangen.
+{wenn !motorschaden & !wahl_ertappt}> Er schlägt eine Mappe auf. Darin liegt ein Foto deines Flugzeugs in einer Hecke bei Lüneburg. Er fragt sich seit zwei Jahren, sagt er, wie viel Wind das eigentlich war.
+kessler34: Es ist ein Glücksfall, dass ihm nichts passiert ist. Für Deutschland und für Sie. Ich könnte das weitergeben. Oder ich könnte hier unten eine Ablage haben, in der es liegen bleibt. Das kommt darauf an, was für ein Mensch Sie heute sind.
+?? Er schiebt dir ein leeres Blatt hin. Er will wissen, wer von den alten Fliegern so redet wie du. Was schreibst du?
+? Deinen eigenen Namen. Sonst nichts. {akte +1, ruf_grund +1, nerven +2}
+?> Er liest ihn und lächelt zum ersten Mal. „Das ist wenigstens leserlich“, sagt er und legt das Blatt in die Mappe. Die Mappe bleibt auf dem Tisch. Du weißt bis zuletzt nicht, in welche Ablage sie kommt.
+? Drei Namen von Leuten, die schon tot sind. {luegen +1, nerven +1, wissen +1}
+?> Er wird es merken, aber es dauert. In Behörden dauert es immer am längsten, bis jemand merkt, dass einer tot ist.
+? Zwei Namen von Leuten, die leben. {schuld +3, akte -1, ruf_grund -2}
+?> Er bedankt sich und bringt dich selbst zur Tür. Einen der beiden siehst du im Sommer auf der anderen Straßenseite. Er grüßt dich. Er weiß es nicht.
 ` },
 { id: 'august_haft', ort: 'Berlin', art: 'fest', zeit: '1933-07..1933-09', held: 'alle', wenn: 'august.lebt', t: `
 @ stube nacht | mathilde l traurig haelt | lene ml traurig | du r

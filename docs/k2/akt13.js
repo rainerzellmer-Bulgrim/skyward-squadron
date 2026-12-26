@@ -253,6 +253,19 @@ beamter: Das ist kein Beleg.
 ?> Der Beisitzer fragt, was die Anführungszeichen bedeuten. Dass man damit nicht nähen konnte, sagst du.
 ? „Keine.“ -> luege
 ${LUEGE('schmuggel').replace(/:leer[^]*$/, '')}` },
+{ id: 'rosa46', art: 'folge', zeit: '1946-05..1947-06', wenn: 'held = hannes & hannes.lebt & !bei.haft', t: `
+= brief
+@ stube +tisch | du ml nah +brief
+{wenn rosa_fort}> Ein Brief mit einer Marke, auf der „Palestine“ steht, in drei Schriften. Er ist vier Monate gereist.
+{wenn rosa_fort}~ Lieber Herr Wieland, ich suche Leute und finde wenige. Sie stehen auf der kurzen Liste derer, die ich finden möchte. Ich operiere in Haifa. Wenn das Licht ausfällt, und das tut es oft, sage ich zu meiner Schwester immer noch: tiefer.
+{wenn rosa_fort}~ Von meiner Familie ist niemand mehr da. Ich schreibe es nur, damit Sie nicht fragen. Rosa Hirsch
+{wenn rosa_fort}{dann nerven -1}
+{wenn !rosa_fort}> Ein Brief aus dem Wedding, von Erna Lemke. Sie schreibt mit der linken Hand.
+{wenn !rosa_fort}~ Lieber Herr Wieland, Frau Doktor Hirsch ist bis 1943 hiergeblieben. Seit 1938 durfte sie nur noch Juden behandeln und sich nicht mehr Ärztin nennen. Wir sind trotzdem hingegangen, abends, durch den Hof.
+{wenn !rosa_fort}~ Im März 1943 haben sie sie abgeholt. Sie hat ihren Koffer mitgenommen. Einer von denen hat gesagt, den brauche sie nicht. Sie hat gesagt, den habe sie noch immer gebraucht. Mehr weiß ich nicht. Ich dachte, Sie sollen es wissen.
+{wenn !rosa_fort}{dann schuld +1, nerven +2}
+> [licht_klopf ? Du denkst an ein Fenster, das dunkel wurde, weil jemand geklopft hat. | Du denkst an eine Straße, über die man nur kriechen konnte.] Dann suchst du Papier.
+` },
 { id: 'bogen_wahl', ort: 'Vor der Kammer', art: 'fest', zeit: '1946-03..1950', bei: 'bogen', held: 'alle', wenn: 'wahlflug | himmelswort', t: `
 = druck
 @ flugplatz flach | menge 40 99 s130 vorn | ju52 60 34 s110 g-24
