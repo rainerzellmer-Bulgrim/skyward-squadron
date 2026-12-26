@@ -45,8 +45,8 @@ einsaetze: {
     { g: 0.3, aus: 'bruch', w: 'sellin_alle', zahl: {}, t: 'Ein Fischer kommt über die Wiese gelaufen, seine Tochter auf dem Arm. Sechs Leute in einer Kabine für vier. Am Ende der Wiese stehen zwei Bäume.' } ] },
   saison: { modul: 'flug', n: 'Eine Saison', art: 'Werkbank', wahl: ['Dich an den Schalter setzen und rechnen.', 'Den Sommer nur erzählen lassen.'], laedt: 'Deine Mutter spitzt zwei Bleistifte, einen roten und einen schwarzen …', probe: { stn: 'eig' },
     schluss: 'Im Leben von Hannes Wieland kommt dieser Sommer 1927, wenn er seine eigene Fluglinie hat.', meldet: 'saison_plus saison_verkauft saison_schulden saison_bruch', raffer: [
-    { g: 2, aus: 'knapp', w: '', zahl: { gaeste: 97 }, t: 'Acht Wochen lang siehst du morgens zuerst auf den Himmel und dann auf die Liste. An den Dienstagen fliegt niemand, an den Samstagen alle. §gaeste Gäste sind es am Ende.' },
-    { g: 1, aus: 'plus', w: 'saison_plus', zahl: { gaeste: 118 }, t: 'Acht Wochen lang siehst du morgens zuerst auf den Himmel und dann auf die Liste. An den Dienstagen fliegt niemand, an den Samstagen alle. §gaeste Gäste sind es am Ende, und kein einziger hat sein Geld zurückverlangt.' },
+    { g: 2, aus: 'knapp', w: '', zahl: { gaeste: 97 }, t: 'Acht Wochen lang siehst du morgens zuerst auf den Himmel und dann auf die Liste. An den Dienstagen fliegt niemand, an den Samstagen alle. Siebenundneunzig Gäste sind es am Ende.' },
+    { g: 1, aus: 'plus', w: 'saison_plus', zahl: { gaeste: 118 }, t: 'Acht Wochen lang siehst du morgens zuerst auf den Himmel und dann auf die Liste. An den Dienstagen fliegt niemand, an den Samstagen alle. Hundertachtzehn Gäste sind es am Ende, und kein einziger hat sein Geld zurückverlangt.' },
     { g: 1.2, aus: 'verkauft', w: 'saison_verkauft', zahl: { gaeste: 58 }, t: 'Fünf Wochen lang geht es gut. Dann klebt neben deinem Plakat ein zweites, größer und bunter, und kostet weniger. Eine Woche später ruft ein sehr höflicher Herr an.' },
     { g: 1.2, aus: 'pleite', w: 'saison_schulden, saison_bruch', zahl: { gaeste: 41 }, t: 'Du fliegst jeden Tag, auch wenn keiner einsteigt, und die Überholung schiebst du auf. In der vierten Woche frisst über dem Oderbruch ein Kolben. Danach steht jeden Montag eine rote Zahl im Buch.' } ] },
   legende: { modul: 'flug', n: 'Die Legende', art: 'Werkbank', wahl: ['Den Pinsel nehmen und Frachtbriefe schreiben.', 'Den Morgen nur erzählen lassen.'], laedt: 'Im Schuppen drei brennt eine einzige Lampe …', probe: { stn: 'lip' },
@@ -97,9 +97,9 @@ einsaetze: {
     { g: 0.5, aus: 'getroffen', w: '', zahl: {}, t: 'Ihr geht aufrecht, weil ihr es eilig habt. Das Maschinengewehr am Ende der Straße hat es auch eilig.' } ] },
   taxi: { modul: 'flug', n: 'Nachtschicht', art: 'Werkbank', wahl: ['Die Fahne herunterklappen und losfahren.', 'Die Nacht nur erzählen lassen.'], laedt: 'Du wischst die Scheibe, von außen und von innen …', probe: { stn: 'plei', hat: 'taxi' },
     schluss: 'Im Leben von Hannes Wieland kommt diese Nacht am 14. Juli 1931, wenn seine Firma pleite ist und er Taxi fährt.', meldet: 'taxi_kind taxi_blut taxi_sa taxi_bankier taxi_vogel', raffer: [
-    { g: 2, aus: 'knapp', w: 'taxi_vogel, taxi_kind', zahl: { geld: 11 }, t: 'Du fährst eine Familie mit Bettzeug und Kanarienvogel nach Neukölln, für eine Mark. Um halb drei hält sich eine Frau an einem Laternenpfahl fest. Bis Moabit schafft ihr es, bis zum Tor nicht. Als es hell wird, sind §geld Mark in der Kasse und ein Handtuch zu wenig.' },
-    { g: 2, aus: 'genug', w: 'taxi_sa, taxi_bankier', zahl: { geld: 27 }, t: 'Vier Braunhemden wollen zu den Pharussälen und zahlen das Doppelte. Ein Herr mit zwei schweren Koffern will zum Schlesischen Bahnhof und zahlt in Schweizer Franken. Als es hell wird, sind §geld Mark in der Kasse. So viel war es noch nie.' },
-    { g: 1, aus: 'genug', w: 'taxi_blut, taxi_bankier', zahl: { geld: 19 }, t: 'Zwei Arbeiter stützen einen dritten, sie haben kein Geld, aber sie wischen nachher auf. Ein Herr mit zwei schweren Koffern will zum Schlesischen Bahnhof und zahlt in Schweizer Franken. Als es hell wird, sind §geld Mark in der Kasse.' },
+    { g: 2, aus: 'knapp', w: 'taxi_vogel, taxi_kind', zahl: { geld: 11 }, t: 'Du fährst eine Familie mit Bettzeug und Kanarienvogel nach Neukölln, für eine Mark. Um halb drei hält sich eine Frau an einem Laternenpfahl fest. Bis Moabit schafft ihr es, bis zum Tor nicht. Als es hell wird, sind elf Mark in der Kasse und ein Handtuch zu wenig.' },
+    { g: 2, aus: 'genug', w: 'taxi_sa, taxi_bankier', zahl: { geld: 27 }, t: 'Vier Braunhemden wollen zu den Pharussälen und zahlen das Doppelte. Ein Herr mit zwei schweren Koffern will zum Schlesischen Bahnhof und zahlt in Schweizer Franken. Als es hell wird, sind siebenundzwanzig Mark in der Kasse. So viel war es noch nie.' },
+    { g: 1, aus: 'genug', w: 'taxi_blut, taxi_bankier', zahl: { geld: 19 }, t: 'Zwei Arbeiter stützen einen dritten, sie haben kein Geld, aber sie wischen nachher auf. Ein Herr mit zwei schweren Koffern will zum Schlesischen Bahnhof und zahlt in Schweizer Franken. Als es hell wird, sind neunzehn Mark in der Kasse.' },
     { g: 0.6, aus: 'leer', w: 'taxi_blut', zahl: { geld: 6 }, t: 'Zwei Arbeiter stützen einen dritten, sie haben kein Geld, aber sie wischen nachher auf. Danach denkst du über sie nach und nicht über die Nadel. Auf der Potsdamer Brücke bleibt der Wagen stehen.' } ] },
   kuppe: { modul: 'flug', n: 'Nur halten', art: 'Segelflug', wahl: ['Einsteigen. Er sitzt schon.', 'Den Flug nur erzählen lassen.'], laedt: 'Acht Mann ziehen am Gummiseil, und Kalle hält die Luft an …', probe: { stn: 'segl', r: { junge: 'kalle' } },
     schluss: 'Im Leben von Hannes Wieland kommt dieser Flug im August 1931, wenn er Segelflieger, Flugkapitän oder Filmstar geworden ist.', meldet: 'kuppe_kalle kuppe_griff kuppe_wolke', raffer: [
@@ -347,7 +347,7 @@ uebersetzerin: Wie soll ich Sie rufen, wenn ein Flugzeug brennt?
 ? Du sagst ihr, wo er wirklich gestorben ist. {maschinenteile #frachtbrief, mutter_gesagt, akte +1, ruf_truppe +1}
 ?> Sie sagt lange nichts. Dann will sie wissen, ob es dort Bäume gibt. Vier Wochen später fragt in Berlin jemand, wer geredet hat.
 ` },
-{ id: 'kalle', ort: 'Wasserkuppe', art: 'fest', zeit: '1931-08..1931-09', bei: 'segeln segl lhk star', rolle: { junge: 'neu: kalle' }, dann: 'trifft junge', t: `
+{ id: 'kalle', ort: 'Wasserkuppe', art: 'fest', zeit: '1931-08-02..1931-08-30', bei: 'segeln segl lhk star', rolle: { junge: 'neu: kalle' }, dann: 'trifft junge', t: `
 # Nur halten
 @ huegel | fahrrad 40 92 s130 | junge l froh | du r | segler 72 26 s90 g-24
 {wenn stn = lhk | stn = star}> August 1931. Du hast zwei freie Wochen und fährst in die Rhön, auf die Wasserkuppe. Dort oben fliegen sie ohne Motor, und niemand will ein Autogramm oder einen Fahrplan.
@@ -416,7 +416,7 @@ prill: Ich habe vier Kinder, mein Herr. Und ich habe nichts gesehen. Ich möchte
 # Der erste Linientag
 @ flugplatz | f13 66 62 s140 boden steht | bub26 l weit | pelzdame ml +koffer | lindner m +zeitung | du r leder haube
 > Dienstag, der 6. April 1926. Seit heute gibt es nur noch eine große Fluglinie in Deutschland, und sie heißt Luft Hansa. Alle anderen sind darin verschwunden, auch deine.
-> Um neun ist die erste Maschine nach Zürich gestartet, mit Reden und Blumen. Am Nachmittag geht eine zweite bis Stuttgart. Reden gibt es keine mehr, und fliegen musst du.
+> Um neun ist die erste Maschine nach Zürich gestartet, mit Reden und Blumen. Um eins geht eine zweite bis Stuttgart. Reden gibt es keine mehr, und fliegen musst du.
 > Drei Leute steigen ein: eine Dame, die ihr Haus von oben sehen will, ein Bankier Doktor Lindner mit einem Termin um halb sieben und ein Bub, den in Stuttgart die Großmutter abholt. Die drei sitzen in der Kabine. Du sitzt davor im Freien.
 lindner: Um sechs in Stuttgart. Es steht so im Fahrplan. Ich nehme an, das ist ernst gemeint?
 ! linientag
@@ -460,27 +460,27 @@ bub26 (froh): Machen wir das jetzt immer so?
 { id: 'koenigsberg', ort: 'Berlin-Tempelhof', art: 'fest', zeit: '1926-05-01', bei: 'lh', t: `
 # Nacht nach Königsberg
 @ flugplatz nacht | muschler l nah +lampe | pelzdame ml mantel | professor26 mr homburg | du r leder haube
-> Der 1. Mai 1926, halb zwei Uhr nachts. Zum ersten Mal auf der Welt kann man eine Flugkarte für die Nacht kaufen. Neun Leute haben eine gekauft.
+> Die Nacht vom 1. auf den 2. Mai 1926, halb zwei Uhr. Zum ersten Mal auf der Welt kann man eine Flugkarte für die Nacht kaufen. Neun Leute haben eine gekauft.
 > Ostpreußen ist seit dem Krieg vom Reich abgeschnitten, dazwischen liegt Polen. Mit der Bahn dauert es einen Tag und zwei Grenzkontrollen. Ihr wollt zum Frühstück dort sein. Alle zwanzig Kilometer steht dafür ein Scheinwerfer auf einem Mast und dreht sich.
 muschler: Drei Motoren, Herr Wieland. Wenn einer stehen bleibt, haben wir immer noch zwei. Ich sage das nur, weil ich sie alle drei kenne.
 ! koenigsberg
 :heim
 {dann blind +2, ruf_presse +1}
-@ flugplatz abend | professor26 l froh homburg | pelzdame ml | f13 72 62 s130 boden steht | du r leder barhaupt
+@ flugplatz abend | professor26 l froh homburg | pelzdame ml | ju52 72 62 s130 boden steht | du r leder barhaupt
 > Königsberg, kurz nach fünf. Die Sonne steht schon über dem Pregel. Neun Leute steigen aus und gähnen. Die Frau im Pelz gibt dir ihren Roman, sie kennt jetzt das Ende.
 > Muschler legt die Hand auf den Motor, der gehalten hat. Dann zeigt er sie dir, sie ist rot bis zum Handgelenk.
 muschler: Fünfzig Minuten. Der hat es für Sie getan, nicht für die Hansa.
 -> nachwort
 :danzig
 {dann blind +2, nerven -1}
-@ flugplatz nacht | professor26 l nah | muschler ml +lampe | f13 74 62 s130 boden steht | du r leder haube
+@ flugplatz nacht | professor26 l nah | muschler ml +lampe | ju52 74 62 s130 boden steht | du r leder haube
 > Danzig-Langfuhr, halb vier. Im Flughafenrestaurant macht jemand Licht und Rührei für zehn Personen. Der Professor will eine Vorlesung über die Vernunft halten, die er in Königsberg nicht halten kann.
 professor26: Kant sagt, man solle so handeln, dass jeder es immer so machen könnte. Sie sind umgekehrt. Ich finde, das kann jeder immer so machen.
 > Um zehn kommt eine Ersatzmaschine. Niemand hat sich beschwert. In Tempelhof fragt dich der Betriebsleiter, was das Rührei gekostet hat.
 -> nachwort
 :not
 {dann nerven +1, blind +1}
-@ land nacht | pelzdame l | professor26 ml | f13 74 64 s130 boden steht | du r leder haube +lampe
+@ land nacht | pelzdame l | professor26 ml | ju52 74 64 s130 boden steht | du r leder haube +lampe
 > Ein Roggenfeld bei Marienburg. Muschler kommt nach einer Stunde mit einem Leiterwagen und einem Bauern zurück. Der Bauer zählt die Halme, die ihr umgelegt habt, und die Frau im Pelz bezahlt sie einzeln, aus Spaß.
 -> nachwort
 :bruch
@@ -543,7 +543,7 @@ brandt26: Und? Wie war ich?
 # Sechs für vier Sitze
 @ flugplatz abend | oberinsp l nah | insp_frau ml +koffer | f13 70 62 s140 boden steht | du r leder haube
 > Sonntagabend, der 22. August 1926. Die Wiese am Selliner See ist dein Flughafen, der Windsack ist ein Kopfkissenbezug deiner Mutter. Ein Wochenende auf Rügen ist vorbei, vier Leute wollen zurück nach Berlin. Der Letzte, der einsteigen will, ist Oberinspektor beim Finanzamt.
-oberinsp: Sie heben pünktlich um sieben ab? Ich lasse mir das sonst gutschreiben.
+oberinsp: Sie heben pünktlich um sechs ab? Ich lasse mir das sonst gutschreiben.
 ! sellin
 :heim
 {wenn hier.sellin_zahler}-> zahler
@@ -562,7 +562,7 @@ fischer26: Was bin ich Ihnen schuldig?
 :zahler
 {dann geld +1, schuld +1, folge trude_wieder 1927-04..1928-12}
 @ flugplatz nacht | oberinsp l +koffer | insp_frau ml traurig | f13 72 62 s130 boden steht | du r leder haube
-> Zwei Minuten nach neun in Tempelhof. Der Oberinspektor lobt die Pünktlichkeit. Seine Frau geht wortlos an ihm vorbei zum Omnibus.
+> Zwei Minuten nach halb neun in Tempelhof. Der Oberinspektor lobt die Pünktlichkeit. Seine Frau geht wortlos an ihm vorbei zum Omnibus.
 > Auf der Wiese in Sellin war der Handabdruck des Fischers auf der Tür, von außen, neben dem Griff. Du siehst ihn jetzt erst, im Licht der Halle. Er ist aus Salz.
 -> nachwort
 :not
@@ -782,7 +782,7 @@ rosa29: Sie sehen aus, als könnten Sie über Mauern. Ich kann es nicht.
 # Was davon stimmt
 > Vom 1. bis zum 3. Mai 1929 starben in Berlin mindestens zweiunddreißig Zivilisten, fast zweihundert wurden verletzt. Die Polizei unter dem sozialdemokratischen Präsidenten Zörgiebel verschoss etwa elftausend Patronen und setzte Panzerwagen ein. Das „Verkehrs- und Lichtverbot“ in der Kösliner Straße ist belegt, viele Tote standen am Fenster oder in der eigenen Tür. Kein Polizist wurde nachweislich von Demonstranten angeschossen, keiner kam vor Gericht. Die beiden Arbeiterparteien verziehen einander diese Tage nie. Rosa Hirsch, Erna, Paul Brose und dieser Weg sind erfunden.
 ` },
-{ id: 'katapult', ort: 'Nordsee', art: 'fest', zeit: '1929-09-09', bei: 'lhk', t: `
+{ id: 'katapult', ort: 'Ärmelkanal', art: 'fest', zeit: '1929-09-09', bei: 'lhk', t: `
 # Katapultpost
 @ meer | schiff 56 62 s200 | sommer29 l nah lacht leder haube | du r leder haube
 > Der 9. September 1929, kurz nach sechs. Das Schnellschiff „Bremen“ kommt aus New York. Zwischen den Schornsteinen steht ein Flugzeug auf einer Schiene. Noch weit draußen auf See wird es abgeschossen wie ein Stein, damit die Post einen Tag vor dem Schiff ankommt.
@@ -1000,7 +1000,7 @@ fabrikant (froh): Was könnte Ihr Entwurf tragen? Nur falls einmal jemand fragt.
 @ flugplatz | herr l nah reicht homburg | doppel 70 66 s130 boden steht | du r leder haube
 > Mai 1932. Reklame aus Rauch: Öl in den heißen Auspuff, und am Himmel steht ein Buchstabe, dreihundert Meter hoch. [stn = plei ? Es gibt nur wenige, die das können, und einer davon fährt gerade Taxi. Zwanzig Mark am Tag, Mütze wird gestellt. | Es gibt nur wenige, die das können, und einer davon ist gerade auf jedem Plakat.]
 > Bisher war es Waschpulver. Heute sind es zwei Aufträge. Den zweiten hat der Kunde auf einen Zettel getippt und gefaltet. In zwei Monaten wird ein neuer Reichstag gewählt.
-herr: Zuerst das IMI, wie immer. Dann das hier. Sechs Buchstaben, dreifaches Geld. Und bitte gut lesbar, bis nach Neukölln.
+herr: Heute das IMI, wie immer. In drei Tagen dann das hier. Sechs Buchstaben, dreifaches Geld. Und bitte gut lesbar, bis nach Neukölln.
 ! schrift
 :heim
 {wenn hier.schrift_hitler}-> hitler
@@ -1052,7 +1052,7 @@ herr (froh): Dreifach, wie abgemacht. Und noch einen Schein, weil es so gerade w
 @ flugplatz | ju52 64 62 s170 boden steht | kessler32 l nah homburg mantel | du r leder haube
 > Der Kandidat steigt ein, ohne zu grüßen. Man hört, wie hinten die Tür zugeht. Nach vorn, auf den Platz neben dir, setzt sich ein junger Mann im Ledermantel.
 kessler32: Kessler, Adjutant. Ich verstehe nichts vom Fliegen. Aber ich merke mir alles, was Sie tun.
-> Neben deinem Knie sitzen drei Ölhähne. Dreht man einen zu, bleibt nach ein paar Minuten ein Motor stehen, ganz von allein.
+> Neben deinem Knie sitzen zwei Ölhähne, für die beiden äußeren Motoren. Dreht man einen zu, bleibt nach ein paar Minuten ein Motor stehen, ganz von allein.
 ! wahl
 :an
 {dann geld +2, schulden = 0, ruf_partei +2}

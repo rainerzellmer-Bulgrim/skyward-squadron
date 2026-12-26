@@ -60,7 +60,7 @@ Die frühere Arcade-Fassung (Upgrades, Drohnen, Ultima-Waffen) liegt im Branch `
 
 ## Kampagne II „Bleihimmel“ (im Bau)
 
-Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1910 neben dem Flugplatz Johannisthal auf. In der Auswahl die untere Hälfte antippen. Akt I bis VI sind spielbar, danach geht das ganze Leben bis 1955 im Zeitraffer weiter, mit 178 Stationen, rund 365 Szenen und einem Fragebogen am Ende, der sich an alles erinnert. Jede Szene ist eine Tuschezeichnung mit den Beteiligten, gesprochen wird in Sprechblasen; die Zeichnungen entstehen auf dem Handy selbst, aus einer Zeile Bildangabe je Szene. Stirbt Hannes, führt jemand aus der Familie die Akte weiter. Die übrigen Akte werden nach und nach gebaut; Konzept und Bauplan stehen im [Konzeptdokument](https://claude.ai/artifact/6e9osEGSBh2sXVH1Cd7yyA).
+Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1910 neben dem Flugplatz Johannisthal auf. In der Auswahl die untere Hälfte antippen. Akt I bis VI sind spielbar, danach geht das ganze Leben bis 1955 im Zeitraffer weiter, mit 178 Stationen, rund 385 Szenen und einem Fragebogen am Ende, der sich an alles erinnert. Jede Szene ist eine Tuschezeichnung mit den Beteiligten, gesprochen wird in Sprechblasen; die Zeichnungen entstehen auf dem Handy selbst, aus einer Zeile Bildangabe je Szene. Stirbt Hannes, führt jemand aus der Familie die Akte weiter. Die übrigen Akte werden nach und nach gebaut; Konzept und Bauplan stehen im [Konzeptdokument](https://claude.ai/artifact/6e9osEGSBh2sXVH1Cd7yyA).
 
 ### Akt I: Johannisthal (fliegen)
 
@@ -94,6 +94,12 @@ Zehn Flüge zwischen Kriegsende und Inflation: Luftpost über das streikende Lan
 - „Bis hundert“ (Berlin-Lichtenberg, März 1919): Ein Hauptmann zählt laut bis hundert, dann wird das Haus geräumt. Willi sitzt im dritten Stock.
 - „Das Dorf“ (Kurland, Herbst 1919): In einer Stunde brennen die Häuser. Von Tür zu Tür, und die Leute im Gänsemarsch in den Wald.
 - „Eine Minute“ (München, 9. November 1923): Kreuzfeuer in der Residenzstraße, danach zwei Binden für eine ganze Straße.
+
+### Akt VI: Linienverkehr (1924 bis 1932)
+
+Elf Flüge durch die Jahre, in denen Fliegen ein Beruf mit Fahrplan wird: der erste Tag der Luft Hansa mit drei Fahrgästen und tiefen Wolken über dem Thüringer Wald, die erste Nachtstrecke der Welt nach Königsberg, Blindflug nach dem Wendezeiger, während das eigene Gefühl lügt, die geheime Fliegerschule in Russland, Waschmittelreklame aus Rauch über Berlin, ein Bergfilm am Piz Palü, Post vom Katapult der „Bremen“, sechs Fahrgäste auf vier Sitzen, die Zulassung des eigenen Entwurfs, Segelflug auf der Wasserkuppe und ein Wahlflug im April 1932. Je nach Leben kommen andere davon vor. Drei Werkbankspiele: „Die Legende“ (sechs Kisten und ein Zollsekretär), „Eine Saison“, eine kleine Wirtschaftssimulation der eigenen Fluglinie, und „Nachtschicht“, eine Nacht im Taxi, während alle Banken geschlossen sind. Dazu ein Einsatz zu Fuß:
+
+- „Licht aus“ (Berlin-Wedding, 2. Mai 1929): Mit einer Ärztin durch eine abgeriegelte Straße, in der auf erleuchtete Fenster geschossen wird.
 
 ### Achselstücke (zu Fuß)
 

@@ -196,3 +196,9 @@ test('K2: Aus England kommt nur nach Hause, wer durch den Hafen gekommen ist', (
     let s = K.schritt(L); while (s.art === 'tag' || s.art === 'szene' || s.art === 'akt') s = K.schritt(L); if (da) { assert.equal(s.art, 'weiche'); assert.deepEqual([...s.wege].sort(), da.split(' ').sort()); } else assert.equal(s.id, 'lager17', f || 'ohne Flucht');
   }
 });
+test('K2: Kein Modul überdeckt einen Bildschirmwert des Spiels', () => {
+  const teile = bundleK2(), werte = ['W', 'H', 'XT', 'XB', 'SAT', 'SAB', 'VH', 'DPR', 'g', 'cv', 'st', 'full'];
+  for (const t of ['kern', 'boden', 'flug']) for (const [i, z] of teile[t].split('\n').entries()) if (/^(?:const|let|function) /.test(z)) {
+    let k = z, tief = 0, flach = ''; for (const c of k) { if ('([{'.includes(c)) tief++; if (!tief) flach += c; if (')]}'.includes(c)) tief--; } // nur die oberste Ebene der Zeile
+    for (const w of werte) assert.ok(!new RegExp(`(?:^(?:const|let|function)|,) ${w}(?: =|$|,|;|\\()`).test(flach.split('=>')[0].split(';')[0] + ''), `${t}.js Zeile ${i + 1} überdeckt ${w}: ${k.slice(0, 90)}`); }
+});

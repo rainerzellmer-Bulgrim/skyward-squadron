@@ -38,7 +38,7 @@ EINSAETZE.lichtaus = {
     wagen: [{ waffe: 'enfield', fix: 1, bleibt: 1, schwenk: .5, tracht: 'schupo', x: 690, y: 1390, a: 3 }, { id: 'wacht', waffe: 'knueppel', fried: 1, fix: 1, schwenk: .3, tracht: 'schupo', x: 648, y: 1250, a: 2.8 }],
     hof3: [{ id: 'streife', waffe: 'laterne', licht: 1, tracht: 'schupo', x: 280, y: 1070, a: -2.6, rund: 1, pfad: [[240, 1066, 6], [440, 960, 2.4], [650, 1070, 6], [440, 960, 2]] }],
     alter: [{ id: 'paul', waffe: 'knueppel', fried: 1, fix: 1, tracht: 'alter', x: 160, y: 894, a: 1.57 }],
-    kueche: [liegt_('erna', 'frau19', 376, 356, 0), { id: 'lemke', waffe: 'knueppel', fried: 1, fix: 1, tracht: 'frau19', x: 440, y: 330, a: 2.9 }],
+    kueche: [{ ...liegt_('erna', 'frau19', 376, 356, 0), seh: 600 }, { id: 'lemke', seh: 600, waffe: 'knueppel', fried: 1, fix: 1, tracht: 'frau19', x: 440, y: 330, a: 2.9 }],
   },
   arbeit: [
     { id: 'klopf', x: 160, y: 944, r: 32, dauer: 2, takt: .7, laut: 90, knopf: 'KLOPFEN', b: 'heben' },
@@ -47,7 +47,7 @@ EINSAETZE.lichtaus = {
   ],
   dinge: [],
   ablauf: [
-    { id: 'los', wann: ['zeit .5'], tu: ['ziel Mit der Ärztin durch die Höfe zur Kösliner Straße', 'ende 355,1600 an der Durchfahrt', 'rein hof1', 'rein hof2', 'rein wagen', 'rein hof3', 'rein alter', 'kommt arzt 40 2224', 'tipp gehen'] },
+    { id: 'los', wann: ['zeit .5'], tu: ['ziel Mit der Ärztin durch die Höfe', 'ende 355,1600 an der Durchfahrt', 'rein hof1', 'rein hof2', 'rein wagen', 'rein hof3', 'rein alter', 'kommt arzt 40 2224', 'tipp gehen'] },
     { id: 'l1', wann: ['seit los 1.5'], tu: ['sag rosa Zweiter Stock, drüben, Hinterhaus. Das Mädchen verliert seit einer Stunde Blut.'] }, { id: 'l2', wann: ['seit los 8'], tu: ['sag rosa Ich habe es mit der weißen Binde versucht. Sie haben gesagt, heute gibt es hier keine Ärzte.'] },
     { id: 'mauer', wann: ['oben 1930'], tu: ['punkt'] }, { id: 'tor', wann: ['nah 355 1600 60'], tu: ['punkt', 'ziel Über die Straße, zur offenen Haustür', 'ende 470,1150 zur Haustür', 'sag held Ein Panzerwagen. Der Scheinwerfer steht still, das Gewehr nicht.', 'tipp strasse'] },
     { id: 'graben', wann: ['nah 290 1420 60'], tu: ['sag rosa Ein Rohrgraben. Seit März. Ich habe mich jeden Tag über den geärgert.'] },
@@ -57,7 +57,7 @@ EINSAETZE.lichtaus = {
     { id: 'klopft2', wann: ['seit klopft 4', 'nicht licht_drin'], tu: ['geh hof3 120 1076', 'sag streife Na also. Geht doch.'] }, { id: 'peng', wann: ['seit drueben 46', 'nicht licht_klopf'], tu: ['merk licht_schuss', 'merk licht_peng_', 'sag streife Licht aus!'] }, { id: 'peng2', wann: ['seit peng 1.1'], tu: ['vergiss licht_peng_', 'lampe 1 aus', 'fort alter', 'geh hof3 120 1076'] }, { id: 'peng3', wann: ['seit peng 3.4'], tu: ['sag rosa Er hat die Zeitung gelesen. Er hat nur die Zeitung gelesen.'] },
     { id: 'treppe', wann: ['nah 642 930 30', 'gefolgenah 642 930 110'], tu: ['merk licht_drin', 'setz 560 560', 'mond .5', 'rein kueche', 'punkt', 'ziel Zum Tisch', 'ende 376,412 am Tisch'] }, { id: 'eilig', wann: ['seit treppe .1', 'nicht licht_klopf', 'nicht licht_schuss'], tu: ['merk licht_vorbei', 'sag held Im Hof fällt ein Schuss. Dann wird es dunkel da unten.', 'merk licht_schuss'] },
     { id: 'tisch', wann: ['nah 376 412 70', 'merk licht_drin'], tu: ['blatt kueche'] },
-    { id: 'naehen', wann: ['merk licht_tisch'], tu: ['ziel Erst die Decken vor beide Fenster, dann die Lampe halten', 'ende 236,610 am linken Fenster', 'sag rosa Ohne Licht kann ich nicht nähen. Mit Licht schießen sie. Also: Decken.', 'tipp decken', 'punkt'] },
+    { id: 'naehen', wann: ['merk licht_tisch'], tu: ['ziel Erst beide Decken, dann die Lampe', 'ende 236,610 am linken Fenster', 'sag rosa Ohne Licht kann ich nicht nähen. Mit Licht schießen sie. Also: Decken.', 'tipp decken', 'punkt'] },
     { id: 'd0', wann: ['getan decke0'], tu: ['merk licht_d0_', 'vergiss licht_leck0_'] }, { id: 'd1', wann: ['getan decke1'], tu: ['merk licht_d1_', 'vergiss licht_leck1_'] }, { id: 'd2', wann: ['merk licht_d0_', 'merk licht_d1_'], tu: ['ziel Halt ihr die Lampe', 'ende 376,412 am Tisch', 'sag lemke Das ist mein Brautbett, das da hängt.'] },
     { id: 'an', wann: ['tut lampe'], tu: ['lampe 3 an'], oft: 1 }, { id: 'tiefer', wann: ['tut lampe', 'merk licht_d0_', 'merk licht_d1_'], tu: ['sag rosa Tiefer. Noch tiefer. Und jetzt nicht atmen, Herr Wieland, das wackelt.'] }, { id: 'leck0', wann: ['tut lampe', 'nicht licht_d0_'], tu: ['merk licht_leck0_', 'sag streife Da oben! Licht aus!'], oft: 6 }, { id: 'leck1', wann: ['tut lampe', 'nicht licht_d1_'], tu: ['merk licht_leck1_', 'sag streife Da oben! Licht aus!'], oft: 6 }, { id: 'lecka', wann: ['merk licht_leck0_', 'seit leck0 1.6'], tu: ['lass lampe', 'lampe 3 aus', 'vergiss licht_leck0_', 'sag rosa Aus! Machen Sie aus! Erst die Fenster!'], oft: 1 }, { id: 'leckb', wann: ['merk licht_leck1_', 'seit leck1 1.6'], tu: ['lass lampe', 'lampe 3 aus', 'vergiss licht_leck1_'], oft: 1 },
     { id: 'fertig', wann: ['getan lampe'], tu: ['vergiss licht_leck0_', 'vergiss licht_leck1_', 'sag rosa Neun Stiche. Sie können jetzt atmen. Sie auch, Erna.', 'ziel '] }, { id: 'fertig2', wann: ['seit fertig 4.5'], tu: ['aus tisch'] },
