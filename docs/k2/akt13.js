@@ -22,6 +22,7 @@ const LUEGE = f => `
 `;
 K2.akt({ nr: 13, titel: 'Der Fragebogen', zeit: '1945-06..1955', frage: 'Bemerkungen',
 fakten: {
+  wachbuch_ganz50: 'Du hast 1950 das Wachbuch vor Gericht gelegt, ganz, mit Willis Namen darin.', willi_aussage50: 'Willi hat 1950 vor Gericht gesagt, dass er an der Tür stand.', wachbuch_seiten50: 'Du hast 1950 elf Seiten aus dem Wachbuch getrennt, bevor du es abgegeben hast.',
   colley_wieder: 'Nach dem Krieg saß vor der Kammer ein englischer Major, den du im April 1917 nach Hause gewinkt hattest.',
   sow_name: 'Du hast im Lager im Osten einen Kameraden verraten.',
   persilschein: 'Du hast jemandem einen Persilschein geschrieben.', persil_nein: 'Du hast einen Persilschein verweigert.', itziar_antwort: 'Du hast der Lehrerin aus Guernica geantwortet.', luftbruecke: 'Du hast 1948 für Berlin Kohlen geflogen.', prozess: 'Du hast als Zeuge ausgesagt.', erzaehlt: 'Du hast deinem Kind alles erzählt.',
@@ -284,6 +285,48 @@ noack46: Ich hab 1933 einen Zettel vom Boden aufgehoben. Dafür war ich drei Mon
 ?> „Weiß ich“, sagt er. „Im August lag wieder einer. Den hab ich liegen lassen. Aber ich hab mich danebengestellt, damit ihn der Nächste sieht.“
 ? „Warum haben Sie ihn aufgehoben?“ {wissen +1}
 ?> Er denkt nach. „Weil er vom Himmel kam“, sagt er. „Von da kommt ja sonst nichts Gutes.“ Zwei im Saal lachen. Ihr beide nicht.
+` },
+{ id: 'blutwoche50', ort: 'Berlin', art: 'folge', zeit: '1950-06-05..1950-07-19', wenn: 'held = hannes & hannes.lebt & wachbuch34 & !bei.haft & !bei.ausland & !bei.england', t: `
+# Krause, Tür
+@ gericht | richter 30 weit | leute 60 96 s80 | du r nah
+> Im Juni 1950 steht in Ost-Berlin die Köpenicker Blutwoche vor Gericht, siebzehn Jahre danach. Es sind einundsechzig Angeklagte, und beinahe jeder zweite fehlt. In der Zeitung bitten sie um Zeugen und um Papiere.
+@ kueche nacht | du r nah +buch
+> Du wickelst das Wachbuch aus dem Wachstuch. Das Heft ist aus Treptow, aber in vier Nächten hat Köpenick Leute herübergeschickt. Ihre Namen stehen da, mit Uhrzeit. Auf elf Seiten steht mit Bleistift auch: Krause, Tür.
+{wenn willi.da}?? Das Buch gehört auf den Richtertisch. Aber mit ihm liegt Willi darauf. Was tust du?
+{wenn !willi.da}?? Das Buch gehört auf den Richtertisch. Willi kannst du nicht mehr fragen. Was tust du?
+? Es hinbringen, ganz, wie es ist. {wachbuch_ganz50, wissen +1} -> ganz
+{wenn willi.da}? Erst zu Willi gehen und es ihm auf den Tisch legen. {willi_aussage50 ~willi, willi.bez +2} -> willi
+? Die elf Seiten heraustrennen und den Rest hinbringen. {wachbuch_seiten50} -> seiten
+:ganz
+@ gericht | schoeffin50 l nah +buch | du r nah
+> Die Protokollantin blättert es durch, langsam, und bei jeder Seite wird sie langsamer. Drei Namen stehen auch in der Anklage. Sie fragt, wer Krause war.
+held: Einer, der an der Tür stand.
+> Sie schreibt es genau so auf. Danach fragt dich niemand mehr, und du merkst, dass du darauf gewartet hast.
+-> frau
+:willi
+@ kueche +tisch | willi l nah alt muede | du r nah +buch
+> Er liest seine elf Seiten, mit dem Finger, wie er immer gelesen hat. Dann holt er seine Jacke.
+willi: Ich hab gedacht, das kommt schneller.
+@ gericht | willi l nah ernst | schoeffin50 mr +buch | du 88 weit
+willi: Ich stand an der Tür. Drei Nächte und dann noch acht. Ich hab alles gehört, und ich hab gesagt, gleich.
+> Sie nehmen es zu Protokoll. Dann sagen sie ihm, das Verfahren sei für Köpenick zuständig. Treptow sei eine andere Akte. Er bekomme eine Vorladung. Er wartet jeden Morgen auf die Post, und sie kommt nie.
+-> frau
+:seiten
+@ gericht | schoeffin50 l nah ernst +buch | du r nah
+> Die Protokollantin fährt mit dem Daumen am Falz entlang.
+schoeffin50: Hier fehlen Seiten.
+held: Ja.
+> Sie wartet. Dann schreibt sie: elf Seiten entfernt, vom Zeugen eingeräumt. Das steht heute noch dort, mit deinem Namen darunter.
+:frau
+{wenn !zabel_wahr}-> nachwort
+@ gericht | zabel50 l nah | leute 70 98 s50 | du r nah
+> In der letzten Reihe sitzt Frau Zabel, in Schwarz. Sie ist jeden Tag da, obwohl der Name ihres Sohnes hier nicht vorkommt.
+zabel50: Er hat mir die Kohlen getragen. Elf Winter. Bis es keine mehr gab. Ich habe nie danke gesagt.
+> Sie sieht nach vorn.
+zabel50: Er hat auch nie danach gefragt.
+:nachwort
+# Was davon stimmt
+> Der Prozess dauerte vom 5. Juni bis zum 19. Juli 1950. Das Landgericht in Ost-Berlin verurteilte fünfzehn Männer zum Tode, sechs wurden 1951 hingerichtet. Viele Verurteilte lebten in der Bundesrepublik, die sie nicht auslieferte. Das Wachbuch, Willis Aussage und Frau Zabel sind erfunden.
 ` },
 { id: 'paul46', ort: 'Berlin', art: 'folge', zeit: '1946-02..1948', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.ausland & !bei.england', t: `
 @ treppe | bruno46 l nah | du r

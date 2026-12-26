@@ -1,10 +1,10 @@
 /* ===== ZU FUSS: Lagen von 1919 und 1923 =====
    Was ein Einsatz außer Wächtern noch haben kann, alles als Daten:
      zonen [[x0, y0, x1, y1], …]: Teile der Karte, die nichts voneinander sehen (Hof, dritter Stock, Dächer). Das Bild bleibt in der Zone, in der Hannes ist; die Anweisung „setz x y“ bringt ihn samt Gefolge hinüber.
-     zaehl { wer, bis, takt, ab }: Jemand zählt laut. Bedingung „zahl 60“, Anweisungen „zaehl an|aus|+20“. Wirft man etwas in seine Nähe (ab), hält er kurz inne, aber nur zweimal.
+     zaehl { wer, bis, takt, ab }: Jemand zählt laut. Bedingung „zahl 60“, Anweisungen „zaehl an|aus|+20“. Wirft man etwas in seine Nähe (ab), hält er kurz inne, aber nur zweimal. Mit worte [[Anzeige, wer, Satz], …] zählt niemand, sondern es kommt etwas näher (Männer im Treppenhaus): Oben steht das Wort zur Zahl, und wer spricht den Satz dazu. „zaehl halt 15“ hält sie so viele Sekunden auf.
      schuss [{ x0, y0, x1, y1, von [x, y], z, vor, n, ruhe, wenn }]: Wer in diesem Rechteck den Kopf hebt, auf den schießt jemand von dort (durch ein Fenster). Mit immer: 1 fliegt es ohne Ansehen der Person, von irgendwo auf der Strecke von … bis bis … Wer liegt, liegt darunter.
      flieger { takt [von, bis], wenn }: Eine Maschine kommt immer wieder und schießt einen Streifen. Schornsteine halten ab, was sie abhalten.
-     gruppen { name: [Mensch, …] }: Leute, die Hannes in seiner Spur nachgehen. Anweisung „kommt name x y“; „zug wartet|folgt“, „zug hin x y“ (sie gehen dorthin und sind in Sicherheit, S.heil). Bedingung „heil 5“, „gefolge 1“, „gefolgenah x y r“. laut n: macht alle n Sekunden ein Geräusch, das ruft t.
+     gruppen { name: [Mensch, …] }: Leute, die Hannes in seiner Spur nachgehen. Anweisung „kommt name x y“; „zug wartet|folgt“, „zug hin x y“ (sie gehen dorthin und sind in Sicherheit, S.heil). Bedingung „heil 5“, „gefolge 1“, „gefolgenah x y r“. laut n: macht alle n Sekunden ein Geräusch (ton, sonst Husten), das ruft t; ist der Merker stumm gesetzt, nicht mehr.
      Anweisung „brennt n“: Haus n (Nummer in kasten) brennt von jetzt an. „hinlegen trupp“, „auf trupp“, „egon da|fort“.
      Leute in trupps mit liegt: 1 liegen und bleiben liegen, mit blut: n verlieren sie Blut, bis die Arbeit mit derselben id getan ist, schiesst: 1 heißt, dass einer auf Flüchtende feuert. */
 const ZAHLWORT = n => { const e = ['', 'ein', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf', 'dreizehn', 'vierzehn', 'fünfzehn', 'sechzehn', 'siebzehn', 'achtzehn', 'neunzehn'], z = ['', '', 'zwanzig', 'dreißig', 'vierzig', 'fünfzig', 'sechzig', 'siebzig', 'achtzig', 'neunzig'], w = n > 99 ? 'hundert' : n < 20 ? n === 1 ? 'eins' : e[n] : (n % 10 ? e[n % 10] + 'und' : '') + z[n / 10 | 0]; return w[0].toUpperCase() + w.slice(1); };
@@ -17,10 +17,10 @@ function lagenTick(S, dt) {
 }
 /* Er zählt. Ein Stein in seiner Nähe, und er hört auf den Stein */
 function zaehlTick(S, dt) {
-  const Z = S.z, D = S.D.zaehl; if (!Z.an || Z.n >= D.bis) return; if (Z.halt > 0) { Z.halt -= dt; if (Z.halt <= 0) S.rufe.push({ wer: D.wer, t: `… ${ZAHLWORT(Z.n + 1)}.`, zeit: S.t, d: 2, wichtig: 1 }); return; }
-  Z.t += dt; if (Z.t < D.takt) return; Z.t = 0; Z.n++; if (Z.n % 10 === 0 || Z.n > D.bis - 6) { S.rufe.push({ wer: D.wer, t: ZAHLWORT(Z.n) + '!', zeit: S.t, d: 2.2, wichtig: 1 }); fx(S, 'zahl', S.held.x, S.held.y); }
+  const Z = S.z, D = S.D.zaehl; if (!Z.an || Z.n >= D.bis) return; if (Z.halt > 0) { Z.halt -= dt; if (Z.halt <= 0 && !D.worte) S.rufe.push({ wer: D.wer, t: `… ${ZAHLWORT(Z.n + 1)}.`, zeit: S.t, d: 2, wichtig: 1 }); return; }
+  Z.t += dt; if (Z.t < D.takt) return; Z.t = 0; Z.n++; if (D.worte) { const w = D.worte[Z.n]; if (w?.[2]) S.rufe.push({ wer: w[1], t: w[2], zeit: S.t, d: 2 + w[2].length * .05, wichtig: 1 }); fx(S, 'zahl', S.held.x, S.held.y); return; } if (Z.n % 10 === 0 || Z.n > D.bis - 6) { S.rufe.push({ wer: D.wer, t: ZAHLWORT(Z.n) + '!', zeit: S.t, d: 2.2, wichtig: 1 }); fx(S, 'zahl', S.held.x, S.held.y); }
 }
-function zaehlHoert(S, x, y) { const Z = S.z, m = Z && S.leute.find(q => q.id === S.D.zaehl.wer); if (!Z?.an || Z.still >= 2 || !m || Math.hypot(m.x - x, m.y - y) > S.D.zaehl.ab) return; Z.still++; Z.halt = 9; S.rufe.push({ wer: m.id, t: Z.still > 1 ? 'Wer wirft hier? Ruhe, zum Donnerwetter!' : 'Was war das? Nachsehen!', zeit: S.t, d: 2.6, wichtig: 1 }); }
+function zaehlHoert(S, x, y) { const Z = S.z, m = Z && S.leute.find(q => q.id === S.D.zaehl.wer); if (!Z?.an || S.D.zaehl.worte || Z.still >= 2 || !m || Math.hypot(m.x - x, m.y - y) > S.D.zaehl.ab) return; Z.still++; Z.halt = 9; S.rufe.push({ wer: m.id, t: Z.still > 1 ? 'Wer wirft hier? Ruhe, zum Donnerwetter!' : 'Was war das? Nachsehen!', zeit: S.t, d: 2.6, wichtig: 1 }); }
 /* Feuer auf eine Stelle: erst wenn sich dort jemand zeigt, die erste Garbe liegt daneben */
 function schussTick(S, dt) {
   S.D.schuss.forEach((q, i) => {
@@ -52,7 +52,7 @@ function gefolgeTick(S, dt) { // jeder geht Punkt für Punkt durch dieselbe Spur
     if (z) { const a = Math.atan2(z[1] - m.y, z[0] - m.x), x = m.x, y = m.y; drehe(m, a, dt, 7); bewege(S, m, Math.cos(a) * v, Math.sin(a) * v, dt); if (Math.hypot(m.x - x, m.y - y) < v * dt * .25) { m.fest = (m.fest || 0) + dt; if (m.fest > .5) { const w = a + (m.nr % 2 ? 1.4 : -1.4); bewege(S, m, Math.cos(w) * 60, Math.sin(w) * 60, dt); } if (m.fest > 2) { m.x = z[0]; m.y = z[1]; m.fest = 0; } } else m.fest = 0; } else m.v *= Math.max(0, 1 - dt * 10);
     const liegt = (h.liegt && S.gfolgt || kriecht) && !kuh && !m.hin; m.lage = liegt ? 'liegt' : 'steht'; m.hoch += ((liegt ? 6 : m.klein ? 14 : 20) - m.hoch) * Math.min(1, dt * 8);
     if ((m.lt_ = (m.lt_ || 0) - dt) <= 0) { m.lt_ = .15; m.licht = hell(S, m.x, m.y, boden(S, m) + m.hoch * .8); m.auffaellig = auffaellig(S, m) * .8; }
-    if (m.laut && !m.hin && S.w[m.stumm] === undefined && (m.t0 -= dt) <= 0) { m.t0 = m.laut * (.8 + zuf(S) * .4); if (m.ruft) S.rufe.push({ wer: m.id, t: m.ruft[zuf(S) * m.ruft.length | 0], zeit: S.t, d: 1.7 }); laerm(S, m.x, m.y, m.weit || 170, { seite: 'd', id: m.id }, 'schritt'); fx(S, kuh ? 'glocke' : 'husten', m.x, m.y); } }
+    if (m.laut && !m.hin && S.w[m.stumm] === undefined && (m.t0 -= dt) <= 0) { m.t0 = m.laut * (.8 + zuf(S) * .4); if (m.ruft) S.rufe.push({ wer: m.id, t: m.ruft[zuf(S) * m.ruft.length | 0], zeit: S.t, d: 1.7 }); laerm(S, m.x, m.y, m.weit || 170, { seite: 'd', id: m.id }, 'schritt'); fx(S, kuh ? 'glocke' : m.ton || 'husten', m.x, m.y); } }
 }
 /* Haus n brennt: Licht, das flackert und immer heller wird; die Flammen malt 14-lagenbild.js */
 function brennt(S, n) { if ((S.brand ??= []).some(b => b.k === n)) return; const [a, b, c, d] = S.D.karte.kasten[n]; S.brand.push({ k: n, t: 0, max: 1.05 }); S.lichter.push({ art: 'lampe', brand: n, x: (a + c) / 2, y: (b + d) / 2, z: 74, k: 0, k0: .02, r: 430, fl: 1, t: 0 }); fx(S, 'brand', (a + c) / 2, (b + d) / 2); }

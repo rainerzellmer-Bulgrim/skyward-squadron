@@ -11,6 +11,7 @@ fakten: {
   parteibuch: 'Du bist in die NSDAP eingetreten.', kein_parteibuch: 'Du hast den Aufnahmeantrag der NSDAP nicht unterschrieben.', arm_oben: 'Du hast 1934 den Arm gehoben.', arm_unten: 'Du hast 1934 als Einziger in der Reihe den Arm nicht gehoben.',
   columbia_gesehen: 'Du hast vom Flugzeug aus in den Hof des Columbia-Hauses gesehen.', august_haft: 'Dein Vater war 1933 in Haft.', august_geholfen: 'Du hast für deinen Vater 1933 bei einem alten Kommandeur vorgesprochen.', lene_gerettet: 'Der alte Arztbrief hat Lene 1934 vor der Zwangssterilisation bewahrt.', lene_operiert: 'Lene wurde 1934 zwangssterilisiert.',
   lene_versteckt: 'Du hast Lene 1934 aus Berlin fortgebracht, bevor der Bescheid kam.', dorf_bezahlt: 'Du hast 1934 für das Foto aus dem Baltikum bezahlt.', dorf_akte: 'Das Foto aus dem Baltikum liegt bei deiner Personalakte.', datum_entdeckt: 'Ein Beamter hat 1935 dein falsches Geburtsdatum entdeckt.', ahnen_sauber: 'Dein Ahnenpass ist vollständig.', ahnen_gefaelscht: 'In deinem Ahnenpass steht ein erfundener Großvater.', ahnen_luecke: 'In deinem Ahnenpass fehlt ein Großvater.',
+  vier_buch: 'Du hast am 30. Juni 1934 das Wachbuch aus Willis Kammer mitgenommen.', wachbuch34: 'Du hast das Wachbuch aus Willis Sturmlokal versteckt, mit allen Namen vom Juni 1933.', buch_wasser34: 'Das Wachbuch aus Willis Sturmlokal liegt seit 1934 in der Dahme.', zabel_wahr: 'Willi hat Frau Zabel 1934 gesagt, wie ihr Sohn gestorben ist.', name_zabel: 'Willi ist 1934 unter dem Namen eines Toten durch die Sperre gekommen: Fritz Zabel.', willi_haft34: 'Willi saß nach dem 30. Juni 1934 im Keller der Kaserne in Lichterfelde und hat überlebt.',
   koffer: 'Du hast 1933 einen Koffer über die Grenze geflogen, der dir nicht gehörte.', gewarnt34: 'Du hast in der Nacht des 30. Juni 1934 jemanden gewarnt.', goering_tuer: 'Göring weiß, dass du sein Geheimnis kennst.', viktor_haft: 'Viktor wurde nach § 175 verurteilt.', viktor_gewarnt: 'Du hast Viktor 1935 rechtzeitig gewarnt.', p175: 'In deiner Akte steht ein Vermerk nach § 175.',
   nuernberg: 'Deine Ehe heißt seit 1935 „Mischehe“.', scheidung_dora: 'Du hast dich 1935 von Dora scheiden lassen.', schueler_verteidigt: 'Du hast einen Flugschüler starten lassen, der nicht mehr starten durfte.', stauffel_plakat: 'Dein Gesicht hing 1935 in Schulen.', scheune_abgegeben: 'Dein altes Jagdflugzeug hängt in einem Museum der Partei.', scheune_leer: 'Du hast gesagt, die Scheune sei leer.', ausgebuergert: 'Deutschland hat dir 1935 die Staatsbürgerschaft entzogen.',
   fackel_runde: 'Du bist am 30. Januar 1933 mit vierzehn Fahrgästen eine Runde über den Fackelzug geflogen.', fackel_gerade: 'Du bist am 30. Januar 1933 am Fackelzug vorbeigeflogen, obwohl ein Fahrgast eine Runde verlangte.', fackel_dunkel: 'Du bist am 30. Januar 1933 in Tempelhof ohne Licht gelandet.',
@@ -31,6 +32,12 @@ fakten: {
   stern_spaet: 'Du bist am 30. Juli 1936 zu spät in Rangsdorf gelandet und wurdest aufgeschrieben.', stern_papiere: 'Ein Mann mit einer Liste hat 1936 in Rangsdorf deinen falschen Pass gesehen.', stern_gruss: 'Du hast 1936 zwei deutschen Jägern zugewinkt, mit einer Gesuchten an Bord.', stern_verdacht: 'Zwei deutsche Jäger haben sich 1936 die Nummer deines Flugzeugs aufgeschrieben.', stern_raus: 'Du hast 1936 einen Menschen aus Berlin herausgeflogen, vor den Augen der Olympiagäste.', stern_verfehlt: 'Du hast 1936 den Flughafen Rangsdorf nicht rechtzeitig gefunden.', rosa_prag: 'Du hast die Ärztin Rosa Hirsch 1936 aus Berlin herausgeflogen.', berger_prag: 'Du hast 1936 eine Schreibkraft der Gestapo mit 211 Durchschlägen aus Berlin herausgeflogen.',
 },
 einsaetze: {
+  etage: { modul: 'boden', n: 'Vierte Etage', art: 'Einsatz zu Fuß', wahl: ['Hinaufgehen. Der Wagen steht noch bei Nummer 14.', 'Den Nachmittag nur erzählen lassen.'], laedt: 'Vor Nummer 14 bringen sie einen im Schlafanzug heraus …', probe: { stn: 'lh33', kennt: 'willi' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Nachmittag am 30. Juni 1934, wenn er in Berlin lebt und Willi zur SA gegangen ist.', meldet: 'vier_buch zabel_wahr name_zabel', raffer: [
+    { g: 2, aus: 'bahn', w: '', zahl: {}, t: 'Willi sitzt in Uniform am Küchentisch und freut sich auf den Urlaub. Die Uniform kommt in den Ofen. Frau Zabel von gegenüber gibt dir den Schlüssel zum Trockenboden, und ihr geht zwischen den Laken hindurch ins Nebenhaus. Durch die Lauben kommt ihr zur S-Bahn. Er trägt eine Hose, die zwei Handbreit zu kurz ist.' },
+    { g: 1.6, aus: 'bahn', w: 'zabel_wahr, name_zabel, vier_buch', zahl: {}, t: 'Willi sitzt in Uniform am Küchentisch und freut sich auf den Urlaub. Frau Zabel von gegenüber hat den Schlüssel zum Trockenboden. Sie gibt ihn erst her, als er ihr gesagt hat, wie ihr Sohn gestorben ist. Barfuß geht er über den Boden. An der Sperre fragt einer mit einer Liste nach seinem Namen, und du sagst: „Fritz Zabel.“' },
+    { g: 1.2, aus: 'bahn', w: 'vier_buch', zahl: {}, t: 'Willi sitzt in Uniform am Küchentisch und freut sich auf den Urlaub. Er nimmt nichts mit außer einem schwarzen Heft. Die Tür zum Nebenhaus tretet ihr ein, das hört das ganze Haus. Durch die Hecken der Lauben kommt ihr zur S-Bahn, in einer fremden Hose.' },
+    { g: 1, aus: 'gefasst', w: '', zahl: {}, t: 'Willi glaubt dir nicht. Er lacht, dann sucht er seinen Anzug, und dann fällt ihm ein, dass der im Leihhaus ist. Als ihr endlich auf der Treppe steht, kommen sie euch im dritten Stock entgegen.' } ] },
   fackelflug: { modul: 'flug', n: 'Das Lichtband', art: 'Flug bei Nacht', wahl: ['Weiterfliegen. Berlin liegt vor euch, sehr hell.', 'Den Abend nur erzählen lassen.'], laedt: 'Behrend dreht an seinem Empfänger, Tempelhof antwortet nicht …', probe: { stn: 'lh33' },
     schluss: 'Im Leben von Hannes Wieland kommt dieser Abend am 30. Januar 1933, wenn er für die Lufthansa fliegt.', meldet: 'fackel_runde fackel_gerade fackel_dunkel', raffer: [
     { g: 3, aus: 'heim', w: 'fackel_gerade', zahl: {}, t: 'Ein Band aus Licht zieht durch die Stadt, vom Tiergarten bis zur Wilhelmstraße. Der Herr mit dem Abzeichen möchte eine Runde darüber. Du sagst, dafür reiche der Sprit nicht. In Tempelhof brennt keine einzige Lampe, bis Behrend jemanden ans Gerät bekommt.' },
@@ -897,13 +904,63 @@ kriminaler: Ihre Hand zittert, Herr Wieland.
 > Dass Hannes dort saß, die Namen auf den Blättern, die Anrufe und der Stimmenvergleich sind erfunden.
 ` },
 { id: 'juni30', art: 'tag', zeit: '1934-06-30', bei: 'berlin', wenn: 'willi.lebt & willi.weg = braun', wahl: 'Willi warnen. Er ist bei der SA, und sie räumen auf.', t: `
-@ treppe | willi l sa barhaupt angst | du r
-> [bei.flug ? Seit Mittag weißt du es aus dem Funkraum | Seit Mittag sagt es einer dem anderen, sehr leise]: Hitler lässt die Führung der SA erschießen. Willi trägt ihre Uniform und wohnt in Treptow, vierte Etage. Vor dem Haus steht noch kein Wagen.
-?? Wie warnst du ihn?
-? Hinaufgehen und ihn mitnehmen. {gewarnt34 ~willi, willi.schuld +2, willi.bez +3, akte +1}
-?> Ihr hört unten den Wagen vorfahren und geht über den Dachboden ins Nebenhaus. Willi trägt deinen Mantel über der Uniform.
-? Unten zweimal hupen, wie früher, und weiterfahren. {gewarnt34, willi.bez +1}
-?> Oben geht das Licht aus. Zehn Minuten später hält dort ein Wagen. Die Männer kommen ohne Willi wieder herunter.
+# Vierte Etage
+@ strasse | auto 20 80 s90 | du r hemd barhaupt ernst
+> [bei.flug ? Seit Mittag weißt du es aus dem Funkraum | Seit Mittag sagt es einer dem anderen, sehr leise]: Hitler lässt die Führung der SA verhaften, und manche kommen nirgends an. Es ist der heißeste Tag des Jahres.
+> Willi trägt ihre Uniform. Er wohnt in Treptow, Nummer 20, vierter Stock. Als du um zehn nach fünf in seine Straße kommst, steht dort schon ein schwarzer Wagen. Er steht noch nicht vor seinem Haus. Er steht vor Nummer 14, bei Reichelt. Das ist sein Sturmführer.
+?? Sie gehen eine Liste durch, Haus für Haus. Wie warnst du ihn?
+? Hinaufgehen und ihn holen. {} -> hinauf
+? Unten zweimal hupen, wie früher, und weiterfahren. {gewarnt34, willi.bez +1} -> hupen
+:hinauf
+! etage
+:bahn
+{dann gewarnt34 ~willi, willi.schuld +2, willi.bez +3, akte +1}
+@ bahnhof | willi l nah hemd barhaupt muede | kind 62 weit | dame 80 weit | du r nah hemd barhaupt
+> Die S-Bahn ist voll. Kinder mit Eimern, Frauen mit Schüsseln auf dem Schoß, alle wollen ans Wasser. Willi hält sich mit beiden Händen an der Stange fest.
+{wenn hier.name_zabel}willi (traurig): Herr Zabel, hat er gesagt. Viel Spaß beim Baden, Herr Zabel. Und ich hab genickt.
+{wenn hier.name_zabel}> Danach sagt er bis Grünau kein Wort.
+{wenn !hier.name_zabel}willi (angst): Reichelt hat immer gesagt, auf so eine Liste kommen nur die anderen.
+> Hinter Schöneweide sieht man die Hallen von Johannisthal. Dort hat er als Lehrling zwei Brote gegessen und das dritte gespart. Er schaut nicht hin.
+{wenn !hier.vier_buch}@ meer | boot 26 74 s80 | willi ml hemd barhaupt muede | du r nah hemd barhaupt
+{wenn !hier.vier_buch}> In Grünau sitzt ihr bis zum Dunkelwerden am Ufer, zwischen lauter Leuten, die sich freuen, dass Sonnabend ist.
+{wenn !hier.vier_buch}-> danach
+@ bach | boot 24 76 s80 | willi ml nah hemd barhaupt traurig +buch | du r nah hemd barhaupt
+> In Grünau geht ihr bis zur Fähre. Willi hat das Wachbuch unter dem Hemd hervorgeholt. Es ist das Heft aus seinem Sturmlokal, Juni 1933. Jede Nacht hat eine Seite: wer gebracht wurde, wer Dienst hatte.
+willi (traurig): Hier haben sie voriges Jahr die Säcke aus dem Wasser geholt. Ich hab es in der Zeitung gelesen. Als ob mich das nichts angeht.
+willi: Ich steh auch drin. Elfmal. Krause, Tür.
+?? Er hält es über das Geländer und wartet, dass du etwas sagst. Was wird aus dem Buch?
+? „Gib es mir. Irgendwann fragt einer danach.“ {wachbuch34 ~willi, akte +1, folge blutwoche50 1950-06-05..1950-07-15} -> danach
+?> Er gibt es dir sofort, als wäre es heiß. Du schlägst es in Wachstuch ein. Es zieht mit dir um, jedes Mal, und jedes Mal suchst du ein besseres Versteck.
+? „Lass los.“ {buch_wasser34 ~willi, willi.bez +1} -> danach
+?> Es schwimmt eine Weile, das hättet ihr beide nicht gedacht. Dann geht es unter. Der Fährmann hat euch zugesehen. Er sagt nur, hier dürfe man nichts hineinwerfen.
+:danach
+@ treppe | zabel34 l traurig | willi mr hemd +kanne | du r
+> Zwei Wochen schläft Willi in einer Laube. Am 2. Juli ist die Liste zu Ende, und nach dem, der durchgerutscht ist, fragt keiner mehr. Der neue Sturmführer trägt ihn im Dienstplan ein, als wäre er krank gewesen.
+{wenn zabel_wahr}> Vom Herbst an trägt er Frau Zabel jeden Morgen die Kohlen in den vierten Stock. Sie macht ihm auf, zeigt auf die Kiste und macht wieder zu. Bedankt hat sie sich nie.
+{wenn !zabel_wahr}> Frau Zabel hätte ihm die Tür zumachen können, und sie hat es nicht getan. Seitdem grüßt er sie auf der Treppe zuerst und geht dann schneller.
+-> nachwort
+:gefasst
+{dann willi_haft34 ~willi, willi.schuld +1, willi.bez +3, akte +1}
+@ strasse | wache ml ss schirm | willi 44 hemd barhaupt angst | posten34 58 +brief | du r hemd barhaupt
+posten34: Krause, Wilhelm. Und Sie?
+> Du sagst deinen Namen. Er sucht ihn auf allen vier Blatt und findet ihn nicht. Er sieht beinahe enttäuscht aus. Dich lassen sie stehen.
+@ keller | willi l nah hemd barhaupt muede | leute 70 94 s60
+> Sie fahren Willi nach Lichterfelde, in die Kaserne. Der Keller ist voll. Alle halbe Stunde geht die Tür auf, und einer wird aufgerufen. Danach hört man es vom Hof, und danach geht die Tür wieder auf.
+> Am Montag geht sie nicht mehr auf. Es ist der 2. Juli, und Hitler hat gesagt, es sei genug. Willi wäre der Nächste gewesen, sagt er. Vielleicht der Übernächste.
+@ treppe | willi l hemd barhaupt muede | du r
+> Im August sitzt er auf deiner Treppe, acht Kilo leichter.
+willi: Weißt du, was die gerufen haben, da oben an der Mauer? Heil Hitler haben sie gerufen. Manche. Die haben gedacht, es ist ein Irrtum.
+-> nachwort
+:hupen
+@ strasse | auto 24 80 s90 | auto 78 74 s90 | du r hemd barhaupt
+> Im vierten Stock geht ein Fenster zu. Zehn Minuten später hält der schwarze Wagen vor Nummer 20. Die Männer gehen hinauf und kommen ohne Willi wieder herunter. Einer hält eine braune Mütze in der Hand und weiß nicht, wohin damit.
+> Am Mittwoch steckt ein Zettel in deinem Briefkasten, ohne Umschlag.
+~ Du hupst immer noch zu lang. W.
+:nachwort
+# Was davon stimmt
+> Am 30. Juni 1934 und an den zwei Tagen danach ließ Hitler die Führung der SA, konservative Gegner und Leute ermorden, mit denen noch jemand eine Rechnung offen hatte. Etwa neunzig sind mit Namen bekannt. In Berlin fuhren Kommandos von SS, SD, Gestapo und Landespolizei mit Listen durch die Stadt, und in der Kaserne in Lichterfelde wurde erschossen. Dass einer der Führer dabei „Heil Hitler“ rief, stand damals in Zeitungen im Ausland, sicher belegt ist es nicht. Für den Juli hatte die ganze SA Urlaub.
+> Im Juni 1933 hatte die SA in Köpenick Hunderte in ihre Lokale verschleppt und gefoltert, mindestens vierundzwanzig starben. In der Dahme trieben nahe der Grünauer Fähre Leichen in Säcken an.
+> Willi Krause, Reichelt, Herr Nickel, Frau Zabel und ihr Sohn Fritz sind erfunden, ebenso das Haus, die Sperre am Bahnhof und das Wachbuch. Ein SA-Führer namens Krause wurde damals wirklich erschossen. Mit Willi hat er nichts zu tun.
 ` },
 { id: 'juni30b', art: 'tag', zeit: '1934-06-30', bei: 'berlin', wahl: 'An den See fahren. Es ist der heißeste Tag des Jahres.', t: `
 @ meer | boot 28 74 s90 | herr ml froh +glas barhaupt hemd | du r

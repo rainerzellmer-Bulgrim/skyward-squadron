@@ -4,7 +4,7 @@
    und was der Held gerade überblickt. Ohne WebGL bleibt ein einfacheres Bild mit Mondlicht und einem hellen Kreis unter der Leuchtkugel. */
 const W2 = K2.werk, ZB = 1.5; // Bildpunkte je Spielpunkt in der Tuscheebene
 const MOND = [.86, -.5, .42]; // Richtung zum Mond: tief im Osten
-const FRAG = `precision highp float;varying vec2 uv;uniform vec2 K,S,N,G;uniform sampler2D tH,tB,tS,tV,tK;uniform vec4 L[4];uniform float Lk[4];uniform vec3 H;uniform float mond,zeit;
+const FRAG = `precision highp float;varying vec2 uv;uniform vec2 K,S,N,G;uniform sampler2D tH,tB,tS,tV,tK;uniform vec4 L[4];uniform float Lk[4];uniform vec3 H;uniform float mond,zeit,sonne;
 float hoehe(vec2 p){return texture2D(tH,(p/3.+.5)/N).b*108.-44.;}
 void main(){
  vec2 p=K+uv*S,q=(p/3.+.5)/N;vec4 h=texture2D(tH,q),b=texture2D(tB,q),k=texture2D(tK,p/256.),k2=texture2D(tK,p/71.);
@@ -20,13 +20,13 @@ void main(){
  float a=p.x*.82+p.y*.57+k.g*9.,c=p.x*.5-p.y*.86+k.b*9.,w1=.5+.5*sin(a*1.55),w2=.5+.5*sin(c*1.7);float aus=(1.-eis)*(.55+.45*k2.r);
  t-=aus*.3*smoothstep(.42,.05,w1)*smoothstep(.62,.28,t)*(.25+t);t-=aus*.2*smoothstep(.42,.05,w2)*smoothstep(.34,.12,t)*(.3+t);
  float reif=smoothstep(.55,.8,k2.r*.6+b.b*.55)*(1.-eis);t+=reif*(l*.35+.05*b.r);t=mix(t,t*.8+.02,eis)+gl;t+=(k.b-.5)*.05;
- vec3 nacht=vec3(.052,.062,.078),mo=vec3(.60,.655,.69),le=vec3(.93,.885,.775);float ww=clamp(warm/max(l,.05),0.,1.);
+ vec3 nacht=mix(vec3(.052,.062,.078),vec3(.115,.10,.10),sonne),mo=mix(vec3(.60,.655,.69),vec3(1.,.94,.79),sonne),le=vec3(.93,.885,.775);float ww=clamp(warm/max(l,.05),0.,1.);
  vec3 o=mix(nacht,mix(mo,le,ww),clamp(t,0.,1.));
  vec4 s=texture2D(tS,p/G);float cov=smoothstep(.22,.6,s.a);if(cov>0.){vec3 sc=s.rgb/max(s.a,.01);o=mix(o,sc*mix(mo*1.05,vec3(1.),ww)*clamp(.16+pow(l,.62)*1.02,0.,1.1),cov);}
  /* Was er nicht überblickt, liegt im Dunst */
  vec2 e=p-H.xy;float r=length(e),v=texture2D(tV,vec2(atan(e.y,e.x)/6.2832,clamp(r/H.z,0.004,.996))).r;v=mix(1.,v,smoothstep(20.,38.,r));
- vec3 blind=mix(vec3(.10,.112,.125),o*.52,.62);o=mix(blind,o,v);
- float ne=smoothstep(.5,.85,texture2D(tK,p/640.+vec2(zeit*.0042,zeit*.0011)).g*.75+texture2D(tK,p/300.-vec2(zeit*.003,0.)).g*.3);o=mix(o,mix(vec3(.23,.25,.27),vec3(.78,.75,.67),ww)*(.35+l*.65),ne*.24);
+ vec3 blind=mix(mix(vec3(.10,.112,.125),o*.52,.62),o*.62+vec3(.045,.042,.04),sonne);o=mix(blind,o,v);
+ float ne=smoothstep(.5,.85,texture2D(tK,p/640.+vec2(zeit*.0042,zeit*.0011)).g*.75+texture2D(tK,p/300.-vec2(zeit*.003,0.)).g*.3);o=mix(o,mix(vec3(.23,.25,.27),vec3(.78,.75,.67),ww)*(.35+l*.65),ne*.24*(1.-.75*sonne));
  vec2 vg=uv-.5;o*=1.-dot(vg,vg)*.5;gl_FragColor=vec4(o,1.);}`;
 const VERT = 'attribute vec2 a;varying vec2 uv;void main(){uv=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
 
@@ -57,7 +57,7 @@ class Gelaende {
     const bau = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(o)); return o; };
     const P = this.p = gl.createProgram(); gl.attachShader(P, bau(gl.VERTEX_SHADER, VERT)); gl.attachShader(P, bau(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(P); gl.useProgram(P);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const a = gl.getAttribLocation(P, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    this.u = {}; for (const n of ['K', 'S', 'N', 'G', 'H', 'mond', 'zeit', 'L', 'Lk', 'tH', 'tB', 'tS', 'tV', 'tK']) this.u[n] = gl.getUniformLocation(P, n); this.T = ['tH', 'tB', 'tS', 'tV', 'tK'].map((n, i) => { const t = gl.createTexture(); gl.uniform1i(this.u[n], i); return t; });
+    this.u = {}; for (const n of ['K', 'S', 'N', 'G', 'H', 'mond', 'zeit', 'sonne', 'L', 'Lk', 'tH', 'tB', 'tS', 'tV', 'tK']) this.u[n] = gl.getUniformLocation(P, n); this.T = ['tH', 'tB', 'tS', 'tV', 'tK'].map((n, i) => { const t = gl.createTexture(); gl.uniform1i(this.u[n], i); return t; });
     this.c.addEventListener?.('webglcontextlost', e => { e.preventDefault(); this.weg = 1; }); this.c.addEventListener?.('webglcontextrestored', () => { this.weg = 0; this.starte(gl); this.lade(); });
   }
   bind(i, wrap) { const gl = this.gl; gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, this.T[i]); if (wrap === undefined) return; gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap ? gl.REPEAT : gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap === 1 ? gl.REPEAT : gl.CLAMP_TO_EDGE); }
@@ -88,7 +88,7 @@ class Gelaende {
     if (!this.gl || this.weg) return this.zeig2d(k, S, kx, ky, w, h, bw, bh);
     const gl = this.gl, c = this.c, m = Math.min(DPR, 1.5) * this.masse, W_ = Math.round(bw * m), H_ = Math.round(bh * m), u = this.u; if (c.width !== W_ || c.height !== H_) { c.width = W_; c.height = H_; } gl.viewport(0, 0, W_, H_);
     const mx_ = kx + w / 2, my_ = ky + h / 2, nah_ = S.D.ohne ? l => 1 + (Math.max(0, Math.hypot(l.x - mx_, (l.y - my_) * .7) - 130) / 90) ** 2 : () => 1; this.bind(3); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 256, 64, gl.LUMINANCE, gl.UNSIGNED_BYTE, this.V); const q = [...S.lichter].filter(l => l.k > .01).sort((a, b) => b.k * b.r / nah_(b) - a.k * a.r / nah_(a)).slice(0, 4), L = new Float32Array(16), Lk = new Float32Array(4); q.forEach((l, i) => { L.set([l.x, l.y, l.z, l.r * 1.12], i * 4); Lk[i] = l.k * (l.art === 'leucht' ? .8 : l.art === 'blitz' ? 1.05 : .95); });
-    gl.uniform2f(u.K, kx, ky); gl.uniform2f(u.S, w, h); gl.uniform3f(u.H, S.held.x, S.held.y, this.R); gl.uniform1f(u.mond, .06 + (S.mond + (S.glimm || 0) * 2) * 1.1 + (S.D.ohne ? .07 : 0)); gl.uniform1f(u.zeit, S.t); gl.uniform4fv(u.L, L); gl.uniform1fv(u.Lk, Lk); gl.drawArrays(gl.TRIANGLES, 0, 3); k.drawImage(c, 0, 0, bw, bh);
+    gl.uniform2f(u.K, kx, ky); gl.uniform2f(u.S, w, h); gl.uniform3f(u.H, S.held.x, S.held.y, this.R); gl.uniform1f(u.mond, .06 + (S.mond + (S.glimm || 0) * 2) * 1.1 + (S.D.ohne ? .07 : 0)); gl.uniform1f(u.zeit, S.t); gl.uniform1f(u.sonne, S.D.sonne ? 1 : 0); gl.uniform4fv(u.L, L); gl.uniform1fv(u.Lk, Lk); gl.drawArrays(gl.TRIANGLES, 0, 3); k.drawImage(c, 0, 0, bw, bh);
   }
   /* Ohne WebGL: das Mondbild einmal vorgerechnet, dazu ein heller Kreis */
   ersatz(i0 = 0, j0 = 0, w = this.k.nx, h = this.k.ny) {

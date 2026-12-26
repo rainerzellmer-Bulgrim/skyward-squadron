@@ -77,7 +77,7 @@ test('Zu Fuß: Durch Berlin kommt man über die Höfe, an der Hand des Vaters od
 
 test('Zu Fuß: Bis hundert, Das Dorf und Eine Minute sind auf allen Wegen zu schaffen, nur nicht blindlings', () => {
   const lauf = (k, n) => Array.from({ length: 3 }, (_, i) => lage(F, { ...LAGEN[k][n], saat: 211 * (i + 1) }));
-  for (const [k, l] of Object.entries(LAGEN)) for (const [n, o] of Object.entries(l)) { const r = lauf(k, n), a = r.map(q => q.aus); if (o.soll) assert.ok(a.filter(q => q === o.soll).length >= 2, `${k} ${n}: ${a}`); else assert.ok(!a.some(q => ['tuer', 'dach', 'wald', 'heim', 'tisch', 'laken'].includes(q)), `${k} ${n}: ${a}`); }
+  for (const [k, l] of Object.entries(LAGEN)) for (const [n, o] of Object.entries(l)) { const r = lauf(k, n), a = r.map(q => q.aus); if (o.offen) assert.ok(a.every(q => q !== 'zeit'), `${k} ${n}: ${a}`); else if (o.soll) assert.ok(a.filter(q => q === o.soll).length >= 2, `${k} ${n}: ${a}`); else assert.ok(!a.some(q => ['tuer', 'dach', 'wald', 'heim', 'tisch', 'laken', 'bahn'].includes(q)), `${k} ${n}: ${a}`); }
   const d = lauf('dorf', 'links')[0]; assert.ok(d.heil >= 3 && F.bericht(d.S, 'wald').w.dorf_gewarnt); const m = lauf('minute', 'junge')[0].S; assert.ok(m.w.odeon_junge && m.w.odeon_polizist && m.w.odeon_fahne && !m.w.goering_geholfen, 'zwei Binden, zwei Leute'); assert.equal(m.held.kohle, 0);
 });
 

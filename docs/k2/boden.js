@@ -13,7 +13,7 @@
        graben: [{ p: [[x, y], …], b Breite, t Tiefe, wall }], damm: [{ p, b, h }] Sandsäcke, fest: [[x, y, r, h], …] Trümmer, klotz: [[x, y, Länge, Breite, Winkel, h], …] schräg liegende Kästen (Rumpf, Tank), wald: [[x0, y0, x1, y1, Anzahl]] Baumstümpfe,
        draht: [{ p, b, luecke: [[x, r], …] }],
        Stadt und Hafen (alles Rechtecke x0 y0 x1 y1): wasser: [[…]], steg: [[…]] Übergang über Wasser, bruecke: [[…]] gepflasterte Brücke, zille: [[…]] ein Kahn, der quer liegt und über den man gehen kann, pflaster: [[…]], schutt: [[…, Anzahl]] Trümmer eines Hauses,
-       kasten: [[…, Höhe, art]] Häuser, Schuppen, Wagen, Mauern, Stapel, Schiffe (art bestimmt nur das Bild, haus hat ein Satteldach), kohle: [[x, y, r, h]] Haufen, dielen: [[…]] Zimmerboden, dach: [[…]] Dach zum Begehen, schacht: [[…]] Lichtschacht, in den man nicht fällt, weil man nicht hineingeht, stufen, weg: [[…]] nur gemalt, tannen: [[x, y, n]] Nadelbäume mit Krone (der Stamm ist fest), gleis: [[[x, y], …], …] } */
+       kasten: [[…, Höhe, art]] Häuser, Schuppen, Wagen, Mauern, Stapel, Schiffe (art bestimmt nur das Bild, haus hat ein Satteldach), kohle: [[x, y, r, h]] Haufen, dielen: [[…]] Zimmerboden, dach: [[…]] Dach zum Begehen, schacht: [[…]] Lichtschacht, in den man nicht fällt, weil man nicht hineingeht, stufen, weg: [[…]] nur gemalt, tannen: [[x, y, n]] Nadelbäume mit Krone (der Stamm ist fest), laub: [[x, y, Radius, n]] Laubkronen über den Köpfen (den Stamm als kasten 'stamm' dazu), wiese: [[…]] Gras und beete: [[…, 'kohl'|'stangen'|'blumen']], beides nur gemalt, gleis: [[[x, y], …], …] } */
 const { wuerfler } = K2.werk, ZELLE = 3;
 const klemm = (v, a, b) => v < a ? a : v > b ? b : v, misch = (a, b, t) => a + (b - a) * t, sanft = (a, b, v) => { v = klemm((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
 const winkel = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
@@ -385,12 +385,12 @@ function kampf(S, e, dt, W) {
        dinge [{ art, x, y, n, t }], leucht { takt, alarm, b, d }, mg { x, y, z }, stoer { y0, y1, takt }, ablauf [Ereignis, …], rufe { anlass: [Satz, …] },
        szenen { name: Text wie in den Akten }, ausgaenge [Marken in der Szene], tafel { ausgang: [Titel, Satz] } (hält an und bietet einen neuen Versuch an), ende { y, t } (Ziel für die Meterzahl oben), bericht(S, w, aus) }
      Ohne Waffe (ohne: 1): Rechter Daumen wirft Kohle statt zu schießen, Entdeckte werden gejagt und gefasst (Ausgang gefasst). tarn: 1 heißt, dass aufrechtes Gehen kaum auffällt, scharf (sonst 1), wie genau die Leute hinsehen. Dazu:
-       arbeit [{ id, x, y, r, dauer, takt, laut, knopf, wenn, licht }] (was Hannes mit den Händen tut, siehe 01-regeln.js), wurf { n Name, nie: 1 } (was er wirft; mit nie wirft er nicht, sondern verbraucht es bei der Arbeit), tag: 1 (heller Tag, man sieht Leute von Weitem), fang (Ausgang, wenn ihn jemand greift), Leute mit bleibt: 1 (Posten, der nicht nachläuft, sondern Leuchtkugeln schießt), fried: 1 (sieht und tut nichts), deckt: 1 (zwischen dreien davon fällt man nicht auf) oder geht: 1 (verschwindet am Ende seines Wegs),
+       arbeit [{ id, x, y, r, dauer, takt, laut, knopf, wenn, licht }] (was Hannes mit den Händen tut, siehe 01-regeln.js), wurf { n Name, nie: 1 } (was er wirft; mit nie wirft er nicht, sondern verbraucht es bei der Arbeit), tag: 1 (heller Tag, man sieht Leute von Weitem), sonne: 1 (warmes Licht statt Mondlicht), fang (Ausgang, wenn ihn jemand greift), Leute mit bleibt: 1 (Posten, der nicht nachläuft, sondern Leuchtkugeln schießt), fried: 1 (sieht und tut nichts), deckt: 1 (zwischen dreien davon fällt man nicht auf) oder geht: 1 (verschwindet am Ende seines Wegs),
        lampen [[x, y, Höhe, Kraft, Reichweite, flackert]], winden [[x, y, Reichweite, Ruhe, Lauf]] (Lärm, der Schritte schluckt), mit { id, x, y } ein Begleiter, der in Hannes' Spur geht, rufen { anlass: [Ruf, …] };
        Leute in trupps mit tracht (siehe TRACHT) und licht: 1 (trägt eine Laterne). leucht, mg, stoer und egon dürfen dann fehlen.
    Ereignis { id, wann, tu, oft (nach so vielen Sekunden wieder möglich) }: wann ist eine Liste von Bedingungen, alle müssen gelten, tu eine Liste von Anweisungen, beides als Wörter.
      wann: zeit 5 · seit id 4 · oben 2000 (Hannes ist nördlich davon) · unten 2000 · nah egon 40 · nah x y r · egonnah x y r · egonoben 200 · merk name · nicht name · ruhig · fertig trupp (tot oder geflohen) · war anlass (einmal gemeldet) · zieht · mitnah x y r · folgt (der Begleiter geht mit) · winde n (läuft gerade) · getan arbeit · tut arbeit, nichttut arbeit (er ist gerade dabei) · fertige n (so viele Arbeiten sind getan) · gesehen (jemand jagt dich) · zahl n · heil n · gefolge n · fort wer (weggebracht) · gefolgenah x y r (siehe 04-lagen.js)
-     tu:   sag wer Text · ziel Text · tipp Text · punkt (hier geht es nach einem Scheitern weiter) · blatt name (Szene) · merk name · vergiss name · rein trupp · leucht x0 y0 x y Dauer · granate x y · geh trupp x y · stoer an|aus · mit folgt|wartet|weg · mitgeh x y (danach wartet er) · lampe n an|aus · fort trupp · frieden trupp|alle (niemand sucht mehr, auch wer erst noch kommt) · tracht wer name · winde n aus · lass arbeit (er hört damit auf und fängt später von vorn an) · last trupp (zieht eine Zeltbahn hinter sich her) · ende y Text oder ende x,y Text (neues Ziel für die Meterzahl) · setz x y · zaehl an|aus|+20 · kommt gruppe x y · zug folgt|wartet|hin x y · brennt n · hinlegen|auf trupp · egon da · mond n · aus heim|gefangen
+     tu:   sag wer Text · ziel Text · tipp Text · punkt (hier geht es nach einem Scheitern weiter) · blatt name (Szene) · merk name · vergiss name · rein trupp · leucht x0 y0 x y Dauer · granate x y · geh trupp x y · stoer an|aus · mit folgt|wartet|weg · mitgeh x y (danach wartet er) · lampe n an|aus · fort trupp · frieden trupp|alle (niemand sucht mehr, auch wer erst noch kommt) · tracht wer name · winde n aus · lass arbeit (er hört damit auf und fängt später von vorn an) · last trupp (zieht eine Zeltbahn hinter sich her) · ende y Text oder ende x,y Text (neues Ziel für die Meterzahl) · setz x y · zaehl an|aus|+20|halt 15 · kommt gruppe x y · zug folgt|wartet|hin x y · brennt n · hinlegen|auf trupp · egon da · mond n · aus heim|gefangen
    Szenen setzen Tatsachen; die gelten als Merker (merk). Ins Logbuch kommen nur die, die einen Satz in fakten haben. Was vorher und nachher geschieht, steht in der Akte (Zeile „! name“, siehe kern/03-text.js). */
 function wahrheit(S, c) {
   const [w, ...r] = c.split(' '), h = S.held, e = S.egon, n = r.map(Number);
@@ -416,7 +416,7 @@ function tu(S, a) {
     case 'lampe': S.lichter.filter(q => q.art === 'lampe')[n[0]].aus = r[1] === 'aus' ? 1 : 0; break; case 'winde': Object.assign(S.wi[n[0]], { an: 0, zu: 1 }); fx(S, 'lageaus', 0, 0); break; case 'last': for (const m of S.leute) if (m.trupp === r[0]) m.last = 1; break; case 'ende': S.ende = { x: r[0].includes(',') ? +r[0].split(',')[0] : undefined, y: +r[0].split(',').at(-1), t: rest.slice(r[0].length + 1) }; break; case 'fort': for (const m of S.leute) if (m.trupp === r[0]) m.fort = 1; break;
     case 'frieden': if (rest === 'alle') S.frieden = 1; for (const m of S.leute) if (m.ki && (rest === 'alle' || m.trupp === rest)) { m.fried = 1; m.merk = 0; if (['kampf', 'horch', 'such'].includes(m.zustand)) m.zustand = m.pfad ? 'weg' : 'wacht'; } break; case 'tracht': S.leute.find(m => m.id === r[0]).tracht = r[1]; break;
     case 'setz': { const h = S.held; h.x = n[0]; h.y = n[1]; h.liegt = 0; for (const m of gaeste(S)) if (S.gfolgt && !m.hin) { m.x = n[0] + (m.nr % 2 ? 9 : -9); m.y = n[1] + 5; } if (S.gspur) { S.gab = (S.gab || 0) + S.gspur.length; S.gspur = [[n[0], n[1], 0]]; for (const m of gaeste(S)) delete m.sp; } S.kugeln = []; fx(S, 'setz', n[0], n[1]); break; }
-    case 'zaehl': if (r[0] === 'an') S.z.an = 1; else if (r[0] === 'aus') S.z.an = 0; else S.z.n = Math.min(S.D.zaehl.bis - 1, S.z.n + n[0]); break; case 'kommt': kommt(S, r[0], n[1], n[2]); break; case 'brennt': brennt(S, n[0]); break; case 'mond': S.mond_ = n[0]; break;
+    case 'zaehl': if (r[0] === 'halt') S.z.halt = n[1]; else if (r[0] === 'an') S.z.an = 1; else if (r[0] === 'aus') S.z.an = 0; else S.z.n = Math.min(S.D.zaehl.bis - 1, S.z.n + n[0]); break; case 'kommt': kommt(S, r[0], n[1], n[2]); break; case 'brennt': brennt(S, n[0]); break; case 'mond': S.mond_ = n[0]; break;
     case 'zug': if (r[0] === 'hin') { for (const m of gaeste(S)) if (abst(m, S.held) < 330) m.hin = [n[1] + (m.nr % 5 - 2) * 13, n[2] + (m.nr % 3 - 1) * 13]; } else S.gfolgt = r[0] === 'folgt' ? 1 : 0; break; case 'egon': if (r[0] === 'da') S.egon.da = 1; else { S.egon.fort = 1; S.held.zieht = 0; } break;
     case 'hinlegen': case 'auf': for (const m of S.leute) if (m.trupp === rest) { m.liegt = w === 'hinlegen' ? 1 : 0; if (m.liegt) { m.a += zuf2(S) * .9; m.pfad = null; m.zustand = 'wacht'; } } break;
     default: throw new Error('Anweisung unbekannt: ' + a);
@@ -470,10 +470,10 @@ function tick(S, E, dt) {
 /* ===== ZU FUSS: Lagen von 1919 und 1923 =====
    Was ein Einsatz außer Wächtern noch haben kann, alles als Daten:
      zonen [[x0, y0, x1, y1], …]: Teile der Karte, die nichts voneinander sehen (Hof, dritter Stock, Dächer). Das Bild bleibt in der Zone, in der Hannes ist; die Anweisung „setz x y“ bringt ihn samt Gefolge hinüber.
-     zaehl { wer, bis, takt, ab }: Jemand zählt laut. Bedingung „zahl 60“, Anweisungen „zaehl an|aus|+20“. Wirft man etwas in seine Nähe (ab), hält er kurz inne, aber nur zweimal.
+     zaehl { wer, bis, takt, ab }: Jemand zählt laut. Bedingung „zahl 60“, Anweisungen „zaehl an|aus|+20“. Wirft man etwas in seine Nähe (ab), hält er kurz inne, aber nur zweimal. Mit worte [[Anzeige, wer, Satz], …] zählt niemand, sondern es kommt etwas näher (Männer im Treppenhaus): Oben steht das Wort zur Zahl, und wer spricht den Satz dazu. „zaehl halt 15“ hält sie so viele Sekunden auf.
      schuss [{ x0, y0, x1, y1, von [x, y], z, vor, n, ruhe, wenn }]: Wer in diesem Rechteck den Kopf hebt, auf den schießt jemand von dort (durch ein Fenster). Mit immer: 1 fliegt es ohne Ansehen der Person, von irgendwo auf der Strecke von … bis bis … Wer liegt, liegt darunter.
      flieger { takt [von, bis], wenn }: Eine Maschine kommt immer wieder und schießt einen Streifen. Schornsteine halten ab, was sie abhalten.
-     gruppen { name: [Mensch, …] }: Leute, die Hannes in seiner Spur nachgehen. Anweisung „kommt name x y“; „zug wartet|folgt“, „zug hin x y“ (sie gehen dorthin und sind in Sicherheit, S.heil). Bedingung „heil 5“, „gefolge 1“, „gefolgenah x y r“. laut n: macht alle n Sekunden ein Geräusch, das ruft t.
+     gruppen { name: [Mensch, …] }: Leute, die Hannes in seiner Spur nachgehen. Anweisung „kommt name x y“; „zug wartet|folgt“, „zug hin x y“ (sie gehen dorthin und sind in Sicherheit, S.heil). Bedingung „heil 5“, „gefolge 1“, „gefolgenah x y r“. laut n: macht alle n Sekunden ein Geräusch (ton, sonst Husten), das ruft t; ist der Merker stumm gesetzt, nicht mehr.
      Anweisung „brennt n“: Haus n (Nummer in kasten) brennt von jetzt an. „hinlegen trupp“, „auf trupp“, „egon da|fort“.
      Leute in trupps mit liegt: 1 liegen und bleiben liegen, mit blut: n verlieren sie Blut, bis die Arbeit mit derselben id getan ist, schiesst: 1 heißt, dass einer auf Flüchtende feuert. */
 const ZAHLWORT = n => { const e = ['', 'ein', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf', 'dreizehn', 'vierzehn', 'fünfzehn', 'sechzehn', 'siebzehn', 'achtzehn', 'neunzehn'], z = ['', '', 'zwanzig', 'dreißig', 'vierzig', 'fünfzig', 'sechzig', 'siebzig', 'achtzig', 'neunzig'], w = n > 99 ? 'hundert' : n < 20 ? n === 1 ? 'eins' : e[n] : (n % 10 ? e[n % 10] + 'und' : '') + z[n / 10 | 0]; return w[0].toUpperCase() + w.slice(1); };
@@ -486,10 +486,10 @@ function lagenTick(S, dt) {
 }
 /* Er zählt. Ein Stein in seiner Nähe, und er hört auf den Stein */
 function zaehlTick(S, dt) {
-  const Z = S.z, D = S.D.zaehl; if (!Z.an || Z.n >= D.bis) return; if (Z.halt > 0) { Z.halt -= dt; if (Z.halt <= 0) S.rufe.push({ wer: D.wer, t: `… ${ZAHLWORT(Z.n + 1)}.`, zeit: S.t, d: 2, wichtig: 1 }); return; }
-  Z.t += dt; if (Z.t < D.takt) return; Z.t = 0; Z.n++; if (Z.n % 10 === 0 || Z.n > D.bis - 6) { S.rufe.push({ wer: D.wer, t: ZAHLWORT(Z.n) + '!', zeit: S.t, d: 2.2, wichtig: 1 }); fx(S, 'zahl', S.held.x, S.held.y); }
+  const Z = S.z, D = S.D.zaehl; if (!Z.an || Z.n >= D.bis) return; if (Z.halt > 0) { Z.halt -= dt; if (Z.halt <= 0 && !D.worte) S.rufe.push({ wer: D.wer, t: `… ${ZAHLWORT(Z.n + 1)}.`, zeit: S.t, d: 2, wichtig: 1 }); return; }
+  Z.t += dt; if (Z.t < D.takt) return; Z.t = 0; Z.n++; if (D.worte) { const w = D.worte[Z.n]; if (w?.[2]) S.rufe.push({ wer: w[1], t: w[2], zeit: S.t, d: 2 + w[2].length * .05, wichtig: 1 }); fx(S, 'zahl', S.held.x, S.held.y); return; } if (Z.n % 10 === 0 || Z.n > D.bis - 6) { S.rufe.push({ wer: D.wer, t: ZAHLWORT(Z.n) + '!', zeit: S.t, d: 2.2, wichtig: 1 }); fx(S, 'zahl', S.held.x, S.held.y); }
 }
-function zaehlHoert(S, x, y) { const Z = S.z, m = Z && S.leute.find(q => q.id === S.D.zaehl.wer); if (!Z?.an || Z.still >= 2 || !m || Math.hypot(m.x - x, m.y - y) > S.D.zaehl.ab) return; Z.still++; Z.halt = 9; S.rufe.push({ wer: m.id, t: Z.still > 1 ? 'Wer wirft hier? Ruhe, zum Donnerwetter!' : 'Was war das? Nachsehen!', zeit: S.t, d: 2.6, wichtig: 1 }); }
+function zaehlHoert(S, x, y) { const Z = S.z, m = Z && S.leute.find(q => q.id === S.D.zaehl.wer); if (!Z?.an || S.D.zaehl.worte || Z.still >= 2 || !m || Math.hypot(m.x - x, m.y - y) > S.D.zaehl.ab) return; Z.still++; Z.halt = 9; S.rufe.push({ wer: m.id, t: Z.still > 1 ? 'Wer wirft hier? Ruhe, zum Donnerwetter!' : 'Was war das? Nachsehen!', zeit: S.t, d: 2.6, wichtig: 1 }); }
 /* Feuer auf eine Stelle: erst wenn sich dort jemand zeigt, die erste Garbe liegt daneben */
 function schussTick(S, dt) {
   S.D.schuss.forEach((q, i) => {
@@ -521,7 +521,7 @@ function gefolgeTick(S, dt) { // jeder geht Punkt für Punkt durch dieselbe Spur
     if (z) { const a = Math.atan2(z[1] - m.y, z[0] - m.x), x = m.x, y = m.y; drehe(m, a, dt, 7); bewege(S, m, Math.cos(a) * v, Math.sin(a) * v, dt); if (Math.hypot(m.x - x, m.y - y) < v * dt * .25) { m.fest = (m.fest || 0) + dt; if (m.fest > .5) { const w = a + (m.nr % 2 ? 1.4 : -1.4); bewege(S, m, Math.cos(w) * 60, Math.sin(w) * 60, dt); } if (m.fest > 2) { m.x = z[0]; m.y = z[1]; m.fest = 0; } } else m.fest = 0; } else m.v *= Math.max(0, 1 - dt * 10);
     const liegt = (h.liegt && S.gfolgt || kriecht) && !kuh && !m.hin; m.lage = liegt ? 'liegt' : 'steht'; m.hoch += ((liegt ? 6 : m.klein ? 14 : 20) - m.hoch) * Math.min(1, dt * 8);
     if ((m.lt_ = (m.lt_ || 0) - dt) <= 0) { m.lt_ = .15; m.licht = hell(S, m.x, m.y, boden(S, m) + m.hoch * .8); m.auffaellig = auffaellig(S, m) * .8; }
-    if (m.laut && !m.hin && S.w[m.stumm] === undefined && (m.t0 -= dt) <= 0) { m.t0 = m.laut * (.8 + zuf(S) * .4); if (m.ruft) S.rufe.push({ wer: m.id, t: m.ruft[zuf(S) * m.ruft.length | 0], zeit: S.t, d: 1.7 }); laerm(S, m.x, m.y, m.weit || 170, { seite: 'd', id: m.id }, 'schritt'); fx(S, kuh ? 'glocke' : 'husten', m.x, m.y); } }
+    if (m.laut && !m.hin && S.w[m.stumm] === undefined && (m.t0 -= dt) <= 0) { m.t0 = m.laut * (.8 + zuf(S) * .4); if (m.ruft) S.rufe.push({ wer: m.id, t: m.ruft[zuf(S) * m.ruft.length | 0], zeit: S.t, d: 1.7 }); laerm(S, m.x, m.y, m.weit || 170, { seite: 'd', id: m.id }, 'schritt'); fx(S, kuh ? 'glocke' : m.ton || 'husten', m.x, m.y); } }
 }
 /* Haus n brennt: Licht, das flackert und immer heller wird; die Flammen malt 14-lagenbild.js */
 function brennt(S, n) { if ((S.brand ??= []).some(b => b.k === n)) return; const [a, b, c, d] = S.D.karte.kasten[n]; S.brand.push({ k: n, t: 0, max: 1.05 }); S.lichter.push({ art: 'lampe', brand: n, x: (a + c) / 2, y: (b + d) / 2, z: 74, k: 0, k0: .02, r: 430, fl: 1, t: 0 }); fx(S, 'brand', (a + c) / 2, (b + d) / 2); }
@@ -532,7 +532,7 @@ const zoneVon = (S, x, y) => S.D.zonen?.find(([a, b, c, d]) => x >= a && x <= c 
    und was der Held gerade überblickt. Ohne WebGL bleibt ein einfacheres Bild mit Mondlicht und einem hellen Kreis unter der Leuchtkugel. */
 const W2 = K2.werk, ZB = 1.5; // Bildpunkte je Spielpunkt in der Tuscheebene
 const MOND = [.86, -.5, .42]; // Richtung zum Mond: tief im Osten
-const FRAG = `precision highp float;varying vec2 uv;uniform vec2 K,S,N,G;uniform sampler2D tH,tB,tS,tV,tK;uniform vec4 L[4];uniform float Lk[4];uniform vec3 H;uniform float mond,zeit;
+const FRAG = `precision highp float;varying vec2 uv;uniform vec2 K,S,N,G;uniform sampler2D tH,tB,tS,tV,tK;uniform vec4 L[4];uniform float Lk[4];uniform vec3 H;uniform float mond,zeit,sonne;
 float hoehe(vec2 p){return texture2D(tH,(p/3.+.5)/N).b*108.-44.;}
 void main(){
  vec2 p=K+uv*S,q=(p/3.+.5)/N;vec4 h=texture2D(tH,q),b=texture2D(tB,q),k=texture2D(tK,p/256.),k2=texture2D(tK,p/71.);
@@ -548,13 +548,13 @@ void main(){
  float a=p.x*.82+p.y*.57+k.g*9.,c=p.x*.5-p.y*.86+k.b*9.,w1=.5+.5*sin(a*1.55),w2=.5+.5*sin(c*1.7);float aus=(1.-eis)*(.55+.45*k2.r);
  t-=aus*.3*smoothstep(.42,.05,w1)*smoothstep(.62,.28,t)*(.25+t);t-=aus*.2*smoothstep(.42,.05,w2)*smoothstep(.34,.12,t)*(.3+t);
  float reif=smoothstep(.55,.8,k2.r*.6+b.b*.55)*(1.-eis);t+=reif*(l*.35+.05*b.r);t=mix(t,t*.8+.02,eis)+gl;t+=(k.b-.5)*.05;
- vec3 nacht=vec3(.052,.062,.078),mo=vec3(.60,.655,.69),le=vec3(.93,.885,.775);float ww=clamp(warm/max(l,.05),0.,1.);
+ vec3 nacht=mix(vec3(.052,.062,.078),vec3(.115,.10,.10),sonne),mo=mix(vec3(.60,.655,.69),vec3(1.,.94,.79),sonne),le=vec3(.93,.885,.775);float ww=clamp(warm/max(l,.05),0.,1.);
  vec3 o=mix(nacht,mix(mo,le,ww),clamp(t,0.,1.));
  vec4 s=texture2D(tS,p/G);float cov=smoothstep(.22,.6,s.a);if(cov>0.){vec3 sc=s.rgb/max(s.a,.01);o=mix(o,sc*mix(mo*1.05,vec3(1.),ww)*clamp(.16+pow(l,.62)*1.02,0.,1.1),cov);}
  /* Was er nicht überblickt, liegt im Dunst */
  vec2 e=p-H.xy;float r=length(e),v=texture2D(tV,vec2(atan(e.y,e.x)/6.2832,clamp(r/H.z,0.004,.996))).r;v=mix(1.,v,smoothstep(20.,38.,r));
- vec3 blind=mix(vec3(.10,.112,.125),o*.52,.62);o=mix(blind,o,v);
- float ne=smoothstep(.5,.85,texture2D(tK,p/640.+vec2(zeit*.0042,zeit*.0011)).g*.75+texture2D(tK,p/300.-vec2(zeit*.003,0.)).g*.3);o=mix(o,mix(vec3(.23,.25,.27),vec3(.78,.75,.67),ww)*(.35+l*.65),ne*.24);
+ vec3 blind=mix(mix(vec3(.10,.112,.125),o*.52,.62),o*.62+vec3(.045,.042,.04),sonne);o=mix(blind,o,v);
+ float ne=smoothstep(.5,.85,texture2D(tK,p/640.+vec2(zeit*.0042,zeit*.0011)).g*.75+texture2D(tK,p/300.-vec2(zeit*.003,0.)).g*.3);o=mix(o,mix(vec3(.23,.25,.27),vec3(.78,.75,.67),ww)*(.35+l*.65),ne*.24*(1.-.75*sonne));
  vec2 vg=uv-.5;o*=1.-dot(vg,vg)*.5;gl_FragColor=vec4(o,1.);}`;
 const VERT = 'attribute vec2 a;varying vec2 uv;void main(){uv=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
 
@@ -585,7 +585,7 @@ class Gelaende {
     const bau = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(o)); return o; };
     const P = this.p = gl.createProgram(); gl.attachShader(P, bau(gl.VERTEX_SHADER, VERT)); gl.attachShader(P, bau(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(P); gl.useProgram(P);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const a = gl.getAttribLocation(P, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    this.u = {}; for (const n of ['K', 'S', 'N', 'G', 'H', 'mond', 'zeit', 'L', 'Lk', 'tH', 'tB', 'tS', 'tV', 'tK']) this.u[n] = gl.getUniformLocation(P, n); this.T = ['tH', 'tB', 'tS', 'tV', 'tK'].map((n, i) => { const t = gl.createTexture(); gl.uniform1i(this.u[n], i); return t; });
+    this.u = {}; for (const n of ['K', 'S', 'N', 'G', 'H', 'mond', 'zeit', 'sonne', 'L', 'Lk', 'tH', 'tB', 'tS', 'tV', 'tK']) this.u[n] = gl.getUniformLocation(P, n); this.T = ['tH', 'tB', 'tS', 'tV', 'tK'].map((n, i) => { const t = gl.createTexture(); gl.uniform1i(this.u[n], i); return t; });
     this.c.addEventListener?.('webglcontextlost', e => { e.preventDefault(); this.weg = 1; }); this.c.addEventListener?.('webglcontextrestored', () => { this.weg = 0; this.starte(gl); this.lade(); });
   }
   bind(i, wrap) { const gl = this.gl; gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, this.T[i]); if (wrap === undefined) return; gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap ? gl.REPEAT : gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap === 1 ? gl.REPEAT : gl.CLAMP_TO_EDGE); }
@@ -616,7 +616,7 @@ class Gelaende {
     if (!this.gl || this.weg) return this.zeig2d(k, S, kx, ky, w, h, bw, bh);
     const gl = this.gl, c = this.c, m = Math.min(DPR, 1.5) * this.masse, W_ = Math.round(bw * m), H_ = Math.round(bh * m), u = this.u; if (c.width !== W_ || c.height !== H_) { c.width = W_; c.height = H_; } gl.viewport(0, 0, W_, H_);
     const mx_ = kx + w / 2, my_ = ky + h / 2, nah_ = S.D.ohne ? l => 1 + (Math.max(0, Math.hypot(l.x - mx_, (l.y - my_) * .7) - 130) / 90) ** 2 : () => 1; this.bind(3); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 256, 64, gl.LUMINANCE, gl.UNSIGNED_BYTE, this.V); const q = [...S.lichter].filter(l => l.k > .01).sort((a, b) => b.k * b.r / nah_(b) - a.k * a.r / nah_(a)).slice(0, 4), L = new Float32Array(16), Lk = new Float32Array(4); q.forEach((l, i) => { L.set([l.x, l.y, l.z, l.r * 1.12], i * 4); Lk[i] = l.k * (l.art === 'leucht' ? .8 : l.art === 'blitz' ? 1.05 : .95); });
-    gl.uniform2f(u.K, kx, ky); gl.uniform2f(u.S, w, h); gl.uniform3f(u.H, S.held.x, S.held.y, this.R); gl.uniform1f(u.mond, .06 + (S.mond + (S.glimm || 0) * 2) * 1.1 + (S.D.ohne ? .07 : 0)); gl.uniform1f(u.zeit, S.t); gl.uniform4fv(u.L, L); gl.uniform1fv(u.Lk, Lk); gl.drawArrays(gl.TRIANGLES, 0, 3); k.drawImage(c, 0, 0, bw, bh);
+    gl.uniform2f(u.K, kx, ky); gl.uniform2f(u.S, w, h); gl.uniform3f(u.H, S.held.x, S.held.y, this.R); gl.uniform1f(u.mond, .06 + (S.mond + (S.glimm || 0) * 2) * 1.1 + (S.D.ohne ? .07 : 0)); gl.uniform1f(u.zeit, S.t); gl.uniform1f(u.sonne, S.D.sonne ? 1 : 0); gl.uniform4fv(u.L, L); gl.uniform1fv(u.Lk, Lk); gl.drawArrays(gl.TRIANGLES, 0, 3); k.drawImage(c, 0, 0, bw, bh);
   }
   /* Ohne WebGL: das Mondbild einmal vorgerechnet, dazu ein heller Kreis */
   ersatz(i0 = 0, j0 = 0, w = this.k.nx, h = this.k.ny) {
@@ -703,6 +703,10 @@ const TRACHT = {
   /* München 1923: Marschierer in Windjacke, Landespolizei, Bürger mit Hut, der Junge mit Schulmütze, der Verwundete im Ledermantel */
   marsch: { mantel: '#7d7862', arm: '#88826b', hose: '#5a5646', kopf: '#6f6b56', muetze: 1, haut: '#b2947a', hakenbinde: 1, gurt: '#3a2a1c' }, polizei23: { mantel: '#46564a', arm: '#516256', hose: '#333c35', kopf: '#4c554a', stahl: 1, haut: '#b2947a', gurt: '#1b1713' }, buerger: { mantel: '#4c4841', arm: '#575249', hose: '#35322d', kopf: '#38342e', hut: 1, haut: '#b79a7c' }, dame: { mantel: '#6a4f4a', arm: '#755852', hose: '#3a2f2d', kopf: '#54414a', hut: 1, haut: '#c8a98c' }, junge23: { mantel: '#5c5a4c', arm: '#676556', hose: '#8b8168', kopf: '#6d2f2a', muetze: 1, haut: '#cbab8e', klein: 1, verbandarm: 1 }, leder23: { mantel: '#3a2c22', arm: '#463528', hose: '#5a5646', kopf: '#59604f', stahl: 1, haut: '#b79a7c', hakenbinde: 1, gurt: '#1b130d' },
   /* Wedding 1929: Schutzpolizei in Blau mit Tschako, die Ärztin im hellen Mantel mit Tasche */
+  /* Treptow, 30. Juni 1934: Hannes in Hemdsärmeln, Willi in Braun, im Unterhemd und in fremder Hose, die Männer in Schwarz, der Mann mit dem Schulheft, Frau Zabel, Laubenleute, einer im Schlafanzug */
+  held34: { mantel: '#c4baa0', arm: '#cdc4ac', hose: '#4a4339', kopf: '#4a3728', haut: '#b79a7c', gurt: '#4a3a2a' }, willi34: { mantel: '#7d5e38', arm: '#8a6942', hose: '#5b4a31', kopf: '#5e4a35', haut: '#ae9076', gurt: '#2c1c12', hakenbinde: 1 }, willi34h: { mantel: '#d3ccb8', arm: '#ae9076', hose: '#5b4a31', kopf: '#5e4a35', haut: '#ae9076' }, willi34z: { mantel: '#7f8f96', arm: '#8b9ba1', hose: '#4c4a45', kopf: '#5e4a35', haut: '#ae9076' },
+  schwarz34: { mantel: '#1d1e21', arm: '#26272b', hose: '#17181b', kopf: '#1a1a1d', muetze: 1, haut: '#b2947a', gurt: '#0b0b0c', hakenbinde: 1 }, ledermantel: { mantel: '#3a322b', arm: '#453c33', hose: '#24221f', kopf: '#5b5040', muetze: 1, haut: '#b2947a' }, nickel34: { mantel: '#cfc7b2', arm: '#b2947a', hose: '#3c3a36', kopf: '#a98c70', haut: '#b2947a', gurt: '#6a4a30' }, zabel34: { mantel: '#2a292c', arm: '#333236', hose: '#222124', kopf: '#8d887d', haut: '#c0a386' },
+  laubner34: { mantel: '#a9a690', arm: '#b2947a', hose: '#5c5a4e', kopf: '#c9b47c', muetze: 1, haut: '#b2947a' }, laubnerin34: { mantel: '#8d5a4c', arm: '#c0a386', hose: '#8d5a4c', kopf: '#c4ab74', muetze: 1, haut: '#c0a386' }, gefang34: { mantel: '#c3bfb2', arm: '#b7b3a6', hose: '#c3bfb2', kopf: '#7a6a52', haut: '#b79a7c' }, kind34: { mantel: '#8a9a9c', arm: '#c9a98c', hose: '#5a5648', kopf: '#b59a63', haut: '#cbab8e', klein: 1 },
   schupo: { mantel: '#33405a', arm: '#3c4a66', hose: '#262e40', kopf: '#1c2026', stahl: 1, haut: '#b2947a', gurt: '#101215' }, aerztin: { mantel: '#b9b09c', arm: '#c4bba6', hose: '#4a4440', kopf: '#3a2a22', haut: '#c8a98c', schal: '#7d3a34' },
   b: { mantel: '#776b4c', arm: '#85784f', hose: '#6a6148', kopf: '#6d6a50', helm: 1, haut: '#a98c6e', gurt: '#4a412c' },
 };
@@ -995,7 +999,7 @@ function zurueck() { if (!A || A.szeneAn) return false; if (A.ende) { if (A.D.ta
 function zeichneHafen(k, S, R) {
   const D = S.karte.D, { strich, flaeche, umriss, rund, linie } = W2, INK = '#14120f', re = (a, b, c, d) => [[a, b], [a, b], [c, b], [c, b], [c, d], [c, d], [a, d], [a, d]], voll = (a, b, c, d, f) => { k.fillStyle = f; k.fillRect(a, b, c - a, d - b); }, wack = (v, n = 1) => v + (R() - .5) * n;
   const brett = (a, b, c, d, f, n, quer) => { voll(a, b, c, d, f); for (let i = 1; i < n; i++) { const t = i / n; quer ? linie(k, a, b + (d - b) * t, c, b + (d - b) * t + wack(0), .9, 'gleich', 'rgba(20,18,15,.7)') : linie(k, a + (c - a) * t, b, a + (c - a) * t + wack(0), d, .9, 'gleich', 'rgba(20,18,15,.7)'); } }, rand = (a, b, c, d, w = 2.4) => umriss(k, re(a, b, c, d), w, 1, INK);
-  zeichneBoeden(k, D, { R, INK, voll, linie, rand });
+  zeichneBoeden(k, D, { R, INK, voll, linie, rand }); zeichneGaerten(k, D, { R, INK, voll, linie, flaeche, rund });
   /* Straßen: Kopfsteine, Bordsteine */
   for (const [a, b, c, d] of D.pflaster || []) { for (let y = b + 5; y < d; y += 9.5) for (let x = a + (y * 7 % 11); x < c; x += 13) if (R() < .5) { const u = x + R() * 5, v = y + R() * 3; k.strokeStyle = R() < .3 ? 'rgba(150,146,134,.5)' : 'rgba(18,17,16,.55)'; k.lineWidth = 1.1; k.beginPath(); k.ellipse(u, v, 5.2, 3.6, 0, 3.4, 6); k.stroke(); } for (const y of [b + 14, d - 14]) for (let x = a; x < c; x += 26) { linie(k, x + 1, y, x + 25, wack(y), 2.6, 'gleich', '#191714'); linie(k, x + 1, y - 1.4, x + 24, y - 1.6, 1.2, 'gleich', '#8f8a7c'); } }
   /* Gleise: Schwellen, dann die Schienen */
@@ -1147,6 +1151,7 @@ const KRONE = [];
 function krone(i) { return KRONE[i] ??= (() => { const c = W2.leinwand(168, 168), k = W2.stift(c); k.scale(2, 2); const R = wuerfler(77 + i * 31); W2.malen(77 + i, 2, () => { for (const [r, f, n] of [[38, '#0b0e0b', 19], [35, '#25332a', 17], [26, '#0d110d', 15], [24, '#33443a', 13], [14, '#0f140f', 11], [12, '#43564a', 9]]) { k.beginPath(); for (let j = 0; j < n * 2; j++) { const w = j / n * 3.1416 + i, q = r * (j % 2 ? .66 : .9 + R() * .14); k.lineTo(42 + Math.cos(w) * q, 42 + Math.sin(w) * q); } k.closePath(); k.fillStyle = f; k.fill(); } }); return c; })(); }
 function lagenOben(S, dt, da_) {
   const h = S.held, D = S.karte.D;
+  if (D.laub) for (const [x, y, r, i] of D.laub) if (da_(x, y, r + 20)) { const d = Math.hypot(x - h.x, y - h.y); g.globalAlpha = d < r + 26 ? .28 + .62 * klemm((d - r * .5) / (r * .5 + 26), 0, 1) : .96; const c = laubkrone(i % 3), q = r * 2.3; g.drawImage(c, x - q / 2, y - q / 2 - 5, q, q); g.globalAlpha = 1; }
   if (D.tannen) for (const [x, y, i] of D.tannen) if (da_(x, y, 60)) { const d = Math.hypot(x - h.x, y - h.y), l = klemm(hell(S, x, y, 34) * 1.3, .1, 1); g.globalAlpha = d < 80 ? .3 + .6 * klemm((d - 30) / 50, 0, 1) : .95; g.drawImage(krone(i % 3), x - 42, y - 46, 84, 84); g.globalAlpha *= .75 * (1 - l); g.save(); g.globalCompositeOperation = 'source-over'; g.fillStyle = '#0a0d10'; g.beginPath(); g.arc(x, y - 4, 33, 0, 7); g.fill(); g.restore(); } g.globalAlpha = 1;
   if (S.brand) for (const b of S.brand) flammen(S, b, dt, da_);
   if (S.fl?.an) maschine(S);
@@ -1167,7 +1172,7 @@ function maschine(S) {
 function lagenRand(S) { const Z = zoneVon(S, S.held.x, S.held.y); if (!Z) return; const [ax, ay] = schirm(Z[0], Z[1]), [bx, by] = schirm(Z[2], Z[3]); g.fillStyle = '#0b0b0c'; if (ay > -XT) g.fillRect(-2, -XT, W + 4, ay + XT); if (by < H + XB) g.fillRect(-2, by, W + 4, H + XB - by); if (ax > 0) g.fillRect(-2, -XT, ax + 2, VH()); if (bx < W) g.fillRect(bx, -XT, W - bx + 2, VH()); }
 /* Zählwerk, Gefolge, Blut */
 function lagenAnzeige(S) {
-  const o = oben(); if (S.z && (S.z.an || S.z.n)) { const n = S.z.n, r = n > 79, p = r ? 1 + .06 * Math.sin(S.t * 7) : 1; W2.schreib(String(n), 466, o + 88, 46 * p, 'jost', S.z.halt > 0 ? '#8f8a7c' : r ? '#d9674a' : BLASS, 'right', 800); W2.schreib(S.z.halt > 0 ? 'er horcht' : 'von hundert', 466, o + 104, 13, 'jost', '#b8a888', 'right'); }
+  const o = oben(); if (S.D.zaehl?.worte) { if (S.z.an) { const n = S.z.n, r = n > 4; W2.schreib('Sie sind', 466, o + 74, 13, 'jost', '#b8a888', 'right'); W2.schreib(S.D.zaehl.worte[n][0], 466, o + 94, 20 * (r ? 1 + .04 * Math.sin(S.t * 7) : 1), 'jost', S.z.halt > 0 ? '#d9b878' : r ? '#d9674a' : BLASS, 'right', 800); } } else if (S.z && (S.z.an || S.z.n)) { const n = S.z.n, r = n > 79, p = r ? 1 + .06 * Math.sin(S.t * 7) : 1; W2.schreib(String(n), 466, o + 88, 46 * p, 'jost', S.z.halt > 0 ? '#8f8a7c' : r ? '#d9674a' : BLASS, 'right', 800); W2.schreib(S.z.halt > 0 ? 'er horcht' : 'von hundert', 466, o + 104, 13, 'jost', '#b8a888', 'right'); }
   if (S.gspur && S.D.gruppenwort && (gaeste(S).length || S.heil)) { const n = gaeste(S).length; W2.schreib(`${S.D.gruppenwort[0]} ${n}${S.D.gruppenwort[1] ? `, ${S.D.gruppenwort[1]} ${S.heil}` : ''}`, 14, o + 94, 14.5, 'jost', '#d9b878', 'left', 800); }
   const h = S.held; for (const m of S.leute) if (m.ki && m.blut !== undefined && !m.fort && !m.ruhig && (m.gemerkt > S.t - 3 || abst(m, h) < 260) && S.war[S.D.blutab] !== undefined) { const [x, y] = schirm(m.x, m.y); if (y < o + 70 || y > unten() - 80) continue; g.fillStyle = 'rgba(14,12,10,.75)'; g.fillRect(x - 21, y - 32, 42, 7); g.fillStyle = m.blut < 35 ? '#c04a30' : m.blut < 60 ? '#b98d52' : BLASS; g.fillRect(x - 20, y - 31, 40 * m.blut / 100, 5); }
 }
@@ -1176,6 +1181,26 @@ function lagenAnzeige(S) {
 Object.assign(KASTEN, {
   panzerwagen(k, [a, b, c, d], { INK, voll, linie, flaeche, rund, rand }) { const y = (b + d) / 2; for (const x of [a + 16, c - 20]) for (const q of [b - 3, d - 7]) voll(x - 10, q, x + 10, q + 10, INK); voll(a + 4, b + 2, c, d - 2, INK); flaeche(k, [[a + 2, y - 13], [a + 20, b + 5], [c - 3, b + 5], [c - 3, d - 5], [a + 20, d - 5], [a + 2, y + 13]], '#4b5a6e'); flaeche(k, [[a + 2, y - 13], [a + 20, b + 5], [a + 20, d - 5], [a + 2, y + 13]], '#64748a'); linie(k, a + 20, b + 5, a + 20, d - 5, 2, 'gleich', INK); for (let x = a + 26; x < c - 4; x += 8) for (const q of [b + 8, d - 8]) flaeche(k, rund(x, q, 1.1, 1.1, 6), '#1b2028'); for (const x of [a + 38, c - 22]) { flaeche(k, rund(x, y, 13, 13, 14), INK); flaeche(k, rund(x, y, 11, 11, 14), '#5d6d83'); flaeche(k, rund(x - 2, y - 2, 6, 6, 10), '#7b8ba0'); linie(k, x - 10, y, x - 27, y, 5, 'gleich', INK); linie(k, x - 10, y, x - 26, y, 2.4, 'gleich', '#8c8a80'); } for (const q of [y - 9, y + 9]) { flaeche(k, rund(a + 2, q, 4.6, 4.6, 9), INK); flaeche(k, rund(a + 1.4, q, 3.2, 3.2, 9), '#f2e4b8'); } },
   rohre(k, [a, b, c, d], { INK, voll, linie, flaeche, rund }) { const q = c - a, n = Math.max(2, Math.round((d - b) / 14)); for (let i = 0; i < n; i++) { const y = b + (i + .5) * (d - b) / n; voll(a, y - 7, c, y + 7, INK); voll(a + 1.5, y - 5.6, c - 1.5, y + 5.6, '#8b6350'); voll(a + 1.5, y - 5.6, c - 1.5, y - 2.4, '#a97c64'); linie(k, c - 9, y - 6, c - 9, y + 6, 3.4, 'gleich', '#6d4a3a'); flaeche(k, rund(a + 1, y, 3, 5.4, 9), '#15110f'); } linie(k, a + q * .3, b - 2, a + q * .3, d + 2, 2.6, 'gleich', '#b9a272'); },
+});
+/* ===== ZU FUSS: Bilder zu Treptow 1934 =====
+   Wiese und Beete, Hecken, Lauben, Wäsche auf der Leine, Lattenverschläge auf dem Trockenboden, ein schwarzer Wagen, Straßenbäume im Laub. */
+function zeichneGaerten(k, D, { R, INK, voll, linie, flaeche, rund }) {
+  for (const [a, b, c, d] of D.wiese || []) { voll(a, b, c, d, 'rgba(94,108,62,.62)'); for (let i = 0; i < (c - a) * (d - b) / 150; i++) { const x = a + R() * (c - a), y = b + 4 + R() * (d - b - 4), l = 3 + R() * 5; linie(k, x, y, x + (R() - .5) * 4, y - l, 1.3, 'gleich', ['rgba(44,54,28,.8)', 'rgba(146,156,96,.75)', 'rgba(112,124,70,.8)'][R() * 3 | 0]); } }
+  for (const [a, b, c, d, art] of D.beete || []) { voll(a - 2, b - 2, c + 2, d + 2, INK); voll(a, b, c, d, '#5a4531'); const q = c - a > d - b, n = Math.max(1, Math.round((q ? d - b : c - a) / 13)); for (let i = 0; i < n; i++) { const m = (i + .5) / n; for (let t = 7; t < (q ? c - a : d - b) - 4; t += art === 'kohl' ? 14 : 9) { const x = q ? a + t : a + (c - a) * m, y = q ? b + (d - b) * m : b + t;
+    if (art === 'kohl') { flaeche(k, rund(x, y, 5.6, 5.6, 9), INK); flaeche(k, rund(x, y, 4.6, 4.6, 9), '#75875a'); flaeche(k, rund(x - .6, y - .6, 2.2, 2.2, 7), '#a3b184'); } else if (art === 'stangen') { linie(k, x, y + 4, x + 1, y - 6, 2, 'gleich', INK); flaeche(k, rund(x + R() * 3, y - 1, 4, 3.4, 7), R() < .5 ? '#55673c' : '#6c7f4b'); } else { flaeche(k, rund(x, y, 3.4, 3, 7), '#4f5f38'); flaeche(k, rund(x + (R() - .5) * 2, y - 1, 2, 2, 6), ['#b1533a', '#c9a452', '#cfc6b0', '#8d4a52'][R() * 4 | 0]); } } } }
+}
+const LAUBKR = [];
+function laubkrone(i) { return LAUBKR[i] ??= (() => { const c = W2.leinwand(200, 200), k = W2.stift(c), R = wuerfler(341 + i * 17), blob = (x, y, r, f) => { k.beginPath(); for (let w = 0; w < 6.28; w += .45) k.lineTo(x + Math.cos(w) * r * (.88 + R() * .24), y + Math.sin(w) * r * (.88 + R() * .24)); k.closePath(); k.fillStyle = f; k.fill(); }; for (const [f, s, dy] of [['#10140c', 1.09, 3], ['#36452a', 1, 0]]) for (let q = 0; q < 11; q++) { const w = q / 11 * 6.28 + i; blob(100 + Math.cos(w) * 52, 100 + dy + Math.sin(w) * 50, 30 * s, f); } blob(100, 100, 58, '#36452a'); for (let q = 0; q < 34; q++) { const w = R() * 6.28, e = Math.sqrt(R()) * 66, x = 100 + Math.cos(w) * e, y = 100 + Math.sin(w) * e, r = 9 + R() * 11; blob(x + 1.6, y + 2.4, r + 1, 'rgba(22,28,16,.5)'); blob(x, y, r, ['#4c5e38', '#566a3f', '#435531'][R() * 3 | 0]); } for (let q = 0; q < 150; q++) { const w = R() * 6.28, e = Math.sqrt(R()) * 74, x = 100 + Math.cos(w) * e, y = 100 + Math.sin(w) * e, h = (x + y) / 200 + R() * .35, a = R() * 6.28, l = 2.4 + R() * 2.6; k.lineWidth = 2.2; k.lineCap = 'round'; k.strokeStyle = h < 1.02 ? ['#7c8f57', '#6c8049', '#8d9c63'][R() * 3 | 0] : ['#2a3520', '#34422a'][R() * 2 | 0]; k.beginPath(); k.moveTo(x, y); k.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); k.stroke(); } return c; })(); }
+Object.assign(KASTEN, {
+  hecke(k, [a, b, c, d], { R, INK, voll, flaeche, rund }) { voll(a - 1, b - 1, c + 1, d + 1, INK); const q = c - a > d - b, l = q ? c - a : d - b; for (let t = 4; t < l; t += 6.5) { const x = q ? a + t : (a + c) / 2 + (R() - .5) * 3, y = q ? (b + d) / 2 + (R() - .5) * 3 : b + t; flaeche(k, rund(x, y, 7, 7, 8), '#1c2415'); flaeche(k, rund(x - .4, y - .6, 5.8, 5.8, 8), R() < .5 ? '#46572f' : '#3d4d2b'); flaeche(k, rund(x - 1.6, y - 2, 2.4, 2.2, 7), '#788b52'); } },
+  laube(k, [a, b, c, d], { R, INK, voll, linie, rand, strich }) { const m = (b + d) / 2; voll(a, b, c, m, '#5d564b'); voll(a, m, c, d, '#4b453d'); for (let x = a + 17; x < c; x += 17) linie(k, x, b, x + (R() - .5) * 2, d, 1.4, 'gleich', 'rgba(16,14,12,.8)'); linie(k, a, m, c, m, 5, 'gleich', INK); linie(k, a, m - 1.4, c, m - 1.4, 1.6, 'gleich', '#8f8671'); for (let i = 0; i < 5; i++) { const x = a + 6 + R() * (c - a - 22), y = b + 5 + R() * (d - b - 14); voll(x, y, x + 12, y + 7, 'rgba(20,17,14,.45)'); } rand(a, b, c, d, 3.2); voll((a + c) / 2 - 12, d - 2, (a + c) / 2 + 12, d + 5, INK); voll((a + c) / 2 - 10, d - 1, (a + c) / 2 + 10, d + 3.4, '#8d4b34'); },
+  waesche(k, [a, b, c, d], { R, INK, voll, linie }) { const q = c - a > d - b, m = q ? (b + d) / 2 : (a + c) / 2, l = q ? c - a : d - b, von = q ? a : b; q ? linie(k, a - 16, m, c + 16, m, 1.6, 'gleich', INK) : linie(k, m, b - 16, m, d + 16, 1.6, 'gleich', INK); for (let t = 0; t < l - 6;) { const w = Math.min(l - t, 26 + R() * 34), f = ['#e6dfca', '#ddd5bf', '#c9cbbf', '#d8c9b4', '#aebcbd'][R() * 5 | 0], h = 5 + R() * 1.6; const kasten_ = (s, e, u, v, g_) => q ? voll(s, m + u, e, m + v, g_) : voll(m + u, s, m + v, e, g_); kasten_(von + t, von + t + w - 3, -h - 1, h + 1, INK); kasten_(von + t + 1, von + t + w - 4, -h, h, f); for (let s = 5; s < w - 5; s += 7) kasten_(von + t + s, von + t + s + 1.2, -h + 1, h - 1, 'rgba(60,52,40,.42)'); kasten_(von + t + 1, von + t + w - 4, -.8, .8, 'rgba(40,34,26,.6)'); t += w; } },
+  verschlag(k, [a, b, c, d], { R, INK, voll, linie, rand }) { voll(a, b, c, d, '#1b1713'); for (let i = 0; i < (c - a) * (d - b) / 1500; i++) { const x = a + 8 + R() * (c - a - 34), y = b + 8 + R() * (d - b - 30), w = 14 + R() * 12, h = 10 + R() * 10; voll(x, y, x + w, y + h, INK); voll(x + 1.2, y + 1.2, x + w - 1.2, y + h - 1.2, ['#5b4632', '#6b5b45', '#4a4a44', '#7a5a40'][R() * 4 | 0]); } for (let x = a + 5; x < c; x += 10) linie(k, x, b, x, d, 3, 'gleich', 'rgba(126,104,74,.9)'); rand(a, b, c, d, 3); linie(k, a, b + 3, c, b + 3, 3, 'gleich', '#8a7250'); linie(k, a, d - 3, c, d - 3, 3, 'gleich', '#8a7250'); },
+  wtuer(k, [a, b, c, d], { INK, voll }) { voll(a - 3, b - 1, c + 3, d + 1, INK); voll(a - 1, b, c + 1, d, '#6b4a31'); const q = c - a > d - b; q ? (voll(a + 2, b - 3, c - 2, b, '#8a6443'), voll(c - 7, b - 4, c - 4, b - 1, '#c9a35a')) : (voll(a - 3, b + 2, a, d - 2, '#8a6443'), voll(a - 5, d - 9, a - 2, d - 6, '#c9a35a')); },
+  btuer(k, [a, b, c, d], { INK, voll, linie }) { voll(a - 2, b, c + 2, d, INK); voll(a, b + 2, c, d - 2, '#5d5f5c'); for (const y of [b + 12, d - 12]) linie(k, a, y, c, y, 3, 'gleich', '#2a2b29'); voll(a - 4, (b + d) / 2 - 3, a + 3, (b + d) / 2 + 3, '#c9a35a'); voll(c - 3, (b + d) / 2 - 3, c + 4, (b + d) / 2 + 3, '#c9a35a'); },
+  stamm(k, [a, b, c, d], { INK, flaeche, rund }) { const x = (a + c) / 2, y = (b + d) / 2, r = (c - a) / 2; flaeche(k, rund(x, y, r + 7, r + 7, 12), 'rgba(30,24,16,.6)'); flaeche(k, rund(x, y, r + 1, r + 1, 9), INK); flaeche(k, rund(x, y, r - 1, r - 1, 9), '#6d5a42'); },
+  stuhl(k, [a, b, c, d], { INK, voll }) { voll(a, b, c, d, INK); voll(a + 1.4, b + 1.4, c - 1.4, d - 1.4, '#8a6d49'); voll(a, d - 4, c, d, INK); },
+  auto34(k, [a, b, c, d], { INK, voll, linie, flaeche, rund, strich }) { const y = (b + d) / 2; for (const x of [a + 17, c - 21]) for (const q of [b - 2, d - 5]) { flaeche(k, rund(x, q + 3.5, 11, 5, 10), INK); } const form = s => [[a + 2 - s, y - 15], [a + 8, b + 4 - s], [a + 30, b + 1 - s], [c - 40, b + 1 - s], [c - 12, b + 7 - s], [c + s, y - 8], [c + s, y + 8], [c - 12, d - 7 + s], [c - 40, d - 1 + s], [a + 30, d - 1 + s], [a + 8, d - 4 + s], [a + 2 - s, y + 15]]; flaeche(k, form(1.6), INK); flaeche(k, form(-.6), '#25272b'); voll(a + 14, b + 6, c - 44, d - 6, '#2f3237'); voll(a + 16, b + 7.5, c - 47, b + 10, '#5a6068'); voll(c - 46, b + 7, c - 39, d - 7, '#8b979c'); voll(a + 9, b + 9, a + 14, d - 9, '#6d777c'); for (const q of [b + 3.4, d - 6]) voll(a + 24, q, c - 52, q + 2.6, '#7d888d'); for (let x = c - 34; x < c - 12; x += 5) linie(k, x, b + 12, x, d - 12, 1, 'gleich', '#0d0e10'); linie(k, c - 38, y, c - 3, y, 1.8, 'gleich', '#6a7078'); for (const q of [y - 14, y + 14]) { flaeche(k, rund(c - 6, q, 4.6, 4.6, 9), INK); flaeche(k, rund(c - 5.4, q, 3.2, 3.2, 8), '#d8d0b4'); } flaeche(k, rund(a + 1, y, 4, 10, 10), INK); flaeche(k, rund(a + .6, y, 2, 6, 9), '#4a4d52'); },
 });
 /* ===== Einsatz „Niemandsland“, 16. November 1916, an der Ancre =====
    Belegt: An diesem Tag fingen sechs britische Flugzeuge drei deutsche Zweisitzer ab, die britische Artillerieflieger vertreiben sollten, und schossen
@@ -2221,6 +2246,231 @@ held: Dann wissen Sie, was ein Laken ist.
 -> ende
 :herum
 > Du machst einen Bogen um ihn wie um eine Laterne. „Halt“, sagt er, aber leise, als hätte er es nur sagen müssen. Ein Jüngerer läuft euch nach und schreibt eure Namen auf.`,
+  },
+};
+/* ===== Einsatz „Vierte Etage“, Berlin-Treptow, 30. Juni 1934 =====
+   Belegt: Am 30. Juni 1934 ließ Hitler die Führung der SA verhaften und ermorden. In Berlin leiteten Göring, Himmler und Heydrich die Aktion, Greifkommandos der SS, des SD, der Gestapo und der Landespolizei fuhren mit Listen durch die Stadt. Etwa neunzig Tote sind mit Namen bekannt, viele wurden in der Kaserne in Lichterfelde erschossen.
+   Vom 21. bis 26. Juni 1933 hatte die SA in Köpenick bis zu 500 Menschen in Sturmlokale verschleppt und gefoltert, mindestens 24 starben. Leichen in Säcken trieben an der Grünauer Fähre an. Für den Juli 1934 war die ganze SA beurlaubt.
+   Erfunden: das Haus, die Lauben, Herr Nickel, Frau Zabel und ihr Sohn Fritz, Sturmführer Reichelt, das Wachbuch, die Sperre am Bahnhof und dass Willi auf einer Liste stand.
+   Drei Teile der Karte: Straße, Höfe und Lauben (unten), der vierte Stock, der Trockenboden (oben). Oben am Rand steht, wie nah sie sind. Es kommt keiner von selbst auf den Boden, der Willis Stiefel nicht hört. */
+const garten_ = (x0, y0, x1, y1, tore) => { const l = [], kante = (quer, fest, a, b, t) => { let v = a; for (const [s, e] of t) { if (s > v) l.push(quer ? [v, fest, s, fest + 12, 26, 'hecke'] : [fest, v, fest + 12, s, 26, 'hecke']); v = e; } if (v < b) l.push(quer ? [v, fest, b, fest + 12, 26, 'hecke'] : [fest, v, fest + 12, b, 26, 'hecke']); }; kante(1, y0, x0, x1, tore.n || []); kante(1, y1 - 12, x0, x1, tore.s || []); kante(0, x0, y0 + 12, y1 - 12, tore.w || []); kante(0, x1 - 12, y0 + 12, y1 - 12, tore.o || []); return l; };
+const BAEUME34 = [[210, 2832, 34], [390, 2832, 36], [500, 2832, 33], [664, 2934, 34], [250, 2070, 40], [90, 1980, 32], [510, 2060, 38], [640, 2140, 36], [120, 1790, 34], [480, 1770, 36], [660, 1690, 40], [330, 2440, 48]];
+const mensch34 = (tracht, x, y, a, o = {}) => ({ waffe: 'knueppel', fried: 1, fix: 1, schwenk: .3, tracht, x, y, a, ...o });
+EINSAETZE.etage = {
+  id: 'etage', name: 'Vierte Etage', ort: 'Berlin-Treptow', wann: '30. Juni 1934, zehn nach fünf am Nachmittag', mond: [.9, .9, 400], tag: 1, sonne: 1, ohne: 2, tarn: 1, scharf: .5, fang: 'gefasst', wurf: { n: 'Steine' }, flucht: 'Gesehen! Weg hier',
+  gruppenwort: ['Bei dir:'], laut: 'Die S-Bahn: Man hört dich kaum', zugbahn: { y: 1312, x0: -420, x1: 1180 },
+  zonen: [[0, 1280, 760, 3000], [60, 700, 700, 1240], [20, 40, 740, 620]],
+  zaehl: { wer: 'held', bis: 8, takt: 15, worte: [
+    ['bei Nummer 14', '', ''], ['vor dem Haus', 'held', 'Eine Wagentür schlägt.'], ['im ersten Stock', 'held', 'Sie sind im Haus.'], ['im zweiten Stock', 'held', 'Zweiter Stock. Sie klingeln nicht, sie klopfen.'], ['im dritten Stock', 'willi', 'Das ist bei Schröters. Ein Stockwerk noch.'], ['vor der Tür', 'held', 'Sie sind da.'], ['in der Wohnung', 'willi', 'Jetzt sind sie bei mir drin.'], ['auf dem Trockenboden', 'willi', 'Sie kommen herauf!'], ['überall', '', '']] },
+  karte: {
+    w: 760, h: 3000, saat: 634, wellen: [[190, 1.2], [64, .7], [21, .4]],
+    pflaster: [[0, 2800, 760, 2950], [640, 2640, 700, 2800], [0, 1344, 760, 1460]], kohle: [[60, 2400, 22, 9]],
+    dielen: [[76, 716, 684, 1224], [36, 56, 724, 604]], stufen: [[540, 1130, 664, 1218], [556, 722, 652, 784], [286, 536, 356, 602], [640, 536, 716, 602]],
+    weg: [[338, 1460, 422, 1862], [338, 1918, 422, 2292], [0, 1862, 760, 1918], [0, 2292, 760, 2350]], wiese: [[42, 1492, 326, 1848], [434, 1492, 718, 1848], [42, 1932, 326, 2278], [434, 1932, 718, 2278]],
+    beete: [[60, 1620, 118, 1760, 'kohl'], [250, 1500, 316, 1560, 'blumen'], [450, 1690, 600, 1740, 'kohl'], [450, 1510, 590, 1560, 'stangen'], [180, 1950, 310, 1990, 'blumen'], [190, 2150, 312, 2210, 'kohl'], [450, 1950, 540, 2000, 'stangen'], [600, 2190, 700, 2260, 'kohl'], [570, 1950, 700, 1984, 'blumen']],
+    laub: BAEUME34.map(([x, y, r], i) => [x, y, r, i]),
+    kasten: [
+      /* Straße: Häuserzeile mit Nummer 14, 20, 22, dazwischen eine Einfahrt; der Wagen steht vor Nummer 14 */
+      [0, 2950, 760, 3000, 60, 'haus'], [0, 2640, 170, 2800, 60, 'haus'], [170, 2640, 420, 2800, 60, 'haus'], [420, 2640, 640, 2800, 60, 'haus'], [700, 2640, 760, 2800, 60, 'haus'], [64, 2788, 104, 2800, 60, 'eingang'], [292, 2788, 332, 2800, 60, 'eingang'], [520, 2788, 560, 2800, 60, 'eingang'], [28, 2862, 134, 2906, 24, 'auto34'], [566, 2812, 592, 2838, 40, 'saeule'],
+      /* Zwei Höfe mit Hintertüren, dahinter die Mauer zu den Gärten */
+      [0, 2350, 20, 2640, 60, 'haus'], [740, 2350, 760, 2640, 60, 'haus'], [20, 2350, 560, 2366, 30, 'mauer'], [622, 2350, 740, 2366, 30, 'mauer'], [424, 2366, 434, 2470, 30, 'mauer'], [424, 2534, 434, 2640, 30, 'mauer'], [292, 2632, 332, 2640, 60, 'wtuer'], [540, 2632, 580, 2640, 60, 'wtuer'],
+      [40, 2560, 90, 2600, 24, 'kiste'], [96, 2566, 140, 2600, 24, 'kiste'], [150, 2430, 220, 2436, 20, 'stange'], [360, 2600, 416, 2632, 24, 'kiste'], [450, 2400, 530, 2440, 30, 'schuppen'], [690, 2430, 738, 2470, 20, 'karren'], [470, 2520, 610, 2528, 40, 'waesche'],
+      ...garten_(30, 1480, 338, 1860, { s: [[140, 200]], o: [[1636, 1696]] }), ...garten_(30, 1920, 338, 2290, { n: [[140, 200]], s: [[236, 296]] }), ...garten_(422, 1480, 730, 1860, { w: [[1580, 1640]], s: [[560, 620]] }), ...garten_(422, 1920, 730, 2290, { n: [[560, 620]], s: [[560, 620]] }),
+      [60, 1510, 150, 1590, 40, 'laube'], [176, 1722, 300, 1730, 40, 'waesche'], [214, 1580, 262, 1612, 14, 'tisch'], [622, 1506, 712, 1586, 40, 'laube'], [60, 2170, 160, 2256, 40, 'laube'], [440, 2170, 540, 2256, 40, 'laube'], [130, 2050, 178, 2082, 14, 'tisch'], [660, 2020, 706, 2060, 24, 'kiste'],
+      ...BAEUME34.map(([x, y]) => [x - 7, y - 7, x + 7, y + 7, 40, 'stamm']),
+      /* S-Bahn: der Viadukt und der Eingang */
+      [0, 1280, 760, 1344, 60, 'hochbahn'], [100, 1332, 150, 1346, 60, 'eingang'], [560, 1360, 640, 1404, 34, 'bude'],
+      /* Vierter Stock: links Willis Wohnung mit Küche und Kammer, rechts die Treppe und die Tür von Frau Zabel */
+      [60, 700, 700, 716, 60, 'wand'], [60, 700, 76, 1240, 60, 'wand'], [684, 700, 700, 1240, 60, 'wand'], [60, 1224, 130, 1240, 60, 'wand'], [130, 1224, 200, 1240, 11, 'fenster'], [200, 1224, 300, 1240, 60, 'wand'], [300, 1224, 370, 1240, 11, 'fenster'], [370, 1224, 700, 1240, 60, 'wand'],
+      [508, 716, 520, 898, 60, 'wand'], [508, 952, 520, 1224, 60, 'wand'], [428, 716, 440, 822, 60, 'wand'], [428, 878, 440, 1048, 60, 'wand'], [428, 1108, 440, 1224, 60, 'wand'], [76, 960, 428, 972, 60, 'wand'], [677, 892, 684, 950, 60, 'wtuer'],
+      [80, 976, 134, 1030, 34, 'ofen'], [216, 1086, 312, 1140, 14, 'tisch'], [290, 974, 410, 998, 40, 'schrank'], [80, 730, 124, 860, 18, 'bett'], [300, 718, 416, 744, 40, 'schrank'], [186, 720, 240, 752, 16, 'kiste'],
+      /* Trockenboden: links Nummer 20, rechts Nummer 22, dazwischen die Brandmauer mit der eisernen Tür */
+      [20, 40, 740, 56, 60, 'wand'], [20, 40, 36, 620, 60, 'wand'], [724, 40, 740, 620, 60, 'wand'], [20, 604, 740, 620, 60, 'wand'], [376, 56, 396, 298, 60, 'mauer'], [376, 298, 396, 350, 60, 'btuer'], [376, 350, 396, 604, 60, 'mauer'],
+      [178, 296, 226, 344, 60, 'schlot'], [560, 270, 608, 318, 60, 'schlot'], [40, 470, 140, 600, 44, 'verschlag'], [440, 60, 560, 150, 44, 'verschlag'], [444, 450, 570, 600, 44, 'verschlag'], [300, 60, 350, 90, 24, 'kiste'], [650, 60, 716, 130, 44, 'verschlag'],
+      [184, 480, 262, 488, 40, 'waesche'], [64, 404, 170, 412, 40, 'waesche'], [232, 404, 348, 412, 40, 'waesche'], [64, 246, 160, 254, 40, 'waesche'], [250, 236, 350, 244, 40, 'waesche'], [130, 160, 250, 168, 40, 'waesche'], [470, 214, 600, 222, 40, 'waesche'], [640, 380, 716, 388, 40, 'waesche'],
+    ],
+  },
+  held: { x: 716, y: 2888, a: 3.14, tracht: 'held34' },
+  lampen: [[165, 1214, 44, .55, 300], [335, 1214, 44, .55, 300], [600, 830, 40, .4, 260], [250, 780, 34, .4, 260], [110, 200, 50, .5, 230], [280, 330, 50, .45, 230], [660, 200, 50, .5, 230], [500, 380, 50, .5, 250]],
+  winden: [[380, 1312, 900, 15, 8, 'bahn']],
+  gruppen: { willi: [{ id: 'willi', tracht: 'willi34h', laut: 11, weit: 190, stumm: 'vier_socken', ton: 'aufschlag', ruft: ['Die Stiefel. Ich kann nicht leiser.', 'Verdammte Nägel.', 'Ich tret ja schon auf Zehen.'] }] },
+  trupps: {
+    wagen: [mensch34('schwarz34', 148, 2882, 3.0), { ...mensch34('gefang34', 84, 2812, 1.57), fix: 0, geht: 1, pfad: [[84, 2826, 3], [92, 2852, 1.4]] }, { ...mensch34('schwarz34', 62, 2812, 1.57), fix: 0, pfad: [[60, 2830, 4], [20, 2852, 99]] }, { ...mensch34('ledermantel', 108, 2812, 1.57), fix: 0, pfad: [[118, 2830, 4], [150, 2850, 99]] }],
+    wart: [mensch34('nickel34', 262, 2818, 1.4)],
+    hof: [mensch34('kind34', 120, 2500, .4, { deckt: 1, klein: 1 }), mensch34('kind34', 170, 2520, 2.8, { deckt: 1, klein: 1 }), mensch34('kind34', 140, 2470, 1.3, { deckt: 1, klein: 1 })],
+    willi0: [mensch34('willi34', 264, 1066, 1.57)], zabel0: [mensch34('zabel34', 660, 921, 3.14)],
+    greifer: [{ waffe: 'knueppel', tracht: 'schwarz34', x: 580, y: 1196, a: -1.57, merk: .9, pfad: [[580, 1000, 0], [470, 926, 0], [380, 1078, 2], [260, 1020, 9]] }, { waffe: 'knueppel', tracht: 'ledermantel', x: 620, y: 1206, a: -1.57, merk: .9, pfad: [[620, 1010, 0], [476, 920, 0], [380, 850, 2], [220, 820, 9]] }],
+    boden: [{ waffe: 'laterne', licht: 1, tracht: 'schwarz34', x: 322, y: 590, a: -1.57, pfad: [[320, 510, .6], [210, 440, 1], [200, 370, 1.4], [60, 340, 1.4], [200, 210, 1.4], [90, 100, 2], [290, 120, 2], [350, 324, 30]] }, { waffe: 'laterne', licht: 1, tracht: 'ledermantel', x: 300, y: 594, a: -1.57, pfad: [[300, 500, 1.6], [200, 440, .6], [350, 370, 2], [350, 324, 40]] }],
+    nach: [{ waffe: 'knueppel', tracht: 'schwarz34', x: 416, y: 324, a: 0, merk: .5, pfad: [[500, 340, .6], [620, 344, .4], [678, 570, 20]] }, { waffe: 'laterne', licht: 1, tracht: 'ledermantel', x: 420, y: 340, a: 0, merk: .5, pfad: [[480, 400, 1], [620, 420, 1], [650, 500, 20]] }],
+    hof2: [mensch34('laubnerin34', 520, 2560, -1.5, { deckt: 1 }), mensch34('kind34', 660, 2560, 2.4, { deckt: 1, klein: 1 }), mensch34('kind34', 690, 2520, 2.8, { deckt: 1, klein: 1 })],
+    streife: [{ waffe: 'enfield', tracht: 'schwarz34', x: 380, y: 1640, a: 1.57, rund: 1, pfad: [[372, 2250, 2.4], [372, 1500, 2.4]] }, { waffe: 'enfield', tracht: 'schwarz34', x: 690, y: 1890, a: 3.14, rund: 1, pfad: [[60, 1890, 2.6], [690, 1890, 2.6]] }],
+    lauben: [mensch34('laubner34', 238, 1562, 1.57, { deckt: 1, id: 'laubner', seh: 900 }), mensch34('laubnerin34', 196, 1598, 0, { deckt: 1, id: 'laubnerin', seh: 900 }), mensch34('laubner34', 280, 1604, 3.14, { deckt: 1 }), mensch34('laubner34', 110, 2064, 0, { deckt: 1, id: 'skat' }), mensch34('laubner34', 198, 2066, 3.14, { deckt: 1 }), mensch34('laubnerin34', 152, 2104, -1.57, { deckt: 1 }), mensch34('laubnerin34', 560, 2090, -1.2), mensch34('laubner34', 620, 1770, -2, { id: 'giesser' }), mensch34('kind34', 520, 1620, .5, { klein: 1 }), mensch34('kind34', 550, 1640, 2.5, { klein: 1 })],
+    sperre: [mensch34('schwarz34', 344, 1416, 1.57, { id: 'posten', seh: 900 }), mensch34('schwarz34', 418, 1412, 1.57)],
+    jagd: [{ waffe: 'knueppel', tracht: 'schwarz34', x: 392, y: 1398, a: 1.57, merk: .97 }, { waffe: 'knueppel', tracht: 'schwarz34', x: 430, y: 1412, a: 1.57, merk: .97 }],
+  },
+  arbeit: [
+    { id: 'ofen', x: 112, y: 1050, r: 34, dauer: 5, takt: 1.2, laut: 0, knopf: 'VERBRENNEN', b: 'heben', wenn: 'merk vier_ofen_' },
+    { id: 'buch', x: 214, y: 776, r: 34, dauer: 2.2, takt: .8, laut: 0, knopf: 'BUCH NEHMEN', b: 'heben', wenn: 'merk vier_auf_' },
+    { id: 'hemd', x: 96, y: 118, r: 36, dauer: 2.2, takt: .8, laut: 0, knopf: 'ABNEHMEN', b: 'heben', wenn: 'nicht vier_hemd' }, { id: 'hemd2', x: 238, y: 1752, r: 40, dauer: 2.2, takt: .8, laut: 0, knopf: 'ABNEHMEN', b: 'heben', wenn: 'nicht vier_hemd' },
+    { id: 'tuer', x: 352, y: 324, r: 30, dauer: 1.4, takt: .7, laut: 40, knopf: 'AUFSCHLIESSEN', b: 'heben', wenn: 'merk vier_key' }, { id: 'brich', x: 352, y: 324, r: 30, dauer: 7, takt: 1, laut: 200, knopf: 'AUFBRECHEN', b: 'heben', wenn: 'merk vier_brich' },
+  ],
+  dinge: [],
+  ablauf: [
+    { id: 'los', wann: ['zeit .5'], tu: ['ziel Zu Willi. Nummer 20, vierter Stock', 'ende 312,2812 vor Nummer 20', 'rein wagen', 'rein wart', 'rein hof', 'tipp gehen'] },
+    { id: 'l1', wann: ['seit los 2'], tu: ['sag held Der Wagen steht erst bei Nummer 14. Sie holen Reichelt. Im Schlafanzug.'] }, { id: 'uhr', wann: ['seit los 9'], tu: ['zaehl an', 'tipp uhr'] },
+    { id: 'wart', wann: ['nah 290 2822 58', 'nicht vier_hinten_', 'nicht vier_rein'], tu: ['blatt wart'] }, { id: 'hinten', wann: ['merk vier_hinten_'], tu: ['ziel Durch die Einfahrt in den Hof, zur Hintertür', 'ende 312,2620 zur Hintertür'] }, { id: 'hintertuer', wann: ['nah 312 2616 32', 'nicht vier_rein'], tu: ['merk vier_rein', 'sag held Die Hintertür ist nur angelehnt.'] },
+    { id: 'krause', wann: ['merk vier_krause_'], tu: ['zaehl +1'] },
+    { id: 'spaet', wann: ['zahl 5', 'nicht vier_rein'], tu: ['aus gefasst'] },
+    { id: 'drin', wann: ['merk vier_rein'], tu: ['setz 600 1150', 'mond .5', 'fort hof', 'fort wart', 'fort wagen', 'rein willi0', 'punkt', 'ziel Links, in die Küche', 'ende 264,1100 in der Küche'] },
+    { id: 'willi', wann: ['nah 290 1066 82', 'merk vier_rein'], tu: ['blatt willi'] },
+    { id: 'auf', wann: ['merk vier_auf_'], tu: ['fort willi0', 'kommt willi 264 1062', 'punkt', 'tipp haus', 'ende 640,921 ins Treppenhaus'] }, { id: 'ofen1', wann: ['merk vier_ofen_'], tu: ['ziel Die Uniform in den Ofen, dann ins Treppenhaus'] }, { id: 'ofen2', wann: ['merk vier_liegen_'], tu: ['ziel Ins Treppenhaus'] },
+    { id: 'buch1', wann: ['seit auf 1.6'], tu: ['sag willi Das Wachbuch! In der Kammer, in der Kiste. Da steht alles drin vom Juni 33.', 'tipp buch'] },
+    { id: 'verbrannt', wann: ['getan ofen'], tu: ['merk vier_asche_', 'sag willi Am heißesten Tag des Jahres. Das sieht doch jeder, dass bei mir der Schornstein raucht.', 'ziel Ins Treppenhaus'] },
+    { id: 'buch2', wann: ['getan buch'], tu: ['merk vier_buch', 'sag held Das Heft ist schwer. Schwarzes Wachstuch, und innen lauter Uhrzeiten.'] },
+    { id: 'gang', wann: ['merk vier_auf_', 'nah 540 924 26'], tu: ['rein zabel0'] }, { id: 'zabel', wann: ['merk vier_auf_', 'nah 610 924 60', 'gefolgenah 610 924 150'], tu: ['blatt zabel'] },
+    { id: 'wahr', wann: ['merk zabel_wahr'], tu: ['zaehl +1'] }, { id: 'hoch', wann: ['merk vier_hoch_'], tu: ['ziel Hinauf auf den Trockenboden', 'ende 604,752 zur Bodentreppe'] },
+    { id: 'fuenf', wann: ['zahl 5', 'merk vier_zabel_'], tu: ['zaehl halt 13', 'sag willi Die klopfen bei der Zabel! Nicht bei mir!'] },
+    { id: 'greif', wann: ['zahl 5', 'merk vier_rein', 'nicht vier_oben_'], tu: ['rein greifer'] },
+    { id: 'sechs', wann: ['zahl 6', 'merk vier_asche_'], tu: ['zaehl halt 16', 'sag held Sie suchen die Uniform. Sollen sie suchen.'] },
+    { id: 'boden', wann: ['merk vier_hoch_', 'nah 604 752 32'], tu: ['merk vier_oben_', 'fort zabel0', 'setz 320 570', 'mond .34', 'punkt', 'ziel Zur eisernen Tür, hinüber ins Nebenhaus', 'ende 352,324 zur eisernen Tür', 'tipp boden'] },
+    { id: 'waesche', wann: ['seit boden 1.5'], tu: ['sag held Wäsche. Hinten links hängt etwas, das ihm passen könnte.'] },
+    { id: 'hemd', wann: ['getan hemd'], tu: ['merk vier_hemd', 'tracht willi willi34z', 'sag willi Die Hose ist von Schröter. Der ist einen Kopf kleiner als ich.'] },
+    { id: 'sieben', wann: ['zahl 7', 'merk vier_oben_', 'nicht vier_drueben_'], tu: ['rein boden', 'tipp suche'] },
+    { id: 'tuerauf', wann: ['getan tuer'], tu: ['merk vier_drueben_', 'setz 424 324', 'punkt', 'zaehl aus', 'sag willi Abschließen. Von dieser Seite.', 'ziel Zur Treppe von Nummer 22', 'ende 678,560 zur Treppe'] },
+    { id: 'tuerbrich', wann: ['getan brich'], tu: ['merk vier_drueben_', 'merk vier_offen_', 'setz 424 324', 'zaehl aus', 'sag willi Das haben sie bis Köpenick gehört!', 'ziel Schnell! Zur Treppe von Nummer 22', 'ende 678,560 zur Treppe'] }, { id: 'nach', wann: ['seit tuerbrich 3', 'nicht vier_hof_'], tu: ['rein nach'] },
+    { id: 'unten', wann: ['merk vier_drueben_', 'nah 678 566 30'], tu: ['merk vier_hof_', 'setz 560 2600', 'mond .9', 'frieden nach', 'frieden boden', 'rein hof2', 'rein streife', 'rein lauben', 'rein sperre', 'punkt', 'ziel Durch die Gärten zur S-Bahn', 'ende 380,1440 zur S-Bahn'] },
+    { id: 'zivil', wann: ['merk vier_hemd', 'merk vier_hof_'], tu: ['frieden streife', 'tipp zivil'] }, { id: 'nackt', wann: ['seit unten 1.4', 'nicht vier_hemd'], tu: ['sag willi So kann ich nicht auf die Straße. Unterhemd und Stiefelhose, das riecht jeder.', 'ziel Hose und Hemd von einer Leine in den Gärten', 'ende 238,1752 zur Leine', 'tipp leine'] },
+    { id: 'hemd2', wann: ['getan hemd2'], tu: ['merk vier_hemd', 'tracht willi willi34z', 'ziel Zur S-Bahn', 'ende 380,1440 zur S-Bahn', 'sag laubnerin Erich! Da nimmt einer deine Hose!'] }, { id: 'hemd3', wann: ['seit hemd2 2.6'], tu: ['sag laubner Lass ihn. Ich hab die Stiefel gesehen.'] },
+    { id: 'skat', wann: ['merk vier_hof_', 'nah 160 2080 210'], tu: ['sag skat Seit Mittag fahren lauter schwarze Wagen durch die Stadt. Achtzehn, zwanzig, weg.'] }, { id: 'giess', wann: ['merk vier_hof_', 'nah 600 1780 200'], tu: ['sag giesser Räumen se bei den Braunen auf? Wird aber ooch Zeit.'] }, { id: 'kaffee', wann: ['merk vier_hemd', 'nah 238 1600 190'], tu: ['sag laubner Setzt euch doch! Ist ja noch Kaffee da.'] },
+    { id: 'mauer', wann: ['merk vier_hof_', 'oben 2330'], tu: ['punkt'] },
+    { id: 'halt', wann: ['merk vier_hof_', 'nicht vier_hemd', 'nah 380 1470 70'], tu: ['sag held So kommt er da nicht vorbei. Erst eine Hose.'], oft: 9 },
+    { id: 'kontrolle', wann: ['merk vier_hemd', 'nah 380 1436 56', 'gefolgenah 380 1440 130'], tu: ['blatt kontrolle'] },
+    { id: 'durch', wann: ['merk vier_name'], tu: ['ziel Langsam. Zum Eingang', 'ende 125,1362 zum Eingang', 'sag willi Hinten sehen sie uns nach. Sehen sie uns nach?'] }, { id: 'renn', wann: ['merk vier_renn'], tu: ['fort sperre', 'rein jagd', 'ziel LAUF! Der Zug steht oben', 'ende 125,1362 zum Eingang', 'sag willi Hannes!'] },
+    { id: 'zug', wann: ['merk vier_hemd', 'nah 125 1366 34', 'gefolgenah 125 1366 90'], tu: ['aus bahn'] },
+    { id: 'weg', wann: ['fort willi'], tu: ['aus gefasst'] },
+  ],
+  tipps: {
+    gehen: ['Linker Daumen: gehen. Ganz ausgezogen rennst du. Hier rennt heute sonst keiner.', 'W A S D: gehen. Mit Umschalt rennst du. Hier rennt heute sonst keiner.'], uhr: ['Rechts oben steht, wie weit sie sind. Sie gehen eine Liste durch, Haus für Haus, Stock für Stock.', 'Rechts oben steht, wie weit sie sind. Sie gehen eine Liste durch, Haus für Haus, Stock für Stock.'],
+    haus: ['Willi geht in deiner Spur. Wo du etwas tun kannst, erscheint ein Knopf.', 'Willi geht in deiner Spur. Wo du etwas tun kannst, drückst du E.'], buch: ['Das Buch liegt in der Kammer nebenan. Es kostet ein paar Sekunden. Ob es das wert ist, weißt du nicht.', 'Das Buch liegt in der Kammer nebenan. Es kostet ein paar Sekunden. Ob es das wert ist, weißt du nicht.'],
+    boden: ['Hinter den Laken sieht dich keiner. Aber Dielen knarren, wenn man rennt.', 'Hinter den Laken sieht dich keiner. Aber Dielen knarren, wenn man rennt.'], suche: ['Zwei Lampen. Immer ein Laken zwischen dir und ihnen lassen. Ein Steinchen in die andere Ecke hilft.', 'Zwei Lampen. Immer ein Laken zwischen dir und ihnen lassen. Ein Steinchen in die andere Ecke hilft.'],
+    zivil: ['Zwei Männer im Hemd an einem heißen Sonnabend. Geh einfach. Nicht rennen.', 'Zwei Männer im Hemd an einem heißen Sonnabend. Geh einfach. Nicht rennen.'], leine: ['Zwei Mann gehen Streife. Die Hecken sind hoch genug, wenn du dich duckst (HINLEGEN).', 'Zwei Mann gehen Streife. Die Hecken sind hoch genug, wenn du dich hinlegst (Leertaste).'], kohle: ['Kohlen, zum Werfen.', 'Kohlen, zum Werfen.'],
+  },
+  ausgaenge: ['bahn', 'gefasst'],
+  tafel: { gefasst: ['Sie haben ihn', '„Krause, Wilhelm? Mitkommen.“ Er dreht sich auf der Treppe noch einmal um.'] },
+  ende: { y: 2812, t: 'vor Nummer 20' },
+  bericht(S, w, aus) { if (aus !== 'bahn') { delete w.zabel_wahr; delete w.name_zabel; delete w.vier_buch; } },
+  rufen: { horch: ['Da ist doch wer.', 'Ruhe mal.', 'Was war das?'], alarm: ['Da sind sie!', 'Stehen bleiben! Krause!', 'Halt!'], verloren: ['Weg.', 'Die sind nicht weit.'] },
+  rufe: { alarm: ['held: Los! Los!', 'willi: Hannes!'], entkommen: ['willi: Ich hab immer gedacht, ich bin der, der klopft.'] },
+  szenen: {
+    wart: `
+@ strasse | nickel34 l nah +brief | auto 78 70 s80 | du r hemd barhaupt
+> Vor Nummer 20 sitzt Herr Nickel auf einem Küchenstuhl in der Sonne, im Unterhemd, ein Schulheft auf den Knien. Er ist der Blockwart. Er schreibt auf, wer ins Haus geht und wann er wieder herauskommt.
+nickel34: Siebzehn Uhr zwölf. Zu wem, bitte?
+> Neben der Tür hängen die Klingelschilder. Vierter Stock: links Krause, rechts Zabel.
+?? Was er aufschreibt, liest heute noch jemand. Was sagst du ihm?
+? „Zu Krause.“ {vier_rein, vier_krause_} -> krause
+? „Zu Frau Zabel. Ich bringe ihr etwas.“ {vier_rein, vier_zabel_} -> zabel
+? Nichts. Du nimmst den Weg über den Hof. {vier_hinten_} -> hinten
+:krause
+nickel34: Vierter links. Der ist ja beliebt heute. Nach dem haben die Herren vorhin auch schon gefragt.
+> Er unterstreicht den Namen. Dann hebt er die Hand und winkt dem Wagen vor Nummer 14, freundlich, als hätte er einen freien Tisch gefunden.
+-> ende
+:zabel
+nickel34: Die kriegt doch nie Besuch.
+> Er schreibt es auf, mit Uhrzeit, und ruft ins Treppenhaus: „Zabel! Besuch!“ Der Name steht jetzt in seinem Heft. Daran hast du nicht gedacht.
+-> ende
+:hinten
+nickel34: Siebzehn Uhr zwölf. Niemand.
+> Er schreibt es trotzdem auf.`,
+    willi: `
+@ kueche +tisch | willi l nah sa barhaupt +flasche froh | du r nah hemd barhaupt
+> Willi sitzt am Küchentisch, in Uniform bis auf die Mütze, vor sich ein Bier und einen Prospekt von Rügen. Das Fenster steht offen.
+willi (froh): Hannes! Weißt du es schon? Ab morgen hat die ganze SA Urlaub. Vier Wochen! Befehl vom Stabschef.
+held (ernst): Deinen Stabschef haben sie heute früh verhaftet. Und unten holen sie gerade Reichelt, im Schlafanzug.
+{wenn blatt_willi}willi: Du warst das am Telefon! Ich hab gedacht, da will mich einer auf den Arm nehmen.
+> Er lacht, weil es ein Witz sein muss. Dann sieht er dein Gesicht.
+willi (angst): Ich hab doch nichts gemacht.
+> Er denkt nach. Es dauert eine Weile.
+willi: Denen jedenfalls nicht.
+?? In dem braunen Hemd kommt er keine zehn Schritte weit. Was wird aus der Uniform?
+? In den Ofen. Dann suchen sie in der Wohnung erst einmal nach ihr. {vier_ofen_, vier_auf_} -> ofen
+? Liegen lassen, wo sie hinfällt. Das spart Zeit. {vier_liegen_, vier_auf_} -> liegen
+:ofen
+> Er zieht alles aus, was braun ist, und legt es dir über den Arm, gefaltet, wie er es gelernt hat. Dann steht er da in Unterhemd und Stiefelhose.
+-> anzug
+:liegen
+> Er lässt das Hemd auf den Boden fallen und sieht es an, als könnte es noch etwas sagen. Dann steht er da in Unterhemd und Stiefelhose.
+-> anzug
+:anzug
+held: Hast du einen Anzug?
+willi: Im Leihhaus. Seit Mai. Hier ist der Zettel.
+> Er zeigt ihn dir, als müsstest du es prüfen: ein Anzug, grau, vier Mark fünfzig. Dann steckt er ihn sorgfältig in die Hosentasche.
+willi: Raus geht es nur oben rum. Über den Trockenboden ins Nebenhaus. Den Schlüssel hat die Zabel, gegenüber.
+held: Dann klingeln wir.
+willi (angst): Bei der kann ich nicht klingeln.`,
+    zabel: `
+@ treppe | zabel34 l nah ernst +schluessel | willi mr hemd barhaupt angst | du r hemd barhaupt
+> Die Tür gegenüber ist schon offen. Frau Zabel steht darin, in Schwarz, trotz der Hitze. Sie sieht Willi an, das Unterhemd, die Stiefelhose. Sie ist nicht überrascht.
+{wenn vier_zabel_}zabel34: Herr Nickel ruft durchs ganze Haus, ich hätte Besuch. Ich bekomme sonst keinen.
+zabel34: Vier sind es. Voriges Jahr im Juni waren es sechs. Da haben sie bei mir geklingelt.
+> Willi sieht auf seine Stiefel. In ihrer Hand hat sie den Bodenschlüssel, den großen, mit dem Holzstück daran.
+?? Von unten kommen Schritte. Frau Zabel wartet, aber nicht auf dich. Was tust du?
+? „Bitte geben Sie uns den Schlüssel. Sonst bringen sie ihn um.“ {vier_key, vier_hoch_} -> bitte
+? Willi ansehen, bis er es selbst sagt. Das kostet Zeit. {vier_key, zabel_wahr, vier_socken, vier_hoch_} -> wahr
+? Ohne Schlüssel hinauf. Die Tür bricht auch so. {vier_brich, vier_hoch_} -> brich
+:bitte
+zabel34: Ja. Das habe ich damals auch gesagt. Genau so.
+> Sie hält dir den Schlüssel hin, am ausgestreckten Arm, und lässt ihn los, bevor du ihn richtig hast. Dann schließt sie die Tür und legt die Kette vor.
+-> ende
+:wahr
+willi (traurig): Der Fritz. Das war bei uns im Lokal. Ich hab nicht … ich stand an der Tür, Frau Zabel. Drei Nächte. Er wollte Wasser. Ich hab gesagt, gleich.
+zabel34: Auf dem Schein stand Herzschlag.
+willi (traurig): Es war kein Herzschlag.
+> Es ist still im Treppenhaus, bis auf die Schritte. Dann gibt sie den Schlüssel nicht dir, sondern ihm.
+zabel34: Ziehen Sie die Stiefel aus. Ich habe den Boden gestern gewischt.
+> Erst auf der Bodentreppe verstehst du sie. Barfuß hört man ihn nicht.
+-> ende
+:brich
+> Du ziehst Willi an ihr vorbei zur Bodentreppe. Sie sagt nichts. Sie macht die Tür auch nicht zu. Du hörst sie hinter euch atmen, einen Absatz lang.`,
+    kontrolle: `
+@ bahnhof | posten34 l nah ss schirm +brief | wache 30 weit ss schirm | willi mr nah hemd barhaupt angst | du r hemd barhaupt
+> Vor dem Eingang zur S-Bahn stehen zwei in Schwarz. Der eine hat eine Liste, vier Blatt, mit der Maschine geschrieben. Der andere hat einen Sonnenbrand.
+posten34: Moment, die Herren. Wohin?
+held: Nach Grünau. Baden.
+{wenn vier_socken}> Er sieht auf Willis nackte Füße. Halb Treptow läuft heute barfuß. Das stört ihn nicht.
+{wenn vier_socken}-> name
+> Er sieht auf Willis Füße. Marschstiefel, frisch gewichst, bei dreißig Grad, und darüber eine Hose, die zu kurz ist.
+posten34: Schöne Stiefel. Wo hat er die her?
+?? Willi macht den Mund auf und wieder zu. Was sagst du für ihn?
+? „Aus dem Leihhaus. Zeig ihm den Zettel.“ {vier_zettel_} -> zettel
+? „Vom Militär. Er war Soldat.“ {vier_renn} -> militaer
+:zettel
+> Er liest den Zettel zweimal. „Hier steht ein Anzug“, sagt er.
+held: Eben. Den Anzug hat er dagelassen. Für die Stiefel.
+> Der mit dem Sonnenbrand lacht. Der andere überlegt noch, und dann lacht er auch.
+-> name
+:militaer
+posten34: Dann hat er einen Militärpass.
+> Willi greift in eine fremde Hosentasche und sucht sehr lange. Der mit der Liste legt sie langsam auf den Boden, damit er beide Hände frei hat.
+-> ende
+:name
+posten34: Und der Herr heißt?
+?? Du kannst die Liste verkehrt herum lesen. Drittes Blatt, oben: Krause, Wilhelm. Was sagst du?
+{wenn zabel_wahr}? „Fritz Zabel. Mein Schwager.“ {vier_name, name_zabel} -> zabel
+? „Schulze. Otto Schulze.“ {vier_name} -> schulze
+? Nichts. Willi soll selbst antworten. {vier_renn} -> selbst
+:zabel
+> Er fährt mit dem Finger alle vier Blatt hinunter, bis ganz nach hinten, zum Z. Fritz Zabel steht nicht darauf. Der stand auf einer anderen Liste, voriges Jahr.
+posten34: In Ordnung. Viel Spaß beim Baden, Herr Zabel.
+> Willi nickt. Er ist so weiß im Gesicht, dass der mit dem Sonnenbrand ihn fragt, ob er die Hitze nicht verträgt.
+-> ende
+:schulze
+> Er fährt mit dem Finger die Liste hinunter. Einen Schulze hat er, aber der heißt Kurt.
+posten34: Schulze. Davon hatte ich heute schon drei. Gehen Sie.
+-> ende
+:selbst
+willi: Krause.
+> Er sagt es laut und deutlich, wie er es gelernt hat. Dann hört er sich selbst.`,
   },
 };
 /* ===== ZU FUSS: Schnittstelle ===== */
