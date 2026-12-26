@@ -29,7 +29,7 @@ function fliege(p, E, W, K, dt) {
   const m = p.m; if (m.schirm) return schwebt(p, E, W, K, dt); p.t += dt; p.sx = misch_(p.sx, lage(E.x, -1, 1), Math.min(1, dt * 7)); p.sy = misch_(p.sy, lage(E.y, -1, 1), Math.min(1, dt * 7));
   p.an = E.gas && p.kraft > 0 ? 1 : 0; // am Hang trägt der Wind nach oben (wz)
   p.dreh = misch_(p.dreh, p.an ? .35 + .65 * p.kraft : p.boden && !p.steht ? 0 : p.v > m.vs * .5 && !p.steht ? .22 : 0, Math.min(1, dt * (p.an ? 1.6 : 1.1)));
-  const wi = windBei(W, p.x, p.y, p.h, p.t + (p.saat || 0)), [wx, wy] = wi, wz = wi[2] + (K.D?.huegel ? ((K.hoch(p.x + 9, p.y) - K.hoch(p.x - 9, p.y)) * wx + (K.hoch(p.x, p.y + 9) - K.hoch(p.x, p.y - 9)) * wy) / 18 * Math.exp(-p.h / 45) : 0), sk = Math.sin(p.k), ck = Math.cos(p.k), schub = p.an ? Math.max(0, m.t0 - m.t1 * p.v) * p.kraft * lage((p.dreh - .3) / .5, 0, 1) : 0;
+  const wi = windBei(W, p.x, p.y, p.h, p.t + (p.saat || 0)), [wx, wy] = wi, wz = wi[2] + (K.D?.huegel ? ((K.hoch(p.x + 9, p.y) - K.hoch(p.x - 9, p.y)) * wx + (K.hoch(p.x, p.y + 9) - K.hoch(p.x, p.y - 9)) * wy) / 18 * Math.exp(-p.h / (K.D.hang || 45)) : 0) + (W.auf && !p.boden ? aufw_(W.auf, p.x, p.y, p.h + K.hoch(p.x, p.y)) : 0), sk = Math.sin(p.k), ck = Math.cos(p.k), schub = p.an ? Math.max(0, m.t0 - m.t1 * p.v) * p.kraft * lage((p.dreh - .3) / .5, 0, 1) : 0;
   p.wx = wx; p.wy = wy; const boden = h => h < m.spann * .6 ? .66 + .34 * lage(h / (m.spann * .6), 0, 1) : 1, cv = p.v / m.vs, tief = boden(p.h);
   const cNoetig = lage(1 / Math.max(.05, cv * cv * Math.cos(p.q)), 0, 1.25), aNoetig = cNoetig * (AS + A0_) - A0_;
   if (p.boden) {

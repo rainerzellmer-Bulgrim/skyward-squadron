@@ -19,10 +19,11 @@ test('Flüge: Jeder steht in der Akte, jeder Ausgang hat dort seine Marke, jeder
   for (const id in K.EINS) if (K.EINS[id].modul === 'flug') assert.ok(FL[id], id + ' gibt es nicht');
 });
 
+const SCHIRM = readFileSync(new URL('../src/k2/flug/13-schirm.js', import.meta.url), 'utf8');
 test('Flüge: Drehbücher kennen ihre Schritte, Figuren und Orte', () => {
   for (const id in FL) { const D = FL[id]; if (D.werk) continue; const da = new Set(D.ablauf.map(e => e.id)); assert.equal(da.size, D.ablauf.length, id + ': Schritt doppelt');
-    for (const e of D.ablauf) for (const w of e.wann) { const [a, b] = w.replace(/^nicht /, '').split(' '); if (a === 'seit') assert.ok(da.has(b), `${id}/${e.id}: seit ${b}`); }
-    const S = F.neuerFlug(D, 3, { stn: 'beese', w: {}, hat: () => 0, kennt: () => 1 }); for (const t of alles(D)) { const [a, b] = t.split(' '); if (a === 'zeig' && b !== 'weg') F.ortVon(S, b); if (['figur', 'geh', 'figurbei'].includes(a)) assert.ok(D.figuren[b], `${id}: Figur ${b}`); }
+    for (const e of D.ablauf) for (const w of e.wann) { const [a, b] = w.replace(/^nicht /, '').split(' '); if (a === 'seit') assert.ok(da.has(b), `${id}/${e.id}: seit ${b}`); if (a === 'war') assert.ok(!da.has(b), `${id}/${e.id}: war ${b} meint ein Ereignis, der Schritt heißt „seit ${b} 0“`); }
+    const S = F.neuerFlug(D, 3, { stn: 'beese', w: {}, hat: () => 0, kennt: () => 1 }); for (const t of alles(D)) { const [a, b] = t.split(' '); if (a === 'zeig' && b !== 'weg') F.ortVon(S, b); if (a === 'tipp' && !t.slice(5).includes(' ')) assert.ok(D.tipps?.[b] || new RegExp(`\\b${b}: \\['`).test(SCHIRM), `${id}: Hinweis ${b}`); if (['figur', 'geh', 'figurbei'].includes(a)) assert.ok(D.figuren[b], `${id}: Figur ${b}`); }
     const p = S.p; assert.ok(D.zufuss || !p.boden || F.MASCHINEN[D.masch], id); }
 });
 

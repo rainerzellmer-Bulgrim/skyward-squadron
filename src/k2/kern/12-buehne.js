@@ -183,7 +183,7 @@ function holeEinsatz(id) {
 }
 function einsatz(M, id, ab) {
   const D = M.EINSAETZE[id], L0 = B.L, kopie = JSON.stringify(L0), blatt = f => { B.m = 'blatt'; neuesBlatt('maschine'); f(); }; B.m = 'einsatz'; B.mod = M;
-  const A = M.starte(D, { touch: B.touch, leben: { stn: L0.stn, d: L0.d, w: L0.w, hat: f => !!L0.buch[f], kennt: p => !!eigen(L0, p, 'kennt') },
+  const A = M.starte(D, { touch: B.touch, leben: { stn: L0.stn, d: L0.d, w: L0.w, hat: f => !!L0.buch[f], wahr: k => L0.wahr?.[k], kennt: p => !!eigen(L0, p, 'kennt') },
     szene: (n, war, zurueck) => { const L = JSON.parse(kopie), schon = new Set(Object.keys(L.buch)); for (const k in war) if (war[k]) L.buch[k] = { d: L.d }; B.nachher = () => { B.m = 'einsatz'; zurueck(Object.fromEntries(Object.keys(L.buch).filter(k => !schon.has(k)).map(k => [k, 1]))); }; blatt(() => spielAb(ablauf(L, D.szenen[n], {}))); },
     fertig: (S, wie) => { if (wie === 'schluss') return raus(); ab.melde({ aus: wie, ...M.bericht(S, wie) }); blatt(() => spielAb(ab)); } });
   if (!A) blatt(() => { setzeZeile({ k: 'klein', t: 'Dieses Gerät kann das Flugbild nicht zeichnen. Der Flug wird erzählt.' }); B.ab = ab; hole(); });

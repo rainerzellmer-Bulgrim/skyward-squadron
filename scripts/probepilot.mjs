@@ -4,6 +4,7 @@
    Jeder Flug hat Wege (wie jemand spielt) und die Ausgänge, die dabei herauskommen müssen. */
 import { wege18, hand18, STN18 } from './probewege18.mjs';
 import { wege20, hand20, STN20 } from './probewege20.mjs';
+import { wege26, hand26, STN26 } from './probewege26.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const D = fileURLToPath(new URL('../src/k2/flug/', import.meta.url));
@@ -92,6 +93,7 @@ function malt(S, wackel, topf) {
 }
 const graebt = (S, v) => { if (S.endet || S.ph !== 'grab') return {}; if (S.bretter && S.gefahr > .72 + (1 - v) * .2) return { brett: 1 }; const nah = Math.abs(S.posten.x - S.x) < 2.6 * v; if (nah || S.horcht > 0 && v > .2 || S.luft < .35 * v || S.ruht && S.luft < .9) { S.ruht = S.luft < .9 ? 1 : 0; return {}; } S.ruht = 0; return { grab: 1 }; };
 Object.assign(WEGE, wege18({ F, RAD, weit, gas, zu, runter, heimkehr, notfeld, kampf, neben, drueber, wirf, wegen }));
+Object.assign(WEGE, wege26({ F, RAD, weit, gas, zu, runter, notfeld, neben, drueber, wirf, wegen, kampf }));
 Object.assign(WEGE, wege20({ F, RAD, weit, gas, zu, runter, notfeld, neben, drueber, wirf, wegen }));
 export const HAND = {
   zylinder: { hören: { soll: ['gehoert'], w: ['motor_gehoert'], f: S => S.ph === 'hoer' && S.t > 8 ? { nr: S.luegt } : S.ph === 'sehen' ? S.sicht === S.teil ? { tausch: 1 } : { sieh: S.teil } : S.ph === 'bau' ? { rein: F.FOLGE[S.drin] } : S.ph === 'wurf' ? { wurf: 1 } : {} }, raten: { soll: ['gefunden', 'gehoert'], f: S => S.ph === 'hoer' ? { nr: (S.t / 3 | 0) % 7 } : S.ph === 'sehen' ? S.t % 2 < 1 ? { sieh: ['kerze', 'feder', 'ring'][(S.t / 2 | 0) % 3] } : { tausch: 1 } : S.ph === 'bau' ? { rein: F.FOLGE[(S.t * 2 | 0) % 6] } : { wurf: 1 } } },
@@ -102,10 +104,11 @@ export const HAND = {
 };
 Object.assign(HAND, hand18({ F }));
 Object.assign(HAND, hand20({ F }));
+Object.assign(HAND, hand26({ F }));
 function werke(id, weg, saat) { const S = F.werkNeu(F.FLUEGE[id], saat, { stn: ['beese', 'rumpler'][saat % 2] }); while (!S.aus && S.t < 600) { F.werkTick(S, weg.f(S), .05); S.fx.length = 0; } return { aus: S.aus || 'NIE', t: S.t, S }; }
 export { F };
 export function flieg(id, weg, saat, laut) { if (HAND[id]) return werke(id, weg, saat);
-  const D = F.FLUEGE[id], genau = D.mg || D.schuetze || STN18[id] || STN20[id], fein = genau ? 2 : 8, dt = genau ? .03 : .04, L = { stn: { gleiter: 'gleiter', meldung: 'truppe', hemmung: saat % 2 ? 'eind' : 'seej', nachtflug: 'kag', riese: 'ries', bergung: 'montf', kompass: 'seef', seekampf: 'seej', winken: 'ffwest', paket: 'ffwest', wolke: 'ffwest', garros: 'ffwest', verirrt: 'ffost', cambrai: saat % 2 ? 'schl' : 'jasta', tuecher: 'schl', voss: 'jasta', seenot: 'mjs', riss: 'boel', rot: 'richt', einundvierzig: 'richt', beute: 'jasta', zirkus: 'richt', ...STN18, ...STN20 }[id] || ['beese', 'fokker', 'rumpler'][saat % 3], w: { motor: saat % 6 }, hat: () => saat % 2 === 0, kennt: () => saat % 2 === 0 }; let S = F.neuerFlug(D, saat, L), ziel = '', n = 0, bruch = 0; const gesagt = [];
+  const D = F.FLUEGE[id], genau = D.mg || D.schuetze || STN18[id] || STN20[id] || STN26[id], fein = genau ? 2 : 8, dt = genau ? .03 : .04, L = { stn: { gleiter: 'gleiter', meldung: 'truppe', hemmung: saat % 2 ? 'eind' : 'seej', nachtflug: 'kag', riese: 'ries', bergung: 'montf', kompass: 'seef', seekampf: 'seej', winken: 'ffwest', paket: 'ffwest', wolke: 'ffwest', garros: 'ffwest', verirrt: 'ffost', cambrai: saat % 2 ? 'schl' : 'jasta', tuecher: 'schl', voss: 'jasta', seenot: 'mjs', riss: 'boel', rot: 'richt', einundvierzig: 'richt', beute: 'jasta', zirkus: 'richt', ...STN18, ...STN20, ...STN26 }[id] || ['beese', 'fokker', 'rumpler'][saat % 3], w: { motor: saat % 6 }, hat: () => saat % 2 === 0, wahr: () => ['fluegel', 'motor', 'keiner'][saat % 3], kennt: () => saat % 2 === 0 }; let S = F.neuerFlug(D, saat, L), ziel = '', n = 0, bruch = 0; const gesagt = [];
   while (!S.aus && n++ < 60 * 52 * (8 / fein)) for (let i = 0; i < fein && !S.aus; i++) { if (S.schnitt) { if (laut) console.log('       --', S.schnitt.t); S.schnitt = null; S.pi = 0; } if (S.szene) { if (id === 'meldung') S.w['gz' + S.zahl.gz] = 1; else if (weg.wahl) S.w[weg.wahl] = 1; S.szene = ''; } const E = i ? S.E_ || {} : S.E_ = { x: 0, y: 0, ...weg.f(S) }; F.tick(S, E, dt); if (i === 0 && E.gas) E.gas = E.sack = E.knopf = E.pumpe = 0; for (const k of ['gas', 'sack', 'knopf', 'pumpe', 'lade', 'bx']) delete E[k]; if (S.punkt) { S.punkt = 0; const t = F.sichere(S); if (n % 2 && !D.mg) { const pi = S; S = F.lade(S.D, S.K, t); } }
     for (const f of S.fx) if (laut && /bruch|ueberz|motortot|faellt|hemmung|zersch|verwun|frei/.test(f.art)) console.log(`${S.t.toFixed(0).padStart(5)}  * ${f.art} ${f.n || ''} ${f.wie || ''} ${S.p.bruchart || ''} bei ${S.p.x | 0} ${S.p.y | 0} h ${S.p.h | 0}`); S.fx.length = 0; if (laut) { if (S.ziel !== ziel) console.log(`${S.t.toFixed(0).padStart(5)}  > ${ziel = S.ziel}`); for (const r of S.rufe) { const k = r.wer + r.t; if (!gesagt.includes(k)) { gesagt.push(k); console.log(`${S.t.toFixed(0).padStart(5)}  ${r.wer}: ${r.t}`); } } if (i === 0 && n % 36 === 0) console.log(`${S.t.toFixed(0).padStart(5)}    [${S.p.x | 0} ${S.p.y | 0} h ${S.p.h.toFixed(0)} v ${(S.p.v * 3.6).toFixed(0)}]`); } }
   return { aus: S.aus || 'NIE', t: S.t, S };

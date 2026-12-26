@@ -54,6 +54,16 @@ const MASCHINEN = {
   cl1: { n: 'Junkers CL.I', vs: KMH(84), vmax: KMH(161), e: 8.4, steig: 3, quer: 52, traege: .48, hart: 2.8, spann: 12.04, ps: 180, motor: 'reihe', mannschaft: 2, nick: [20, 34], zaeh: 46, bogen: [[60, 180, -14, 75], [-180, -60, -14, 75]] },
   f13: { n: 'Junkers F 13', vs: KMH(82), vmax: KMH(173), e: 7.4, steig: 2.3, quer: 38, traege: .78, hart: 3, spann: 14.8, ps: 185, motor: 'reihe', mannschaft: 2, zaeh: 50 },
   f13s: { n: 'Junkers F 13 auf Schwimmern', vs: KMH(84), vmax: KMH(160), e: 7, steig: 2, quer: 36, traege: .82, hart: 3, spann: 14.8, ps: 185, motor: 'reihe', mannschaft: 2, see: 1, zaeh: 50 },
+  /* 1924 bis 1932. Fokker-Grulich F.II: Hochdecker mit dicker Holzfläche, der Pilot sitzt neben der Kabine im Freien. Junkers G 24: drei Motoren, fällt einer aus, hält sie sich noch. Fokker D.XIII: 1925 für die Reichswehr gebaut und in Kisten nach Lipezk geschickt.
+     Udet Flamingo, Heinkel HE 12 (Schwimmer, vom Katapult der „Bremen“), Rohrbach Roland, zweisitziger Schulsegler der Rhön, und w1, der erfundene Entwurf von Hannes */
+  grulich: { n: 'Fokker-Grulich F.II', vs: KMH(76), vmax: KMH(170), e: 8.6, steig: 2.5, quer: 36, traege: .85, hart: 2.8, spann: 17.6, ps: 250, motor: 'reihe', mannschaft: 1, zaeh: 40 },
+  g24: { n: 'Junkers G 24', vs: KMH(94), vmax: KMH(195), e: 8.4, steig: 2.8, quer: 28, traege: 1.25, hart: 2.9, spann: 29.37, ps: 930, motor: 'reihe', mannschaft: 3, zaeh: 80 },
+  d13: { n: 'Fokker D.XIII', vs: KMH(98), vmax: KMH(271), e: 8.4, steig: 8.4, quer: 74, traege: .29, hart: 2.6, spann: 11.53, ps: 450, motor: 'reihe', mannschaft: 1, nick: [28, 46], zaeh: 34 },
+  flamingo: { n: 'Udet U 12 Flamingo', vs: KMH(66), vmax: KMH(145), e: 7.6, steig: 3, quer: 72, traege: .33, hart: 2.5, spann: 10, ps: 110, motor: 'reihe', mannschaft: 2, nick: [24, 40], zaeh: 24 },
+  he12: { n: 'Heinkel HE 12', vs: KMH(90), vmax: KMH(216), e: 8.2, steig: 3.2, quer: 40, traege: .8, hart: 3, spann: 16.8, ps: 500, motor: 'reihe', mannschaft: 2, see: 1, zaeh: 40 },
+  roland: { n: 'Rohrbach Roland', vs: KMH(98), vmax: KMH(215), e: 8.6, steig: 2.4, quer: 28, traege: 1.2, hart: 2.9, spann: 26.3, ps: 690, motor: 'reihe', mannschaft: 2, zaeh: 80 },
+  w1: { n: 'Wieland W 1', vs: KMH(70), vmax: KMH(178), e: 9.4, steig: 2.8, quer: 52, traege: .5, hart: 2.6, spann: 11.6, ps: 100, motor: 'reihe', mannschaft: 2, nick: [18, 34], zaeh: 22 },
+  segler: { n: 'Schulsegler', vs: KMH(42), vmax: KMH(110), e: 15, steig: 0, quer: 38, traege: .75, hart: 2.6, spann: 17, ps: 0, motor: 'keiner', mannschaft: 2, zaeh: 14 },
   /* Ein Mensch in der Luft: fällt, bis der Schirm aufgeht, danach pendelt er (siehe schwebt in 01-physik.js) */
   schirm: { n: 'Heinecke-Fallschirm', vs: KMH(20), vmax: KMH(200), e: 1, steig: 0, quer: 25, traege: .5, hart: 7, spann: 3, ps: 0, motor: 'keiner', mannschaft: 1, schirm: 1, zaeh: 9 },
   gleiter: { n: 'Hängegleiter', vs: KMH(30), vmax: KMH(62), e: 5.2, steig: 0, quer: 20, traege: .5, hart: 2.4, spann: 7, ps: 0, motor: 'keiner', mannschaft: 1, lauf: 1 },
