@@ -19,6 +19,10 @@ fakten: {
   lehmann_gemeldet: 'Du hast den Wart Lehmann aufgeschrieben, weil die Lampen aus waren.', lehmann_gedeckt: 'Du hast den Wart Lehmann nicht aufgeschrieben, obwohl die Lampen aus waren.', sommerfeld_rat: 'Du hast dem Kerzenhändler Sommerfeld 1933 geraten, Geld für eine Fahrkarte wegzulegen.', sommerfeld_london: 'Der Kerzenhändler Sommerfeld ist 1935 mit deiner Maschine nach England gekommen.', sommerfeld_holland: 'Der Kerzenhändler Sommerfeld ist 1935 in Holland geblieben, und du hast nichts gemeldet.', behrend_ton: 'Du hast deinem alten Funker Behrend in London von seinem Dauerton erzählt.',
   zettel_witz: 'Auf deinen Flugblättern stand 1933: „Diesen kannst du aufheben.“', zettel_namen: 'Auf deinen Flugblättern standen 1933 neun Namen aus dem Columbia-Haus.', zettel_streik: 'Auf deinen Flugblättern stand 1933: „Hitler heißt Krieg.“', zettel_da: 'Du hast 1933 über Siemensstadt Flugblätter abgeworfen, und sie kamen an.', zettel_alle: 'Deine Flugblätter fielen 1933 vor alle drei Tore von Siemensstadt.', zettel_erkannt: 'Ein Pförtner in Siemensstadt hat 1933 dein Flugzeug erkannt.', zettel_weiter: 'Ihr habt weiter Flugblätter gedruckt, nachdem der Dreher Noack verhaftet worden war.', noack_geld: 'Du hast der Frau des verhafteten Drehers Noack Geld gebracht.',
   august_tor: 'Du hast 1933 zweiundvierzig Tage lang am Tor des Columbia-Hauses nach deinem Vater gefragt.', august_wart: 'Du hast nichts getan, als dein Vater 1933 in Haft war.', hof_zeichen: 'Du hast deinem Vater 1933 mit dem Gashebel ein Zeichen in den Hof gegeben.', hof_dritt: 'Wegen deines Zeichens mussten die Gefangenen im Columbia-Haus stehen, bis es dunkel war.', hof_still: 'Du bist 1933 still über den Hof des Columbia-Hauses geflogen.',
+  klopf_tot: 'Du hast im Columbia-Haus einem Unbekannten durch die Wand geklopft, dass sein Bruder tot ist.', klopf_lebt: 'Du hast im Columbia-Haus einem Unbekannten durch die Wand geklopft, dass sein Bruder lebt. Er war tot.', klopf_still: 'Im Columbia-Haus hat dich ein Unbekannter durch die Wand nach seinem Bruder gefragt, und du hast nicht geantwortet.', klopf_ertappt: 'Du hast im Columbia-Haus geklopft, während der Posten vor der Tür stand.', klopf_nein: 'Im Columbia-Haus hat es an deine Wand geklopft, und du hast nicht zurückgeklopft.',
+  ei_drei: '1935 haben du, ein Drucker und fünf Eier drei Pässe gestempelt. Alle drei hielten.', ei_zug: 'Du bist 1935 mit einem schlechten Pass im selben Zug gefahren, damit ihn keiner genau ansieht.', ei_wartet: 'Du hast 1935 einen schlechten Pass verbrennen lassen, statt ihn zu wagen.', ei_wagt: 'Du hast 1935 jemanden mit einem schlechten Pass zur Grenze fahren lassen.',
+  schicht_unfall: 'In deinem Werk hat 1934 die dritte Schicht einen Mann die Hand gekostet.', schicht_heil: 'In deinem Werk ist 1934 niemand in eine Maschine geraten.', schicht_namen: 'Du hast dem Betriebsobmann 1934 drei Namen genannt.', schicht_schweigt: 'Du hast dem Betriebsobmann 1934 gesagt, bei dir meckere keiner.', schicht_papier: 'Ende 1934 lag dein Schrank voller Wechsel einer Firma, die es nicht gab.', schacht_gesagt: 'Du hast deinen Arbeitern 1934 gesagt, wofür das Loch im Schulflugzeug ist.', schacht_karten: 'Du hast deinen Arbeitern 1934 gesagt, das Loch im Schulflugzeug sei für die Kartentasche.', lehmkuhl_tor: 'Du hast Lehmkuhl, der an deiner Presse die Hand verlor, ans Werktor gesetzt.',
+  blatt_willi: 'Du hast Willi 1934 aus dem Gedächtnis gewarnt, weil sein Name auf einem braunen Blatt stand.', blatt_sa: 'Du hast 1934 auch einen Mann von der SA gewarnt.', blatt_kind: 'Du hast 1934 am Telefon einem Kind buchstabiert, dass sein Vater fortfahren muss.', blatt_aerztin: 'Du hast 1934 die Ärztin Hella Marcus gewarnt.', blatt_weg: 'Du hast 1934 im Luftfahrtministerium ein Blatt aus einer Geheimakte gegessen.', blatt_falsch: 'Du hast 1934 am Telefon den Falschen gewarnt.', stimme_ertappt: 'Das Forschungsamt hat 1934 deine Stimme mit einem abgehörten Anruf verglichen.',
   koffer_batterie: 'Der Koffer von Dr. Kronthal lag im Batteriekasten der Ju 52.', koffer_heck: 'Der Koffer von Dr. Kronthal lag hinten im Rumpf der Ju 52.', koffer_post: 'Der Koffer von Dr. Kronthal steckte in einem Postsack.', koffer_ranzen: 'Die Löffel von Dr. Kronthal lagen im Schulranzen seines Sohnes.', koffer_gefunden: 'Der Zollfahnder Quast hat im Flug den Koffer von Dr. Kronthal gefunden.', koffer_drueben: 'Du hast den Koffer von Dr. Kronthal in die Schweiz gebracht.', koffer_trotz: 'Du bist weiter in die Schweiz geflogen, obwohl ein Zollfahnder verlangte, dass du umkehrst.', koffer_zurueck: 'Du bist umgekehrt, und Dr. Kronthal wurde in Böblingen verhaftet.', loeffel: 'In der Schublade deiner Mutter liegt ein silberner Löffel, der zu keinem anderen passt.',
   fracht_gewitter: 'Du bist in der Nacht zum 2. Juli 1934 mit Absicht durch ein Gewitter geflogen.', fracht_befehl: 'Ein Sturmführer der SS hat dir 1934 selbst befohlen, in Erfurt zu landen.', fracht_spaet: 'Du hast sechs Gefangene erst am 2. Juli 1934 nach Berlin gebracht, als nicht mehr geschossen wurde.', fracht_ausrede: 'Du hast 1934 einen Öldruckfehler ins Bordbuch geschrieben, den es nicht gab.', fracht_frueh: 'Du hast am 1. Juli 1934 sechs Gefangene pünktlich nach Berlin geflogen.', wuttke_lebt: 'Der SA-Mann Wuttke lebt, weil du 1934 zu spät gekommen bist.', wuttke_tot: 'Der SA-Mann Wuttke wurde in Lichterfelde erschossen. Du hast ihn hingeflogen.',
   grenz_drueben: 'Du bist 1934 mit einem Segelflugzeug in der Tschechoslowakei gelandet.', grenz_diesseits: 'Du bist 1934 mit einem Segelflugzeug kurz vor der tschechischen Grenze gelandet.', grenz_kuppe: 'Peters letzter Flug hat 1934 fünf Minuten gedauert.', grenz_weg: 'Du hast deinen Schüler Peter 1934 ohne Motor über die Grenze gebracht.', peter_drueben: 'Dein Schüler Peter ist 1934 in Eger geblieben.', peter_bahn: 'Dein Schüler Peter ist 1934 mit der Bahn nach Prag gefahren.',
@@ -51,6 +55,30 @@ einsaetze: {
     { g: 1.4, aus: 'heim', w: 'hof_still', zahl: {}, t: 'Dreimal in dieser Woche fliegst du über den Hof, und dreimal hast du die Hand am Gashebel. Der Kopilot neben dir stellt die Trimmung ein. Du lässt die Motoren laufen, wie sie laufen.' },
     { g: 0.3, aus: 'not', w: 'hof_zeichen', zahl: {}, t: 'Am Montag nimmst du über dem Hof dreimal kurz das Gas weg. Beim dritten Mal kommt der mittlere Motor nicht wieder.' },
     { g: 0.15, aus: 'bruch', w: 'hof_zeichen', zahl: {}, t: 'Am Montag nimmst du über dem Hof dreimal kurz das Gas weg. Du siehst dabei hinunter. Man soll beim Landen nicht hinuntersehen.' } ] },
+  klopf: { modul: 'flug', n: 'Klopfzeichen', art: 'Werkbank', wahl: ['Zuhören, zählen und zurückklopfen.', 'Die Nächte nur erzählen lassen.'], laedt: 'Im Gang geht das Licht aus …', probe: { stn: 'haft' },
+    schluss: 'Im Leben von Hannes Wieland kommen diese Nächte 1933 oder 1934, wenn er im Columbia-Haus sitzt.', meldet: 'klopf_tot klopf_lebt klopf_still klopf_ertappt', raffer: [
+    { g: 1.6, aus: 'tot', w: 'klopf_tot', zahl: {}, t: 'Links sitzt ein Alter, der fragt, wer du bist. Rechts fragt einer nach Paul, und der Alte weiß es: tot. Du sitzt dazwischen, eine ganze Stunde lang. Dann klopfst du nach rechts drei Buchstaben.' },
+    { g: 1.4, aus: 'lebt', w: 'klopf_lebt', zahl: {}, t: 'Links sitzt ein Alter, der fragt, wer du bist. Rechts fragt einer nach Paul, und der Alte weiß es: tot. Du sitzt dazwischen, eine ganze Stunde lang. Dann klopfst du nach rechts vier Buchstaben: lebt.' },
+    { g: 1, aus: 'still', w: 'klopf_still', zahl: {}, t: 'Links sitzt ein Alter, der fragt, wer du bist. Rechts fragt einer nach Paul, und der Alte weiß es: tot. Du legst die Hand an die rechte Wand und klopfst nicht.' },
+    { g: .8, aus: 'ertappt', w: 'klopf_ertappt', zahl: {}, t: 'Links sitzt ein Alter, der fragt, wer du bist. Du bist so stolz auf deinen ersten ganzen Satz, dass du den Posten vor der Tür nicht bemerkst.' } ] },
+  ei: { modul: 'flug', n: 'Das Ei', art: 'Werkbank', wahl: ['Die Ärmel hochkrempeln und stempeln.', 'Die Nacht nur erzählen lassen.'], laedt: 'Das Wasser kocht …', probe: { stn: 'netz' },
+    schluss: 'Im Leben von Hannes Wieland kommt diese Nacht 1935 oder 1936, wenn er Verfolgten hilft.', meldet: 'ei_drei', raffer: [
+    { g: 1.2, aus: 'gut', w: 'ei_drei', zahl: { gut: 3, schlecht: -1 }, t: 'Das Ei muss hart sein und warm, und die Hand darf nicht zittern. Es hebt den Stempel von einem echten Papier ab und legt ihn auf ein falsches. Um drei Uhr früh liegen drei Pässe auf dem Tisch, und an keinem sieht man etwas.' },
+    { g: 2, aus: 'knapp', w: '', zahl: { gut: 2, schlecht: 1 }, t: 'Das Ei muss hart sein und warm, und die Hand darf nicht zittern. Beim zweiten Pass zittert sie. Der Kreis hat einen Knick, genau dort, wo das Foto anfängt.' },
+    { g: 1.2, aus: 'knapp', w: '', zahl: { gut: 1, schlecht: 0 }, t: 'Das Ei muss hart sein und warm, und die Hand darf nicht zittern. Du brauchst zwei Eier, um das zu lernen. Danach reicht es noch für einen guten Pass.' },
+    { g: .5, aus: 'schlecht', w: '', zahl: { gut: 0, schlecht: 0 }, t: 'Das Ei muss hart sein und warm, und die Hand darf nicht zittern. Um drei Uhr früh habt ihr fünf Eier gegessen und keinen Pass.' } ] },
+  schicht: { modul: 'flug', n: 'Drei Schichten', art: 'Werkbank', wahl: ['Das Jahr selbst einteilen.', 'Das Jahr nur erzählen lassen.'], laedt: 'Die Sirene ruft zur Frühschicht …', probe: { stn: 'werk33' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieses Jahr 1934, wenn er im Flugzeugwerk arbeitet.', meldet: 'schicht_unfall schicht_heil schicht_namen schicht_schweigt schicht_papier', raffer: [
+    { g: 1.6, aus: 'soll', w: 'schicht_unfall, schicht_schweigt', zahl: { ruempfe: 208, unfaelle: 1 }, t: 'Ab Mai laufen drei Schichten. Im August gerät früh um halb fünf ein Mann mit der Hand in die Presse. Er heißt Lehmkuhl. Im Dezember stehen zweihundertacht Rümpfe in der Halle.' },
+    { g: 1, aus: 'soll', w: 'schicht_unfall, schicht_namen', zahl: { ruempfe: 214, unfaelle: 1 }, t: 'Ab Mai laufen drei Schichten. Der Betriebsobmann will drei Namen von Leuten, die meckern, und du nennst sie ihm. Im August gerät früh um halb fünf ein Mann mit der Hand in die Presse. Im Dezember stehen zweihundertvierzehn Rümpfe in der Halle.' },
+    { g: 1.4, aus: 'fehlt', w: 'schicht_heil, schicht_schweigt', zahl: { ruempfe: 163, unfaelle: 0 }, t: 'Du lässt Gitter vor die Pressen schrauben und bleibst bei zwei Schichten. Der Betriebsobmann will Namen und bekommt keine. Im Dezember stehen hundertdreiundsechzig Rümpfe in der Halle, und jeder im Werk hat noch alle Finger.' },
+    { g: .7, aus: 'leer', w: 'schicht_papier, schicht_schweigt', zahl: { ruempfe: 121, unfaelle: 0 }, t: 'Das Ministerium zahlt mit Wechseln, und du legst sie in den Schrank, weil sie Zinsen bringen. Im Oktober ist der Schrank voll und die Lohnkasse leer.' } ] },
+  blatt: { modul: 'flug', n: 'Braune Blätter', art: 'Werkbank', wahl: ['Lesen, merken und den Hut nehmen.', 'Die drei Abende nur erzählen lassen.'], laedt: 'Der Registrator schließt den Schrank auf …', probe: { stn: 'rlm' },
+    schluss: 'Im Leben von Hannes Wieland kommen diese Abende im Juni 1934, wenn er im Luftfahrtministerium sitzt.', meldet: 'blatt_willi blatt_sa blatt_kind blatt_aerztin blatt_weg blatt_falsch', raffer: [
+    { g: 1.2, aus: 'gut', w: 'blatt_sa, blatt_kind, blatt_aerztin, blatt_weg', zahl: { gewarnt: 7, falsch: 0 }, t: 'Drei Abende lang trägst du Namen und Hausnummern im Kopf durch die Kontrolle und rufst sie aus einer Zelle am Potsdamer Platz an. Am dritten Abend geht ein Kind ans Telefon, und du buchstabierst ihm „fortfahren“. Es sind sieben von elf.' },
+    { g: 1.6, aus: 'knapp', w: 'blatt_aerztin', zahl: { gewarnt: 4, falsch: 0 }, t: 'Drei Abende lang trägst du Namen und Hausnummern im Kopf durch die Kontrolle und rufst sie aus einer Zelle am Potsdamer Platz an. Es sind vier von elf. Die anderen sieben kannst du bis heute auswendig.' },
+    { g: 1, aus: 'knapp', w: 'blatt_falsch', zahl: { gewarnt: 2, falsch: 2 }, t: 'Drei Abende lang trägst du Namen und Hausnummern im Kopf durch die Kontrolle. Zweimal verwechselst du eine Straße, und einmal sagt am anderen Ende jemand: Das werde ich melden.' },
+    { g: .8, aus: 'erkannt', w: 'blatt_kind, blatt_sa, blatt_falsch', zahl: { gewarnt: 5, falsch: 1 }, t: 'Drei Abende lang rufst du aus derselben Zelle am Potsdamer Platz an. Am zweiten Abend liegt dein eigener Anruf als braunes Blatt auf deinem Tisch, am dritten steht am Rand: Stimme vergleichen.' } ] },
   versteck: { modul: 'flug', n: 'Unter Sitz 4', art: 'Werkbank', wahl: ['Das Werkzeug nehmen und ein Versteck suchen.', 'Die Nacht nur erzählen lassen.'], laedt: 'Behrend hängt eine Decke vor das Fenster …', probe: { stn: 'lh33' },
     schluss: 'Im Leben von Hannes Wieland kommt diese Nacht im Sommer 1933, wenn er für die Lufthansa fliegt.', meldet: 'koffer_batterie koffer_heck koffer_post koffer_ranzen', raffer: [
     { g: 2, aus: 'gut', w: 'koffer_batterie', zahl: {}, t: 'Unter dem Gang liegt der Kasten für die Batterien, und eine davon ist ausgebaut. Du legst die Löffel in Filz, damit nichts klappert, und schraubst den Deckel mit denselben alten Schrauben zu, Schlitz an Schlitz. Es ist halb zwei.' },
@@ -670,6 +698,206 @@ mertens_amt: Ich hole mir jetzt ein Glas Wasser. Mit dem Bein dauert das fünf M
 @ strasse | alte ml | du mr | herr l weit +buch
 > Niemand sagt etwas. Beim Hinausgehen berührt dich eine alte Frau kurz am Ärmel. Ein Mann schreibt etwas auf seine Zigarettenschachtel.
 ` },
+{ id: 'klopfzeichen', art: 'fest', ort: 'Columbia-Haus', zeit: '1933-07..1934-12', bei: 'haft', held: 'alle', wenn: 'stn = haft', t: `
+# Klopfzeichen
+@ zelle nacht | du m sitzt
+> Nach der letzten Zählung wird es im Columbia-Haus dunkel, aber nicht still. In den Putz neben deiner Pritsche hat jemand ein Kästchen gekratzt, fünf mal fünf Buchstaben. Darunter steht: Erst Reihe, dann Platz.
+> Du hast es für Langeweile gehalten. Heute Nacht [held = lene ? zittert unter deiner Hand der Putz. Einmal, zweimal, Pause | klopft es links von dir. Einmal, zweimal, Pause]. Das Kästchen ist ein Alphabet.
+?? Wen sie beim Klopfen erwischen, den holen sie in den Keller. Antwortest du?
+? Ja. Du legst die Knöchel an die Wand. -> wand
+?> Der Putz ist kalt und ein wenig feucht. Du bist nicht der Erste, der hier klopft: An der Stelle ist er blank.
+? Nein. Du ziehst dir die Decke über den Kopf. {klopf_nein, nerven +1} -> nein
+?> Es klopft noch eine Weile. Dann klopft es woanders.
+:wand
+! klopf
+:tot
+{dann klopf_tot, wissen +1, nerven +1}
+{wenn held = hannes}{dann folge paul46 1946-02..1948}
+@ zelle | du m sitzt
+> Am nächsten Morgen holen sie ihn von rechts zum Verhör, und am übernächsten auch. Er kommt jedes Mal zurück und klopft ein einziges Wort: DA. Mehr will er nicht sagen, und du fragst nicht.
+> Am Freitag bleibt seine Tür offen. Du siehst im Vorbeigehen eine gefaltete Decke, so ordentlich, als käme jemand Neues.
+-> nachwort
+:lebt
+{dann klopf_lebt, nerven +2}
+{wenn held = hannes}{dann folge paul46 1946-02..1948}
+@ zelle nacht | du m sitzt
+> Er klopft jetzt jeden Abend, immer dasselbe: NACHT PAUL. Weil du nicht weißt, wohin damit, gibst du es nach links weiter. Der Alte wartet jedes Mal einen Augenblick, dann antwortet er: NACHT.
+> Nach neun Abenden bleibt die rechte Wand stumm. Der Alte klopft trotzdem weiter gute Nacht, und du auch.
+-> nachwort
+:still
+{dann klopf_still, nerven +2, schuld +1}
+{wenn held = hannes}{dann folge paul46 1946-02..1948}
+@ zelle | du m sitzt
+> Im Waschraum stehst du am nächsten Morgen neben vier Männern. Einer von ihnen muss es sein. Sie waschen sich die Gesichter, einer nach dem anderen, und jeder sieht dich kurz an. Reden ist verboten. Du bist froh darüber und schämst dich dafür.
+-> nachwort
+:ertappt
+{dann akte +1, nerven +2}
+@ keller nacht | ss l nah | du mr sitzt
+> Drei Nächte im Keller, ohne Pritsche, ohne Licht. Als sie dich wieder nach oben bringen, sind deine Knöchel verbunden, damit du es nicht noch einmal versuchst.
+> In der ersten Nacht klopft es links, sehr leise: DA. Du nimmst den Ellbogen.
+-> nachwort
+:nein
+@ zelle | du m sitzt
+> Eine Woche später liegt in deiner Suppe ein kleines Stück Papier. Darauf steht mit Bleistift: „Macht nichts. Ich habe am Anfang auch nicht.“
+:nachwort
+# Was davon stimmt
+> Das Columbia-Haus hatte 156 Zellen. Seit Juli 1933 hielt die Gestapo dort Menschen fest, die meisten ohne Urteil, und misshandelte sie. Manche haben es nicht überlebt.
+> Das Klopfalphabet mit fünf mal fünf Feldern ist aus vielen Gefängnissen überliefert, zuerst aus dem Russland der Zaren. Dass es im Columbia-Haus benutzt wurde, ist nicht belegt. Beide Nachbarn und Paul sind erfunden.
+` },
+{ id: 'ei35', art: 'fest', ort: 'Berlin-Moabit', zeit: '1935-02..1936-06', bei: 'berlin', held: 'alle', wenn: 'stn = netz', t: `
+# Das Ei
+@ kueche nacht +tisch | wenzel35 l nah | abbott 34 weit | du r
+> Moabit, vier Treppen hoch, die Vorhänge sind zu. Auf dem Herd steht ein Topf mit Wasser, auf dem Tisch liegen drei Pässe. Sie sind echt. Drei Leute haben sie Miss Abbott geschenkt und danach bei der Polizei gemeldet, sie hätten sie verloren.
+> Die Fotos darin sind neu, und auf jedem Foto fehlt ein Stück vom Stempel. An der Grenze sehen sie genau dorthin.
+wenzel35: Man nimmt ein hartes Ei. Warm hebt es die Farbe ab, von einem echten Stempel, und legt sie woanders wieder hin. Ich habe früher Hochzeitskarten gedruckt. Da war ich auch schon gegen Pfuscherei.
+> Er hält die Hände über den Dampf. Sie sind krumm von der Gicht, und sie zittern. Dann sieht er deine an.
+?? Am Donnerstag fahren drei Menschen damit. Machst du es?
+? Ja. „Zeigen Sie mir, wie.“ -> topf
+?> Er legt fünf Eier ins Wasser, sehr vorsichtig. „Fünf für drei“, sagt er. „Mehr hatte die Frau vom Milchladen nicht, und sie hat schon komisch gefragt.“
+? „Ich verderbe es nur. Machen Sie es selbst.“ {nerven +1} -> selbst
+?> „Dann halten Sie wenigstens die Lampe“, sagt er.
+:topf
+! ei
+:gut
+{dann gerettet +3, ruf_grund +1}
+{wenn held = hannes}{dann folge ilse46 1946-08..1947}
+@ bahnhof abend | behnke35 26 +koffer | rosenow35 46 +koffer | silber35 64 +koffer | du r weit
+> Am Donnerstagabend stehen auf Bahnsteig drei ein Karl Ahrens, eine Grete Thiel und ein Otto Wendland, jeder für sich, und kennen einander nicht. Du kaufst dir am Kiosk eine Zeitung und siehst zu, wie der Zug abfährt.
+> In der Woche darauf bekommt Miss Abbott drei Ansichtskarten aus Straßburg. Auf jeder steht nur: Das Wetter ist schön.
+-> nachwort
+:knapp
+{wenn hier.gut = 2}{dann gerettet +2}
+{wenn hier.gut = 1}{dann gerettet +1}
+{wenn held = hannes}{dann folge ilse46 1946-08..1947}
+@ kueche nacht +tisch | abbott l nah | wenzel35 ml weit | du r
+{wenn hier.gut = 2}> Zwei Pässe sind gut. Der dritte hat einen Fehler, den man sieht, wenn man ihn sucht.
+{wenn hier.gut = 1}> Ein Pass ist gut. Die beiden anderen haben Fehler, die man sieht, wenn man sie sucht.
+abbott: Der Zug fährt am Donnerstag. Der nächste Schleuser hat erst in zwei Wochen wieder Zeit. Und jeden Tag kann jemand klingeln.
+?? Sie sieht dich an, weil es deine Hand war. Was soll mit dem schlechten Pass geschehen?
+? „Verbrennen. Wir machen einen neuen.“ {ei_wartet, nerven +1, gerettet +1} -> nachwort
+?> Sechzehn Tage im Papierlager, zwischen Hochzeitskarten. Am vierzehnten fragt die Hauswartsfrau, wer da nachts hustet. Am sechzehnten ist der neue Pass fertig, und er ist gut.
+? „Er wird benutzt, und ich fahre im selben Abteil mit.“ {ei_zug, akte +1, ruf_grund +2, gerettet +1} -> nachwort
+?> An der Grenze fällt dir der Koffer aus dem Netz, dem Beamten genau vor die Füße: elf Paar Socken, ein Glas Senf und kein Deckel. Er stempelt den schlechten Pass mit einer Hand und wischt sich mit der anderen den Senf vom Stiefel.
+? „Er wird benutzt. Hierbleiben ist auch gefährlich.“ {ei_wagt, schuld +2} -> nachwort
+?> In der Woche darauf fehlt eine Ansichtskarte. Miss Abbott stellt die anderen auf das Fensterbrett und lässt eine Lücke.
+:schlecht
+{dann nerven +2}
+@ kueche nacht | abbott l nah | wenzel35 ml weit | du r
+> Miss Abbott legt die drei Pässe in den Ofen, einen nach dem anderen, und wartet, bis sie ganz schwarz sind. Dann kocht sie Tee. „In drei Wochen“, sagt sie. Es sind dann nur noch zwei, die einen brauchen.
+-> nachwort
+:selbst
+{dann gerettet +2}
+@ kueche nacht +tisch | wenzel35 l nah | du r
+> Er braucht für jeden Pass fast eine Stunde, und bei jedem hält er den Atem an. Zwei werden gut. Den dritten hält er lange unter die Lampe, dann reißt er ihn durch. Einer muss warten, und du hast die Lampe gehalten.
+:nachwort
+# Was davon stimmt
+> Nach 1933 halfen viele kleine Gruppen Verfolgten über die Grenzen, darunter die Quäker mit ihrem Büro in Berlin. Pässe wurden gefälscht, geliehen und als verloren gemeldet.
+> Dass man einen Stempel mit einem warmen Ei übertragen kann, wird oft erzählt. Einen Beleg für einen bestimmten Fall in Berlin haben wir nicht gefunden. Wenzel und die drei Reisenden sind erfunden.
+` },
+{ id: 'schicht34', art: 'fest', ort: 'Berlin', zeit: '1934-12-10..1934-12-22', bei: 'berlin', wenn: 'stn = werk33', t: `
+# Drei Schichten
+@ fabrik +tisch | tiedge l nah froh +brief | grothe34 ml weit | du r anzug
+> Im Dezember 1934 liegt das ganze Jahr als Stapel auf deinem Tisch: acht Einteilungen, eine für je sechs Wochen, mit Bleistift geschrieben. Wie viele Schichten, wie viele Leute, was das Werk mit seinem Geld macht.
+> Angefangen hat es im Januar. Zweihundert Rümpfe wollte das Ministerium bis Weihnachten.
+tiedge: Bezahlt wird mit Wechseln, von einer Metallurgischen Forschungsgesellschaft. Suchen Sie die nicht im Telefonbuch. Die Reichsbank kennt sie, das genügt.
+> Es ist eine Firma, die es nur auf dem Papier gibt. So sieht im Ausland niemand, wie viel hier für Waffen ausgegeben wird.
+?? Meister Grothe sah damals nicht Tiedge an, sondern dich. Tiedge fragte: „Wer teilt mir das ein?“ Was hast du geantwortet?
+? „Ich. Einer muss rechnen, der die Maschinen kennt.“ -> halle
+?> Grothe gab dir seinen Bleistift. „Den werden Sie brauchen“, sagte er. „Hinten ist ein Radiergummi dran. Den auch.“
+? „Ich bin Flieger, kein Buchhalter.“ {ruf_partei -1} -> nein
+?> Tiedge zuckte mit den Schultern. Dann machte es eben einer, der die Maschinen nicht kannte.
+:halle
+! schicht
+:soll
+{dann geld +3, ruf_partei +1}
+@ fabrik | fahne 80 74 s90 | tiedge l nah froh +glas | grothe34 ml weit ernst | du r anzug
+> Jetzt stehen §ruempfe Rümpfe in der Halle, mehr als bestellt. Tiedge hält eine Rede, in der achtmal das Wort „Schulflug“ vorkommt. Bei jedem Mal lachen zwei Herren aus dem Ministerium.
+-> ende_
+:fehlt
+{dann ruf_partei -1}
+@ fabrik | tiedge l nah zorn +brief | grothe34 ml weit | du r anzug
+> Jetzt stehen §ruempfe Rümpfe in der Halle, zweihundert waren bestellt. Tiedge bekommt einen Brief aus dem Ministerium und liest ihn dir im Stehen vor. Die Leute gehen trotzdem um vier nach Hause.
+-> ende_
+:leer
+{dann geld -2, nerven +1}
+@ fabrik abend | arbeiter 20 weit | arbeiter 34 weit | tiedge ml nah angst | du r anzug
+> Zwei Freitage lang gab es keinen Lohn. Dann schickte die Reichsbank einen Herrn mit einer Tasche, und Tiedge unterschrieb, dass ihm das Werk nur noch zur Hälfte gehört. Die andere Hälfte gehört jetzt jemandem, der ganz sicher keine Schulflugzeuge baut.
+:ende_
+{wenn hier.schicht_namen}{dann folge wirsing46 1946-03..1947}
+{wenn hier.schicht_namen}> Von den dreien, deren Namen du aufgeschrieben hast, war einer nach zwei Wochen wieder da. Er redet mit niemandem mehr. Die Plätze der beiden anderen sind neu besetzt.
+{wenn hier.schicht_unfall}-> hand
+@ fabrik abend +tisch | grothe34 l nah +brief | arbeiter 40 weit | arbeiter 54 weit | du r anzug
+grothe34: Die Leute fragen, was das Loch im Boden soll. Vier Bomben passen da hinein. Was sag ich ihnen?
+?? Auf der Zeichnung steht nichts. In der Halle sind vierhundert Leute. Was sagst du ihm?
+? „Kartentasche.“ {schacht_karten, schuld +1} -> nachwort
+?> Er schreibt es mit Kreide an den ersten Rumpf. Am nächsten Morgen hat jemand darunter geschrieben: „Für sehr große Karten.“
+? „Die Wahrheit. Sie nieten sie ja schon.“ {schacht_gesagt, akte +1, ruf_grund +1} -> nachwort
+?> Er sagt es ihnen in der Pause. Keiner legt den Hammer weg. Einer fragt, ob es für Bomben eine Zulage gibt. Dann lacht er als Einziger.
+:hand
+{dann folge lehmkuhl46 1946-02..1947}
+@ fabrik schnee | lehmkuhl34 l traurig | du r anzug nah
+> Kurz vor Weihnachten steht Lehmkuhl am Werktor, den rechten Ärmel mit einer Sicherheitsnadel zugesteckt. Ein Nieter mit einer Hand ist kein Nieter, hat Tiedge gesagt. Die Versicherung schreibt, er sei eingeschlafen.
+lehmkuhl34: Ich will nichts geschenkt. Aber ich kann nicht zu Hause sitzen, bis die Kinder groß sind.
+?? Du hast die dritte Schicht eingeteilt. Was sagst du ihm?
+? „Fangen Sie Montag als Pförtner an.“ {lehmkuhl_tor, ruf_grund +1} -> nachwort
+?> Tiedge tobt eine Viertelstunde. Danach grüßt er jeden Morgen einen Pförtner, der die Mütze mit der linken Hand zieht.
+? Ihm geben, was du in der Tasche hast. {geld -1} -> nachwort
+?> Er zählt es nicht. Er sagt danke und geht, und du weißt, dass du ihm damit gesagt hast, er soll nicht wiederkommen.
+? „Die Versicherung hat recht. Sie sind eingeschlafen.“ {schuld +2} -> nachwort
+?> „Ja“, sagt er. „In der elften Nacht.“ Dann setzt er sich die Mütze auf, was mit einer Hand eine Weile dauert.
+:nein
+@ fabrik abend | arbeiter 20 weit | arbeiter 36 weit | tiedge ml +brief | du r
+> Der neue Mann kam aus einer Schuhfabrik und teilte drei Schichten ein. Seit dem Herbst fehlt einem Nieter die rechte Hand. Du warst an dem Tag auf dem Platz und hast eine der Maschinen eingeflogen. Am Boden der Kabine ist ein Loch, für das es keine Bezeichnung gibt.
+:nachwort
+# Was davon stimmt
+> Das Reich bezahlte einen großen Teil der Aufrüstung mit Mefo-Wechseln, benannt nach einer Scheinfirma. Sie liefen sechs Monate, wurden immer wieder verlängert und tauchten in keinem öffentlichen Haushalt auf. Die Gewerkschaften waren seit dem 2. Mai 1933 zerschlagen.
+> Bomber wurden anfangs als Verkehrs- oder Schulflugzeuge bestellt. Das Werk, seine Zahlen, Grothe, Lehmkuhl und der Obmann sind erfunden.
+` },
+{ id: 'blatt34', art: 'fest', ort: 'Berlin', zeit: '1934-06-27', bei: 'berlin', wenn: 'stn = rlm', t: `
+# Braune Blätter
+@ buero abend +schreibtisch | registratur34 l +brief | du r anzug barhaupt
+> Unter dem Dach des Luftfahrtministeriums sitzt eine Abteilung, die Forschungsamt heißt und nicht forscht. Sie hört Telefone ab. Was sie hört, wird auf braunes Papier getippt.
+registratur34: Zwei von meinen Leuten haben Masern. Sie sind als zuverlässig gemeldet, Herr Wieland. Drei Abende, nur abheften. Und nicht lesen.
+> Du liest das oberste Blatt, während er noch redet. Ein Name, eine Straße, eine Hausnummer. Am Rand steht mit Bleistift: Zugriff morgen, 5 Uhr.
+?? Mitnehmen kann man hier nichts, am Tor sehen sie in jede Tasche. In den Kopf sehen sie nicht. Was tust du?
+? Lesen, merken und danach telefonieren. -> tisch
+?> Du sagst dir den Namen vor, wie früher die Vokabeln. Straße, Nummer, Straße, Nummer. Der Registrator wünscht dir einen ruhigen Abend.
+? Abheften. Nicht lesen. {schuld +1, wissen +1} -> ordentlich
+?> Es geht erstaunlich leicht. Man muss die Blätter nur umdrehen, bevor man sie locht.
+:tisch
+! blatt
+:gut
+{dann ruf_grund +2, gerettet +2, nerven +1}
+-> sonnabend
+:knapp
+{dann ruf_grund +1, gerettet +1, nerven +1}
+-> sonnabend
+:erkannt
+{dann stimme_ertappt, akte +2, nerven +2}
+@ buero nacht +schreibtisch | kriminaler l nah +brief | beamter 34 weit | du r anzug barhaupt
+> Ein Zimmer mit Teppich an den Wänden. Du sollst einen Satz vorlesen: „Fahren Sie heute noch.“ Du liest ihn viermal. Ein Mann mit Kopfhörern schreibt jedes Mal etwas auf, und beim vierten Mal sieht er dich an.
+kriminaler: Ihre Hand zittert, Herr Wieland.
+?? Auf dem Tisch liegt ein braunes Blatt, die Schrift nach unten. Was sagst du?
+? „Masern. Die gehen hier um.“ {nerven +1} -> sonnabend
+?> Die beiden rücken mit ihren Stühlen zurück. Der mit den Kopfhörern schreibt: ähnlich, aber nicht sicher. Es bleibt in deiner Akte, mit Bleistift.
+? „Das ist ein scheußlicher Satz. Bei Ihnen zittert keiner?“ {akte +1, ruf_grund +1} -> sonnabend
+?> Es ist sehr still in dem Zimmer mit den Teppichen. Der mit den Kopfhörern nimmt sie ab. Er streicht etwas durch, du siehst nicht, was. „Gehen Sie nach Hause“, sagt er.
+:sonnabend
+{wenn hier.blatt_kind | hier.blatt_aerztin}{dann folge blatt46 1946-04..1948}
+@ strasse | auto 24 80 s100 | auto 44 78 s90 | du r anzug barhaupt
+> Am Sonnabend, dem 30. Juni, fahren um fünf Uhr früh die Wagen los. Es sind mehr, als auf deinen Blättern standen.
+{wenn hier.blatt_sa}> Auch vor der Tür eines Mannes von der SA warten sie vergeblich. Du hast ihn gewarnt wie die anderen. Im letzten Sommer hat er selbst noch Leute aus ihren Wohnungen geholt.
+{wenn hier.blatt_falsch}> Einer von den Falschen hat deinen Anruf wirklich gemeldet. Er wird dafür einen Brief mit Dank bekommen und zwei Karten für die Oper.
+{wenn hier.gewarnt < 11}> Von denen, die du nicht erreicht hast, weißt du noch jede Hausnummer. Du sagst sie dir vor, beim Rasieren.
+-> nachwort
+:ordentlich
+@ strasse | auto 24 80 s100 | du r anzug barhaupt
+> Am Sonnabend, dem 30. Juni, fahren die Wagen los. Du hast keinen einzigen Namen gelesen, das sagst du dir beim Rasieren. Dann fällt dir ein, dass du gezählt hast, wie viele es waren: elf.
+:nachwort
+# Was davon stimmt
+> Görings Forschungsamt wurde im April 1933 gegründet und hörte Telefone ab, bis zum Kriegsende. Seine Berichte hießen nach der Farbe des Papiers Braune Blätter. Ab dem 30. Juni 1934 ließ die Führung politische Gegner und Leute aus der SA ermorden, etwa neunzig sind mit Namen bekannt. Am 3. Juli erklärte ein Gesetz mit einem einzigen Satz alles für rechtens.
+> Dass Hannes dort saß, die Namen auf den Blättern, die Anrufe und der Stimmenvergleich sind erfunden.
+` },
 { id: 'juni30', art: 'tag', zeit: '1934-06-30', bei: 'berlin', wenn: 'willi.lebt & willi.weg = braun', wahl: 'Willi warnen. Er ist bei der SA, und sie räumen auf.', t: `
 @ treppe | willi l sa barhaupt angst | du r
 > [bei.flug ? Seit Mittag weißt du es aus dem Funkraum | Seit Mittag sagt es einer dem anderen, sehr leise]: Hitler lässt die Führung der SA erschießen. Willi trägt ihre Uniform und wohnt in Treptow, vierte Etage. Vor dem Haus steht noch kein Wagen.
@@ -687,6 +915,8 @@ mertens_amt: Ich hole mir jetzt ein Glas Wasser. Mit dem Bein dauert das fünf M
 ?> Es ist gutes Bier. Drei Tage später steht im Gesetzblatt, dass alles rechtens war. Das Gesetz hat einen einzigen Satz.
 ? Dein Bier zahlen und gehen. {wissen +1}
 ?> Der Wirt zählt dir langsam heraus. „Schon müde?“, sagt der Mann mit der Runde, und alle drehen sich nach dir um.
+{wenn blatt_willi & willi.lebt}{dann gewarnt34 ~willi, willi.schuld +2, willi.bez +2}
+{wenn blatt_willi & willi.lebt}> Als du heimkommst, sitzt Willi auf deiner Treppe, in Hemd und fremder Hose, eine Zahnbürste in der Brusttasche. „Du hast am Telefon eine furchtbare Stimme“, sagt er. „Ich hab erst gedacht, es ist ein Witz.“
 ` },
 { id: 'nachtfracht', art: 'fest', zeit: '1934-07-01', bei: 'lh33', t: `
 # Nachtfracht

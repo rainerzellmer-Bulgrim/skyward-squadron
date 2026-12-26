@@ -283,6 +283,83 @@ noack46: Ich hab 1933 einen Zettel vom Boden aufgehoben. Dafür war ich drei Mon
 ? „Warum haben Sie ihn aufgehoben?“ {wissen +1}
 ?> Er denkt nach. „Weil er vom Himmel kam“, sagt er. „Von da kommt ja sonst nichts Gutes.“ Zwei im Saal lachen. Ihr beide nicht.
 ` },
+{ id: 'paul46', ort: 'Berlin', art: 'folge', zeit: '1946-02..1948', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.ausland & !bei.england', t: `
+@ treppe | bruno46 l nah | du r
+> Ein Mann steht vor deiner Tür und klingelt nicht. Er klopft. Einmal, Pause, viermal. Einmal, Pause, einmal. Du hast mitgezählt, bevor du es merkst: DA.
+bruno46: Rechte Wand. Columbia-Haus. Ich heiße Bruno. Paul war mein Bruder.
+{wenn klopf_tot}bruno46: Du hast mir damals TOT geklopft. Am nächsten Morgen haben sie mich gefragt, wer die Flugblätter gedruckt hat. Da habe ich gesagt: Paul. Nur Paul. Dem konnten sie nichts mehr tun. Neun Leute sind deswegen nie geholt worden.
+{wenn klopf_lebt}bruno46: Du hast mir damals LEBT geklopft. Vier Jahre Zuchthaus habe ich geschwiegen, damit ihm nichts passiert. Kein Wort. Als ich herauskam, hat mir meine Mutter das Grab gezeigt. Ich hätte alles auf ihn schieben können.
+{wenn klopf_still}bruno46: Ich habe zwei Nächte lang gefragt, und in der Mitte war einer, der nicht geantwortet hat. Der Alte hat es mir später erzählt, im Zuchthaus. Er hat gesagt: Der Junge in der Mitte hat es gewusst.
+?? Er sagt es ruhig. Er hat lange geübt, wie er es sagt. Was antwortest du ihm?
+{wenn klopf_tot}? „Ich habe eine Stunde dafür gebraucht.“ {nerven -2}
+?> „Ich weiß“, sagt er. „Ich habe die ganze Stunde gewartet.“ Dann kommt er doch herein.
+{wenn klopf_tot}? Ihn nach Paul fragen. {nerven -1, wissen +1}
+?> Er redet bis Mitternacht. Paul konnte keinen Ton halten und hat trotzdem immer gesungen. Beim Gehen klopft er von außen noch einmal an deine Tür: DANKE. Er ist viel schneller geworden.
+{wenn klopf_lebt}? „Ich wollte, dass du durchhältst.“ {nerven +1}
+?> „Habe ich ja“, sagt er. Er sieht dich lange an und kann sich nicht entscheiden. Am Ende gibt er dir die Hand, aber die linke.
+{wenn klopf_lebt}? „Es war gelogen. Es tut mir leid.“ {nerven -1, schuld -1}
+?> „Vier Jahre lang hatte ich einen Bruder“, sagt er. „Ich weiß bis heute nicht, ob ich dir dafür eine runterhauen soll oder nicht.“ Er tut es nicht. Er fragt, ob du Kaffee hast.
+{wenn klopf_still}? „Ja. Ich habe es gewusst.“ {nerven -1, schuld -1}
+?> Er nickt. „Mehr wollte ich nicht“, sagt er. „Nur dass endlich einer antwortet.“ Auf der Treppe hörst du ihn noch lange.
+{wenn klopf_still}? „Ich hatte Angst, das Falsche zu klopfen.“ {nerven +1}
+?> „Da gab es nichts Richtiges“, sagt er. „Aber es war sehr still, weißt du.“
+` },
+{ id: 'ilse46', ort: 'Berlin', art: 'folge', zeit: '1946-08..1947', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.ausland & !bei.england', t: `
+@ kueche +tisch | mathilde ml sitzt | du r nah +brief
+> Ein Päckchen aus Stockholm, Absender Grete Thiel. Du kennst keine Grete Thiel. Dann fällt dir ein, wem du den Namen gegeben hast.
+> Darin sind drei Pfund Trockenei und ein Zettel.
+~ Frische lassen sie nicht durch. Ich habe elf Jahre lang so geheißen, wie es auf Ihrem Stempel stand. Jetzt darf ich wieder Ilse Rosenow heißen und drehe mich nicht mehr um, wenn jemand ruft. Fritz ist Tischler in Göteborg.
+{wenn ei_drei}~ Und Max Silber lässt fragen, ob das Ei hart war. Er behauptet, der Adler habe geschielt.
+{wenn ei_zug}~ Max Silber isst bis heute keinen Senf. Aber er hebt das Glas auf.
+{wenn ei_wartet}~ Max Silber grüßt. Er kann alle Hochzeitskarten von Herrn Wenzel auswendig, vorwärts und rückwärts.
+{wenn ei_wagt}~ Einen von uns haben sie an der Grenze aus dem Zug geholt. Ich habe aus dem Fenster gesehen, wie Sie es mir gesagt haben.
+?? Drei Pfund Trockenei sind im Winter ein Vermögen. Was machst du damit?
+? Rührei für das ganze Haus. {nerven -2, ruf_truppe +1}
+?> Vierzehn Leute stehen auf der Treppe an, jeder mit einem Löffel. Es schmeckt nach Pappe und nach Butter. Der Alte aus dem dritten Stock weint in seinen Teller und schimpft über das Salz.
+? Eine Hälfte zu Wenzels Witwe bringen. {nerven -1, schuld -1}
+?> Sie liest den Zettel dreimal. „Er hat danach nie wieder ein Ei gegessen“, sagt sie. „Er hat gesagt, die sind zum Arbeiten da.“
+` },
+{ id: 'lehmkuhl46', ort: 'Berlin', art: 'folge', zeit: '1946-02..1947', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.ausland & !bei.england', t: `
+@ ruinen | lehmkuhl46 l nah | handwagen 40 86 s90 | du r
+> Zwischen den Trümmern zieht ein Mann einen Handwagen voller Ziegel. Er hat sich den Gurt um die Brust geschnallt, weil ihm die rechte Hand fehlt. Es ist Lehmkuhl aus der dritten Schicht.
+{wenn lehmkuhl_tor}lehmkuhl46: Der Pförtner grüßt! Elf Jahre am Tor. Wissen Sie, was mich das gekostet hat? Nichts. Die Hand hat mich nicht an die Front gelassen. Von meiner Schicht bin ich der Einzige.
+{wenn !lehmkuhl_tor}lehmkuhl46: Herr Wieland. Mit einer Hand haben sie mich nicht genommen, beim Militär. Von meiner Schicht bin ich der Einzige. Manchmal denke ich, ich müsste Ihnen danken. Dann denke ich es nicht.
+?? Der Wagen ist schwer, und es geht bergauf. Was tust du?
+? Dich hinten gegen den Wagen stemmen. {nerven -1}
+?> Ihr redet nicht. Oben bleibt er stehen und gibt dir einen Ziegel. „Für Ihr Haus“, sagt er. „Oder für die Presse.“
+? Ihn fragen, was aus der Presse geworden ist. {wissen +1}
+?> „Die haben die Russen mitgenommen“, sagt er. „Mit meinem Handschuh drin. Der hing da all die Jahre, zur Warnung.“
+` },
+{ id: 'wirsing46', ort: 'Berlin', art: 'folge', zeit: '1946-03..1947', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.ausland & !bei.england', t: `
+@ stube | wirsing46 l nah +brief traurig | du r
+> Eine Frau, die du nicht kennst, legt ein Blatt Papier vor dich auf den Tisch. Es ist die Abschrift aus einer Personalakte, 1934, Betriebsobmann. Drei Namen stehen darauf, sauber untereinander. Der zweite ist Heinrich Wirsing. Am unteren Rand steht deiner.
+wirsing46: Er hat in der Kantine einen Witz erzählt. Ich wollte nur wissen, ob er wenigstens gut war.
+?? Drei Namen für vierzehntausend Mark. Du erinnerst dich an die Summe. Was sagst du ihr?
+? Den Witz erzählen, so gut du dich erinnerst. {nerven +1, wissen +1}
+?> Er handelt von einem Esel und einem Blockwart. Du verpatzt den Schluss. Sie lacht trotzdem, sehr kurz, und hält sich dann die Hand vor den Mund. „Ja“, sagt sie. „Das war er.“
+? „Ich habe drei Namen gebraucht. Ich habe die drei genommen, die mir zuerst einfielen.“ {schuld -1, akte +1}
+?> Sie nickt langsam. „Er hat gedacht, es war, weil er etwas Besonderes gesagt hat“, sagt sie. „Darauf war er stolz, in Oranienburg.“ Das Blatt lässt sie liegen.
+? „Das war eine andere Zeit.“ {schuld +1}
+?> „Nein“, sagt sie. „Es war ein Dienstag.“ Sie nimmt das Blatt wieder mit.
+` },
+{ id: 'blatt46', ort: 'Berlin', art: 'folge', zeit: '1946-04..1948', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.ausland & !bei.england', t: `
+{wenn blatt_kind}@ amt | lotte46 l nah +brief | du r
+{wenn !blatt_kind}@ stube | du m nah +brief
+{wenn blatt_kind}> Auf dem Amt für Lebensmittelkarten tippt eine junge Frau deinen Namen. Du buchstabierst ihn ihr: W, I, E. Sie hört auf zu tippen.
+{wenn blatt_kind}lotte46: Sagen Sie einmal „fortfahren“. … Mit V oder mit F, habe ich Sie gefragt. Ich war sieben. Papa ist noch in derselben Nacht weg, zu meinem Onkel nach Stettin. Er war kein guter Mensch, das weiß ich. Aber er hat mir das Fahrradfahren beigebracht, im Sommer danach.
+{wenn !blatt_kind}> Ein Brief aus New York, von einer Praxis in der 86. Straße. Dr. Hella Marcus schreibt, sie habe zwölf Jahre gebraucht, um herauszufinden, wer am 28. Juni 1934 bei ihr angerufen hat. Sie habe erst alle ihre Freunde gefragt. Es war keiner von ihnen.
+{wenn !blatt_kind}~ An dem Abend habe ich vier Patienten abbestellt und den fünften vergessen. Ich denke öfter an den fünften als an Sie. Bitte nehmen Sie mir das nicht übel.
+{wenn blatt_kind}?? Hinter dir murrt die Schlange. Was sagst du ihr?
+{wenn !blatt_kind}?? Unten auf dem Blatt ist Platz für eine Antwort, das Porto liegt bei. Was schreibst du?
+{wenn blatt_kind}? „Mit F. Zweimal.“ {nerven -1}
+?> Sie lächelt und stempelt deine Karte. Zu Hause siehst du, dass du ab jetzt Schwerarbeiter bist, mit hundert Gramm Fett mehr.
+{wenn blatt_kind}? Sie fragen, was er danach getan hat. {wissen +1, nerven +1}
+?> „Polen“, sagt sie. „Er hat nie davon erzählt, und wir haben nie gefragt.“ Sie stempelt deine Karte, ohne hinzusehen.
+{wenn !blatt_kind}? „Ich denke auch an die, die ich nicht erreicht habe.“ {nerven -1}
+?> Danach schreibt ihr euch jedes Jahr am 28. Juni eine Karte. Keiner von euch beiden schreibt jemals etwas Wichtiges darauf.
+{wenn !blatt_kind}? Die elf Adressen von damals, aus dem Gedächtnis. {wissen +1, schuld -1}
+?> Drei Monate später kommt die Liste zurück. Hinter sechs Namen steht eine Stadt, hinter fünf ein Datum.
+` },
 { id: 'loeffel46', ort: 'Berlin', art: 'folge', zeit: '1946-05..1949', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.ausland & !bei.england', t: `
 @ stube | bub46 l nah +koffer | du r
 > Ein britischer Sergeant steht vor der Tür, zwanzig Jahre alt. Er spricht das Deutsch eines Siebenjährigen. Auf seinem Schild steht Crown.
