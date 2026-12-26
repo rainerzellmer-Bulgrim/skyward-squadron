@@ -1,14 +1,16 @@
 /* Probepilot: fliegt alle Flüge der zweiten Kampagne ohne Browser und prüft, dass sie zu schaffen sind.
      npm run flug              alle Flüge, je Weg einige Versuche
-     npm run flug -- allein    nur ein Flug, mit Protokoll
+     npm run flug -- allein    nur ein Flug (mehrere mit Komma), n=3 weniger Versuche, -v zeigt, wo es schiefging
+     npm run flug -- allein 7  ein Versuch als Protokoll
    Jeder Flug hat Wege (wie jemand spielt) und die Ausgänge, die dabei herauskommen müssen. */
 import { wege18, hand18, STN18 } from './probewege18.mjs';
 import { wege20, hand20, STN20 } from './probewege20.mjs';
 import { wege26, hand26, STN26 } from './probewege26.mjs';
+import { wege33, hand33, STN33 } from './probewege33.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const D = fileURLToPath(new URL('../src/k2/flug/', import.meta.url));
-export function ladeFlug() { const js = readdirSync(D).filter(f => /^(0|2|3|4|5)/.test(f)).sort().map(f => readFileSync(D + f, 'utf8')).join('\n'), K2 = {}; new Function('K2', js + ';function bericht(S) { return { w: S.w, zahl: S.zahl }; } K2.flug = { FLUEGE, MASCHINEN, neuerFlug, tick, sichere, lade, bericht, autopilot, landepilot, kursZu, ortVon, KARTEN, Landkarte, gilt, GRUND, kolOrt, werkNeu, werkTick, FOLGE, abstand, jagt, raum, lebt, gegner, vorhalt, peilung, WAFFEN, slKreuz, passtHin, felderVon, formVon, STEILE, BALKEN };')(K2); return K2.flug; }
+export function ladeFlug() { const js = readdirSync(D).filter(f => /^(0|2|3|4|5|6)/.test(f)).sort().map(f => readFileSync(D + f, 'utf8')).join('\n'), K2 = {}; new Function('K2', js + ';function bericht(S) { return { w: S.w, zahl: S.zahl }; } K2.flug = { FLUEGE, MASCHINEN, neuerFlug, tick, sichere, lade, bericht, autopilot, landepilot, kursZu, ortVon, KARTEN, Landkarte, gilt, GRUND, kolOrt, werkNeu, werkTick, FOLGE, abstand, jagt, raum, lebt, gegner, vorhalt, peilung, WAFFEN, slKreuz, passtHin, felderVon, formVon, STEILE, BALKEN };')(K2); return K2.flug; }
 const F = ladeFlug(), RAD = Math.PI / 180, weit = (p, o) => Math.hypot(p.x - o[0], p.y - o[1]);
 const gas = (S, an, E = {}) => { if (!!S.gas !== !!an) E.gas = 1; return E; };
 const zu = (S, x, y, h) => { const a = F.autopilot(S.p, { kurs: F.kursZu(S.p, x, y), h }); return gas(S, 1, { x: a.x, y: a.y }); };
@@ -94,6 +96,7 @@ function malt(S, wackel, topf) {
 const graebt = (S, v) => { if (S.endet || S.ph !== 'grab') return {}; if (S.bretter && S.gefahr > .72 + (1 - v) * .2) return { brett: 1 }; const nah = Math.abs(S.posten.x - S.x) < 2.6 * v; if (nah || S.horcht > 0 && v > .2 || S.luft < .35 * v || S.ruht && S.luft < .9) { S.ruht = S.luft < .9 ? 1 : 0; return {}; } S.ruht = 0; return { grab: 1 }; };
 Object.assign(WEGE, wege18({ F, RAD, weit, gas, zu, runter, heimkehr, notfeld, kampf, neben, drueber, wirf, wegen }));
 Object.assign(WEGE, wege26({ F, RAD, weit, gas, zu, runter, notfeld, neben, drueber, wirf, wegen, kampf }));
+Object.assign(WEGE, wege33({ F, RAD, weit, gas, zu, runter, notfeld, neben, drueber, wirf, wegen, kampf }));
 Object.assign(WEGE, wege20({ F, RAD, weit, gas, zu, runter, notfeld, neben, drueber, wirf, wegen }));
 export const HAND = {
   zylinder: { hören: { soll: ['gehoert'], w: ['motor_gehoert'], f: S => S.ph === 'hoer' && S.t > 8 ? { nr: S.luegt } : S.ph === 'sehen' ? S.sicht === S.teil ? { tausch: 1 } : { sieh: S.teil } : S.ph === 'bau' ? { rein: F.FOLGE[S.drin] } : S.ph === 'wurf' ? { wurf: 1 } : {} }, raten: { soll: ['gefunden', 'gehoert'], f: S => S.ph === 'hoer' ? { nr: (S.t / 3 | 0) % 7 } : S.ph === 'sehen' ? S.t % 2 < 1 ? { sieh: ['kerze', 'feder', 'ring'][(S.t / 2 | 0) % 3] } : { tausch: 1 } : S.ph === 'bau' ? { rein: F.FOLGE[(S.t * 2 | 0) % 6] } : { wurf: 1 } } },
@@ -105,17 +108,20 @@ export const HAND = {
 Object.assign(HAND, hand18({ F }));
 Object.assign(HAND, hand20({ F }));
 Object.assign(HAND, hand26({ F }));
+Object.assign(HAND, hand33({ F }));
 function werke(id, weg, saat) { const S = F.werkNeu(F.FLUEGE[id], saat, { stn: ['beese', 'rumpler'][saat % 2] }); while (!S.aus && S.t < 600) { F.werkTick(S, weg.f(S), .05); S.fx.length = 0; } return { aus: S.aus || 'NIE', t: S.t, S }; }
 export { F };
 export function flieg(id, weg, saat, laut) { if (HAND[id]) return werke(id, weg, saat);
-  const D = F.FLUEGE[id], genau = D.mg || D.schuetze || STN18[id] || STN20[id] || STN26[id], fein = genau ? 2 : 8, dt = genau ? .03 : .04, L = { stn: { gleiter: 'gleiter', meldung: 'truppe', hemmung: saat % 2 ? 'eind' : 'seej', nachtflug: 'kag', riese: 'ries', bergung: 'montf', kompass: 'seef', seekampf: 'seej', winken: 'ffwest', paket: 'ffwest', wolke: 'ffwest', garros: 'ffwest', verirrt: 'ffost', cambrai: saat % 2 ? 'schl' : 'jasta', tuecher: 'schl', voss: 'jasta', seenot: 'mjs', riss: 'boel', rot: 'richt', einundvierzig: 'richt', beute: 'jasta', zirkus: 'richt', ...STN18, ...STN20, ...STN26 }[id] || ['beese', 'fokker', 'rumpler'][saat % 3], w: { motor: saat % 6 }, hat: () => saat % 2 === 0, wahr: () => ['fluegel', 'motor', 'keiner'][saat % 3], kennt: () => saat % 2 === 0 }; let S = F.neuerFlug(D, saat, L), ziel = '', n = 0, bruch = 0; const gesagt = [];
+  const D = F.FLUEGE[id], genau = D.mg || D.schuetze || STN18[id] || STN20[id] || STN26[id] || STN33[id], fein = genau ? 2 : 8, dt = genau ? .03 : .04, L = { stn: { gleiter: 'gleiter', meldung: 'truppe', hemmung: saat % 2 ? 'eind' : 'seej', nachtflug: 'kag', riese: 'ries', bergung: 'montf', kompass: 'seef', seekampf: 'seej', winken: 'ffwest', paket: 'ffwest', wolke: 'ffwest', garros: 'ffwest', verirrt: 'ffost', cambrai: saat % 2 ? 'schl' : 'jasta', tuecher: 'schl', voss: 'jasta', seenot: 'mjs', riss: 'boel', rot: 'richt', einundvierzig: 'richt', beute: 'jasta', zirkus: 'richt', ...STN18, ...STN20, ...STN26, ...STN33 }[id] || ['beese', 'fokker', 'rumpler'][saat % 3], w: { motor: saat % 6 }, hat: () => saat % 2 === 0, wahr: () => ['fluegel', 'motor', 'keiner'][saat % 3], kennt: () => saat % 2 === 0 }; let S = F.neuerFlug(D, saat, L), ziel = '', n = 0, bruch = 0; const gesagt = [];
   while (!S.aus && n++ < 60 * 52 * (8 / fein)) for (let i = 0; i < fein && !S.aus; i++) { if (S.schnitt) { if (laut) console.log('       --', S.schnitt.t); S.schnitt = null; S.pi = 0; } if (S.szene) { if (id === 'meldung') S.w['gz' + S.zahl.gz] = 1; else if (weg.wahl) S.w[weg.wahl] = 1; S.szene = ''; } const E = i ? S.E_ || {} : S.E_ = { x: 0, y: 0, ...weg.f(S) }; F.tick(S, E, dt); if (i === 0 && E.gas) E.gas = E.sack = E.knopf = E.pumpe = 0; for (const k of ['gas', 'sack', 'knopf', 'pumpe', 'lade', 'bx']) delete E[k]; if (S.punkt) { S.punkt = 0; const t = F.sichere(S); if (n % 2 && !D.mg) { const pi = S; S = F.lade(S.D, S.K, t); } }
     for (const f of S.fx) if (laut && /bruch|ueberz|motortot|faellt|hemmung|zersch|verwun|frei/.test(f.art)) console.log(`${S.t.toFixed(0).padStart(5)}  * ${f.art} ${f.n || ''} ${f.wie || ''} ${S.p.bruchart || ''} bei ${S.p.x | 0} ${S.p.y | 0} h ${S.p.h | 0}`); S.fx.length = 0; if (laut) { if (S.ziel !== ziel) console.log(`${S.t.toFixed(0).padStart(5)}  > ${ziel = S.ziel}`); for (const r of S.rufe) { const k = r.wer + r.t; if (!gesagt.includes(k)) { gesagt.push(k); console.log(`${S.t.toFixed(0).padStart(5)}  ${r.wer}: ${r.t}`); } } if (i === 0 && n % 36 === 0) console.log(`${S.t.toFixed(0).padStart(5)}    [${S.p.x | 0} ${S.p.y | 0} h ${S.p.h.toFixed(0)} v ${(S.p.v * 3.6).toFixed(0)}]`); } }
   return { aus: S.aus || 'NIE', t: S.t, S };
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const nur = process.argv[2], saat0 = /^\d+$/.test(process.argv[3] || '') ? +process.argv[3] : null; let schlecht = 0;
-  for (const [id, wege] of Object.entries({ ...WEGE, ...HAND })) { if (nur && nur !== id) continue; for (const [n, w] of Object.entries(wege)) { if (saat0 !== null) { const r = flieg(id, w, saat0, 1); console.log('=>', id, n, r.aus, r.t.toFixed(0) + ' s', JSON.stringify(F.bericht(r.S))); continue; }
-    const N = +(process.argv.find(a => a.startsWith('n='))?.slice(2) || 12), o = {}; let t = 0, ok = 0; for (let s = 1; s <= N; s++) { const r = flieg(id, w, s); o[r.aus] = (o[r.aus] || 0) + 1; t += r.t / N; if (w.soll.includes(r.aus) && (w.w || []).every(f => r.S.w[f])) ok++; else if (process.argv.includes('-v') || r.aus === 'bruch') (o.wo ||= []).push(`${s}:${r.S.p?.bruchart || '-'}@${r.S.p?.x | 0},${r.S.p?.y | 0} t${r.t | 0}`); } const gut = ok >= N * .6; if (!gut) schlecht = 1; console.log(`${gut ? 'gut ' : 'NEIN'} ${id.padEnd(11)} ${n.padEnd(9)} ${String(ok).padStart(2)}/${N}  ${(t / 60).toFixed(1)} min  ${JSON.stringify(o)}`); } }
+  const alle = Object.entries({ ...WEGE, ...HAND }).filter(([id]) => !nur || nur.split(',').includes(id) || /^(n=|-)/.test(nur));
+  if (saat0 !== null) for (const [id, wege] of alle) for (const [n, w] of Object.entries(wege)) { const r = flieg(id, w, saat0, 1); console.log('=>', id, n, r.aus, r.t.toFixed(0) + ' s', JSON.stringify(F.bericht(r.S))); }
+  else { const N = +(process.argv.find(a => a.startsWith('n='))?.slice(2) || 12), liste = alle.flatMap(([id, w]) => Object.keys(w).map(n => [id, n])), { alleFliegen } = await import('./pilotwerk.mjs'), erg = await alleFliegen(liste.flatMap(([id, n]) => Array.from({ length: N }, (_, i) => [id, n, i + 1])));
+    liste.forEach(([id, n], i) => { const r = erg.slice(i * N, i * N + N), o = {}, ok = r.filter(q => q.ok).length, gut = ok >= N * .6; for (const q of r) { o[q.aus] = (o[q.aus] || 0) + 1; if (!q.ok && process.argv.includes('-v') || q.aus === 'bruch') (o.wo ||= []).push(`${q.saat}:${q.wo} t${q.t | 0}`); } if (!gut) schlecht = 1; console.log(`${gut ? 'gut ' : 'NEIN'} ${id.padEnd(11)} ${n.padEnd(9)} ${String(ok).padStart(2)}/${N}  ${(r.reduce((a, q) => a + q.t, 0) / N / 60).toFixed(1)} min  ${JSON.stringify(o)}`); }); }
   process.exitCode = schlecht;
 }

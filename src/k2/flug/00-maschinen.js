@@ -64,6 +64,14 @@ const MASCHINEN = {
   roland: { n: 'Rohrbach Roland', vs: KMH(98), vmax: KMH(215), e: 8.6, steig: 2.4, quer: 28, traege: 1.2, hart: 2.9, spann: 26.3, ps: 690, motor: 'reihe', mannschaft: 2, zaeh: 80 },
   w1: { n: 'Wieland W 1', vs: KMH(70), vmax: KMH(178), e: 9.4, steig: 2.8, quer: 52, traege: .5, hart: 2.6, spann: 11.6, ps: 100, motor: 'reihe', mannschaft: 2, nick: [18, 34], zaeh: 22 },
   segler: { n: 'Schulsegler', vs: KMH(42), vmax: KMH(110), e: 15, steig: 0, quer: 38, traege: .75, hart: 2.6, spann: 17, ps: 0, motor: 'keiner', mannschaft: 2, zaeh: 14 },
+  /* 1933 bis 1936 */
+  ju52: { n: 'Junkers Ju 52/3m', vs: KMH(92), vmax: KMH(270), e: 9.2, steig: 3.4, quer: 30, traege: 1.2, hart: 3.2, spann: 29.25, ps: 1650, motor: 'reihe', mannschaft: 3, zaeh: 110 },
+  he51: { n: 'Heinkel He 51', vs: KMH(95), vmax: KMH(310), e: 8, steig: 10, quer: 74, traege: .3, hart: 2.7, spann: 11, ps: 750, motor: 'reihe', mannschaft: 1, nick: [30, 48], zaeh: 36 },
+  kl25: { n: 'Klemm L 25', vs: KMH(55), vmax: KMH(160), e: 12, steig: 2.8, quer: 50, traege: .52, hart: 2.4, spann: 13, ps: 80, motor: 'reihe', mannschaft: 2, nick: [18, 30], zaeh: 18 },
+  praga: { n: 'Praga E.114', vs: KMH(56), vmax: KMH(150), e: 11, steig: 2.1, quer: 46, traege: .55, hart: 2.4, spann: 11, ps: 36, motor: 'reihe', mannschaft: 2, nick: [16, 28], zaeh: 18 },
+  rhoenadler: { n: 'Rhönadler', vs: KMH(48), vmax: KMH(130), e: 20, steig: 0, quer: 42, traege: .7, hart: 2.5, spann: 17.4, ps: 0, motor: 'keiner', mannschaft: 1, zaeh: 14 },
+  grunau: { n: 'Grunau Baby', vs: KMH(44), vmax: KMH(120), e: 17, steig: 0, quer: 44, traege: .6, hart: 2.5, spann: 13.5, ps: 0, motor: 'keiner', mannschaft: 1, zaeh: 14 },
+  obs: { n: 'DFS „Obs“', vs: KMH(56), vmax: KMH(150), e: 17, steig: 0, quer: 34, traege: 1.05, hart: 2.7, spann: 26, ps: 0, motor: 'keiner', mannschaft: 3, zaeh: 22 },
   /* Ein Mensch in der Luft: fällt, bis der Schirm aufgeht, danach pendelt er (siehe schwebt in 01-physik.js) */
   schirm: { n: 'Heinecke-Fallschirm', vs: KMH(20), vmax: KMH(200), e: 1, steig: 0, quer: 25, traege: .5, hart: 7, spann: 3, ps: 0, motor: 'keiner', mannschaft: 1, schirm: 1, zaeh: 9 },
   gleiter: { n: 'Hängegleiter', vs: KMH(30), vmax: KMH(62), e: 5.2, steig: 0, quer: 20, traege: .5, hart: 2.4, spann: 7, ps: 0, motor: 'keiner', mannschaft: 1, lauf: 1 },

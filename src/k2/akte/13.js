@@ -172,12 +172,13 @@ ${LUEGE('guernica')}` },
 :leer
 > Das Bordbuch hat [coventry.beleg | rotterdam.beleg ? die Kammer. Man hat es vor dir gelesen. | niemand mehr.]
 ` },
-{ id: 'bogen_wissen', ort: 'Vor der Kammer', art: 'fest', zeit: '1946-03..1950', bei: 'bogen', held: 'alle', wenn: 'babyn_jar | babyn_jar_weg | kreta_dorf | columbia_gesehen | november_gesehen', t: `
+{ id: 'bogen_wissen', ort: 'Vor der Kammer', art: 'fest', zeit: '1946-03..1950', bei: 'bogen', held: 'alle', wenn: 'babyn_jar | babyn_jar_weg | kreta_dorf | columbia_gesehen | fracht_frueh | november_gesehen', t: `
 = druck
 @ gericht flach | richter 36 nah | beamter 66 weit barhaupt
 # Hatten Sie Kenntnis von Verbrechen?
 {wenn babyn_jar}? Die Schlucht bei Kiew, 29. September 1941. Ich bin darübergeflogen. {schuld -1} -> wahr
 {wenn babyn_jar_weg}? Ich bin nach Osten abgebogen, damit ich keine habe. {schuld -1} -> wahr
+{wenn fracht_frueh}? Sechs Mann, von München nach Berlin, 1. Juli 1934. Im Flugplan stand Post. {schuld -1} -> wahr
 {wenn !babyn_jar & !babyn_jar_weg}? Ja. {schuld -1} -> wahr
 ? „Nein. Davon hat man nichts gewusst.“ {luegen +1} -> nichts
 :wahr
@@ -188,7 +189,7 @@ richter: Wollen Sie das wirklich so stehen lassen?
 :nichts
 > Er nickt und schreibt es in die Zeile, in der es bei allen steht. [abgehoert & babyn_jar_gemeldet ? In London liegt eine Schallplatte, auf der du etwas anderes sagst. Es wird fünfzig Jahre dauern, bis sie jemand abspielt. | ]
 ` },
-{ id: 'bogen_widerstand', ort: 'Vor der Kammer', art: 'fest', zeit: '1946-03..1950', bei: 'bogen', held: 'alle', wenn: 'arm_unten | gewarnt43 | juli20 | verstecktes_leben | koffer | rosenstrasse | rammen_verhindert | babyn_jar_gemeldet', t: `
+{ id: 'bogen_widerstand', ort: 'Vor der Kammer', art: 'fest', zeit: '1946-03..1950', bei: 'bogen', held: 'alle', wenn: 'arm_unten | gewarnt43 | juli20 | verstecktes_leben | koffer | zettel_da | grenz_weg | stern_raus | rosenstrasse | rammen_verhindert | babyn_jar_gemeldet', t: `
 = druck
 @ gericht flach | richter 30 | beamter 48 barhaupt | du 84 nah hinten
 # Haben Sie Widerstand geleistet? Belege beifügen.
@@ -254,15 +255,111 @@ ${LUEGE('schmuggel').replace(/:leer[^]*$/, '')}` },
 { id: 'rosa46', art: 'folge', zeit: '1946-05..1947-06', wenn: 'held = hannes & hannes.lebt & !bei.haft', t: `
 = brief
 @ stube +tisch | du ml nah +brief
-{wenn rosa_fort}> Ein Brief mit einer Marke, auf der „Palestine“ steht, in drei Schriften. Er ist vier Monate gereist.
-{wenn rosa_fort}~ Lieber Herr Wieland, ich suche Leute und finde wenige. Sie stehen auf der kurzen Liste derer, die ich finden möchte. Ich operiere in Haifa. Wenn das Licht ausfällt, und das tut es oft, sage ich zu meiner Schwester immer noch: tiefer.
-{wenn rosa_fort}~ Von meiner Familie ist niemand mehr da. Ich schreibe es nur, damit Sie nicht fragen. Rosa Hirsch
-{wenn rosa_fort}{dann nerven -1}
-{wenn !rosa_fort}> Ein Brief aus dem Wedding, von Erna Lemke. Sie schreibt mit der linken Hand.
-{wenn !rosa_fort}~ Lieber Herr Wieland, Frau Doktor Hirsch ist bis 1943 hiergeblieben. Seit 1938 durfte sie nur noch Juden behandeln und sich nicht mehr Ärztin nennen. Wir sind trotzdem hingegangen, abends, durch den Hof.
-{wenn !rosa_fort}~ Im März 1943 haben sie sie abgeholt. Sie hat ihren Koffer mitgenommen. Einer von denen hat gesagt, den brauche sie nicht. Sie hat gesagt, den habe sie noch immer gebraucht. Mehr weiß ich nicht. Ich dachte, Sie sollen es wissen.
-{wenn !rosa_fort}{dann schuld +1, nerven +2}
+{wenn rosa_fort | rosa_prag}> Ein Brief mit einer Marke, auf der „Palestine“ steht, in drei Schriften. Er ist vier Monate gereist.
+{wenn rosa_fort | rosa_prag}~ Lieber Herr Wieland, ich suche Leute und finde wenige. Sie stehen auf der kurzen Liste derer, die ich finden möchte. Ich operiere in Haifa. Wenn das Licht ausfällt, und das tut es oft, sage ich zu meiner Schwester immer noch: tiefer.
+{wenn rosa_prag}~ Von Prag bin ich 1938 weiter nach Triest gefahren, mit dem Koffer aus Ihrem roten Flugzeug. Er riecht noch immer nach Benzin. Das Butterbrotpapier habe ich auch noch, mit dem lachenden Sportler.
+{wenn rosa_fort | rosa_prag}~ Von meiner Familie ist niemand mehr da. Ich schreibe es nur, damit Sie nicht fragen. Rosa Hirsch
+{wenn rosa_fort | rosa_prag}{dann nerven -1}
+{wenn !rosa_fort & !rosa_prag}> Ein Brief aus dem Wedding, von Erna Lemke. Sie schreibt mit der linken Hand.
+{wenn !rosa_fort & !rosa_prag}~ Lieber Herr Wieland, Frau Doktor Hirsch ist bis 1943 hiergeblieben. Seit 1938 durfte sie nur noch Juden behandeln und sich nicht mehr Ärztin nennen. Wir sind trotzdem hingegangen, abends, durch den Hof.
+{wenn !rosa_fort & !rosa_prag}~ Im März 1943 haben sie sie abgeholt. Sie hat ihren Koffer mitgenommen. Einer von denen hat gesagt, den brauche sie nicht. Sie hat gesagt, den habe sie noch immer gebraucht. Mehr weiß ich nicht. Ich dachte, Sie sollen es wissen.
+{wenn !rosa_fort & !rosa_prag}{dann schuld +1, nerven +2}
 > [licht_klopf ? Du denkst an ein Fenster, das dunkel wurde, weil jemand geklopft hat. | Du denkst an eine Straße, über die man nur kriechen konnte.] Dann suchst du Papier.
+` },
+{ id: 'zettel46', ort: 'Vor der Kammer', art: 'folge', zeit: '1946-04..1948', bei: 'bogen', wenn: 'held = hannes & hannes.lebt', t: `
+@ gericht | noack46 l nah +hut | richter 40 weit | du r
+> Ein Mann aus Siemensstadt hat sich als Zeuge gemeldet. Er heißt Noack und ist Dreher. Er sagt, er kenne dich nicht.
+noack46: Ich hab 1933 einen Zettel vom Boden aufgehoben. Dafür war ich drei Monate weg. Den Zettel haben sie mir abgenommen. Aber ich kann ihn auswendig.
+{wenn zettel_witz}noack46: „Niemand hat sie gesehen. Diesen kannst du aufheben.“ Ich hab gelacht, wissen Sie. Mitten im Hof. Darum haben sie bei mir zuerst nachgesehen.
+{wenn zettel_namen}noack46: Neun Namen. Den dritten hab ich dann kennengelernt, der lag über mir. Ich hab ihm gesagt: Du standst auf dem Zettel. Da hat er geweint. Er hat gedacht, es weiß keiner.
+{wenn zettel_streik}noack46: „Hitler heißt Krieg.“ Mein Ältester ist bei Orel geblieben. Ich hätt ihm den Zettel gern gezeigt.
+> Der Vorsitzende fragt, was das mit dir zu tun habe. Noack hebt die Schultern. Mieze habe ihn geschickt, sagt er. Mieze setze wieder Zeitungen, und sie lasse grüßen: Der Motor habe damals grauenhaft geklungen.
+{wenn noack_geld}noack46: Und meine Frau sagt, die Kohlen sind bis März gegangen. Das soll ich ausrichten.
+?? Alle sehen dich an. Was sagst du zu dem Mann, der für deinen Zettel gesessen hat?
+? „Es tut mir leid.“ {schuld -1}
+?> „Mir nicht“, sagt er. „Es war der einzige Brief, den ich in zwölf Jahren von einem anständigen Menschen bekommen hab.“ Der Schreiber fragt, wie man das zu Protokoll nimmt.
+{wenn zettel_weiter}? „Wir haben danach weitergedruckt.“ {nerven -1, ruf_presse +1}
+?> „Weiß ich“, sagt er. „Im August lag wieder einer. Den hab ich liegen lassen. Aber ich hab mich danebengestellt, damit ihn der Nächste sieht.“
+? „Warum haben Sie ihn aufgehoben?“ {wissen +1}
+?> Er denkt nach. „Weil er vom Himmel kam“, sagt er. „Von da kommt ja sonst nichts Gutes.“ Zwei im Saal lachen. Ihr beide nicht.
+` },
+{ id: 'loeffel46', ort: 'Berlin', art: 'folge', zeit: '1946-05..1949', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.ausland & !bei.england', t: `
+@ stube | bub46 l nah +koffer | du r
+> Ein britischer Sergeant steht vor der Tür, zwanzig Jahre alt. Er spricht das Deutsch eines Siebenjährigen. Auf seinem Schild steht Crown.
+bub46: Früher Kronthal. Ich habe am Fenster gesessen, Reihe zwei. Der dicke Mann hat in die Tüte gespuckt. Es war der schönste Flug von meinem Leben.
+> Sein Vater bohrt in Leeds, sagt er, die Engländer hätten wunderbar schlechte Zähne. Sein Bruder ist bei Arnheim gefallen. Von den Tanten in Breslau hat nur eine geschrieben, und nur bis 1942.
+{wenn loeffel}bub46: Sonntags liegen elf Löffel auf dem Tisch. Mutter sagt immer: Der zwölfte ist verreist.
+{wenn !loeffel}bub46: Mein Vater schickt Ihnen das. Er sagt, zwölf sind zwölf, aber jetzt sind wir ja weniger.
+{wenn !loeffel}> Es ist ein Löffel, dünn, auf der Rückseite graviert.
+{wenn loeffel}?? Er sieht zur Küchenschublade, ganz kurz. Er würde nie fragen. Was tust du?
+{wenn !loeffel}?? Er hält ihn dir hin, in Seidenpapier. Was tust du?
+{wenn loeffel}? Den Löffel holen und ihm mitgeben. {nerven -1}
+?> Er wickelt ihn in sein Taschentuch und steckt ihn in die Brusttasche, unter die Bänder. „Von Reise zurück“, sagt er. Es stimmt nicht ganz, aber du verbesserst ihn nicht.
+{wenn loeffel}? „Ich bringe ihn selbst nach Leeds. Eines Tages.“ {nerven -1, ruf_presse +1}
+?> Er schreibt dir die Adresse auf. Es dauert noch Jahre, bis Deutsche reisen dürfen. Seine Mutter deckt so lange für zwölf.
+{wenn !loeffel}? Ihn nehmen. {nerven -1, loeffel #loeffel}
+?> Du legst ihn in die Schublade zu den drei Blechlöffeln, die du noch hast. Beim Abendessen nimmst du ihn wieder heraus und siehst ihn an. Dann isst du damit.
+{wenn !loeffel}? „Dafür gibt man nichts zurück.“ {schuld -1}
+?> Er versteht das Wort „dafür“ nicht gleich. Als er es versteht, legt er den Löffel auf den Tisch und salutiert, ein wenig schief, wie ein Junge am Fenster.
+` },
+{ id: 'wuttke46', ort: 'Vor der Kammer', art: 'folge', zeit: '1946-03..1950', bei: 'bogen', wenn: 'held = hannes & hannes.lebt & wuttke_lebt', t: `
+@ gericht | wuttke46 l nah froh | richter 40 weit | du r angst
+> Ein Mann mit großen Händen meldet sich ungefragt. Er hat sich gekämmt. Er möchte etwas Gutes über dich sagen.
+wuttke46: Der Herr Wieland hat mir das Leben gerettet! Dreißigster Juni, also zweiter Juli. Alle anderen haben sie erschossen. Mich nicht. Wegen einem Gewitter.
+richter: Und was waren Sie damals, Herr Wuttke?
+wuttke46: SA. Sturmmann. Vorher Schließer im Columbia-Haus. Aber da war ich nur der mit den Schlüsseln.
+> Im Saal wird es still. Der Vorsitzende notiert: Entlastungszeuge.
+{wenn august_haft}?? Dein Vater hat fünfzehn Jahre lang mit der linken Hand gegessen, wegen dieses Mannes. Wuttke strahlt dich an. Was sagst du?
+{wenn !august_haft}?? Wuttke strahlt dich an. Es ist die einzige gute Aussage, die heute für dich gemacht wird. Was sagst du?
+? „Es stimmt. Ich würde es wieder tun.“ {schuld -1, nerven +1}
+?> Einer in der letzten Reihe steht auf und geht hinaus. Wuttke nickt heftig. Der Vorsitzende sieht dich zum ersten Mal an, als wärst du eine schwierige Rechenaufgabe.
+{wenn august_haft}? „Fragen Sie ihn nach Zelle vierzehn.“ {wissen +1, nerven -1}
+?> Wuttke hört auf zu strahlen. „Der alte Wieland“, sagt er leise. „Der hat nie geschrien. Das hat mich so wütend gemacht.“ Danach möchte er nichts Gutes mehr über irgendjemanden sagen.
+? „Ich kenne den Mann nicht.“ {luegen +1}
+?> „Doch!“, sagt er. „Doch, das Gewitter!“ Er hat Tränen in den Augen. Der Gerichtsdiener führt ihn hinaus, sehr vorsichtig, am Ellbogen.
+` },
+{ id: 'peter46', ort: 'Berlin', art: 'folge', zeit: '1946-02..1947', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.ausland', t: `
+@ stube | peter46 l nah ernst +hut | du r
+> Ein Flight Lieutenant der Royal Air Force bringt dir etwas zurück. Es ist eine Fliegerhaube aus Leder, am Kinn genäht. Du erkennst zuerst die Naht und dann Peter.
+{wenn peter_drueben}peter46: Aus Eger nach Prag, aus Prag nach Polen, dann übers Meer. Immer mit der Haube. In Krakau hat mir einer Brot dafür geboten.
+{wenn peter_bahn}peter46: Prag, Polen, dann übers Meer. Ich hätte lieber fliegen gelernt, wie man über die Grenze kommt. Aber der Zug war auch ganz schön.
+> Er ist Navigator geworden, denn fliegen ließ man einen Deutschen erst nicht. Seine Großmutter kam nach Theresienstadt. Sie war achtundsiebzig, und sie hatte nichts getan, außer seine Großmutter zu sein.
+> Ihr geht zum Fenster. Der Himmel über Berlin ist voller Flugzeuge, und keines davon ist deutsch. Der Kontrollrat hat es verboten. Kein Deutscher darf mehr fliegen, auch nicht ohne Motor.
+peter46: „Auch nicht ohne Motor.“ Das hab ich schon einmal gehört. Wie fühlt es sich denn an?
+?? Er sagt es freundlich. Die Haube liegt zwischen euch auf dem Tisch. Was antwortest du?
+? „So wie damals dir. Nur dass ich etwas dafür getan habe.“ {schuld -1, nerven +1}
+?> Er sieht dich lange an. Dann schiebt er die Haube zu dir herüber. „Bis es wieder erlaubt ist“, sagt er. „Danach will ich sie zurück.“
+? „Man sieht mehr nach oben als früher.“ {nerven -1}
+?> „Ja“, sagt er. „Das hört auch nicht auf.“ Ihr seht beide nach oben. Eine Dakota kommt aus dem Westen, tief und langsam, und er sagt leise ihren Typ.
+` },
+{ id: 'sommer46', art: 'folge', zeit: '1946-02..1948', wenn: 'held = hannes & hannes.lebt & !bei.haft', t: `
+= brief
+@ stube abend +tisch | du ml nah +brief
+> Ein Brief aus England, die Marke mit dem König, der Absender mit Firmenstempel: S. Sommerfeld, Candles, Coventry.
+~ Sehr geehrter Herr Flugkapitän, ich lebe, und zwar gut. Kerzen braucht man überall, wo der Strom ausfällt, und dafür hat Ihre Luftwaffe freundlich gesorgt.
+~ Am 14. November 1940 ist mein Lager abgebrannt. Zwei Tonnen Paraffin, es muss das hellste Feuer der ganzen Stadt gewesen sein. Ich stand auf der Straße und dachte an den Abend, als wir über das Lichtband geflogen sind, Sie vorn und ich hinten.
+~ Meine Schwester war noch in Frankfurt. Ihr Visum hätte im September 1939 begonnen. Ich zünde am Freitag zwei an, wie es sich gehört, und eine für sie, und die ist umsonst. Ihr Siegfried Sommerfeld
+{wenn coventry}?? Du weißt, wo du am 14. November 1940 warst. Du warst auch in Coventry, nur höher. Was schreibst du ihm?
+{wenn !coventry}?? Unten ist noch Platz auf dem Bogen, als hätte er ihn für die Antwort gelassen. Was schreibst du ihm?
+{wenn coventry}? Dass du es warst. {schuld -1, nerven +1}
+?> Es dauert drei Monate. Dann kommt ein Paket. Darin liegt eine einzige Kerze, unbenutzt, und ein Zettel. „Ich wusste es nicht“, steht darauf. „Jetzt weiß ich nicht, was ich damit machen soll. Machen Sie etwas damit.“
+{wenn coventry}? Dass es dich freut, dass er lebt. Mehr nicht. {schuld +1, luegen +1}
+?> Zu Weihnachten kommt eine Schachtel Kerzen, wie früher. Du stellst sie in den Schrank. Du zündest keine davon an.
+{wenn !coventry}? Dass du dich an das Mädchen in Reihe eins erinnerst, und an seine Hand um den Koffer. {nerven -1}
+?> Zu Weihnachten kommt eine Schachtel Kerzen, wie früher. Obenauf liegt eine Karte: „Einfach, nicht hin und zurück.“
+{wenn !coventry}? Dass du die Kerzen von damals noch hast. {luegen +1, nerven -1}
+?> Du hast sie im Winter 1945 verbrannt, zum Lesen und dann zum Kochen. Er schickt neue. Er hat es dem Satz wohl angesehen.
+` },
+{ id: 'berger46', ort: 'Berlin', art: 'folge', zeit: '1946-04..1950', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.ausland', t: `
+@ buero | berger46 l nah +brief | beamter 46 weit | du r
+> Frau Berger ist aus London gekommen, mit einer Blechdose für Kekse. In der Dose liegen zweihundertelf Durchschläge, nach Datum geordnet. „Herzschwäche“ steht auf den meisten.
+berger46: Ein Beamter fragt mich, ob ich das nicht erfunden habe. Es seien ja nur Kopien. Ich habe ihm gesagt: Junger Mann, das ist der Sinn einer Kopie.
+> Zwei von denen, die unterschrieben haben, leben noch. Einer hat ein Gemüsegeschäft. Damit das Papier als echt gilt, muss jemand bezeugen, wann es Berlin verlassen hat.
+?? Sie braucht deine Unterschrift. Darunter wird stehen, dass du 1936 mit falschem Pass gekommen bist. Unterschreibst du?
+? Ja. {schuld -1, ruf_presse +1}
+?> Der Gemüsehändler bekommt vier Jahre. Als er hört, wie viele Durchschläge es sind, sagt er: „So viele waren das?“ Frau Berger liest ihm die Namen vor, alle. Sie braucht dafür keine Brille und kein Papier.
+? „Reicht nicht Ihr Wort?“ {schuld +1}
+?> „Mein Wort habe ich 1936 getippt“, sagt sie. „Zweihundertelfmal.“ Sie nimmt ihre Dose wieder mit. Das Verfahren wird im Herbst eingestellt.
 ` },
 { id: 'bogen_wahl', ort: 'Vor der Kammer', art: 'fest', zeit: '1946-03..1950', bei: 'bogen', held: 'alle', wenn: 'wahlflug | himmelswort', t: `
 = druck
@@ -300,13 +397,17 @@ ${LUEGE('schmuggel').replace(/:leer[^]*$/, '')}` },
 ?> Der Beisitzer fragt, was Deutsche 1925 in Russland zu fliegen hatten. Du sagst es ihm. Er schreibt es nicht auf, weil es ihm keiner glauben würde.
 ? „Nein.“ -> luege
 ${LUEGE('falscher_name').replace(/:leer[^]*$/, '')}` },
-{ id: 'saal_gut', ort: 'Vor der Kammer', zeit: '1946..1955', bei: 'bogen', held: 'alle', gew: 3, wenn: 'schluessel_heim | beutefallschirm | ostsee_gerettet | rammen_verhindert | kreta_gewarnt | november_geholfen | freigabe_nein | mutter_gesagt | liste_verbrannt | weisse_fahne | schueler_verteidigt | hat_mitgenommen | grippe_geflogen | bruch_geholfen | nl_wasser & wahr.arthur = ja | (nl_bein | nl_beinab) & elsbeth.da & held != elsbeth & ehe != elsbeth & !egon_verraten & !egon_gemeldet', t: `
+{ id: 'saal_gut', ort: 'Vor der Kammer', zeit: '1946..1955', bei: 'bogen', held: 'alle', gew: 3, wenn: 'schluessel_heim | beutefallschirm | ostsee_gerettet | rammen_verhindert | kreta_gewarnt | november_geholfen | freigabe_nein | mutter_gesagt | liste_verbrannt | weisse_fahne | schueler_verteidigt | hof_zeichen & !hof_dritt | hat_mitgenommen | grippe_geflogen | bruch_geholfen | nl_wasser & wahr.arthur = ja | (nl_bein | nl_beinab) & elsbeth.da & held != elsbeth & ehe != elsbeth & !egon_verraten & !egon_gemeldet', t: `
 @ gericht | herr 24 weit sitzt hinten barhaupt | frau 36 weit sitzt hinten | du r nah
 > Hinten im Raum steht jemand auf und wartet, bis es still ist.
-% zettel 9 schluessel_heim, flieger 9 beutefallschirm, kind 9 ostsee_gerettet, junge 9 rammen_verhindert, kreta 9 kreta_gewarnt, dame 9 november_geholfen, schueler 6 freigabe_nein, mutter 6 mutter_gesagt, liste 9 liste_verbrannt, dorf 9 weisse_fahne, segler 6 schueler_verteidigt, kiste 6 hat_mitgenommen, serum 3 grippe_geflogen, moor 3 bruch_geholfen, flasche 9 nl_wasser&wahr.arthur=ja, bein 9 (nl_bein|nl_beinab)&elsbeth.da&held!=elsbeth&ehe!=elsbeth&!egon_verraten&!egon_gemeldet
+% zettel 9 schluessel_heim, flieger 9 beutefallschirm, kind 9 ostsee_gerettet, junge 9 rammen_verhindert, kreta 9 kreta_gewarnt, dame 9 november_geholfen, schueler 6 freigabe_nein, mutter 6 mutter_gesagt, liste 9 liste_verbrannt, dorf 9 weisse_fahne, segler 6 schueler_verteidigt, hof 6 hof_zeichen&!hof_dritt, kiste 6 hat_mitgenommen, serum 3 grippe_geflogen, moor 3 bruch_geholfen, flasche 9 nl_wasser&wahr.arthur=ja, bein 9 (nl_bein|nl_beinab)&elsbeth.da&held!=elsbeth&ehe!=elsbeth&!egon_verraten&!egon_gemeldet
 :zettel
 @ gericht | arbeiter l alt | du r
 > Ein Mann mit einem steifen Arm. Er faltet einen Zettel auseinander, der an den Kanten durchsichtig geworden ist. „Geht heim“, liest er vor, „ihr werdet beschossen, heute noch.“ Neunundneunzig andere, sagt er, hätten das auch gern hier vorgelesen. Manche leben sogar noch.
+-> ende
+:hof
+@ gericht | alter_ l nah | du r
+> Ein alter Buchdrucker mit einem Stock. Er sei im Sommer 1933 im Columbia-Haus gewesen, sagt er, und im Kreis gegangen. Zweimal habe über ihnen ein Flugzeug gestottert, dreimal kurz, und der Mann vor ihm habe angefangen, anders zu gehen. „Da haben wir gewusst, dass es draußen noch einen gibt.“
 -> ende
 :flieger
 @ gericht | ami l schiff froh | du r

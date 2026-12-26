@@ -1,4 +1,4 @@
-/* Akt VII: Gleichschritt, 1933–1936. Zeitraffer-Fassung.
+/* Akt VII: Gleichschritt, 1933–1936.
    Das Hakenkreuz wird genannt und gezeigt, wo es damals zu sehen war. */
 K2.akt({ nr: 7, titel: 'Gleichschritt', zeit: '1933..1936-07', frage: 'Waren Sie Mitglied der NSDAP? Seit wann?',
 kalender: { // Tage, an denen man nur an einem Ort sein kann: [was los ist, Frage]
@@ -13,21 +13,117 @@ fakten: {
   lene_versteckt: 'Du hast Lene 1934 aus Berlin fortgebracht, bevor der Bescheid kam.', dorf_bezahlt: 'Du hast 1934 für das Foto aus dem Baltikum bezahlt.', dorf_akte: 'Das Foto aus dem Baltikum liegt bei deiner Personalakte.', datum_entdeckt: 'Ein Beamter hat 1935 dein falsches Geburtsdatum entdeckt.', ahnen_sauber: 'Dein Ahnenpass ist vollständig.', ahnen_gefaelscht: 'In deinem Ahnenpass steht ein erfundener Großvater.', ahnen_luecke: 'In deinem Ahnenpass fehlt ein Großvater.',
   koffer: 'Du hast 1933 einen Koffer über die Grenze geflogen, der dir nicht gehörte.', gewarnt34: 'Du hast in der Nacht des 30. Juni 1934 jemanden gewarnt.', goering_tuer: 'Göring weiß, dass du sein Geheimnis kennst.', viktor_haft: 'Viktor wurde nach § 175 verurteilt.', viktor_gewarnt: 'Du hast Viktor 1935 rechtzeitig gewarnt.', p175: 'In deiner Akte steht ein Vermerk nach § 175.',
   nuernberg: 'Deine Ehe heißt seit 1935 „Mischehe“.', scheidung_dora: 'Du hast dich 1935 von Dora scheiden lassen.', schueler_verteidigt: 'Du hast einen Flugschüler starten lassen, der nicht mehr starten durfte.', stauffel_plakat: 'Dein Gesicht hing 1935 in Schulen.', scheune_abgegeben: 'Dein altes Jagdflugzeug hängt in einem Museum der Partei.', scheune_leer: 'Du hast gesagt, die Scheune sei leer.', ausgebuergert: 'Deutschland hat dir 1935 die Staatsbürgerschaft entzogen.',
+  fackel_runde: 'Du bist am 30. Januar 1933 mit vierzehn Fahrgästen eine Runde über den Fackelzug geflogen.', fackel_gerade: 'Du bist am 30. Januar 1933 am Fackelzug vorbeigeflogen, obwohl ein Fahrgast eine Runde verlangte.', fackel_dunkel: 'Du bist am 30. Januar 1933 in Tempelhof ohne Licht gelandet.',
+  lehmann_gemeldet: 'Du hast den Wart Lehmann aufgeschrieben, weil die Lampen aus waren.', lehmann_gedeckt: 'Du hast den Wart Lehmann nicht aufgeschrieben, obwohl die Lampen aus waren.', sommerfeld_rat: 'Du hast dem Kerzenhändler Sommerfeld 1933 geraten, Geld für eine Fahrkarte wegzulegen.', sommerfeld_london: 'Der Kerzenhändler Sommerfeld ist 1935 mit deiner Maschine nach England gekommen.', sommerfeld_holland: 'Der Kerzenhändler Sommerfeld ist 1935 in Holland geblieben, und du hast nichts gemeldet.', behrend_ton: 'Du hast deinem alten Funker Behrend in London von seinem Dauerton erzählt.',
+  zettel_witz: 'Auf deinen Flugblättern stand 1933: „Diesen kannst du aufheben.“', zettel_namen: 'Auf deinen Flugblättern standen 1933 neun Namen aus dem Columbia-Haus.', zettel_streik: 'Auf deinen Flugblättern stand 1933: „Hitler heißt Krieg.“', zettel_da: 'Du hast 1933 über Siemensstadt Flugblätter abgeworfen, und sie kamen an.', zettel_alle: 'Deine Flugblätter fielen 1933 vor alle drei Tore von Siemensstadt.', zettel_erkannt: 'Ein Pförtner in Siemensstadt hat 1933 dein Flugzeug erkannt.', zettel_weiter: 'Ihr habt weiter Flugblätter gedruckt, nachdem der Dreher Noack verhaftet worden war.', noack_geld: 'Du hast der Frau des verhafteten Drehers Noack Geld gebracht.',
+  august_tor: 'Du hast 1933 zweiundvierzig Tage lang am Tor des Columbia-Hauses nach deinem Vater gefragt.', august_wart: 'Du hast nichts getan, als dein Vater 1933 in Haft war.', hof_zeichen: 'Du hast deinem Vater 1933 mit dem Gashebel ein Zeichen in den Hof gegeben.', hof_dritt: 'Wegen deines Zeichens mussten die Gefangenen im Columbia-Haus stehen, bis es dunkel war.', hof_still: 'Du bist 1933 still über den Hof des Columbia-Hauses geflogen.',
+  koffer_batterie: 'Der Koffer von Dr. Kronthal lag im Batteriekasten der Ju 52.', koffer_heck: 'Der Koffer von Dr. Kronthal lag hinten im Rumpf der Ju 52.', koffer_post: 'Der Koffer von Dr. Kronthal steckte in einem Postsack.', koffer_ranzen: 'Die Löffel von Dr. Kronthal lagen im Schulranzen seines Sohnes.', koffer_gefunden: 'Der Zollfahnder Quast hat im Flug den Koffer von Dr. Kronthal gefunden.', koffer_drueben: 'Du hast den Koffer von Dr. Kronthal in die Schweiz gebracht.', koffer_trotz: 'Du bist weiter in die Schweiz geflogen, obwohl ein Zollfahnder verlangte, dass du umkehrst.', koffer_zurueck: 'Du bist umgekehrt, und Dr. Kronthal wurde in Böblingen verhaftet.', loeffel: 'In der Schublade deiner Mutter liegt ein silberner Löffel, der zu keinem anderen passt.',
+  fracht_gewitter: 'Du bist in der Nacht zum 2. Juli 1934 mit Absicht durch ein Gewitter geflogen.', fracht_befehl: 'Ein Sturmführer der SS hat dir 1934 selbst befohlen, in Erfurt zu landen.', fracht_spaet: 'Du hast sechs Gefangene erst am 2. Juli 1934 nach Berlin gebracht, als nicht mehr geschossen wurde.', fracht_ausrede: 'Du hast 1934 einen Öldruckfehler ins Bordbuch geschrieben, den es nicht gab.', fracht_frueh: 'Du hast am 1. Juli 1934 sechs Gefangene pünktlich nach Berlin geflogen.', wuttke_lebt: 'Der SA-Mann Wuttke lebt, weil du 1934 zu spät gekommen bist.', wuttke_tot: 'Der SA-Mann Wuttke wurde in Lichterfelde erschossen. Du hast ihn hingeflogen.',
+  grenz_drueben: 'Du bist 1934 mit einem Segelflugzeug in der Tschechoslowakei gelandet.', grenz_diesseits: 'Du bist 1934 mit einem Segelflugzeug kurz vor der tschechischen Grenze gelandet.', grenz_kuppe: 'Peters letzter Flug hat 1934 fünf Minuten gedauert.', grenz_weg: 'Du hast deinen Schüler Peter 1934 ohne Motor über die Grenze gebracht.', peter_drueben: 'Dein Schüler Peter ist 1934 in Eger geblieben.', peter_bahn: 'Dein Schüler Peter ist 1934 mit der Bahn nach Prag gefahren.',
+  bier_foto: 'Ein Mann in einem Boot hat 1934 dein Jagdflugzeug mit dem Bierbanner fotografiert.', bier_fern: 'Du hast 1934 einen Bogen um einen Mann mit einer langen Linse gemacht.', bier_band: 'Dein Bierbanner ist 1934 über dem Wannsee gerissen.', bier_verraten: 'Du hast deinem Staffelkapitän von dem Mann im Boot erzählt.', bier_bild: 'In deiner Schublade liegt ein Foto, auf dem du mit einem Bierbanner fliegst und winkst.',
+  neun_ruhig: 'Du hast 1935 neun Jagdflugzeuge sauber über Kreuzberg geführt.', neun_beruehrt: 'Zwei Maschinen deiner Staffel sind 1935 über Kreuzberg zusammengestoßen.', neun_gemeldet: 'Du hast 1935 ein helles Fenster in Kreuzberg gemeldet.', neun_schweigt: 'Du hast 1935 ein helles Fenster in Kreuzberg gesehen und nichts gesagt.', lene_schnur: 'Du hast Lene 1935 eine Schnur gespannt, an der jemand zieht, wenn die Sirene geht.', lene_gemeldet: 'Du hast 1935 Lenes Fenster gemeldet, und sie haben ihr die Tür eingetreten.',
+  kiste_ziel: 'Du bist 1935 mit einem Segler lautlos vor vier Generälen gelandet.', kiste_daneben: 'Du hast 1935 mit einem Segler den Kreidekreis vor den Generälen verfehlt.', kiste_seil: 'Beim Vorführen in Griesheim ist 1935 das Schleppseil gerissen.', kiste_ja: 'Du hast den Generälen gesagt, dass man zehn Mann lautlos hinter einer Front absetzen kann.', kiste_nein: 'Du hast den Generälen erzählt, vier von zehn würden die Landung nicht überleben.', kiste_frag: 'Du hast den Generälen gesagt, sie sollen die zehn Mann fragen.',
+  dauer_gelandet: 'Du bist im Dezember 1935 im Nebel nach einem Funkton in London gelandet.', dauer_umgekehrt: 'Du bist im Dezember 1935 vor London umgekehrt, weil du den Ton nicht gefunden hast.',
+  stern_spaet: 'Du bist am 30. Juli 1936 zu spät in Rangsdorf gelandet und wurdest aufgeschrieben.', stern_papiere: 'Ein Mann mit einer Liste hat 1936 in Rangsdorf deinen falschen Pass gesehen.', stern_gruss: 'Du hast 1936 zwei deutschen Jägern zugewinkt, mit einer Gesuchten an Bord.', stern_verdacht: 'Zwei deutsche Jäger haben sich 1936 die Nummer deines Flugzeugs aufgeschrieben.', stern_raus: 'Du hast 1936 einen Menschen aus Berlin herausgeflogen, vor den Augen der Olympiagäste.', stern_verfehlt: 'Du hast 1936 den Flughafen Rangsdorf nicht rechtzeitig gefunden.', rosa_prag: 'Du hast die Ärztin Rosa Hirsch 1936 aus Berlin herausgeflogen.', berger_prag: 'Du hast 1936 eine Schreibkraft der Gestapo mit 211 Durchschlägen aus Berlin herausgeflogen.',
+},
+einsaetze: {
+  fackelflug: { modul: 'flug', n: 'Das Lichtband', art: 'Flug bei Nacht', wahl: ['Weiterfliegen. Berlin liegt vor euch, sehr hell.', 'Den Abend nur erzählen lassen.'], laedt: 'Behrend dreht an seinem Empfänger, Tempelhof antwortet nicht …', probe: { stn: 'lh33' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Abend am 30. Januar 1933, wenn er für die Lufthansa fliegt.', meldet: 'fackel_runde fackel_gerade fackel_dunkel', raffer: [
+    { g: 3, aus: 'heim', w: 'fackel_gerade', zahl: {}, t: 'Ein Band aus Licht zieht durch die Stadt, vom Tiergarten bis zur Wilhelmstraße. Der Herr mit dem Abzeichen möchte eine Runde darüber. Du sagst, dafür reiche der Sprit nicht. In Tempelhof brennt keine einzige Lampe, bis Behrend jemanden ans Gerät bekommt.' },
+    { g: 2.4, aus: 'heim', w: 'fackel_runde', zahl: {}, t: 'Ein Band aus Licht zieht durch die Stadt, vom Tiergarten bis zur Wilhelmstraße. Der Herr mit dem Abzeichen möchte eine Runde darüber. Du legst die Maschine in die Kurve. Danach ist Tempelhof schwarz, und es dauert, bis jemand die Lampen findet.' },
+    { g: 1.2, aus: 'heim', w: 'fackel_gerade, fackel_dunkel', zahl: {}, t: 'Ein Band aus Licht zieht durch die Stadt. Du fliegst daran vorbei. In Tempelhof brennt keine einzige Lampe. Der Sprit reicht nicht für eine lange Suche, also suchst du die Dächer und lässt dich dahinter hinunter.' },
+    { g: 0.5, aus: 'not', w: 'fackel_runde', zahl: {}, t: 'Ein Band aus Licht zieht durch die Stadt. Du drehst eine Runde und dann noch eine, weil Tempelhof schwarz bleibt. Über Britz husten die Motoren, einer nach dem anderen.' },
+    { g: 0.2, aus: 'bruch', w: 'fackel_dunkel', zahl: {}, t: 'Ein Band aus Licht zieht durch die Stadt. Tempelhof ist schwarz. Du setzt auf, wo der Platz sein muss, und dort ist er auch. Nur der Gerätewagen steht darauf.' } ] },
+  zettelflug: { modul: 'flug', n: 'Zettel vom Himmel', art: 'Flug', wahl: ['Einsteigen. Es wird gleich hell.', 'Den Morgen nur erzählen lassen.'], laedt: 'Mieze klettert auf den Vordersitz und setzt sich auf acht Pakete …', probe: { stn: 'wid', hat: 'zettel_witz' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Morgen im Juli 1933, wenn er in den Untergrund geht.', meldet: 'zettel_da zettel_alle zettel_erkannt', raffer: [
+    { g: 3, aus: 'heim', w: 'zettel_da', zahl: { zettel: 8 }, t: 'Um sechs heulen die Sirenen von Siemensstadt, und die Tore gehen auf. Mieze wirft, du rechnest den Wind dazu. Von oben sieht es aus, als blieben die Leute stehen, weil es schneit.' },
+    { g: 1.5, aus: 'heim', w: 'zettel_da, zettel_alle', zahl: { zettel: 8 }, t: 'Um sechs heulen die Sirenen von Siemensstadt, und die Tore gehen auf. Drei Tore, drei Anflüge, acht Pakete. Beim letzten wirft Mieze mit beiden Händen und lacht so laut, dass du es durch den Motor hörst.' },
+    { g: 1.2, aus: 'heim', w: 'zettel_da, zettel_erkannt', zahl: { zettel: 7 }, t: 'Um sechs heulen die Sirenen von Siemensstadt, und die Tore gehen auf. Der erste Anflug sitzt zu weit links, also fliegst du ihn noch einmal, tiefer. So tief, dass unten einer die Hand über die Augen legt.' },
+    { g: 1.2, aus: 'heim', w: '', zahl: { zettel: 5 }, t: 'Um sechs heulen die Sirenen von Siemensstadt. Der Wind steht anders als auf der Wiese. Das Papier nimmt ihn an und treibt in die Jungfernheide, wo um diese Zeit niemand arbeitet.' },
+    { g: 0.5, aus: 'not', w: 'zettel_da', zahl: { zettel: 6 }, t: 'Um sechs gehen in Siemensstadt die Tore auf, und das Papier kommt an. Auf dem Heimweg stottert der Motor. Er hat zu lange in einem Schuppen gestanden.' },
+    { g: 0.2, aus: 'bruch', w: '', zahl: { zettel: 3 }, t: 'Um sechs gehen in Siemensstadt die Tore auf. Du siehst nach unten, wo das Papier hinfällt, und nicht nach vorn, wo die Kiefern stehen.' } ] },
+  hofflug: { modul: 'flug', n: 'Der Hof', art: 'Flug', wahl: ['Einsteigen. Um drei haben sie Hofgang.', 'Die Woche nur erzählen lassen.'], laedt: 'Der Kopilot sieht auf die Uhr und stellt die Trimmung ein …', probe: { stn: 'lh33', hat: 'august_haft august_tor' },
+    schluss: 'Im Leben von Hannes Wieland kommt diese Woche im Sommer 1933, wenn er für die Lufthansa fliegt und der Vater noch lebt.', meldet: 'hof_zeichen hof_dritt hof_still', raffer: [
+    { g: 3, aus: 'heim', w: 'hof_zeichen, hof_still', zahl: {}, t: 'Am Montag nimmst du über dem Hof dreimal kurz das Gas weg. Einer unten kommt aus dem Tritt. Am Mittwoch wieder. Am Freitag früh erzählt dir der Wart Lehmann, was sie mit denen machen, die hinaufsehen. Am Freitag um drei fliegst du ruhig darüber.' },
+    { g: 1.6, aus: 'heim', w: 'hof_zeichen, hof_dritt', zahl: {}, t: 'Am Montag nimmst du über dem Hof dreimal kurz das Gas weg. Einer unten kommt aus dem Tritt. Am Mittwoch wieder. Am Freitag sagt dir der Wart Lehmann etwas, aber da hat er das Zeichen schon dreimal gehört, und du willst, dass er es ein viertes Mal hört.' },
+    { g: 1.4, aus: 'heim', w: 'hof_still', zahl: {}, t: 'Dreimal in dieser Woche fliegst du über den Hof, und dreimal hast du die Hand am Gashebel. Der Kopilot neben dir stellt die Trimmung ein. Du lässt die Motoren laufen, wie sie laufen.' },
+    { g: 0.3, aus: 'not', w: 'hof_zeichen', zahl: {}, t: 'Am Montag nimmst du über dem Hof dreimal kurz das Gas weg. Beim dritten Mal kommt der mittlere Motor nicht wieder.' },
+    { g: 0.15, aus: 'bruch', w: 'hof_zeichen', zahl: {}, t: 'Am Montag nimmst du über dem Hof dreimal kurz das Gas weg. Du siehst dabei hinunter. Man soll beim Landen nicht hinuntersehen.' } ] },
+  versteck: { modul: 'flug', n: 'Unter Sitz 4', art: 'Werkbank', wahl: ['Das Werkzeug nehmen und ein Versteck suchen.', 'Die Nacht nur erzählen lassen.'], laedt: 'Behrend hängt eine Decke vor das Fenster …', probe: { stn: 'lh33' },
+    schluss: 'Im Leben von Hannes Wieland kommt diese Nacht im Sommer 1933, wenn er für die Lufthansa fliegt.', meldet: 'koffer_batterie koffer_heck koffer_post koffer_ranzen', raffer: [
+    { g: 2, aus: 'gut', w: 'koffer_batterie', zahl: {}, t: 'Unter dem Gang liegt der Kasten für die Batterien, und eine davon ist ausgebaut. Du legst die Löffel in Filz, damit nichts klappert, und schraubst den Deckel mit denselben alten Schrauben zu, Schlitz an Schlitz. Es ist halb zwei.' },
+    { g: 1.4, aus: 'gut', w: 'koffer_heck', zahl: {}, t: 'Hinter der letzten Kabinenwand wird der Rumpf so eng, dass nur du hineinpasst. Du bindest den Koffer dort fest, weit weg von den Steuerseilen. Schwanzlastig wird sie davon ein wenig. Es ist halb zwei.' },
+    { g: 1.2, aus: 'knapp', w: 'koffer_post', zahl: {}, t: 'Du steckst den Koffer in einen Postsack und nähst ihn zu. Die Plombe borgt sich Behrend von einem anderen Sack. Wenn jemand nur zählt, stimmt es nicht.' },
+    { g: 1, aus: 'knapp', w: '', zahl: {}, t: 'Du probierst den Batteriekasten, aber der Koffer ist zu hoch, und auf den neuen Schrauben sieht man jeden Kratzer. Am Ende kommt er unter Sitz 4, hinter eine Decke. Es ist halb eins, und um sechs kommt die Frühschicht.' } ] },
+  kofferflug: { modul: 'flug', n: 'Sitz 4', art: 'Flug', wahl: ['Einsteigen. Hinter dem Rhein ist die Schweiz.', 'Den Flug nur erzählen lassen.'], laedt: 'Herr Quast nimmt vorn Platz und schlägt eine Zeitung auf, die er nicht liest …', probe: { stn: 'lh33', hat: 'koffer_batterie' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Flug im Sommer 1933, wenn er für die Lufthansa fliegt und den Koffer nimmt.', meldet: 'koffer_gefunden koffer_drueben koffer_trotz koffer_zurueck', raffer: [
+    { g: 3, aus: 'heim', w: 'koffer_drueben', zahl: {}, t: 'Hinter Böblingen fängt Herr Quast an zu suchen. Vor euch stehen Gewitterwolken über dem Schwarzwald, schön und schlecht. Du fliegst darunter hindurch, nicht daran vorbei. Nach der dritten Böe sitzt er wieder, sehr still, die Tüte auf den Knien. Dann kommt der Rhein.' },
+    { g: 1.2, aus: 'heim', w: 'koffer_gefunden, koffer_drueben, koffer_trotz', zahl: {}, t: 'Hinter Böblingen fängt Herr Quast an zu suchen, und er ist gründlich. Er findet den Koffer zwanzig Kilometer vor der Grenze und verlangt, dass du umkehrst. Du zeigst auf deine Ohren und auf die Motoren. Dann kommt der Rhein.' },
+    { g: 1, aus: 'zurueck', w: 'koffer_gefunden, koffer_zurueck', zahl: {}, t: 'Hinter Böblingen fängt Herr Quast an zu suchen, und er ist gründlich. Er findet den Koffer zwanzig Kilometer vor der Grenze und verlangt, dass du umkehrst. Du siehst nach hinten, zu dem Kleinen am Fenster. Dann legst du die Maschine in die Kurve.' },
+    { g: 0.3, aus: 'not', w: '', zahl: {}, t: 'Über dem Schwarzwald stehen Gewitterwolken, schön und schlecht. Du fliegst mitten hinein, damit Herr Quast sitzen bleibt. Hinter der dritten bleibt der linke Motor stehen, und da unten ist eine Wiese.' },
+    { g: 0.15, aus: 'bruch', w: '', zahl: {}, t: 'Über dem Schwarzwald stehen Gewitterwolken, schön und schlecht. Du fliegst darunter hindurch, damit Herr Quast sitzen bleibt. Unter der dritten ist weniger Platz, als du gedacht hast.' } ] },
+  nachtfracht: { modul: 'flug', n: 'Nachtfracht', art: 'Flug bei Nacht', wahl: ['Starten. Hinter dir sitzen zehn Mann, die nicht reden.', 'Die Nacht nur erzählen lassen.'], laedt: 'Hinten schließt jemand die Tür, und jemand anderes prüft, ob sie zu ist …', probe: { stn: 'lh33', hat: 'august_haft' },
+    schluss: 'Im Leben von Hannes Wieland kommt diese Nacht am 1. Juli 1934, wenn er für die Lufthansa fliegt.', meldet: 'fracht_gewitter fracht_befehl fracht_spaet fracht_ausrede fracht_frueh', raffer: [
+    { g: 2.4, aus: 'erfurt', w: 'fracht_gewitter, fracht_befehl, fracht_spaet', zahl: {}, t: 'Hinter dem Main steht eine Wand aus Blitzen. Rechts sieht man Sterne. Du fliegst links. Nach der zweiten Zelle hat der Sturmführer kein Gesicht mehr, nach der dritten befiehlt er selbst, zu landen. In Erfurt bringt man ihm einen Eimer.' },
+    { g: 1.4, aus: 'erfurt', w: 'fracht_spaet, fracht_ausrede', zahl: {}, t: 'Hinter dem Main steht eine Wand aus Blitzen. Du sagst, der Öldruck falle. Er fällt nicht. Der Sturmführer schreibt sich das Wort auf und lässt dich in Erfurt landen.' },
+    { g: 2.6, aus: 'berlin', w: 'fracht_frueh', zahl: {}, t: 'Hinter dem Main steht eine Wand aus Blitzen. Rechts sieht man Sterne, und du fliegst dorthin, wo die Sterne sind. So macht man das. Um zwei Uhr früh landest du in Tempelhof, pünktlich.' },
+    { g: 0.3, aus: 'not', w: 'fracht_gewitter, fracht_spaet', zahl: {}, t: 'Hinter dem Main steht eine Wand aus Blitzen, und du fliegst hinein. In der dritten Zelle bekommt der rechte Motor Wasser. Unter dir ist Wald, und in dem Wald ist eine Wiese.' },
+    { g: 0.15, aus: 'bruch', w: 'fracht_gewitter, fracht_spaet', zahl: {}, t: 'Hinter dem Main steht eine Wand aus Blitzen, und du fliegst hinein. In der dritten Zelle bekommt der rechte Motor Wasser. Unter dir ist Wald.' } ] },
+  grenzflug: { modul: 'flug', n: 'Der weite Weg', art: 'Segelflug', wahl: ['Einsteigen. Der Wind steht nach Osten.', 'Den Nachmittag nur erzählen lassen.'], laedt: 'Vier Mann ziehen das Gummiseil aus, Peter schließt die Haube unter dem Kinn …', probe: { stn: 'still' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Nachmittag im Sommer 1934, wenn er sich aus allem heraushält und segeln kann.', meldet: 'grenz_drueben grenz_diesseits grenz_kuppe', raffer: [
+    { g: 3, aus: 'drueben', w: 'grenz_drueben', zahl: {}, t: 'Am Hang geht es hinauf, und unter der ersten Wolke geht es weiter. Du fliegst von einer zur nächsten wie über Steine in einem Bach. Nach vier Stunden sind die Kirchtürme unten rund und nicht mehr spitz. Peter hat es noch vor dir verstanden.' },
+    { g: 1.4, aus: 'diesseits', w: 'grenz_diesseits', zahl: {}, t: 'Du fliegst von einer Wolke zur nächsten wie über Steine in einem Bach. Am Nachmittag werden die Steine weniger. Es reicht bis fast an die Grenze. Fast ist noch Deutschland.' },
+    { g: 1, aus: 'heim', w: 'grenz_kuppe', zahl: {}, t: 'Am Hang geht es hinauf, aber unter den Wolken ist nichts. Du kreist und kreist und bist nach jeder Runde ein Stück tiefer. Nach fünf Minuten steht ihr wieder oben auf der Wiese.' },
+    { g: 0.15, aus: 'bruch', w: '', zahl: {}, t: 'Unter der dritten Wolke ist nichts mehr, nur Wald. Du suchst die Lichtung mit den meisten Kühen aus und triffst die daneben.' } ] },
+  bierbanner: { modul: 'flug', n: 'Trinkt Bier', art: 'Flug', wahl: ['Einsteigen. Zehntausend Leute warten auf ein Bier.', 'Den Sonntag nur erzählen lassen.'], laedt: 'Vier Mann rollen ein Banner aus, der fünfte streicht es glatt …', probe: { stn: 'tarn' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Sonntag im Juni 1934, wenn er zur getarnten Luftwaffe geht.', meldet: 'bier_foto bier_fern bier_band', raffer: [
+    { g: 2.6, aus: 'heim', w: 'bier_foto', zahl: {}, t: 'Dreißig Meter hoch und langsam wie eine Straßenbahn, damit das Banner nicht reißt. Am Strand winken sie mit Handtüchern. Einer im Ruderboot winkt nicht, er hat beide Hände an einer langen Linse. Du bist schon vorbei, als es dir auffällt.' },
+    { g: 2, aus: 'heim', w: 'bier_fern', zahl: {}, t: 'Am Strand winken sie mit Handtüchern. Einer im Ruderboot winkt nicht, er hat beide Hände an einer langen Linse. Du machst einen Bogen um ihn, so weit das Banner es erlaubt, und wendest ihm nur den Auspuff zu.' },
+    { g: 1, aus: 'heim', w: 'bier_band, bier_foto', zahl: {}, t: 'Das schnellste Jagdflugzeug des Landes soll langsam fliegen, und das kann es nicht. Vor dem Strandbad macht es hinter dir einen Knall wie ein nasses Bettlaken. Das halbe Banner segelt in den Wannsee. Auf dem Rest steht: Trinkt.' },
+    { g: 0.3, aus: 'not', w: '', zahl: {}, t: 'So langsam und so tief wird der Motor zu heiß. Über dem Grunewald steigt weißer Dampf aus der Haube.' },
+    { g: 0.15, aus: 'bruch', w: '', zahl: {}, t: 'So langsam und so tief trägt sie gerade noch. In der zweiten Kurve trägt sie nicht mehr.' } ] },
+  neun: { modul: 'flug', n: 'Neun', art: 'Flug, dann bei Nacht', wahl: ['Einsteigen. Acht Mann sehen auf deine Fläche.', 'Den Tag nur erzählen lassen.'], laedt: 'Neun Motoren springen an, einer nach dem anderen …', probe: { stn: 'gesch', kennt: 'lene' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Tag am 19. März 1935, wenn er Offizier in der neuen Luftwaffe wird.', meldet: 'neun_ruhig neun_beruehrt neun_gemeldet neun_schweigt', raffer: [
+    { g: 2.6, aus: 'heim', w: 'neun_ruhig, neun_schweigt', zahl: {}, t: 'Neun Maschinen über Kreuzberg, Fläche an Fläche, so tief, dass die Wäsche weht. Am Abend fliegst du noch einmal, allein, und zählst Lichter. Drei meldest du. Das vierte ist ein Fenster im dritten Stock, und du weißt, wessen Fenster es sein könnte. Du sagst: Alles dunkel.' },
+    { g: 1.2, aus: 'heim', w: 'neun_ruhig, neun_gemeldet', zahl: {}, t: 'Neun Maschinen über Kreuzberg, Fläche an Fläche, so tief, dass die Wäsche weht. Am Abend fliegst du noch einmal, allein, und zählst Lichter. Vier sind es, und du meldest vier.' },
+    { g: 1, aus: 'heim', w: 'neun_beruehrt, neun_schweigt', zahl: {}, t: 'Neun Maschinen über Kreuzberg. In der Kurve ziehst du zu hart, und der Jüngste hat nur auf deine Fläche gesehen. Es kracht, nicht laut. Beide kommen herunter. Am Abend fliegst du allein über die dunkle Stadt und meldest kein einziges Licht.' },
+    { g: 0.2, aus: 'not', w: 'neun_schweigt', zahl: {}, t: 'Am Abend fliegst du allein über die dunkle Stadt und zählst Lichter. Bei der dritten Runde bleibt der Motor stehen, und es gibt keins mehr, zu dem du hinkönntest.' },
+    { g: 0.1, aus: 'bruch', w: 'neun_beruehrt', zahl: {}, t: 'Neun Maschinen über Kreuzberg. In der Kurve ziehst du zu hart. Acht Mann sehen auf deine Fläche, und dann ist sie nicht mehr da.' } ] },
+  gleitkiste: { modul: 'flug', n: 'Man hört nichts', art: 'Segelflug', wahl: ['Einsteigen und das Seil einhängen lassen.', 'Den Vormittag nur erzählen lassen.'], laedt: 'Das Seil liegt achtzig Meter lang im Gras …', probe: { stn: 'dfs' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Vormittag im Oktober 1935, wenn er an das Institut nach Darmstadt geht.', meldet: 'kiste_ziel kiste_daneben kiste_seil', raffer: [
+    { g: 2.4, aus: 'ziel', w: 'kiste_ziel', zahl: {}, t: 'In zweihundertvierzig Metern klinkst du aus. Das Brummen der Junkers wird kleiner, und dann ist da nur noch Wind. Du machst einen weiten Bogen um die Tribüne und kommst von hinten. Die Kufe berührt den Kreidestrich, so leise wie eine Schublade.' },
+    { g: 2, aus: 'daneben', w: 'kiste_daneben', zahl: {}, t: 'In zweihundertvierzig Metern klinkst du aus. Dann ist da nur noch Wind. Vor dir liegt der Kreis, und die Obs schwebt darüber hinweg, als hätte sie es sich anders überlegt. Oder du.' },
+    { g: 0.6, aus: 'daneben', w: 'kiste_daneben, kiste_seil', zahl: {}, t: 'Die Junkers zieht in die Kurve, du kommst nicht schnell genug nach, und das Seil wird schlaff. Als es sich strafft, reißt es. Du landest, wo es geht.' },
+    { g: 0.15, aus: 'bruch', w: 'kiste_seil', zahl: {}, t: 'Die Junkers zieht in die Kurve, das Seil wird schlaff und reißt. Hundert Meter sind nicht viel für sechsundzwanzig Meter Spannweite.' } ] },
+  dauerton: { modul: 'flug', n: 'Der Dauerton', art: 'Blindflug', wahl: ['Die Kopfhörer aufsetzen und dem Ton folgen.', 'Den Nachmittag nur erzählen lassen.'], laedt: 'Links Punkte, rechts Striche, in der Mitte ein Ton …', probe: { stn: 'lh35', kennt: '', hat: 'sommerfeld_rat' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Nachmittag im Dezember 1935, wenn er als Flugkapitän nach London fliegt.', meldet: 'dauer_gelandet dauer_umgekehrt', raffer: [
+    { g: 3.2, aus: 'heim', w: 'dauer_gelandet', zahl: {}, t: 'Punkte, Punkte, dann der Ton. Dann Striche, und du nimmst die Maschine ein wenig nach links, bis er wieder da ist, ganz ruhig. Einmal piept es tief, einmal hoch. Dann kommen aus der Watte zwei Reihen Lampen, und du bist genau dazwischen.' },
+    { g: 1.4, aus: 'amsterdam', w: 'dauer_umgekehrt', zahl: {}, t: 'Punkte, Striche, Punkte. Du bekommst den Ton nicht zu fassen, und unter dir stehen Häuser, die du nicht siehst. In hundert Metern schiebst du die Hebel nach vorn. Hinter dir sagt niemand etwas.' },
+    { g: 0.4, aus: 'not', w: 'dauer_gelandet', zahl: {}, t: 'Der Ton reißt ab, und als du etwas siehst, ist es Rasen. Sehr gepflegter Rasen mit drei Stäben darin.' },
+    { g: 0.15, aus: 'bruch', w: '', zahl: {}, t: 'Der Ton ist sauber bis zuletzt. Nur ein Schornstein hält sich nicht daran.' } ] },
+  sternflug: { modul: 'flug', n: 'Der Sternflug', art: 'Flug', wahl: ['Einsteigen. Um vier wird der Platz geschlossen.', 'Den Tag nur erzählen lassen.'], laedt: 'Dobrý den. Děkuji. Motor klepe …', probe: { stn: 'exil', hat: 'rosa_blieb' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Tag am 30. Juli 1936, wenn er ins Exil geht.', meldet: 'stern_spaet stern_papiere stern_gruss stern_verdacht stern_raus stern_verfehlt', raffer: [
+    { g: 2.4, aus: 'raus', w: 'stern_raus, stern_gruss', zahl: {}, t: 'Fahnen aus sechzehn Ländern und dazwischen immer dieselbe. Du rollst ans Ende der Reihe und lässt den Motor laufen, weil er angeblich klopft. Sie kommt über das Gras, als wollte sie nur schauen. Als der Mann mit der Liste bei euch ist, seid ihr schon in der Luft. Über dem See begleiten euch zwei Jäger. Du winkst.' },
+    { g: 1.2, aus: 'raus', w: 'stern_raus, stern_papiere, stern_verdacht', zahl: {}, t: 'Der Mann mit der Liste ist schneller, als du gedacht hast. Er blättert in deinem Pass und fragt nach dem Wetter in Pardubitz. Du sagst: Mein Motor klopft. Da steigt sie schon ein. Er schreibt noch, als ihr abhebt.' },
+    { g: 0.8, aus: 'raus', w: 'stern_raus, stern_spaet, stern_gruss', zahl: {}, t: 'Es ist vier Uhr vorbei, als du aufsetzt, und du wirst aufgeschrieben. Danach interessiert sich keiner mehr für dich. Wer schon aufgeschrieben ist, gilt als erledigt. Sie steigt ein, und ihr rollt los.' },
+    { g: 0.6, aus: 'not', w: 'stern_raus', zahl: {}, t: 'Sie steigt ein, und ihr rollt los. Zwanzig Kilometer hinter dem Platz ruckt der Motor und bleibt stehen. Jetzt klopft er wirklich.' },
+    { g: 0.6, aus: 'leer', w: 'stern_verfehlt', zahl: {}, t: 'Aus der Luft sieht ein neuer Flugplatz aus wie eine Wiese, und eine Wiese sieht aus wie ein neuer Flugplatz.' },
+    { g: 0.15, aus: 'bruch', w: '', zahl: {}, t: 'Fahnen aus sechzehn Ländern. Du siehst nach der Frau mit dem Koffer und nicht nach dem Rollwagen.' } ] },
 },
 stationen: {
 tarn: { n: 'Getarnte Luftwaffe', zeit: '1933-01-29..1934-12', ort: 'Berlin-Staaken', bei: 'berlin flug soldat geheim', tuer: 'Zu der Staffel, die Reklame fliegt.', ruf: 'Bierwerbung auf dem Rumpf, Halterungen für Bomben darunter. Deutschland baut heimlich eine Luftwaffe auf.', dann: 'ruf_partei +1, geld +2', weiter: 'gesch stab dfs', zuege: 3, t: `
-@ flugplatz | doppel 62 66 s120 boden steht | meister l kinn | flieger ml anzug barhaupt salut | du r
+@ flugplatz | he51 62 66 s120 boden steht | meister l kinn | flieger ml anzug barhaupt salut | du r
 > Auf dem Rumpf steht Werbung für Bier. Unter dem Rumpf sind Halterungen, für die der Mechaniker keinen Namen hat. Dort passen Bomben hinein. Alle tragen Zivil und grüßen wie Leutnants.`, weg: `
-@ halle | offizier l anzug barhaupt +brief | du mr leder barhaupt | doppel 74 64 s110 boden steht
+@ halle | offizier l anzug barhaupt +brief | du mr leder barhaupt | he51 74 64 s110 boden steht
 > Zu Weihnachten 1934 kratzt ihr die Bierwerbung vom Rumpf. Bald soll jeder wissen dürfen, was ihr seid. In einem Schrank hängen Uniformen in eurer Größe, sogar die Orden sind schon angenäht.
 offizier: Im Frühjahr sind wir die Luftwaffe, ganz offiziell. Sie bekommen eine Staffel im neuen Geschwader. Oder einen Schreibtisch im Stab, wenn Sie lieber wissen wollen, wozu.
-> Ein drittes Papier kommt aus Darmstadt. Dort bauen sie ein Segelflugzeug für zehn Mann und verraten nicht, wo es landen soll.
+> Ein drittes Papier kommt aus Darmstadt. Dort wollen sie ein Segelflugzeug für zehn Mann bauen und verraten nicht, wo es landen soll.
 ?? Welche Uniform nimmst du aus dem Schrank?` },
 lh33: { n: 'Lufthansa unter Milch', zeit: '1933-01-29..1934-12', ort: 'Berlin-Tempelhof', bei: 'berlin flug zivil lufthansa', tuer: 'Weiter Linie fliegen, für die Lufthansa.', ruf: 'Derselbe Platz, dieselben Strecken. Nur auf dem Leitwerk klebt jetzt ein Hakenkreuz.', dann: 'geld +2, blind +1', weiter: 'lh35 gesch exil netz', zuege: 3, t: `
 @ flugplatz | ju52 58 64 s170 boden steht g-150 | du l nah
 > Erhard Milch wechselt ins Ministerium und nimmt die besten Karten mit. Auf dem Seitenleitwerk der Ju 52 klebt jetzt ein roter Streifen mit Hakenkreuz. Im Flug sitzt du davor und siehst ihn nicht. Beim Aussteigen siehst du ihn.`, weg: `
 @ flugplatz | herr l +brief | du mr leder barhaupt | ju52 74 62 s130 boden steht
-> Ein Funker fehlt seit dem Sommer, ein Buchhalter seit dem Herbst. Der eine war Jude, der andere hat einen Witz erzählt. In der Kantine fragt keiner. An deinem Haken hängt ein Zettel, du sollst zum Betriebsleiter.
+> Der Funker Behrend fehlt seit dem Sommer, ein Buchhalter seit dem Herbst. Behrend war Jude, und zuletzt hat auch sein Eisernes Kreuz nichts mehr geholfen. Der Buchhalter hat einen Witz erzählt. In der Kantine fragt keiner. An deinem Haken hängt ein Zettel, du sollst zum Betriebsleiter.
 herr: London, dreimal die Woche. Unsere beste Strecke. Dafür brauchen wir Leute, auf die wir uns verlassen können.
 > Er legt noch etwas daneben, ohne es zu erklären. Die Luftwaffe sucht Offiziere. Wer unterschreibt, wird Hauptmann.
 {wenn frei.netz}> Auf dem Vorfeld hat dich gestern eine Frau gefragt, ob in deiner Maschine nach London noch ein Umschlag Platz hätte. Es gehe um Pässe. Sie hat dir angesehen, dass du nicht sofort Nein sagst.
@@ -83,7 +179,7 @@ beamter: Sie unterschreiben, dass Sie gut behandelt worden sind. Und dass Sie wi
 {wenn frei.exil}> Und um 22 Uhr 10 fährt ein Zug nach Prag. Du hast noch einen gültigen Pass. Sie haben vergessen, ihn dir abzunehmen.
 ?? Was machst du mit der Freiheit?` },
 gesch: { n: 'Geschwader', zeit: '1935-03..1936-07', ort: 'Döberitz', bei: 'flug soldat', tuer: 'Offizier in der neuen Luftwaffe werden.', ruf: 'Die Tarnung ist vorbei. Du führst eine Staffel junger Leute, die von dir hören wollen, wie Krieg ist.', dann: 'ruf_truppe +1, ruf_partei +1', weiter: 'condj condk heim test', t: `
-@ flugplatz | doppel 66 66 s110 boden steht | flieger l froh luftwaffe schiff | flieger ml froh luftwaffe schiff | du r
+@ flugplatz | he51 66 66 s110 boden steht | flieger l froh luftwaffe schiff | flieger ml froh luftwaffe schiff | du r
 > Im März 1935 wird die Luftwaffe öffentlich. Aus den Bierfliegern werden über Nacht Offiziere. Die Jungen wollen von dir hören, wie Richthofen war, und warten auf nur eine Antwort.`, weg: `
 @ buero | egon l +brief | du mr barhaupt
 > In Spanien putscht ein General gegen seine eigene Republik, und in Berlin werden die Fahnen für die Olympischen Spiele gebügelt. Egon von Rathen schließt die Tür, bevor er sich setzt.
@@ -109,11 +205,11 @@ oberst: Endlich können wir nachprüfen, was wir rechnen! Wir schicken eine Kamp
 egon: Oder er bleibt hier. Jemand muss ja das Telefon hüten.
 > Er sagt es leichthin. Aber er sieht dich dabei an, als wäre das der bessere Rat.
 ?? Willst du sehen, was unten ankommt?` },
-dfs: { n: 'Lastensegler', zeit: '1935-01..1936-07', ort: 'Darmstadt', bei: 'flug segeln geheim', tuer: 'An das Segelflug-Institut in Darmstadt.', ruf: 'Reine Forschung, heißt es. Sie bauen ein Segelflugzeug, das zehn Mann lautlos hinter eine Front bringt.', wenn: 'segel >= 1 | kunst >= 2 | stn = tarn', dann: 'segel +1, wissen +1', weiter: 'heim test', t: `
+dfs: { n: 'Lastensegler', zeit: '1935-01..1936-07', ort: 'Darmstadt', bei: 'flug segeln geheim', tuer: 'An das Segelflug-Institut in Darmstadt.', ruf: 'Reine Forschung, heißt es. Dort planen sie ein Segelflugzeug, das zehn Mann lautlos hinter eine Front bringt.', wenn: 'segel >= 1 | kunst >= 2 | stn = tarn', dann: 'segel +1, wissen +1', weiter: 'heim test', t: `
 @ flugplatz | segler 60 62 s170 boden steht | oberst l +buch | du r
-> Ein Segelflugzeug für zehn Mann, breit wie ein Möbelwagen. Es soll dort landen, wo niemand etwas hört. Du sagst, es fliege wie eine Kiste. Sie schreiben auf: fliegt.`, weg: `
+> So einen großen Segler hast du noch nie gesehen. Er ist für Wetterforscher gebaut und trägt drei Mann. Der Oberst mit dem Notizbuch fragt, ob das auch mit zehn ginge, nachts, und auf einer Wiese. Du sagst, dann fliege er wie eine Kiste. Er schreibt auf: fliegt.`, weg: `
 @ halle | gleiter 62 66 s150 boden steht | offizier l +buch | du mr leder barhaupt
-> Der große Segler ist fertig. Beim Vorführen sitzen zehn Mann mit Gewehren darin, wo du Messgeräte erwartet hattest. Er landet vor den Generälen, so still, dass einer noch spricht.
+> In der Halle bauen sie den neuen Segler in voller Größe, erst einmal aus Latten und Packpapier. Zehn Soldaten setzen sich hinein, einer hinter dem anderen, das Gewehr zwischen den Knien. Ein General nimmt die Zeit, bis alle wieder draußen sind.
 offizier: Ab heute ist hier alles geheim, auch Ihr Name. Bleiben Sie, kommen Sie nicht mehr heraus. Gehen Sie, dann jetzt.
 > Du gehst. In Berlin gibt es Arbeit bei den Fliegerschulen, nichts Großes.
 {wenn frei.test}> Und in Rechlin suchen sie Testpiloten, für alles, was einen Motor hat. Sie haben schon angerufen. Woher sie die Nummer haben, sagen sie nicht.
@@ -158,7 +254,7 @@ abbott: Wir müssen eine Weile still sein. Niemand trifft niemanden. Sie sollten
 ?? Was tust du, bis es wieder sicher ist?` },
 },
 szenen: [
-{ id: 'fackeln', art: 'fest', zeit: '1933-01-30..1933-01-30', bei: 'berlin', t: `
+{ id: 'fackeln', art: 'fest', zeit: '1933-01-30..1933-01-30', bei: 'berlin', wenn: 'stn != lh33', t: `
 @ strasse nacht | menge 40 88 s90 vorn | menge 66 92 s110 vorn | rauch 60 70 s60 | sa 86 weit
 > [bei.flug ? Beim Landeanflug auf Tempelhof siehst du es zuerst | Aus dem Dachfenster siehst du es zuerst]: Ein Lichtband zieht durch das Brandenburger Tor. Es sind Fackeln, Hitler ist Kanzler. Von weitem sieht es schön aus. Man hört nichts.
 ?? Morgen steht es in allen Zeitungen. Was tust du heute Abend?
@@ -168,6 +264,56 @@ szenen: [
 ?> Er sagt den ganzen Abend nichts. Als sie zu singen anfangen, dreht er am Knopf, bis es knackt.
 ? [bei.flug ? Schlafen, der Flug geht früh. | Das Fenster schließen und schlafen gehen.] {nerven -1}
 ?> Am Morgen klebt schwarzes Pech auf der Straße. Es geht schwer ab.
+` },
+{ id: 'lichtband', ort: 'Berlin-Tempelhof', art: 'fest', zeit: '1933-01-30', bei: 'lh33', t: `
+# Das Lichtband
+@ kabine nacht | sommerfeld33 l seite +zeitung | maedchen33 40 seite | du r schirm anzug
+> Montag, der 30. Januar 1933. Du fliegst die Abendmaschine aus Frankfurt. Es ist eine Ju 52 mit drei Motoren, und sie trägt vierzehn Fahrgäste, als wäre es nichts.
+@ kabine nacht | behrend l nah | du r schirm anzug
+> Neben dir sitzt Behrend, der Funker. Er hat das Eiserne Kreuz, eine Frau, die gut kocht, und seit heute Mittag schlechte Laune. Um eins kam eine Nachricht aus Berlin: Hitler ist Reichskanzler.
+behrend: Das ist der vierte in neun Monaten. Der hält auch nicht länger als die anderen.
+> In der letzten Reihe sitzt Herr Sommerfeld, der mit Kerzen handelt und jeden Monat mitfliegt. Zu Weihnachten bekommt jeder auf dem Flughafen eine Schachtel von ihm. Hinter Potsdam wird es im Norden hell.
+! fackelflug
+:heim
+{wenn hier.fackel_runde}@ flugplatz nacht | herr l lacht homburg | maedchen33 ml | du mr schirm
+{wenn hier.fackel_runde}> Der Herr mit dem Abzeichen steckt dir beim Aussteigen fünf Mark in die Brusttasche. Er hat Tränen in den Augen. Das Mädchen will wissen, wo eigentlich die Frauen gewesen sind.
+{wenn hier.fackel_gerade}@ flugplatz nacht | herr l zorn homburg +buch | dame ml | du mr schirm
+{wenn hier.fackel_gerade}> Der Herr mit dem Abzeichen lässt sich deinen Namen buchstabieren. Die Dame mit dem Hut gibt dir die Hand und hält sie einen Augenblick zu lange fest.
+{wenn hier.fackel_dunkel}> Du hast die Maschine im Dunkeln aufgesetzt. Die vierzehn hinten haben es nicht gemerkt. Behrend hat es gemerkt, er hat noch immer die Hand am Sitz.
+-> lampen
+:not
+@ land nacht | ju52 62 62 s150 boden steht | herr 20 weit homburg | dame 32 weit | du r schirm
+> Ihr steht auf einem Acker vor der Stadt, heil und nass bis zu den Knien. Vierzehn Leute gehen im Gänsemarsch zur Straße. Als ihr am Flughafen seid, ist es elf.
+-> lampen
+:bruch
+{dann verwundet +1, nerven +1, geld -1}
+@ flugplatz nacht | bruch 62 66 s110 | behrend l wunde | du r schirm
+> Ein Schlüsselbein, zwei Rippen und eine blutige Nase, verteilt auf sechzehn Leute. Das ist wenig für so viel Blech. Es dauert zwanzig Minuten, bis jemand kommt. Sie haben alle in die andere Richtung gesehen.
+:lampen
+@ flugplatz nacht | lehmann33 l nah angst +lampe | du mr schirm +buch
+> Einer kommt mit einer Taschenlampe über den Platz gelaufen, ohne Mütze. Es ist Lehmann, der Wart. Heute war er für die Lampen eingeteilt.
+lehmann33 (angst): Ich war nur zehn Minuten auf dem Dach. Alle waren auf dem Dach, wegen dem Umzug. Ich hab nicht mehr dran gedacht, dass noch einer kommt.
+> Du hattest vierzehn Leute an Bord, und der Platz war schwarz. Im Bordbuch gibt es dafür eine Zeile, sie heißt „Besondere Vorkommnisse“. Lehmann hat drei Kinder und sieht auf deinen Bleistift.
+?? Was schreibst du in die Zeile?
+? „Platz ohne Licht. Eingeteilt war Lehmann.“ {lehmann_gemeldet, nerven -1} -> tram
+?> Er bekommt eine Verwarnung und vier Wochen Nachtdienst. Du hattest recht. Die Lampen brennen von da an immer.
+? „Keine.“ {lehmann_gedeckt} -> tram
+?> Er liest das Wort im Licht seiner Taschenlampe, zweimal. „Das vergess ich Ihnen nicht“, sagt er. Das sagen viele. Er meint es.
+:tram
+@ strasse nacht | sommerfeld33 l nah | du mr mantel schirm | rauch 74 60 s50
+> Vor dem Flughafen steht Herr Sommerfeld an der Haltestelle. Die Straßenbahn fährt heute nicht, die Stadt ist voll. Man hört sie singen, sogar hier.
+sommerfeld33: Mein Prokurist hat mich in Frankfurt angerufen, so hat er sich gefreut. Sechs Zentner Paraffin, bar bezahlt. Er hat gefragt, ob es für eine Kirche ist. Sie haben gelacht.
+> Er heißt Siegfried Sommerfeld und geht an den hohen Feiertagen in die Synagoge in der Fasanenstraße. Achthundert Mark liegen in seiner Kasse. Von denen, sagt er.
+?? Er fragt dich, was er mit dem Geld machen soll. Was sagst du?
+? „Geld ist Geld. In vier Wochen redet keiner mehr davon.“ {} -> nachwort
+?> „Das sagt mein Prokurist auch“, sagt er. Er geht zu Fuß nach Hause, den ganzen Weg am Umzug entlang, weil es keinen anderen gibt.
+? „Legen Sie es weg. Für eine Fahrkarte.“ {sommerfeld_rat} -> nachwort
+?> Er lacht, dann nicht mehr. „Einfach oder hin und zurück?“, fragt er. Er wartet deine Antwort nicht ab.
+:nachwort
+= druck
+# Was davon stimmt
+> Am Abend des 30. Januar 1933 zogen SA, SS und der Soldatenbund Stahlhelm mit Fackeln durch das Brandenburger Tor zur Reichskanzlei. Wie viele es waren, weiß niemand genau. Die Zeitungen der Partei nannten sehr hohe Zahlen, Schätzungen gehen von etwa zwanzigtausend aus. Viele der Bilder, die man heute kennt, wurden später nachgestellt, mit mehr Fackeln.
+> Die Ju 52 flog damals schon für die Lufthansa. Dieser Flug, der dunkle Platz, Behrend, Lehmann und Herr Sommerfeld sind erfunden.
 ` },
 { id: 'parteibuch', art: 'fest', zeit: '1933-04..1933-04-30', wenn: '!bei.fern & !bei.links', t: `
 = formular
@@ -244,24 +390,118 @@ kessler34: Es ist ein Glücksfall, dass ihm nichts passiert ist. Für Deutschlan
 @ stube nacht | mathilde l traurig haelt | lene ml traurig | du r
 > Sie haben den Vater aus der Werkstatt geholt. Er sitzt im Columbia-Haus, dem Gefängnis der Gestapo neben dem Flughafen. Die Mutter hat ihm ein sauberes Hemd gebracht und das alte zurückbekommen. Sie hat es in den Ofen gesteckt, bevor du es sehen konntest.
 ?? Wie bekommst du ihn frei?
-{wenn goering.merkt = 2 | siege >= 10 | egon.da}? Bei einem alten Kommandeur aus dem Krieg vorsprechen, der jetzt etwas zu sagen hat. {august_haft, august_geholfen ~egon, ruf_partei +1, egon.schuld -1} -> raus
-? Jeden Tag am Tor stehen und nach ihm fragen. {august_haft, akte +1, august.bez +2} -> tor
-? Gar nicht. Er ist Sozialdemokrat, kein Verbrecher. Das legt sich. {august_haft, august.bez -2, schuld +1} -> wart
+{wenn goering.merkt = 2 | siege >= 10 | egon.da}? Bei einem alten Kommandeur aus dem Krieg vorsprechen, der jetzt etwas zu sagen hat. {august_haft, august_geholfen ~egon, ruf_partei +1, egon.schuld -1} -> zeit
+? Jeden Tag am Tor stehen und nach ihm fragen. {august_haft, august_tor, akte +1, august.bez +2} -> zeit
+? Gar nicht. Er ist Sozialdemokrat, kein Verbrecher. Das legt sich. {august_haft, august_wart, august.bez -2, schuld +1} -> zeit
+:zeit
+{wenn stn != lh33 | held != hannes}-> frei
+@ kabine | behrend l seite | du r nah schirm
+> Bis dahin musst du fliegen. Das Columbia-Haus steht am Rand deines Flughafens, und der Anflug führt so dicht daran vorbei, dass man in den Hof sieht. Um drei Uhr haben sie Hofgang. Sie gehen im Kreis. Der mit den kurzen Schritten ist er.
+> Der Vater kann nicht heraufsehen, das ist verboten. Aber er hat dreißig Jahre lang Motoren gehört. Wenn einer drei Mal aussetzt und jedes Mal wieder kommt, ist das kein Fehler. Dann sitzt da oben jemand, der den Gashebel in der Hand hat.
+! hofflug
+:heim
+{wenn hier.hof_dritt}{dann ruf_grund +1, akte +1}
+@ halle | lehmann33 l nah | du mr leder schirm | ju52 74 62 s120 boden steht
+{wenn lehmann_gedeckt}lehmann33: Das Bordbuch im Januar. Ich hab gesagt, das vergess ich nicht. Darum sag ich Ihnen das mit dem Hof. Den anderen hätt ich es nicht gesagt.
+{wenn lehmann_gemeldet}lehmann33: Sie haben mich im Januar aufgeschrieben. Das war richtig. Das mit dem Hof sag ich Ihnen trotzdem.
+{wenn hier.hof_dritt}> Du hast das Zeichen auch am Freitag gegeben. Lehmanns Schwager strich gerade eine Tür. Sie haben gestanden, bis es dunkel war, alle, sagt er, und keiner hat ein Wort zu deinem Vater gesagt.
+{wenn hier.hof_still & hier.hof_zeichen}> Am Freitag bist du ruhig darübergeflogen, drei Motoren wie jeden Tag. Es hat länger gedauert als alle anderen Tage. Du hast nicht hinuntergesehen.
+{wenn hier.hof_still & !hier.hof_zeichen}> Du hast ihm kein Zeichen gegeben, an keinem der Tage. Wer hinaufsieht, wird bestraft, das hattest du dir schon gedacht. Ob er deine Maschine erkannt hat, weißt du nicht.
+-> frei
+:not
+@ land | ju52 62 62 s150 boden steht | behrend l | du r schirm
+> Drei Motoren und eine Landung im Kartoffelacker, zwei Kilometer hinter dem Hof. Im Bericht steht: Vergaserstörung. Der Herr vom Luftamt hat eine eigene Meinung dazu und schreibt sie auf.
+{dann akte +1}
+-> frei
+:bruch
+{dann verwundet +1, nerven +1}
+@ flugplatz | bruch 62 66 s110 | du r verband schirm
+> Zwischen der Mauer und dem Rollfeld liegt eine Ju 52 auf dem Bauch. Es ist niemand gestorben. Drüben im Hof haben sie den Kreis angehalten, damit keiner etwas sieht. So hat er wenigstens gestanden.
+:frei
+{wenn august_geholfen}-> raus
+{wenn august_wart}-> wart
+-> tor
 :raus
 @ kueche nacht +tisch | august ml muede wunde barhaupt | mathilde l traurig | du r
 > Er kommt nach neun Tagen. Er will wissen, was du dafür unterschrieben hast. Er isst mit der linken Hand.
 {wenn (achsel_vater | achsel_durch) & held = hannes}august: Achtzehn, auf der Brücke, da hatte ich die Schere. Weißt du noch? Ich hab mich so gefürchtet, dass einer davon meiner ist.
--> ende
+-> name
 :tor
 @ strasse | august ml muede barhaupt mantel | du mr
-> Nach sechs Wochen lassen sie ihn gehen. Er hat dich jeden Tag gehört, sagt er. Das ist nicht möglich, die Fenster gehen zum Hof.
+> Nach sechs Wochen lassen sie ihn gehen. Du hast an zweiundvierzig Tagen am Tor gestanden und nach ihm gefragt. Man hat es ihm jeden Abend ausgerichtet, sagt er, auf ihre Art.
 {wenn (achsel_vater | achsel_durch) & held = hannes}august: Achtzehn, auf der Brücke, da hab ich auf dich gewartet. Jetzt sind wir quitt.
--> ende
+-> name
 :wart
 @ werkstatt | august l seite muede barhaupt | du r
 > Er kommt im November. Er legt sein Werkzeug neu zurecht, alles für die linke Hand, und fragt nicht, wo du warst.
+:name
+{wenn hier.hof_dritt}august: Am Freitag haben wir gestanden, bis es dunkel war. Elf Mann, wegen drei Fehlzündungen. … Mach das nie wieder. Es war der beste Tag da drin.
+{wenn hier.hof_still & hier.hof_zeichen}august: Montag und Mittwoch warst du das. Am Freitag bist du still drüber. Da wusst ich: Jemand hat es ihm gesagt. Wir waren um acht im Bett.
+{wenn hier.hof_still & !hier.hof_zeichen}august: Um drei kam immer eine Junkers. Der mittlere Motor läuft unrund, sag denen das. … Ich hab gedacht: Da oben sitzt einer, der gar nichts weiß.
+> Von einem Aufseher spricht er, ein einziges Mal. Wuttke hieß er. Er sagt den Namen, wie man die Größe einer Schraube sagt.
+{wenn stn = lh33 & held = hannes}-> nachwort
+-> ende
+:nachwort
+= druck
+# Was davon stimmt
+> Das Columbia-Haus stand am Nordrand des Flughafens Tempelhof. Spätestens seit Juli 1933 war es ein Gefängnis der Gestapo, von Ende 1934 bis 1936 ein Konzentrationslager. Etwa zehntausend Menschen waren dort. Wer in Tempelhof landete, flog daran vorbei.
+> Der Vater, sein Aufseher Wuttke, das Zeichen mit dem Gashebel und die Strafe danach sind erfunden.
 ` },
-{ id: 'columbia', ort: 'Berlin-Tempelhof', zeit: '1933-07..1934-12', bei: 'lh33 tarn', gew: 1, t: `
+{ id: 'zettel33', ort: 'Berlin', art: 'fest', zeit: '1933-07-03..1933-07-21', bei: 'wid', wenn: 'held.fliegt', t: `
+# Zettel vom Himmel
+@ keller | mieze33 l nah barhaupt kleid | arbeiter 42 weit | du r
+> Am 23. Juni stand in allen Zeitungen, fremde Flugzeuge hätten über Berlin Flugblätter gegen die Regierung abgeworfen. Göring verlangte sofort Polizeiflugzeuge. Kein Mensch in Berlin hat ein Flugzeug gesehen. Kein Mensch hat ein Flugblatt gefunden.
+> Mieze ist Setzerin, vierundzwanzig, und eine von den fünf, die du kennst. Sie hat die Zeitung aufgehoben.
+mieze33 (lacht): Die behaupten, es gibt Flieger mit Zetteln. Und ich denk mir: Eigentlich kein schlechter Einfall.
+> In einem Schuppen an der Havel steht ein kleines Sportflugzeug, eine Klemm. Der Verein ist verboten, und der Schlüssel hängt noch am selben Nagel. Das Papier hat sie auch, viertausend Blatt, vom Rest einer Kinoreklame.
+@ keller | mieze33 ml seite barhaupt kleid | tafel 70 62 s80 | du r
+> Sie steht am Setzkasten und wartet. Mehr als drei Zeilen passen nicht auf den Zettel.
+?? Um sechs Uhr früh ist bei Siemens Schichtwechsel. Was sollen die Leute lesen?
+? „Am 23. Juni sollen Flieger Zettel abgeworfen haben. Niemand hat sie gesehen. Diesen kannst du aufheben.“ {zettel_witz} -> flug
+?> Mieze setzt es und kichert, bis ihr eine Zeile umfällt. „Dafür kommt man doch nicht ins Lager“, sagt sie. Dann denkt sie nach und sagt es nicht noch einmal.
+? Neun Namen. Darunter: „Sie sitzen im Columbia-Haus. Fragt nach ihnen.“ {zettel_namen, ruf_grund +1} -> flug
+?> Sie setzt jeden Namen doppelt nach, auf Fehler. Beim siebten hört sie kurz auf. Es ist ihr Bruder.
+? „Hitler heißt Krieg. Streikt, solange ihr könnt.“ {zettel_streik} -> flug
+?> „Das haben wir im Januar auch schon gedruckt“, sagt sie. „Da hatten wir noch besseres Papier.“
+:flug
+@ land abend | mieze33 l haube +koffer | du mr | klemm 72 64 s110 boden steht
+> Zwei Nächte später klebt ihr die Nummer am Rumpf mit Zeitung zu. Acht Pakete liegen auf dem Vordersitz, und auf den Paketen sitzt Mieze.
+! zettelflug
+:heim
+@ land | mieze33 l nah lacht haube | du mr leder haube
+{wenn hier.zettel_alle}> Alle drei Tore. Auf dem Rückweg hat Mieze gesungen, gegen den Motor, das ganze Lied und dann noch einmal. Erst auf der Wiese merkt sie, dass ihr Hände und Lippen blau sind.
+{wenn hier.zettel_da & !hier.zettel_alle}> Es waren nicht alle Tore, aber es lagen Leute auf den Knien und sammelten. §zettel Pakete, zählt Mieze. Den Rest habe die Heide gelesen.
+{wenn !hier.zettel_da}> Der Wind hat das Papier genommen und in die Kiefern gehängt. „Dann lesen es die Eichhörnchen“, sagt Mieze. Sie wischt sich mit dem Handschuh über das Gesicht, es ist der falsche, der mit dem Öl.
+{wenn hier.zettel_erkannt}{dann akte +2}
+{wenn hier.zettel_erkannt}> Beim zweiten Anflug hat ein Pförtner die Hand über die Augen gelegt und lange heraufgesehen. Die Zeitung am Rumpf hatte sich im Wind gelöst. Zwei Tage später brennt der Schuppen an der Havel, und zwei Herren gehen die Mitgliederliste des Vereins durch.
+-> abend
+:not
+@ land | mieze33 l haube | du mr leder haube
+> Ihr steht in einem Rübenfeld, und bis zur Wiese sind es zwei Stunden zu Fuß. Die Klemm bleibt unter einer Plane und unter Zweigen. Mieze trägt ihr letztes Paket unter dem Kleid nach Hause, wie ein Kind.
+-> abend
+:bruch
+{dann verwundet +1, akte +1}
+@ wald | bruch 60 66 s90 | mieze33 l wunde | du r verband
+> Ihr sammelt zwei Stunden lang Papier aus den Bäumen, du mit einer Hand. Was ihr nicht findet, findet am Mittag die Polizei. Im Bericht steht: Flugblätter, erstmals tatsächlich.
+:abend
+{wenn !hier.zettel_da}-> nachwort
+@ keller nacht | arbeiter l nah angst | mieze33 ml barhaupt kleid | du r
+> Am Abend kommt einer aus dem Schaltwerk. Der Werkschutz hat die Nachtschicht im Hof antreten und die Stiefel ausziehen lassen. Einer hatte ein Blatt darin, ein Dreher, Noack heißt er. Sie haben ihn in einem Auto weggefahren.
+arbeiter: Der hatte mit nichts zu tun. Der hat es nur aufgehoben.
+?? Mieze hat noch Papier für tausend Stück. Sie sieht dich an. Was macht ihr?
+? Weiter. „Sonst hat er es umsonst aufgehoben.“ {ruf_grund +1, akte +1, zettel_weiter, folge zettel46 1946-04..1948} -> nachwort
+?> Ihr druckt bis drei. Noack kommt im Oktober nach Hause. Er spricht nicht darüber, aber er lässt sich jetzt die Stiefel eine Nummer größer geben.
+? Aufhören, bis man weiß, was mit Noack ist. {nerven +1, folge zettel46 1946-04..1948} -> nachwort
+?> Mieze legt die Buchstaben zurück in den Kasten, jeden in sein Fach. Es dauert die halbe Nacht. Noack kommt im Oktober nach Hause.
+? Noacks Frau finden und ihr Geld bringen. {geld -1, ruf_grund +1, akte +1, noack_geld, folge zettel46 1946-04..1948} -> nachwort
+?> Sie wohnt in der Siemensstadt, vier Kinder, und lässt dich nicht herein. Den Umschlag nimmt sie durch den Türspalt. „Schmeißen Sie das nächste Mal Kohlen“, sagt sie.
+:nachwort
+= druck
+# Was davon stimmt
+> Am 23. Juni 1933 meldete die Regierung wirklich, ausländische Flugzeuge hätten über Berlin Flugblätter abgeworfen. Niemand außerhalb der Behörden hat eines gesehen, und auch in der amerikanischen Botschaft hielt man die Geschichte für erfunden. Göring forderte daraufhin Polizeiflugzeuge für Deutschland, das nach dem Friedensvertrag keine haben durfte.
+> Mieze, Noack und die Klemm von der Havel sind erfunden. Flugblätter gegen Hitler wurden 1933 in vielen Berliner Betrieben verteilt, meist aus der Manteltasche. Wer mit einem erwischt wurde, kam ins Gefängnis oder ins Lager.
+` },
+{ id: 'columbia', ort: 'Berlin-Tempelhof', zeit: '1933-07..1934-12', bei: 'lh33 tarn', wenn: '!august_haft | stn = tarn', gew: 1, t: `
 @ kabine | flieger l seite anzug schirm | du r nah
 > Beim Anflug liegt das Gefängnis der Gestapo unter der linken Fläche, das Columbia-Haus. Wer sich vorbeugt, sieht in den Hof. Dein Kopilot stellt die Trimmung ein, sehr lange.
 ?? In zwanzig Sekunden seid ihr vorbei. Wohin siehst du?
@@ -270,14 +510,89 @@ kessler34: Es ist ein Glücksfall, dass ihm nichts passiert ist. Für Deutschlan
 ? Auf die Instrumente. {}
 ?> Höhe, Fahrt, Kurs, alles stimmt. Der Kopilot ist mit der Trimmung fertig und bedankt sich bei dir. Er sagt nicht, wofür.
 ` },
-{ id: 'koffer', zeit: '1933-04..1935-12', bei: 'lh33 lh35', gew: 1, t: `
-@ kabine | koffer 54 88 s150 | beamter l zeigt schirm | du r schirm anzug
-> Ein Zahnarzt mit Frau und zwei Söhnen fliegt nach Zürich, nur Handgepäck. Sie kommen nicht wieder, das sieht jeder. Unter Sitz 4 steht danach ein Koffer, der auf keiner Liste ist.
-beamter: Wem gehört der?
-? „Der gehört mir.“ {koffer, ruf_grund +2, akte +1, gerettet +1}
-?> Er passt nicht zu deiner Uniform, und der Beamte sieht das auch. Zwei Wochen später fragt in Zürich jemand am Schalter nach einem Herrn Wieland.
-? „Den muss jemand vergessen haben.“ {schuld +1}
-?> Der Beamte öffnet ihn auf dem Tisch. Obenauf liegen die Löffel, einzeln in Seidenpapier.
+{ id: 'koffer', art: 'fest', ort: 'Berlin-Tempelhof', zeit: '1933-06..1933-08', bei: 'lh33', t: `
+# Sitz 4
+@ halle nacht | kronthal l nah +koffer | du r schirm anzug | ju52 74 62 s120 boden steht
+> Am Abend vor dem Flug nach Zürich steht ein Fahrgast in der Halle, wo Fahrgäste nichts zu suchen haben. Dr. Kronthal, Zahnarzt aus Wilmersdorf, zwei Söhne, vier Flugkarten. Für die Rückreise hat er auch vier. Man hat am Schalter darauf bestanden.
+> Sie werden nicht zurückfliegen. Das weiß der Schalter, das weißt du, und das weiß die Zollfahndung.
+kronthal: Es sind Löffel. Zwölf Stück, von meiner Mutter, und ihr Gebetbuch. Es ist nicht viel wert. Aber es steht auf keiner Liste, und wenn es auf keiner Liste steht, ist es Schmuggel.
+@ halle nacht | behrend 24 weit | kronthal ml +koffer | du r nah schirm
+> Morgen fliegt einer von der Zollfahndung mit, als Fahrgast. Behrend hat den Namen auf der Liste erkannt: Quast. Er sucht gern im Flug, da kann keiner weglaufen.
+?? Der kleine Koffer steht zwischen euch auf dem Boden. Nimmst du ihn?
+? Ja. Du weißt, wo man in einer Ju 52 etwas verstecken kann. -> bank
+?> Er will dir danken und findet kein Wort. Dann putzt er seine Brille und geht, bevor ihn jemand sieht.
+? „Ich bin Flugkapitän. Ich darf das nicht wissen.“ {schuld +1} -> nein
+?> „Natürlich“, sagt er. „Entschuldigen Sie.“ Er nimmt den Koffer wieder auf und hält ihn wie etwas, das schläft.
+:bank
+@ halle nacht +werkbank | behrend l nah | du r kittel | koffer 50 88 s80
+> Behrend schließt das Tor und hängt eine Decke vor das Fenster. Quast ist gründlich, sagt er, aber er ist auch nur ein Mensch: Er sucht dort zuerst, wo er selbst etwas verstecken würde.
+! versteck
+:gut
+> Als das Tor wieder aufgeht, sieht man nichts. Behrend geht trotzdem noch einmal um die Maschine herum. „Schläft“, sagt er.
+-> flug
+:knapp
+{wenn hier.koffer_post}> Sieben Säcke stehen in der Reihe, und einer davon klingt, wenn man ihn wirft. Behrend schreibt mit Kreide „Nicht werfen“ darauf. Dann wischt er es wieder weg.
+{wenn hier.koffer_ranzen}> Dr. Kronthal hört am Morgen zu und wird grau. Dann geht er mit dem Kleinen ans andere Ende der Halle und hockt sich vor ihn hin. Der Kleine nickt sehr ernst.
+{wenn !hier.koffer_post & !hier.koffer_ranzen}> Es ist nicht gut, aber es ist halb zwei, und um sechs kommt die Frühschicht. Der Koffer steht unter Sitz 4, hinter einer Decke. Behrend rückt die Decke noch dreimal gerade.
+:flug
+@ kabine | kronthalin l seite damenhut | bub33 34 froh | quast33 mr weit +zeitung | du r schirm nah
+> Berlin, Leipzig, Stuttgart, alles ruhig. In Böblingen steigt Herr Quast um, von der letzten Reihe in die erste. Hinter dem Schwarzwald liegt der Rhein, und hinter dem Rhein liegt ein anderes Land.
+! kofferflug
+:heim
+{wenn hier.koffer_trotz}-> trotz
+{dann koffer, ruf_grund +2, gerettet +1, folge loeffel46 1946-05..1949}
+@ flugplatz | kronthal l nah muede +koffer | bub33 36 | kronthalin 48 weit traurig | du r schirm
+> Zürich-Dübendorf. Quast geht als Erster von Bord, sehr weiß im Gesicht, und verlangt ein Glas Wasser. Du holst den Koffer, als die Halle leer ist.
+> Dr. Kronthal macht ihn auf und zählt. Es sind zwölf. Einen wickelt er aus dem Seidenpapier und hält ihn dir hin.
+kronthal: Elf sind auch eine Aussteuer. Bitte. Sonst muss ich mich bedanken, und das kann ich heute nicht.
+?? Der Löffel ist dünn und auf der Rückseite graviert. Nimmst du ihn?
+? Ja. {loeffel #loeffel} -> nachwort
+?> Zu Hause legt ihn deine Mutter in die Schublade zu den anderen. Er passt zu keinem davon. Sie deckt ihn jeden Sonntag mit.
+? „Zwölf sind zwölf.“ {ruf_grund +1} -> nachwort
+?> Er nickt und packt ihn wieder ein, genauso sorgfältig wie vorher. Der Kleine fragt, ob sie jetzt nach Hause fahren.
+:trotz
+{dann koffer, ruf_grund +2, akte +2, gerettet +1, folge loeffel46 1946-05..1949}
+@ flugplatz | quast33 l nah +buch zorn | du mr schirm | kronthalin 84 weit
+> Zürich-Dübendorf. Quast hat den Koffer gefunden und das Land dazu verloren. Er darf ihn hier nicht einmal tragen. Zwei Schweizer Zöllner sehen ihm dabei zu, sehr freundlich.
+quast33: Wieland mit ie. Sie kommen ja wieder zurück, Herr Wieland. Ich habe Zeit. Ich kann in Berlin auf Sie warten.
+> Er wartet wirklich. Es kostet dich zwei Vorladungen und die Strecke nach Zürich. Im Protokoll steht: „Böen.“
+-> nachwort
+:zurueck
+{dann schuld +2, nerven +1}
+@ flugplatz | quast33 l nah +koffer | kronthal ml traurig | bub33 46 | du r schirm
+> Böblingen. Auf einem Tisch in der Halle liegt Seidenpapier, und auf dem Seidenpapier liegen zwölf Löffel, einzeln, wie ein Gebiss. Quast schreibt sie auf: Löffel, Silber, zwölf.
+kronthal: Schreiben Sie bitte dazu, dass der Flugkapitän nichts gewusst hat.
+> Sie behalten ihn drei Monate, dazu die Pässe. Im Winter fahren seine Frau und die Söhne mit der Bahn über die Grenze, ohne ihn. Er kommt im Frühjahr nach, mit einem Handkoffer und einem anderen Gesicht.
+?? Quast schließt sein Buch. „Stimmt das?“, fragt er dich. „Sie haben nichts gewusst?“
+? „Der Koffer gehört mir.“ {koffer, akte +3, ruf_grund +2} -> nachwort
+?> Er lacht nicht. „Seit wann sind Sie Zahnarzt?“, sagt er und schreibt es trotzdem auf. Dr. Kronthal sieht dich an und schüttelt ganz leicht den Kopf.
+? „Ja. Ich habe nichts gewusst.“ {schuld +1, luegen +1} -> nachwort
+?> Dr. Kronthal atmet aus. Er hat dir gerade geholfen, und du wirst dir das lange nicht verzeihen.
+:not
+@ land | ju52 62 62 s150 boden steht | quast33 l zorn | du r schirm
+> Ihr steht auf einer Bergwiese irgendwo hinter der Alb. Quast hat sich zweimal übergeben und sucht nichts mehr. Als die Bauern mit den Pferden kommen, trägt der kleine Kronthal seinen Schulranzen selbst. Er ist auffallend schwer.
+{dann koffer, ruf_grund +1, gerettet +1, folge loeffel46 1946-05..1949}
+> Sie nehmen den Zug, von einem Bahnhof, an dem niemand auf sie wartet.
+-> nachwort
+:bruch
+{dann verwundet +1, nerven +2, akte +1}
+@ land | bruch 62 66 s110 | bub33 l angst | kronthal ml wunde | du r verband
+> Alle leben. Rings um das Leitwerk liegen Löffel im Gras. Der Kleine sammelt sie ein und zählt laut, und Quast sitzt auf einem Stein und hört ihm zu und schreibt nichts auf. Es sind elf.
+-> nachwort
+:nein
+@ kabine | kronthal l seite | quast33 ml +buch | du r nah schirm
+> Am nächsten Tag über Stuttgart steht Herr Quast auf und vertritt sich die Beine. Unter Sitz 4 findet er einen kleinen Koffer, der auf keiner Liste steht.
+quast33: Wem gehört der?
+?? Niemand antwortet. Dr. Kronthal sieht aus dem Fenster. Quast sieht nach vorn zu dir.
+? „Der gehört mir.“ {koffer, ruf_grund +2, akte +2, gerettet +1, folge loeffel46 1946-05..1949} -> nachwort
+?> Er passt nicht zu deiner Uniform, und das sieht Quast auch. Er schreibt lange. Zwei Wochen später fragt in Zürich jemand am Schalter nach einem Herrn Wieland.
+? „Den muss jemand vergessen haben.“ {schuld +1} -> nachwort
+?> Quast öffnet ihn auf dem Klapptisch. Obenauf liegen die Löffel, einzeln in Seidenpapier. Dr. Kronthal sagt noch immer nichts, aber er hat die Hand seiner Frau losgelassen.
+:nachwort
+= druck
+# Was davon stimmt
+> Wer 1933 aus Deutschland fortging, verlor einen großen Teil seines Vermögens. Die Reichsfluchtsteuer gab es schon seit 1931, sie nahm ein Viertel. Was man an Geld mitnehmen durfte, wurde jedes Jahr weniger. Eine jüdische Nachrichtenagentur berichtete 1933, die Lufthansa verkaufe Juden Karten ins Ausland nur zusammen mit der Rückreise.
+> Die Strecke Berlin–Stuttgart–Zürich gab es, der Zürcher Flugplatz lag in Dübendorf. Dr. Kronthal, Herr Quast, die Löffel und das Versteck sind erfunden.
 ` },
 { id: 'dorf_erpressung', ort: 'Berlin', art: 'folge', zeit: '1934', rolle: { mann: 'dietz' }, t: `
 @ buero +schreibtisch | mann l nah froh | du r
@@ -371,6 +686,395 @@ mertens_amt: Ich hole mir jetzt ein Glas Wasser. Mit dem Bein dauert das fünf M
 ? Dein Bier zahlen und gehen. {wissen +1}
 ?> Der Wirt zählt dir langsam heraus. „Schon müde?“, sagt der Mann mit der Runde, und alle drehen sich nach dir um.
 ` },
+{ id: 'nachtfracht', art: 'fest', zeit: '1934-07-01', bei: 'lh33', t: `
+# Nachtfracht
+@ flugplatz abend | auto 22 80 s90 | reimers34 l nah +brief | wuttke34 48 weit barhaupt | wache 58 weit ss schirm | du r schirm anzug
+> Sonntag, der 1. Juli 1934, München. In der Zeitung steht, der Führer habe in der SA aufgeräumt. Wie viele Tote es sind, steht nicht darin. Du solltest mit einer leeren Maschine nach Berlin zurück.
+> Um neun fahren zwei Wagen bis an die Tragfläche. Sechs Männer steigen aus, in braunen Hemden, ohne Gürtel und ohne Schnürsenkel. Hinter ihnen gehen vier in Schwarz.
+reimers34: Sturmführer Reimers. Tempelhof, ohne Halt. In Ihrem Flugplan steht Post, sechs Sack.
+@ kabine nacht | behrend l nah | du r nah schirm
+behrend: Sechs Sack Post. Einer davon hat mich gerade um ein Glas Wasser gebeten.
+{wenn august_haft}> Der dritte ist an der Tür stehen geblieben und hat das Schild an deiner Jacke gelesen. Er hat große Hände. Er wollte etwas sagen, aber sie haben ihn weitergeschoben.
+! nachtfracht
+:erfurt
+@ messe nacht +glaeser | reimers34 l traurig barhaupt | wuttke34 mr barhaupt | wirt 84 weit | du 55 schirm
+> Reimers liegt im Gasthaus auf der Bank, ein nasses Tuch im Gesicht. Die sechs sitzen um den Stammtisch, die Handschellen unter der Tischdecke. Die Wirtin hat nicht gefragt. Sie hat sechs Teller Suppe hingestellt und die Löffel dazu, und dann hat sie es verstanden.
+{wenn hier.fracht_ausrede}> Du hast „Öldruck“ ins Bordbuch geschrieben. Behrend hat eine Stunde lang am Motor geschraubt, damit es stimmt.
+-> morgen
+:not
+@ wald nacht regen | ju52 62 62 s140 boden steht | reimers34 l traurig | du r schirm
+> Ihr steht auf einer Waldwiese, irgendwo in Thüringen. Es regnet durch die Kabinentür. Kein Mensch weiß, wo ihr seid, und das Funkgerät, sagt Behrend, sei leider nass geworden.
+-> morgen
+:bruch
+{dann verwundet +1, nerven +1}
+@ wald regen | bruch 62 64 s110 | wuttke34 l wunde barhaupt | reimers34 36 muede barhaupt | du r verband
+> Es ist niemand tot. Männer mit Handschellen und Männer mit Pistolen sitzen nebeneinander auf einer Tragfläche und warten auf denselben Arzt.
+:morgen
+{dann wuttke_lebt, folge wuttke46 1946-03..1950}
+@ flugplatz | reimers34 l muede | wuttke34 mr nah barhaupt | du r schirm
+> Um sieben Uhr früh kommt ein Anruf aus Berlin. Reimers hört zu und sagt sehr oft „Jawohl“. In der Nacht ist der Befehl gekommen, Schluss zu machen. Es wird keiner mehr erschossen. Wer jetzt noch da ist, bleibt übrig.
+> Er schließt die Handschellen selbst auf. Er wirkt beleidigt.
+{wenn august_haft}wuttke34: Ich hab letzten Sommer im Columbia die Schlüssel gehabt. Sie wissen doch, wer ich bin. Sie haben das doch mit Absicht gemacht. Warum denn?
+{wenn !august_haft}wuttke34: Rechts war alles frei, das hab ich gesehen. Da waren Sterne. Sie sind links geflogen. Warum denn?
+?? Er steht vor dir und reibt sich die Handgelenke. Er will es wirklich wissen. Was sagst du?
+{wenn august_haft}? „Mein Vater hätte es auch getan. Leider.“ {august.bez +1, nerven +1} -> nachwort
+?> Er wird rot bis zum Kragen. Das hättest du ihm nicht zugetraut. Dann fragt er, ob dem Vater die Hand noch wehtut.
+? „Es war das Gewitter.“ {luegen +1} -> nachwort
+?> Er nickt lange. „Das Gewitter“, sagt er. Du merkst, dass er dir das nie glauben und es überall erzählen wird.
+? „Damit einer übrig bleibt, der es erzählen kann.“ {ruf_grund +1, akte +1} -> nachwort
+?> „Wem denn?“, sagt er. Er sieht sich auf dem leeren Platz um, als könnte dort jemand stehen.
+:berlin
+{dann wuttke_tot, schuld +2, nerven +1}
+@ flugplatz nacht | auto 60 80 s110 | reimers34 l | wuttke34 78 weit hinten barhaupt | du 40 schirm
+> Der Wagen steht am Rand des Platzes, der Motor läuft. Sie steigen ein wie Leute, die in die Oper fahren und spät dran sind. Bis zur alten Kadettenanstalt in Lichterfelde sind es zwanzig Minuten.
+> Am Dienstag steht im Gesetzblatt ein einziger Satz: Was am 30. Juni, am 1. und am 2. Juli geschehen ist, war „als Staatsnotwehr rechtens“. Am Montag früh hatten sie aufgehört. Wer erst am Montag ankam, lebt noch.
+{wenn august_haft & august.lebt}-> vater
+@ buero nacht | behrend l nah +buch | du r schirm
+behrend: Ich muss den Flug eintragen. Sechs Sack Post. Oder was?
+?? Er hält dir das Bordbuch hin. Was soll darin stehen?
+? „Sechs Sack Post.“ {luegen +1, nerven +1} -> nachwort
+?> Er schreibt es hin. Unter „Empfänger“ lässt er die Zeile leer. Jahre später wird jemand mit dem Finger darauf zeigen.
+? „Sechs Mann.“ {akte +2, ruf_grund +1} -> nachwort
+?> Er schreibt es hin, in Blockschrift, damit man es lesen kann. Am Mittwoch fehlt die Seite. Sie ist mit einem Lineal herausgetrennt.
+:vater
+@ kueche abend +tisch | august l nah barhaupt | du r
+> Der Vater hat die Zeitung vor sich, zusammengefaltet. Namen stehen keine darin. Er rührt mit der linken Hand in seinem Kaffee.
+august: Da sind auch welche aus dem Columbia dabei gewesen, sagt man. Einer hieß Wuttke. Weißt du was davon?
+?? Er sieht nicht auf. Was sagst du ihm?
+? „Ich habe ihn hingeflogen.“ {august.bez +1, nerven -1} -> nachwort
+?> Er rührt weiter, obwohl kein Zucker darin ist. „Der hat immer Angst gehabt, der Wuttke“, sagt er. „Darum hat er ja so zugehauen.“
+? „Nein.“ {luegen +1, nerven +1} -> nachwort
+?> „Dann ist gut“, sagt er. Er glaubt dir kein Wort. Am Abend hängt er deine Uniformjacke auf und riecht kurz daran.
+:nachwort
+= druck
+# Was davon stimmt
+> Am 30. Juni 1934 begann Hitler, die Führung der SA und andere Gegner ermorden zu lassen. Etwa neunzig Tote sind mit Namen bekannt, vermutlich waren es mehr. Zeitungen im Ausland meldeten, dass Gefangene aus München mit Flugzeugen in Tempelhof landeten und nach Lichterfelde gebracht wurden. Dort wurde in der alten Kadettenanstalt geschossen.
+> Am 2. Juli kam der Befehl, aufzuhören. Der SA-Führer Karl Schreyer überlebte nur, weil der Befehl eintraf, bevor er an der Reihe war. Am 3. Juli erklärte ein Gesetz mit einem einzigen Artikel alles für rechtens. Dieser Flug, Wuttke und Reimers sind erfunden.
+` },
+{ id: 'grenz34', art: 'fest', ort: 'Wasserkuppe, Rhön', zeit: '1934-07-14..1934-08-20', bei: 'still', wenn: 'segel >= 1 & held.fliegt', t: `
+# Der weite Weg
+@ huegel | segler 60 70 s150 boden steht | peter34 l nah froh | du r pullover barhaupt
+> An den Wochenenden bist du Fluglehrer auf der Wasserkuppe. Es ist der einzige Ort, an dem du noch laut redest. Peter ist siebzehn und dein bester Schüler. Er fliegt, als hätte ihm nie jemand gesagt, dass es schwer ist.
+@ huegel | neuer34 l nah +buch | peter34 48 weit | du r pullover barhaupt
+> Seit Mai gibt es einen Neuen, der die Listen führt. Peter steht auf keiner mehr. Seine Großmutter ist Jüdin gewesen, und wer nicht arisch ist, darf in Deutschland nicht mehr fliegen, auch nicht ohne Motor.
+neuer34: Ein letzter Schulflug, mit Ihnen vorn. Fünf Minuten. Dann gibt er die Haube ab.
+> In deiner Tasche steckt seit gestern ein Brief von Peters Vater. Peter weiß nichts davon. Der Vater hat einen Bruder in Prag, und er fragt, ob es einen Weg gibt, der nicht über einen Bahnhof führt.
+> Es gibt einen. Vor drei Wochen ist hier einer gestartet und hinter der tschechischen Grenze gelandet, ohne Motor, dreihundertfünfundsiebzig Kilometer weit. Er bekam dafür eine Medaille.
+! grenzflug
+:drueben
+{dann grenz_weg}
+@ land | segler 66 70 s130 boden steht | gendarm34 l nah +buch | peter34 40 | du r pullover haube
+> Eine Wiese bei Eger, Kühe, ein Bach. Der Gendarm kommt mit dem Fahrrad und einem Vordruck. Er hat in diesem Sommer schon zwei Deutsche hier gehabt, sagt er, die waren auch nur auf Weltrekord aus.
+> Dann braucht er noch den Grund der Landung. Und er fragt, für wie viele er die Rückfahrkarte ausstellen soll.
+?? Peter hat die Haube noch auf. Er sieht nach Westen, dann zu dir. Was sagst du dem Gendarmen?
+? „Eine. Der Junge hat sich den Fuß verstaucht. Das dauert.“ {luegen +1, gerettet +1, peter_drueben, folge peter46 1946-02..1947} -> zurueck
+?> Der Gendarm sieht sich den Fuß an, den linken, dann den rechten. „Das dauert Jahre“, schreibt er. Er ist Vater von dreien.
+? „Eine. Zu Hause darf er nicht mehr fliegen.“ {ruf_grund +1, akte +1, gerettet +1, peter_drueben, folge peter46 1946-02..1947} -> zurueck
+?> Der Gendarm streicht „Wind“ durch und lässt die Zeile frei. Dann nimmt er Peter auf dem Gepäckträger mit, weil es nach Eger noch sieben Kilometer sind.
+:zurueck
+@ bahnhof | peter34 l nah traurig +hut | du r mantel
+> Peter gibt dir die Hand, wie ein Erwachsener, und lässt sie dann nicht los. Die Haube will er dir zurückgeben. Du sagst, die gehört ihm, die habe er sich ersessen.
+> Auf der Wasserkuppe steht im Buch: Doppelsitzer, Schulflug, fünf Minuten. Geplant. Der Neue hat eine Seite dazugeschrieben.
+{dann akte +1}
+-> nachwort
+:diesseits
+@ land | segler 66 70 s130 boden steht | neuer34 l zorn | peter34 40 | du r pullover haube
+> Eine Wiese in Franken, sechs Kilometer zu früh. Der Neue landet mit seiner Klemm daneben und kommt über das Gras gestapft. Er nimmt Peter die Haube ab, faltet sie und steckt sie in die eigene Tasche.
+neuer34: Verflogen. Mit Rückenwind. In Richtung Osten. Das möchte ich gern von Ihnen hören, Herr Wieland, laut.
+?? Peter sieht dich an. Er hat jetzt verstanden, wohin es gehen sollte. Was sagst du?
+? „Ich habe mich verflogen.“ {luegen +1, peter_bahn, akte +1, folge peter46 1946-02..1947} -> nachwort
+?> Peter fährt im Herbst mit der Bahn, mit einem Schülerausweis und einem Tennisschläger. An der Grenze fragt man ihn nach dem Turnier. Er sagt, er habe verloren.
+? „Er fliegt besser als Sie und ich. Das wollte ich noch einmal sehen.“ {schueler_verteidigt, ruf_grund +1, akte +2, peter_bahn, folge peter46 1946-02..1947} -> nachwort
+?> Der Neue schreibt es Wort für Wort auf. Du bist danach kein Fluglehrer mehr. Peter fährt im Herbst mit der Bahn nach Prag, und seine Mutter winkt nicht, damit es nach Ferien aussieht.
+:heim
+@ huegel | neuer34 l nah froh +hut | peter34 46 weit hinten | segler 74 70 s110 boden steht | du r pullover haube
+> Fünf Minuten, genau wie es im Buch steht. Du hast den Aufwind gesucht und nicht gefunden, oder du hast ihn gefunden und an die Grenze gedacht. Peter gibt die Haube selbst ab. Er bedankt sich für die Stunden.
+{dann schuld +1}
+?? Der Brief des Vaters steckt noch in deiner Tasche. Peter geht den Hang hinunter zum Bus. Was tust du?
+? Ihm nachlaufen und den Brief geben. {peter_bahn, nerven -1, folge peter46 1946-02..1947} -> nachwort
+?> Er liest ihn im Bus, zweimal, und versteht dann, warum ihr so lange nach Osten gesehen habt. Im Herbst fährt er mit der Bahn nach Prag. Er schickt eine Karte ohne Absender.
+? Nichts. Vielleicht wird es ja nicht so schlimm. {schuld +2} -> nachwort
+?> Er winkt aus dem Rückfenster. Den Brief verbrennst du, damit ihn keiner findet. Dem Vater schreibst du, der Wind habe nicht gereicht.
+:bruch
+{dann verwundet +1, akte +1}
+@ wald | bruch 60 66 s80 | peter34 l wunde | du r verband
+> Sperrholz, Leinwand und zwei Leute mit Schrammen. Bis zum Abend findet euch der Neue. Peter muss die Haube abgeben, und du deinen Lehrerschein. Im Herbst fährt Peter mit der Bahn nach Prag. Er hinkt ein wenig, das hilft beim Lügen.
+{dann peter_bahn, folge peter46 1946-02..1947}
+:nachwort
+= druck
+# Was davon stimmt
+> Im Juli 1934 flog Heini Dittmar von der Wasserkuppe dreihundertfünfundsiebzig Kilometer weit bis in die Tschechoslowakei. Ein Jahr später kamen vier Segelflieger sogar bis Brünn. Wer jüdische Großeltern hatte, durfte seit 1933 in keinem deutschen Fliegerverein mehr sein. Der Rekordflieger Robert Kronfeld, der Jude war, ging ins Ausland.
+> Peter, der Neue und dieser Flug sind erfunden. Dass jemand mit einem Segelflugzeug aus Deutschland geflohen wäre, ist nicht belegt.
+` },
+{ id: 'bier34', art: 'fest', ort: 'Döberitz', zeit: '1934-06-03..1934-06-24', bei: 'tarn', t: `
+# Trinkt Bier
+@ flugplatz | chef34 l nah | he51 70 66 s130 boden steht | du mr leder barhaupt
+> Ein Sonntag im Juni 1934. Seit dem ersten Mai heißt ihr „Reklamestaffel Mitteldeutschland“. Ihr fliegt den schnellsten Jagddoppeldecker, den es in Deutschland gibt, und offiziell macht ihr damit Werbung.
+> Heute wird es ernst. Eine Brauerei hat wirklich einen Auftrag geschickt, und irgendjemand in der Verwaltung hat ihn angenommen.
+chef34: Wir haben ein Banner nähen lassen. Vierunddreißig Meter. Wenn einer fragt, was wir hier tun, zeigen wir ab heute den Leuten im Strandbad, dass sie Bier trinken sollen. Sie fliegen, Wieland. Sie haben das nötige Alter.
+@ flugplatz | meister l nah +pinsel | he51 66 66 s140 boden steht | du r leder haube
+> Auf der Motorhaube sind zwei Löcher, eine Handbreit auseinander. Der Mechaniker klebt Leinwand darüber und streicht sie grau. Am Montag kommen die Maschinengewehre.
+! bierbanner
+:heim
+{wenn hier.bier_band}@ meer | boot 74 70 s80 | kind l lacht | dame 34 weit | du r leder barhaupt
+{wenn hier.bier_band}> Das Banner ist über dem Wannsee gerissen. Am Abend zieht die Wasserwacht siebzehn Meter Leinwand aus dem Schilf. Zwei Jungen haben sich aus dem T ein Zelt gebaut.
+{wenn !hier.bier_band}> Zweimal am Strand vorbei, zehntausend Leute, und alle haben gewinkt. Die Brauerei schickt am Montag vier Kästen und eine Rechnung für das Banner.
+@ flugplatz abend | chef34 l nah ernst | du mr leder barhaupt
+{wenn hier.bier_foto}-> foto
+> Beim Abendessen erzählst du von dem Mann im Boot, mit der langen Linse. Der Kapitän legt die Gabel hin.
+chef34: Mit wem haben Sie darüber gesprochen? Hat er die Haube gesehen?
+?? Er hat die Haube nicht gesehen, du bist weit genug weggeblieben. Aber der Mann sitzt vielleicht noch in seinem Boot. Was sagst du?
+? „Ein Vogelkundler. Er hatte ein Buch mit Enten dabei.“ {luegen +1, ruf_grund +1} -> nachwort
+?> „Dann soll er Enten fotografieren“, sagt der Kapitän und isst weiter. Das Buch hast du erfunden. Am nächsten Sonntag ist das Boot nicht mehr da.
+? „Ein kleines grünes Ruderboot, Nummer 114.“ {bier_verraten, ruf_partei +1, schuld +1} -> nachwort
+?> Am Montag wissen sie, wem das Boot gehört. Es war ein Lehrer aus Zehlendorf. Er hat wirklich Flugzeuge gesammelt, sagt man später, auf Postkarten.
+:foto
+> Der Mann im Boot hat dich von ganz nah auf dem Bild, tief und langsam, mit zwei hellen Flecken auf der Haube. Du hast ihm sogar gewinkt.
+chef34: Wenn das in einer Zeitung erscheint, haben wir eine Luftwaffe, die wir nicht haben dürfen. Ist Ihnen etwas aufgefallen?
+?? Er sieht dich an und wartet. Was sagst du?
+? „Nein. Nur Badegäste.“ {luegen +1, folge bierfoto35 1935-03-10..1935-12} -> nachwort
+?> Drei Wochen später hängt im Dienstzimmer eine Seite aus einer Pariser Zeitung. Das Bild ist gut geworden. Man sieht jede Niete, und man sieht, dass du lachst.
+? „Ein Mann in einem Boot. Ich dachte, er sei vom Verein.“ {akte +1, bier_verraten, folge bierfoto35 1935-03-10..1935-12} -> nachwort
+?> Sie suchen drei Tage lang den Wannsee ab, mit einem Motorboot und einem Hund. Das Boot finden sie. Es ist sauber geputzt und innen trocken.
+:not
+@ land | he51 62 66 s140 boden steht | kind l froh | kind 30 weit | du r leder haube
+> Du stehst auf einer Lichtung zwischen Kiefern, und um dich herum stehen elf Kinder in Badehosen. Eines hat den Finger schon durch die Leinwand auf der Haube gebohrt.
+kind: Da ist ein Loch! Ist da das Bier drin?
+{dann akte +1}
+> Bis die Lastwagen kommen, setzt du dich auf die Haube. Du sitzt vier Stunden.
+-> nachwort
+:bruch
+{dann verwundet +1, akte +1}
+@ wald | bruch 62 66 s100 | sani l | du r verband
+> Die geheime deutsche Luftwaffe liegt in einem Kiefernwald neben dem Strandbad Wannsee, und auf ihr steht BIER. Es dauert zwei Stunden, bis genug Polizisten da sind, um alle wegzuschicken, die es gesehen haben. Es sind einige Hundert.
+:nachwort
+= druck
+# Was davon stimmt
+> Deutschland durfte nach dem Friedensvertrag keine Militärflugzeuge haben. Am 1. Mai 1934 wurde in Döberitz trotzdem eine Jagdstaffel aufgestellt, und sie hieß wirklich „Reklamestaffel Mitteldeutschland“. Geflogen wurde unter anderem die neue Heinkel He 51, mit zivilen Kennzeichen. Bewaffnet war sie später mit zwei Maschinengewehren.
+> Das Banner, die Brauerei, der Mann im Boot und dieser Sonntag sind erfunden.
+` },
+{ id: 'bierfoto35', art: 'folge', ort: 'Berlin', zeit: '1935-03-10..1935-12', wenn: 'bier_foto & held = hannes & hannes.lebt & !bei.haft & !bei.fern & !bei.ausland', t: `
+@ stube | du ml nah +brief
+> Ein Umschlag ohne Absender, abgestempelt in Straßburg. Es ist eine Fotografie, sehr scharf: ein Doppeldecker dicht über dem Wasser, ein Banner, zwei helle Flecken auf der Haube und ein Pilot, der winkt.
+~ Sehr geehrter Herr, jetzt darf es ja jeder wissen. Mir war es am 10. Juni schon klar. Sie fliegen sehr ruhig. Mit Dank für die Zusammenarbeit, ein Sammler.
+{wenn bier_verraten}> Unten steht noch eine Zeile. „Der Lehrer aus Zehlendorf war übrigens wirklich nur ein Lehrer.“
+?? Seit März ist die Luftwaffe kein Geheimnis mehr. Was tust du mit dem Bild?
+? In die Schublade damit. {bier_bild #foto}
+?> Es ist das beste Bild, das es von dir gibt. Du kannst es niemandem zeigen.
+? Verbrennen. {nerven +1}
+?> Das Papier rollt sich ein, zuerst das Wort BIER, dann du.
+` },
+{ id: 'neun35', art: 'fest', ort: 'Berlin', zeit: '1935-03-19', bei: 'gesch', t: `
+# Neun
+@ flugplatz | kruse35 l nah froh | flieger 30 weit luftwaffe schiff | flieger 40 weit luftwaffe schiff | du r leder | he51 74 64 s100 boden steht
+> Dienstag, der 19. März 1935. Seit fünf Tagen heißt ihr „Jagdgeschwader Richthofen“. Heute spielt ganz Berlin Krieg. Vormittags greifen Bomber an, nachts soll die Stadt so dunkel sein, dass kein Flieger sie findet.
+> Die Bomber seid ihr. Neun Maschinen, tief über Kreuzberg, damit auch der Letzte in den Keller geht. Du führst.
+kruse35: Herr Hauptmann, werfen wir auch etwas ab? Die Kinder hätten bestimmt gern etwas zum Aufheben.
+{wenn lene.da & held != lene}@ stube abend | lene ml seite haelt | du r leder barhaupt
+{wenn lene.da & held != lene}> Gestern Abend warst du bei Lene. Du hast ihr aufgeschrieben, dass sie am Dienstag um halb zehn die Lampe ausmachen muss. Sie hat genickt und weitergenäht. Sie näht jetzt auch nachts, die Aufträge kommen von der Wehrmacht.
+! neun
+:heim
+{wenn hier.neun_beruehrt}@ lazarett | flieger l nah wunde barhaupt | du r leder
+{wenn hier.neun_beruehrt}> Zwei von deinen Jungen sind über der Oranienstraße zusammengestoßen. Beide sind gelandet, einer mit gebrochener Hand. Unten haben sie geklatscht, weil sie dachten, es gehöre dazu.
+{wenn hier.neun_ruhig}@ flugplatz abend | kruse35 l lacht | du mr leder barhaupt
+{wenn hier.neun_ruhig}kruse35: Wie auf Schienen, Herr Hauptmann! Bis Kreuzberg hab ich nur auf Ihre linke Fläche gesehen. Ich weiß gar nicht, wie Berlin aussieht.
+{wenn hier.neun_gemeldet}-> gemeldet
+{wenn !lene.da | held = lene}-> still
+@ stube nacht | lene ml nah angst | du r leder barhaupt
+> Du bist um Mitternacht bei ihr. Im dritten Stock brennt noch immer das Licht. Sie sitzt an der Maschine und erschrickt, als du auf einmal im Zimmer stehst. Das ganze Haus ist schwarz, und sie hat es nicht gemerkt. Keiner hat sie geholt.
+> Du zeigst ihr, was in der Stadt los war: ein Fenster, dunkel, dunkel, dunkel. Dann zeigst du auf ihres. Sie wird weiß.
+?? Es wird noch mehr solche Nächte geben. Was machst du?
+? Eine Schnur vom Nachbarn zu ihrer Lampe spannen, die beim Alarm zieht. {lene_schnur, lene.bez +2} -> nachwort
+?> Es ist eine Arbeit von zwei Stunden. Wenn unten die Sirene geht, zieht Frau Kasulkes Neffe an der Schnur, und Lenes Lampe schwankt. Sie probiert es elf Mal. Beim zwölften Mal lacht sie.
+? Ihr eine Decke vor das Fenster nageln. {lene.bez +1} -> nachwort
+?> Sie hängt sie am nächsten Morgen wieder ab, weil sie beim Nähen Tageslicht braucht. Auf den Tisch legt sie dir einen Zettel: „Und wer sagt mir, wann?“
+:still
+{wenn hier.neun_schweigt}@ stube nacht | alter_ l sitzt barhaupt +buch | du r mantel
+{wenn hier.neun_schweigt}> Du gehst um Mitternacht zu Fuß durch Kreuzberg, um nachzusehen. Du findest das Haus. Im dritten Stock sitzt ein alter Mann im hellen Zimmer und liest. Er hat das Radio nicht an, darum hat er nichts gewusst. Er bietet dir einen Stuhl an.
+-> nachwort
+:gemeldet
+{wenn !lene.da | held = lene}@ strasse nacht | polizist l weit | alter_ 40 weit angst | du r mantel
+{wenn !lene.da | held = lene}> Sie haben den Mann aus dem dritten Stock geholt, einen Buchbinder, zweiundsiebzig. Er hatte das Radio nicht an und wusste von nichts. Er bekommt fünfzig Mark Strafe und steht am nächsten Morgen im Hausflur auf einer Liste.
+{wenn !lene.da | held = lene}{dann schuld +1}
+{wenn !lene.da | held = lene}-> nachwort
+{dann lene_gemeldet, schuld +2, lene.bez -1}
+@ stube nacht | lene ml nah traurig wunde | du r leder barhaupt
+> Du hast das Fenster erkannt und trotzdem auf den Knopf gedrückt. Vielleicht warst du sicher, dass man ihr nichts tut. Sie haben gegen die Tür geschlagen. Sie hat es nicht gehört. Dann haben sie die Tür eingetreten.
+> Am Boden liegen Knöpfe. Sie zeigt dir den Zettel, den sie ihr hingelegt haben, und fragt mit den Händen, woher die das wussten.
+?? Sie sieht auf deinen Mund. Was sagst du ihr?
+? „Von mir.“ {lene.bez -2, nerven -1} -> nachwort
+?> Sie macht das Zeichen nicht nach, das sie sonst immer macht, wenn sie etwas verstanden hat. Sie hebt die Knöpfe auf, einen nach dem anderen, und lässt sich nicht helfen.
+? „Vom Turm aus. Da sitzt einer mit einem Fernglas.“ {luegen +1, nerven +1} -> nachwort
+?> Sie nickt. Von da an sieht sie jedes Mal zum Rathausturm hinauf, wenn sie das Licht anmacht. Jedes Mal, jahrelang.
+:not
+@ land nacht | he51 62 66 s130 boden steht | du r leder haube
+> Du stehst auf einem Feld bei Mariendorf, und um dich herum ist es so dunkel, wie sie es sich gewünscht haben. Ein Bauer kommt mit einer Laterne, macht sie aber gleich wieder aus. Er will keine Anzeige.
+-> nachwort
+:bruch
+{dann verwundet +1, nerven +1}
+@ flugplatz | bruch 62 66 s100 | sani l | du r verband
+> Zwei Sanitäter vom Luftschutz legen dich auf eine Trage. An deinem Knopf hängt schon ein Zettel von der Übung: „Tot, Volltreffer“. Der Arzt streicht ihn durch und schreibt „Schlüsselbein“.
+:nachwort
+= druck
+# Was davon stimmt
+> Im März 1935 gab Deutschland zu, dass es wieder eine Luftwaffe hatte. Am 14. März bekam das erste Jagdgeschwader den Namen Richthofen. Am 19. März übte Berlin den Luftschutz, mit neun Flugzeugen tief über Kreuzberg, mit fünfzigtausend Helfern und am Abend mit einer Verdunkelung der ganzen Stadt.
+> Leutnant Kruse, der Zusammenstoß und das helle Fenster sind erfunden.
+` },
+{ id: 'kiste35', art: 'fest', zeit: '1935-10-02..1935-10-24', bei: 'dfs', t: `
+# Man hört nichts
+@ halle | statiker35 l nah +buch | segler 64 66 s170 boden steht | du r leder barhaupt
+> Oktober 1935, Griesheim bei Darmstadt. Euer großer Segler heißt „Obs“, er war für Wetterforscher gebaut. Nun sollen heute vier Generäle zusehen, wie er landet. Keiner von ihnen interessiert sich für das Wetter.
+statiker35: Hinter einer Front, haben sie gefragt. Ob man das hört. Ich habe gesagt, ich rechne nur, ob es hält.
+> Auf dem Reißbrett liegt schon der nächste, schmaler und für zehn Mann. Der Zeichner hat die Köpfe eingezeichnet, damit man sieht, wie eng es wird. Sie haben alle dasselbe Gesicht, nämlich keins.
+> Eine Ju 52 zieht euch hoch. Vor der Tribüne ist mit Kreide ein Kreis gestreut. Landest du darin, sagt der Statiker, dann bauen sie den mit den zehn Köpfen. Landest du daneben, bauen sie ihn später.
+! gleitkiste
+:ziel
+@ flugplatz | general35 l nah | general35b 34 weit | du mr leder | segler 74 70 s120 boden steht
+> Du stehst im Kreis. Einer der vier Generäle hat noch mitten im Satz geredet, mit dem Rücken zu dir. Als er sich umdreht, lässt er die Zigarre fallen.
+general35: Ich habe nichts gehört. Meine Herren, hat einer von Ihnen etwas gehört?
+> Keiner hat etwas gehört. Sie sind begeistert. Einer geht mit großen Schritten um die Maschine und zählt dabei bis zehn.
+-> frage
+:daneben
+@ flugplatz | general35 l nah ernst | general35b 34 weit | du mr leder | segler 78 66 s90 boden steht
+> Du stehst daneben, weit genug, dass sie ihre Ferngläser gebraucht haben. Der Statiker klopft dir auf die Schulter. Man weiß nicht, ob es Trost ist oder Dank.
+{wenn hier.kiste_seil}> Das Seil hängt noch an der Junkers. Einer der Herren fragt, ob das immer reißt.
+:frage
+general35: Sie sind doch Praktiker. Zehn Mann, nachts, ohne Motor, auf eine Wiese, die keiner kennt. Geht das?
+?? Alle vier sehen dich an. Was sagst du?
+? „Ja. Aber es holt sie niemand wieder ab.“ {wissen +1, ruf_truppe +1, kiste_ja} -> nachwort
+?> Der General nickt freundlich. „Das ist dann nicht mehr Ihre Abteilung“, sagt er. Der Statiker rechnet auf seinem Zettel etwas aus und streicht es wieder durch.
+? „Nein. Vier von zehn überleben die Landung nicht.“ {luegen +1, ruf_grund +1, akte +1, kiste_nein} -> nachwort
+?> Die Zahl hast du erfunden. Sie schreiben sie auf. „Sechs“, sagt einer nachdenklich. „Sechs würden reichen.“
+? „Fragen Sie die zehn.“ {ruf_grund +1, akte +1, kiste_frag} -> nachwort
+?> Es wird sehr still. Dann lacht einer, und die anderen lachen mit, weil es ein Witz gewesen sein muss. Beim Essen sitzt du allein.
+:bruch
+{dann verwundet +1}
+@ flugplatz | bruch 62 66 s110 | statiker35 l wunde | du r verband
+> Sechsundzwanzig Meter Spannweite, in zwei Teilen. Die Generäle sind schon beim Wagen. Einer von ihnen kommt noch einmal zurück und gibt dem Statiker sein Taschentuch.
+> „Wann ist der nächste fertig?“, fragt er.
+:nachwort
+= druck
+# Was davon stimmt
+> Das dreisitzige Segelflugzeug „Obs“ wurde um 1932 für die Wetterforschung gebaut und kam mit dem Institut nach Darmstadt. Dort entstand daraus die Idee für einen Lastensegler. 1936 stand die Attrappe, 1937 flog der erste, die DFS 230 für zehn Mann. Am 10. Mai 1940 landeten solche Segler auf der belgischen Festung Eben-Emael.
+> Diese Vorführung, der Statiker und die vier Generäle sind erfunden.
+` },
+{ id: 'dauerton35', art: 'fest', ort: 'London', zeit: '1935-12-02..1935-12-19', bei: 'lh35', t: `
+# Der Dauerton
+@ kabine | sommerfeld33 l nah +koffer | dame 36 weit seite | du r schirm anzug
+> Berlin, Amsterdam, London. In Amsterdam steigen drei Leute aus, die eigentlich weiterwollten, denn über England liegt Nebel. Elf bleiben sitzen.
+{wenn war.lichtband}> Einer davon ist Herr Sommerfeld, Kerzen en gros. Du hast ihn fast drei Jahre nicht gesehen. Er ist dünner geworden, und er hat nur einen Handkoffer dabei. Das Lager gehört jetzt seinem Prokuristen.
+{wenn !war.lichtband}> Einer davon ist ein Herr Sommerfeld. Er hat in Berlin mit Kerzen gehandelt, bis zum Sommer. Das Lager gehört jetzt seinem Prokuristen. Er hat nur einen Handkoffer dabei.
+{wenn sommerfeld_rat}sommerfeld33: Einfach. Nicht hin und zurück. Ich habe die achthundert Mark damals weggelegt, Sie wissen schon.
+sommerfeld33: Das Visum gilt bis heute. Morgen ist es ein Stück Papier. Ich sage es nur, damit Sie wissen, warum ich so freundlich zum Wetter bin.
+@ kabine nacht | jansen35 l nah | du r schirm nah
+> In London-Croydon steht seit Kurzem eine Bake für Blindlandungen. Lorenz in Berlin hat sie gebaut. Wer im Kopfhörer Punkte hört, ist zu weit links. Bei Strichen ist er zu weit rechts. In der Mitte werden beide zu einem einzigen Ton, der nicht aufhört.
+jansen35: In der Übung ging es immer. Da hatte ich allerdings auch die Augen offen.
+! dauerton
+:heim
+@ flugplatz regen | sommerfeld33 l nah froh +koffer | du mr schirm | ju52 76 62 s120 boden steht
+> Du siehst die Lampen erst, als du zwischen ihnen stehst. Hinten klatscht jemand, ganz allein, dann hört er verlegen auf. Es ist Herr Sommerfeld.
+{dann gerettet +1, sommerfeld_london, folge sommer46 1946-02..1948}
+-> pass
+:not
+{dann gerettet +1, sommerfeld_london, folge sommer46 1946-02..1948}
+@ land regen | sommerfeld33 l nah +koffer | bobby 40 weit | du r schirm
+> Es ist ein Kricketfeld. Ein Platzwart kommt mit einem Regenschirm über den Rasen gelaufen und weint fast wegen der Reifenspuren. Dahinter kommt ein Schutzmann auf dem Fahrrad.
+sommerfeld33: Ist das England? Dann, mein Herr, möchte ich gern einreisen. Hier. Jetzt. Bitte sehen Sie auf die Uhr.
+:pass
+@ amt | beamter l +brief | sommerfeld33 ml +koffer | du r schirm
+> Der Beamte an der Passkontrolle liest das Visum, dann den Kalender an der Wand. Er stempelt sehr langsam und sehr genau. Es ist zwanzig Minuten vor fünf.
+{wenn !kam.lh33}-> nachwort
+@ strasse regen | behrend35 l nah +zeitung | du r mantel schirm
+> Draußen vor dem Zaun steht ein Mann mit einem Stapel Zeitungen unter dem Arm. Du kennst ihn. Es ist Behrend, der früher dein Funker war. Er war Jude, aber er hatte das Eiserne Kreuz, und bis zum Sommer vierunddreißig hat das gereicht.
+behrend35: Ich stehe hier jeden Tag um diese Zeit. Wenn die Berliner kommt. Sagen Sie, der Ton, war der sauber? Von draußen kann ich es ja nicht hören.
+?? Er sieht an dir vorbei zu den drei Motoren. Was sagst du ihm?
+? „Wie ein Finger auf einem Weinglas.“ {behrend_ton, nerven -1} -> nachwort
+?> Er macht die Augen zu. „Ja“, sagt er. „So hab ich ihn eingestellt, in Tempelhof, im Versuch. Vierunddreißig.“ Dann verkauft er dir eine Zeitung und nimmt kein Geld.
+? „Kommen Sie, ich zeige Ihnen die Anlage.“ {behrend_ton, akte +1, ruf_grund +1} -> nachwort
+?> Er setzt sich an seinen alten Platz und legt die Hände auf die Knie, um nichts anzufassen. Nach fünf Minuten kommt Jansen zurück. Er sieht Behrend an, dann wieder aus der Tür, und bleibt noch eine Weile im Regen stehen.
+:amsterdam
+@ flugplatz abend | sommerfeld33 l nah +koffer hinten | du r schirm
+> Über Amsterdam ist klarer Himmel. Elf Leute steigen gesund aus. Zehn von ihnen fluchen über den Fahrplan.
+> Herr Sommerfeld sitzt auf einer Bank im Flughafen und wartet auf Mitternacht. Um Mitternacht wartet er weiter. Das nächste englische Visum dauert vier Monate, und die Holländer geben ihm drei Tage.
+?? Morgen früh fliegst du zurück nach Berlin. Sein Platz ist gebucht. Was tust du?
+? Ihn auf der Liste durchstreichen und nichts melden. {sommerfeld_holland, akte +1, ruf_grund +1} -> nachwort
+?> Im Buch steht: Fahrgast nicht erschienen. Er sitzt noch auf der Bank, als du startest, und hebt die Hand, nicht hoch. Er kommt in Holland bei Verwandten unter. Das ist gut bis zum Mai 1940.
+? Ihn zurückfliegen. Es ist die Vorschrift. {schuld +2} -> nachwort
+?> Er sitzt auf demselben Platz. Bis zur Grenze sieht er aus dem Fenster und danach nicht mehr. In Tempelhof bedankt er sich für den ruhigen Flug.
+:bruch
+{dann verwundet +1, nerven +2}
+@ strasse regen | bruch 62 66 s110 | dame l | sommerfeld33 38 wunde +koffer | du r verband
+> Du liegst in einem Vorgarten in Croydon. Es ist niemand gestorben, und eine Dame in Pantoffeln verteilt Tee. Herr Sommerfeld blutet an der Stirn und fragt sie als Erstes nach der Uhrzeit.
+{dann sommerfeld_london, folge sommer46 1946-02..1948}
+> Der Schutzmann stempelt ihm das Visum auf einem Gartentisch. Dem Buchstaben nach ist er eingereist, durch eine Hecke.
+:nachwort
+= druck
+# Was davon stimmt
+> Die Berliner Firma Lorenz entwickelte seit 1932 in Tempelhof eine Funkbake für Landungen im Nebel. Links von der Bahn hörte man Punkte, rechts Striche, in der Mitte einen Dauerton. Dazu kamen zwei Einflugzeichen, drei Kilometer und dreihundert Meter vor dem Platz. Die Lufthansa flog ab 1934 damit. In den Jahren danach bekam auch London eine Anlage. Wann genau, wissen wir nicht, vielleicht erst nach diesem Winter.
+> Dieser Flug, Herr Sommerfeld, Behrend und Jansen sind erfunden. Seit 1933 kamen Tausende Flüchtlinge mit solchen Maschinen nach London. Wer kein Visum hatte, wurde oft mit der nächsten zurückgeschickt.
+` },
+{ id: 'stern36', art: 'fest', ort: 'Prag und Rangsdorf', zeit: '1936-07-30', bei: 'exil', wenn: 'held.fliegt', t: `
+# Der Sternflug
+@ salon +tisch | flieger36 l nah +zeitung | herr 40 weit | du r
+> Donnerstag, der 30. Juli 1936. Übermorgen beginnen in Berlin die Olympischen Spiele. Zur Feier wird südlich der Stadt ein neuer Flughafen eröffnet, Rangsdorf. Sportflieger aus ganz Europa sind eingeladen, vierundfünfzig Flugzeuge aus sechzehn Ländern.
+flieger36: Fünf davon kommen aus der Tschechoslowakei. Ich bin einer. Wenn es sechs sind, zählt da keiner nach. Sie wollen doch, dass alle kommen.
+> Er hat ein kleines rotes Flugzeug mit zwei Sitzen und den Pass eines Zahnarztes aus Pardubitz, der dieses Wochenende im Bett bleibt. Er sieht dir ein wenig ähnlich, wenn man es eilig hat.
+{wenn rosa_blieb}@ stube | du ml nah +brief
+{wenn rosa_blieb}> In Berlin wartet Rosa Hirsch. Drei Jahre lang wollte sie nicht fort, wegen ihrer Patientinnen. Jetzt haben sie ihr den Pass abgenommen und die Praxis auch. Sie hat geschrieben: „Ich fahre am Donnerstag zum Baden nach Rangsdorf.“
+{wenn !rosa_blieb}@ stube | du ml nah +brief
+{wenn !rosa_blieb}> In Berlin wartet eine Frau Berger. Sie hat bei der Gestapo Totenscheine getippt und von jedem einen Durchschlag behalten. Vorige Woche hat jemand die Kohlebogen gezählt. Sie hat geschrieben: „Ich fahre am Donnerstag zum Baden nach Rangsdorf.“
+> Landen darf man nur zwischen zwei und vier Uhr. Wer später kommt, wird aufgeschrieben. Und auf dem Platz geht ein Mann mit einer Liste von Flugzeug zu Flugzeug.
+?? Du bist ausgebürgert, und in Deutschland wartet das Lager auf dich. Der Tscheche hält dir die Schlüssel hin. Fliegst du?
+? Ja. -> los
+?> „Drei Sätze Tschechisch“, sagt er. „Guten Tag. Danke. Mein Motor klopft. Mehr hat noch kein Pilot gebraucht.“
+? Nein. Du schickst ihn mit einem Zettel. {nerven +1} -> bote
+?> Er nimmt den Zettel und zuckt die Achseln. „Mir steigt sie nicht ein“, sagt er. „Mich kennt sie nicht.“
+:los
+! sternflug
+:raus
+{wenn hier.stern_papiere}{dann akte +1}
+{wenn rosa_blieb}{dann rosa_prag, gerettet +1, ruf_grund +2}
+{wenn !rosa_blieb}{dann berger_prag, gerettet +1, ruf_grund +2, wissen +1, folge berger46 1946-04..1950}
+@ land abend | [rosa_blieb ? rosa29 | berger36] l nah +koffer | praga 74 66 s110 boden steht | du r leder haube
+{wenn hier.stern_gruss}> Zwei Jäger haben euch bis über den See begleitet und gewinkt. Ihr habt zurückgewinkt. Eine halbe Stunde lang sagt keiner von euch ein Wort.
+{wenn hier.stern_verdacht}> Die beiden Jäger haben euch bis über den See begleitet und auf einen Gruß gewartet. Du hast ihn vergessen. Sie haben sich eure Nummer aufgeschrieben, und die gehört nun einem Zahnarzt, der im Bett liegt. Er zieht noch in derselben Woche um.
+> Hinter dem Erzgebirge landest du auf einer Wiese, weil der Tank leer ist und weil es geht. Es riecht nach Heu.
+{wenn rosa_blieb}rosa29: Neben mir standen drei Herren und haben sich über das schöne neue Deutschland unterhalten. Am Tor war ein heller Fleck an der Wand. Da hing bis letzte Woche das Schild, dass ich nicht hineindarf.
+{wenn !rosa_blieb}berger36: Am Tor war ein heller Fleck an der Wand. Da hing bis letzte Woche ein Schild für die Juden. Sie haben es abgeschraubt, für die Gäste. Die Schrauben haben sie stecken lassen.
+?? Sie sieht zurück nach Norden. „Und am Montag hängt es wieder“, sagt sie. „Fliegen Sie noch einmal?“
+? „Nein. Einmal war schon zu viel.“ {nerven -1} -> nachwort
+?> Sie nickt. Dann holt sie aus dem Koffer zwei Butterbrote, in eine Berliner Zeitung gewickelt. Auf der Zeitung lacht ein Sportler. Ihr esst beide.
+? „Fragen Sie mich morgen.“ {ruf_grund +1} -> nachwort
+?> Am nächsten Morgen fragt sie wirklich. Da ist der Mann mit der Liste schon in Prag angerufen worden, und das rote Flugzeug hat eine neue Nummer.
+:not
+{wenn rosa_blieb}{dann rosa_prag, gerettet +1, ruf_grund +2}
+{wenn !rosa_blieb}{dann berger_prag, gerettet +1, ruf_grund +2, wissen +1, folge berger46 1946-04..1950}
+@ land abend | [rosa_blieb ? rosa29 | berger36] l nah +koffer | praga 74 66 s110 boden steht | du r leder barhaupt
+> Der Motor hat euch zwanzig Kilometer weit gebracht, dann war Schluss. Ihr lasst die Maschine unter einer Pappel stehen und geht wie zwei Leute, die baden waren. Ein Drucker in Dresden gibt euch zwei Fahrkarten und eine Kanne Kaffee.
+> In der Nacht zum Sonntag geht ihr bei Zinnwald über die Grenze. Hinter euch läuten sie überall die Glocken, für die Spiele.
+-> nachwort
+:leer
+{dann schuld +2, nerven +1}
+@ land | praga 62 66 s120 boden steht | du r leder haube
+> Du bist auf dem falschen Feld gelandet, zu früh, zu weit, zu vorsichtig. Bis der Motor wieder läuft, ist es fünf. In Rangsdorf stehen jetzt alle Flugzeuge in einer Reihe und werden gezählt.
+> Über den Wäldern fliegst du nach Hause, so tief, dass du die Rehe siehst. Unten am See sitzt jemand auf einem Badetuch und wartet, bis es dunkel wird.
+-> nachwort
+:bruch
+{dann verwundet +1, schuld +2, akte +1}
+@ flugplatz | bruch 60 66 s80 | menge 86 92 s80 vorn | flieger36 l nah angst | du mr verband
+> Aus dem Sperrholz zieht dich der Tscheche, noch bevor der Mann mit der Liste da ist. Er redet laut auf dich ein, in seiner Sprache, und du nickst. Er setzt dich in seine eigene Maschine, auf den Boden hinter den Sitz.
+> Zwischen den Zuschauern steht eine Frau mit einem Koffer und sieht nicht her. Sie macht das sehr gut.
+-> nachwort
+:bote
+{dann schuld +1}
+@ salon abend +tisch | flieger36 l nah muede | du r
+> Er kommt am Freitag zurück. Sie hat den Zettel gelesen und ist nicht eingestiegen. „Sie hat gesagt, sie wartet auf jemanden, den sie kennt“, sagt er. „Und dann hat sie mir Glück gewünscht.“
+:nachwort
+= druck
+# Was davon stimmt
+> Am 30. Juli 1936 wurde der Flughafen Rangsdorf mit einem Sternflug für ausländische Sportflieger eröffnet. Vierundfünfzig Flugzeuge waren gemeldet, landen durfte man zwischen vierzehn und sechzehn Uhr. Für die Olympischen Spiele nahm man in und um Berlin viele judenfeindliche Schilder ab. Zur selben Zeit wurden die Berliner Sinti und Roma in ein Lager in Marzahn gesperrt, und bei Oranienburg bauten Häftlinge das Lager Sachsenhausen.
+> Der sechste Tscheche, der Mann mit der Liste und [rosa_blieb ? diese Flucht | Frau Berger mit ihren Durchschlägen] sind erfunden.
+` },
 { id: 'goering_augen', zeit: '1933-06..1935', bei: 'rlm tarn stab', wenn: 'morphium_sucht | morphium_erst', gew: 1, t: `
 @ salon | goering l nah lacht | dame 60 weit | du r
 > Empfang im Ministerium. Göring lacht sehr laut, schwitzt und hat Pupillen wie Stecknadeln. Das ist Morphium, du kennst das. Er sieht, dass du es kennst.
@@ -459,7 +1163,7 @@ dora: Du musst mir nichts versprechen. Du musst es nur wissen, bevor du heimkomm
 ? Weitergehen und ihn am Abend anrufen. {}
 ?> Am Abend ist die Leitung besetzt. Viele haben ihn heute gesehen und rufen lieber an.
 ` },
-{ id: 'startverbot', zeit: '1933-06..1936-07', bei: 'dfs still gesch', wenn: 'segel >= 1', t: `
+{ id: 'startverbot', zeit: '1933-06..1936-07', bei: 'dfs gesch', wenn: 'segel >= 1', t: `
 @ huegel | segler 62 74 s120 boden steht | schueler l angst haube | sa ml zeigt | du r
 > Ein Schüler steht am Start und ist nicht mehr auf der Liste.
 sa: Seine Großmutter ist Jüdin.
