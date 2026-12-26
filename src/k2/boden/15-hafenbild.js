@@ -3,7 +3,7 @@
 function zeichneHafen(k, S, R) {
   const D = S.karte.D, { strich, flaeche, umriss, rund, linie } = W2, INK = '#14120f', re = (a, b, c, d) => [[a, b], [a, b], [c, b], [c, b], [c, d], [c, d], [a, d], [a, d]], voll = (a, b, c, d, f) => { k.fillStyle = f; k.fillRect(a, b, c - a, d - b); }, wack = (v, n = 1) => v + (R() - .5) * n;
   const brett = (a, b, c, d, f, n, quer) => { voll(a, b, c, d, f); for (let i = 1; i < n; i++) { const t = i / n; quer ? linie(k, a, b + (d - b) * t, c, b + (d - b) * t + wack(0), .9, 'gleich', 'rgba(20,18,15,.7)') : linie(k, a + (c - a) * t, b, a + (c - a) * t + wack(0), d, .9, 'gleich', 'rgba(20,18,15,.7)'); } }, rand = (a, b, c, d, w = 2.4) => umriss(k, re(a, b, c, d), w, 1, INK);
-  zeichneBoeden(k, D, { R, INK, voll, linie, rand }); zeichneGaerten(k, D, { R, INK, voll, linie, flaeche, rund });
+  zeichneBoeden(k, D, { R, INK, voll, linie, rand }); zeichneGaerten(k, D, { R, INK, voll, linie, flaeche, rund }); zeichneStadt36(k, D, { R, INK, voll, linie, rand, flaeche, rund });
   /* Straßen: Kopfsteine, Bordsteine */
   for (const [a, b, c, d] of D.pflaster || []) { for (let y = b + 5; y < d; y += 9.5) for (let x = a + (y * 7 % 11); x < c; x += 13) if (R() < .5) { const u = x + R() * 5, v = y + R() * 3; k.strokeStyle = R() < .3 ? 'rgba(150,146,134,.5)' : 'rgba(18,17,16,.55)'; k.lineWidth = 1.1; k.beginPath(); k.ellipse(u, v, 5.2, 3.6, 0, 3.4, 6); k.stroke(); } for (const y of [b + 14, d - 14]) for (let x = a; x < c; x += 26) { linie(k, x + 1, y, x + 25, wack(y), 2.6, 'gleich', '#191714'); linie(k, x + 1, y - 1.4, x + 24, y - 1.6, 1.2, 'gleich', '#8f8a7c'); } }
   /* Gleise: Schwellen, dann die Schienen */

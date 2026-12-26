@@ -55,11 +55,11 @@ function windeTick(S, dt) { S.glimm = Math.max(0, (S.glimm || 0) - dt * .4); S.w
 
 /* ----- Bewegen ----- */
 function bewege(S, m, vx, vy, dt) {
-  const K = S.karte, l = m.lage === 'liegt', s = K.stoff(m.x, m.y); let f = 1;
+  const K = S.karte, fest_ = S.tram?.an ? (x, y) => K.fest(x, y) || tramFest(S, x, y) : (x, y) => K.fest(x, y), l = m.lage === 'liegt', s = K.stoff(m.x, m.y); let f = 1;
   if (s === STOFF.draht) f = l ? .4 : .2; if (s === STOFF.eis && l) f *= .9;
   const [gx, gy] = K.gefaelle(m.x, m.y), v = Math.hypot(vx, vy); if (v < .01) { m.v += (0 - m.v) * Math.min(1, dt * 10); return 0; }
   f *= klemm(1 - (gx * vx + gy * vy) / v * .55, .55, 1.12); const X = m.x + vx * f * dt, Y = m.y + vy * f * dt; let d = 0;
-  if (!K.fest(X, Y)) { d = Math.hypot(X - m.x, Y - m.y); m.x = X; m.y = Y; } else if (!K.fest(X, m.y) && Math.abs(vx) > 1) { d = Math.abs(X - m.x); m.x = X; } else if (!K.fest(m.x, Y) && Math.abs(vy) > 1) { d = Math.abs(Y - m.y); m.y = Y; } else { const q = Math.sign(vx * gy - vy * gx) || 1, a = Math.atan2(vy, vx) + q * 1.2, x2 = m.x + Math.cos(a) * v * dt, y2 = m.y + Math.sin(a) * v * dt; if (!K.fest(x2, y2)) { d = v * dt; m.x = x2; m.y = y2; } }
+  if (!fest_(X, Y)) { d = Math.hypot(X - m.x, Y - m.y); m.x = X; m.y = Y; } else if (!fest_(X, m.y) && Math.abs(vx) > 1) { d = Math.abs(X - m.x); m.x = X; } else if (!fest_(m.x, Y) && Math.abs(vy) > 1) { d = Math.abs(Y - m.y); m.y = Y; } else { const q = Math.sign(vx * gy - vy * gx) || 1, a = Math.atan2(vy, vx) + q * 1.2, x2 = m.x + Math.cos(a) * v * dt, y2 = m.y + Math.sin(a) * v * dt; if (!fest_(x2, y2)) { d = v * dt; m.x = x2; m.y = y2; } }
   m.v += (d / dt - m.v) * Math.min(1, dt * 12); m.weg += d; m.schritt += d / (l ? 17 : 25);
   if (Math.floor(m.schritt) !== m.letzt) { m.letzt = Math.floor(m.schritt); const eis = s === STOFF.eis, dr = s === STOFF.draht, r = (l ? 22 : m.v > 70 ? 165 : m.v > 30 ? 74 : 40) * (LAUT[s] || 1) * (dr ? l ? 1.6 : 2.6 : 1); fx(S, dr ? 'draht' : eis ? 'eis' : l ? 'kriech' : 'schritt', m.x, m.y, { wer: m.id, v: r, s }); if (m.seite === 'd' ? !m.leise : !m.still) laerm(S, m.x, m.y, r, m, dr ? 'draht' : 'schritt'); }
   return d;

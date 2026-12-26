@@ -7,6 +7,8 @@ kalender: { // Tage, an denen man nur an einem Ort sein kann: [was los ist, Frag
   '1934-06-30': ['Hitlers eigene Schlägertruppe, die SA, ist ihm zu mächtig geworden. Seit dem Morgen werden ihre Führer verhaftet und erschossen. In Berlin ist es heiß, und die Leute packen die Badesachen ein.', 'Was tust du an diesem Samstag?'],
 },
 fakten: {
+  nanni_fort36: 'Du hast 1936 ein Mädchen namens Nanni quer durch Berlin zum Zug gebracht, bevor sie nach Marzahn musste.', nanni_allein36: 'Am Anhalter Bahnhof bist du 1936 auf den Mann zugegangen, der euch folgte, und Nanni ging allein durch die Sperre.', nanni_marzahn36: 'Das Mädchen Nanni kam 1936 auf das Rieselfeld in Marzahn, zu ihrer Mutter.', nanni_nein36: 'Du hast 1936 abgelehnt, ein Mädchen namens Nanni zum Zug zu bringen.',
+  eismann36: 'Im Kaufhaus Wertheim stand 1936 ein Mann hinter dir, dem das Eis auf den Schuh tropfte.', gewitter36: 'Im Haus Vaterland hast du 1936 ein Gewitter hinter Glas gesehen, während dich einer suchte.', faehnchen36: 'Ein SS-Mann hat Nanni 1936 am Bahnhof ein Hakenkreuzfähnchen geschenkt, weil er sie für eine Engländerin hielt.',
   rosa_fort: 'Die Ärztin Rosa Hirsch ist 1933 nach Haifa gegangen, und du hast sie zum Zug gebracht.', rosa_blieb: 'Die Ärztin Rosa Hirsch ist 1933 in Berlin geblieben.', himmel_foto: 'In der Bibel deiner Mutter liegt ein Foto vom Himmel, auf dem HUNGER steht.',
   pahl_schwester: 'In einem Göttinger Kino hat dich die Schwester von Leutnant Pahl gefragt, wie ihr Bruder starb.', pahl_kino: 'Leutnant Pahl hatte nach dem Krieg ein Kino in Göttingen und starb dort jeden Abend um acht.',
   akte_gelesen: 'Du hast deine eigene Akte gelesen, weil ein Beamter für fünf Minuten Wasser holen ging.',
@@ -34,6 +36,13 @@ fakten: {
   stern_spaet: 'Du bist am 30. Juli 1936 zu spät in Rangsdorf gelandet und wurdest aufgeschrieben.', stern_papiere: 'Ein Mann mit einer Liste hat 1936 in Rangsdorf deinen falschen Pass gesehen.', stern_gruss: 'Du hast 1936 zwei deutschen Jägern zugewinkt, mit einer Gesuchten an Bord.', stern_verdacht: 'Zwei deutsche Jäger haben sich 1936 die Nummer deines Flugzeugs aufgeschrieben.', stern_raus: 'Du hast 1936 einen Menschen aus Berlin herausgeflogen, vor den Augen der Olympiagäste.', stern_verfehlt: 'Du hast 1936 den Flughafen Rangsdorf nicht rechtzeitig gefunden.', rosa_prag: 'Du hast die Ärztin Rosa Hirsch 1936 aus Berlin herausgeflogen.', berger_prag: 'Du hast 1936 eine Schreibkraft der Gestapo mit 211 Durchschlägen aus Berlin herausgeflogen.',
 },
 einsaetze: {
+  schatten: { modul: 'boden', n: 'Der Schatten', art: 'Einsatz zu Fuß', wahl: ['Losgehen. In fünfzig Minuten fährt der Zug.', 'Den Abend nur erzählen lassen.'], laedt: 'Nanni drückt die Nase an die Glastür vom Kaufhaus Wertheim …', probe: { stn: 'netz' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Abend im Juli 1936, wenn er in Berlin Verfolgten hilft.', meldet: 'eismann36 gewitter36 faehnchen36 nanni_allein36', raffer: [
+    { g: 2, aus: 'zug', w: 'eismann36, gewitter36', zahl: {}, t: 'Im Spiegel bei den Damenhüten siehst du ihn: ein Mann in einem hellen Anzug, dem das Eis auf den Schuh tropft. Er folgt euch über den Potsdamer Platz bis in das Haus Vaterland. Dort machen sie auf der Rheinterrasse ein Gewitter, mit Blitz, Donner und ohne Licht. Als es wieder hell wird, sitzt er vor einem leeren Tisch.' },
+    { g: 1.6, aus: 'zug', w: 'eismann36, faehnchen36', zahl: {}, t: 'Im Fahrstuhl steht er neben euch, ein Eis in der Hand. Im ersten Stock sagst du „Bitte, nach Ihnen“, und das Gitter geht hinter ihm zu. Vor dem Bahnhof verteilt ein junger SS-Mann Fähnchen an Kinder. Er hält Nanni für eine Engländerin und schenkt ihr eins.' },
+    { g: 1.2, aus: 'zug', w: 'eismann36', zahl: {}, t: 'Einer geht euch nach. Vor dem Haus Vaterland marschieren Turnerinnen in Weiß, zwei und zwei, und ihr geht mitten zwischen ihnen mit. Durch den Tunnel vom Hotel Excelsior kommt ihr in den Bahnhof. Hinter euch kommt keiner.' },
+    { g: 1.2, aus: 'allein', w: 'eismann36, nanni_allein36', zahl: {}, t: 'Einer geht euch nach, über den Potsdamer Platz, die ganze Saarlandstraße hinauf. Du wirst ihn nicht los. In der Bahnhofshalle steht Miss Abbott und liest den Fahrplan, weil sie ihn auch gesehen hat. Du sagst Nanni, wohin sie gehen soll, und drehst dich um.' },
+    { g: .8, aus: 'gefasst', w: '', zahl: {}, t: 'Vor dem Potsdamer Platz fängt Nanni an zu rennen, weil die Straßenbahn klingelt, und du rennst ihr nach. In dieser Woche rennt in Berlin sonst niemand. An der Ecke Prinz-Albrecht-Straße legt dir einer die Hand auf die Schulter.' } ] },
   etage: { modul: 'boden', n: 'Vierte Etage', art: 'Einsatz zu Fuß', wahl: ['Hinaufgehen. Der Wagen steht noch bei Nummer 14.', 'Den Nachmittag nur erzählen lassen.'], laedt: 'Vor Nummer 14 bringen sie einen im Schlafanzug heraus …', probe: { stn: 'lh33', kennt: 'willi' },
     schluss: 'Im Leben von Hannes Wieland kommt dieser Nachmittag am 30. Juni 1934, wenn er in Berlin lebt und Willi zur SA gegangen ist.', meldet: 'vier_buch zabel_wahr name_zabel', raffer: [
     { g: 2, aus: 'bahn', w: '', zahl: {}, t: 'Willi sitzt in Uniform am Küchentisch und freut sich auf den Urlaub. Die Uniform kommt in den Ofen. Frau Zabel von gegenüber gibt dir den Schlüssel zum Trockenboden, und ihr geht zwischen den Laken hindurch ins Nebenhaus. Durch die Lauben kommt ihr zur S-Bahn. Er trägt eine Hose, die zwei Handbreit zu kurz ist.' },
@@ -1301,6 +1310,78 @@ behrend35: Ich stehe hier jeden Tag um diese Zeit. Wenn die Berliner kommt. Sage
 # Was davon stimmt
 > Die Berliner Firma Lorenz entwickelte seit 1932 in Tempelhof eine Funkbake für Landungen im Nebel. Links von der Bahn hörte man Punkte, rechts Striche, in der Mitte einen Dauerton. Dazu kamen zwei Einflugzeichen, drei Kilometer und dreihundert Meter vor dem Platz. Die Lufthansa flog ab 1934 damit. In den Jahren danach bekam auch London eine Anlage. Wann genau, wissen wir nicht, vielleicht erst nach diesem Winter.
 > Dieser Flug, Herr Sommerfeld, Behrend und Jansen sind erfunden. Seit 1933 kamen Tausende Flüchtlinge mit solchen Maschinen nach London. Wer kein Visum hatte, wurde oft mit der nächsten zurückgeschickt.
+` },
+{ id: 'schatten', art: 'fest', ort: 'Berlin', zeit: '1936-07-22', bei: 'berlin', wenn: 'stn = netz', t: `
+# Der Schatten
+@ kueche +tisch | abbott l nah | nanni36 46 nah +koffer | du r nah
+> Mittwoch, der 22. Juli 1936. In zehn Tagen beginnen in Berlin die Olympischen Spiele. An deinem Küchentisch sitzt Miss Abbott, und neben ihr sitzt ein Mädchen mit einem Pappkoffer. Es trägt einen Strohhut mit blauem Band, wie ihn englische Schulmädchen tragen.
+abbott: Das ist Nanni. Sie ist neun, und seit gestern ist sie meine Nichte.
+@ rieselfeld regen | schupo36 24 weit | leute 46 96 s60
+> Vorigen Donnerstag hat die Polizei in ganz Berlin die Sinti abgeholt, aus ihren Wohnwagen und aus ihren Wohnungen. Über sechshundert Menschen stehen seitdem in Marzahn auf einem alten Rieselfeld, neben einem Friedhof. Es gibt dort drei Wasserhähne und zwei Aborte. In den Papieren heißt es Rastplatz. Wer hinauswill, muss die Polizei fragen. Die Stadt soll sauber aussehen, wenn die Welt zu Besuch kommt.
+@ kueche +tisch | abbott l nah | nanni36 46 nah +koffer | du r nah
+> Nanni hat in jener Nacht bei einer Freundin geschlafen. Sie steht noch auf keiner Liste. Ihre Mutter ist in Marzahn, und sie hat Miss Abbott gebeten, das Kind fortzubringen, solange das so ist.
+nanni36: I am very pleased to meet you.
+> Es ist ihr einziger englischer Satz.
+nanni36: Das heißt, ich freu mich. Das sagt man da immer, auch wenn's nicht stimmt.
+abbott: Um halb acht fährt am Anhalter Bahnhof ein Zug nach Basel. Von dort bringe ich sie nach London. Aber vor meinem Haus steht seit Montag ein Mann. Heute bin ich durch den Kohlenkeller gegangen. Das glückt in meinem Alter nur einmal.
+?? Jemand anderes muss Nanni zum Bahnhof bringen, quer durch die Stadt. Bringst du sie hin?
+? „Ja. Wir treffen Sie an der Sperre.“ -> gehen
+? „Nein. Wenn sie mich mit ihr sehen, sind wir alle dran.“ {nanni_nein36, nanni_marzahn36, schuld +2} -> nein
+?> Nanni sieht von dir zu Miss Abbott und wieder zurück. Dann sagt sie zu dir: „I am very pleased to meet you.“
+:gehen
+@ strasse | nanni36 l nah +koffer | menge 50 82 | du r nah
+> Um zwanzig vor sieben geht ihr durch die hintere Tür in das Kaufhaus Wertheim. Das ist kein Umweg. Zwischen Regalen und Spiegeln merkt man am schnellsten, ob einem jemand nachgeht.
+held: Wenn uns einer fragt, sagst du deinen Satz.
+nanni36: Und wenn er noch was fragt?
+held: Dann sagst du ihn noch mal.
+! schatten
+:zug
+{dann nanni_fort36 ~abbott, gerettet +1, ruf_grund +1, folge nanni54 1954-03..1955-05}
+{wenn hier.faehnchen36}@ bahnhof abend | abbott l nah | nanni36 46 nah +faehnchen | du r nah
+{wenn !hier.faehnchen36}@ bahnhof abend | abbott l nah | nanni36 46 nah | du r nah
+> Der Zug steht unter Dampf. Der Koffer liegt schon im Netz. Nanni gibt dir die Hand, so wie Miss Abbott es ihr gezeigt hat.
+nanni36: I am very pleased to meet you.
+held: Stimmt es denn?
+> Sie denkt nach.
+nanni36 (froh): Diesmal schon.
+{wenn hier.faehnchen36}> Miss Abbott will das Fähnchen mit dem Haken in den Papierkorb stecken. „Erst hinter der Grenze“, sagt Nanni.
+-> karte
+:allein
+{dann nanni_fort36 ~abbott, gerettet +1, ruf_grund +1, akte +2, folge nanni54 1954-03..1955-05}
+{wenn hier.eismann36}@ bahnhof abend | eismann36 l nah +eis | nanni36 62 fern +koffer | du r nah
+{wenn !hier.eismann36}@ bahnhof abend | herr36s l nah | nanni36 62 fern +koffer | du r nah
+> Du stellst dich genau vor ihn und fragst, von welchem Gleis der Zug nach Dresden geht. Er weiß es nicht. Du fragst, ob er es für dich nachsehen kann. Hinter seiner Schulter bleibt ein Strohhut vor dem Mann mit der Zange stehen, dann ist er durch die Sperre. Er dreht sich nicht um. Das hat ihr keiner gesagt, das weiß sie von allein.
+{wenn hier.eismann36}eismann36: Und das Mädchen?
+{wenn !hier.eismann36}herr36s: Und das Mädchen?
+held: Welches Mädchen?
+@ amt nacht | amtmann36 l nah +buch | du r nah
+> Bis Mitternacht sitzt du auf der Wache und erzählst von Dresden. Sie lassen dich gehen, denn in dieser Woche sind viele Zeitungsleute in der Stadt. Aber es gibt jetzt ein Blatt, auf dem dein Name steht.
+:karte
+@ kueche | du mr nah +brief
+> Im August kommt eine Ansichtskarte aus London. Vorn ist ein Autobus mit zwei Stockwerken darauf. Hinten steht ein einziges Wort, in Druckbuchstaben.
+~ DA
+> Miss Abbott ist da schon wieder in Berlin. Sie fährt einmal in der Woche nach Marzahn hinaus, mit einem Sack Kartoffeln, und zeigt Nannis Mutter die Karte.
+-> nachwort
+:gefasst
+{dann nanni_marzahn36, schuld +1, akte +2, nerven +1, folge nanni54 1954-03..1955-05}
+@ amt nacht | amtmann36 l nah +brief | nanni36 48 nah | du r nah
+> Sie brauchen keine zehn Minuten. Einer fragt Nanni auf Deutsch, wie ihre Mama heißt, und sie sagt es ihm.
+amtmann36: Das Kind gehört auf den Rastplatz. Dort ist für alles gesorgt.
+nanni36: I am very pleased to meet you.
+> Er schreibt es nicht auf.
+@ rieselfeld | schupo36 l | nanni36 46 weit +koffer | leute 66 98 s60
+> Noch in der Nacht bringen sie Nanni nach Marzahn. Dich behalten sie drei Tage. Dann lassen sie dich gehen, weil Miss Abbott bei ihrer Botschaft vorgesprochen hat, und eine Engländerin, die laut wird, kann in dieser Woche keiner brauchen. Für dich hat es gereicht. Für Nanni ist die Botschaft nicht zuständig.
+-> nachwort
+:nein
+{dann folge nanni54 1954-03..1955-05}
+@ rieselfeld | schupo36 l | nanni36 46 weit +koffer | leute 66 98 s60
+> Miss Abbott findet in zwei Tagen niemand anderen. Am Freitag fährt sie mit Nanni nach Marzahn hinaus. Der Schupo am Weg fragt, was die Kleine hier will. „Zu meiner Mama“, sagt Nanni. Er lässt sie durch. Hinaus lässt er sie nicht mehr.
+> Den Strohhut bringt Miss Abbott dir zurück. „Für die Nächste“, sagt sie.
+:nachwort
+# Was davon stimmt
+> Am 16. Juli 1936 nahm die Berliner Polizei mehr als sechshundert Sinti und Roma fest und brachte sie auf ein früheres Rieselfeld in Marzahn. Ein Gesetz dafür gab es nicht. In der Verwaltung hieß das Lager „Rastplatz“. Im ersten Jahr kamen einige Familien wieder fort, manche ins Ausland. Fast alle anderen wurden im Frühjahr 1943 nach Auschwitz gebracht. Die Bilder für Leni Riefenstahls Film „Tiefland“ entstanden auch mit Häftlingen aus Marzahn.
+> Wertheim, der Verkehrsturm, die Baugrube der S-Bahn, die Gestapo in der Prinz-Albrecht-Straße, das Hotel Excelsior und sein Tunnel lagen so, wie du gegangen bist. Vor den Spielen ließ die Regierung viele Schilder gegen Juden abnehmen und rief zur Freundlichkeit gegen Ausländer auf. Im Haus Vaterland gab es eine Rheinterrasse, auf der es nach Fahrplan gewitterte. In den Dreißigerjahren geschah das nur noch manchmal, und ob an diesem Abend, wissen wir nicht.
+> Nanni, Miss Abbott und der Mann mit dem Eis sind erfunden. Ein Kind, das auf diese Weise aus Marzahn nach England kam, ist uns nicht bekannt.
 ` },
 { id: 'stern36', art: 'fest', ort: 'Prag und Rangsdorf', zeit: '1936-07-30', bei: 'exil', wenn: 'held.fliegt', t: `
 # Der Sternflug

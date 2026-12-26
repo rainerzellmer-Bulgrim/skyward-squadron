@@ -9,9 +9,10 @@
      Leute in trupps mit liegt: 1 liegen und bleiben liegen, mit blut: n verlieren sie Blut, bis die Arbeit mit derselben id getan ist, schiesst: 1 heißt, dass einer auf Flüchtende feuert. */
 const ZAHLWORT = n => { const e = ['', 'ein', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf', 'dreizehn', 'vierzehn', 'fünfzehn', 'sechzehn', 'siebzehn', 'achtzehn', 'neunzehn'], z = ['', '', 'zwanzig', 'dreißig', 'vierzig', 'fünfzig', 'sechzig', 'siebzig', 'achtzig', 'neunzig'], w = n > 99 ? 'hundert' : n < 20 ? n === 1 ? 'eins' : e[n] : (n % 10 ? e[n % 10] + 'und' : '') + z[n / 10 | 0]; return w[0].toUpperCase() + w.slice(1); };
 const gaeste = S => S.leute.filter(m => m.gast && !m.fort && !m.heil);
-function lagenNeu(S) { const D = S.D; if (D.zaehl) S.z = { n: 0, t: 0, an: 0, halt: 0, still: 0 }; if (D.schuss) S.sz = D.schuss.map(() => ({ m: 0, r: 0, n: 0, t: 0, e: 0 })); if (D.flieger) S.fl = { t: D.flieger.takt[0] * .6, an: 0 }; if (D.gruppen) { S.gspur = []; S.gfolgt = 1; S.heil = 0; S.verloren = 0; } }
+function lagenNeu(S) { const D = S.D; spitzelNeu(S); if (D.zaehl) S.z = { n: 0, t: 0, an: 0, halt: 0, still: 0 }; if (D.schuss) S.sz = D.schuss.map(() => ({ m: 0, r: 0, n: 0, t: 0, e: 0 })); if (D.flieger) S.fl = { t: D.flieger.takt[0] * .6, an: 0 }; if (D.gruppen) { S.gspur = []; S.gfolgt = 1; S.heil = 0; S.verloren = 0; } }
 function lagenTick(S, dt) {
-  const D = S.D; if (S.z) zaehlTick(S, dt); if (S.sz) schussTick(S, dt); if (S.fl) fliegerTick(S, dt); if (D.gruppen) gefolgeTick(S, dt);
+  const D = S.D; if (S.tram) tramTick(S, dt); if (S.hspur) { const p = S.hspur, l = p.at(-1), h = S.held; if (Math.hypot(l[0] - h.x, l[1] - h.y) > 10) p.push([Math.round(h.x), Math.round(h.y)]); if (p.length > 420) { p.shift(); S.hab++; } }
+  if (S.z) zaehlTick(S, dt); if (S.sz) schussTick(S, dt); if (S.fl) fliegerTick(S, dt); if (D.gruppen) gefolgeTick(S, dt);
   if (S.brand) for (const b of S.brand) { b.t += dt; const l = S.lichter.find(q => q.brand === b.k); if (l) l.k0 = Math.min(b.max, b.t * .16); }
   for (const m of S.leute) if (m.blut !== undefined && m.ki && !m.fort) { if (S.getan[m.kennt] !== undefined) m.ruhig = 1; else m.blut = Math.max(4, m.blut - dt * (m.rinnt || .5)); }
 }

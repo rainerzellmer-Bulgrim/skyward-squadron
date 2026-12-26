@@ -22,6 +22,7 @@ const LUEGE = f => `
 `;
 K2.akt({ nr: 13, titel: 'Der Fragebogen', zeit: '1945-06..1955', frage: 'Bemerkungen',
 fakten: {
+  nanni_zeuge54: 'Du hast 1954 beim Entschädigungsamt für Nanni ausgesagt, was in Marzahn geschah.', nanni_eis54: 'Du hast 1954 im Entschädigungsamt den Sachverständigen gefragt, ob ihm 1936 sein Eis geschmeckt hat.', nanni_stumm54: 'Du hast 1954 im Entschädigungsamt nichts gesagt.',
   wachbuch_ganz50: 'Du hast 1950 das Wachbuch vor Gericht gelegt, ganz, mit Willis Namen darin.', willi_aussage50: 'Willi hat 1950 vor Gericht gesagt, dass er an der Tür stand.', wachbuch_seiten50: 'Du hast 1950 elf Seiten aus dem Wachbuch getrennt, bevor du es abgegeben hast.',
   colley_wieder: 'Nach dem Krieg saß vor der Kammer ein englischer Major, den du im April 1917 nach Hause gewinkt hattest.',
   sow_name: 'Du hast im Lager im Osten einen Kameraden verraten.',
@@ -327,6 +328,57 @@ zabel50: Er hat auch nie danach gefragt.
 :nachwort
 # Was davon stimmt
 > Der Prozess dauerte vom 5. Juni bis zum 19. Juli 1950. Das Landgericht in Ost-Berlin verurteilte fünfzehn Männer zum Tode, sechs wurden 1951 hingerichtet. Viele Verurteilte lebten in der Bundesrepublik, die sie nicht auslieferte. Das Wachbuch, Willis Aussage und Frau Zabel sind erfunden.
+` },
+{ id: 'nanni54', ort: 'Berlin', art: 'folge', zeit: '1954-03..1955-05', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.ausland & !bei.england', t: `
+# Drei Wasserhähne
+@ treppe | nanni54 l nah +koffer | du r nah
+{wenn nanni_fort36}> Vor deiner Tür steht eine junge Frau in einem guten englischen Mantel. Du erkennst sie erst, als sie dir die Hand gibt.
+{wenn nanni_marzahn36}> Vor deiner Tür steht eine junge Frau. Du erkennst sie erst, als sie dir die Hand gibt. Am Unterarm hat sie eine Nummer, davor ein Z.
+nanni54: I am very pleased to meet you.
+@ kueche +tisch | nanni54 l nah +glas | du r nah
+{wenn nanni_fort36}> Nanni ist erwachsen. In Leeds bringt sie Kindern das Lesen bei.
+{wenn nanni_fort36 & gewitter36}nanni54 (froh): Ich erzähle ihnen immer von dem Haus, in dem sie Gewitter machen. Kein Kind glaubt mir das. Alles andere glauben sie.
+{wenn nanni_fort36 & faehnchen36}nanni54: Das Fähnchen hat Miss Abbott in Basel in einen Ofen gesteckt. Ich hab geweint. Ich hatte sonst nichts aus Berlin.
+{wenn nanni_fort36}> Von ihrer Mutter hat sie seit 1943 nichts gehört. Jetzt hat sie ein Blatt vom Suchdienst. Darauf stehen die Mutter und zwei Brüder, und hinter allen drei Namen steht dasselbe Wort: Auschwitz.
+{wenn nanni_marzahn36}> Sie war fast sieben Jahre in Marzahn. Im Frühjahr 1943 haben sie alle abgeholt, die Mutter, zwei Brüder und sie. Zurückgekommen ist Nanni. Mehr sagt sie darüber nicht, und du fragst nicht.
+{wenn nanni_nein36}> Dass du damals Nein gesagt hast, weiß sie noch. Sie spricht nicht davon. Du merkst nur, dass sie den Strohhut ansieht, der seit achtzehn Jahren an deiner Garderobe hängt.
+nanni54: Ich habe einen Antrag gestellt, wegen Mama. Für die Jahre in Marzahn. Die sagen, ich brauche jemanden, der das gesehen hat. Einen Deutschen, haben sie gesagt. Ich bin in Berlin geboren.
+@ amt +tisch | rohde54 31 weit | amtmann54 l nah +brief | nanni54 50 nah | du r nah
+> Das Entschädigungsamt, Zimmer 214. Der Beamte ist höflich. Er hat den Bescheid schon vor sich liegen.
+amtmann54: Für Marzahn kann ich nichts bewilligen. Das war kein Lager. Das war eine polizeiliche Maßnahme.
+> Am Fenster sitzt ein Sachverständiger. Der Herr war früher bei der Kriminalpolizei und kennt sich aus: Er hat in den Dreißigerjahren die Listen geführt. Er trägt einen hellen Anzug.
+rohde54: Mit Rasse hatte das nichts zu tun. Das waren Asoziale. Man hat ihnen einen Platz gegeben, mit Wasser.
+nanni54 (zorn): Drei Hähne. Für sechshundert.
+{wenn eismann36}> Du kennst dieses Gesicht. Es war hinter dir im Kaufhaus Wertheim, freundlich, unter einem Strohhut, und auf den Schuh darunter tropfte ein Eis.
+{wenn !eismann36 & !nanni_nein36}> Nanni beugt sich zu dir herüber. „Das ist er“, flüstert sie. „Der sein Eis nicht gegessen hat.“
+{wenn nanni_nein36}> Er sagt, er habe damals mehrmals vor dem Haus einer Engländerin gestanden, dienstlich. Er sagt es, als wäre es eine Reise gewesen.
+?? Der Beamte hält dir die Feder hin und fragt, ob du etwas zu Protokoll geben willst. Was tust du?
+? Aussagen, was du weißt, Tag für Tag. {nanni_zeuge54, wissen +1} -> aussage
+{wenn !nanni_nein36}? Den Sachverständigen fragen, ob ihm das Eis geschmeckt hat. {nanni_eis54, wissen +1} -> eis
+? Nichts. Mit Ämtern willst du nichts mehr zu tun haben. {nanni_stumm54, schuld +1} -> stumm
+:aussage
+@ amt +tisch | amtmann54 l nah +brief | nanni54 48 nah | du r nah
+> Du diktierst zwei Seiten. Donnerstag, der 16. Juli 1936, sechshundert Menschen, drei Wasserhähne, zwei Aborte, ein Schupo am Weg. Der Beamte schreibt alles mit. Einmal fragt er, wie man Rieselfeld schreibt.
+> Im Herbst kommt der Bescheid. Für Auschwitz zahlen sie der Tochter das Übliche, fünf Mark für jeden Tag, den die Mutter dort gelebt hat. Es waren sehr wenige Tage. Für die sieben Jahre in Marzahn zahlen sie nichts. Deine zwei Seiten liegen bei der Akte. Eine Abschrift hat Nanni.
+-> strasse
+:eis
+@ amt +tisch | rohde54 l nah | nanni54 48 nah | du r nah
+rohde54: Welches Eis?
+held: Juli 1936. Es ist Ihnen auf den Schuh getropft.
+> Er denkt nach, und dann weiß er es wieder. Er lächelt sogar. „Das waren Sie? Wir haben Sie verloren, damals“, sagt er, und dann hört er selbst, was er gesagt hat.
+> Der Beamte hat aufgehört zu schreiben. Nach einer Weile schreibt er weiter: Der Sachverständige sei mit dem Fall schon früher dienstlich befasst gewesen. Im Herbst kommt der Bescheid. Für Marzahn zahlen sie nichts. Aber den Satz haben sie nicht gestrichen, und Nanni hat ihn sich abschreiben lassen.
+-> strasse
+:stumm
+@ amt +tisch | amtmann54 l nah | nanni54 48 nah traurig | du r nah
+> Der Beamte steckt die Feder wieder ein. „Dann wären wir so weit“, sagt er. Nanni bedankt sich bei ihm. Du siehst, dass sie es aus Gewohnheit tut.
+:strasse
+@ strasse | nanni54 l nah | du r nah
+> Draußen scheint die Sonne. An der Ecke steht ein Eiswagen. Nanni kauft zwei und gibt dir eins, und ihr esst sie im Stehen, ganz auf, bevor etwas tropfen kann.
+{wenn nanni_fort36}nanni54: Weißt du, was ich in England als Erstes gelernt habe? Dass man den Satz gar nicht so oft sagt.
+{wenn nanni_marzahn36}nanni54: Den Satz habe ich behalten. Der ist das Einzige, was sie mir nicht weggenommen haben. Weil ihn keiner verstanden hat.
+# Was davon stimmt
+> Nach dem Krieg lehnten viele Ämter Anträge von Sinti und Roma ab. Vor 1943, hieß es, habe man sie nicht aus rassischen Gründen verfolgt, sondern weil sie „asozial“ gewesen seien. Der Bundesgerichtshof gab den Ämtern 1956 recht und rückte erst 1963 davon ab. Als Gutachter hörte man Kriminalbeamte an, die selbst Deportationen vorbereitet hatten. Dass Marzahn ein Zwangslager war, erkannte der Senat von West-Berlin 1987 an.
+> Nanni, der Mann mit dem Eis und dieser Vormittag sind erfunden. Der Satz, das sei nur eine polizeiliche Maßnahme gewesen, steht so ähnlich in vielen wirklichen Bescheiden.
 ` },
 { id: 'paul46', ort: 'Berlin', art: 'folge', zeit: '1946-02..1948', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.ausland & !bei.england', t: `
 @ treppe | bruno46 l nah | du r
