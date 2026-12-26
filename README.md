@@ -60,7 +60,7 @@ Die frühere Arcade-Fassung (Upgrades, Drohnen, Ultima-Waffen) liegt im Branch `
 
 ## Kampagne II „Bleihimmel“ (im Bau)
 
-Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1910 neben dem Flugplatz Johannisthal auf. In der Auswahl die untere Hälfte antippen. Akt I bis VI sind spielbar, danach geht das ganze Leben bis 1955 im Zeitraffer weiter, mit 178 Stationen, rund 385 Szenen und einem Fragebogen am Ende, der sich an alles erinnert. Jede Szene ist eine Tuschezeichnung mit den Beteiligten, gesprochen wird in Sprechblasen; die Zeichnungen entstehen auf dem Handy selbst, aus einer Zeile Bildangabe je Szene. Stirbt Hannes, führt jemand aus der Familie die Akte weiter. Die übrigen Akte werden nach und nach gebaut; Konzept und Bauplan stehen im [Konzeptdokument](https://claude.ai/artifact/6e9osEGSBh2sXVH1Cd7yyA).
+Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1910 neben dem Flugplatz Johannisthal auf. In der Auswahl die untere Hälfte antippen. Akt I bis VII sind spielbar, danach geht das ganze Leben bis 1955 im Zeitraffer weiter, mit 178 Stationen, rund 410 Szenen und einem Fragebogen am Ende, der sich an alles erinnert. Jede Szene ist eine Tuschezeichnung mit den Beteiligten, gesprochen wird in Sprechblasen; die Zeichnungen entstehen auf dem Handy selbst, aus einer Zeile Bildangabe je Szene. Stirbt Hannes, führt jemand aus der Familie die Akte weiter. Die übrigen Akte werden nach und nach gebaut; Konzept und Bauplan stehen im [Konzeptdokument](https://claude.ai/artifact/6e9osEGSBh2sXVH1Cd7yyA).
 
 ### Akt I: Johannisthal (fliegen)
 
@@ -101,6 +101,13 @@ Elf Flüge durch die Jahre, in denen Fliegen ein Beruf mit Fahrplan wird: der er
 
 - „Licht aus“ (Berlin-Wedding, 2. Mai 1929): Mit einer Ärztin durch eine abgeriegelte Straße, in der auf erleuchtete Fenster geschossen wird.
 
+### Akt VII: Gleichschritt (1933 bis 1936)
+
+Elf Flüge durch die ersten Jahre der Diktatur: der Fackelzug vom Cockpit aus, mit vierzehn Fahrgästen, die alle auf dieselbe Seite wollen, Flugblätter über Siemensstadt, ein Gefängnishof, den man nur im Landeanflug sehen kann, ein Koffer unter Sitz 4, ein Nachtflug für Leute, die nicht sagen, wen sie abholen, ein Segelflug über die Grenze, ein Jagdflugzeug, das Bierreklame zieht, neun Doppeldecker über Kreuzberg, ein lautloser Segler vor vier Generälen, eine Landung in London nach einem Ton im Kopfhörer und der Sternflug zur Olympiade. Fünf Werkbankspiele: „Unter Sitz 4“, „Klopfzeichen“ (durch die Zellenwand), „Das Ei“ (ein Stempel, ein hartes Ei und drei Pässe), „Drei Schichten“, eine kleine Wirtschaftssimulation der heimlichen Aufrüstung, und „Braune Blätter“ (drei Groschen, eine Telefonzelle und Namen, die man sich merken muss). Zwei Einsätze zu Fuß:
+
+- „Vierte Etage“ (Berlin-Treptow, 30. Juni 1934): Ein Wagen fährt die Hausnummern ab. Willi wohnt in der Zwanzig und glaubt es nicht.
+- „Der Schatten“ (Berlin, 22. Juli 1936): Mit einem neunjährigen Mädchen vom Kaufhaus Wertheim zum Anhalter Bahnhof. Einer geht euch nach, und wer rennt, fällt auf. Man wird ihn im Fahrstuhl los, im künstlichen Gewitter vom Haus Vaterland oder mitten zwischen Turnerinnen.
+
 ### Achselstücke (zu Fuß)
 
 Berlin, November 1918, vom Schlesischen Tor nach Treptow. An jeder Brücke stehen Leute mit roten Armbinden und Scheren und suchen Offiziere. Hier schießt keiner. Man kann durch die Höfe schleichen, im Umzug mitgehen, sich beim Bäcker anstellen oder über das Wehr, oder man trennt sie sich selbst ab und geht mitten auf der Straße. An der zweiten Brücke steht der eigene Vater.
@@ -133,8 +140,8 @@ Voraussetzung: Node.js 20 oder neuer, keine weiteren Abhängigkeiten.
 ```sh
 npm run build   # baut docs/index.html und docs/k2/ aus src/
 npm test        # Rauchtests ohne Browser
-npm run fuss    # Einsätze zu Fuß: Probespieler in dreiundzwanzig Spielweisen (-- leise 77 druckt einen Versuch, -- goole 8 spielt nur einen Einsatz)
-npm run flug    # Akt I bis VI: Probepilot fliegt jeden Einsatz auf jedem Weg
+npm run fuss    # Einsätze zu Fuß: Probespieler in dreiundfünfzig Spielweisen (-- leise 77 druckt einen Versuch, -- goole 8 spielt nur einen Einsatz)
+npm run flug    # Akt I bis VII: Probepilot fliegt jeden Einsatz auf jedem Weg
 npm run sim     # Kampagne II: 10.000 Zufallsleben durchspielen (-- 500 für weniger, -- --leben 4711 druckt eines)
 ```
 

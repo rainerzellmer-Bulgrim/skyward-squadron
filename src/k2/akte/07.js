@@ -37,7 +37,7 @@ einsaetze: {
   schatten: { modul: 'boden', n: 'Der Schatten', art: 'Einsatz zu Fuß', wahl: ['Losgehen. In fünfzig Minuten fährt der Zug.', 'Den Abend nur erzählen lassen.'], laedt: 'Nanni drückt die Nase an die Glastür vom Kaufhaus Wertheim …', probe: { stn: 'netz' },
     schluss: 'Im Leben von Hannes Wieland kommt dieser Abend im Juli 1936, wenn er in Berlin Verfolgten hilft.', meldet: 'eismann36 gewitter36 faehnchen36 nanni_allein36', raffer: [
     { g: 2, aus: 'zug', w: 'eismann36, gewitter36', zahl: {}, t: 'Im Spiegel bei den Damenhüten siehst du ihn: ein Mann in einem hellen Anzug, dem das Eis auf den Schuh tropft. Er folgt euch über den Potsdamer Platz bis in das Haus Vaterland. Dort machen sie auf der Rheinterrasse ein Gewitter, mit Blitz, Donner und ohne Licht. Als es wieder hell wird, sitzt er vor einem leeren Tisch.' },
-    { g: 1.6, aus: 'zug', w: 'eismann36, faehnchen36', zahl: {}, t: 'Im Fahrstuhl steht er neben euch, ein Eis in der Hand. Im ersten Stock sagst du „Bitte, nach Ihnen“, und das Gitter geht hinter ihm zu. Vor dem Bahnhof verteilt ein junger SS-Mann Fähnchen an Kinder. Er hält Nanni für eine Engländerin und schenkt ihr eins.' },
+    { g: 1.6, aus: 'zug', w: 'eismann36, faehnchen36', zahl: {}, t: 'Ein Mann in einem hellen Anzug geht euch nach. Im Fahrstuhl steht er neben euch, ein Eis in der Hand. Im ersten Stock sagst du „Bitte, nach Ihnen“, und das Gitter geht hinter ihm zu. Vor dem Bahnhof verteilt ein junger SS-Mann Fähnchen an Kinder. Er hält Nanni für eine Engländerin und schenkt ihr eins.' },
     { g: 1.2, aus: 'zug', w: 'eismann36', zahl: {}, t: 'Einer geht euch nach. Vor dem Haus Vaterland marschieren Turnerinnen in Weiß, zwei und zwei, und ihr geht mitten zwischen ihnen mit. Durch den Tunnel vom Hotel Excelsior kommt ihr in den Bahnhof. Hinter euch kommt keiner.' },
     { g: 1.2, aus: 'allein', w: 'eismann36, nanni_allein36', zahl: {}, t: 'Einer geht euch nach, über den Potsdamer Platz, die ganze Saarlandstraße hinauf. Du wirst ihn nicht los. In der Bahnhofshalle steht Miss Abbott und liest den Fahrplan, weil sie ihn auch gesehen hat. Du sagst Nanni, wohin sie gehen soll, und drehst dich um.' },
     { g: .8, aus: 'gefasst', w: '', zahl: {}, t: 'Vor dem Potsdamer Platz fängt Nanni an zu rennen, weil die Straßenbahn klingelt, und du rennst ihr nach. In dieser Woche rennt in Berlin sonst niemand. An der Ecke Prinz-Albrecht-Straße legt dir einer die Hand auf die Schulter.' } ] },
@@ -126,7 +126,7 @@ einsaetze: {
     { g: 1, aus: 'heim', w: 'bier_band, bier_foto', zahl: {}, t: 'Das schnellste Jagdflugzeug des Landes soll langsam fliegen, und das kann es nicht. Vor dem Strandbad macht es hinter dir einen Knall wie ein nasses Bettlaken. Das halbe Banner segelt in den Wannsee. Auf dem Rest steht: Trinkt.' },
     { g: 0.3, aus: 'not', w: '', zahl: {}, t: 'So langsam und so tief wird der Motor zu heiß. Über dem Grunewald steigt weißer Dampf aus der Haube.' },
     { g: 0.15, aus: 'bruch', w: '', zahl: {}, t: 'So langsam und so tief trägt sie gerade noch. In der zweiten Kurve trägt sie nicht mehr.' } ] },
-  neun: { modul: 'flug', n: 'Neun', art: 'Flug, dann bei Nacht', wahl: ['Einsteigen. Acht Mann sehen auf deine Fläche.', 'Den Tag nur erzählen lassen.'], laedt: 'Neun Motoren springen an, einer nach dem anderen …', probe: { stn: 'gesch', kennt: 'lene' },
+  neun: { modul: 'flug', n: 'Neun', art: 'Zwei Flüge', wahl: ['Einsteigen. Acht Mann sehen auf deine Fläche.', 'Den Tag nur erzählen lassen.'], laedt: 'Neun Motoren springen an, einer nach dem anderen …', probe: { stn: 'gesch', kennt: 'lene' },
     schluss: 'Im Leben von Hannes Wieland kommt dieser Tag am 19. März 1935, wenn er Offizier in der neuen Luftwaffe wird.', meldet: 'neun_ruhig neun_beruehrt neun_gemeldet neun_schweigt', raffer: [
     { g: 2.6, aus: 'heim', w: 'neun_ruhig, neun_schweigt', zahl: {}, t: 'Neun Maschinen über Kreuzberg, Fläche an Fläche, so tief, dass die Wäsche weht. Am Abend fliegst du noch einmal, allein, und zählst Lichter. Drei meldest du. Das vierte ist ein Fenster im dritten Stock, und du weißt, wessen Fenster es sein könnte. Du sagst: Alles dunkel.' },
     { g: 1.2, aus: 'heim', w: 'neun_ruhig, neun_gemeldet', zahl: {}, t: 'Neun Maschinen über Kreuzberg, Fläche an Fläche, so tief, dass die Wäsche weht. Am Abend fliegst du noch einmal, allein, und zählst Lichter. Vier sind es, und du meldest vier.' },
@@ -542,7 +542,7 @@ arbeiter: Der hatte mit nichts zu tun. Der hat es nur aufgehoben.
 :nachwort
 = druck
 # Was davon stimmt
-> Am 23. Juni 1933 meldete die Regierung wirklich, ausländische Flugzeuge hätten über Berlin Flugblätter abgeworfen. Niemand außerhalb der Behörden hat eines gesehen, und auch in der amerikanischen Botschaft hielt man die Geschichte für erfunden. Göring forderte daraufhin Polizeiflugzeuge für Deutschland, das nach dem Friedensvertrag keine haben durfte.
+> Am 23. Juni 1933 meldete die Regierung wirklich, ausländische Flugzeuge hätten über Berlin Flugblätter abgeworfen. Reporter suchten nach Zeugen und fanden niemanden, der ein Flugzeug oder ein Flugblatt gesehen hatte. Eine Londoner Zeitung nannte die Geschichte Unsinn. Göring bestellte sofort zwei Polizeiflugzeuge, für ein Land, das nach dem Friedensvertrag keine bewaffneten haben durfte.
 > Mieze, Noack und die Klemm von der Havel sind erfunden. Flugblätter gegen Hitler wurden 1933 in vielen Berliner Betrieben verteilt, meist aus der Manteltasche. Wer mit einem erwischt wurde, kam ins Gefängnis oder ins Lager.
 ` },
 { id: 'columbia', ort: 'Berlin-Tempelhof', zeit: '1933-07..1934-12', bei: 'lh33 tarn', wenn: '!august_haft | stn = tarn', gew: 1, t: `
@@ -1334,7 +1334,7 @@ nanni36: Und wenn er noch was fragt?
 held: Dann sagst du ihn noch mal.
 ! schatten
 :zug
-{dann nanni_fort36 ~abbott, gerettet +1, ruf_grund +1, folge nanni54 1954-03..1955-05}
+{dann nanni_fort36 ~abbott, gerettet +1, ruf_grund +1, folge nanni54 1954-05..1954-08}
 {wenn hier.faehnchen36}@ bahnhof abend | abbott l nah | nanni36 46 nah +faehnchen | du r nah
 {wenn !hier.faehnchen36}@ bahnhof abend | abbott l nah | nanni36 46 nah | du r nah
 > Der Zug steht unter Dampf. Der Koffer liegt schon im Netz. Nanni gibt dir die Hand, so wie Miss Abbott es ihr gezeigt hat.
@@ -1345,7 +1345,7 @@ nanni36 (froh): Diesmal schon.
 {wenn hier.faehnchen36}> Miss Abbott will das Fähnchen mit dem Haken in den Papierkorb stecken. „Erst hinter der Grenze“, sagt Nanni.
 -> karte
 :allein
-{dann nanni_fort36 ~abbott, gerettet +1, ruf_grund +1, akte +2, folge nanni54 1954-03..1955-05}
+{dann nanni_fort36 ~abbott, gerettet +1, ruf_grund +1, akte +2, folge nanni54 1954-05..1954-08}
 {wenn hier.eismann36}@ bahnhof abend | eismann36 l nah +eis | nanni36 62 fern +koffer | du r nah
 {wenn !hier.eismann36}@ bahnhof abend | herr36s l nah | nanni36 62 fern +koffer | du r nah
 > Du stellst dich genau vor ihn und fragst, von welchem Gleis der Zug nach Dresden geht. Er weiß es nicht. Du fragst, ob er es für dich nachsehen kann. Hinter seiner Schulter bleibt ein Strohhut vor dem Mann mit der Zange stehen, dann ist er durch die Sperre. Er dreht sich nicht um. Das hat ihr keiner gesagt, das weiß sie von allein.
@@ -1361,7 +1361,7 @@ held: Welches Mädchen?
 > Miss Abbott ist da schon wieder in Berlin. Sie fährt einmal in der Woche nach Marzahn hinaus, mit einem Sack Kartoffeln, und zeigt Nannis Mutter die Karte.
 -> nachwort
 :gefasst
-{dann nanni_marzahn36, schuld +1, akte +2, nerven +1, folge nanni54 1954-03..1955-05}
+{dann nanni_marzahn36, schuld +1, akte +2, nerven +1, folge nanni54 1954-05..1954-08}
 @ amt nacht | amtmann36 l nah +brief | nanni36 48 nah | du r nah
 > Sie brauchen keine zehn Minuten. Einer fragt Nanni auf Deutsch, wie ihre Mama heißt, und sie sagt es ihm.
 amtmann36: Das Kind gehört auf den Rastplatz. Dort ist für alles gesorgt.
@@ -1371,7 +1371,7 @@ nanni36: I am very pleased to meet you.
 > Noch in der Nacht bringen sie Nanni nach Marzahn. Dich behalten sie drei Tage. Dann lassen sie dich gehen, weil Miss Abbott bei ihrer Botschaft vorgesprochen hat, und eine Engländerin, die laut wird, kann in dieser Woche keiner brauchen. Für dich hat es gereicht. Für Nanni ist die Botschaft nicht zuständig.
 -> nachwort
 :nein
-{dann folge nanni54 1954-03..1955-05}
+{dann folge nanni54 1954-05..1954-08}
 @ rieselfeld | schupo36 l | nanni36 46 weit +koffer | leute 66 98 s60
 > Miss Abbott findet in zwei Tagen niemand anderen. Am Freitag fährt sie mit Nanni nach Marzahn hinaus. Der Schupo am Weg fragt, was die Kleine hier will. „Zu meiner Mama“, sagt Nanni. Er lässt sie durch. Hinaus lässt er sie nicht mehr.
 > Den Strohhut bringt Miss Abbott dir zurück. „Für die Nächste“, sagt sie.
@@ -1520,7 +1520,7 @@ dora: Du musst mir nichts versprechen. Du musst es nur wissen, bevor du heimkomm
 ? „Geh ins Ausland, solange sie dich lassen.“ {dora.bez +1}
 ?> „Und wer schreibt dann den Wetterbericht?“, sagt sie. Am Abend liegt der Atlas aufgeschlagen auf dem Tisch.
 ` },
-{ id: 'jonas_schild', art: 'fest', zeit: '1933-04-01..1933-04-10', bei: 'berlin', wenn: 'jonas.lebt & jonas.kennt', t: `
+{ id: 'jonas_schild', art: 'fest', zeit: '1933-04-01', bei: 'berlin', wenn: 'jonas.lebt & jonas.kennt', t: `
 @ strasse | sa l verschraenkt | jonas ml arzt | sa mr verschraenkt | du r mantel
 > Vor Jonas' Praxis stehen zwei SA-Männer mit einem Schild: „Meidet jüdische Ärzte!“ Er hat sich das Eiserne Kreuz angesteckt und steht im weißen Kittel daneben.
 ?? Er hat dich gesehen. Die beiden mit dem Schild auch. Was tust du?

@@ -327,7 +327,7 @@ zabel50: Er hat auch nie danach gefragt.
 # Was davon stimmt
 > Der Prozess dauerte vom 5. Juni bis zum 19. Juli 1950. Das Landgericht in Ost-Berlin verurteilte fünfzehn Männer zum Tode, sechs wurden 1951 hingerichtet. Viele Verurteilte lebten in der Bundesrepublik, die sie nicht auslieferte. Das Wachbuch, Willis Aussage und Frau Zabel sind erfunden.
 ` },
-{ id: 'nanni54', ort: 'Berlin', art: 'folge', zeit: '1954-03..1955-05', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.ausland & !bei.england', t: `
+{ id: 'nanni54', ort: 'Berlin', art: 'folge', zeit: '1954-05..1954-08', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.ausland & !bei.england', t: `
 # Drei Wasserhähne
 @ treppe | nanni54 l nah +koffer | du r nah
 {wenn nanni_fort36}> Vor deiner Tür steht eine junge Frau in einem guten englischen Mantel. Du erkennst sie erst, als sie dir die Hand gibt.
@@ -376,7 +376,7 @@ held: Juli 1936. Es ist Ihnen auf den Schuh getropft.
 {wenn nanni_marzahn36}nanni54: Den Satz habe ich behalten. Der ist das Einzige, was sie mir nicht weggenommen haben. Weil ihn keiner verstanden hat.
 # Was davon stimmt
 > Nach dem Krieg lehnten viele Ämter Anträge von Sinti und Roma ab. Vor 1943, hieß es, habe man sie nicht aus rassischen Gründen verfolgt, sondern weil sie „asozial“ gewesen seien. Der Bundesgerichtshof gab den Ämtern 1956 recht und rückte erst 1963 davon ab. Als Gutachter hörte man Kriminalbeamte an, die selbst Deportationen vorbereitet hatten. Dass Marzahn ein Zwangslager war, erkannte der Senat von West-Berlin 1987 an.
-> Nanni, der Mann mit dem Eis und dieser Vormittag sind erfunden. Der Satz, das sei nur eine polizeiliche Maßnahme gewesen, steht so ähnlich in vielen wirklichen Bescheiden.
+> Nanni, der Mann mit dem Eis und dieser Vormittag sind erfunden. Selbst die Deportation von 1940 nannte der Bundesgerichtshof eine Umsiedlung und keine Gewaltmaßnahme aus Gründen der Rasse.
 ` },
 { id: 'paul46', ort: 'Berlin', art: 'folge', zeit: '1946-02..1948', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.ausland & !bei.england', t: `
 @ treppe | bruno46 l nah | du r
