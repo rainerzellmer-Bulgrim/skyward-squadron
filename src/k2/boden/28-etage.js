@@ -183,7 +183,7 @@ zabel34: Ziehen Sie die Stiefel aus. Ich habe den Boden gestern gewischt.
 :brich
 > Du ziehst Willi an ihr vorbei zur Bodentreppe. Sie sagt nichts. Sie macht die Tür auch nicht zu. Du hörst sie hinter euch atmen, einen Absatz lang.`,
     kontrolle: `
-@ bahnhof | posten34 l nah ss schirm +brief | wache 30 weit ss schirm | willi mr nah hemd barhaupt angst | du r hemd barhaupt
+@ bahnhof | posten34 l nah ss schirm +brief | wache 40 weit ss schirm | willi 60 hemd barhaupt angst | du r hemd barhaupt
 > Vor dem Eingang zur S-Bahn stehen zwei in Schwarz. Der eine hat eine Liste, vier Blatt, mit der Maschine geschrieben. Der andere hat einen Sonnenbrand.
 posten34: Moment, die Herren. Wohin?
 held: Nach Grünau. Baden.

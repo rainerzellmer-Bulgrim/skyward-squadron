@@ -2564,7 +2564,7 @@ zabel34: Ziehen Sie die Stiefel aus. Ich habe den Boden gestern gewischt.
 :brich
 > Du ziehst Willi an ihr vorbei zur Bodentreppe. Sie sagt nichts. Sie macht die Tür auch nicht zu. Du hörst sie hinter euch atmen, einen Absatz lang.`,
     kontrolle: `
-@ bahnhof | posten34 l nah ss schirm +brief | wache 30 weit ss schirm | willi mr nah hemd barhaupt angst | du r hemd barhaupt
+@ bahnhof | posten34 l nah ss schirm +brief | wache 40 weit ss schirm | willi 60 hemd barhaupt angst | du r hemd barhaupt
 > Vor dem Eingang zur S-Bahn stehen zwei in Schwarz. Der eine hat eine Liste, vier Blatt, mit der Maschine geschrieben. Der andere hat einen Sonnenbrand.
 posten34: Moment, die Herren. Wohin?
 held: Nach Grünau. Baden.
@@ -2763,7 +2763,7 @@ junge36: Abwärts! Leipziger Platz!
 > Ihr geht einmal um den Tisch mit den Handschuhen. Er geht auch einmal um den Tisch. Dann fahrt ihr wieder hinunter, alle drei, und keiner sagt etwas. Nanni zählt die Knöpfe an der Uniform.
 junge36: Erdgeschoss! Leipziger Platz!`,
     portal: `
-@ bahnhof | posten36 l nah froh +faehnchen | nanni36 mr nah +koffer | du r nah
+@ bahnhof | posten36 30 > froh +faehnchen | nanni36 58 +koffer | du r nah
 > Vor dem Portal verteilt ein junger Mann in Schwarz Fähnchen an die Kinder. In allen Zeitungen steht, man soll zu den Gästen freundlich sein. Er ist es gern. Er geht vor Nanni in die Hocke.
 posten36 (froh): Na, kleines Fräulein? Wo soll es denn hingehen?
 nanni36: I am very pleased to meet you.
@@ -2782,7 +2782,7 @@ posten36 (froh): Dann beeilen Sie sich. Grüßen Sie England von uns!
 posten36: Ihre Tochter spricht aber gut Englisch.
 > Er hält euch die Tür auf. Im Glas siehst du, wie er jemandem zunickt.`,
     sperre: `
-@ bahnhof | abbott l nah | sperre36 40 weit | nanni36 60 nah +koffer | du r nah
+@ bahnhof | abbott l nah | sperre36 38 weit | nanni36 60 +koffer | du r nah
 > Miss Abbott geht in die Knie und rückt Nanni den Hut gerade, als hätte sie das schon hundertmal getan.
 abbott: There you are, darling.
 > Das ist für den Mann mit der Zange. Er sieht die Fahrkarten an und dann das Mädchen.
@@ -2793,7 +2793,7 @@ sperre36 (froh): Ganz meinerseits.
 > Er knipst zweimal.
 {dann ab_}`,
     frage: `
-@ bahnhof | abbott l | leute 40 60 s80 | nanni36 64 nah +koffer | du r nah
+@ bahnhof | leute 40 82 s80 | abbott l | nanni36 60 +koffer | du r nah
 > Miss Abbott steht an der Sperre, zwei Fahrkarten in der Hand. Sie sieht euch kommen. Dann sieht sie, wer hinter euch kommt, und liest wieder den Fahrplan.
 > Wer jetzt zu ihr geht, dessen Zug fährt nicht weit. In zehn Minuten geht der nach Basel.
 ?? Nanni sieht zu dir hoch. Was tust du?
@@ -2812,7 +2812,7 @@ held: Ich rede mit dem Herrn.
 :mit
 > Er greift nicht zu. Er stellt sich neben euch, zieht den Hut und fragt Nanni auf Deutsch, wie ihre Mama heißt. Und Nanni sagt es ihm, weil man auf so eine Frage antwortet.`,
     frage2: `
-@ bahnhof | abbott l | leute 40 60 s80 | nanni36 64 nah +koffer | du r nah
+@ bahnhof | leute 40 82 s80 | abbott l | nanni36 60 +koffer | du r nah
 > Er ist immer noch da. Auf dem Bahnsteig rufen sie: „Einsteigen!“ Miss Abbott hat das Kursbuch zugeklappt.
 ?? Länger kannst du nicht warten. Was tust du?
 ? Sie allein gehen lassen und den Mann von ihr wegziehen. {nanni_allein36} -> weg
