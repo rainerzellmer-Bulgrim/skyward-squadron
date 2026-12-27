@@ -391,6 +391,21 @@ otto: [wahr.otto = partei ? Ich habe geschrieben, dass du zuverlässig bist. Fra
 ? Fragen, wer das war. {wissen +1}
 ?> [wahr.otto = partei ? „Einer, der sehr höflich war“, sagt er. „Er kannte den Namen deiner Mutter.“ | „Graue Handschuhe“, sagt er. „Vom Vergaser hat er nichts verstanden. Er hat trotzdem alles mitgeschrieben.“]
 ` },
+{ id: 'vier_finger40', art: 'fest', zeit: '1940-08-20..1940-10-20', bei: 'kanal pow40', wenn: 'held = hannes & (war.spanien_kasino | schwarm_gemeldet)', t: `
+@ messe +tisch | brite40 l nah verband | du r barhaupt
+{wenn stn = kanal}> Ein englischer Pilot hat bei Wissant im Wasser gelegen, vier Stunden lang. Bevor sie ihn abholen, sitzt er bei euch am Tisch, in einer trockenen Hose von dir. Er ist zwanzig und will wissen, wie ihr das macht.
+{wenn stn = pow40}> Im Lager teilt ihr euch den Tisch mit einem englischen Wachoffizier, der selbst geflogen ist. Er hat eine Hand verbunden und kann sie nicht mehr gebrauchen. Er will wissen, wie ihr das macht.
+brite40: We flew in threes. Very pretty. The two on the sides looked at the leader's wing, and none of us looked at the sky.
+> Er legt die Hand auf den Tisch, zieht den Daumen ein und spreizt die Finger.
+brite40 (froh): Now we do this. Finger four. We learned it from you. It was rather expensive.
+{wenn schwarm_verlust}> Du siehst auf die vier Finger. An den zweiten von außen denkst du manchmal. Er hieß Voigt.
+{wenn !schwarm_verlust}> Du siehst auf die vier Finger, und du siehst ein Tischtuch in einem Gasthof vor Madrid, und einen Kellner, der Gläser zählt.
+?? Er lässt die Hand liegen und wartet, ob du etwas dazu sagst. Was tust du?
+? Deine danebenlegen, auch vier Finger. {nerven -1, englisch}
+?> Eine Weile liegen acht Finger auf dem Tisch. Dann bringt jemand Tee, und ihr braucht die Hände wieder.
+? Ihm sagen, wer sie euch beigebracht hat. {wissen +1, nerven +1}
+?> „Ein Oberleutnant“, sagst du. „Er hat es sich selbst ausgedacht.“ Der Engländer fragt, ob er noch lebt. Du weißt es nicht. Er sagt, seiner auch nicht.
+` },
 { id: 'udet', zeit: '1940-07..1941-06', bei: 'berlin stab', wenn: 'ruf_presse >= 3 | siege >= 5', t: `
 @ buero nacht +schreibtisch | udet ml +pinsel muede | du r
 > Ernst Udet, inzwischen Generalluftzeugmeister, zeichnet auf der Rückseite eines Produktionsplans Karikaturen. Auf einer bist du, mit großen Ohren. Er sieht aus wie jemand, der nicht mehr schläft.

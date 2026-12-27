@@ -6,6 +6,7 @@ kalender: { // Tage, an denen man nur an einem Ort sein kann: [was los ist, Frag
   '1944-07-20': ['Kurz vor ein Uhr mittags ist in Hitlers Hauptquartier eine Bombe explodiert. Die einen sagen, er ist tot. Die anderen sagen, er lebt. In Berlin versuchen Offiziere, die Regierung zu stürzen.', 'Wo bist du an diesem Nachmittag?'],
 },
 fakten: {
+  sultanine_kohl: 'Du hast der Schildkröte Sultanine 1943 einen Lastwagen voll Kohl besorgt.', sultanine_karten: 'Du hast dem Wärter Lüdecke 1943 deine Lebensmittelkarten für die Schildkröte gegeben.',
   hamburg: 'Du hast im Juli 1943 Hamburg brennen sehen.', name_am_rumpf: 'Du hast einen Bomber abgeschossen, dessen Namen du lesen konntest.', juli20: 'Du warst am 20. Juli 1944 dabei.', juli20_zuschauer: 'Du hast am 20. Juli 1944 abgewartet.', liste_verbrannt: 'Du hast am 20. Juli 1944 eine Liste verbrannt.',
   egon_verraten: 'Du hast Egon von Rathen 1944 belastet.', egon_tot: 'Egon von Rathen wurde hingerichtet.', vassieux: 'Du warst im Juli 1944 in Vassieux.', normandie: 'Du bist am 6. Juni 1944 über den Strand geflogen.', nowotny: 'Du hast das erste Düsenjagdkommando fliegen sehen.', agentin: 'Du hast eine Agentin abgesetzt und den Ort falsch angegeben.',
   lautsprecher: 'Du hast 1944 über Lautsprecher zur eigenen Front gesprochen.', untergetaucht: 'Du hast 1944 ohne Namen in Berlin gelebt.', brot_geteilt: 'Im Lager hat jemand sein Brot mit dir geteilt.', dresden_hamburg_lene: 'Du hast Lene aus einem brennenden Haus geholt.', beutefallschirm: 'Du hast einen abgesprungenen Amerikaner vor dem Mob geschützt.', mob: 'Du hast zugesehen, wie ein abgesprungener Flieger erschlagen wurde.',
@@ -289,6 +290,32 @@ egon: Weißt du noch, wie man eine Maschine ohne Startbefehl startet?
 ?> Er spricht ihn zweimal nach, sehr vorsichtig. Dann sagt er dir seinen. Ihr benutzt sie nur, wenn niemand in der Nähe ist.
 ? Beim nächsten Mal das größere Stück. {brot_geteilt, nerven -1}
 ?> Er misst nach und schüttelt den Kopf. Genau in der Mitte, zeigt er dir an der Schnur, sonst gilt es nicht.
+` },
+{ id: 'zoo43', ort: 'Berlin', art: 'folge', zeit: '1943-11-24..1943-12-20', wenn: 'war.schildkroete37 & held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
+# Das Reptilienhaus
+@ ruinen brand | menge 60 60 s50 | landser 24 weit | du r
+> Ende November 1943. Zwei Nächte lang haben sie die Stadt bombardiert, und der Zoo lag mittendrin. Auf dem Kurfürstendamm sind Krokodile gesehen worden, sagt einer an der Haltestelle. Ein anderer sagt, das sage man nach jedem Zoo.
+@ ruinen schnee | luedecke43 l nah muede | du r
+> Vom Aquarium steht noch die Treppe. Zwischen den Scherben geht ein alter Mann mit einer Schubkarre und sammelt Steine ein, einen nach dem anderen. Auf dem Kopf hat er etwas, das einmal ein Hut war und jetzt eine Scheibe ist.
+{wenn luedecke_gesagt}> Es ist Lüdecke. Er hat anderthalb Jahre gesessen und sieht dich lange an. Er weiß, wessen Name in der Urteilsbegründung steht. Er hat sie abschreiben müssen.
+{wenn luedecke_gesagt}luedecke43: Sie suchen Sultanine, oder? Mich ja wohl nicht.
+{wenn luedecke_offen}> Es ist Lüdecke. Vier Monate Plötzensee haben ihn zwanzig Kilo gekostet, und er hat sie nie wieder zugenommen.
+{wenn luedecke_offen}luedecke43: Sie haben nicht zugehört damals. Das war anständig gemeint, glaube ich. Kommen Sie.
+{wenn luedecke_gedeckt}> Es ist Lüdecke. Er setzt den Hut ab, um dich zu begrüßen, und dann schnell wieder auf, weil es schneit.
+{wenn luedecke_gedeckt}luedecke43: Der Herr Kapitän! Der Direktor hat es übrigens wirklich am Magen. Kommen Sie, sie wird sich freuen. Man sieht es ihr nur nicht an.
+@ keller | schildkroete 46 92 s90 | luedecke43 l nah +lampe | du r
+> Im Heizungskeller sitzt Sultanine neben einem Kanonenofen und schläft. Über ihr sind drei Stockwerke eingestürzt. Auf dem Panzer hat sie einen weißen Kratzer. Lüdecke hat sie allein hier heruntergebracht, mit einem Brett, einem Seil und Mohrrüben. Es hat elf Stunden gedauert. Der Angriff nur eine halbe.
+luedecke43: Neunzehn Kilo Grünzeug braucht sie im Winter jeden Tag. Ich kriege Karten für einen Mann.
+?? Er sagt es nicht, um zu betteln. Er rechnet nur. Was tust du?
+? Bei der Truppe Kohl besorgen, einen Lastwagen voll. {sultanine_kohl, akte +1, nerven -1}
+?> Auf dem Lieferschein steht „Tarnmaterial“. Lüdecke stapelt die Köpfe an der Wand bis unter die Decke. Sultanine macht ein Auge auf, das linke, und du meinst, dass sie dich erkennt.
+? Ihm deine Lebensmittelkarten geben. {sultanine_karten, geld -1}
+?> Er steckt sie in das Futter vom Hut. „Die Leberwurst behalten Sie aber“, sagt er. „Sie wissen ja.“
+? Ihm sagen, dass Menschen auch hungern. {schuld +1}
+?> „Ja“, sagt er. „Die können aber weglaufen.“ Dann legt er Kohlen nach. Beim Hinausgehen denkst du darüber nach, wer von euch eigentlich weglaufen kann.
+= druck
+# Was davon stimmt
+> In den Nächten um den 22. November 1943 wurden große Teile des Berliner Zoos zerstört, auch das Aquarium. Von rund viertausend Tieren lebten nach der Schlacht um Berlin noch 91. Sultanine und Lüdecke sind erfunden.
 ` },
 { id: 'lene_keller', ort: 'Berlin', zeit: '1943-08..1944-12', bei: 'berlin rv wild stab44', held: 'alle', wenn: 'lene.da & held != lene', t: `
 @ treppe brand | du ml hinten

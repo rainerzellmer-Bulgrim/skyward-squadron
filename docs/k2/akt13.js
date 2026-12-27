@@ -22,6 +22,7 @@ const LUEGE = f => `
 `;
 K2.akt({ nr: 13, titel: 'Der Fragebogen', zeit: '1945-06..1955', frage: 'Bemerkungen',
 fakten: {
+  rheindorf: 'Auf deinem Fensterbrett steht eine Brandbombe aus Guernica, die nicht gebrannt hat.', nummern: 'In deiner Schublade liegt die Nummer, mit der Ruth 1939 nach England gefahren ist.',
   nanni_zeuge54: 'Du hast 1954 beim Entschädigungsamt für Nanni ausgesagt, was in Marzahn geschah.', nanni_eis54: 'Du hast 1954 im Entschädigungsamt den Sachverständigen gefragt, ob ihm 1936 sein Eis geschmeckt hat.', nanni_stumm54: 'Du hast 1954 im Entschädigungsamt nichts gesagt.',
   wachbuch_ganz50: 'Du hast 1950 das Wachbuch vor Gericht gelegt, ganz, mit Willis Namen darin.', willi_aussage50: 'Willi hat 1950 vor Gericht gesagt, dass er an der Tür stand.', wachbuch_seiten50: 'Du hast 1950 elf Seiten aus dem Wachbuch getrennt, bevor du es abgegeben hast.',
   colley_wieder: 'Nach dem Krieg saß vor der Kammer ein englischer Major, den du im April 1917 nach Hause gewinkt hattest.',
@@ -534,6 +535,102 @@ berger46: Ein Beamter fragt mich, ob ich das nicht erfunden habe. Es seien ja nu
 ?> Der Gemüsehändler bekommt vier Jahre. Als er hört, wie viele Durchschläge es sind, sagt er: „So viele waren das?“ Frau Berger liest ihm die Namen vor, alle. Sie braucht dafür keine Brille und kein Papier.
 ? „Reicht nicht Ihr Wort?“ {schuld +1}
 ?> „Mein Wort habe ich 1936 getippt“, sagt sie. „Zweihundertelfmal.“ Sie nimmt ihre Dose wieder mit. Das Verfahren wird im Herbst eingestellt.
+` },
+{ id: 'lueders46', ort: 'Berlin', art: 'folge', zeit: '1946-03..1949', wenn: '(lueders_genannt | lueders_verschwiegen) & held = hannes & hannes.lebt & !bei.haft & !bei.ausland & !bei.england', t: `
+@ stube | lueders46 l nah lacht | du r nah
+> Günther Lüders steht vor deiner Tür. Das Halstuch ist grau geworden, und der linke Ärmel ist leer. Er war in Stalingrad, sagt er, einmal hin und einmal zurück, das können nicht viele sagen.
+{wenn manz_lueders}lueders46: Madrid, November sechsunddreißig. Du bist mir von vorn durch die Scheibe gekommen, du Hund. Ich habe gewinkt. Hast du das gesehen?
+{wenn lueders_genannt}> Er legt ein altes Heft auf den Tisch, vom Völkerbund, auf Französisch. Seite vierzehn. Sechs Männer essen Melone. Unter dem Bild steht: „2. v. l.: G. Lueders“.
+{wenn lueders_genannt}lueders46: Das kann nur einer gewesen sein, der mich kennt. Sie haben mich eine Woche lang verhört, ob ich die Kommunisten beliefere. Mit Melonen.
+{wenn lueders_verschwiegen}lueders46: Es gab da ein Bild von uns, in Genf. Sechs Mann mit Melone. Bei fünfen stand der Name drunter. Bei mir stand: unbekannt. Ich habe mich immer gefragt, wem ich das verdanke.
+> Dann hält er die Hand auf. Es sind noch zwanzig Mark offen, sagt er, seit dem Sommer 1928.
+{wenn lueders_genannt}?? Er lacht dabei, aber er hat die Frage nicht vergessen. Warst du es? Was sagst du?
+{wenn lueders_verschwiegen}?? Er weiß es längst, man sieht es ihm an. Was sagst du?
+{wenn lueders_genannt}? „Ja. Ich habe ihnen deinen Namen gegeben.“ {schuld -2}
+?> Er sieht das Bild noch einmal an. „Es ist das einzige Mal, dass einer die Wahrheit über mich in ein Buch geschrieben hat“, sagt er. „In meiner Akte steht: verreist.“ Die zwanzig Mark nimmt er trotzdem.
+{wenn lueders_genannt}? „Keine Ahnung, wer das war.“ {schuld +1}
+?> „Nein“, sagt er. „Woher auch.“ Er steckt das Heft ein. Die zwanzig Mark lässt er auf dem Tisch liegen, und du weißt, dass er sie dir damit zum zweiten Mal geliehen hat.
+{wenn lueders_verschwiegen}? Ihm zwanzig Mark geben. Und eine Zigarette obendrauf. {geld -1, nerven -2}
+?> Zwanzig Mark sind heute ein halbes Brot. Er faltet sie in das Halstuch. „Jetzt sind wir quitt“, sagt er. Es klingt, als täte es ihm leid.
+{wenn lueders_verschwiegen}? „Die Melone war im August. Das hätte ich fast verraten.“ {nerven -2}
+?> Er lacht, bis er sich setzen muss. Dann wird er still. „Unter uns war ein Markt“, sagt er. „An dem Tag. Oder an einem anderen.“
+` },
+{ id: 'calder46', art: 'folge', zeit: '1946-03-20..1947-06', wenn: '(calder_name | calder_ohne) & held = hannes & hannes.lebt & !bei.haft', t: `
+@ zelt +tisch | calder46 l nah +buch | du r
+> Miss Calder trägt jetzt eine Uniform mit einem Schild auf der Schulter, darauf steht „War Correspondent“. Sie kommt aus Nürnberg. Dort sitzt Göring auf der Anklagebank, und man hat ihn auch nach Spanien gefragt.
+calder46: Er war sehr zufrieden damit. Dort habe er endlich im Ernstfall prüfen können, ob das Material etwas taugt. Material! Ich habe Frau Arrieta gefragt, ob ich ihr das übersetzen soll.
+> Sie stellt ihre Tasche auf den Tisch. Die Brandbombe ist noch darin, zwei Pfund schwer. Sie benutzt sie als Briefbeschwerer.
+{wenn calder_name}calder46: Sie haben mir damals Ihren Namen gegeben. Ich habe seither viele Deutsche gefragt. Die meisten geben mir eine Dienstnummer.
+{wenn calder_ohne}calder46: „Ein Reisender, der die Gegend kennt.“ Ich habe mich oft gefragt, was passiert wäre, wenn da ein Name gestanden hätte.
+?? Sie schiebt dir die Bombe hin. Sie will sie nicht mehr mitnehmen. Was tust du?
+? Sie behalten. {rheindorf #bombe, nerven +1}
+?> Sie steht auf deinem Fensterbrett, mit der Schrift nach vorn. Besucher halten sie für eine Kerze. Manchmal sagst du es ihnen.
+? Ihr raten, sie nach Guernica zu schicken. {schuld -1}
+?> Sie schickt sie wirklich hin. Der spanische Zoll hält das Paket zwei Jahre lang fest. In Francos Spanien haben immer noch die Basken selbst die Stadt angezündet, und ein Beweis ist dort Schmuggelware.
+` },
+{ id: 'aspern46', ort: 'Wien', art: 'folge', zeit: '1946-04..1949', wenn: '(aspern_verbrannt | aspern_liste) & held = hannes & hannes.lebt & !bei.haft & !bei.england', t: `
+@ kueche +tisch | mechw46 l nah | du r nah
+> Swoboda hat dich gefunden, über drei Ämter und einen Vetter. Er repariert jetzt in Wien Fahrräder für die Russen. Er hat eine Frau mitgebracht, die im Flur stehen geblieben ist.
+{wenn aspern_verbrannt}@ kueche +tisch | wienerin46 l nah ernst | mechw46 40 | du r nah
+{wenn aspern_verbrannt & aspern_luecke}wienerin46: Steiner. Ich bin im letzten Fenster gesessen, mit dem Hut vorm Gesicht. Zwei Meter vor dem Zaun sind wir weggekommen. Ich wollt nur einmal wissen, wer so schlecht rollen kann.
+{wenn aspern_verbrannt & !aspern_luecke}wienerin46: Steiner. Ich war in der Maschine, die nicht mehr weggekommen ist. Mich haben s' nach drei Wochen gehen lassen. Meine Schwester haben s' nie gefunden, weil niemand g'wusst hat, wo sie wohnt. Der Herr Swoboda sagt, das war der Ofen.
+{wenn aspern_verbrannt}> Die Schwester lebt in Haifa und hat eine Tochter. In der Familie benennt man Kinder nach den Toten. Dieses Kind heißt nach niemandem.
+{wenn aspern_liste}@ kueche +tisch | wienerin46 l nah traurig | mechw46 40 seite | du r nah
+{wenn aspern_liste & aspern_luecke}wienerin46: Steiner. Ich war in der Maschine, die noch weggekommen ist. Meine Adresse ist auf einer Liste gestanden. Dort hat meine Schwester gewohnt.
+{wenn aspern_liste & !aspern_luecke}wienerin46: Steiner. Sie haben sich damals vor uns hingestellt. Ich bin noch drei Wochen gesessen. Meine Schwester haben s' in derselben Nacht geholt. Von ihr hab ich keinen Brief.
+{wenn aspern_liste}mechw46: Ich hab ihr gesagt, dass ich die Liste hingetragen hab. Und dass Sie daneben gestanden sind. Sie wollt nur einmal sehen, wie die Leut ausschauen.
+{wenn aspern_verbrannt}?? Swoboda strahlt, als hätte er sie dir geschenkt. Was tust du?
+{wenn aspern_liste}?? Sie sieht dich an, nicht böse, nur sehr genau. Was tust du?
+{wenn aspern_verbrannt}? Kaffee machen, echten, den letzten. {nerven -2, schuld -1}
+?> Ihr sitzt zu dritt und redet über Hüte. Beim Abschied sagt sie, die Tulpen damals seien von den Gleisen am Naschmarkt gewesen, die Mädchen hätten sie bezahlt bekommen. Das habe sie immer jemandem erzählen wollen.
+{wenn aspern_verbrannt}? „Es war nur ein Blatt Papier.“ {schuld -1}
+?> „Ja“, sagt sie. „Das war's immer.“
+{wenn aspern_liste}? „Ich habe gesagt, er soll sie ihm geben. Er wollte nicht.“ {schuld -1, nerven +1}
+?> Swoboda macht den Mund auf und wieder zu. Sie nickt. „Danke“, sagt sie, und es ist kein freundliches Wort. Es klingt wie ein Stempel.
+{wenn aspern_liste}? Nichts sagen und dich ansehen lassen. {schuld +1, nerven +1}
+?> Es dauert vielleicht eine Minute. Dann setzt sie den Hut wieder auf und sagt zu Swoboda, sie habe es sich anders vorgestellt. Größer.
+` },
+{ id: 'tomas46', art: 'folge', zeit: '1946..1949', wenn: 'prag & (prag_junge | prag_leer | prag_geld) & held = hannes & hannes.lebt & !bei.haft', t: `
+@ stube | tomas46 l nah | du r nah
+{wenn prag_junge}> Ein junger Mann in britischer Uniform fragt nach dir. Er war Funker in einer tschechischen Bomberstaffel. Er heißt Tomáš. Alle sagen Tom zu ihm, außer einer Frau in Kent, die es einmal dreimal versucht und dann behalten hat.
+{wenn prag_junge}tomas46: Sitz siebzehn, am Gang. Ich bin seitdem zweiunddreißigmal wieder über Deutschland geflogen, bei Nacht. Ich habe jedes Mal die Vorhänge gesucht.
+{wenn prag_junge}> Er war in Prag. In der Wohnung wohnen andere. Von seiner Mutter gibt es eine Karteikarte in Theresienstadt, mit einem zweiten Datum darauf und einem Pfeil nach Osten.
+{wenn prag_geld | prag_leer}> Ein junger Mann in britischer Uniform fragt nach dir. Du kennst ihn nicht. Er ist nicht der, den du einen Augenblick lang erwartet hast.
+{wenn prag_geld | prag_leer}tomas46: Ich heiße Tomáš. Ich stand an Ihrer Leiter. Vier Tage später hat mich ein anderer mitgenommen, ein Engländer, in einem Zug. Ich dachte, das sollten Sie wissen. Meine Mutter hat gesagt, Sie sahen aus wie einer, der es wissen will.
+{wenn prag_geld | prag_leer}> Sie selbst ist in Prag geblieben. Es gibt eine Karteikarte in Theresienstadt, mit einem zweiten Datum darauf und einem Pfeil nach Osten.
+?? Er steht noch, obwohl ein Stuhl frei ist. Was tust du?
+? Ihm erzählen, was sie an dem Morgen gesagt hat. {nerven -1, schuld -1}
+?> Du weißt es noch, jedes Wort. „Er wird sagen, er heißt Tom. Lassen Sie ihn nicht.“ Er schreibt es auf, auf Tschechisch, in ein Funkbuch, zwischen lauter Zahlen.
+? Ihm den Stuhl hinschieben und Suppe hinstellen. {nerven -1}
+?> Er isst zwei Teller. Den Schal hat er noch, sagt er, er sei nur nicht mehr zu sehen. Er hat ihn aufgetrennt und als Futter in die Uniform genäht.
+` },
+{ id: 'ruth47', art: 'folge', zeit: '1946-06..1949', held: 'alle', wenn: 'kindertransport & ruth.lebt & !bei.haft', rolle: { schwester_: 'fort: ruth', bruder_: 'fort: emil' }, t: `
+@ bahnhof | schwester_ l nah +koffer | bruder_ 40 nah +koffer | du r
+> Ruth ist aus England gekommen, für zwei Wochen, mit dem kleinen Koffer von damals. Emil ist dabei. Er ist größer als sie. Als du ihn begrüßt, sieht er zu seiner Schwester, und sie übersetzt.
+schwester_: Er hat alles vergessen. Das Deutsche, meine ich. Bis auf ein Wort. Er weiß nicht, was es heißt, und ich sag es ihm nicht. Er sagt immer: Stempel.
+{wenn stempel_stendal}> Unter der Bank habe es nach Öl gerochen, sagt sie, vier Stunden lang. In Stendal habe eine Hand ein Papier hereingereicht, und einen Becher. „Der Kaffee war furchtbar“, sagt sie. „Ich trinke bis heute keinen anderen.“
+{wenn stempel_berlin}> Sie hat dich die Treppe hinaufrennen sehen, sagt sie. Emil habe gefragt, ob das der Mann mit der Taschenlampe sei.
+@ friedhof | schwester_ l nah hinten | bruder_ 40 hinten | du r hinten
+> Sie fragt nicht nach den Eltern. Sie hat die Liste selbst gelesen, in einem Büro in London, unter B. Ihr geht zu dem Haus, in dem sie gewohnt haben. Es steht nicht mehr. Emil hebt etwas auf, es ist nur ein Stück Kachel.
+?? In ihrem Koffer liegen noch die beiden Nummern, an den Schnüren. Ruth weiß nicht, wohin damit. Was sagst du?
+? „Heb sie auf. Emil wird einmal fragen.“ {schuld -1}
+?> „Er fragt nie“, sagt sie. 1954 schreibt sie dir: Er hat gefragt. Seine kleine Tochter hat die Nummer gefunden und wollte wissen, ob Papa einmal ein Paket war.
+? „Lass sie hier, wenn du willst.“ {nummern #nummern, nerven +1}
+?> Sie legt sie auf deinen Küchentisch, seine und ihre, ordentlich nebeneinander. Am letzten Tag nimmt sie eine wieder mit. Es ist die von Emil.
+` },
+{ id: 'zoo55', ort: 'Berlin', art: 'folge', zeit: '1954-04..1955-10', wenn: 'war.schildkroete37 & held = hannes & hannes.lebt & !bei.haft & !bei.ausland & !bei.england', t: `
+# Reptilienhaus, zweiter Versuch
+@ flugplatz +zaun | schildkroete 54 92 s100 | menge 78 60 s50 | du l nah
+> Der Berliner Zoo hat wieder ein Reptilienhaus, nur das Dach ist noch aus Brettern. Davor liegt in der Sonne ein Stein. Der Stein hat einen weißen Kratzer und ein Schild: „Sultanine. Riesenschildkröte. Eine der 91 Überlebenden.“
+{wenn sultanine_kohl | sultanine_karten}> Auf dem Zaun sitzt ein alter Mann mit einem Hut wie eine Scheibe. Er hat dich schon vom Eingang aus gesehen.
+{wenn sultanine_kohl | sultanine_karten}luedecke43 (lacht): Hundertachtundzwanzig, Herr Kapitän! Ich habe damals gesagt, den Jetzigen übersteht sie auch. Zehn Jahre ist der tot. Und sie, sie hat gerade gefrühstückt!
+{wenn !sultanine_kohl & !sultanine_karten}> Lüdecke ist im letzten Winter gestorben, sagt der neue Wärter. Bis zuletzt hat er jedem dieselbe Geschichte erzählt, mit vierzig Salatköpfen und einem Hut. Am Ende hat er immer gesagt: Und den Jetzigen, den hat sie auch überstanden.
+> Ein Kind klopft an den Panzer und fragt, wie sie hierhergekommen ist. „Geflogen“, sagst du. Das Kind sieht dich an, wie man einen alten Mann ansieht.
+?? In deiner Tasche ist ein halber Kopf Salat, du hast ihn vorhin gekauft und nicht gewusst, warum. Was tust du?
+? Ihn ihr geben. {nerven -2}
+?> Sie macht erst das linke Auge auf, dann das rechte. Dann kaut sie, sehr lange, und sieht dabei an dir vorbei, zum Himmel. Sie will ja immer ans Licht.
+? Ihn dem Kind geben, damit es sie füttert. {nerven -2}
+?> Das Kind hält das Blatt mit beiden Händen und hört auf zu atmen, als sie den Kopf hebt. Es wird das noch jemandem erzählen, wenn wieder ein ganz anderer Jetziger dran ist. Sultanine wahrscheinlich auch.
 ` },
 { id: 'bogen_wahl', ort: 'Vor der Kammer', art: 'fest', zeit: '1946-03..1950', bei: 'bogen', held: 'alle', wenn: 'wahlflug | himmelswort', t: `
 = druck
