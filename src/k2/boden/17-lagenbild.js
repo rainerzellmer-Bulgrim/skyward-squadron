@@ -1,6 +1,7 @@
 /* ===== ZU FUSS: Bilder zu den Lagen von 1919 und 1923 =====
    Böden (dielen, dach, schacht), Kästen für Wohnung, Dächer, Dorf und Residenzstraße, dazu alles, was über den Köpfen ist: Kronen, Flammen, die Maschine. Regeln dazu in 04-lagen.js */
 function zeichneBoeden(k, D, { R, INK, voll, linie, rand }) {
+  if (D.beton) betonBild(k, D, { R, voll, linie, INK });
   for (const [a, b, c, d] of D.dielen || []) { voll(a, b, c, d, '#6b5b45'); for (let y = b; y < d; y += 9) { voll(a, y, c, Math.min(d, y + 8.2), ['#77664d', '#6e5e47', '#7f6d52'][R() * 3 | 0]); linie(k, a, y + 8.6, c, y + 8.6, 1, 'gleich', 'rgba(20,15,10,.75)'); for (let x = a + R() * 90; x < c; x += 70 + R() * 90) linie(k, x, y, x, y + 8.4, 1.2, 'gleich', INK); } }
   for (const [a, b, c, d] of D.schacht || []) { voll(a, b, c, d, '#07080a'); for (let i = 0; i < 3; i++) voll(a + 6 + i * 5, b + 6 + i * 5, c - 6 - i * 5, d - 6 - i * 5, `rgba(${30 + i * 8},${28 + i * 7},${26 + i * 6},.5)`); rand(a, b, c, d, 3); }
   for (const [a, b, c, d] of D.dach || []) { voll(a, b, c, d, '#4c4a48'); const q = R() < .5; if (q) { for (let y = b; y < d - 2; y += 8) for (let x = a - (y * 3 % 11), w = 11; x < c; x += w) voll(Math.max(a, x), y, Math.min(c, x + w - .9), y + 7, ['#6a4436', '#5d3d32', '#744c3b', '#54382f'][R() * 4 | 0]); for (let y = b + 8; y < d; y += 8) linie(k, a, y, c, y, .9, 'gleich', 'rgba(15,12,11,.7)'); } else for (let x = a + 24; x < c; x += 24) { linie(k, x, b, x, d, 3, 'gleich', 'rgba(15,14,14,.7)'); linie(k, x - 1.4, b, x - 1.4, d, 1, 'gleich', 'rgba(170,166,154,.4)'); } rand(a, b, c, d, 3.4); linie(k, a + 3, b + 3, c - 3, b + 3, 1.6, 'gleich', '#8f8a7c'); }
@@ -46,6 +47,7 @@ function lagenOben(S, dt, da_) {
   if (D.tannen) for (const [x, y, i] of D.tannen) if (da_(x, y, 60)) { const d = Math.hypot(x - h.x, y - h.y), l = klemm(hell(S, x, y, 34) * 1.3, .1, 1); g.globalAlpha = d < 80 ? .3 + .6 * klemm((d - 30) / 50, 0, 1) : .95; g.drawImage(krone(i % 3), x - 42, y - 46, 84, 84); g.globalAlpha *= .75 * (1 - l); g.save(); g.globalCompositeOperation = 'source-over'; g.fillStyle = '#0a0d10'; g.beginPath(); g.arc(x, y - 4, 33, 0, 7); g.fill(); g.restore(); } g.globalAlpha = 1;
   if (S.brand) for (const b of S.brand) flammen(S, b, dt, da_); if (S.tram && da_(S.held.x, S.D.tram.y, 60)) trambild(S); if (S.w.finster) gewitterbild(S);
   if (S.fl?.an) maschine(S);
+  if (S.D.karte.segler) obenBild(S, da_);
 }
 function flammen(S, b, dt, da_) {
   const [x0, y0, x1, y1] = S.D.karte.kasten[b.k]; if (!da_((x0 + x1) / 2, (y0 + y1) / 2, 260)) return; const n = Math.min(17, 2 + b.t * .9 | 0), t = S.t;

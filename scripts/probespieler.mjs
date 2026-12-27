@@ -156,9 +156,9 @@ const SCHATTEN = {
   stur: { ein: 'schatten', weg: [...S_TUER, ...S_PLATZ, [540, 2000], ...S_PORTAL, ...S_ABBOTT], wahl: { portal: 'faehnchen36 portal_', frage: 'mit_', sperre: 'ab_' }, stur: 1, tempo: 1, soll: '' },
 };
 /* Wegsuche auf dem Raster der Karte: der nächste Punkt auf dem kürzesten Weg nach (x, y), um Regale, Mauern und Trümmer herum */
-function wegsucher(S, rand = 9) {
+function wegsucher(S, rand = 9, draht) {
   let ziel = '', weg = [], stand = -1; const K = S.karte, h = S.held;
-  const suche = (x, y) => { const Z = 6, nx = Math.ceil(K.w / Z), ny = Math.ceil(K.h / Z), n = (a, b) => (b / Z | 0) * nx + (a / Z | 0), zu = (i, r) => { const X = (i % nx + .5) * Z, Y = ((i / nx | 0) + .5) * Z; for (const [a, b] of [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r], [r * .7, r * .7], [-r * .7, r * .7], [r * .7, -r * .7], [-r * .7, -r * .7]]) if (K.fest(X + a, Y + b)) return 1; return 0; };
+  const suche = (x, y) => { const Z = 6, nx = Math.ceil(K.w / Z), ny = Math.ceil(K.h / Z), n = (a, b) => (b / Z | 0) * nx + (a / Z | 0), zu = (i, r) => { const X = (i % nx + .5) * Z, Y = ((i / nx | 0) + .5) * Z; for (const [a, b] of [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r], [r * .7, r * .7], [-r * .7, r * .7], [r * .7, -r * .7], [-r * .7, -r * .7]]) if (K.fest(X + a, Y + b) || draht !== undefined && K.stoff(X + a, Y + b) === draht) return 1; return 0; };
     const ab = n(h.x, h.y), an = n(x, y), her = new Int32Array(nx * ny).fill(-1), o = [an]; her[an] = an; for (let k = 0; k < o.length; k++) { const p = o[k]; if (p === ab) break; const px = p % nx; for (const [q, ok] of [[p - 1, px > 0], [p + 1, px < nx - 1], [p - nx, p >= nx], [p + nx, p < nx * (ny - 1)]]) if (ok && her[q] < 0 && (q === ab || !zu(q, rand))) { her[q] = p; o.push(q); } }
     const l = []; for (let p = ab; her[p] >= 0 && p !== an && l.length < 4000;) { p = her[p]; l.push([(p % nx + .5) * Z, ((p / nx | 0) + .5) * Z]); } l.push([x, y]); return l; };
   return (x, y) => { const k = x + ',' + y; if (k !== ziel || K.stand !== stand || !weg.length || Math.hypot(weg[0][0] - h.x, weg[0][1] - h.y) > 40) { ziel = k; stand = K.stand; weg = suche(x, y); } while (weg.length > 1 && Math.hypot(weg[0][0] - h.x, weg[0][1] - h.y) < 11) weg.shift(); return weg[0]; };
@@ -215,7 +215,41 @@ const GL = {
   links: { ein: 'glas', je: GLAS([...GL_START, ...GL_LINKS, ...GL_RECHTS]), weg: [[0, 0]], wahl: GL_W(), soll: 'heim' }, mitte: { ein: 'glas', je: GLAS([...GL_START, ...GL_MITTE, ...GL_BREIT]), weg: [[0, 0]], wahl: GL_W(), soll: 'heim' }, gast: { ein: 'glas', je: GLAS([...GL_START, ...GL_LINKS, ...GL_BREIT]), weg: [[0, 0]], wahl: GL_W({ winker: 'glas_gast' }), soll: 'heim' },
   offen: { ein: 'glas', je: GLAS([...GL_START, ...GL_LINKS, ...GL_RECHTS], { versteck: 0 }), weg: [[0, 0]], wahl: GL_W(), soll: 'heim', offen: 1 }, rast: { ein: 'glas', je: GLAS([...GL_START, [430, 3200, 1], [430, 2850, 1], [430, 2350, 1], [512, 1900, 1], [512, 1665, 1], ...GL_BREIT], { duck: 0, versteck: 0 }), weg: [[0, 0]], wahl: GL_W(), soll: 'nicht', offen: 1 },
 };
-export const LAGEN = { glas: GL, hundert: HUNDERT, dorf: DORF, minute: MINUTE, licht: LICHT, etage: ETAGE, schatten: SCHATTEN, seite350: SEITE350, montag: MO };
+/* „Das Dach“ (Eben-Emael 1940): klopft (prüft die Kuppeln), falsch (sprengt die Attrappe), nah (bleibt am Zünder stehen), loch (Wahl am Schacht) */
+const DACH = ({ klopft = 1, falsch = 0, nah = 0 } = {}) => (S, E, geh, dist) => {
+  const h = S.held, G = S.gt, such = S.such_ ??= wegsucher(S, 11, 2), war = S.war, an = (x, y, r = 12, v = .8) => { if (dist(x, y) < r) return 1; if (h.liegt) E.runter = 1; geh(...such(x, y), v); return 0; }, tu = () => { if (h.liegt) E.runter = 1; else if (!S.tut) E.arbeit = 1; };
+  const feinde = S.leute.filter(m => m.ki && !m.tot && !m.fort && !m.fried && !['haende', 'flieht'].includes(m.zustand)), ziel = feinde.filter(m => m.sicht > .4 && dist(m.x, m.y) < 430).sort((a, b) => dist(a.x, a.y) - dist(b.x, b.y))[0], Z = G.zu && S.D.ladung.ziele.find(z => z.id === G.zu.id);
+  for (const b of S.bomben) if (b.art !== 'kohle' && dist(b.x, b.y) < 130) { const w = Math.atan2(h.y - b.y, h.x - b.x); geh(h.x + Math.cos(w) * 60, h.y + Math.sin(w) * 60, 1); if (h.liegt) E.runter = 1; return 1; }
+  if (Z && !nah) { const d = dist(Z.x, Z.y), R = (Z.reich || S.D.ladung.reich) + 26; if (d < R) { if (h.liegt) E.runter = 1; geh(...such(Z.x > 600 ? 820 : Z.x < 250 ? 60 : Z.x + 170, Z.y + (Z.y > 900 ? 190 : -190)), 1); } else if (!h.liegt) E.runter = 1; return 1; } if (Z) return 1;
+  if (h.verband && (h.wunden > 1 || S.kam.some(m => m.wund && !m.fort && dist(m.x, m.y) < 40))) E.verband = 1;
+  if (ziel && !h.traegt && h.mag + h.vorrat > 0 && (dist(ziel.x, ziel.y) < 330 || ziel.zustand === 'kampf')) { E.zielt = 1; E.za = Math.atan2(ziel.y - h.y, ziel.x - h.x); if (h.zielt > .7) E.schuss = 1; S.geziel_ = S.t; return 1; } if (S.geziel_ > S.t - .6) return 1;
+  if (war.hat === undefined) { if (an(352, 1660, 20)) tu(); return 1; }
+  if (!S.w.flak_ && !S.war.flakweg && S.t < 75) { const [x, y] = [410, 1462]; if (h.traegt && h.y < y + 14) { E.runter = 1; return 1; } if (an(x, y, 14, .8)) { if (h.liegt && h.druck < .5) E.runter = 1; else if (!h.liegt && h.druck > .8) E.runter = 1; } return 1; }
+  if (G.am.length && !h.traegt) { const q = G.am[0]; if (an(q.x, q.y, 18)) tu(); return 1; }
+  if (S.getan.mitte === undefined) { if (an(450, 962, 14)) tu(); return 1; }
+  if (war.gross === undefined) { an(620, 1120, 20, .6); return 1; }
+  if (S.getan.links === undefined) { if ((G.teile.links || 0) >= 2 ) { if (an(324, 962, 14)) tu(); } else if (h.traegt) { if (h.y > 980 && h.x < 480) an(500, 966, 16); else if (an(324, 964, 14)) tu(); } else if (!(G.teile.links)) { if (an(500, 1290, 14)) tu(); } else an(420, 966, 14); return 1; }
+  if (war.loch === undefined) { an(316, 962, 16, .7); return 1; }
+  if (!S.w.fertig_) { const q = falsch ? 'kuppell' : 'kuppelr', z = S.D.ladung.ziele.find(z => z.id === q); if (klopft && !S.w.klopf_kuppell && !h.traegt && !falsch) { if (an(170, 624, 16)) tu(); return 1; } if ((G.teile[q] || 0) >= 1 || h.traegt) { if (an(z.x, z.y, 16)) tu(); } else if (an(706, 962, 16)) tu(); return 1; }
+  if (!an(818, 724, 14, 1)) return 1; if (h.liegt ? h.druck < .45 : h.druck > .8) E.runter = 1; return 1;
+};
+const DA = { klopft: { ein: 'dach', je: DACH(), weg: [[450, 700]], wahl: { loch: 'dach_ruf' }, soll: 'dach' }, falsch: { ein: 'dach', je: DACH({ falsch: 1 }), weg: [[450, 700]], wahl: { loch: 'dach_schacht' }, soll: 'dach' }, nah: { ein: 'dach', je: DACH({ nah: 1 }), weg: [[450, 700]], wahl: { loch: 'dach_still' }, soll: 'verwundet' }, stur: { ein: 'dach', weg: [[356, 1650], [450, 1400], [450, 980]], stur: 1, soll: '' } };
+/* „Siebzehn Meter tiefer“ (Eben-Emael 1940): licht (löscht die Lampe), hoert (wartet die Lücke ab), klopft (redet durch die Tür), nische (geht in Deckung) */
+const WERK40 = ({ licht = 1, hoert = 1, klopft = 0, nische = 1 } = {}) => (S, E, geh, dist) => {
+  const h = S.held, G = S.gt, w = S.w, war = S.war, such = S.such_ ??= wegsucher(S, 12), an = (x, y, r = 12, v = .8) => { if (dist(x, y) < r) return 1; if (h.liegt) E.runter = 1; geh(...such(x, y), v); return 0; }, tu = () => { if (h.liegt) E.runter = 1; else if (!S.tut) E.arbeit = 1; }, P = war.takt === undefined ? 0 : (S.t - war.takt) % 30;
+  const ziel = S.leute.filter(m => m.ki && !m.tot && !m.fort && !m.fried && !['haende', 'flieht'].includes(m.zustand) && m.sicht > .4 && dist(m.x, m.y) < 330).sort((a, b) => dist(a.x, a.y) - dist(b.x, b.y))[0];
+  if (S.tut === 'horch') { if (hoert && (P < 5 || P > 15)) return 1; geh(260, 118, .6); return 1; }
+  if (ziel && h.mag + h.vorrat > 0 && !(licht && !w.dunkel_)) { E.zielt = 1; E.za = Math.atan2(ziel.y - h.y, ziel.x - h.x); if (h.zielt > .7) E.schuss = 1; S.gz_ = S.t; return 1; } if (S.gz_ > S.t - .5) return 1;
+  if (h.y > 1320) { if (S.getan.jules === undefined) { if (an(118, 1572, 14)) tu(); return 1; } if (!h.traegt) { if (an(228, 1674, 14)) tu(); return 1; } an(536, 1384, 8); return 1; }
+  if (h.y > 700) { if (!w.treppe_) { if (licht && !w.dunkel_) { if (h.traegt ? an(376, 1186, 14) : an(380, 1190, 14)) tu(); return 1; } if (!licht) { an(512, 1000, 20); return 1; } return 1; } if (!h.traegt && G.am.length) { const q = G.am[0]; if (an(q.x, q.y, 16)) tu(); return 1; } an(84, 748, 14); return 1; }
+  if (war.zu === undefined) return 1; if (w.werk_feucht) { an(310, 600, 14); return 1; }
+  if (G.zu || w.laut_ && S.getan.tuer === undefined) { if (nische) an(90, 390, 18, 1); return 1; } if (S.getan.tuer !== undefined) { an(310, 112, 14); return 1; }
+  if ((G.teile.tuer || 0) < 1) { if (G.am.length && !h.traegt) { const q = G.am[0]; if (an(q.x, q.y, 16)) tu(); return 1; } if (an(324, 124, 12)) tu(); return 1; } if ((G.teile.tuer || 0) < 2) return 1;
+  if (klopft && S.getan.klopf === undefined) { if (an(398, 116, 14)) tu(); return 1; } if (war.seh_ === undefined && hoert && !S.gehoert_) { if (an(226, 116, 12)) { tu(); if (P >= 5 && P < 15) S.gehoert_ = 1; } return 1; }
+  if (an(324, 124, 12)) tu(); return 1;
+};
+const WE = { leise: { ein: 'werk', je: WERK40(), weg: [[310, 300]], wahl: { jules: '', tuer: '', hinter: '' }, soll: 'werk' }, warnt: { ein: 'werk', je: WERK40({ klopft: 1, hoert: 0 }), weg: [[310, 300]], wahl: { jules: '', tuer: 'werk_gewarnt', hinter: '' }, soll: 'werk' }, feucht: { ein: 'werk', je: WERK40({ klopft: 1 }), weg: [[310, 300]], wahl: { jules: '', tuer: 'werk_feucht', hinter: '' }, soll: 'oben' }, gang: { ein: 'werk', je: WERK40({ nische: 0 }), weg: [[310, 300]], wahl: { jules: '', tuer: '', hinter: '' }, soll: 'werk', offen: 1 }, stur: { ein: 'werk', je: WERK40({ licht: 0, hoert: 0 }), weg: [[310, 300]], wahl: { jules: '', tuer: '', hinter: '' }, soll: '' } };
+export const LAGEN = { dach: DA, werk: WE, glas: GL, hundert: HUNDERT, dorf: DORF, minute: MINUTE, licht: LICHT, etage: ETAGE, schatten: SCHATTEN, seite350: SEITE350, montag: MO };
 export function lage(F, { ein, weg, wahl = {}, saat = 1, stur = 0, bis = 700, tempo = .8, beiBild, je } = {}) {
   const S = F.neuerEinsatz(F.EINSAETZE[ein], saat), dt = 1 / 30, h = S.held, dist = (x, y) => Math.hypot(x - h.x, y - h.y); let i = 0, w = 0, fest = 0, lx = h.x, ly = h.y, liegt = 0;
   while (!S.aus && S.t < bis) {

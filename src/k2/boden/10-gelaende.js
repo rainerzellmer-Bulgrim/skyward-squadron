@@ -71,11 +71,11 @@ class Gelaende {
   /* Ein Einschlag oder ein Schnitt im Draht: nur das Stück neu rechnen */
   flicken(x, y, r) { const K = this.k, i0 = Math.max(0, Math.floor((x - r) / 3)), j0 = Math.max(0, Math.floor((y - r) / 3)), i1 = Math.min(K.nx - 1, Math.ceil((x + r) / 3)), j1 = Math.min(K.ny - 1, Math.ceil((y + r) / 3)), w = i1 - i0 + 1, h = j1 - j0 + 1; if (w < 1 || h < 1) return; this.rechne(i0, j0, i1, j1); if (!this.gl) return this.ersatz(i0, j0, w, h);
     const gl = this.gl; for (const [i, d] of [[0, this.H], [1, this.B]]) { const q = new Uint8Array(w * h * 4); for (let j = 0; j < h; j++) q.set(d.subarray(((j + j0) * K.nx + i0) * 4, ((j + j0) * K.nx + i1 + 1) * 4), j * w * 4); this.bind(i); gl.texSubImage2D(gl.TEXTURE_2D, 0, i0, j0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, q); } }
-  radiere(x, y, r) {
-    const k = this.x, R = wuerfler(x * 7 + y | 0); k.save(); k.globalCompositeOperation = 'destination-out'; k.beginPath(); for (let i = 0; i <= 16; i++) { const a = i / 16 * 6.283, q = r * (.86 + R() * .26); k.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } k.fill(); k.restore(); if (!this.gl) return;
+  radiere(x, y, r, erde) {
+    const k = this.x, R = wuerfler(x * 7 + y | 0); k.save(); k.globalCompositeOperation = 'destination-out'; k.beginPath(); for (let i = 0; i <= 16; i++) { const a = i / 16 * 6.283, q = r * (.86 + R() * .26); k.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } k.fill(); if (erde) { k.globalCompositeOperation = 'source-over'; k.fillStyle = '#5d5140'; k.fill(); k.fillStyle = '#443a2e'; for (let i = 0; i < r * .9; i++) { const a = R() * 6.28, q = r * R() * 1.12, s = 1 + R() * 2.4; k.fillRect(x + Math.cos(a) * q, y + Math.sin(a) * q, s, s); } } k.restore(); if (!this.gl) return;
     const zb = this.zb, a = Math.max(0, Math.floor((x - r * 1.2) * zb)), b = Math.max(0, Math.floor((y - r * 1.2) * zb)), w = Math.min(this.t.width - a, Math.ceil(r * 2.4 * zb)), h = Math.min(this.t.height - b, Math.ceil(r * 2.4 * zb)); if (w < 1 || h < 1) return; const c = W2.leinwand(w, h); W2.stift(c).drawImage(this.t, a, b, w, h, 0, 0, w, h); const gl = this.gl; this.bind(2); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texSubImage2D(gl.TEXTURE_2D, 0, a, b, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
   }
-  einschlag([x, y, r]) { this.radiere(x, y, r * .95); this.flicken(x, y, r * 2.3); }
+  einschlag([x, y, r]) { this.radiere(x, y, r * .95, !!this.D.karte.wiese); this.flicken(x, y, r * 2.3); }
   schnitt([x, y, r]) { this.radiere(x, y, r); }
   /* Was der Held überblickt: Strahlen über das Höhenfeld, 256 Richtungen, 64 Entfernungen */
   blick(S) {
