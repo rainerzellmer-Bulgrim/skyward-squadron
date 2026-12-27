@@ -44,12 +44,12 @@ function fliege(p, E, W, K, dt) {
     return p;
   }
   /* In der Luft: Der Knüppel gibt den Bahnwinkel vor, die Zelle folgt mit Verzug */
-  p.luft = (p.luft || 0) + dt; const vt = m.vs * (p.an ? 1.22 : 1.3), nase = -lage((vt - p.v) / m.vs * 1.7, 0, .34), wunsch = nase + (p.trimmy || 0) + (p.sy > 0 ? p.sy * (m.nick ? m.nick[0] : 15) : p.sy * (m.nick ? m.nick[1] : 17)) * RAD, th = aNoetig * Math.cos(p.q) + wunsch;
+  p.luft = (p.luft || 0) + dt; const vt = m.vs * (p.an ? 1.22 : 1.3), nase = -lage((vt - p.v) / m.vs * 1.7, 0, .34), wunsch = nase + (p.trimmy || 0) + (p.sy > 0 ? p.sy * (m.nick ? m.nick[0] : 15) : p.sy * (m.nick ? m.sanft && p.h < 26 ? misch_(17, m.nick[1], Math.max(0, p.h) / 26) : m.nick[1] : 17)) * RAD, th = p.nsoll !== undefined ? p.g + lage(p.nsoll / (cv * cv), -.4, 1.05) * (AS + A0_) - A0_ + (p.nsoll - Math.cos(p.g)) * G / p.v * m.traege * .55 : aNoetig * Math.cos(p.q) + wunsch;
   if (p.riss > 0) { p.riss -= dt; p.th = misch_(p.th, -16 * RAD, Math.min(1, dt * 1.7)); p.q += p.rissq * dt * (p.riss > .3 ? 1 : .2); } else p.th = misch_(p.th, th, Math.min(1, dt / (m.traege * .55)));
-  const al = p.th - p.g, ab = al > AS * 1.08 || p.riss > 0, c = p.riss > 0 ? .55 : lage((al + A0_) / (AS + A0_), -.5, 1.06), auf = G * cv * cv * c; p.al = al; p.n = auf / G;
+  const al = p.th - p.g, ab = al > AS * 1.08 || p.riss > 0, c = p.riss > 0 ? .55 : Math.min(lage((al + A0_) / (AS + A0_), -.5, 1.06), m.nmax ? (p.nsoll === undefined ? 3.4 : m.nmax) / (cv * cv) : 9), auf = G * cv * cv * c; p.al = al; p.n = auf / G;
   if (ab && p.riss <= 0 && p.v < m.vs * 1.08) { p.riss = 1.1; p.rissq = (Math.sin(p.t * 7.3) > 0 ? 1 : -1) * .5; if (p.er) p.er('ueberzogen'); }
   const dz = m.d0 * p.v * p.v + m.k * (p.n * p.n) / Math.max(20, p.v * p.v) * tief + (p.riss > 0 ? 1.2 : 0);
-  p.v = Math.max(3, p.v + (schub + (E.schieb || 0) - dz - G * Math.sin(p.g)) * dt); p.g = lage(p.g + (auf * Math.cos(p.q) - G * Math.cos(p.g)) / Math.max(6, p.v) * dt, -1.2, .8);
+  p.v = Math.max(3, p.v + (schub + (E.schieb || 0) - dz - G * Math.sin(p.g)) * dt); p.g = lage(p.g + (auf * Math.cos(p.q) - G * Math.cos(p.g)) / Math.max(6, p.v) * dt, -(m.steil || 1.2), .8);
   if (p.riss <= 0) { const w = lage(cv - .75, .15, 1), qz = p.sx * m.quer * RAD * (p.lahm || 1) + p.trimm; p.q += (qz - p.q) * Math.min(1, dt / m.traege * w * 1.3) + (W.boe || 0) * W.w * .006 * Math.sin(p.t * 3.7 + p.x * .02) * Math.min(1, p.h / 10) * dt * 6; }
   p.k += auf * Math.sin(p.q) / Math.max(6, p.v * Math.cos(p.g)) * dt; const vh = p.v * Math.cos(p.g); p.vz = p.v * Math.sin(p.g) + wz; p.x += (sk * vh + wx) * dt; p.y += (ck * vh + wy) * dt; const boden0 = K.hoch(p.x, p.y), alt = p.bodenh ?? boden0; p.bodenh = boden0; p.h += p.vz * dt - (boden0 - alt); p.hoch = Math.max(p.hoch || 0, p.h); p.rollt = Math.hypot(sk * vh + wx, ck * vh + wy);
   const hind = K.stoesst(p.x, p.y, p.h, m.spann * .42); if (hind) { bricht(p, hind, 1.5 + p.v / 20); return p; }

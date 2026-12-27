@@ -2,7 +2,7 @@
    Datenblätter für den Flug. Längen in Metern, Geschwindigkeiten in m/s, Winkel in Grad. Aussehen steht in 10-netze.js (gleicher Schlüssel).
      n Name · vs Überziehgeschwindigkeit · vmax Höchstgeschwindigkeit · e Gleitzahl · steig bestes Steigen · quer größte Querneigung · traege wie zäh sie dem Steuer folgt (Sekunden)
      hart Sinken beim Aufsetzen, das sie noch verträgt · spann Spannweite · ps · mannschaft Plätze · motor Klang (umlauf, reihe, keiner)
-     nick [hoch, runter] wie steil der Knüppel sie stellt (sonst 15 und 17) · see 1 Schwimmer statt Räder · zaeh Treffer, die Zelle und Flächen aushalten (sonst 20) · bogen wohin der Beobachter schießen kann (04-kampf.js)
+     nick [hoch, runter] wie steil der Knüppel sie stellt (sonst 15 und 17), sanft 1: dicht über dem Boden weniger · see 1 Schwimmer statt Räder · zaeh Treffer, die Zelle und Flächen aushalten (sonst 20) · bogen wohin der Beobachter schießen kann (04-kampf.js)
    Umlaufmotoren (Gnome, Oberursel) kennen kein Gas, nur an und aus; wer landet, nimmt die Zündung weg. Reihenmotoren (Argus, Mercedes) lassen sich drosseln. */
 const G = 9.81, KMH = v => v / 3.6, RAD = Math.PI / 180;
 const MASCHINEN = {
@@ -72,6 +72,15 @@ const MASCHINEN = {
   rhoenadler: { n: 'Rhönadler', vs: KMH(48), vmax: KMH(130), e: 20, steig: 0, quer: 42, traege: .7, hart: 2.5, spann: 17.4, ps: 0, motor: 'keiner', mannschaft: 1, zaeh: 14 },
   grunau: { n: 'Grunau Baby', vs: KMH(44), vmax: KMH(120), e: 17, steig: 0, quer: 44, traege: .6, hart: 2.5, spann: 13.5, ps: 0, motor: 'keiner', mannschaft: 1, zaeh: 14 },
   obs: { n: 'DFS „Obs“', vs: KMH(56), vmax: KMH(150), e: 17, steig: 0, quer: 34, traege: 1.05, hart: 2.7, spann: 26, ps: 0, motor: 'keiner', mannschaft: 3, zaeh: 22 },
+  /* 1936 bis 1939. Polikarpow I-15 (vier Gewehre, dreht auf einem Teller) und I-16, Messerschmitt Bf 109 B und Bf 108 Taifun, Junkers Ju 87 A (nick bis 80 Grad, stark: g, ab denen dem Flieger schwarz wird, siehe 04-sturz.js), Heinkel He 111, Airspeed Envoy */
+  i15: { n: 'Polikarpow I-15', vs: KMH(92), vmax: KMH(330), e: 7.4, steig: 11, quer: 78, traege: .24, hart: 2.7, spann: 9.75, ps: 700, motor: 'reihe', mannschaft: 1, nick: [34, 46], zaeh: 34, sanft: 1 },
+  i16: { n: 'Polikarpow I-16', vs: KMH(118), vmax: KMH(400), e: 8, steig: 12, quer: 76, traege: .26, hart: 2.7, spann: 9, ps: 700, motor: 'reihe', mannschaft: 1, nick: [30, 50], zaeh: 34, sanft: 1 },
+  bf109b: { n: 'Messerschmitt Bf 109 B', vs: KMH(110), vmax: KMH(410), e: 9.4, steig: 12, quer: 76, traege: .27, hart: 2.6, spann: 9.87, ps: 680, motor: 'reihe', mannschaft: 1, nick: [30, 55], zaeh: 36, sanft: 1 },
+  bf108: { n: 'Messerschmitt Bf 108 Taifun', vs: KMH(85), vmax: KMH(300), e: 11, steig: 5.5, quer: 56, traege: .45, hart: 2.6, spann: 10.5, ps: 240, motor: 'reihe', mannschaft: 4, nick: [20, 34], zaeh: 24, sanft: 1 },
+  ju87a: { n: 'Junkers Ju 87 A', vs: KMH(104), vmax: KMH(300), e: 7.2, steig: 5, quer: 62, traege: .5, hart: 3.1, spann: 13.8, ps: 680, motor: 'reihe', mannschaft: 2, nick: [30, 82], zaeh: 50, sanft: 1, steil: 1.4, nmax: 8.5 },
+  he111: { n: 'Heinkel He 111', vs: KMH(118), vmax: KMH(360), e: 9.6, steig: 4.2, quer: 38, traege: .85, hart: 3, spann: 22.6, ps: 1900, motor: 'reihe', mannschaft: 4, nick: [15, 24], zaeh: 90 },
+  do17: { n: 'Dornier Do 17', vs: KMH(118), vmax: KMH(355), e: 9.2, steig: 4.6, quer: 42, traege: .75, hart: 3, spann: 18, ps: 1500, motor: 'reihe', mannschaft: 3, nick: [15, 26], zaeh: 80 },
+  envoy: { n: 'Airspeed Envoy', vs: KMH(96), vmax: KMH(320), e: 10, steig: 4.6, quer: 44, traege: .7, hart: 2.7, spann: 15.95, ps: 700, motor: 'reihe', mannschaft: 2, nick: [16, 26], sanft: 1, zaeh: 40 },
   /* Ein Mensch in der Luft: fällt, bis der Schirm aufgeht, danach pendelt er (siehe schwebt in 01-physik.js) */
   schirm: { n: 'Heinecke-Fallschirm', vs: KMH(20), vmax: KMH(200), e: 1, steig: 0, quer: 25, traege: .5, hart: 7, spann: 3, ps: 0, motor: 'keiner', mannschaft: 1, schirm: 1, zaeh: 9 },
   gleiter: { n: 'Hängegleiter', vs: KMH(30), vmax: KMH(62), e: 5.2, steig: 0, quer: 20, traege: .5, hart: 2.4, spann: 7, ps: 0, motor: 'keiner', mannschaft: 1, lauf: 1 },

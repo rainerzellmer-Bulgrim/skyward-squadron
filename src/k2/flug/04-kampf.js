@@ -22,6 +22,7 @@ const WAFFEN = { // vo Mündungsgeschwindigkeit m/s · takt Schuss je Sekunde ·
   hotch: { n: 'Hotchkiss', vo: 700, takt: 7, vorrat: 240, trommel: 24, nach: 6, streu: .011, hemm: 0, weit: 240 }, // Garros: Ladestreifen zu 24 Schuss, Stahlkeile am Propeller
   lewis1: { n: 'Lewis', vo: 740, takt: 9, vorrat: 188, trommel: 47, nach: 5, streu: .011, hemm: .003, weit: 260 }, // DH.2, Trommel zu 47
   lewis: { n: 'Lewis', vo: 740, takt: 9, vorrat: 940, trommel: 47, nach: 5, streu: .014, hemm: 0, weit: 260 }, para: { n: 'Parabellum', vo: 780, takt: 11, vorrat: 750, trommel: 250, nach: 7, streu: .013, hemm: 0, weit: 280 },
+  vier: { n: 'Vier PV-1', vo: 850, takt: 22, vorrat: 1400, streu: .013, hemm: .0012, weit: 330 }, drei: { n: 'Drei MG 17', vo: 860, takt: 18, vorrat: 1200, streu: .009, hemm: .001, weit: 360 }, // 1936: I-15 und I-16, Bf 109 B. Eine Kugel steht hier für zwei bis drei
   karabiner: { n: 'Karabiner', vo: 850, takt: .75, vorrat: 40, trommel: 5, nach: 4, streu: .016, hemm: 0, weit: 170 }, pistole: { n: 'Pistole', vo: 400, takt: 1.6, vorrat: 24, trommel: 8, nach: 5, streu: .035, hemm: 0, weit: 80 },
 };
 const wuerfel = S => wurf_(S.wuerfel = (S.wuerfel || 0) + 1, 913, S.saat | 0), gauss_ = S => (wuerfel(S) + wuerfel(S) + wuerfel(S) - 1.5) * 1.15;
