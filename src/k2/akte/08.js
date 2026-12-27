@@ -239,11 +239,11 @@ fremd: { n: 'In der Fremde', zeit: '1936-08..1937-12', ort: 'Paris', bei: 'ausla
 polizist: Entweder Sie finden eine Arbeit, die kein Franzose will. Oder Sie finden ein anderes Land.
 > Ein anderes Land gäbe es. Miss Abbotts Freunde in London suchen Deutsche, denen sie trauen können, und kümmern sich um das Visum. In Paris hast du dafür ein Zimmer, einen Wirt, der anschreibt, und zum ersten Mal wieder Freunde.
 ?? Bleibst du?` },
-einm: { n: 'Einmarsch', zeit: '1938-03..1939-08', ort: 'Wien', bei: 'flug soldat', tuer: 'Staffelführer bei der Luftwaffe.', ruf: 'Im März 1938 marschiert ihr in Österreich ein, im Oktober ins Sudetenland. Noch fällt kein Schuss.', dann: 'wien, ruf_partei +1', weiter: 'jag kg stuka tg ll auf', t: `
-@ menge | fahne 12 80 s110 | auto 50 88 s110 | frau 12 winkt froh jung | dame 34 winkt froh jung | frau 88 winkt froh jung
-> Wien wirft Blumen. Der Flugplatz Aspern ist weiß davon, und die Mechaniker müssen sie aus den Kühlern ziehen. Vor den Konsulaten stehen Schlangen, dreimal um den Block. Dort wirft niemand Blumen.`, weg: `
+einm: { n: 'Einmarsch', zeit: '1938-03..1939-08', ort: 'Bad Aibling', bei: 'flug soldat', tuer: 'Staffelführer bei der Luftwaffe.', ruf: 'Im März 1938 marschiert ihr in Österreich ein, im Oktober ins Sudetenland. Noch fällt kein Schuss.', dann: 'wien, ruf_partei +1', weiter: 'jag kg stuka tg ll auf', t: `
+@ buero +tisch | offizier l +brief | du r
+> Anfang März 1938 führst du eine Staffel, zwölf Maschinen in Oberbayern. Vom Platz aus sieht man die Alpen. Dahinter liegt Österreich, und im Kasino reden sie davon wie von einem Urlaubsort. Im Kartenschrank fehlt das Blatt Wien. Der Kommandeur hat es sich geholt. Zum Wandern, sagt er.`, weg: `
 @ buero nacht +tisch | egon l | offizier ml +brief | du r
-> Dreimal seid ihr in ein Land geflogen, und dreimal haben Leute Blumen geworfen. Diesmal liegen auf dem Tisch Karten von Polen, und niemand hat Blumen erwähnt. Es ist Ende August 1939.
+> Dreimal seid ihr in ein Land geflogen, und dreimal haben Leute Blumen geworfen. In Wien standen schon in der ersten Woche Schlangen vor den Konsulaten, dreimal um den Block. Dort hat keiner geworfen. Diesmal liegen auf dem Tisch Karten von Polen, und niemand hat Blumen erwähnt. Es ist Ende August 1939.
 offizier: In ein paar Tagen ist Krieg. Bis morgen früh will ich wissen, wo Sie fliegen. Danach entscheide ich das.
 {wenn egon.lebt}egon: Sie waren im letzten Krieg dabei, Wieland. Sie wissen, was man überlebt.
 > Jäger, Kampfgeschwader, Stukas, Transport, Fernaufklärer. Und eine Sache mit Lastenseglern, über die er nur den Kopf schüttelt.
@@ -292,7 +292,7 @@ wirt: Ich habe Sie nicht gesehen, mon Boche. Aber lange kann ich Sie nicht nicht
 ?? Fährst du oder bleibst du?` },
 lg39: { n: 'Entlassen oder nicht', zeit: '1938-01..1939-08', ort: 'Sachsenhausen', bei: 'haft kz', fall: 'stn = lg | stn = rep', chance: .7, dann: 'nerven +1, akte +1', weiter: 'bew ug tg', erbe: 'ug', t: `
 @ lager schnee | wache r fern | du ml
-> [kam.rep & !kam.lg ? Als du im Frühjahr 1938 heimlich deine Mutter besuchen willst, haben sie an der Grenze eine Liste. Dein Name steht darauf, richtig geschrieben. Jetzt trägst du in Sachsenhausen Steine. | Ein zweiter Winter in Sachsenhausen. Dein Name steht auf keiner Liste, die nach draußen führt. Ihr klopft die Steine kleiner, die ihr im letzten Jahr getragen habt.]`, weg: `
+> [kam.rep & !kam.lg ? Zu Weihnachten 1937 wolltest du heimlich nach Hause. An der Grenze hatten sie eine Liste, und dein Name stand darauf, richtig geschrieben. Jetzt trägst du in Sachsenhausen Steine. | Ein zweiter Winter in Sachsenhausen. Dein Name steht auf keiner Liste, die nach draußen führt. Ihr klopft die Steine kleiner, die ihr im letzten Jahr getragen habt.]`, weg: `
 @ amt +schreibtisch | beamter l +brief | du mr
 > Im April 1939, zu Hitlers Geburtstag, haben sie einige gehen lassen, dich auch. Du hast unterschrieben, dass du nichts gesehen hast und dich jeden Montag meldest. Dein Mantel ist dir zu groß geworden.
 > Ende August stehst du wie jeden Montag auf dem Revier. Diesmal stempelt der Mann nicht. Er liest.
@@ -721,7 +721,7 @@ ivan36: Name ist geheim. Frau ist geheim. Kind ist auch geheim. Aber sehr schön
 :bruch
 {dann verwundet +1, nerven +2}
 @ lazarett | schwester l | du r verband
-> Im Hotel Palace liegen jetzt Verwundete unter Kronleuchtern. Neben dir hängt noch das Schild, dass man um Ruhe nach 22 Uhr bittet. Nach neun Tagen gehst du auf Krücken hinaus.
+> Im Hotel Palace liegen jetzt Verwundete unter Kronleuchtern. Neben dir hängt noch das Schild, dass man um Ruhe nach 22 Uhr bittet. Am dritten Tag brauchen sie das Bett für einen, dem es schlechter geht, und du humpelst hinaus.
 -> foto
 :gefangen
 {dann akte +3, nerven +2, nach lg}
@@ -748,7 +748,7 @@ stab36: Ein Name genügt uns. Den legen wir in Genf auf den Tisch, beim Völkerb
 > Im November 1936 griffen Junkers 52 der Legion Condor Madrid an, bei Tag und bei Nacht. Dagegen flogen sowjetische Piloten unter Decknamen und Freiwillige aus vielen Ländern. Berlin stritt ab, dass überhaupt Deutsche dort waren.
 > Deutsche Piloten auf der Seite der Republik waren sehr selten. Hannes, Iwan, Lüders und das Bild sind erfunden.
 ` },
-{ id: 'ueber_die_berge', ort: 'Biarritz', art: 'fest', zeit: '1937-05-10..1937-05-24', bei: 'fremd', wenn: 'held = hannes', t: `
+{ id: 'ueber_die_berge', ort: 'Biarritz', art: 'fest', zeit: '1937-05-15..1937-05-24', bei: 'fremd', wenn: 'held = hannes', t: `
 # Air Pyrénées
 @ kueche | mikel37 l baske | du r schuerze barhaupt
 > Mai 1937. Durch die Hintertür des Restaurants, in dem du Teller wäschst, kommt ein Mann mit Baskenmütze. Er sucht Piloten. Bilbao ist eingeschlossen, zu Land und zur See. Eine kleine Firma fliegt trotzdem hin, von Biarritz aus, mit Post und Zeitungen hinüber und mit Menschen zurück.
@@ -1003,8 +1003,8 @@ oma38: Was macht das, bitte?
 @ lazarett | sa 78 weit hebt | jonas l arzt | herr 40 sitzt verband muede | du r
 > Die Praxis ist offen, weil es keine Tür mehr gibt. Jonas verbindet jemanden, während hinter ihm einer mit dem Hammer die Instrumente zerschlägt.
 ?? Der mit dem Hammer hat dich noch nicht gesehen. Was tust du?
-? Die Uniformjacke zuknöpfen und dich neben Jonas stellen. {jonas.bez +3, jonas.schuld +1, akte +2}
-?> Der Mann sieht die Uniform, dann dich, dann lässt er den Hammer sinken. „Falsche Adresse“, sagst du. Beim Gehen schreibt einer deinen Namen auf.
+? [bei.helfer ? Den alten Fliegermantel zuknöpfen, den schwarzen, und dich wie ein Beamter neben Jonas stellen. | Die Uniformjacke zuknöpfen und dich neben Jonas stellen.] {jonas.bez +3, jonas.schuld +1, akte +2}
+?> Der Mann sieht [bei.helfer ? den Mantel | die Uniform], dann dich, dann lässt er den Hammer sinken. „Falsche Adresse“, sagst du. Beim Gehen schreibt einer deinen Namen auf.
 ? Ihn hinten hinausziehen und zu dir bringen. {jonas.bez +2, versteckt +1, november_geholfen, ruf_grund +1}
 ?> Ihr geht über den Hof und durch den Kohlenkeller. Bei dir auf dem Sofa merkt er, dass er noch den Verband in der Hand hält.
 ` },
@@ -1253,7 +1253,7 @@ zuehlke38: Kommen Sie, Herr Wieland. Es sind nur fünf Zimmer.
 { id: 'prag', ort: 'Prag', art: 'fest', zeit: '1939-03-15', bei: 'lh39 retter', wenn: 'held = hannes & held.fliegt', t: `
 # Prag im Schnee
 @ flugplatz schnee | behrend39 l nah | ju52 54 58 s110 boden steht | du 88 schirm mantel
-> 15. März 1939, acht Uhr früh. Seit sechs fahren deutsche Truppen in Prag ein, im Schneetreiben. Du bist gestern mit einer Ju 52 aus London gekommen und solltest um neun zurück. Behrend, dein Funker, hat die Nachricht im Hotel gehört, vom Kellner. Der Kellner hat dabei geweint und den Kaffee trotzdem eingeschenkt.
+> 15. März 1939, acht Uhr früh. Um sechs sind deutsche Truppen über die Grenze gekommen, im Schneetreiben, und jetzt fahren sie auf Prag zu. Du bist gestern mit einer Ju 52 aus London gekommen und solltest um neun zurück. Behrend, dein Funker, hat die Nachricht im Hotel gehört, vom Kellner. Der Kellner hat dabei geweint und den Kaffee trotzdem eingeschenkt.
 behrend39: Ab heute Mittag brauchen die hier alle einen Stempel von uns, wenn sie hinauswollen. Und wer ihn braucht, der kriegt ihn nicht. Noch ist es acht.
 @ flugplatz schnee | frau39 l haelt angst | herr39 38 +koffer | junge39 54 angst | menge 74 62 s60 | du 88 schirm mantel
 > Auf dem Platz stehen Leute, die in der Nacht ihre Koffer gepackt haben, und einige ohne Koffer. Siebzehn Sitze hast du. Sechzehn sind vergeben. Am Fuß der Leiter stehen drei: ein Junge von vierzehn, den seine Mutter dir hinhält. Ein Herr, der ein Bündel Pfundnoten in der Hand hat und nicht weiß, wem er es geben soll. Und der Angestellte der Gesellschaft mit einer Liste, auf der keiner von beiden steht.
@@ -1290,7 +1290,7 @@ behrend39: Ab heute Mittag brauchen die hier alle einen Stempel von uns, wenn si
 :nachwort
 = druck
 # Was davon stimmt
-> Am 15. März 1939 besetzte die Wehrmacht Prag, mitten im Schneetreiben. In den Tagen davor flogen Helfer noch Kinder und Verfolgte aus der Stadt. Am Abend vorher brachte eine Maschine den Chef des tschechischen Geheimdienstes und zehn Offiziere nach London. Bis zum Sommer fuhren dann Züge mit Kindern nach England.
+> Am 15. März 1939 gegen sechs Uhr früh überschritt die Wehrmacht die Grenze, mitten im Schneetreiben. Gegen halb zehn stand sie im Zentrum von Prag. In den Tagen davor flogen Helfer noch Kinder und Verfolgte aus der Stadt. Am Abend vorher brachte eine Maschine den Chef des tschechischen Geheimdienstes und zehn Offiziere nach London. Bis zum Sommer fuhren dann Züge mit Kindern nach England.
 > Dass an diesem Morgen noch eine deutsche Maschine hinauskam, ist nicht belegt. Dieser Flug, Behrend und seine Fahrgäste sind erfunden.
 ` },
 { id: 'goole_nadel', ort: 'Berlin', art: 'fest', zeit: '1938-04..1939-07', wenn: 'goole_verschwiegen & held = hannes & !bei.fern & !bei.haft', t: `
@@ -1383,7 +1383,7 @@ oberst: Haben Sie noch etwas anzumerken, Herr Wieland? Danach wird gerechnet. St
 ` },
 { id: 'exil_pass', zeit: '1936-08..1939-08', bei: 'exil', held: 'alle', oft: 2, t: `
 @ amt +schreibtisch | beamter ml barhaupt | du r muede
-> [war.exil_pass >= 2 ? Dieselbe Bank, derselbe Beamte, dieselbe Frage. Er kennt inzwischen die Antwort und fragt trotzdem, das ist sein Beruf. | Auf der Präfektur sitzen vierzig Leute auf zwanzig Stühlen. Der Beamte fragt nach deiner Nationalität und hält den Stift schon über das Feld „keine“. Ohne Papiere darfst du nicht arbeiten und nicht bleiben.]
+> [war.exil_pass >= 2 ? Dieselbe Bank, derselbe Beamte, dieselbe Frage. Er kennt inzwischen die Antwort und fragt trotzdem, das ist sein Beruf. | [bei.england ? In der Bow Street, bei der Meldestelle für Ausländer, | Auf der Präfektur] sitzen vierzig Leute auf zwanzig Stühlen. Der Beamte fragt nach deiner Nationalität und hält den Stift schon über das Feld „keine“. Ohne Papiere darfst du nicht arbeiten und nicht bleiben.]
 ?? Was tust du?
 ? Du sagst: „Flieger.“ {ruf_truppe +1}
 ?> Er schreibt in das eine Feld „keine“ und in das andere „Flieger“. Du darfst acht Tage bleiben.
