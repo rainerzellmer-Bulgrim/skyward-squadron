@@ -20,12 +20,51 @@ fakten: {
   goole_spaet: 'Du hast dem Luftschiffer Tiedens erst nach über zwanzig Jahren gesagt, dass seine Bomben Goole getroffen haben. Er plante da schon den nächsten Krieg.', goole_prost: 'Du hast vor dem Krieg mit Tiedens auf Hull angestoßen, obwohl du wusstest, dass es Goole war.',
   glas_heim: 'Am 10. November 1938, nach drei Uhr früh, hast du die Familie Liebrecht und ihren Untermieter durch Berlin bis zum Wannsee gefahren.', glas_gestellt: 'In der Nacht zum 10. November 1938 haben sie deinen Wagen angehalten und den Mann im Schlafanzug herausgeholt.', glas_zufuss: 'In der Nacht zum 10. November 1938 sind dir im Glas zwei Reifen geplatzt. Den Rest seid ihr zu Fuß gegangen.', glas_gast: 'Auf dem Vordersitz saß ein betrunkener SA-Mann, während hinten fünf unter der Decke lagen.', glas_loeffel: 'Du hast als Fahrgeld einen silbernen Löffel genommen, der einer Familie Wolff gehörte.', glas_sechs: 'Du hast in dieser Nacht noch einen sechsten mitgenommen, den Uhrmacher Perl.', glas_vorbei: 'In einer Haustür stand einer mit Hut und Koffer. Der Wagen war voll, du bist vorbeigefahren.', glas_zweite: 'Im Grunewald ist dir ein zweiter Wagen begegnet, mit einer Frau am Steuer und vier Leuten unter Mänteln.',
   montag_markt: 'Itziar hat dir erzählt, wie sie am 26. April 1937 zwei ihrer Kinder noch vom Markt geholt hat.', montag_ohne: 'Itziar ist am 26. April 1937 in den Unterstand gegangen, ohne dass alle ihre Kinder da waren.', montag_raus: 'Itziar hat ihre Klasse in der Pause zwischen den Angriffen aus dem Unterstand geführt.', montag_keller: 'Itziar ist mit ihrer Klasse im Unterstand geblieben, bis die Decke kam.', montag_zurueck: 'Itziar ist in Guernica noch einmal umgekehrt, weil ein Kind fehlte.', montag_luecke: 'Itziar hat Guernica verlassen, ohne dass alle hinter ihr waren.',
+  bericht_lesbar: 'Du hast nach Guernica einen Bericht geschrieben, in dem man lesen konnte, was geschehen war.', bericht_glatt: 'Du hast nach Guernica einen Bericht geschrieben, an dem niemand hängen blieb.', bericht_nebel: 'Du hast unterschrieben, dass am 26. April 1937 wegen Nebels nicht geflogen wurde.', bericht_fremd: 'Du hast 1937 einen Bericht über Guernica unterschrieben, den ein anderer geschrieben hatte.', durchschlag_klar: 'Von deinem Bericht über Guernica gab es einen Durchschlag, und auf dem stand, was geschehen war.', durchschlag_matt: 'Von deinem Bericht über Guernica gab es einen Durchschlag. Viel stand nicht darauf.', durchschlag_gezeigt: 'Vor der Spruchkammer hast du dem Oberst aus Burgos den Durchschlag gezeigt.', nebel_bezeugt: 'Du hast vor der Spruchkammer bezeugt, dass über Guernica Nebel war.',
+  papiere_alle: 'Du hast der Familie Blumenfeld acht Papiere besorgt. Alle vier sind im Frühjahr 1939 nach England gekommen.', papiere_kinder: 'Gerda und Heinz Blumenfeld sind 1939 allein nach England gefahren.', papiere_keiner: 'Du hast für die Familie Blumenfeld die Papiere nicht rechtzeitig zusammenbekommen.', papiere_gefasst: 'An der Grenze in Bentheim haben sie einen deiner Stempel gegen das Licht gehalten und die Blumenfelds aus dem Zug geholt.', papiere_schleifbank: 'Der Optiker Blumenfeld hat seine Schleifbank nach England mitgenommen.', papiere_sparbuch: 'Du hast den Blumenfelds Geld von deinem Sparbuch gegeben.', papiere_kinderzug: 'Du hast Gerda und Heinz Blumenfeld mit dem Kinderzug vorausgeschickt.', brille_neu: 'Du trägst eine Brille aus Manchester.', brille_alt: 'Du hast die alte Brille von Herrn Blumenfeld behalten.',
+  inventar_geschickt: 'Du hast der Familie Marcuse 1938 heimlich eine Kiste nach Amsterdam geschickt.', inventar_dachboden: 'Du hast eine Kiste mit Sachen der Familie Marcuse auf dem Dachboden versteckt.', inventar_irre: 'Du hast eine Kiste mit Sachen der Familie Marcuse an die falsche Adresse geschickt. Sie kam über das Finanzamt zurück.', inventar_leer: 'Du hast 1938 zugesehen, wie in deiner neuen Wohnung der Hausrat der Familie Marcuse aufgeschrieben wurde, und nichts beiseitegelegt.', inventar_ertappt: 'Der Mann vom Finanzamt hat dich 1938 erwischt, als du Sachen der Familie Marcuse beiseitelegen wolltest.', inventar_heft: 'Du hast das Schulheft von Eva Marcuse beiseitegelegt.', inventar_fluegel: 'Du hast den Flügel der Familie Marcuse zum Schätzpreis gekauft.', inventar_rahmen: 'Du hast den Türrahmen mit den Strichen der Marcuse-Kinder nicht streichen lassen.', inventar_gestrichen: 'Du hast den Türrahmen mit den Strichen der Marcuse-Kinder weiß streichen lassen.', liste_wahr: 'Du hast Eva Marcuse 1950 gesagt, was mit den Sachen ihrer Eltern geschehen ist.', liste_schweigt: 'Du hast Eva Marcuse 1950 auf das Amt verwiesen.',
+  appell_steht: 'Du hast im Januar 1937 auf dem Appellplatz fünf Stunden lang neben Lorenz gestanden. Ihr seid beide stehen geblieben.', appell_gefallen: 'Der Setzer Lorenz ist im Januar 1937 auf dem Appellplatz neben dir umgefallen.', appell_selbst: 'Du bist im Januar 1937 auf dem Appellplatz zusammengebrochen. Lorenz hat dich gehalten.', appell_gemeldet: 'Der Posten hat gesehen, dass du Lorenz auf dem Appellplatz gestützt hast.', appell_tochter: 'Lorenz hat dir im Stehen die Adresse seiner Tochter gesagt, Rostock, Wokrenterstraße neun.', grete_gestanden: 'Du hast Grete gesagt, dass ihr Vater gestanden hat.', grete_gefallen: 'Du hast Grete gesagt, wie ihr Vater gefallen ist.',
+  liverpool_alle: 'Du hast 1939 in einer Turnhalle an der Liverpool Street übersetzt, und fast alle Kinder wurden abgeholt.', liverpool_einige: 'Du hast 1939 in einer Turnhalle an der Liverpool Street übersetzt. Einige Kinder hat niemand abgeholt.', liverpool_zusammen: 'Du hast 1939 falsch übersetzt, damit Inge und Fritz Stern zusammenbleiben.', liverpool_getrennt: 'Du hast 1939 übersetzt, dass nur Inge mitgeht. Ihr Bruder Fritz blieb auf der Bank sitzen.', liverpool_wahr: 'Du hast einem Kind an der Liverpool Street gesagt, dass niemand weiß, wann die Eltern kommen.', liverpool_sanft: 'Du hast einem Kind an der Liverpool Street gesagt, die Eltern kämen bald.', satz_gestanden: 'Du hast Inge Stern geschrieben, dass der Satz von 1939 von dir war.', satz_gelogen: 'Du hast Inge Stern geschrieben, du könntest dich nicht erinnern.',
   guernica: 'Du warst am 26. April 1937 über Guernica.', guernica_frueh: 'Du hast am 26. April 1937 vor der Brücke ausgelöst.', itziar_brief: 'Eine Lehrerin aus Guernica hat dir geschrieben.', buergschaft: 'Harlow hat für einen Flüchtling gebürgt.',
   november_geholfen: 'Du hast am 9. November 1938 fünf Menschen durch Berlin gefahren.', november_gesehen: 'Du hast am 9. November 1938 zugesehen.', kindertransport: 'Ruth und Emil sind 1939 mit dem Zug nach England gekommen.', ruth_blieb: 'Ruth und Emil sind 1939 in Berlin geblieben.',
   jonas_draussen: 'Jonas ist entkommen.', jonas_geblieben: 'Jonas ist in Berlin geblieben.', wien: 'Du warst im März 1938 in Wien.', prag: 'Du hast im März 1939 jemanden aus Prag hinausgeflogen.', visum_verweigert: 'Man hat dir 1936 das Visum verweigert.', protokoll: 'Du hast 1939 geschrieben, dass die neue Waffe nicht fertig ist.', protokoll_schoen: 'Du hast 1939 einen Testbericht geschönt.',
   tetuan: 'Du hast 1936 Francos Truppen über die Meerenge geflogen.', willi_madrid: 'Du hast Willi in Madrid wiedergesehen.', dora_draussen: 'Dora ist nach London entkommen.', eigenes_visum: 'Du hast Harlows Bürgschaft für dich selbst benutzt.', jonas_karte: 'Du hast Jonas die Schiffskarte bezahlt.', egon_gemeldet: 'Du hast Egon 1938 gemeldet.', franzoesisch: 'Du sprichst Französisch.',
 },
 einsaetze: {
+  bericht: { modul: 'flug', n: 'Durchschlag', art: 'Werkbank', wahl: ['Das erste Blatt einspannen.', 'Den Nachmittag nur erzählen lassen.'], laedt: 'Jemand spannt Papier ein, und in der Schublade liegt noch ein Blatt Blaupapier …', probe: { stn: 'condk', hat: 'guernica guernica_stadt' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Nachmittag am 28. April 1937, zwei Tage nach Guernica.', meldet: 'bericht_lesbar bericht_glatt bericht_nebel bericht_fremd durchschlag_klar durchschlag_matt', raffer: [
+    { g: 1.6, aus: 'lesbar', w: 'bericht_lesbar, durchschlag_klar', zahl: { runden: 3 }, t: 'Der Oberst streicht mit dem Rotstift, und du schreibst es anders hin. „Der Markt“ geht durch, weil er das für eine Ortsangabe hält. Beim dritten Mal nickt er. In der Schublade hat inzwischen ein Blatt Blaupapier gearbeitet.' },
+    { g: 1.4, aus: 'glatt', w: 'bericht_glatt, durchschlag_klar', zahl: { runden: 3 }, t: 'Zuerst schreibst du hin, was war. Davon machst du einen Durchschlag. Dann streicht der Oberst Zeile um Zeile, bis nichts mehr übrig ist, das jemand fragen könnte. „Ziel erreicht“ steht da jetzt. Der Durchschlag ist noch der alte.' },
+    { g: 1.4, aus: 'glatt', w: 'bericht_glatt', zahl: { runden: 1 }, t: 'Du schreibst gleich so, wie er es haben will. Er liest es im Stehen und findet nichts. „Na also“, sagt er. Du hast keine zehn Minuten gebraucht.' },
+    { g: 1.6, aus: 'nebel', w: 'bericht_nebel, durchschlag_matt', zahl: { runden: 2 }, t: 'Nach der zweiten Fassung schiebt er dir einen fertigen Satz hin. Wegen Nebels sei nicht geflogen worden. Er ersetzt alle sechs Zeilen. Du unterschreibst, es ist ja nur ein Satz.' },
+    { g: 1, aus: 'fremd', w: 'bericht_fremd, durchschlag_klar', zahl: { runden: 4 }, t: 'Viermal schreibst du es hin, und viermal streicht er. Dann ist es sechs Uhr, und der Schreiber hat längst einen anderen Bericht getippt. Er ist sehr sauber. Unten ist Platz für deinen Namen.' } ] },
+  papiere: { modul: 'flug', n: 'Ein Papier zu wenig', art: 'Werkbank', wahl: ['Die Schublade aufmachen und anfangen.', 'Die vier Monate nur erzählen lassen.'], laedt: 'Auf dem Küchentisch liegen acht Papiere, und nur drei davon gibt es schon …', probe: { stn: 'retter' },
+    schluss: 'Im Leben von Hannes Wieland kommen diese vier Monate im Winter 1938 auf 1939, wenn er Verfolgten aus dem Land hilft.', meldet: 'papiere_alle papiere_kinder papiere_keiner papiere_gefasst papiere_schleifbank papiere_sparbuch papiere_kinderzug', raffer: [
+    { g: 1.8, aus: 'alle', w: 'papiere_alle, papiere_schleifbank, papiere_sparbuch', zahl: { stempel: 2 }, t: 'Du lernst, dass man die Unbedenklichkeit zweimal holen muss und das Visum zuletzt. Den Laden verkauft er am letzten Tag des Jahres für ein Fünftel, das Klavier geht für die Steuer drauf. Zweimal hilft dir ein Stempel aus der Schublade. Ende März gelten alle Papiere zur selben Zeit, zwölf Tage lang.' },
+    { g: 1.2, aus: 'alle', w: 'papiere_alle, papiere_kinderzug', zahl: { stempel: 1 }, t: 'Im Februar bietet Miss Abbott zwei Plätze in einem Kinderzug an. Gerda und Heinz fahren voraus. Für die Eltern fehlt noch das Visum, und seit Prag steht die halbe Stadt davor. Die Schleifbank wird verkauft, davon bezahlt ihr die Fahrkarten. Im April stehen am Kai in Harwich zwei Kinder und winken.' },
+    { g: 1.8, aus: 'kinder', w: 'papiere_kinder, papiere_kinderzug', zahl: { stempel: 1 }, t: 'Im Februar bietet Miss Abbott zwei Plätze in einem Kinderzug an. Gerda und Heinz fahren. Für die Eltern gilt immer eines der Papiere gerade nicht mehr, wenn das nächste kommt. Mitte April läuft die Frist ab, und auf dem Tisch liegen sieben Papiere, die alle einmal richtig waren.' },
+    { g: 1, aus: 'keiner', w: 'papiere_keiner, papiere_sparbuch', zahl: { stempel: 0 }, t: 'Die Kinder allein schicken wollen sie nicht. Also vier Pässe, vier Visa, vier Fahrkarten. Jedes Mal fehlt eins. Als das Visum kommt, ist die Unbedenklichkeit seit fünf Tagen abgelaufen. Mitte April ist die Frist um.' },
+    { g: .7, aus: 'gefasst', w: 'papiere_gefasst', zahl: { stempel: 3 }, t: 'Drei Papiere sind abgelaufen, und drei Stempel machst du selbst. In Bentheim hält der Beamte eines davon gegen das Licht. Es ist das falsche. Oder das richtige, je nachdem, wer es erzählt.' } ] },
+  inventar: { modul: 'flug', n: 'Fünf Zimmer', art: 'Werkbank', wahl: ['Mit ihm durch die Zimmer gehen.', 'Den Tag nur erzählen lassen.'], laedt: 'Ein Mann mit Klemmbrett zieht sich an der Tür die Handschuhe aus …', probe: { stn: 'mit' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Tag im Januar 1938, wenn er mitmacht und die Wohnung mit den fünf Zimmern nimmt.', meldet: 'inventar_geschickt inventar_dachboden inventar_irre inventar_leer inventar_ertappt inventar_heft inventar_fluegel inventar_rahmen inventar_gestrichen', raffer: [
+    { g: 1.4, aus: 'geschickt', w: 'inventar_geschickt, inventar_heft, inventar_rahmen', zahl: { beiseite: 4 }, t: 'Im Uhrenkasten steckt eine Postkarte: Das Zimmer in der Rozengracht ist frei. Aus dem Schulatlas ist das Blatt mit Holland herausgetrennt. Wenn Zühlke schreibt, legst du kleine Dinge beiseite, eine Puppe, ein Album, ein Schulheft. Die Kiste geht nach Amsterdam. Den Türrahmen mit den Bleistiftstrichen lässt du, wie er ist.' },
+    { g: 1.4, aus: 'dachboden', w: 'inventar_dachboden, inventar_heft, inventar_gestrichen', zahl: { beiseite: 3 }, t: 'Wenn Zühlke schreibt, legst du kleine Dinge beiseite. Wohin die Familie gegangen ist, bekommst du nicht heraus. Also kommt die Kiste auf den Dachboden, hinter den Schornstein. Den Türrahmen streicht der Maler am nächsten Tag.' },
+    { g: 1.6, aus: 'leer', w: 'inventar_leer, inventar_fluegel, inventar_gestrichen', zahl: { gekauft: 3 }, t: 'Den Flügel nimmst du zum Schätzpreis, die Standuhr und das Silber auch. Es ist ja alles schon aufgeschrieben. Zühlke sagt, das sei ein guter Griff. Der Maler streicht den Türrahmen, zweimal, weil Bleistift durchkommt.' },
+    { g: .8, aus: 'irre', w: 'inventar_irre, inventar_rahmen', zahl: { beiseite: 3 }, t: 'In einer Schublade liegt eine Quittung für vier Überfahrten nach Montevideo. Dass sie storniert sind, liest du erst hinterher. Die Kiste kommt nach neun Wochen zurück, und das Finanzamt hat sie schon aufgemacht.' },
+    { g: .8, aus: 'ertappt', w: 'inventar_ertappt', zahl: { beiseite: 1 }, t: 'Zweimal legst du etwas unter den Mantel, und beim zweiten Mal sieht Zühlke gerade auf. Er sagt nicht viel. Er nimmt ein neues Blatt.' } ] },
+  appell: { modul: 'flug', n: 'Elf Uhr vierzig', art: 'Aushalten', wahl: ['Stehen.', 'Den Vormittag nur erzählen lassen.'], laedt: 'Auf dem Platz hört das Husten auf …', probe: { stn: 'lg' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Sonntag im Januar 1937, wenn er in Sachsenhausen ist.', meldet: 'appell_steht appell_gefallen appell_selbst appell_gemeldet appell_tochter', raffer: [
+    { g: 2, aus: 'stehen', w: 'appell_steht, appell_tochter', zahl: { wort: 6 }, t: 'Wenn der Posten weit weg ist, fragst du ihn etwas. Er ist Setzer. Er hat Zeitungen gesetzt, Fahrpläne und einmal ein Kochbuch. Kapern erst zum Schluss, sagt er. Wenn er kippt, lehnst du dich gegen ihn, ganz leicht, damit es nicht nach Hilfe aussieht. Um 11.40 Uhr fliegt die Linie nach Kopenhagen vorbei. Um kurz nach zwölf dürft ihr wegtreten.' },
+    { g: 1.2, aus: 'gefallen', w: 'appell_gefallen, appell_tochter', zahl: { wort: 6 }, t: 'Wenn der Posten weit weg ist, fragst du ihn etwas. Er ist Setzer, seine Tochter Grete wohnt in Rostock, Wokrenterstraße neun. Merk dir das, sagt er. Gegen elf geht der Posten zweimal hintereinander vorn vorbei, und du musst gerade stehen. Als er fort ist, ist der Platz neben dir leer.' },
+    { g: 1, aus: 'gefallen', w: 'appell_gefallen', zahl: { wort: 1 }, t: 'Du siehst geradeaus, wie es verlangt wird. Neben dir atmet einer, als zählte er. Einmal fragst du ihn, wie er heißt. Lorenz, sagt er. Dann kommt der Posten, und dann ist es zu spät für die nächste Frage.' },
+    { g: 1, aus: 'gemeldet', w: 'appell_gemeldet, appell_tochter', zahl: { wort: 5 }, t: 'Er kippt gegen dich, und du hältst ihn. Schulter an Schulter geht es eine ganze Weile. Dann bleibt der Posten vor euch stehen und sieht, dass da zwei Mann stehen, aber nur auf drei Beinen.' },
+    { g: .8, aus: 'selbst', w: 'appell_selbst', zahl: { wort: 2 }, t: 'Du hast auf den neben dir geachtet und nicht auf dich. Um halb zehn wird der Platz auf einmal hell, dann sehr leise. Als du wieder stehst, hängst du an einer Schulter, und es ist seine.' } ] },
+  liverpool: { modul: 'flug', n: 'Liverpool Street', art: 'Werkbank', wahl: ['Hineingehen und übersetzen.', 'Den Nachmittag nur erzählen lassen.'], laedt: 'Unter dem Bahnhof riecht es nach Bohnerwachs und nassen Mänteln …', probe: { stn: 'ex39' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Nachmittag im Frühjahr 1939, wenn er in London im Exil ist.', meldet: 'liverpool_alle liverpool_einige liverpool_zusammen liverpool_getrennt liverpool_wahr liverpool_sanft', raffer: [
+    { g: 1.8, aus: 'alle', w: 'liverpool_alle, liverpool_zusammen, liverpool_wahr', zahl: { kinder: 6 }, t: 'Die Liste ist falsch, zwei Nummern sind vertauscht, und getippt hat sie jemand, der kein Deutsch kann. Du fragst jedes Kind zweimal. Der Junge mit der Geige geht mit dem Musiklehrer, das stille Mädchen mit der Bibliothekarin. Mrs Dale hat nur um die Schwester gebeten. Du übersetzt ihr einen Satz, den niemand gesagt hat: beide oder keins. Sie nimmt beide.' },
+    { g: 1.4, aus: 'alle', w: 'liverpool_alle, liverpool_getrennt, liverpool_sanft', zahl: { kinder: 5 }, t: 'Die Liste ist falsch, und du fragst jedes Kind zweimal, bis die Schilder stimmen. Fünf gehen mit jemandem durch die Tür. Mrs Dale hat nur um ein Mädchen gebeten. Du übersetzt, was sie sagt. Fritz bleibt auf der Bank und glaubt, seine Schwester bringe nur die Tasche weg.' },
+    { g: 1.2, aus: 'einige', w: 'liverpool_einige, liverpool_wahr', zahl: { kinder: 3 }, t: 'Du hältst dich an die Liste, und die Liste ist falsch. Bis du es merkst, haben zwei Paare den falschen Namen gehört und den Kopf geschüttelt. Um sieben hupt der Bus. Drei Kinder steigen ein, eins nach dem anderen, und halten sich am Mantel des vorderen fest.' },
+    { g: .6, aus: 'spaet', w: 'liverpool_einige', zahl: { kinder: 1 }, t: 'Alle reden auf einmal, auf Englisch und auf Wienerisch, und du übersetzt immer den, der am lautesten ist. Die Kinder sind nicht laut. Um sieben hupt der Bus, und die Bank ist noch fast voll.' } ] },
   glas: { modul: 'boden', n: 'Glas', art: 'Einsatz im Wagen', wahl: ['Losfahren, nach Westen.', 'Die Fahrt nur erzählen lassen.'], laedt: 'Hinten zieht jemand die Wagendecke über fünf Köpfe …', probe: { stn: 'heim', hat: 'taxi' },
     schluss: 'Im Leben von Hannes Wieland kommt diese Fahrt am 9. November 1938, wenn er in Berlin ist und anhält.', meldet: 'glas_heim glas_gestellt glas_zufuss glas_gast glas_loeffel glas_sechs glas_vorbei glas_zweite', raffer: [
     { g: 2, aus: 'heim', w: 'glas_heim, glas_sechs', zahl: {}, t: 'Du nimmst die dunkle Parallelstraße, das Glas liegt auf dem Kurfürstendamm. Vor jeder Uniform sagst du „runter“, und hinten werden fünf Köpfe zu einer Decke. In einer Haustür steht einer mit Hut und Koffer. Du setzt ihn nach vorn, als wäre er dein Schwager. An der Brücke leuchtet ein Posten hinein und sagt, du seist leer. Im Grunewald macht ihr zehn Minuten lang das Licht aus, bis ein anderer Wagen vorbei ist.' },
@@ -331,6 +370,45 @@ oberst37: So einen Schaden hatten Sie noch nie, Wieland.
 > Am 26. April 1937 griffen deutsche und italienische Flugzeuge drei Stunden lang die Stadt Guernica an, baskisch Gernika. Am Abend warfen rund zwanzig Ju 52 der Legion Condor in Wellen Spreng- und Brandbomben. Etwa drei Viertel der Stadt wurden zerstört. Die Brücke, die Waffenfabriken und die alte Eiche, unter der die Basken ihre Rechte beschworen, blieben stehen.
 > Wie viele Menschen starben, ist bis heute umstritten. Forscher aus Gernika haben über einhundertfünfzig Tote mit Namen gefunden, viele Historiker schätzen zweihundert bis dreihundert. Die baskische Regierung nannte damals 1654. Franco ließ verbreiten, die Basken hätten ihre Stadt selbst angezündet. Erst 1997 hat ein deutscher Bundespräsident, Roman Herzog, sich zur deutschen Beteiligung bekannt.
 > Ob an diesem Montag Markt gehalten wurde, darüber streiten die Quellen. Dass jemand auf dem Feld ausgelöst hat oder umgekehrt ist, ist nicht belegt. Merz und der Oberst sind erfunden.
+` },
+{ id: 'bericht37', ort: 'Burgos', art: 'fest', zeit: '1937-04-28', bei: 'condk', wenn: 'held = hannes & (guernica | guernica_frueh | guernica_umkehr)', t: `
+# Sechs Zeilen
+@ amt +tisch | oberst37 l +brief | schreiber37 44 sitzt | du r leder barhaupt
+> Zwei Tage nach Guernica steht es in London in der Zeitung, mit dem Namen der Stadt und mit dem Wort deutsch. Aus Berlin haben sie dreimal angerufen. Sie wollen wissen, was am Montag war. Schriftlich.
+{wenn guernica_umkehr}oberst37: Das schreiben Sie, Wieland. Sie waren nicht über der Stadt. Wer nichts gesehen hat, schreibt sachlich.
+{wenn !guernica_umkehr}oberst37: Das schreiben Sie, Wieland. Merz kann ich nicht nehmen. Der schreibt mir seinen Reiseführer ab.
+{wenn guernica_umkehr}> Die anderen Besatzungen haben dir erzählt, was sie gesehen haben. Merz hat mitgeschrieben, auf der Rückseite einer Speisekarte.
+> Man setzt dich vor die Schreibmaschine. Sechs Zeilen, sagt der Oberst, um sechs geht die Kuriermaschine. Dann schraubt er seinen Rotstift auf.
+! bericht
+:lesbar
+@ flugplatz abend | ju52 60 58 s120 boden steht | feldwebel 24 weit +brief | du 88 leder barhaupt
+> Um sechs rollt die Kuriermaschine an den Start. In der Tasche liegen sechs Zeilen, trocken wie Zwieback. In Berlin wird sie jemand abheften, der nicht merkt, was darin steht. Oder einer, der es merkt und trotzdem abheftet.
+-> kopie
+:glatt
+@ flugplatz abend | ju52 60 58 s120 boden steht | feldwebel 24 weit +brief | du 88 leder barhaupt
+> Um sechs rollt die Kuriermaschine an den Start. In der Tasche liegen sechs Zeilen, an denen keiner hängen bleibt. Wer sie in hundert Jahren liest, erfährt, dass an einem Montag im April eine Straße nicht befahrbar war.
+-> kopie
+:nebel
+{dann luegen +1}
+@ flugplatz | wart37 l nah +buch | du r leder barhaupt
+> Der Satz ist nicht einmal von dir. Du hast ihn nur unterschrieben. Draußen scheint die Sonne auf Burgos, wie am Montag auf Guernica.
+> Am Abend spricht dich der Mann vom Wetterdienst an. Er hat gehört, dass es Nebel gab. Er fragt, wo genau. Er würde ihn gern eintragen.
+-> kopie
+:fremd
+{dann schuld +1}
+@ amt +tisch | oberst37 l reicht +brief | schreiber37 44 sitzt | du r leder barhaupt
+> Der Bericht, der nach Berlin geht, ist nicht von dir. Er ist besser getippt als deiner, und an einer Stelle steht „vorbildlich“. Unten steht dein Name, es fehlt nur der Strich darüber. Du machst den Strich. Er sieht aus wie immer.
+:kopie
+{dann folge durchschlag46 1946-03..1950}
+{wenn hier.durchschlag_klar | hier.durchschlag_matt}@ messe abend +tisch | merz37 l nah +buch | du r leder barhaupt
+{wenn hier.durchschlag_klar}> Den Durchschlag gibst du Merz. Er liest ihn, blau auf dünnem Papier, und liest ihn noch einmal. Dann schlägt er seinen Reiseführer auf und legt ihn hinein, zu den Markttagen.
+{wenn hier.durchschlag_matt}> Den Durchschlag gibst du Merz. Er hält ihn gegen die Lampe. Viel steht nicht darauf. Er legt ihn trotzdem in seinen Reiseführer, zu den Markttagen.
+{wenn hier.durchschlag_klar | hier.durchschlag_matt}merz37: Ein Buch, das keiner aufschlägt. Nach Burgos kommt ja jetzt kein Reisender mehr.
+{wenn !hier.durchschlag_klar & !hier.durchschlag_matt}> Das Blatt Blaupapier liegt am Abend noch in der Schublade, unbenutzt. Der Schreiber macht damit seine Urlaubsscheine.
+= druck
+# Was davon stimmt
+> Am 28. April 1937 druckte die Londoner Times den Bericht ihres Reporters George Steer. Er schrieb, dass deutsche Flugzeuge Guernica zerstört hatten. Francos Seite bestritt es. Einem englischen Reporter ließ sie ausrichten, sie habe an dem Tag wegen Nebels kein Flugzeug in der Luft gehabt. Zeugen erinnerten sich an klaren Himmel. Die Lüge, die Basken hätten ihre Stadt selbst angezündet, hielt sich in Spanien jahrzehntelang.
+> Der Oberst, sein Rotstift, dieser Bericht und der Durchschlag sind erfunden.
 ` },
 { id: 'itziar', art: 'fest', zeit: '1937-07..1937-11', bei: 'spanien', wenn: 'guernica | guernica_frueh | guernica_umkehr | stn = rep', rolle: { lehrerin: 'neu: itziar' }, dann: 'trifft lehrerin', t: `
 @ lazarett | lehrerin l nah verband traurig | du r
@@ -955,6 +1033,81 @@ oma38: Was macht das, bitte?
 @ bahnhof | du r hinten
 > Am Bahnhof Friedrichstraße darf man nicht auf den Bahnsteig. Du stehst hinter der Sperre und siehst eine Hand, die eine beschlagene Scheibe freiwischt.
 ` },
+{ id: 'appell37', ort: 'Sachsenhausen', art: 'fest', zeit: '1937-01-17', bei: 'lg', wenn: 'held = hannes', t: `
+# Einer fehlt
+@ lager schnee | wache 70 weit | lorenz37 l nah | haeftling ml hinten | du r barhaupt
+> Sonntag, der 17. Januar 1937. Um sieben Uhr früh steht das ganze Lager auf dem Platz und wird gezählt. Beim zweiten Mal stimmt die Zahl immer noch nicht. Einer fehlt.
+> So lange einer fehlt, stehen alle. Das ist die Regel. Es sind elf Grad unter null, und ihr tragt graues Drillichzeug, das für den Sommer gemacht ist.
+> Links neben dir steht einer, den du nur vom Sehen kennst. Er war drei Jahre im Moor, im Lager Esterwegen, bevor er herkam. Seine Schulter berührt deine. Du merkst, dass er sich nicht anlehnt. Er schwankt.
+! appell
+:stehen
+{dann nerven +1, folge lorenz46 1946-03..1947-09}
+@ scheune +betten | lorenz37 l nah | haeftling 62 weit | du r
+> Den Fehlenden haben sie in einem Holzstapel gefunden. Er war eingeschlafen. Ob er noch einmal aufgewacht ist, sagt keiner.
+{wenn hier.appell_tochter}> In der Baracke zieht Lorenz dir die Schuhe aus, weil du es selbst nicht kannst. „Wie ist die Adresse?“, fragt er. „Wokrenterstraße neun“, sagst du. Er nickt. Dann reibt er dir die Füße, bis es wehtut.
+{wenn !hier.appell_tochter}> In der Baracke zieht der neben dir dir die Schuhe aus, weil du es selbst nicht kannst. „Lorenz“, sagt er. „Setzer.“ Dann reibt er dir die Füße, bis es wehtut.
+-> nachwort
+:selbst
+{dann nerven +2, verwundet +1, folge lorenz46 1946-03..1947-09}
+@ scheune +betten | lorenz37 l nah | du r
+> Du warst höchstens zehn Sekunden am Boden. In der elften hättest du liegen bleiben müssen, sagt er, dann hätte der Posten angefangen zu zählen. Er heißt Lorenz, er ist Setzer, und er hat dich an deinem Hosenbund hochgezogen und bis zwölf Uhr daran festgehalten.
+lorenz37: Ich dachte die ganze Zeit, ich halte mich an dir fest. Merkt man gar nicht, wer da wen hält.
+-> nachwort
+:gemeldet
+{dann nerven +2, folge lorenz46 1946-03..1947-09}
+@ lager schnee | wache 74 weit | lorenz37 l nah sitzt | du mr sitzt
+> Ihr hockt vorn im Schnee, die Arme ausgestreckt, bis der Posten müde ist. Er ist jung und ausgeschlafen. Hinter euch stehen einige tausend Mann und sehen weg, weil Hinsehen verboten ist.
+{wenn hier.appell_tochter}> „Wokrenterstraße“, sagt Lorenz neben dir, ohne die Lippen zu bewegen. „Neun“, sagst du. So kommt ihr durch die Zeit.
+{wenn !hier.appell_tochter}> „Kapern“, sagt Lorenz neben dir, ohne die Lippen zu bewegen. „Butter. Zwei Eier.“ So kommt ihr durch die Zeit.
+-> nachwort
+:gefallen
+{dann nerven +2, wissen +1, folge grete46 1946-05..1947-10}
+@ scheune +betten | haeftling l nah traurig | haeftling 60 hinten | du r
+> Sie haben ihn erst nach dem Wegtreten hinübergetragen, in den Krankenbau. Am Mittwoch ist seine Pritsche leer, und am Donnerstag liegt ein anderer darauf. In dem Brief an die Familie steht Herzschwäche. Das steht immer da, es ist vorgedruckt.
+{wenn hier.appell_tochter}> Rostock, Wokrenterstraße neun. Du sagst es dir jeden Abend vor. Aufschreiben darf man nichts.
+{wenn !hier.appell_tochter}> Lorenz, Setzer. Mehr weißt du nicht. Du hättest fünf Stunden Zeit gehabt, ihn zu fragen.
+:nachwort
+= druck
+# Was davon stimmt
+> Sachsenhausen entstand ab Juli 1936 im Wald bei Oranienburg. Gebaut haben es Häftlinge aus dem Lager Esterwegen im Emsland, wo sie im Moor hatten arbeiten müssen. Der Platz, auf dem sie morgens und abends gezählt wurden, war der Mittelpunkt des Lagers. Stimmte die Zahl nicht, standen alle.
+> Überliefert sind solche Strafappelle in der Kälte aus Sachsenhausen vor allem für den Winter 1939 auf 1940. Dieser Sonntag, Lorenz und seine Tochter sind erfunden.
+` },
+{ id: 'liverpool39', ort: 'London', art: 'fest', zeit: '1939-03-20..1939-06-20', bei: 'ex39', held: 'alle', t: `
+# Liverpool Street
+@ strasse regen | pryce39 l nah +umschlag | du r
+> Die Quäker im Bloomsbury House suchen Leute, die Deutsch und Englisch können. Am Bahnhof Liverpool Street kommen Kinder an, zweimal in der Woche, jüdische Kinder aus Berlin und Wien, ohne Eltern. England nimmt sie auf, wenn jemand für sie bürgt.
+pryce39: Sie werden abgeholt. Also, die meisten. Sie sitzen auf der einen Seite, die Leute auf der anderen, und dazwischen fehlt jedes Mal jemand, der beide versteht.
+{wenn held = lene}-> lene
+> Unter dem Bahnhof ist eine Turnhalle. Quer durch die Mitte hängt ein Seil.
+! liverpool
+:alle
+{dann gerettet +1}
+@ strasse regen | pryce39 l lacht | du r
+> Draußen regnet es. Miss Pryce teilt mit dir ein Käsebrot, das ein Kind auf der Bank vergessen hat. In das Papier hat jemand etwas geschrieben, mit Bleistift, auf Deutsch: Iss langsam.
+-> danach
+:einige
+{dann nerven +1}
+@ strasse nacht regen | pryce39 20 weit | kind 44 weit hinten | kind 52 weit hinten | auto 78 94 s120 | du 92
+> Der Bus fährt in ein Heim an der Küste. Letzten Sommer haben dort noch Badegäste Tennis gespielt. Als er anfährt, winken sie. Sie winken nicht dir, sie winken der ganzen Straße, weil man ihnen gesagt hat, dass Engländer das mögen.
+-> danach
+:spaet
+{dann nerven +2, schuld +1}
+@ turnhalle nacht | pryce39 l traurig +brief | du r
+> Die Leute sind gegangen, manche waren böse und die meisten nur müde. Miss Pryce hängt das Seil ab und wickelt es über den Ellbogen auf. Sie sagt, morgen kommt der nächste Zug. Sie sagt nicht, dass du wiederkommen sollst.
+:danach
+{dann folge inge46 1946-04..1948-03}
+-> nachwort
+:lene
+{dann gerettet +1, nerven -1}
+@ turnhalle | mimi39 l nah +handschuh | wells39 48 | du r
+> Du sagst ihr, dass du nicht hörst. Miss Pryce wird rot und will sich entschuldigen, da siehst du das Kind auf der Bank. Mimi ist sechs, auf ihrem Zettel steht: spricht nicht. Du setzt dich daneben und sprichst auch nicht.
+> Nach einer Weile zeigst du auf ihren Bären und machst mit den Händen das Zeichen für schlafen. Sie schüttelt den Kopf und macht ein eigenes. Du verstehst: Er ist Arzt, er hat Dienst. Als die Bibliothekarin kommt, die sie abholen soll, zeigt ihr das Kind, wie man in dieser Sprache Guten Tag sagt.
+:nachwort
+= druck
+# Was davon stimmt
+> Zwischen Dezember 1938 und September 1939 kamen fast zehntausend meist jüdische Kinder nach Großbritannien. Viele stiegen an der Liverpool Street in London aus. In einer Turnhalle am Bahnhof saßen sie auf Bänken, ein Schild mit einer Nummer um den Hals. Ein Seil teilte die Halle, und dann wurde immer ein Name von der einen und einer von der anderen Seite aufgerufen. Wer keine Familie bekam, fuhr in ein Heim.
+> Geschwister wurden oft getrennt. Die Kinder, Miss Pryce und die Leute auf der anderen Seite des Seils sind erfunden.
+` },
 { id: 'kindertransport', art: 'fest', zeit: '1939-01..1939-08', bei: 'helfer', held: 'alle', wenn: 'ruth.kennt & !kindertransport', t: `
 # Der Stempel
 @ kueche +tisch | abbott l nah +brief | du r
@@ -1003,6 +1156,88 @@ abbott: Auf Emils Bogen fehlt ein Stempel. Den gibt nur das Amt in Hannover, und
 # Was davon stimmt
 > Zwischen Dezember 1938 und September 1939 brachten Helfer fast zehntausend meist jüdische Kinder nach Großbritannien. Sie fuhren mit dem Zug nach Holland und mit dem Schiff nach Harwich. Viele sahen ihre Eltern nie wieder. Die britischen Quäker gehörten zu denen, die es möglich machten.
 > An den Nachtstrecken der Lufthansa standen alle dreißig Kilometer Drehfeuer. Dass ein einzelner Stempel nur in Hannover zu bekommen war, dieser Flug und Miss Abbott sind erfunden.
+` },
+{ id: 'papiere39', ort: 'Berlin', art: 'fest', zeit: '1939-04-16..1939-04-28', bei: 'retter', held: 'alle', t: `
+# Ein Papier zu wenig
+@ keller +tisch | blum38 l nah | blumf38 ml | gerda38 58 weit | heinz38 66 weit | du r
+> In deiner Küchenschublade liegt ein Kalender, in dem jede Woche durchgestrichen ist, bis Mitte April. Angefangen hat er am 19. Dezember. An dem Abend stand Kurt Blumenfeld in deinem Keller, mit Frau, zwei Kindern und fünf Koffern.
+> Er war Optiker in der Kantstraße, schon sein Vater war es. Nach dem 9. November haben sie ihn nach Sachsenhausen gebracht. Entlassen wurde er, weil er unterschrieben hat, dass er bis zum 15. April aus Deutschland verschwunden ist. Den Hut nimmt er nicht ab, auch im Keller nicht. Darunter ist er geschoren.
+blumf38: Der Staat will, dass wir gehen. Er lässt uns nur nicht.
+> Acht Papiere braucht man, um hinauszukommen. Fast jedes gilt nur ein paar Wochen, und für fast jedes muss man ein anderes vorlegen, das gerade abgelaufen ist.
+> Dann sieht er die Brille, die oben auf deiner Zeitung liegt. Er dreht sie zweimal um.
+blum38: Die ist von mir. Die habe ich Ihnen geschliffen. Sie tragen sie nicht, stimmt’s?
+! papiere
+:alle
+{dann gerettet +4, folge gerda46 1946-04..1947-10}
+@ kueche +tisch | brieftraeger l +brief | du r
+> Das Telegramm aus Harwich hängt wochenlang an deinem Küchenschrank. Miss Abbott sagt, so etwas verbrennt man. Du verbrennst es erst, als du es auswendig kannst.
+{wenn hier.papiere_schleifbank}> In Manchester steht jetzt in einer Garage eine Schleifbank aus der Kantstraße. Der Zoll hat sie für eine Nähmaschine gehalten.
+> Seitdem setzt du die Brille beim Zeitunglesen auf. Es stimmt, was er gesagt hat. Man hatte sich nur daran gewöhnt, dass alles ein wenig unscharf ist.
+-> nachwort
+:kinder
+{dann gerettet +2, nerven +1, folge gerda46 1946-04..1947-10}
+@ keller +tisch | blum38 l sitzt | blumf38 ml traurig | du r
+> Zwei von den vier Betten im Keller sind leer. Frau Blumenfeld macht sie trotzdem jeden Morgen. Sonntags kommt ein Brief aus England, Gerda schreibt ihn und Heinz malt darunter ein Schiff.
+> Im Juli ziehen die beiden aus. Sie wollen dich nicht länger in Gefahr bringen, sagt er. Man hat ihnen ein Zimmer zugewiesen, bei Leuten, die auch warten.
+blum38: Sie haben alles richtig gemacht. Es war nur nie alles am selben Tag richtig.
+-> nachwort
+:keiner
+{dann schuld +2, nerven +1, folge gerda46 1946-04..1947-10}
+@ keller +tisch | blum38 l sitzt | blumf38 ml traurig | gerda38 58 weit | heinz38 66 weit | du r
+> Der Kalender ist zu Ende. Auf dem Tisch liegen sieben Papiere, und jedes davon war einmal gültig. Die Frist verlängern sie bis August. Im August stellt das Konsulat keine Visa mehr aus, weil alle dasselbe wollen.
+> Im Juli ziehen sie aus. Man hat ihnen ein Zimmer zugewiesen, bei Leuten, die auch warten. Heinz lässt dir einen Zettel da. Darauf steht, welche Kohlen im Keller nach Gesichtern aussehen.
+-> nachwort
+:gefasst
+{dann schuld +2, akte +1, nerven +2, folge gerda46 1946-04..1947-10}
+@ zug nacht | grenz38 l +lampe | blum38 ml | blumf38 58 angst
+> Der Zug fährt ohne sie weiter nach Holland. Herr Blumenfeld hat gesagt, den Stempel habe er selbst gemacht, er sei schließlich Optiker. Geglaubt hat ihm das keiner. Gesagt hat er es bis zum Schluss.
+{wenn hier.papiere_kinder | hier.papiere_kinderzug}> Gerda und Heinz sind da schon in Manchester. Sie stehen an dem Tag am Bahnhof, von mittags bis abends.
+> Zu dir kommen sie zweimal und sehen in die Schublade. Den zweiten Boden finden sie nicht. Darin liegen noch ein Stempel und eine Brille.
+:nachwort
+= druck
+# Was davon stimmt
+> Nach dem 9. November 1938 ließ man viele Männer nur aus den Lagern, wenn sie unterschrieben, dass sie auswandern. Zugleich nahm der Staat ihnen fast alles: Eine Strafsteuer kostete zwanzig Prozent des Vermögens, in vier Raten. Dazu kamen die Reichsfluchtsteuer und eine Abgabe auf das Umzugsgut. Was übrig blieb, lag auf Sperrkonten. Mitnehmen durfte jeder zehn Mark.
+> Ab dem 1. Januar 1939 durften Juden keine Läden mehr führen und mussten die Vornamen Israel oder Sara tragen. In ihre Pässe kam ein rotes J. Im Februar 1939 mussten sie Schmuck und Silber abliefern.
+> Familie Blumenfeld, die genauen Fristen und Preise und deine Schublade sind erfunden. In Wirklichkeit waren es oft noch mehr Papiere.
+` },
+{ id: 'inventar38', ort: 'Berlin', art: 'fest', zeit: '1938-01-10..1938-01-28', bei: 'mit', wenn: 'held = hannes', t: `
+# Fünf Zimmer
+@ treppe | zuehlke38 l nah +buch | du r
+> Im Januar steht ein Herr mit einem Klemmbrett vor deiner neuen Wohnungstür. Er heißt Zühlke und kommt vom Finanzamt. Er putzt sich die Schuhe ab, sehr gründlich, obwohl es noch gar nicht deine Fußmatte ist.
+zuehlke38: Die Familie Marcuse, Kinderarzt, Frau, zwei Kinder. Über Nacht ausgewandert, ohne die Reichsfluchtsteuer zu bezahlen. Der Hausrat gehört jetzt dem Reich. Ich schreibe auf, was es ist.
+> Reichsfluchtsteuer nennt man das Geld, das der Staat von denen verlangt, die er vertreibt. Du hattest gehört, die Leute seien verreist. In der Garderobe hängen noch vier Haken, zwei davon sehr weit unten.
+zuehlke38: Kommen Sie, Herr Wieland. Es sind nur fünf Zimmer.
+! inventar
+:geschickt
+{dann schuld -1, akte +1, folge eva50 1950-02..1951-05}
+@ salon abend | du mr | kiste 40 90 s90
+> Am Donnerstag kommen vierzig Leute und kaufen den Rest. Eine Frau aus dem dritten Stock nimmt die Säuglingswaage, für Kuchen. Am Abend hallt es in den Zimmern, wenn du gehst. Du gehst trotzdem noch einmal durch alle fünf.
+-> nachwort
+:dachboden
+{dann folge eva50 1950-02..1951-05}
+@ treppe nacht | du ml | kiste 66 90 s80
+> Die Kiste steht jetzt hinter dem Schornstein. Du hast ein Tuch darübergelegt. Einmal im Jahr, wenn die Kaminkehrer kommen, denkst du daran. Dann denkst du: Ich hebe es nur auf.
+-> nachwort
+:irre
+{dann akte +1, geld -1, folge eva50 1950-02..1951-05}
+@ amt +schreibtisch | zuehlke38 l +brief | du r
+> Die Fragen dauern einen Vormittag. Warum schickt man einer Familie nach, was sie nicht mehr besitzt? Du sagst, du hättest aufgeräumt. Er schreibt es hin. Die Puppe und das Album liegen auf seinem Tisch, mit je einer Nummer. Die Strafe ist genauso hoch wie der Schätzpreis.
+-> nachwort
+:leer
+{dann schuld +1, geld +1, folge eva50 1950-02..1951-05}
+@ salon abend +tisch | du mr
+> Am Donnerstag kommen vierzig Leute und kaufen den Rest. Es ist wie auf einem Jahrmarkt, nur leiser. Danach gehört die Wohnung dir. Die Fußmatte tauschst du noch am selben Abend aus.
+{wenn hier.inventar_fluegel}> Manchmal stellst du ein Glas auf den Flügel. Spielen kannst du nicht. Einmal schlägst du ein Kinderbuch voll Noten auf. „Eva, nicht so laut“, steht da mit Bleistift, und du nimmst das Glas wieder herunter.
+-> nachwort
+:ertappt
+{dann akte +1, geld -1, folge eva50 1950-02..1951-05}
+@ amt +schreibtisch | zuehlke38 l +brief | du r
+> Du darfst die Wohnung behalten. Man rechnet dir nur an, dass du neu bist. Auf dem Blatt, das Zühlke anlegt, steht „Unterschlagung zum Nachteil des Reiches“. Gemeint sind eine Puppe und ein Hörrohr.
+:nachwort
+= druck
+# Was davon stimmt
+> Wer das Land verließ, musste seit 1931 eine Reichsfluchtsteuer zahlen. Gedacht war sie einmal gegen Steuerflucht. Ab 1934 galt sie schon für Vermögen ab 50 000 Mark, und ein Viertel davon war fällig. So wurde daraus eine Steuer auf Verfolgung. Wer ohne zu zahlen ging, wurde gesucht, und der Staat nahm, was er zurückließ.
+> Im Großen räumten die Finanzämter die Wohnungen erst ab Oktober 1941 leer, als die Deportationen begannen. Familie Marcuse, Herr Zühlke und diese Wohnung sind erfunden.
 ` },
 { id: 'jonas_gehen', ort: 'Berlin', zeit: '1936-09..1939-08', wenn: 'jonas.lebt & jonas.kennt & !jonas_draussen & !bei.ausland & !bei.haft', gew: 1, t: `
 @ lazarett | jonas l arzt muede | du r

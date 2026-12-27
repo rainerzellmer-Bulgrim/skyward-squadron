@@ -1,5 +1,5 @@
 // Wege des Probepiloten durch Akt VIII (1936 bis 1939). Schreibweise wie in probepilot.mjs.
-export const STN37 = { tetuan: 'lbr', zivil: 'condj', manzanares: 'rep', schwarm: 'condj', guernica: 'condk', pyrenaeen: 'fremd', schildkroete: 'heim', sturz: 'test', blumen: 'einm', stempelflug: 'retter', pragflug: 'lh39', vorfuehrung: 'ers', meldung: 'condk', stempel: 'retter', inventar: 'mit', appell: 'lg', liverpool: 'ex39' };
+export const STN37 = { tetuan: 'lbr', zivil: 'condj', manzanares: 'rep', schwarm: 'condj', guernica: 'condk', pyrenaeen: 'fremd', schildkroete: 'heim', sturz: 'test', blumen: 'einm', stempelflug: 'retter', pragflug: 'lh39', vorfuehrung: 'ers', bericht: 'condk', papiere: 'retter', inventar: 'mit', appell: 'lg', liverpool: 'ex39' };
 const Z = (liste, f) => Object.fromEntries(liste.map(([n, soll, w = [], wahl]) => [n, { soll, w, wahl, f: S => f(S, n) }]));
 export const wege37 = ({ F, RAD, weit, gas, zu, runter, heimkehr, notfeld, feldbei, neben, drueber, wirf, wegen, kampf }) => {
   /* Große Maschinen: weite Kurven, früh das Gas weg */
@@ -24,4 +24,40 @@ export const wege37 = ({ F, RAD, weit, gas, zu, runter, heimkehr, notfeld, feldb
     if (n === 'zurück') return feldbei(S, -1300, -900, 700); if (n === 'wolke') return kurs(S, 2, p.y > 3250 ? 100 : 230 - H, .6); const weg = [[520, 900], [790, 1330], [1130, 1600], [1700, 1880], [2290, 2180], [2650, 2580], [2800, 3000], [2600, 3640], [1500, 4100]]; S.pi ??= 0; if (weit(p, weg[S.pi]) < 230 && S.pi < 8) S.pi++; return zu(S, ...weg[S.pi], Math.max(38, 78 - H)); }),
   vorfuehrung: Z([['schön', ['heim', 'not'], ['vorf_schoen']], ['wahr', ['heim'], ['vorf_wahr']], ['ohne', ['heim', 'not', 'bruch']]], (S, n) => { const w = S.w, p = S.p; if (w.vorm_) return runter(S, -450, 60, 90); if (n === 'wahr' && w.schief_) return gas(S, 0, { x: 0, y: 0 }); if (!w.oben) { const E = kurs(S, 90, 100, 1); if (n !== 'ohne' && S.knopf && p.v > p.m.vs * .5) E.knopf = 1; return E; } const o = S.D.orte.trib; if (S.rt === undefined && p.x < 1500) return zu(S, 2200, 200, 100); S.rt = 1; return zu(S, ...o, 100); }),
 }; };
-export const hand37 = () => ({});
+/* Werkbank */
+const berichte = (S, wie) => {
+  if (S.endet) return {}; if (S.ph === 'zurueck') return { weiter: 1 }; if (S.ph === 'angebot') return { nebel: wie === 'nebel' ? 1 : 0 }; if (S.ph !== 'schreib' || S.t % .5 > .06) return {};
+  const soll = wie === 'klug' ? [1, 0, 1, 0, 0, 2] : wie === 'wahr' ? S.runde ? [1, 0, 1, 0, 0, 0] : [2, 2, 2, 2, 2, 2] : wie === 'fremd' ? BR0(S.runde) : [0, 0, 0, 0, 0, 0]; if (wie !== 'glatt' && !S.blau && !S.kopie) return { blau: 1 };
+  const i = soll.findIndex((k, j) => S.z[j] !== k && !S.rot[j][k]); return i < 0 ? { abgeben: 1 } : { zeile: i };
+}, papierer = (S, wie) => {
+  if (S.endet || S.ph === 'grenze' || S.t % .4 > .05) return {}; if (S.ph === 'karte') return S.karte === 'kinder' ? { kinder: wie === 'kinder' || wie === 'traege' ? 1 : 0 } : { weiter: 1 }; const r = S.runde, gilt = (k, q = r) => S.p[k].some(b => b.da <= q && b.bis >= q), wart = k => S.p[k].find(b => b.da > r), kost = k => k === 'liste' ? 600 + (S.hab.bank ? 300 : 0) : k === 'karte' ? S.kz ? 240 : 480 : { steuer: 4200, pass: 40, visum: 90 }[k] || 0, tu = k => S.wahl === k ? { geh: 1 } : { wahl: k };
+  const alle = ['namen', 'buerg', 'unbed', 'pass', 'liste', 'visum', 'karte'].every(k => gilt(k)); if (alle && wie !== 'kinder') return { fahr: 1 }; if (!S.gang) return { weiter: 1 }; if (wie === 'traege') return S.hab.klavier ? tu('klavier') : { weiter: 1 };
+  if (S.hab.laden && !(wie === 'arm')) return tu('laden'); const da = k => gilt(k) || wart(k), geld = k => S.kasse >= kost(k), vis = wart('visum')?.da ?? (gilt('visum') ? r : 99), los = Math.min(...['visum'].map(() => vis));
+  if (!da('steuer') && geld('steuer')) return tu('steuer'); if (!da('buerg')) return tu('buerg'); if (r >= 1 && !da('namen')) return tu('namen');
+  if (wie === 'falsch' && S.stempel) { for (const k of ['unbed', 'liste', 'visum']) if (S.p[k].some(b => b.bis < r) && !gilt(k)) return S.wahl === k ? { faelsch: 1 } : { wahl: k }; }
+  if (gilt('unbed') && gilt('namen') && !da('pass') && geld('pass')) return tu('pass'); if (gilt('pass') && gilt('buerg') && !da('visum') && geld('visum')) return tu('visum');
+  if (gilt('steuer') && !da('unbed') && (!da('pass') || los <= r + 2 || wie === 'falsch' && !da('liste'))) return tu('unbed'); if (gilt('unbed') && !da('liste') && (los <= r + 2 || wie === 'falsch') && geld('liste')) return tu('liste'); if (gilt('visum') && !gilt('karte') && geld('karte')) return tu('karte');
+  for (const k of ['silber', 'klavier', ...(r > 2 && S.kasse < 1000 ? ['spar', 'bank'] : [])]) if (S.hab[k]) return tu(k); return { weiter: 1 };
+}, BR0 = n => [0, 1, 2, 3].map(i => i === n ? 2 : 0).concat(0, 0);
+const inventarer = (S, wie) => {
+  if (S.endet || S.t % .4 > .05) return {}; if (S.ph === 'rahmen') return { rahmen: wie === 'gier' ? 0 : 1 }; if (S.ph === 'kiste') return { wohin: wie === 'dach' ? 'dach' : wie === 'irre' ? 'haifa' : S.spur.strasse ? 'amsterdam' : 'dach' }; if (S.ph !== 'zimmer') return {};
+  const D = PIV[S.z], o = D.filter(d => !S.los[d]); if (!o.length) return { weiter: 1 }; const klein = d => /hoerrohr|leuchter|besteck|atlas|puppe|heft|album/.test(d);
+  if (wie === 'gier') { const d = o.find(q => /fluegel|pelz|radio/.test(q)) || o[0]; return S.wahl !== d ? { wahl: d } : { kaufen: 1 }; }
+  const d = o.find(klein) || o.find(q => !S.gesehen[q]) || o[0]; if (S.wahl !== d) return { wahl: d }; if (S.blick === d && !S.gesehen[d]) return {}; if (klein(d) && wie === 'frech') return S.auge === 1 ? { beiseite: 1 } : {}; if (klein(d) && (S.gesehen[d] || S.schreibt === d && S.zt > 7)) return S.auge === 0 ? { beiseite: 1 } : {}; return S.gesehen[d] ? {} : { ansehen: 1 };
+}, PIV = [['hoerrohr', 'tisch', 'waage'], ['fluegel', 'uhr', 'leuchter'], ['besteck', 'bild', 'radio'], ['atlas', 'puppe', 'heft'], ['pelz', 'album', 'bett']];
+const appeller = (S, wie) => {
+  if (S.endet) return {}; const frei = S.nah < .06, halt = z => ({ neig: Math.max(-1, Math.min(1, (z - S.x) * 5 - S.vx * 2.2)) }); if (wie === 'steif') return halt(0); if (wie === 'fern') return halt(.0 - (S.lx > .2 ? .55 : 0));
+  if (wie === 'umfallen') return { neig: 1 }; const ziel = S.lx > .1 ? frei ? -Math.min(.6, S.lx * 1.5) : S.lx > .55 ? -.4 : -.13 : 0, E = halt(ziel); if (S.nah < .01 && S.redet <= 0 && S.lk < .7 && !S.antwort && S.t > 6) E.fluester = 1; return E;
+};
+const liverpooler = (S, wie) => {
+  if (S.endet || S.t % .5 > .05) return {}; if (S.ph !== 'halle') return { antw: wie === 'sanft' ? 0 : 1 }; const P = [['hans', 'penrose'], ['lea', 'cohen'], ['kurt', 'hollis'], ['mimi', 'wells'], ['inge', 'dale']]; if (wie === 'schlaf') return {};
+  if (wie === 'liste') { const L = [['hans', 'penrose'], ['kurt', 'cohen'], ['lea', 'hollis'], ['fritz', 'wells'], ['mimi', 'dale'], ['kurt', 'penrose'], ['hans', 'hollis']], q = L[(S.falsch + Object.keys(S.da).length) % 7]; if (S.falsch > 7) return { bus: 1 }; if (S.fort[q[0]] || S.da[q[1]]) { S.falsch++; return {}; } return S.kind !== q[0] ? { kind: q[0] } : S.gross !== q[1] ? { gross: q[1] } : { seil: 1 }; }
+  const q = P.find(p => !S.fort[p[0]]); if (!q) return {}; return S.kind !== q[0] || S.g[q[0]] < 2 ? { kind: q[0] } : S.gross !== q[1] ? { gross: q[1] } : { seil: 1 };
+};
+export const hand37 = () => ({
+  bericht: { klug: { soll: ['lesbar'], w: ['bericht_lesbar', 'durchschlag_klar'], f: S => berichte(S, 'klug') }, wahr: { soll: ['glatt'], w: ['durchschlag_klar'], f: S => berichte(S, 'wahr') }, glatt: { soll: ['glatt'], w: ['bericht_glatt'], f: S => berichte(S, 'glatt') }, nebel: { soll: ['nebel'], w: ['bericht_nebel'], f: S => berichte(S, S.runde ? 'nebel' : 'wahr') }, fremd: { soll: ['fremd'], w: ['bericht_fremd'], f: S => berichte(S, 'fremd') } },
+  papiere: { klug: { soll: ['alle'], w: ['papiere_alle'], f: S => papierer(S, 'klug') }, kinder: { soll: ['kinder'], w: ['papiere_kinder', 'papiere_kinderzug'], f: S => papierer(S, 'kinder') }, traege: { soll: ['kinder'], w: ['papiere_kinder'], f: S => papierer(S, 'traege') }, arm: { soll: ['alle', 'keiner'], w: [], f: S => papierer(S, 'arm') }, falsch: { soll: ['alle', 'gefasst'], w: [], f: S => papierer(S, 'falsch') } },
+  inventar: { sorg: { soll: ['geschickt'], w: ['inventar_geschickt', 'inventar_heft', 'inventar_rahmen'], f: S => inventarer(S, 'sorg') }, dach: { soll: ['dachboden'], w: ['inventar_dachboden'], f: S => inventarer(S, 'dach') }, irre: { soll: ['irre'], w: ['inventar_irre'], f: S => inventarer(S, 'irre') }, gier: { soll: ['leer'], w: ['inventar_fluegel', 'inventar_gestrichen'], f: S => inventarer(S, 'gier') }, frech: { soll: ['ertappt'], w: ['inventar_ertappt'], f: S => inventarer(S, 'frech') } },
+  appell: { gut: { soll: ['stehen'], w: ['appell_steht', 'appell_tochter'], f: S => appeller(S, 'gut') }, steif: { soll: ['gefallen'], w: ['appell_gefallen'], f: S => appeller(S, 'steif') }, umfallen: { soll: ['selbst'], w: ['appell_selbst'], f: S => appeller(S, 'umfallen') }, fern: { soll: ['gemeldet', 'gefallen', 'stehen'], w: [], f: S => appeller(S, 'fern') } },
+  liverpool: { klug: { soll: ['alle'], w: ['liverpool_alle', 'liverpool_zusammen', 'liverpool_wahr'], f: S => liverpooler(S, 'klug') }, sanft: { soll: ['alle'], w: ['liverpool_getrennt', 'liverpool_sanft'], f: S => liverpooler(S, 'sanft') }, liste: { soll: ['spaet', 'einige'], w: ['liverpool_einige'], f: S => liverpooler(S, 'liste') } },
+});

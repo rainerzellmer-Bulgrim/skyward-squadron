@@ -20,6 +20,7 @@ const LUEGE = f => `
 `;
 K2.akt({ nr: 13, titel: 'Der Fragebogen', zeit: '1945-06..1955', frage: 'Bemerkungen',
 fakten: {
+  klopse: 'Lorenz hat dir das Rezept für Königsberger Klopse gesetzt. Kapern erst zum Schluss.',
   hanna_wahr: 'Du hast Hanna Liebrecht erzählt, wie ihr Vater am 10. November 1938 aus deinem Wagen gestiegen ist.', hanna_schuld: 'Du hast Hanna Liebrecht gesagt, dass du in jener Nacht hättest Gas geben können.', fahrgeld_stimmt: 'Hanna Liebrecht hat dir nach neun Jahren die zwei Mark gebracht, die ihre Großmutter dir zu wenig gegeben hatte.', fahrgeld_zurueck: 'Hanna Liebrecht wollte dir nach neun Jahren zwei Mark nachzahlen. Du hast sie nicht genommen.', loeffel_wolff: 'Du hast Hanna Liebrecht den Löffel der Familie Wolff gegeben.',
   mahnung_zurueck: 'Du hast ein Buch aus Madrid nach achtzehn Jahren zurückgegeben, samt der Kugel.', mahnung_wartet: 'Du hast ein Buch aus Madrid, das du erst zurückgibst, wenn Franco weg ist.', mahnung_seite: 'In deinem Regal steht ein Kant mit einer Kugel darin.',
   rheindorf: 'Auf deinem Fensterbrett steht eine Brandbombe aus Guernica, die nicht gebrannt hat.', nummern: 'In deiner Schublade liegt die Nummer, mit der Ruth 1939 nach England gefahren ist.',
@@ -522,6 +523,175 @@ wuttke46: SA. Sturmmann. Vorher Schließer im Columbia-Haus. Aber da war ich nur
 ?> Wuttke hört auf zu strahlen. „Der alte Wieland“, sagt er leise. „Der hat nie geschrien. Das hat mich so wütend gemacht.“ Danach möchte er nichts Gutes mehr über irgendjemanden sagen.
 ? „Ich kenne den Mann nicht.“ {luegen +1}
 ?> „Doch!“, sagt er. „Doch, das Gewitter!“ Er hat Tränen in den Augen. Der Gerichtsdiener führt ihn hinaus, sehr vorsichtig, am Ellbogen.
+` },
+{ id: 'durchschlag46', ort: 'Vor der Kammer', art: 'folge', zeit: '1946-03..1950', bei: 'bogen', wenn: 'held = hannes & hannes.lebt', t: `
+# Acht Wörter
+@ gericht | oberst46 l nah | anwalt46 ml +brief | richter 58 weit | du r
+> Diesmal geht es nicht um dich. Der Oberst aus Burgos sitzt vor der Kammer, in einem Mantel, an dem man noch sieht, wo die Schulterstücke waren. Er möchte seine Pension. Du bist als Zeuge geladen.
+anwalt46: Mein Mandant soll 1937 an der Zerstörung von Guernica beteiligt gewesen sein. Das ist unmöglich. Am 26. April ist wegen Nebels nicht geflogen worden.
+{wenn bericht_nebel}> Er legt ein Blatt auf den Tisch. Es ist ein einziger Satz, acht Wörter lang. Darunter steht dein Name.
+{wenn bericht_lesbar}> Der Vorsitzende hat ein anderes Blatt. Es lag in einem Keller in Berlin, dein Name steht darunter. Er liest die sechs Zeilen vor. Dann liest er sie noch einmal, langsamer.
+{wenn bericht_glatt}> Der Vorsitzende hat ein anderes Blatt. Es lag in einem Keller in Berlin, dein Name steht darunter. Er liest die sechs Zeilen vor. Dann dreht er es um, ob auf der Rückseite noch etwas steht.
+{wenn bericht_fremd}> Der Vorsitzende hat ein anderes Blatt. Es lag in einem Keller in Berlin. „Vorbildlich“, liest er vor. Darunter steht dein Name. Geschrieben hast du davon kein Wort.
+{wenn durchschlag_klar | durchschlag_matt}@ gericht | merz46 l nah +buch | richter 60 weit | du r
+{wenn durchschlag_klar | durchschlag_matt}> In der letzten Reihe sitzt Merz, dein Beobachter. Auf den Knien hält er einen alten Reiseführer, und er sieht dich an.
+richter: Herr Wieland, Sie waren damals in Burgos. War am 26. April 1937 Nebel?
+?? Der Oberst blickt geradeaus, als ginge ihn das Wetter nichts an. Was sagst du?
+{wenn durchschlag_klar | durchschlag_matt}? Merz zunicken, damit er den Durchschlag bringt. {durchschlag_gezeigt, schuld -2, nerven +1} -> blatt
+? „Nein. Man konnte bis zum Meer sehen.“ {schuld -1} -> meer
+? „Ja. Es war Nebel.“ {nebel_bezeugt, luegen +1, schuld +2} -> nebel
+:blatt
+@ gericht | richter l nah +brief | merz46 mr | oberst46 r angst
+{wenn durchschlag_klar}> Der Vorsitzende hält das dünne Papier gegen das Fenster. Die Schrift ist blau und ein wenig verwischt. Er liest vor, was an diesem Montag war. Es sind nur sechs Zeilen.
+{wenn durchschlag_matt}> Der Vorsitzende hält das dünne Papier gegen das Fenster. Viel steht nicht darauf. Aber von Nebel steht auch nichts darauf.
+oberst46: Dieses Schriftstück habe ich nie gesehen.
+merz46: Doch. Das Rote ist von Ihnen.
+> Der Oberst wird Mitläufer, wie fast alle. Seine Pension bekommt er, nur etwas später. In der Akte liegt jetzt ein blaues Blatt, für den Nächsten, der fragt. Merz trägt den leeren Reiseführer wieder nach Hause.
+-> ende
+:meer
+@ gericht | anwalt46 l nah | oberst46 ml | du r
+anwalt46: Das ist eine Erinnerung, Herr Zeuge. Erinnerungen sind neun Jahre alt. [bericht_nebel ? Wir haben ein Papier, und zwar von Ihnen. | Wir haben ein Schreiben aus Salamanca.]
+> Der Vorsitzende notiert: Wetter strittig. Der Oberst wird Mitläufer. Auf dem Flur grüßt er dich nicht. Es ist das erste Mal, dass dir das etwas ausmacht, und zwar im Guten.
+-> ende
+:nebel
+@ gericht | oberst46 l nah reicht froh | du r
+> Der Oberst nickt, wie er damals genickt hat, als eine Zeile endlich glatt war. Auf dem Flur gibt er dir eine Zigarre. Sie ist amerikanisch und schmeckt nach nichts.
+{wenn durchschlag_klar | durchschlag_matt}> Merz ist schon gegangen. Der Reiseführer liegt noch auf der Bank. Du schlägst ihn bei den Markttagen auf. Das Blatt ist blau und dünn und in deiner Schreibweise.
+:ende
+` },
+{ id: 'gerda46', ort: 'Berlin', art: 'folge', zeit: '1946-04..1947-12', held: 'alle', wenn: '!bei.haft & !bei.fern', t: `
+{wenn !papiere_alle & !papiere_kinder & !papiere_kinderzug}-> wand
+# Brille
+@ treppe | gerda46 l nah | du r
+> Eine junge Frau in englischer Uniform steht vor der Tür. Auf ihrer Schulter ist ein Schild aufgenäht, Interpreter, Dolmetscherin. Sie sieht an dir vorbei in die Küche, zur Schublade neben dem Herd.
+gerda46: Klemmt die immer noch?
+> Es ist Gerda Blumenfeld. Sie war elf, als sie in deinem Keller auf einem zugedeckten Klavier geübt hat, damit es keiner hört.
+{wenn papiere_alle}-> beisammen
+gerda46: Der letzte Brief ist vom Oktober 1941. Fünfundzwanzig Wörter, mehr hat das Rote Kreuz nicht befördert. „Wir verreisen. Vater nimmt Werkzeug mit.“ Heinz wollte damals wissen, wohin.
+{wenn papiere_gefasst}> Der Vater war da schon tot. Die Mutter hatte es im selben Brief geschrieben, aber so, dass man es erst beim dritten Lesen verstand. Sachsenhausen, im Winter davor.
+> Sie hat im Dienst eine Liste gefunden. Ein Zug vom 24. Oktober 1941, Bahnhof Grunewald, nach Litzmannstadt, in das Ghetto im besetzten Łódź. [papiere_gefasst ? Ihre Mutter hatte die Nummer 412. | Ihre Eltern hatten die Nummern 411 und 412.] Danach kommt nichts mehr.
+@ kueche +tisch | gerda46 l nah sitzt | du r sitzt
+gerda46: Sie haben die Papiere gemacht. Ich muss das für mich wissen, nicht für die Akte. Welches hat gefehlt?
+?? Sie hat einen Bleistift in der Hand. Was sagst du?
+? „Keins. Es waren alle da. Nur nie am selben Tag.“ {schuld -1}
+?> Sie schreibt es auf wie einen Satz, den sie übersetzen muss. Dann streicht sie ihn durch. „Das gibt es auf Englisch nicht“, sagt sie.
+? „Ich war zu langsam.“ {nerven +1, schuld -1}
+?> Sie schüttelt den Kopf. „Sie waren einer“, sagt sie. „Auf der anderen Seite saßen acht Ämter.“
+? Die Schublade aufmachen und ihr die Brille geben. {schuld -1, nerven -1}
+?> „Die hat er geschliffen“, sagst du. Sie setzt sie auf und sieht zum Fenster. „Davon wird man ja blind“, sagt sie. Als sie unten über die Straße geht, hat sie sie immer noch auf.
+-> ende
+:beisammen
+@ kueche +tisch | gerda46 l nah reicht | du r
+{wenn papiere_schleifbank}gerda46: Vater schleift wieder, in Manchester, in einer Garage. Im Krieg waren es Linsen für Zielgeräte. Er sagt, bei jeder hat er gedacht: Hoffentlich nicht auf den Keller.
+{wenn !papiere_schleifbank}gerda46: Vater packt in Manchester Brillen in Kartons, in einer Fabrik. Er sagt, sie sind schlecht geschliffen. Er sagt es jeden Tag, darum lassen sie ihn nur packen.
+gerda46: Mutter zählt immer noch bis vier, wenn wir irgendwo einsteigen. Und Heinz will Flugzeuge bauen. Ausgerechnet.
+> Dann legt sie ein Etui auf den Tisch.
+gerda46: Das ist von ihm. Er sagt, die alte muss jetzt zu schwach sein. Er hat geraten, wie stark.
+?? Das Etui liegt zwischen euch. Was tust du?
+? Die neue Brille aufsetzen. {brille_neu, nerven -1}
+?> Auf einmal hat jeder Ziegel auf der anderen Straßenseite eine Kante. „Er hat gut geraten“, sagst du. „Er hatte sieben Jahre Zeit zum Raten“, sagt sie.
+? „Sagen Sie ihm, die alte geht noch.“ {brille_alt, nerven -1}
+?> „Das glaubt er mir nie“, sagt sie. Also holst du sie. Ein Bügel ist mit Draht geflickt. Gerda zeichnet den Draht in ihr Dienstbuch ab, als Beweis.
+-> ende
+:wand
+# Haken
+@ buero +tisch | alte l +brief kopftuch | herr 62 weit | dame 74 weit | du r
+> Bei der Jüdischen Gemeinde in der Oranienburger Straße hängen Zettel an der Wand, einer über dem anderen. Wer hat gesehen, wer weiß etwas, zuletzt wohnhaft. Auf dem Tisch liegen Listen. Man hat sie aus den Büros geholt, in denen damals alles aufgeschrieben wurde.
+{wenn papiere_gefasst}> Blumenfeld, Kurt Israel, steht auf einer anderen Liste, Sachsenhausen, im Winter 1940. Die drei anderen stehen untereinander.
+{wenn !papiere_gefasst}> Blumenfeld, Kurt Israel. Blumenfeld, Else Sara. Die Kinder stehen darunter.
+> Gerda, vierzehn. Heinz, neun. Es ist der Zug vom 24. Oktober 1941 nach Litzmannstadt, in das Ghetto im besetzten Łódź. Hinter jedem Namen ist ein Haken. Die Haken sind sehr ordentlich.
+?? Die Frau hinter dem Tisch fragt, ob du zur Familie gehörst. Was sagst du?
+? „Sie haben bei mir im Keller gewohnt.“ {schuld -1}
+?> Sie nimmt eine Karte und schreibt es auf, mit Straße und Monat. „Irgendwann fragt jemand“, sagt sie. „Dann ist es gut, wenn es dasteht.“
+? „Nein. Ich habe nur die Papiere gemacht.“ {nerven +1}
+?> „Welche?“, fragt sie. „Alle acht“, sagst du. Sie legt den Stift hin. „Acht“, sagt sie. „Für den Zug hat eins genügt.“
+:ende
+` },
+{ id: 'eva50', ort: 'Berlin-Wilmersdorf', art: 'folge', zeit: '1950-02..1951-06', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern & !bei.england & !bei.ausland', t: `
+# Ortstermin
+@ treppe | zuehlke50 l nah +buch | eva50 ml | du r
+> Im Westen Berlins können Menschen, die unter Hitler beraubt wurden, ihre Sachen zurückverlangen. Sie müssen sie nur beschreiben können. Du bekommst Post vom Amt: Ortstermin in Wilmersdorf, zweiter Stock. Das Haus steht noch, als einziges in der Reihe. In den fünf Zimmern wohnen drei Familien.
+> Vor der Tür putzt sich jemand gründlich die Schuhe ab.
+zuehlke50: Herr Wieland! Das ist ja eine Freude. Ich mache jetzt die Rückgabe. Ich kenne die Sachen ja.
+> Es ist dasselbe Klemmbrett. Er liest die Liste vor, seine eigene, fünfzehn Posten, und nennt zu jedem den Schätzpreis. Neben ihm steht eine junge Frau mit Baskenmütze und hakt nichts ab.
+eva50: Eva Marcuse. Meine Eltern und mein Bruder sind 1943 in Amsterdam abgeholt worden. Ich war gerade unten im Käseladen, und Betty hat gesagt, ich sei ihre.
+{wenn inventar_geschickt & inventar_heft}eva50: 1938 kam eine Kiste, ohne Absender. Darin war mein Schulheft. Ich wollte Kinderärztin werden, und die Lehrerin hat in Rot danebengeschrieben: Unwahrscheinlich. Ich bin im dritten Semester.
+{wenn inventar_geschickt & !inventar_heft}eva50: 1938 kam eine Kiste, ohne Absender. Vater hat gesagt: In Berlin gibt es noch einen. Er hat nicht gesagt, einen was.
+eva50: Sie haben danach hier gewohnt. Sie waren dabei, als er das aufgeschrieben hat. Wie war das?
+?? Zühlke hat den Stift schon angesetzt. Was sagst du ihr?
+? Ihr erzählen, wie es war, Zimmer für Zimmer. {liste_wahr, schuld -2, nerven +1}
+?> Es dauert eine Stunde. Du fängst mit den vier kleinen Stühlen vor dem Sprechzimmer an. Zühlke schreibt mit, bis er merkt, dass er selbst darin vorkommt.
+{wenn inventar_fluegel}? „Den Flügel habe ich noch. Er gehört Ihnen.“ {liste_wahr, schuld -2, geld -1}
+?> „Ich habe kein Zimmer, in das er passt“, sagt sie. Abgeholt wird er für eine Schule in Schöneberg. Sie behält nur die Noten. „Nicht so laut“, liest sie. „Das war ich gar nicht. Das war immer Peter.“
+{wenn inventar_dachboden}? „Auf dem Dachboden steht noch eine Kiste.“ {liste_wahr, schuld -2, nerven -1}
+?> Hinter dem Schornstein steht sie, unter dem Tuch, das du daraufgelegt hast. Zühlke will sie öffnen und aufschreiben, was darin ist. „Nein“, sagt Eva Marcuse. Sie trägt sie allein hinunter, mit beiden Armen.
+? „Das steht doch alles auf der Liste.“ {liste_schweigt, schuld +1}
+?> Zühlke nickt dir dankbar zu. Sie nickt auch, sehr höflich. „Ja“, sagt sie. „Das hat der Hausmeister auch gesagt.“
+{wenn inventar_rahmen}> An der Tür zum Kinderzimmer bleibt sie stehen. Die Striche sind noch da. Sie stellt sich mit den Fersen an das Holz und legt sich die Hand flach auf den Kopf. „Haben Sie einen Bleistift?“, fragt sie. Dann steht da: 1950. Neben Peters letztem Strich macht sie nichts.
+{wenn !inventar_rahmen}> An der Tür zum Kinderzimmer bleibt sie stehen. Der Rahmen ist weiß, mehrere Schichten dick. Sie kratzt mit dem Daumennagel daran, bis ein Strich herauskommt, und dann eine Zahl. „Bleistift geht nicht weg“, sagt sie zu Zühlke. Er schreibt es auf, weil er nicht weiß, was er sonst tun soll.
+= druck
+# Was davon stimmt
+> In West-Berlin galt seit Juli 1949 ein Gesetz über die Rückgabe von geraubtem Besitz. Die Listen, mit denen die Finanzämter den Hausrat aufgenommen hatten, waren nun oft der einzige Beweis. Aus Hannover ist belegt, dass in der Behörde, die danach zuständig war, auch Leute aus der alten Verwertungsstelle saßen.
+> Aus den Niederlanden wurden 1942 bis 1944 mehr als hunderttausend jüdische Menschen in die Lager gebracht, die meisten über Westerbork. Eva Marcuse und Herr Zühlke sind erfunden.
+` },
+{ id: 'lorenz46', ort: 'Berlin', art: 'folge', zeit: '1946-03..1947-10', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
+# Kapern erst zum Schluss
+@ stube | lorenz46 l nah +umschlag | du r
+> Der Mann in der Tür atmet, als zählte er. Daran erkennst du ihn, noch bevor er die Mütze abnimmt. An den Händen hat er Druckerschwärze.
+{wenn appell_gemeldet}> Er hinkt ein wenig. Zwei Zehen hat er auf dem Appellplatz gelassen, sagt er, die anderen acht habe er gegen den Willen der Verwaltung behalten.
+lorenz46: Zwölf Jahre, wenn man das Moor mitzählt. Jetzt setze ich wieder, Zeitung und Fahrpläne. Bei den Fahrplänen muss man lügen, es fahren ja keine Züge.
+{wenn appell_tochter}lorenz46: Die Wokrenterstraße gibt es nicht mehr, seit dem April zweiundvierzig. Grete war im Keller vom Nachbarhaus. Die Adresse kannst du also vergessen.
+{wenn appell_tochter}> „Neun“, sagst du. Da lacht er, zum ersten Mal, seit du ihn kennst.
+> Er zieht ein Blatt aus dem Umschlag, noch ein wenig feucht. Er hat es nachts gesetzt, in einer Schrift mit Schnörkeln. Königsberger Klopse, für vier Personen. Zwei Pfund Fleisch, vier Eier, ein Becher Sahne. Auf der Rückseite steht ein russischer Befehl über die Abgabe von Radios.
+lorenz46: Fleisch habe ich keins. Eier auch nicht. Aber ich dachte, wir kochen das mal.
+?? Er sieht zu deinem Herd. Was tust du?
+? Den Topf holen. {nerven -2, klopse}
+?> Es werden Klopse aus Graupen, altem Brot und einer Zwiebel. Statt Kapern nehmt ihr eingelegte Knospen von Kapuzinerkresse, das hat er im Moor gelernt. Er gibt sie hinein, ganz zum Schluss, und ihr steht beide am Herd, Schulter an Schulter, und keiner sagt etwas dazu.
+? Das Blatt an die Wand hängen. „Das heben wir auf, bis es Fleisch gibt.“ {nerven -1, klopse}
+?> Es hängt jahrelang über dem Herd. Besuch hält es für ein Rezept.
+` },
+{ id: 'grete46', ort: 'Berlin', art: 'folge', zeit: '1946-05..1947-11', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
+# Herzschwäche
+{wenn !appell_tochter}@ ruinen | grete46 l +brief | du r
+{wenn !appell_tochter}> Am Rathaus hängen Zettel. Auf einem steht: Wer hat in Sachsenhausen neben dem Setzer Lorenz gestanden? Eine Woche lang gehst du daran vorbei. In der zweiten Woche steht jemand davor und klebt ihn wieder fest.
+{wenn appell_tochter}@ stube | grete46 l nah +brief | du r
+{wenn appell_tochter}> Sobald du wieder schreiben durftest, hast du nach Rostock geschrieben, in die Wokrenterstraße neun. Es war ein einziger Satz: Ich habe neben ihm gestanden. Neun Jahre nach jenem Sonntag kommt sie selbst.
+> Grete ist dreiundzwanzig. In ihrer Tasche steckt der Brief, den das Lager damals geschickt hat. Er ist vorgedruckt, nur der Name ist mit der Hand eingesetzt.
+grete46: Da steht Herzschwäche. Vater hatte kein schwaches Herz. Er hatte schwache Knie. Bitte, ist er umgefallen, oder hat er gestanden?
+{wenn appell_tochter}?? Er hat dir damals gesagt, was du ihr schreiben sollst. Was sagst du?
+{wenn !appell_tochter}?? Du hast an dem Tag geradeaus gesehen. Was sagst du ihr?
+? „Er hat gestanden.“ {grete_gestanden, nerven +1}
+?> Sie sieht dich lange an. „Das hat er Ihnen aufgetragen“, sagt sie. „So war er.“ Sie nimmt den Satz mit wie einen Mantel, der nicht passt, aber warm ist.
+? „Er ist gefallen. Ich stand daneben und durfte nicht hinsehen.“ {grete_gefallen, schuld -1}
+?> Sie nickt, mehrmals hintereinander. „Danke“, sagt sie. „Alle anderen haben mir gesagt, er hätte gestanden.“
+{wenn appell_tochter}> Beim Gehen fragt sie, worüber man da redet, fünf Stunden lang. Über Klopse, sagst du. Die Kapern erst zum Schluss. Da muss sie sich doch noch einmal setzen.
+` },
+{ id: 'inge46', ort: 'Post aus England', art: 'folge', zeit: '1946-04..1948-06', held: 'alle', wenn: '!bei.haft', t: `
+= brief
+@ turnhalle | inge46 l nah +brief | fritz39 58 weit | pryce39 74 weit
+~ Miss Pryce hat Ihre Adresse noch gehabt. Ich bin Inge Stern, Nummer 113, aus der Turnhalle an der Liverpool Street. Neben mir saß mein Bruder Fritz. Ich bin jetzt sechzehn und schreibe Deutsch nur noch mit Wörterbuch.
+{wenn liverpool_zusammen | liverpool_getrennt}~ Ich konnte damals kein Englisch. Aber was Sie zu Mrs Dale gesagt haben, habe ich mir gemerkt, nur den Klang, wie bei einem Lied. Mit zwölf habe ich es verstanden.
+{wenn liverpool_zusammen}~ They come together or not at all. Beide oder keins. Das habe ich nie gesagt. Mrs Dale hat wirklich nur ein Bett gehabt. Fritz hat drei Jahre am Fußende geschlafen, bis er zu lang war.
+{wenn liverpool_getrennt}~ The girl is ready to go. Das Mädchen kann gehen. Fritz ist in ein Heim gekommen, dann auf einen Hof in Wales. Ich habe ihn 1943 wiedergefunden. Er hat Miss zu mir gesagt.
+{wenn !liverpool_zusammen & !liverpool_getrennt}~ Uns hat an dem Tag keiner ans Seil geholt. Wir sind mit dem Bus gefahren und durften nebeneinander sitzen. In dem Heim waren wir sechs Jahre. Es war nicht schlimm. Es war nur für alle gleich.
+{wenn liverpool_wahr}~ Eins von den anderen Kindern sagt, Sie haben ihm damals die Wahrheit gesagt, dass es keiner weiß. Es sagt, das war gut. Es hat dann nicht jeden Sonntag am Tor gestanden.
+{wenn liverpool_sanft}~ Eins von den anderen Kindern hat zwei Jahre lang jeden Sonntag am Tor gestanden. Ein Mann hatte gesagt: bald.
+~ Mutti hat bis November 1941 geschrieben.
+{wenn liverpool_zusammen}?? Unten steht noch eine Frage: „Haben Sie den Satz erfunden?“ Was schreibst du zurück?
+{wenn liverpool_getrennt}?? Unten steht noch eine Frage: „War es Mrs Dale, die das so gesagt hat, oder waren Sie es?“ Was schreibst du zurück?
+{wenn !liverpool_zusammen & !liverpool_getrennt}?? Unten steht noch eine Frage: „Sie waren der Letzte, der uns etwas auf Deutsch gefragt hat. Was war es?“ Was schreibst du zurück?
+{wenn liverpool_zusammen}? „Ja. Er ist von mir.“ {satz_gestanden, nerven -1}
+?> Es kommt eine Postkarte mit einem gezeichneten Bett, aus dem vier Füße sehen. Darunter steht in einer Jungenschrift, auf Englisch: Guter Satz.
+{wenn liverpool_zusammen}? „Sie haben es gesagt. Mit der Hand. Ich habe nur übersetzt.“ {satz_gestanden, nerven -1}
+?> Zurück kommt ein Foto. Zwei lange junge Leute stehen vor einem Gartenzaun und blinzeln. Man muss genau hinsehen, dann sieht man, dass sie sich an der Hand halten.
+{wenn liverpool_getrennt}? „Sie hat nach einem Kind gefragt. Den Satz habe ich gesagt.“ {satz_gestanden, schuld -2}
+?> Lange kommt nichts. Dann schreibt sie: „Danke. Bisher war es immer keiner.“
+{wenn liverpool_getrennt}? „Ich kann mich nicht erinnern.“ {satz_gelogen, schuld +1}
+?> Sie antwortet sofort, sehr höflich. Das mache nichts. Höflich habe sie in England als Erstes gelernt.
+{wenn !liverpool_zusammen & !liverpool_getrennt}? „Ob ihr zusammengehört.“ {nerven -1}
+?> „Und was haben wir gesagt?“, schreibt sie. Du schreibst zurück: Ja. Es ist der kürzeste Brief, den du je über das Meer geschickt hast.
+{wenn !liverpool_zusammen & !liverpool_getrennt}? „Ich weiß es auch nicht mehr.“ {nerven +1}
+?> „Dann sind wir schon drei“, schreibt sie. „Fritz weiß es auch nicht.“
 ` },
 { id: 'peter46', ort: 'Berlin', art: 'folge', zeit: '1946-02..1947', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.ausland', t: `
 @ stube | peter46 l nah ernst +hut | du r
