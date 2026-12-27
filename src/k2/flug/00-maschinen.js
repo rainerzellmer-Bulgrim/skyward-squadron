@@ -82,7 +82,21 @@ const MASCHINEN = {
   do17: { n: 'Dornier Do 17', vs: KMH(118), vmax: KMH(355), e: 9.2, steig: 4.6, quer: 42, traege: .75, hart: 3, spann: 18, ps: 1500, motor: 'reihe', mannschaft: 3, nick: [15, 26], zaeh: 80 },
   envoy: { n: 'Airspeed Envoy', vs: KMH(96), vmax: KMH(320), e: 10, steig: 4.6, quer: 44, traege: .7, hart: 2.7, spann: 15.95, ps: 700, motor: 'reihe', mannschaft: 2, nick: [16, 26], sanft: 1, zaeh: 40 },
   /* Ein Mensch in der Luft: fällt, bis der Schirm aufgeht, danach pendelt er (siehe schwebt in 01-physik.js) */
-  schirm: { n: 'Heinecke-Fallschirm', vs: KMH(20), vmax: KMH(200), e: 1, steig: 0, quer: 25, traege: .5, hart: 7, spann: 3, ps: 0, motor: 'keiner', mannschaft: 1, schirm: 1, zaeh: 9 },
+/* 1939 bis 1941 */
+  ju87b: { n: 'Junkers Ju 87 B', vs: KMH(110), vmax: KMH(340), e: 7.4, steig: 6.2, quer: 66, traege: .46, hart: 3.1, spann: 13.8, ps: 1200, motor: 'reihe', mannschaft: 2, nick: [32, 82], zaeh: 60, sanft: 1, steil: 1.4, nmax: 8.5 },
+  bf109e: { n: 'Messerschmitt Bf 109 E', vs: KMH(125), vmax: KMH(500), e: 9.8, steig: 15, quer: 80, traege: .23, hart: 2.6, spann: 9.87, ps: 1100, motor: 'reihe', mannschaft: 1, nick: [34, 60], zaeh: 44, sanft: 1 },
+  bf110: { n: 'Messerschmitt Bf 110 C', vs: KMH(140), vmax: KMH(480), e: 10, steig: 10, quer: 64, traege: .44, hart: 2.9, spann: 16.25, ps: 2200, motor: 'reihe', mannschaft: 2, nick: [26, 44], zaeh: 80, sanft: 1 },
+  he111h: { n: 'Heinkel He 111 H', vs: KMH(120), vmax: KMH(400), e: 10, steig: 4, quer: 38, traege: .85, hart: 3, spann: 22.6, ps: 2200, motor: 'reihe', mannschaft: 5, nick: [15, 24], zaeh: 110 },
+  dfs230: { n: 'Lastensegler DFS 230', vs: KMH(76), vmax: KMH(290), e: 11, steig: 0, quer: 40, traege: .85, hart: 3.4, spann: 21.98, ps: 0, motor: 'keiner', mannschaft: 10, nick: [16, 34], zaeh: 34 },
+  ju52k: { n: 'Junkers Ju 52/3m', vs: KMH(98), vmax: KMH(270), e: 9, steig: 3.1, quer: 32, traege: 1.1, hart: 3.6, spann: 29.25, ps: 2170, motor: 'reihe', mannschaft: 4, nick: [14, 24], zaeh: 110 },
+  bue131: { n: 'Bücker Bü 131 „Jungmann“', vs: KMH(75), vmax: KMH(183), e: 8.6, steig: 3.4, quer: 66, traege: .34, hart: 2.8, spann: 7.4, ps: 80, motor: 'reihe', mannschaft: 2, nick: [26, 44], zaeh: 20, sanft: 1 },
+  battle: { n: 'Fairey Battle', vs: KMH(110), vmax: KMH(400), e: 9, steig: 4.6, quer: 48, traege: .7, hart: 3, spann: 16.46, ps: 1030, motor: 'reihe', mannschaft: 3, nick: [18, 30], zaeh: 46 },
+  blenheim: { n: 'Bristol Blenheim', vs: KMH(118), vmax: KMH(428), e: 9.4, steig: 5.4, quer: 50, traege: .62, hart: 3, spann: 17.17, ps: 1810, motor: 'reihe', mannschaft: 3, nick: [18, 30], zaeh: 56 },
+  spitfire: { n: 'Supermarine Spitfire', vs: KMH(117), vmax: KMH(500), e: 10.4, steig: 14, quer: 80, traege: .23, hart: 2.5, spann: 11.23, ps: 1030, motor: 'reihe', mannschaft: 1, nick: [34, 54], zaeh: 42, sanft: 1 },
+  hurricane: { n: 'Hawker Hurricane', vs: KMH(112), vmax: KMH(480), e: 9.6, steig: 12, quer: 78, traege: .25, hart: 3, spann: 12.19, ps: 1030, motor: 'reihe', mannschaft: 1, nick: [32, 52], zaeh: 52, sanft: 1 },
+  wellington: { n: 'Vickers Wellington', vs: KMH(120), vmax: KMH(378), e: 9.6, steig: 3.4, quer: 36, traege: .9, hart: 3, spann: 26.26, ps: 2000, motor: 'reihe', mannschaft: 6, nick: [14, 24], zaeh: 100 },
+  gladiator: { n: 'Gloster Gladiator', vs: KMH(85), vmax: KMH(405), e: 7.8, steig: 11, quer: 78, traege: .23, hart: 2.7, spann: 9.83, ps: 840, motor: 'reihe', mannschaft: 1, nick: [32, 48], zaeh: 36, sanft: 1 },
+    schirm: { n: 'Heinecke-Fallschirm', vs: KMH(20), vmax: KMH(200), e: 1, steig: 0, quer: 25, traege: .5, hart: 7, spann: 3, ps: 0, motor: 'keiner', mannschaft: 1, schirm: 1, zaeh: 9 },
   gleiter: { n: 'Hängegleiter', vs: KMH(30), vmax: KMH(62), e: 5.2, steig: 0, quer: 20, traege: .5, hart: 2.4, spann: 7, ps: 0, motor: 'keiner', mannschaft: 1, lauf: 1 },
 };
 for (const k in MASCHINEN) { // Aus den Eckwerten die Beiwerte: Widerstand (Form d0, Auftrieb k), Schub bei Stillstand t0 und seine Abnahme mit der Fahrt

@@ -29,7 +29,7 @@ test('Flüge: Drehbücher kennen ihre Schritte, Figuren und Orte', () => {
 });
 
 test('Flüge: Zu jedem Teil einer Kolonne gibt es eine Länge und ein Modell', () => {
-  const lies = n => readFileSync(new URL(`../src/k2/flug/${n}.js`, import.meta.url), 'utf8'), KOL = lies('03-regie').match(/const KOL = \{(.*?)\};/)[1], TROSS = ['10-netze', '10-netzspaet', '10-netzz1918', '10-netzz1920'].map(n => lies(n).split(/(?:const TROSS = |Object\.assign\(TROSS, )/).slice(1).join('\n')).join('\n');
+  const lies = n => readFileSync(new URL(`../src/k2/flug/${n}.js`, import.meta.url), 'utf8'), KOL = lies('03-regie').match(/const KOL = \{(.*?)\};/)[1], TROSS = ['10-netze', '10-netzspaet', '10-netzz1918', '10-netzz1920', '10-netzz1940'].map(n => lies(n).split(/(?:const TROSS = |Object\.assign\(TROSS, )/).slice(1).join('\n')).join('\n');
   for (const [id, D] of Object.entries(F.FLUEGE)) if (D.kolonne) for (const a of new Set(D.kolonne.teile({ zahl: { gz: 3 }, w: {} }))) { assert.match(KOL, new RegExp(`\\b${a}: \\d`), `${id}: Länge ${a}`); if (a !== 'luecke') assert.match(TROSS, new RegExp(`\\b${a}(\\(N|: )`), `${id}: Modell ${a}`); }
 });
 

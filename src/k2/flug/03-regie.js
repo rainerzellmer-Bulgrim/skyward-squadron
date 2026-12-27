@@ -18,7 +18,8 @@
    1919 bis 1923: liegen 'reisig' (so liegt da, was als Sack gefallen ist) · S.vereist 1 (der Höhenmesser klemmt) · ring_(S, Füllung, Text, Zeichen, Warnung) im takt zeigt einen Ring oben im Bild · kolTreffer(S) zählt Schüsse auf die Kolonne (beide in 45-post19.js)
    1924 bis 1932: Blindflug, Wolkendecke, Aufwind, Rauchschrift, Katapult, Flattern stehen oben in 04-linie.js
    1933 bis 1936: Leitstrahl, Schleppseil, Banner, Staffel, Flugblätter, Fahrgäste stehen oben in 04-schlepp.js
-   1936 bis 1939: Sturzflug mit Lastvielfachem, Tier in der Kabine, Eis, Starthilfe stehen oben in 04-sturz.js */
+   1936 bis 1939: Sturzflug mit Lastvielfachem, Tier in der Kabine, Eis, Starthilfe stehen oben in 04-sturz.js
+   1939 bis 1941: mehrere Knöpfe zur Auswahl, Brände, Schaufeln, X-Verfahren, Himmelbett, Ringbuch, Sperrballone stehen oben in 04-blitz.js */
 const ZAHL_ = /^-?\d/;
 function ortVon(S, n) { const o = S.D.orte?.[n]; if (o) return o; if (n === 'du') return [S.p.x, S.p.y]; const a = S.andere[n]?.p || S.figuren[n]; if (a) return [a.x, a.y]; if (S.D.figuren?.[n] || S.D.andere?.[n]) return [1e6, 1e6]; throw new Error('Ort unbekannt: ' + n); }
 const weg_ = (a, b, x, y) => Math.hypot(a - x, b - y);
@@ -33,7 +34,7 @@ function gilt(S, c) {
     case 'gegen': return -((p.wx || 0) * Math.sin(p.k) + (p.wy || 0) * Math.cos(p.k)) > n[0]; case 'quer': return Math.abs(p.q) / RAD > n[0]; case 'du': return S.auto.art === 'los';
     case 'kehre': return n[0] < 0 ? S.kehr / RAD <= n[0] : S.kehr / RAD >= n[0]; case 'grund': return r.includes(S.K.grund(p.x, p.y)); case 'weniger': return (S.zahl[r[0]] || 0) < n[1];
     case 'wucht': return (p.wucht || 0) > n[0]; case 'schirmauf': return (p.auf_ || 0) >= 1; case 'peilung': return !!S.peilt?.da; case 'gelandetin': return !!p.boden && r.includes(p.gr || S.K.grund(p.x, p.y));
-    default: { const k = kampfGilt(S, w, r, n) ?? linieGilt(S, w, r, n) ?? schleppGilt(S, w, r, n) ?? sturzGilt(S, w, r, n); if (k === undefined) throw new Error('Bedingung unbekannt: ' + c); return k; }
+    default: { const k = kampfGilt(S, w, r, n) ?? linieGilt(S, w, r, n) ?? schleppGilt(S, w, r, n) ?? sturzGilt(S, w, r, n) ?? blitzGilt(S, w, r, n); if (k === undefined) throw new Error('Bedingung unbekannt: ' + c); return k; }
   }
 }
 const liesAuto = r => { const [art, ...z] = r, n = z.map(Number); return art === 'weg' ? { art, p: Array.from({ length: n.length / 3 | 0 }, (_, i) => n.slice(i * 3, i * 3 + 3)), i: 0 } : art === 'jagt' ? { art, wen: z[0] || 'feind', kann: n[1] || .5 } : art === 'folgt' ? { art, wen: z[0], n: n.slice(1) } : { art, n }; };
@@ -52,11 +53,11 @@ function mach(S, a) {
     case 'umsteigen': p.id = r[0]; p.m = MASCHINEN[r[0]]; p.trimm = 0; p.lahm = 0; p.kraft = 1; p.trimmy = 0; delete p.zelle; S.look = undefined; break; case 'nebel': S.neb = r[0] === 'weg' ? { h: S.neb?.h || 40, d: 0 } : { h: n[0], d: n[1] ?? .95 }; break; case 'fieber': S.fieber = n[0]; break; case 'muede': S.muede = n[0]; if (!n[0]) S.lid = 0; break; case 'tank': S.tank = n[0]; S.tankv ||= n[0]; break;
     case 'maschinist': { const q = S.mo[n[0]]; if (r[1] === 'heil') { q.leck = q.tot = 0; q.t = .5; } else q[r[1]] = 1; break; }
     case 'aussteigen': { S.andere.huelle = { p, auto: liesAuto(['halt']), leute: [], seite: undefined, huelle: 1, look: { ...S.look } }; p.er = null; p.ende = p.ende || 'brennt'; p.endt = 0; p.zug = 1; const o = neueMaschine('schirm', { x: p.x, y: p.y, h: p.h, k: p.k, saat: p.saat }); o.boden = 0; o.v = p.v * .7; o.vz = Math.min(0, p.vz); o.zelle = 9; o.zu = n[0] || 2.2; o.dreh_ = n[1] || 0; S.p = o; S.gas = 0; S.hustet = 0; binde(S); break; }
-    default: if (!linieMach(S, w, r, n, rest) && !schleppMach(S, w, r, n) && !sturzMach(S, w, r, n) && !kampfMach(S, w, r, n, rest)) throw new Error('Anweisung unbekannt: ' + a);
+    default: if (!linieMach(S, w, r, n, rest) && !schleppMach(S, w, r, n) && !sturzMach(S, w, r, n) && !blitzMach(S, w, r, n, rest) && !kampfMach(S, w, r, n, rest)) throw new Error('Anweisung unbekannt: ' + a);
   }
 }
 /* Marschkolonne: Länge der Teile in Metern, Ort auf der Straße */
-const KOL = { zug: 34, marsch: 34, lkw: 13, klavier: 13, lauf: 30, geschuetz: 17, wagen: 13, reiter: 7, luecke: 26, lok: 17, personen: 13, gueter: 9, zeltwagen: 11, filmwagen: 11, kisten: 11, flachrot: 11, flachgelb: 11, flachspirale: 11, flachstreif: 11, flachblau: 11, demo: 34, fluecht: 30 };
+const KOL = { zug: 34, marsch: 34, lkw: 13, klavier: 13, lauf: 30, geschuetz: 17, wagen: 13, reiter: 7, luecke: 26, lok: 17, personen: 13, gueter: 9, zeltwagen: 11, filmwagen: 11, kisten: 11, flachrot: 11, flachgelb: 11, flachspirale: 11, flachstreif: 11, flachblau: 11, demo: 34, fluecht: 30, panzer: 13, sanka: 11, karren: 13, pontonlkw: 13 };
 const kolOrt = (S, s) => streckenort(S.D.kolonne.p, s);
 function streckenort(P, s) { for (let i = 0; i + 3 < P.length; i += 2) { const dx = P[i + 2] - P[i], dy = P[i + 3] - P[i + 1], l = Math.hypot(dx, dy); if (s <= l || i + 5 > P.length) return [P[i] + dx * s / l, P[i + 1] + dy * s / l, Math.atan2(dx, dy)]; s -= l; } }
 const er = (S, was, o = {}) => { S.er[was] = S.t; S.fx.push({ art: was, x: S.p.x, y: S.p.y, h: S.p.h, ...o }); };
@@ -102,7 +103,7 @@ function tick(S, E, dt) {
     if (S.auto.art !== 'los' || E.bx !== undefined) { if (E.bx !== undefined) { S.blick[0] = lage(S.blick[0] + E.bx, -2.6, 2.6); S.blick[1] = lage(S.blick[1] + E.by, -.35, .5); } }
     const k = p.k + S.blick[0]; for (const n of D.suche || []) { const [x, y] = ortVon(S, n), a = Math.abs(winkel(kursZu(p, x, y) - k)); S.blickt[n] = a < .24 ? (S.blickt[n] || 0) + dt : 0; }
   }
-  if (imKampf(S)) kampfTick(S, E, dt); if (!p.zufuss) { linieTick(S, E, dt); schleppTick(S, E, dt); sturzTick(S, E, dt); }
+  if (imKampf(S)) kampfTick(S, E, dt); if (!p.zufuss) { linieTick(S, E, dt); schleppTick(S, E, dt); sturzTick(S, E, dt); blitzTick(S, E, dt); }
   for (const s of S.saecke) { s.vz -= G * dt; s.vx *= 1 - .03 * dt; s.x += s.vx * dt; s.y += s.vy * dt; s.h += s.vz * dt; if (s.h <= 0) { s.weg = 1; if (D.last) { S.einschlag.push({ x: s.x, y: s.y, t: S.t, bombe: 1 }); S.zahl.wuerfe = (S.zahl.wuerfe || 0) + 1; for (const o in D.last.ziele) if (weg_(s.x, s.y, ...ortVon(S, o)) < D.last.ziele[o]) { S.zahl['bombe_' + o] = (S.zahl['bombe_' + o] || 0) + 1; S.er['bombe_' + o] = S.t; } er(S, 'bombe', { x: s.x, y: s.y, h: 0 }); continue; } const d = D.kreis ? weg_(s.x, s.y, D.kreis[0], D.kreis[1]) : 0; S.einschlag.push({ x: s.x, y: s.y, d, t: S.t }); S.zahl.wuerfe = (S.zahl.wuerfe || 0) + 1; if (D.kreis && d <= D.kreis[2]) S.zahl.treffer = (S.zahl.treffer || 0) + 1; er(S, D.kreis && d <= D.kreis[2] ? 'treffer' : 'daneben', { x: s.x, y: s.y, h: 0, d }); } } S.saecke = S.saecke.filter(s => !s.weg);
   for (const n in S.andere) { const a = S.andere[n], q = a.p; if (a.auto.art === 'kunst') { kunst(q, a.auto, dt); continue; } if (a.auto.art === 'staffel') { staffelt(S, n, a, dt); continue; } if (a.huelle && !q.bruch) { stuerzt(S, n, q, dt); if (q.bruch) er(S, 'bruch_' + n, { x: q.x, y: q.y, h: 0, fern: 1 }); continue; } if (a.auto.art === 'halt' && q.boden && q.rollt < .1) { q.rollt = q.v = 0; q.dreh = Math.max(0, q.dreh - dt); continue; } const vor = q.bruch; if (q.bruch) wrack(q, K, dt); else if (a.seite) anderer(S, n, a, dt); else fliege(q, a.auto.an ? { ...steuere(S, q, a.auto), gas: 1 } : steuere(S, q, a.auto), { ...S.wind, boe: 0 }, K, dt); if (q.bruch && !vor) er(S, 'bruch_' + n, { x: q.x, y: q.y, h: q.h, fern: 1 }); }
   if (S.kol) S.kols += (D.kolonne.v || 1.3) * dt; if (!p.zufuss) { S.kehr += winkel(p.k - (S.kalt ?? p.k)); S.kalt = p.k; S.zahl.hoch = Math.max(S.zahl.hoch || 0, p.h); }
