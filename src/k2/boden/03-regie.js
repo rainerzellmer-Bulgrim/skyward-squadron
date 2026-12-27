@@ -5,11 +5,12 @@
        szenen { name: Text wie in den Akten }, ausgaenge [Marken in der Szene], tafel { ausgang: [Titel, Satz] } (hält an und bietet einen neuen Versuch an), ende { y, t } (Ziel für die Meterzahl oben), bericht(S, w, aus) }
      Ohne Waffe (ohne: 1): Rechter Daumen wirft Kohle statt zu schießen, Entdeckte werden gejagt und gefasst (Ausgang gefasst). tarn: 1 heißt, dass aufrechtes Gehen kaum auffällt, scharf (sonst 1), wie genau die Leute hinsehen. Dazu:
        arbeit [{ id, x, y, r, dauer, takt, laut, knopf, wenn, licht }] (was Hannes mit den Händen tut, siehe 01-regeln.js), brav: 1 (nur gehen: kein Hinlegen, kein Werfen, das Gefolge bleibt immer dabei), wurf { n Name, nie: 1 } (was er wirft; mit nie wirft er nicht, sondern verbraucht es bei der Arbeit), tag: 1 (heller Tag, man sieht Leute von Weitem), sonne: 1 (warmes Licht statt Mondlicht), fang (Ausgang, wenn ihn jemand greift), Leute mit bleibt: 1 (Posten, der nicht nachläuft, sondern Leuchtkugeln schießt), fried: 1 (sieht und tut nichts), deckt: 1 (zwischen dreien davon fällt man nicht auf) oder geht: 1 (verschwindet am Ende seines Wegs),
+       flucht: 1 (die Gegner fliehen nach oben, ein Mann mit bisy verschwindet dort), schwer (Ausgang nach vier Treffern), fuer: L => Merker aus dem Leben (L.hat(fakt), L.wenn(Bedingung)),
        lampen [[x, y, Höhe, Kraft, Reichweite, flackert]], winden [[x, y, Reichweite, Ruhe, Lauf]] (Lärm, der Schritte schluckt), mit { id, x, y } ein Begleiter, der in Hannes' Spur geht, rufen { anlass: [Ruf, …] };
        Leute in trupps mit tracht (siehe TRACHT) und licht: 1 (trägt eine Laterne). leucht, mg, stoer und egon dürfen dann fehlen.
    Ereignis { id, wann, tu, oft (nach so vielen Sekunden wieder möglich) }: wann ist eine Liste von Bedingungen, alle müssen gelten, tu eine Liste von Anweisungen, beides als Wörter.
      wann: zeit 5 · seit id 4 · oben 2000 (Hannes ist nördlich davon) · unten 2000 · nah egon 40 · nah x y r · egonnah x y r · egonoben 200 · merk name · nicht name · ruhig · fertig trupp (tot oder geflohen) · war anlass (einmal gemeldet) · zieht · mitnah x y r · folgt (der Begleiter geht mit) · winde n (läuft gerade) · getan arbeit · tut arbeit, nichttut arbeit (er ist gerade dabei) · fertige n (so viele Arbeiten sind getan) · gesehen (jemand jagt dich) · zahl n · heil n · gefolge n · fort wer (weggebracht) · gefolgenah x y r (siehe 04-lagen.js)
-     tu:   sag wer Text · ziel Text · tipp Text · punkt (hier geht es nach einem Scheitern weiter) · blatt name (Szene) · merk name · vergiss name · rein trupp · leucht x0 y0 x y Dauer · granate x y · geh trupp x y · stoer an|aus · mit folgt|wartet|weg · mitgeh x y (danach wartet er) · lampe n an|aus · fort trupp · frieden trupp|alle (niemand sucht mehr, auch wer erst noch kommt) · tracht wer name · winde n aus · lass arbeit (er hört damit auf und fängt später von vorn an) · last trupp (zieht eine Zeltbahn hinter sich her) · ende y Text oder ende x,y Text (neues Ziel für die Meterzahl) · setz x y · zaehl an|aus|+20|halt 15 · kommt gruppe x y · zug folgt|wartet|hin x y · brennt n · hinlegen|auf trupp · egon da · mond n · aus heim|gefangen
+     tu:   sag wer Text · ziel Text · tipp Text · punkt (hier geht es nach einem Scheitern weiter) · blatt name (Szene) · merk name · vergiss name · rein trupp · leucht x0 y0 x y Dauer · granate x y · geh trupp x y · stoer an|aus · mit folgt|wartet|weg · mitgeh x y (danach wartet er) · lampe n an|aus · fort trupp · frieden trupp|alle (niemand sucht mehr, auch wer erst noch kommt) · tracht wer name · winde n aus · lass arbeit (er hört damit auf und fängt später von vorn an) · last trupp (zieht eine Zeltbahn hinter sich her) · ende y Text oder ende x,y Text (neues Ziel für die Meterzahl) · setz x y · zaehl an|aus|+20|halt 15 · kommt gruppe x y · zug folgt|wartet|hin x y · brennt n · hinlegen|auf trupp · flieh trupp (gibt auf und läuft zurück) · egon da · mond n · aus heim|gefangen
    Szenen setzen Tatsachen; die gelten als Merker (merk). Ins Logbuch kommen nur die, die einen Satz in fakten haben. Was vorher und nachher geschieht, steht in der Akte (Zeile „! name“, siehe kern/03-text.js). */
 function wahrheit(S, c) {
   const [w, ...r] = c.split(' '), h = S.held, e = S.egon, n = r.map(Number);
@@ -20,6 +21,8 @@ function wahrheit(S, c) {
     case 'getan': return S.getan[r[0]] !== undefined; case 'tut': return S.tut === r[0]; case 'nichttut': return S.tut !== r[0]; case 'fertige': return Object.keys(S.getan).length >= n[0]; case 'mitnah': return !!S.mit && !S.mit.fort && Math.hypot(S.mit.x - n[0], S.mit.y - n[1]) < n[2]; case 'folgt': return !!S.mit?.folgt; case 'winde': return !!S.wi?.[n[0]].an; case 'gesehen': return S.leute.some(m => m.ki && da(m) && m.zustand === 'kampf');
     case 'zahl': return !!S.z && S.z.n >= n[0]; case 'heil': return (S.heil || 0) >= n[0]; case 'fort': return S.leute.some(m => m.id === r[0] && m.fort && !m.heil); case 'gefolge': return gaeste(S).length >= n[0]; case 'gefolgenah': return gaeste(S).some(m => Math.hypot(m.x - n[0], m.y - n[1]) < n[2]);
     case 'beschattet': return schatten_(S).length > 0; case 'allein': return !schatten_(S).length; case 'schattennah': return schatten_(S).some(e => e.was === 'folgt' && abst(e, h) < n[0]);
+    case 'seiten': return S.bw.reduce((s, w) => s + seitenVon(w), 0) >= n[0]; case 'wand': return S.bw[n[0]].b.length >= n[1]; case 'steckt': return S.steckt >= n[0]; case 'traegt': return !!h.traegt; case 'gestapelt': return (S.gestapelt || 0) >= n[0]; case 'waffe': return h.waffe === r[0];
+    case 'los': return losKinder(S).length >= n[0]; case 'reihe': return !losKinder(S).length; case 'gesungen': return !!S.w.gesungen_; case 'unterlaub': return unterLaub(S);
     default: throw new Error('Bedingung unbekannt: ' + c);
   }
 }
@@ -40,6 +43,10 @@ function tu(S, a) {
     case 'zaehl': if (r[0] === 'halt') S.z.halt = n[1]; else if (r[0] === 'an') S.z.an = 1; else if (r[0] === 'aus') S.z.an = 0; else S.z.n = Math.min(S.D.zaehl.bis - 1, S.z.n + n[0]); break; case 'kommt': kommt(S, r[0], n[1], n[2]); break; case 'brennt': brennt(S, n[0]); break; case 'mond': S.mond_ = n[0]; break;
     case 'zug': if (r[0] === 'hin') { for (const m of gaeste(S)) if (abst(m, S.held) < 330) m.hin = [n[1] + (m.nr % 5 - 2) * 13, n[2] + (m.nr % 3 - 1) * 13]; } else S.gfolgt = r[0] === 'folgt' ? 1 : 0; break; case 'egon': if (r[0] === 'da') S.egon.da = 1; else { S.egon.fort = 1; S.held.zieht = 0; } break;
     case 'hinlegen': case 'auf': for (const m of S.leute) if (m.trupp === rest) { m.liegt = w === 'hinlegen' ? 1 : 0; if (m.liegt) { m.a += zuf2(S) * .9; m.pfad = null; m.zustand = 'wacht'; } } break;
+    case 'losreissen': reisstLos(S, kindVon(S, n[0]), n[1], n[2]); break; case 'ohnesie': for (const m of losKinder(S)) m.fort = 1; break; case 'bombe': S.bomben.push({ art: 'granate', x: n[0], y: n[1], z: 0, t: 0, lunte: n[2] || 2.6 }); fx(S, 'heult', n[0], n[1]); break; case 'schlag': for (const m of kinder_(S)) m.mut = Math.max(0, (m.mut ?? .85) - n[0] * (S.lied.an ? .5 : 1) * (.7 + zuf(S) * .6)); fx(S, 'schlag', S.held.x, S.held.y, { k: n[0] }); break; case 'faellt': (S.neigt ??= []).push({ r: n.slice(0, 4), h: n[4], t: n[5], T: n[5] }); fx(S, 'knackt', (n[0] + n[2]) / 2, (n[1] + n[3]) / 2); break;
+    case 'flieh': for (const m of S.leute) if (m.trupp === rest && da(m)) m.zustand = 'flieht'; break;
+    case 'stuerz': hebe(S, [n[0], n[1], n[2], n[3], n[4] || 20, 1, STOFF.schutt], 1); fx(S, 'stuerz', (n[0] + n[2]) / 2, (n[1] + n[3]) / 2, { b: n[2] - n[0], h: n[3] - n[1] }); break;
+    case 'kam': { const m = S.kam.find(q => q.id === r[0]); if (r[1] === 'weg') m.fort = 1; else { m.fort = 0; m.px = n[1]; m.py = n[2]; if (r[3] === 'gleich') { m.x = n[1]; m.y = n[2]; } if (r[4]) m.a0 = n[4]; } break; }
     default: throw new Error('Anweisung unbekannt: ' + a);
   }
 }
@@ -55,7 +62,7 @@ function neuerEinsatz(D, saat = 1) {
   S.held = neuerMensch(S, { id: 'held', seite: 'd', druck: .4, mag: 8, vorrat: 8, granaten: 0, verband: 0, takt: 0, ...D.held }); if (!D.tarn) { S.held.liegt = 1; S.held.lage = 'liegt'; S.held.hoch = 6; }
   S.egon = neuerMensch(S, { id: 'egon', seite: 'd', lage: 'liegt', da: D.egon ? 1 : 0, fort: D.egon ? 0 : 1, blut: 100, mg: 0, takt: 0, a: 2.2, ...D.egon });
   if (D.ohne) { Object.assign(S.held, { mag: 0, vorrat: 0, kohle: D.ohne > 1 ? D.ohne : 3 }); for (const [x, y, z, k, r, fl] of D.lampen || []) S.lichter.push({ art: 'lampe', x, y, z, k, k0: k, r, fl, t: 0 }); if (D.winden) S.wi = D.winden.map(w => ({ an: 0, t: w[3] * .6 })); if (D.mit) { S.mit = neuerMensch(S, { seite: 'd', leise: 1, folgt: 1, ...D.mit }); S.spur = []; } }
-  lagenNeu(S); return S;
+  buchNeu(S); lagenNeu(S); reiheNeu(S); return S;
 }
 /* Der Begleiter geht in der Spur, die Hannes gelegt hat, und legt sich hin, wenn der sich hinlegt */
 function mitTick(S, dt) {
@@ -65,20 +72,20 @@ function mitTick(S, dt) {
   if (z) { const a = Math.atan2(z[1] - m.y, z[0] - m.x); drehe(m, a, dt, 7); bewege(S, m, Math.cos(a) * v, Math.sin(a) * v, dt); } else { m.v *= Math.max(0, 1 - dt * 10); drehe(m, Math.atan2(h.y - m.y, h.x - m.x), dt, 2); } m.licht = hell(S, m.x, m.y, boden(S, m) + m.hoch);
 }
 /* Zwischenstand: alles außer Karte und Daten; die Karte entsteht neu und bekommt ihre Einschläge und Schnitte zurück */
-const sichere = S => { const { D, karte, held, egon, mit, fx: f, ...o } = S; return JSON.stringify({ ...o, punkt: 0 }); };
+const sichere = S => { const { D, karte, held, egon, mit, kam, fx: f, ...o } = S; return JSON.stringify({ ...o, punkt: 0 }); };
 function lade(D, txt) {
   const S = { D, karte: new Karte(D.karte), fx: [], ...JSON.parse(txt) }; S.held = S.leute.find(m => m.id === 'held'); S.egon = S.leute.find(m => m.id === 'egon'); if (D.mit) S.mit = S.leute.find(m => m.id === D.mit.id);
-  for (const [x, y, r, t, z] of S.neu) S.karte.senke(x, y, r, t, 0, wuerfler(z)); for (const q of S.schnitte) S.karte.schneide(...q); return S;
+  for (const [x, y, r, t, z] of S.neu) S.karte.senke(x, y, r, t, 0, wuerfler(z)); for (const q of S.schnitte) S.karte.schneide(...q); if (D.buecher) for (const q of D.buecher.waende) S.karte.heben([...q, D.buecher.hoch[0], 1]); for (const q of S.heb || []) S.karte.heben(q.slice(0, -1), q.at(-1)); if (D.kameraden) S.kam = D.kameraden.map(k => S.leute.find(m => m.id === k.id)); return S;
 }
 
 function tick(S, E, dt) {
-  if (S.aus || S.szene) return; if (S.D.brav) E.runter = E.zug = E.zielt = E.schuss = 0; S.t += dt; const D = S.D, h = S.held; S.taub = Math.max(0, S.taub - dt); S.mond = S.mond_ ?? misch(D.mond[0], D.mond[1], klemm(S.t / D.mond[2], 0, 1));
-  lichtTick(S, dt); if (S.wi) windeTick(S, dt); heldTick(S, E, dt); egonTick(S, dt); mitTick(S, dt); lagenTick(S, dt);
+  if (S.aus || S.szene) return; if (S.D.brav) E.runter = E.zug = E.zielt = E.schuss = 0; if (S.lied) E.zielt = E.schuss = 0; S.t += dt; const D = S.D, h = S.held; S.taub = Math.max(0, S.taub - dt); S.mond = S.mond_ ?? misch(D.mond[0], D.mond[1], klemm(S.t / D.mond[2], 0, 1));
+  lichtTick(S, dt); if (S.wi) windeTick(S, dt); heldTick(S, E, dt); egonTick(S, dt); mitTick(S, dt); lagenTick(S, dt); if (S.kam) kamTick(S, dt); if (S.lied) reiheTick(S, E, dt);
   for (const m of S.leute) if (m.ki && da(m)) gegnerTick(S, m, dt); else if (m.tot) m.hoch += (4 - m.hoch) * Math.min(1, dt * 6);
   for (const a of S.leute) if (a.ki && da(a) && !a.fix) for (const b of S.leute) if (b !== a && b.ki && da(b)) { const d = abst(a, b); if (d < 24 && d > .1) { const s = (24 - d) * dt * 1.6; if (!S.karte.fest(a.x + (a.x - b.x) / d * s, a.y + (a.y - b.y) / d * s)) { a.x += (a.x - b.x) / d * s; a.y += (a.y - b.y) / d * s; } } }
   kugelTick(S, dt); bombeTick(S, dt); for (const q of S.laut) q.t += dt; S.laut = S.laut.filter(q => q.t < 1);
   /* Fundstücke */
-  D.dinge.forEach((q, i) => { if (S.weg[i] || q.wenn && !wahrheit(S, q.wenn)) return; if (Math.hypot(q.x - h.x, q.y - h.y) < 24) { S.weg[i] = 1; if (q.art === 'mg') S.egon.mg = q.n; else if (q.art === 'magazin') h.vorrat += q.n; else h[q.art] = (h[q.art] || 0) + (q.n || 1); S.tipps.push(q.t); fx(S, 'fund', q.x, q.y); regie(S, 'fund_' + q.art); } });
+  D.dinge.forEach((q, i) => { if (S.weg[i] || q.wenn && !wahrheit(S, q.wenn)) return; if (Math.hypot(q.x - h.x, q.y - h.y) < 24) { S.weg[i] = 1; if (q.art === 'mg') S.egon.mg = q.n; else if (q.art === 'magazin') h.vorrat += q.n; else if (q.art === 'gewehr') { h.waffe = q.w; h.mag = WAFFE[q.w].mag; h.vorrat = q.n; h.laedt = 0; } else h[q.art] = (h[q.art] || 0) + (q.n || 1); S.tipps.push(q.t); fx(S, 'fund', q.x, q.y); regie(S, 'fund_' + q.art); } });
   /* Leuchtkugeln: von beiden Seiten, bei Alarm öfter. Nie zwei auf einmal */
   if (D.leucht && !S.lichter.some(q => q.art === 'leucht')) S.lt -= dt; if (D.leucht && S.lt <= 0) { const L = D.leucht, kampf = S.leute.some(m => m.ki && da(m) && m.zustand === 'kampf'), [a, b] = kampf ? L.alarm : L.takt; S.lt = a + zuf(S) * (b - a); const d = zuf(S) < h.y / S.karte.h ? 'b' : 'd', y0 = L[d]; leucht(S, klemm(h.x + zuf2(S) * 260, 40, S.karte.w - 40), y0, klemm(h.x + zuf2(S) * 190, 30, S.karte.w - 30), h.y + (d === 'b' ? 1 : -1) * (30 + zuf(S) * 150), 6.5 + zuf(S) * 2.5, d); }
   /* Das schwere MG im englischen Graben: Wer im Licht der Leuchtkugel steht, ist sein Ziel */

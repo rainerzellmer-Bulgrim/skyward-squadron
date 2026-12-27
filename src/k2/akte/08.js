@@ -4,6 +4,7 @@ kalender: { // Tage, an denen man nur an einem Ort sein kann: [was los ist, Frag
   '1938-11-09': ['In Paris hat ein jüdischer Junge auf einen deutschen Diplomaten geschossen. Am Abend ist der Diplomat tot. Nach Mitternacht fahren in Berlin Männer mit Äxten und Benzinkanistern los, zu den Synagogen, den Geschäften und den Wohnungen der Juden.', 'Was tust du in dieser Nacht?'],
 },
 fakten: {
+  leihschein_echt: 'Du hast 1936 in Madrid Bücher auf deinen eigenen Namen ausgeliehen, um sie in ein Fenster zu stapeln.', leihschein_kant: 'Du hast 1936 in Madrid einen Leihschein mit Immanuel Kant unterschrieben.', leihschein_leer: 'Du hast 1936 in Madrid Bücher ausgeliehen, ohne zu unterschreiben.', madrid_wasser: 'Du hast 1936 in Madrid einem verwundeten Marokkaner deine Feldflasche gegeben.', madrid_getragen: 'Du hast 1936 in Madrid einen verwundeten Gegner zum Verbandplatz getragen.', madrid_vorbei: 'Du bist 1936 in Madrid an einem Verwundeten vorbeigegangen, der um Wasser bat.', madrid_dach: 'Du hast 1936 mit drei Bettlaken einen Pfeil auf ein Dach in Madrid gelegt.', madrid_lehrer: 'Du wolltest 1936 nicht zu Fuß auf das Dach in Madrid. Ein Zeichenlehrer ist gegangen.', zugluft: 'Du hast der Gestapo erklärt, dass Kant gegen Zugluft hilft.',
   tetuan_hoch: 'Du bist mit vierzig Mann in großer Höhe über die Meerenge geflogen, wo die Schiffsgeschütze nicht hinkamen.', tetuan_tief: 'Du bist mit vierzig Mann so tief über die Meerenge geflogen, dass Salz an der Scheibe klebte.', tetuan_zurueck: 'Du bist mit vierzig Mann nach Tetuan umgekehrt.', hamido_zurueck: 'Du hast 1936 den Soldaten Hamido wieder nach Marokko mitgenommen und gesagt, die Maschine sei leer.', hamido_raus: 'Du hast 1936 den Jungen Hamido aus deinem Flugzeug gerufen. Er musste in den Krieg.',
   zivil_treffer: 'Du hast im Januar 1937 über Spanien einen Polikarpow-Jäger angeschossen.', zivil_kamerad: 'Du bist im Januar 1937 hinter Leutnant Brandt geblieben, bis die anderen abdrehten.', zivil_allein: 'Leutnant Brandt ist im Januar 1937 gefallen, während du einem anderen nachflogst.', brandt_luege: 'Du hast Brandts Mutter geschrieben, er sei an der Ostsee verunglückt.', brandt_muenze: 'Du hast Brandts Mutter eine spanische Münze in den Brief gelegt.', brandt_versprochen: 'Du hast Brandt versprochen, seiner Mutter die Wahrheit zu sagen.', brandt_abgelehnt: 'Brandt hat dich um etwas gebeten, und du hast nicht zugehört.', brandt_gesagt: 'Du hast Brandts Mutter 1939 erzählt, wie ihr Sohn wirklich gestorben ist.',
   manz_fall: 'Du hast im November 1936 über Madrid eine Ju 52 abgeschossen.', manz_lueders: 'Du hast über Madrid in einer Ju 52 deinen alten Kollegen Lüders erkannt.', manz_weg: 'Die Bomber haben an diesem Novembermorgen Madrid nicht erreicht.', lueders_genannt: 'Du hast 1936 den Namen von Günther Lüders verraten. Er lag in Genf auf dem Tisch.', lueders_verschwiegen: 'Du hast 1936 gesagt, du kennst keinen der Flieger auf dem Bild.',
@@ -17,12 +18,27 @@ fakten: {
   prag_durch: 'Du hast am 15. März 1939 ein Flugzeug voller Leute über das Erzgebirge gebracht.', prag_eis: 'Über dem Erzgebirge ist dir 1939 der Flügel zugefroren.', prag_zurueck: 'Du bist am 15. März 1939 nach Prag umgekehrt, wo schon die Wehrmacht stand.', prag_junge: 'Du hast den letzten Platz aus Prag einem Jungen gegeben, der Tomáš hieß.', prag_geld: 'Du hast den letzten Platz aus Prag dem Mann mit dem Geld gegeben.', prag_leer: 'Du hast in Prag einen Sitz leer gelassen, weil keiner auf der Liste stand.',
   vorf_schoen: 'Du hast 1939 vor der Führung so geflogen, dass niemand den Fehler sah.', vorf_wahr: 'Du bist 1939 vor der ganzen Führung mit einer qualmenden Rakete stehen geblieben.',
   goole_spaet: 'Du hast dem Luftschiffer Tiedens erst nach über zwanzig Jahren gesagt, dass seine Bomben Goole getroffen haben. Er plante da schon den nächsten Krieg.', goole_prost: 'Du hast vor dem Krieg mit Tiedens auf Hull angestoßen, obwohl du wusstest, dass es Goole war.',
+  montag_markt: 'Itziar hat dir erzählt, wie sie am 26. April 1937 zwei ihrer Kinder noch vom Markt geholt hat.', montag_ohne: 'Itziar ist am 26. April 1937 in den Unterstand gegangen, ohne dass alle ihre Kinder da waren.', montag_raus: 'Itziar hat ihre Klasse in der Pause zwischen den Angriffen aus dem Unterstand geführt.', montag_keller: 'Itziar ist mit ihrer Klasse im Unterstand geblieben, bis die Decke kam.', montag_zurueck: 'Itziar ist in Guernica noch einmal umgekehrt, weil ein Kind fehlte.', montag_luecke: 'Itziar hat Guernica verlassen, ohne dass alle hinter ihr waren.',
   guernica: 'Du warst am 26. April 1937 über Guernica.', guernica_frueh: 'Du hast am 26. April 1937 vor der Brücke ausgelöst.', itziar_brief: 'Eine Lehrerin aus Guernica hat dir geschrieben.', buergschaft: 'Harlow hat für einen Flüchtling gebürgt.',
   november_geholfen: 'Du hast am 9. November 1938 fünf Menschen durch Berlin gefahren.', november_gesehen: 'Du hast am 9. November 1938 zugesehen.', kindertransport: 'Ruth und Emil sind 1939 mit dem Zug nach England gekommen.', ruth_blieb: 'Ruth und Emil sind 1939 in Berlin geblieben.',
   jonas_draussen: 'Jonas ist entkommen.', jonas_geblieben: 'Jonas ist in Berlin geblieben.', wien: 'Du warst im März 1938 in Wien.', prag: 'Du hast im März 1939 jemanden aus Prag hinausgeflogen.', visum_verweigert: 'Man hat dir 1936 das Visum verweigert.', protokoll: 'Du hast 1939 geschrieben, dass die neue Waffe nicht fertig ist.', protokoll_schoen: 'Du hast 1939 einen Testbericht geschönt.',
   tetuan: 'Du hast 1936 Francos Truppen über die Meerenge geflogen.', willi_madrid: 'Du hast Willi in Madrid wiedergesehen.', dora_draussen: 'Dora ist nach London entkommen.', eigenes_visum: 'Du hast Harlows Bürgschaft für dich selbst benutzt.', jonas_karte: 'Du hast Jonas die Schiffskarte bezahlt.', egon_gemeldet: 'Du hast Egon 1938 gemeldet.', franzoesisch: 'Du sprichst Französisch.',
 },
 einsaetze: {
+  montag: { modul: 'boden', n: 'Montag', art: 'Einsatz zu Fuß', wahl: ['Mitgehen, von unten.', 'Nur zuhören.'], laedt: 'Sie zählt an den Fingern ab, wer in der ersten Reihe saß …', probe: { stn: 'condk', hat: 'guernica', r: { lehrerin: 'itziar' } },
+    schluss: 'Im Leben von Hannes Wieland erzählt ihm Itziar Olabarri das im Sommer 1937, in einem Lazarett.', meldet: 'montag_markt montag_ohne montag_raus montag_keller montag_zurueck montag_luecke', raffer: [
+    { g: 2, aus: 'eiche', w: 'montag_markt, montag_raus', zahl: {}, t: 'Die Glocken, sagt sie, und beim Zahlenlied fehlten Vier und Sieben. Die standen auf dem Markt bei den Kälbern. Sie hat beide geholt. Dann saßen sie im Unterstand, Sandsäcke auf Balken, anderthalb Stunden lang. In der Pause ist sie mit allen hinaus, durch die Gasse zwischen den brennenden Häusern, hinauf zur Eiche. Hinter ihnen kamen die großen Flugzeuge.' },
+    { g: 1.6, aus: 'bruecke', w: 'montag_markt, montag_keller', zahl: {}, t: 'Beim Zahlenlied fehlten Vier und Sieben, sagt sie. Sie hat sie vom Markt geholt. In der Pause zwischen den Angriffen ist sie im Unterstand geblieben, weil es dort wenigstens Wände gab. Dann kam die Decke. Sie haben die hintere Tür mit den Händen freigegraben, Itziar und ein paar Kinder, und sind über die Brücke gegangen, die ganz war.' },
+    { g: 1.4, aus: 'eiche', w: 'montag_ohne, montag_raus', zahl: {}, t: 'Der Mann an der Tür fragte, ob das alle sind, sagt sie. Sie hat Ja gesagt. Im Unterstand haben sie gesungen, damit man die Schläge nicht hört. Bei Vier und bei Sieben war jedes Mal eine kleine Pause im Lied, und jedes Mal hat eines der Kinder dort Luft geholt, als wollte es einspringen.' },
+    { g: 1.2, aus: 'bruecke', w: 'montag_markt, montag_raus, montag_luecke', zahl: {}, t: 'Bis in den Unterstand hatte sie alle, sagt sie, und auch noch, als sie in der Pause hinausliefen. Auf der Straße zur Brücke kamen die Tiefflieger. Danach hat sie gezählt. Sie hat noch einmal von der anderen Seite gezählt. Dann ist sie mit denen weitergegangen, die da waren.' },
+    { g: 1, aus: 'erzaehlt', w: 'montag_ohne, montag_keller', zahl: {}, t: 'Sie erzählt vom Markt, von den Kälbern, von der Tür. Sie erzählt, dass sie im Unterstand geblieben ist, weil es draußen brannte. Von dem Balken erzählt sie zweimal. Danach kommt nichts mehr.' } ] },
+  seite350: { modul: 'boden', n: 'Seite 350', art: 'Einsatz zu Fuß', wahl: ['Hineingehen. Drei Laken, ein Dach.', 'Den Vormittag nur erzählen lassen.'], laedt: 'Im Lesesaal zieht jemand die Vorhänge zur Seite. Es sind keine mehr da …', probe: { stn: 'rep', hat: 'erwin_geholt' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Vormittag im November 1936, wenn er in Madrid für die Republik fliegt.', meldet: 'leihschein_echt leihschein_kant leihschein_leer madrid_wasser madrid_getragen madrid_vorbei', raffer: [
+    { g: 2, aus: 'dach', w: 'leihschein_kant, madrid_wasser', zahl: { seite: 350 }, t: 'Ein junger Engländer lässt dich jedes Buch quittieren. Du unterschreibst mit Immanuel Kant. Dann stapelt ihr Kant ins Fenster, und Hegel obendrauf. Zweimal kommen sie über das offene Feld, von Loch zu Loch. Die Kugeln stecken in den Büchern. Auf der Treppe liegt danach ein Junge mit roter Mütze und sagt „Agua“. Er bekommt deine Flasche. Oben auf dem Dach kriechst du von Schornstein zu Schornstein und rollst drei Laken aus.' },
+    { g: 1.6, aus: 'dach', w: 'leihschein_echt, madrid_wasser, madrid_getragen', zahl: { seite: 347 }, t: 'Ein junger Engländer lässt dich jedes Buch quittieren, mit richtigem Namen. Die Gedichte taugen nichts, da kommt alles durch. Die Philosophen halten. Als die beiden Angriffe vorbei sind, liegt auf der Treppe ein Junge mit roter Mütze und bittet um Wasser. Du trägst ihn hinunter. Für das Dach bleiben dir danach neun Minuten. Es reicht genau.' },
+    { g: 1.2, aus: 'dach', w: 'leihschein_leer, madrid_vorbei', zahl: { seite: 351 }, t: 'Einen Leihschein willst du nicht unterschreiben, also unterschreibt der Engländer für dich. Zweimal kommen sie, und zweimal hält die Wand aus Büchern. Auf der Treppe bittet einer um Wasser. Du hast drei Laken unter dem Arm und keine Zeit. Auf dem Dach denkst du die ganze Zeit an die Flasche an deinem Gürtel.' },
+    { g: 1, aus: 'spaet', w: 'leihschein_echt, madrid_wasser', zahl: { seite: 344 }, t: 'Ihr stapelt Philosophie, bis die Fenster zu sind. Zwei Angriffe bleiben davor liegen. Auf der Treppe liegt ein Junge und bittet um Wasser. Du kniest dich hin. Als du auf dem Dach das zweite Laken ausrollst, sind die Flugzeuge schon da.' },
+    { g: .8, aus: 'verwundet', w: 'leihschein_kant', zahl: { seite: 352 }, t: 'Ihr stapelt Philosophie, bis die Fenster fast zu sind. Fast. Beim zweiten Angriff kommt eine Kugel über Hegel hinweg. Du sitzt auf dem Boden und wunderst dich, wie warm es auf einmal ist.' } ] },
   tetuan: { modul: 'flug', n: 'Die Fracht betet', art: 'Flug', wahl: ['Einsteigen. Vierzig Mann warten auf dem Blech.', 'Den Flug nur erzählen lassen.'], laedt: 'Kruse zieht die Tür zu, es braucht drei Mann dafür …', probe: { stn: 'lbr' },
     schluss: 'Im Leben von Hannes Wieland kommt dieser Vormittag im August 1936, wenn er den Frachtauftrag in Marokko annimmt.', meldet: 'tetuan_hoch tetuan_tief tetuan_zurueck', raffer: [
     { g: 2.4, aus: 'heim', w: 'tetuan_hoch', zahl: {}, t: 'Die Maschine braucht den ganzen Platz und ein Stück vom nächsten. Über der Meerenge beten hinten vierzig Mann, alle dasselbe Wort. Du steigst, bis es so kalt ist, dass die Schiffe unten aussehen wie Spielzeug. Kruse schwört, sie schießen. Es kommt nichts an.' },
@@ -310,8 +326,31 @@ oberst37: So einen Schaden hatten Sie noch nie, Wieland.
 ` },
 { id: 'itziar', art: 'fest', zeit: '1937-07..1937-11', bei: 'spanien', wenn: 'guernica | guernica_frueh | guernica_umkehr | stn = rep', rolle: { lehrerin: 'neu: itziar' }, dann: 'trifft lehrerin', t: `
 @ lazarett | lehrerin l nah verband traurig | du r
-> In einem Lazarett [stn = rep ? in Barcelona, in dem Flüchtlinge aus dem Baskenland liegen, | bei Bilbao] triffst du eine Lehrerin. Itziar Olabarri kommt aus Guernica, der Stadt, die im April unter deutschen Bomben verbrannt ist. An diesem Montag hatte sie einunddreißig Kinder in der Klasse. Wie viele es jetzt sind, sagt sie nicht.
-lehrerin: Sie sind Flieger. Dann wissen Sie, wie es von oben aussieht. Sagen Sie es mir.
+> In einem Lazarett [stn = rep ? in Barcelona, in dem Flüchtlinge aus dem Baskenland liegen, | bei Bilbao] triffst du eine Lehrerin. Itziar Olabarri kommt aus Guernica, der Stadt, die im April unter deutschen Bomben verbrannt ist. Sie unterrichtet dort eine Klasse, die Kleinsten.
+> Jemand hat ihr gesagt, dass du Deutscher bist und dass du fliegst. Sie steht trotzdem nicht auf.
+lehrerin: Sie sind Flieger. Dann wissen Sie, wie es von oben aussieht. Ich weiß es nur von unten.
+@ klasse | itziar l nah | kind37 70 | kind37b 88
+lehrerin: Es war Montag, die Schule war fast aus. Bei mir saßen noch die, die singen. Neun. Jeder hat eine Zahl, und jeder singt seine Zahl. Wenn einer fehlt, hört man es.
+> Sie sieht auf ihre Hände, während sie redet, als läge dort eine Liste.
+! montag
+:eiche
+@ huegel abend | glut 70 58 s110 | rauch 70 40 | itziar l nah verband
+{wenn hier.spaet_}lehrerin: Oben unter der Eiche war Gras. Es war halb neun am Abend und so hell, dass man die Blätter zählen konnte.
+{wenn !hier.spaet_}lehrerin: Oben unter der Eiche war Gras. Wir saßen im Gras, und unten kamen die Großen, immer drei nebeneinander. Von da oben sah es ordentlich aus.
+-> danach
+:bruecke
+@ huegel abend | glut 30 58 s110 | rauch 30 40 | itziar r nah verband
+lehrerin: Die Brücke war ganz. Kein Kratzer. Später hat mir ein Engländer von der Zeitung gesagt, wegen der Brücke seien sie gekommen. Ich habe ihn gebeten, das noch einmal zu sagen.
+-> danach
+:erzaehlt
+@ lazarett | lehrerin l nah verband traurig | du r
+> An dieser Stelle hört sie auf. Sie sieht zur Tür, als käme gleich jemand herein.
+lehrerin: Von hier an weiß ich es nur aus Erzählungen. Ein Bäcker aus der Calle San Juan hat mich getragen. Er sagt, die Kinder seien hinter ihm hergegangen, in einer Reihe, und eines habe gezählt.
+:danach
+@ lazarett | lehrerin l nah verband traurig | du r
+{wenn hier.montag_ohne | hier.montag_luecke}> Leise macht sie dir das Lied vor. Bat, bi, hiru. An manchen Stellen macht sie nur den Mund auf. Du fragst nicht, an welchen.
+{wenn !hier.montag_ohne & !hier.montag_luecke}> Leise macht sie dir das Lied vor, von bat bis bederatzi, ohne eine einzige Pause. Dann sagt sie: „Neun. In der Klasse waren einunddreißig.“ Die anderen waren schon nach Hause gegangen.
+lehrerin: So. Und jetzt Sie. Wie sieht es von oben aus?
 ?? Sie hält deinen Blick fest. Was tust du?
 ? Es ihr sagen, so genau du kannst. {itziar.bez +1, itziar.weiss = 1, folge itziar_brief 1946..1950}
 ?> Sie hört zu, bis du fertig bist. „Von unten war es ein Montag“, sagt sie dann. „Es war Markt.“
@@ -320,7 +359,12 @@ lehrerin: Sie sind Flieger. Dann wissen Sie, wie es von oben aussieht. Sagen Sie
 {wenn stn = rep}? „Ich war nicht dort. Ich fliege gegen die, die es waren.“ {itziar.weiss = 0}
 ?> „Dann kennen Sie sie“, sagt sie. Du überlegst, wie viele von ihnen dir einmal ein Bier bezahlt haben.
 ? Aufstehen und gehen. {nerven +1}
-?> An der Tür hörst du, wie sie zu zählen anfängt. Sie kommt nicht bis einunddreißig.
+?> An der Tür hörst du, wie sie zu zählen anfängt. Sie zählt auf Baskisch und fängt immer wieder bei eins an.
+= druck
+# Was davon stimmt
+> Am 26. April 1937 läuteten in Guernica gegen zwanzig nach vier die Glocken von Andra Mari. Zuerst kam ein einzelnes Flugzeug, dann Welle auf Welle bis gegen halb acht. Nach einer Pause am frühen Abend kamen die Ju 52. Jäger und Tiefflieger schossen auf Menschen, die aus der Stadt liefen.
+> Die Stadt hatte Unterstände. Der größte, in der Calle Santa María, bestand aus Sandsäcken auf Holzbalken. Er stürzte nach Treffern zum Teil ein. Wie viele dort starben, ist nicht sicher. Die Brücke nach Rentería, das Haus der Versammlung und die Eiche blieben stehen.
+> Itziar Olabarri, ihre neun Sänger und ihr Weg sind erfunden, die Straßen haben wir enger zusammengerückt. Dass Jäger Menschen unter Bäumen nicht sahen, ist eine Regel dieses Spiels, kein Zeugnis.
 ` },
 { id: 'erwin36', ort: 'Berlin', art: 'folge', zeit: '1936-07..1937-03', wenn: 'erwin_geholt & held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
 @ stube abend | erwin36 l nah | koffer 50 94 s60 | du r pullover barhaupt
@@ -485,6 +529,90 @@ brandt37 (froh): Heute hat es dort geschneit. Ich bin beim Schlittern hingefalle
 = druck
 # Was davon stimmt
 > Am 6. Juni 1939 zog die Legion Condor in Berlin ein, bis dahin hatte das Reich den Einsatz abgestritten. Bei der Feier im Lustgarten hielten Hitlerjungen Schilder mit den Namen der Gefallenen. Frau Brandt und ihr Sohn sind erfunden.
+` },
+{ id: 'seite350', ort: 'Madrid', art: 'fest', zeit: '1936-11-20..1936-11-23', bei: 'rep', wenn: 'held = hannes', t: `
+# Seite 350
+@ ruinen rauch | ivan36 l nah | du r nah leder barhaupt
+> Madrid, die Universitätsstadt. Seit einer Woche wird hier um einzelne Häuser gekämpft und in den Häusern um einzelne Stockwerke. In der Klinik sitzen Francos Leute. Ein paar Hundert Schritte weiter, in der Philosophischen Fakultät, sitzen eure.
+ivan36: Von oben ist alles Dach. Dach, Dach, Dach. Gestern wir haben geschossen auf eigenes.
+> Jemand muss dort hinauf und aus weißen Tüchern einen Pfeil legen, der auf die Klinik zeigt. Jemand, der weiß, was ein Flieger sieht. Iwan darf nicht, ihn gibt es offiziell nicht.
+ivan36: Dich gibt es auch nicht. Aber du bist besser verboten.
+?? In der Fakultät wird geschossen, und du bist Flieger, kein Infanterist. Gehst du hin?
+? „Gib mir die Laken. Um zehn liegt der Pfeil.“ -> gehen
+? „Nein. Ich kann fliegen, alles andere kann ich nicht.“ {madrid_lehrer, schuld +1} -> nein
+:gehen
+@ bibliothek rauch | cath36 l nah +buch | schorsch36 70 weit hinten hebt | du r nah leder barhaupt
+> Um halb acht kriechst du durch einen Heizungskeller hinauf. Drei Bettlaken hast du um den Bauch gewickelt, sie riechen nach Krankenhaus. Oben liegt der Lesesaal. Vor jedem Fenster steht jemand und baut eine Mauer.
+> Sie haben keine Sandsäcke. Sie haben eine Bibliothek.
+{wenn erwin_geholt}erwin36: Hollmann? Nee. Wieland! Na, heute zähle ich mal für Sie.
+{wenn willi.da & willi.weg = rot & !erwin_geholt}willi: Hannes! Mach die Tür zu, es zieht. Ach so. Es gibt keine mehr.
+cath36: Bitte leise. Es ist ein Lesesaal.
+! seite350
+:dach
+{dann madrid_dach, ruf_grund +2, wissen +1}
+@ luft rauch | doppel 46 34 s120 | doppel 76 22 s70 | doppel 22 20 s60
+> Sie kommen zu dritt über den Park und wackeln mit den Flächen. Sie haben den Pfeil gesehen. Dann nehmen sie sich die Klinik vor, so tief, dass du Iwans Gesicht erkennst. Er lacht. Er ist geheim und winkt.
+@ bibliothek rauch | cath36 l nah lacht +buch | du r nah leder barhaupt
+> Die Klinik fällt an diesem Tag nicht. Sie fällt auch im Winter nicht. Die Front bleibt genau hier stehen, zwischen zwei Instituten, bis zum Ende des Krieges.
+-> buch
+:spaet
+{dann madrid_dach, nerven -2, schuld +1}
+@ luft rauch | doppel 46 34 s120 | doppel 76 22 s70
+> Sie kommen zu dritt über den Park, und sie sehen ein Dach mit einem Mann darauf und keinem Pfeil. Sie tun, was du an ihrer Stelle auch getan hättest.
+> Als sie zum dritten Mal anfliegen, zieht der Vorderste plötzlich hoch. Er hat die Laken gesehen. Du liegst hinter einem Schornstein und hältst die Hände über den Kopf, als ob das etwas hülfe.
+@ flugplatz abend | ivan36 l nah traurig | du r nah leder barhaupt
+ivan36: Ich habe dich gesehen, durch das Visier. Kleine Jacke, sehr schnell. Ich dachte: Dieser Faschist kriecht wie Hannes.
+> Er lacht nicht. Er gibt dir seine Schokolade, die ganze Tafel, und geht schlafen, ohne die Stiefel auszuziehen.
+-> buch
+:verwundet
+{dann nerven -2}
+@ lazarett | arzt36 l nah | du r nah liegt verband
+> Sie schieben dich auf dem Wagen hinaus, mit dem sonst die Bücher aus dem Magazin geholt werden. Er quietscht. Ein Schild daran bittet um Ruhe.
+arzt36: Glatter Durchschuss. Bei Ihnen hat etwas gebremst. Was war das?
+held: Hegel.
+> Der Arzt schreibt es auf. Auf das Dach ist Cathcart gegangen. Iwan sagt, der Pfeil war tadellos, nur habe der Engländer mit Ziegeln noch etwas danebengeschrieben. Aus dreihundert Metern Höhe hieß es: „Please“.
+:buch
+@ bibliothek abend | cath36 l nah +buch | du r nah leder barhaupt
+> Am Abend sammelt Cathcart Geschosse ein. Er zieht sie mit einer Pinzette aus den Bänden und schreibt auf, auf welcher Seite sie stehen geblieben sind.
+cath36: Es ist sehr merkwürdig. Seite 350. Immer etwa Seite 350. Egal, wer es geschrieben hat.
+held: Bei mir war es Seite §seite.
+cath36: Dann haben Sie einen schlecht gebundenen Kant erwischt.
+> Er steckt das Buch in seinen Rucksack. Wenn das hier vorbei ist, sagt er, bringt er es zurück.
+{wenn leihschein_echt}{dann akte +1, folge leihschein39 1939-04..1939-08, folge mahnung54 1954-03..1954-10}
+{wenn !leihschein_echt}{dann folge mahnung54 1954-03..1954-10}
+-> ende_
+:nein
+@ luft rauch | doppel 46 34 s120 | rauch 78 78
+> Es geht ein Zeichenlehrer aus Valencia. Um zehn liegt auf dem Dach ein Pfeil, sehr ordentlich, mit sauberer Spitze. Ihr trefft die Klinik. Beim Abdrehen siehst du, dass neben dem Pfeil einer liegt, der nicht aufsteht.
+ivan36: Guter Pfeil.
+> Das ist alles, was jemals darüber gesagt wird.
+:ende_
+= druck
+# Was davon stimmt
+> Ab dem 15. November 1936 wurde in der Madrider Universitätsstadt um einzelne Räume und Treppenhäuser gekämpft. In der Philosophischen Fakultät lagen die Internationalen Brigaden. Freiwillige bauten dort Brustwehren aus den Büchern der Bibliothek. Der Brite John Sommerfield schrieb, die Bände über indische Metaphysik und deutsche Philosophie seien völlig kugelsicher gewesen.
+> Dass die Kugeln immer bis Seite 350 kamen, wird bis heute erzählt. Belegt ist es nicht. Die Front blieb dort bis zum März 1939 stehen.
+> Cathcart, Marcel, die Leihscheine, der Pfeil aus Laken und Hannes’ Weg auf das Dach sind erfunden.
+` },
+{ id: 'leihschein39', ort: 'Berlin', art: 'folge', zeit: '1939-04..1939-08', wenn: 'stn = lg39 & held = hannes', t: `
+# Zweck: Fenster
+@ amt +schreibtisch | beamter l nah +brief | du r nah
+> Du wirst aus der Baracke geholt und in ein Zimmer mit Teppich gestellt. Seit März gehört Madrid Franco, und Franco schickt Berlin, was er in den Kellern findet. Vor dem Beamten liegt ein Zettel, klein, gelb, sauber abgeheftet.
+beamter: Universidad Central, Biblioteca. Wieland, Hannes, Berlin-Treptow. Ist das Ihre Schrift?
+> Es ist deine Schrift. Titel: Kant. Datum: November 1936. Zweck: Fenster.
+beamter: Fenster. Was ist das für ein Deckwort?
+?? Er hat den Bleistift schon angesetzt. Was sagst du ihm?
+? „Kein Deckwort. Kant hilft gegen Zugluft.“ {zugluft, nerven -1} -> zugluft
+? „Das ist nicht meine Schrift.“ {nerven -2} -> schrift
+? Nichts. {akte +1, nerven -1} -> nichts
+:zugluft
+> Er schreibt es Wort für Wort auf. Drei Wochen später holt dich ein anderer Beamter in dasselbe Zimmer. Er ist müde und hat eine sehr lange Liste.
+beamter: Wer ist Zugluft?
+-> ende
+:schrift
+> Er lässt dich das Wort „Fenster“ zwanzigmal schreiben. Du schreibst es, wie deine Mutter schreibt, mit einem Schwung im F. Bei neunzehn Fenstern gelingt es dir. Das zwanzigste ist deins. Er zählt nicht nach.
+-> ende
+:nichts
+> Er wartet eine Minute lang, dann schreibt er: „Verweigert Auskunft über Fenster.“ Der Zettel kommt in eine Mappe, die Mappe in einen Schrank. In diesem Haus geht nichts verloren, außer Menschen.
 ` },
 { id: 'drei_motoren', ort: 'Madrid', art: 'fest', zeit: '1936-11-12..1936-11-16', bei: 'rep', wenn: 'held = hannes', t: `
 # Drei Motoren

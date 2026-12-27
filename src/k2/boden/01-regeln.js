@@ -7,6 +7,7 @@ const HOCH = { liegt: 6, kniet: 15, steht: 24 };
 const WAFFE = {
   p08: { n: 'Pistole 08', mag: 8, takt: .3, laden: 1.5, streu: [.3, .03], ruhig: .9, weite: 480, laut: 560, w: 2, ton: 'pistole' }, // acht Schuss im Griff, ein Ersatzmagazin im Futteral
   mg14: { n: 'Parabellum MG 14', takt: .09, salve: [4, 6], pause: .8, streu: .07, weite: 620, laut: 800, w: 2, ton: 'mg' }, // das MG des Beobachters
+  mauser: { n: 'Mauser-Gewehr', mag: 5, takt: 1.15, laden: 2.1, ziel: .8, streu: [.26, .02], fstreu: .14, ruhig: 1.05, weite: 680, laut: 720, w: 2, ton: 'gewehr', lang: 1 }, // spanisches Modell, 7 mm, fünf Schuss im Kasten
   enfield: { n: 'Lee-Enfield', takt: 1.5, ziel: .75, streu: .085, weite: 640, laut: 720, w: 2, ton: 'gewehr', lang: 1 },
   webley: { n: 'Webley-Revolver', takt: .7, ziel: .5, streu: .13, weite: 260, laut: 520, w: 1, ton: 'pistole' },
   laterne: { n: 'Laterne', mag: 0, weite: 0, laut: 0, w: 0 }, knueppel: { n: 'Knüppel', mag: 0, weite: 0, laut: 0, w: 0 }, keule: { n: 'Grabenkeule', mag: 0, weite: 0, laut: 0, w: 0 }, // Wächter im Hafen: Sie laufen, statt zu schießen
@@ -84,7 +85,7 @@ function kugelTick(S, dt) {
     const n = Math.ceil(V0 * dt / 7), s = V0 * dt / n, c = Math.cos(q.a), k = Math.sin(q.a);
     for (let i = 0; i < n && !q.weg; i++) {
       q.x += c * s; q.y += k * s; q.z += q.vz * dt / n; q.rest -= s; if (q.rest < 0 || q.x < 0 || q.y < -60 || q.x > K.w || q.y > K.h + 300) { q.weg = 1; break; }
-      if (q.y > 0 && q.y < K.h && K.z(q.x, q.y) > q.z) { q.weg = 1; fx(S, K.fest(q.x, q.y) ? 'splitter' : 'dreck', q.x, q.y, { a: q.a }); break; }
+      if (q.y > 0 && q.y < K.h && K.z(q.x, q.y) > q.z && !(S.bw && buchTrifft(S, q) > 1 || q.durch !== undefined && S.karte.fest(q.x, q.y) && Math.abs(q.y - (S.D.buecher.waende[q.durch][1] + S.D.buecher.waende[q.durch][3]) / 2) < 14 && q.w === 1)) { q.weg = 1; fx(S, K.fest(q.x, q.y) ? 'splitter' : 'dreck', q.x, q.y, { a: q.a }); break; }
       for (const m of S.leute) {
         if (m.seite === q.seite || m.fort || m.tot) continue; const d = Math.hypot(m.x - q.x, m.y - q.y); if (d > 30) continue;
         const b = boden(S, m); if (d < 9.5 && q.z < b + m.hoch + 1) { q.weg = 1; treffer(S, m, q.w, q); break; }
@@ -95,8 +96,10 @@ function kugelTick(S, dt) {
   S.kugeln = S.kugeln.filter(q => !q.weg);
 }
 function treffer(S, m, w, q) {
-  if (m === S.held) { if (S.t < (m.schon || 0)) return; m.schon = S.t + 1.1; m.wunden += w > 2 ? 2 : 1; m.druck = 1; fx(S, 'wund', m.x, m.y, { a: q.a }); if (m.wunden >= 4) { m.tot = 1; S.aus = S.D.ohne ? S.D.schwer || S.D.fang || 'gefasst' : 'gefangen'; } else regie(S, 'wund'); return; }
+  if (m === S.held) { if (S.t < (m.schon || 0)) return; m.schon = S.t + 1.1; m.wunden += w > 2 ? 2 : 1; m.druck = 1; fx(S, 'wund', m.x, m.y, { a: q.a }); if (m.wunden >= 4) { m.tot = 1; S.aus = S.D.schwer || (S.D.ohne ? S.D.fang || 'gefasst' : 'gefangen'); } else regie(S, 'wund'); return; }
   if (m === S.egon) { if (S.t < (m.schon || 0)) return; m.schon = S.t + 2; m.blut = Math.max(3, m.blut - 16); fx(S, 'wund', m.x, m.y, { a: q.a }); regie(S, 'egonwund'); return; }
+  if (m.kam) return kamTrifft(S, m, q);
+  if (m.kind) { if (!m.los) { m.mut = Math.max(0, m.mut - .5); m.druck = 1; } return; } /* Kinder erschrecken nur */
   if (m.gast) { if (S.t < (m.schon || 0)) return; m.schon = S.t + 2; m.druck = 1; m.wund = 1; fx(S, 'wund', m.x, m.y, { a: q.a }); regie(S, 'gastwund'); return; }
   if (m.liegt || m.fried && S.D.schuss) return; /* Wer dort liegt, liegt schon */
   m.hp -= w - 1 + (zuf(S) < .62 ? 1 : 0); m.druck = 1; m.mut -= .3; fx(S, 'treffer', m.x, m.y, { a: q.a });
@@ -110,7 +113,7 @@ const LUNTE = 4; // Mills Nr. 5: Zünder etwa vier bis fünf Sekunden, die früh
 function wirf(S, m, x, y) { const d = Math.max(20, Math.hypot(x - m.x, y - m.y)), T = .5 + d / 300, z = boden(S, m) + 18, zz = S.karte.z(x, y) + 2; S.bomben.push({ art: 'mills', x: m.x, y: m.y, z, vx: (x - m.x) / T, vy: (y - m.y) / T, vz: (zz - z) / T + 170 * T, t: 0, lunte: LUNTE - .8, von: m.id, dreh: 0 }); fx(S, 'wurf', m.x, m.y); }
 const REICH = { mills: 78, granate: 105 };
 function knall(S, x, y, art) {
-  const z = S.karte.z(x, y) + 5, R = REICH[art]; S.taub = art === 'granate' ? 2.6 : 1.6; blitz(S, x, y, z + 24, 1.3, 420, .32); fx(S, 'knall', x, y, { gross: art === 'granate' });
+  const z = S.karte.z(x, y) + 5, R = REICH[art]; S.taub = art === 'granate' ? 2.6 : 1.6; if (S.lied) erschrickt(S, x, y, 430, .62); blitz(S, x, y, z + 24, 1.3, 420, .32); fx(S, 'knall', x, y, { gross: art === 'granate' });
   if (art === 'granate') { const r = 30 + zuf(S) * 12; S.neu.push([x, y, r, r * .42, S.r]); S.karte.senke(x, y, r, r * .42, 0, wuerfler(S.r)); S.karte.stand++; }
   for (const m of S.leute) { if (!da(m)) continue; const d = Math.hypot(m.x - x, m.y - y); if (d < R * 2.4) { m.druck = Math.max(m.druck, 1.1 - d / R * .4); m.nahAn = S.t; } if (d > R) continue; const b = boden(S, m); if (d > 16 && !S.karte.frei(x, y, z + 3, m.x, m.y, b + m.hoch * .6, 6)) continue; const s = d < R * .42 ? 3 : d < R * .72 ? 2 : m.lage === 'liegt' ? 0 : 1; if (s) treffer(S, m, s + (m.ki ? 1 : 0), { a: Math.atan2(m.y - y, m.x - x), x, y }); }
   for (const e of S.leute) if (e.ki && da(e) && art !== 'granate') { const d = Math.hypot(e.x - x, e.y - y); if (d < 900) hoert(S, e, x, y, 'knall', 1 - d / 900); }
@@ -132,22 +135,22 @@ function heldTick(S, E, dt) {
   const h = S.held, K = S.karte, ohne = S.D.ohne; if (h.zieht && E.zielt) laessLos(S); /* Wer zielt, braucht beide Hände */ const z = h.zieht ? S.egon : null, m = Math.min(1, Math.hypot(E.sx || 0, E.sy || 0)); if (h.tot) return; h.druck = Math.max(0, h.druck - dt * .35); h.takt = Math.max(0, h.takt - dt);
   if (E.runter) { h.liegt = !h.liegt; fx(S, 'kleid', h.x, h.y); }
   h.zielt = (E.zielt || E.schuss && h.zielt) && !z ? (h.zielt || 0) + dt : 0; h.puls = Math.max(0, h.zielt ? (h.puls ?? 2.4) - dt : Math.min(2.4, (h.puls ?? 2.4) + dt * .8)); // Atem anhalten: So lange steht die Zeit fast still
-  let v = m < .08 ? 0 : z ? (h.liegt ? 21 : 37) * (.4 + .6 * m) : h.liegt ? 30 * (.35 + .65 * m) : m > .82 ? 96 : 18 + 42 * m; v *= 1 - .09 * h.wunden; if (h.zielt) v *= .32; if (h.schneidet > 0) v = 0;
+  let v = m < .08 ? 0 : z ? (h.liegt ? 21 : 37) * (.4 + .6 * m) : h.liegt ? 30 * (.35 + .65 * m) : m > .82 ? 96 : 18 + 42 * m; if (h.traegt) v = Math.min(v, h.traegt.schwer ? 40 : 62); if (S.lied?.an) v = Math.min(v, 58); v *= 1 - .09 * h.wunden; if (h.zielt) v *= .32; if (h.schneidet > 0) v = 0;
   const a = Math.atan2(E.sy, E.sx); if (v) bewege(S, h, Math.cos(a) * v, Math.sin(a) * v, dt); else h.v *= Math.max(0, 1 - dt * 12); if (h.v < .5) h.v = 0;
   if (h.zielt) drehe(h, E.za, dt, 12); else if (v) drehe(h, z ? Math.atan2(z.y - h.y, z.x - h.x) : a, dt, 9);
   /* Haltung: liegen, geduckt gehen, laufen; beim Zielen gerade so hoch wie nötig */
   let l = h.liegt ? 'liegt' : v > 70 ? 'steht' : 'kniet'; if (!h.liegt && v > 1 && v <= 70) l = 'steht'; if (h.zielt && !ohne) { const q = zielpunkt(S, h, E.za), n = haltungFuer(S, h, q.x, q.y, q.z); if (n && HOCH[n] > HOCH[l]) l = n; } h.lage = l; const ho = l === 'steht' && v <= 70 && !h.zielt ? 20 : HOCH[l]; h.hoch += (ho - h.hoch) * Math.min(1, dt * 11);
   /* Zielen: ruhige Hand braucht Zeit */
-  const W = WAFFE.p08; h.streu = !h.zielt ? W.streu[0] : misch(W.streu[0], W.streu[1] * (1 + h.wunden * .35) * (h.lage === 'liegt' ? .8 : 1), 1 - (1 - Math.min(1, h.zielt / W.ruhig)) ** 2) + h.v * .0022 + h.druck * .03;
+  const W = WAFFE[h.waffe || 'p08']; h.streu = !h.zielt ? W.streu[0] : misch(W.streu[0], W.streu[1] * (1 + h.wunden * .35) * (h.lage === 'liegt' ? .8 : 1), 1 - (1 - Math.min(1, h.zielt / W.ruhig)) ** 2) + h.v * .0022 + h.druck * .03;
   if (h.laedt > 0) { h.laedt -= dt; if (h.laedt <= 0) { const n = Math.min(W.mag, h.vorrat); h.mag = n; h.vorrat -= n; fx(S, 'geladen', h.x, h.y); } }
   /* Ohne Waffe: ein Stück Kohle werfen. Wer es hört, geht nachsehen. Auf einem Kohlenhaufen füllt er sich die Taschen */
   if (ohne) { if (h.zielt) { const d = klemm(E.zd || 120, 50, 330); h.zw = [klemm(h.x + Math.cos(h.a) * d, 12, K.w - 12), klemm(h.y + Math.sin(h.a) * d, 12, K.h - 12)]; }
     if (S.D.wurf?.nie) h.zw = null; if (E.schuss && h.takt <= 0 && h.zw) { if (h.kohle > 0) { h.kohle--; h.takt = .7; h.wurf = S.t; S.wuerfe = (S.wuerfe || 0) + 1; const [x, y] = h.zw, T = .35 + Math.hypot(x - h.x, y - h.y) / 330, z0 = boden(S, h) + 18; S.bomben.push({ art: 'kohle', x: h.x, y: h.y, z: z0, vx: (x - h.x) / T, vy: (y - h.y) / T, vz: (K.z(x, y) + 2 - z0) / T + 170 * T, t: 0, lunte: 9, von: 'held', dreh: 0 }); fx(S, 'wurf', h.x, h.y); } else fx(S, 'leer', h.x, h.y); h.zw = null; }
     if (K.stoff(h.x, h.y) === STOFF.kohle && h.kohle < 4) { h.kohle = 4; S.tipps.push('kohle'); fx(S, 'fund', h.x, h.y); } }
-  else if (E.schuss && !z && h.takt <= 0 && !(h.laedt > 0)) { if (h.mag > 0) { const q = zielpunkt(S, h, h.a); h.mag--; h.takt = W.takt; feuer(S, h, 'p08', winkel(q.a + zuf2(S) * h.streu), q.x, q.y, q.z); h.zielt = Math.min(h.zielt, .25); if (!h.mag && h.vorrat) { h.laedt = W.laden; fx(S, 'laden', h.x, h.y); } } else fx(S, 'leer', h.x, h.y); }
+  else if (E.schuss && !z && h.takt <= 0 && !(h.laedt > 0)) { if (h.mag > 0) { const q = zielpunkt(S, h, h.a); h.mag--; h.takt = W.takt; feuer(S, h, h.waffe || 'p08', winkel(q.a + zuf2(S) * h.streu), q.x, q.y, q.z); h.zielt = Math.min(h.zielt, .25); if (!h.mag && h.vorrat) { h.laedt = W.laden; fx(S, 'laden', h.x, h.y); } } else fx(S, 'leer', h.x, h.y); }
   if (E.wurf && h.granaten > 0 && !z) { h.granaten--; h.wurf = S.t; wirf(S, h, E.wurf.x, E.wurf.y); }
-  if (E.verband && h.verband > 0) { const g = verbandFuer(S); if (g) { h.verband--; if (g === h) h.wunden--; else { g.blut = Math.min(100, g.blut + 30); g.verbunden = 1; } fx(S, 'verband', g.x, g.y); regie(S, 'verband', g); } }
-  if (E.egon) egonRuf(S); if (S.D.arbeit) arbeitTick(S, E, m, dt); if (E.zug && S.gspur) S.gfolgt = S.gfolgt ? 0 : 1;
+  if (E.verband && h.verband > 0) { const g = verbandFuer(S); if (g) { h.verband--; if (g === h) h.wunden--; else if (g.kam) { g.wund = 0; g.aus = 0; S.kamheil = (S.kamheil || 0) + 1; } else { g.blut = Math.min(100, g.blut + 30); g.verbunden = 1; } fx(S, 'verband', g.x, g.y); regie(S, 'verband', g); } }
+  if (E.egon) egonRuf(S); if (S.D.arbeit || S.bw) arbeitTick(S, E, m, dt); if (h.traegt) buchFallen(S); if (E.zug && S.gspur) S.gfolgt = S.gfolgt ? 0 : 1;
   if (E.feuer && S.egon.mg > 0) { S.egon.feuert = !S.egon.feuert; S.egon.folgt = 0; if (h.zieht) laessLos(S); regie(S, S.egon.feuert ? 'feuer' : 'feueraus'); }
   /* Drahtschere: Wer im Draht liegt oder steht, schneidet sich durch */
   if (h.schere && K.stoff(h.x + Math.cos(a) * 9, h.y + Math.sin(a) * 9) === STOFF.draht && m > .2) { h.schneidet = (h.schneidet || 0) + dt; if (h.schneidet > .85) { const x = h.x + Math.cos(a) * 12, y = h.y + Math.sin(a) * 12; K.schneide(x, y, 16); S.schnitte.push([x, y, 16]); h.schneidet = 0; fx(S, 'schnitt', x, y); laerm(S, x, y, 60, h, 'schnitt'); } } else h.schneidet = 0;
@@ -155,13 +158,13 @@ function heldTick(S, E, dt) {
   h.licht = hell(S, h.x, h.y, boden(S, h) + h.hoch * .8); h.auffaellig = auffaellig(S, h);
 }
 /* Arbeit mit den Händen: schneiden, heben, nachsehen. arbeit: [{ id, x, y, r, dauer, takt, laut, knopf, wenn (mehrere mit &), licht, nimmt: 1 (verbraucht eines von dem, was wurf nennt, und geht ohne nicht) }]. Alle takt Sekunden macht sie ein Geräusch, das laut weit reicht;
-   licht heißt, dass dabei eine Taschenlampe brennt. Wer geht, wirft oder sich hinlegt, hört auf und fängt später dort wieder an */
-const arbeitHier = S => (S.D.arbeit || []).find(q => S.getan[q.id] === undefined && (!q.nimmt || S.held.kohle > 0) && Math.hypot(q.x - S.held.x, q.y - S.held.y) < q.r && (!q.wenn || q.wenn.split(' & ').every(c => wahrheit(S, c))));
+   flach heißt, dass er dabei liegen bleiben kann; licht heißt, dass dabei eine Taschenlampe brennt. Wer geht, wirft oder sich hinlegt, hört auf und fängt später dort wieder an */
+const arbeitHier = S => S.bw && buchArbeit(S) || (S.D.arbeit || []).find(q => S.getan[q.id] === undefined && (!q.nimmt || S.held.kohle > 0) && Math.hypot(q.x - S.held.x, q.y - S.held.y) < q.r && (!q.wenn || q.wenn.split(' & ').every(c => wahrheit(S, c))));
 function arbeitTick(S, E, m, dt) {
-  const h = S.held, q = arbeitHier(S); if (E.arbeit) { S.tut = S.tut || !q ? '' : q.id; if (S.tut) h.liegt = 0; } if (!S.tut) return; if (!q || q.id !== S.tut || m > .3 || h.liegt || h.zielt) { S.tut = ''; return; }
+  const h = S.held, q = arbeitHier(S); if (E.arbeit) { S.tut = S.tut || !q ? '' : q.id; if (S.tut && !q.flach) h.liegt = 0; } if (!S.tut) return; if (!q || q.id !== S.tut || m > .3 || h.liegt && !q.flach || h.zielt) { S.tut = ''; return; }
   const a = S.werk[q.id] = (S.werk[q.id] || 0) + dt, n = Math.floor(a / q.takt); drehe(h, Math.atan2(q.y - h.y, q.x - h.x), dt, 8); if (n > Math.floor((a - dt) / q.takt)) { fx(S, q.licht ? 'kleid' : 'schnitt', q.x, q.y); if (q.laut) laerm(S, h.x, h.y, q.laut, h, 'schnitt'); }
   if (q.licht && !S.lichter.some(l => l.wer === 'lampe')) S.lichter.push({ art: 'blitz', wer: 'lampe', x: q.x, y: q.y, z: S.karte.z(q.x, q.y) + 16, k: .5, k0: .5, r: 90, t: 0, dauer: .6 });
-  if (a >= q.dauer) { S.getan[q.id] = S.t; S.tut = ''; if (q.nimmt) h.kohle--; fx(S, 'fund', q.x, q.y); }
+  if (a >= q.dauer && q.nach) { delete S.werk[q.id]; S.tut = ''; q.nach(S); return; } if (a >= q.dauer) { S.getan[q.id] = S.t; S.tut = ''; if (q.nimmt) h.kohle--; fx(S, 'fund', q.x, q.y); }
 }
 /* Wie sehr jemand auffällt: Licht, Haltung, Bewegung */
 /* Im Hafen (tarn) trägt er eine Arbeitsjacke: Wer aufrecht geht, fällt von Weitem kaum auf, wer rennt oder im Licht kriecht, schon */
@@ -169,10 +172,10 @@ const auffaellig = (S, m) => S.D.tarn ? (m.licht ?? 0) * (m.v > 65 ? 1.7 : m.hoc
 /* Wohin die Waffe in Richtung a zeigt: auf den sichtbaren Gegner, der der Richtung am nächsten ist, sonst flach übers Feld */
 function zielpunkt(S, h, a) {
   let b = null, bw = .17; for (const e of S.leute) if (e.ki && da(e) && e.zustand !== 'haende' && (e.sicht > .2 || e.gemerkt > S.t - .4)) { const d = abst(e, h), w = Math.abs(winkel(Math.atan2(e.y - h.y, e.x - h.x) - a)) * (1 + d / 900); if (w < bw + 7 / d) { bw = w; b = e; } }
-  if (b) { const A = Math.atan2(b.y - h.y, b.x - h.x); return { x: b.x, y: b.y, z: boden(S, b) + b.hoch * .6, a: winkel(a + winkel(A - a) * .8), e: b }; }
+  if (b) { const A = Math.atan2(b.y - h.y, b.x - h.x), o = boden(S, b), f = [.6, .78, .92].find(f => S.karte.frei(h.x, h.y, boden(S, h) + 15, b.x, b.y, o + b.hoch * f, 11)) ?? .6; return { x: b.x, y: b.y, z: o + b.hoch * f, a: winkel(a + winkel(A - a) * .8), e: b }; }
   const x = h.x + Math.cos(a) * 170, y = h.y + Math.sin(a) * 170; return { x, y, z: S.karte.z(x, y) + 11, a };
 }
-const verbandFuer = S => { const h = S.held, e = S.egon; return e.da && !e.fort && !e.verbunden && abst(h, e) < 40 && h.wunden < 2 ? e : h.wunden ? h : e.da && !e.fort && abst(h, e) < 40 && e.blut < 70 ? e : null; };
+const verbandFuer = S => { const h = S.held, e = S.egon, k = S.kam?.find(m => m.wund && !m.fort && abst(h, m) < 40); if (k && (k.aus || !h.wunden)) return k; return e.da && !e.fort && !e.verbunden && abst(h, e) < 40 && h.wunden < 2 ? e : h.wunden ? h : e.da && !e.fort && abst(h, e) < 40 && e.blut < 70 ? e : null; };
 
 /* ----- Der Verwundete ----- */
 const NAH = 36;

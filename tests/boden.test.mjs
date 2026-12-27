@@ -9,6 +9,7 @@ test('Zu Fuß: Drehbuch, Funde und Wege sind in sich stimmig', () => {
   for (const D of Object.values(F.EINSAETZE)) {
     const S = F.neuerEinsatz(D, 1), k = S.karte, frei = (x, y, was) => assert.ok(!k.fest(x, y) && k.stoff(x, y) !== F.STOFF.draht, `${was} liegt frei (${x}, ${y})`), marken = new Set(D.ablauf.map(q => q.id)), geben = new Set();
     for (const [n, t] of Object.entries(D.szenen)) for (const o of K.liesText(t.replace(/§\w+/g, '1')).ops) { if (o.k === 'wahl') for (const q of o.o) for (const w of (q.e || '').split(',')) if (w.trim()) geben.add(w.trim()); if (o.k === 'dann') geben.add(o.e.trim()); if (o.k === 'bild') assert.deepEqual(K.pruefeBild(o.t), [], n); }
+    if (D.fuer) for (const h of [0, 1]) for (const w of [0, 1]) for (const m in D.fuer({ hat: () => h, wenn: () => w })) geben.add(m);
     frei(D.held.x, D.held.y, 'Hannes'); for (const q of [D.egon, D.mit]) if (q) frei(q.x, q.y, 'Begleiter'); for (const q of D.dinge) { frei(q.x, q.y, q.art); if (q.wenn) assert.ok(geben.has(q.wenn.split(' ')[1]), q.wenn); }
     for (const [n, l] of Object.entries(D.trupps)) for (const m of l) { assert.ok(F.WAFFE[m.waffe], m.waffe); if (!m.liegt && m.y < k.h - 20 && m.x < k.w - 20) frei(m.x, m.y, n); for (const [x, y] of m.pfad || []) frei(x, y, n); }
     for (const q of D.ablauf) for (const t of q.tu) if (t.startsWith('merk ')) geben.add(t.split(' ')[1]);

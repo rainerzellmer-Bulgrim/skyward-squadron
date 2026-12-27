@@ -89,6 +89,7 @@ const HOCH = { liegt: 6, kniet: 15, steht: 24 };
 const WAFFE = {
   p08: { n: 'Pistole 08', mag: 8, takt: .3, laden: 1.5, streu: [.3, .03], ruhig: .9, weite: 480, laut: 560, w: 2, ton: 'pistole' }, // acht Schuss im Griff, ein Ersatzmagazin im Futteral
   mg14: { n: 'Parabellum MG 14', takt: .09, salve: [4, 6], pause: .8, streu: .07, weite: 620, laut: 800, w: 2, ton: 'mg' }, // das MG des Beobachters
+  mauser: { n: 'Mauser-Gewehr', mag: 5, takt: 1.15, laden: 2.1, ziel: .8, streu: [.26, .02], fstreu: .14, ruhig: 1.05, weite: 680, laut: 720, w: 2, ton: 'gewehr', lang: 1 }, // spanisches Modell, 7 mm, fünf Schuss im Kasten
   enfield: { n: 'Lee-Enfield', takt: 1.5, ziel: .75, streu: .085, weite: 640, laut: 720, w: 2, ton: 'gewehr', lang: 1 },
   webley: { n: 'Webley-Revolver', takt: .7, ziel: .5, streu: .13, weite: 260, laut: 520, w: 1, ton: 'pistole' },
   laterne: { n: 'Laterne', mag: 0, weite: 0, laut: 0, w: 0 }, knueppel: { n: 'Knüppel', mag: 0, weite: 0, laut: 0, w: 0 }, keule: { n: 'Grabenkeule', mag: 0, weite: 0, laut: 0, w: 0 }, // Wächter im Hafen: Sie laufen, statt zu schießen
@@ -166,7 +167,7 @@ function kugelTick(S, dt) {
     const n = Math.ceil(V0 * dt / 7), s = V0 * dt / n, c = Math.cos(q.a), k = Math.sin(q.a);
     for (let i = 0; i < n && !q.weg; i++) {
       q.x += c * s; q.y += k * s; q.z += q.vz * dt / n; q.rest -= s; if (q.rest < 0 || q.x < 0 || q.y < -60 || q.x > K.w || q.y > K.h + 300) { q.weg = 1; break; }
-      if (q.y > 0 && q.y < K.h && K.z(q.x, q.y) > q.z) { q.weg = 1; fx(S, K.fest(q.x, q.y) ? 'splitter' : 'dreck', q.x, q.y, { a: q.a }); break; }
+      if (q.y > 0 && q.y < K.h && K.z(q.x, q.y) > q.z && !(S.bw && buchTrifft(S, q) > 1 || q.durch !== undefined && S.karte.fest(q.x, q.y) && Math.abs(q.y - (S.D.buecher.waende[q.durch][1] + S.D.buecher.waende[q.durch][3]) / 2) < 14 && q.w === 1)) { q.weg = 1; fx(S, K.fest(q.x, q.y) ? 'splitter' : 'dreck', q.x, q.y, { a: q.a }); break; }
       for (const m of S.leute) {
         if (m.seite === q.seite || m.fort || m.tot) continue; const d = Math.hypot(m.x - q.x, m.y - q.y); if (d > 30) continue;
         const b = boden(S, m); if (d < 9.5 && q.z < b + m.hoch + 1) { q.weg = 1; treffer(S, m, q.w, q); break; }
@@ -177,8 +178,10 @@ function kugelTick(S, dt) {
   S.kugeln = S.kugeln.filter(q => !q.weg);
 }
 function treffer(S, m, w, q) {
-  if (m === S.held) { if (S.t < (m.schon || 0)) return; m.schon = S.t + 1.1; m.wunden += w > 2 ? 2 : 1; m.druck = 1; fx(S, 'wund', m.x, m.y, { a: q.a }); if (m.wunden >= 4) { m.tot = 1; S.aus = S.D.ohne ? S.D.schwer || S.D.fang || 'gefasst' : 'gefangen'; } else regie(S, 'wund'); return; }
+  if (m === S.held) { if (S.t < (m.schon || 0)) return; m.schon = S.t + 1.1; m.wunden += w > 2 ? 2 : 1; m.druck = 1; fx(S, 'wund', m.x, m.y, { a: q.a }); if (m.wunden >= 4) { m.tot = 1; S.aus = S.D.schwer || (S.D.ohne ? S.D.fang || 'gefasst' : 'gefangen'); } else regie(S, 'wund'); return; }
   if (m === S.egon) { if (S.t < (m.schon || 0)) return; m.schon = S.t + 2; m.blut = Math.max(3, m.blut - 16); fx(S, 'wund', m.x, m.y, { a: q.a }); regie(S, 'egonwund'); return; }
+  if (m.kam) return kamTrifft(S, m, q);
+  if (m.kind) { if (!m.los) { m.mut = Math.max(0, m.mut - .5); m.druck = 1; } return; } /* Kinder erschrecken nur */
   if (m.gast) { if (S.t < (m.schon || 0)) return; m.schon = S.t + 2; m.druck = 1; m.wund = 1; fx(S, 'wund', m.x, m.y, { a: q.a }); regie(S, 'gastwund'); return; }
   if (m.liegt || m.fried && S.D.schuss) return; /* Wer dort liegt, liegt schon */
   m.hp -= w - 1 + (zuf(S) < .62 ? 1 : 0); m.druck = 1; m.mut -= .3; fx(S, 'treffer', m.x, m.y, { a: q.a });
@@ -192,7 +195,7 @@ const LUNTE = 4; // Mills Nr. 5: Zünder etwa vier bis fünf Sekunden, die früh
 function wirf(S, m, x, y) { const d = Math.max(20, Math.hypot(x - m.x, y - m.y)), T = .5 + d / 300, z = boden(S, m) + 18, zz = S.karte.z(x, y) + 2; S.bomben.push({ art: 'mills', x: m.x, y: m.y, z, vx: (x - m.x) / T, vy: (y - m.y) / T, vz: (zz - z) / T + 170 * T, t: 0, lunte: LUNTE - .8, von: m.id, dreh: 0 }); fx(S, 'wurf', m.x, m.y); }
 const REICH = { mills: 78, granate: 105 };
 function knall(S, x, y, art) {
-  const z = S.karte.z(x, y) + 5, R = REICH[art]; S.taub = art === 'granate' ? 2.6 : 1.6; blitz(S, x, y, z + 24, 1.3, 420, .32); fx(S, 'knall', x, y, { gross: art === 'granate' });
+  const z = S.karte.z(x, y) + 5, R = REICH[art]; S.taub = art === 'granate' ? 2.6 : 1.6; if (S.lied) erschrickt(S, x, y, 430, .62); blitz(S, x, y, z + 24, 1.3, 420, .32); fx(S, 'knall', x, y, { gross: art === 'granate' });
   if (art === 'granate') { const r = 30 + zuf(S) * 12; S.neu.push([x, y, r, r * .42, S.r]); S.karte.senke(x, y, r, r * .42, 0, wuerfler(S.r)); S.karte.stand++; }
   for (const m of S.leute) { if (!da(m)) continue; const d = Math.hypot(m.x - x, m.y - y); if (d < R * 2.4) { m.druck = Math.max(m.druck, 1.1 - d / R * .4); m.nahAn = S.t; } if (d > R) continue; const b = boden(S, m); if (d > 16 && !S.karte.frei(x, y, z + 3, m.x, m.y, b + m.hoch * .6, 6)) continue; const s = d < R * .42 ? 3 : d < R * .72 ? 2 : m.lage === 'liegt' ? 0 : 1; if (s) treffer(S, m, s + (m.ki ? 1 : 0), { a: Math.atan2(m.y - y, m.x - x), x, y }); }
   for (const e of S.leute) if (e.ki && da(e) && art !== 'granate') { const d = Math.hypot(e.x - x, e.y - y); if (d < 900) hoert(S, e, x, y, 'knall', 1 - d / 900); }
@@ -214,22 +217,22 @@ function heldTick(S, E, dt) {
   const h = S.held, K = S.karte, ohne = S.D.ohne; if (h.zieht && E.zielt) laessLos(S); /* Wer zielt, braucht beide Hände */ const z = h.zieht ? S.egon : null, m = Math.min(1, Math.hypot(E.sx || 0, E.sy || 0)); if (h.tot) return; h.druck = Math.max(0, h.druck - dt * .35); h.takt = Math.max(0, h.takt - dt);
   if (E.runter) { h.liegt = !h.liegt; fx(S, 'kleid', h.x, h.y); }
   h.zielt = (E.zielt || E.schuss && h.zielt) && !z ? (h.zielt || 0) + dt : 0; h.puls = Math.max(0, h.zielt ? (h.puls ?? 2.4) - dt : Math.min(2.4, (h.puls ?? 2.4) + dt * .8)); // Atem anhalten: So lange steht die Zeit fast still
-  let v = m < .08 ? 0 : z ? (h.liegt ? 21 : 37) * (.4 + .6 * m) : h.liegt ? 30 * (.35 + .65 * m) : m > .82 ? 96 : 18 + 42 * m; v *= 1 - .09 * h.wunden; if (h.zielt) v *= .32; if (h.schneidet > 0) v = 0;
+  let v = m < .08 ? 0 : z ? (h.liegt ? 21 : 37) * (.4 + .6 * m) : h.liegt ? 30 * (.35 + .65 * m) : m > .82 ? 96 : 18 + 42 * m; if (h.traegt) v = Math.min(v, h.traegt.schwer ? 40 : 62); if (S.lied?.an) v = Math.min(v, 58); v *= 1 - .09 * h.wunden; if (h.zielt) v *= .32; if (h.schneidet > 0) v = 0;
   const a = Math.atan2(E.sy, E.sx); if (v) bewege(S, h, Math.cos(a) * v, Math.sin(a) * v, dt); else h.v *= Math.max(0, 1 - dt * 12); if (h.v < .5) h.v = 0;
   if (h.zielt) drehe(h, E.za, dt, 12); else if (v) drehe(h, z ? Math.atan2(z.y - h.y, z.x - h.x) : a, dt, 9);
   /* Haltung: liegen, geduckt gehen, laufen; beim Zielen gerade so hoch wie nötig */
   let l = h.liegt ? 'liegt' : v > 70 ? 'steht' : 'kniet'; if (!h.liegt && v > 1 && v <= 70) l = 'steht'; if (h.zielt && !ohne) { const q = zielpunkt(S, h, E.za), n = haltungFuer(S, h, q.x, q.y, q.z); if (n && HOCH[n] > HOCH[l]) l = n; } h.lage = l; const ho = l === 'steht' && v <= 70 && !h.zielt ? 20 : HOCH[l]; h.hoch += (ho - h.hoch) * Math.min(1, dt * 11);
   /* Zielen: ruhige Hand braucht Zeit */
-  const W = WAFFE.p08; h.streu = !h.zielt ? W.streu[0] : misch(W.streu[0], W.streu[1] * (1 + h.wunden * .35) * (h.lage === 'liegt' ? .8 : 1), 1 - (1 - Math.min(1, h.zielt / W.ruhig)) ** 2) + h.v * .0022 + h.druck * .03;
+  const W = WAFFE[h.waffe || 'p08']; h.streu = !h.zielt ? W.streu[0] : misch(W.streu[0], W.streu[1] * (1 + h.wunden * .35) * (h.lage === 'liegt' ? .8 : 1), 1 - (1 - Math.min(1, h.zielt / W.ruhig)) ** 2) + h.v * .0022 + h.druck * .03;
   if (h.laedt > 0) { h.laedt -= dt; if (h.laedt <= 0) { const n = Math.min(W.mag, h.vorrat); h.mag = n; h.vorrat -= n; fx(S, 'geladen', h.x, h.y); } }
   /* Ohne Waffe: ein Stück Kohle werfen. Wer es hört, geht nachsehen. Auf einem Kohlenhaufen füllt er sich die Taschen */
   if (ohne) { if (h.zielt) { const d = klemm(E.zd || 120, 50, 330); h.zw = [klemm(h.x + Math.cos(h.a) * d, 12, K.w - 12), klemm(h.y + Math.sin(h.a) * d, 12, K.h - 12)]; }
     if (S.D.wurf?.nie) h.zw = null; if (E.schuss && h.takt <= 0 && h.zw) { if (h.kohle > 0) { h.kohle--; h.takt = .7; h.wurf = S.t; S.wuerfe = (S.wuerfe || 0) + 1; const [x, y] = h.zw, T = .35 + Math.hypot(x - h.x, y - h.y) / 330, z0 = boden(S, h) + 18; S.bomben.push({ art: 'kohle', x: h.x, y: h.y, z: z0, vx: (x - h.x) / T, vy: (y - h.y) / T, vz: (K.z(x, y) + 2 - z0) / T + 170 * T, t: 0, lunte: 9, von: 'held', dreh: 0 }); fx(S, 'wurf', h.x, h.y); } else fx(S, 'leer', h.x, h.y); h.zw = null; }
     if (K.stoff(h.x, h.y) === STOFF.kohle && h.kohle < 4) { h.kohle = 4; S.tipps.push('kohle'); fx(S, 'fund', h.x, h.y); } }
-  else if (E.schuss && !z && h.takt <= 0 && !(h.laedt > 0)) { if (h.mag > 0) { const q = zielpunkt(S, h, h.a); h.mag--; h.takt = W.takt; feuer(S, h, 'p08', winkel(q.a + zuf2(S) * h.streu), q.x, q.y, q.z); h.zielt = Math.min(h.zielt, .25); if (!h.mag && h.vorrat) { h.laedt = W.laden; fx(S, 'laden', h.x, h.y); } } else fx(S, 'leer', h.x, h.y); }
+  else if (E.schuss && !z && h.takt <= 0 && !(h.laedt > 0)) { if (h.mag > 0) { const q = zielpunkt(S, h, h.a); h.mag--; h.takt = W.takt; feuer(S, h, h.waffe || 'p08', winkel(q.a + zuf2(S) * h.streu), q.x, q.y, q.z); h.zielt = Math.min(h.zielt, .25); if (!h.mag && h.vorrat) { h.laedt = W.laden; fx(S, 'laden', h.x, h.y); } } else fx(S, 'leer', h.x, h.y); }
   if (E.wurf && h.granaten > 0 && !z) { h.granaten--; h.wurf = S.t; wirf(S, h, E.wurf.x, E.wurf.y); }
-  if (E.verband && h.verband > 0) { const g = verbandFuer(S); if (g) { h.verband--; if (g === h) h.wunden--; else { g.blut = Math.min(100, g.blut + 30); g.verbunden = 1; } fx(S, 'verband', g.x, g.y); regie(S, 'verband', g); } }
-  if (E.egon) egonRuf(S); if (S.D.arbeit) arbeitTick(S, E, m, dt); if (E.zug && S.gspur) S.gfolgt = S.gfolgt ? 0 : 1;
+  if (E.verband && h.verband > 0) { const g = verbandFuer(S); if (g) { h.verband--; if (g === h) h.wunden--; else if (g.kam) { g.wund = 0; g.aus = 0; S.kamheil = (S.kamheil || 0) + 1; } else { g.blut = Math.min(100, g.blut + 30); g.verbunden = 1; } fx(S, 'verband', g.x, g.y); regie(S, 'verband', g); } }
+  if (E.egon) egonRuf(S); if (S.D.arbeit || S.bw) arbeitTick(S, E, m, dt); if (h.traegt) buchFallen(S); if (E.zug && S.gspur) S.gfolgt = S.gfolgt ? 0 : 1;
   if (E.feuer && S.egon.mg > 0) { S.egon.feuert = !S.egon.feuert; S.egon.folgt = 0; if (h.zieht) laessLos(S); regie(S, S.egon.feuert ? 'feuer' : 'feueraus'); }
   /* Drahtschere: Wer im Draht liegt oder steht, schneidet sich durch */
   if (h.schere && K.stoff(h.x + Math.cos(a) * 9, h.y + Math.sin(a) * 9) === STOFF.draht && m > .2) { h.schneidet = (h.schneidet || 0) + dt; if (h.schneidet > .85) { const x = h.x + Math.cos(a) * 12, y = h.y + Math.sin(a) * 12; K.schneide(x, y, 16); S.schnitte.push([x, y, 16]); h.schneidet = 0; fx(S, 'schnitt', x, y); laerm(S, x, y, 60, h, 'schnitt'); } } else h.schneidet = 0;
@@ -237,13 +240,13 @@ function heldTick(S, E, dt) {
   h.licht = hell(S, h.x, h.y, boden(S, h) + h.hoch * .8); h.auffaellig = auffaellig(S, h);
 }
 /* Arbeit mit den Händen: schneiden, heben, nachsehen. arbeit: [{ id, x, y, r, dauer, takt, laut, knopf, wenn (mehrere mit &), licht, nimmt: 1 (verbraucht eines von dem, was wurf nennt, und geht ohne nicht) }]. Alle takt Sekunden macht sie ein Geräusch, das laut weit reicht;
-   licht heißt, dass dabei eine Taschenlampe brennt. Wer geht, wirft oder sich hinlegt, hört auf und fängt später dort wieder an */
-const arbeitHier = S => (S.D.arbeit || []).find(q => S.getan[q.id] === undefined && (!q.nimmt || S.held.kohle > 0) && Math.hypot(q.x - S.held.x, q.y - S.held.y) < q.r && (!q.wenn || q.wenn.split(' & ').every(c => wahrheit(S, c))));
+   flach heißt, dass er dabei liegen bleiben kann; licht heißt, dass dabei eine Taschenlampe brennt. Wer geht, wirft oder sich hinlegt, hört auf und fängt später dort wieder an */
+const arbeitHier = S => S.bw && buchArbeit(S) || (S.D.arbeit || []).find(q => S.getan[q.id] === undefined && (!q.nimmt || S.held.kohle > 0) && Math.hypot(q.x - S.held.x, q.y - S.held.y) < q.r && (!q.wenn || q.wenn.split(' & ').every(c => wahrheit(S, c))));
 function arbeitTick(S, E, m, dt) {
-  const h = S.held, q = arbeitHier(S); if (E.arbeit) { S.tut = S.tut || !q ? '' : q.id; if (S.tut) h.liegt = 0; } if (!S.tut) return; if (!q || q.id !== S.tut || m > .3 || h.liegt || h.zielt) { S.tut = ''; return; }
+  const h = S.held, q = arbeitHier(S); if (E.arbeit) { S.tut = S.tut || !q ? '' : q.id; if (S.tut && !q.flach) h.liegt = 0; } if (!S.tut) return; if (!q || q.id !== S.tut || m > .3 || h.liegt && !q.flach || h.zielt) { S.tut = ''; return; }
   const a = S.werk[q.id] = (S.werk[q.id] || 0) + dt, n = Math.floor(a / q.takt); drehe(h, Math.atan2(q.y - h.y, q.x - h.x), dt, 8); if (n > Math.floor((a - dt) / q.takt)) { fx(S, q.licht ? 'kleid' : 'schnitt', q.x, q.y); if (q.laut) laerm(S, h.x, h.y, q.laut, h, 'schnitt'); }
   if (q.licht && !S.lichter.some(l => l.wer === 'lampe')) S.lichter.push({ art: 'blitz', wer: 'lampe', x: q.x, y: q.y, z: S.karte.z(q.x, q.y) + 16, k: .5, k0: .5, r: 90, t: 0, dauer: .6 });
-  if (a >= q.dauer) { S.getan[q.id] = S.t; S.tut = ''; if (q.nimmt) h.kohle--; fx(S, 'fund', q.x, q.y); }
+  if (a >= q.dauer && q.nach) { delete S.werk[q.id]; S.tut = ''; q.nach(S); return; } if (a >= q.dauer) { S.getan[q.id] = S.t; S.tut = ''; if (q.nimmt) h.kohle--; fx(S, 'fund', q.x, q.y); }
 }
 /* Wie sehr jemand auffällt: Licht, Haltung, Bewegung */
 /* Im Hafen (tarn) trägt er eine Arbeitsjacke: Wer aufrecht geht, fällt von Weitem kaum auf, wer rennt oder im Licht kriecht, schon */
@@ -251,10 +254,10 @@ const auffaellig = (S, m) => S.D.tarn ? (m.licht ?? 0) * (m.v > 65 ? 1.7 : m.hoc
 /* Wohin die Waffe in Richtung a zeigt: auf den sichtbaren Gegner, der der Richtung am nächsten ist, sonst flach übers Feld */
 function zielpunkt(S, h, a) {
   let b = null, bw = .17; for (const e of S.leute) if (e.ki && da(e) && e.zustand !== 'haende' && (e.sicht > .2 || e.gemerkt > S.t - .4)) { const d = abst(e, h), w = Math.abs(winkel(Math.atan2(e.y - h.y, e.x - h.x) - a)) * (1 + d / 900); if (w < bw + 7 / d) { bw = w; b = e; } }
-  if (b) { const A = Math.atan2(b.y - h.y, b.x - h.x); return { x: b.x, y: b.y, z: boden(S, b) + b.hoch * .6, a: winkel(a + winkel(A - a) * .8), e: b }; }
+  if (b) { const A = Math.atan2(b.y - h.y, b.x - h.x), o = boden(S, b), f = [.6, .78, .92].find(f => S.karte.frei(h.x, h.y, boden(S, h) + 15, b.x, b.y, o + b.hoch * f, 11)) ?? .6; return { x: b.x, y: b.y, z: o + b.hoch * f, a: winkel(a + winkel(A - a) * .8), e: b }; }
   const x = h.x + Math.cos(a) * 170, y = h.y + Math.sin(a) * 170; return { x, y, z: S.karte.z(x, y) + 11, a };
 }
-const verbandFuer = S => { const h = S.held, e = S.egon; return e.da && !e.fort && !e.verbunden && abst(h, e) < 40 && h.wunden < 2 ? e : h.wunden ? h : e.da && !e.fort && abst(h, e) < 40 && e.blut < 70 ? e : null; };
+const verbandFuer = S => { const h = S.held, e = S.egon, k = S.kam?.find(m => m.wund && !m.fort && abst(h, m) < 40); if (k && (k.aus || !h.wunden)) return k; return e.da && !e.fort && !e.verbunden && abst(h, e) < 40 && h.wunden < 2 ? e : h.wunden ? h : e.da && !e.fort && abst(h, e) < 40 && e.blut < 70 ? e : null; };
 
 /* ----- Der Verwundete ----- */
 const NAH = 36;
@@ -323,7 +326,7 @@ function gegnerTick(S, e, dt) {
   e.licht = hell(S, e.x, e.y, boden(S, e) + e.hoch * .8); const siehtMich = m => { const d = abst(m, e); return d < 105 + 640 * e.licht && K.frei(m.x, m.y, auge(S, m) + (m === h && !m.zielt ? 3 : 0), e.x, e.y, boden(S, e) + e.hoch * .9); }, s = !h.tot && (e.fried ? abst(h, e) < (e.seh || (S.D.tag ? 900 : 210)) : siehtMich(h)) || g.da && !g.fort && !h.zieht && siehtMich(g); e.sicht = klemm(e.sicht + (s ? dt * 6 : -dt * 2.2), 0, 1); if (s) e.gemerkt = S.t;
   if (e.liegt) { e.v = 0; e.lage = 'liegt'; e.hoch += (6 - e.hoch) * Math.min(1, dt * 7); return; }
   if (e.spitzel && e.zustand !== 'kampf') return spitzelTick(S, e, dt);
-  if (e.zustand === 'flieht') { const a = Math.atan2(e.y - h.y + 260, e.x - h.x), x = klemm(e.x + Math.cos(a) * 90, 30, K.w - 30); lauf(S, e, x, e.y + Math.sin(a) * 90 + 30, TEMPO.renn, dt); if (e.y > K.h - 40 || abst(e, h) > 560 && e.sicht < .1) { e.fort = 1; regie(S, 'weg'); } e.hoch += (24 - e.hoch) * Math.min(1, dt * 8); e.lage = 'steht'; return; }
+  if (e.zustand === 'flieht') { const auf = S.D.flucht ? -1 : 1, a = Math.atan2(e.y - h.y + 260 * auf, e.x - h.x), x = klemm(e.x + Math.cos(a) * 90, 30, K.w - 30); lauf(S, e, x, e.y + Math.sin(a) * 90 + 30 * auf, TEMPO.renn, dt); if (e.y > K.h - 40 || auf < 0 && e.y < (e.bisy || 40) || abst(e, h) > 560 && e.sicht < .1) { e.fort = 1; regie(S, 'weg'); } e.hoch += (24 - e.hoch) * Math.min(1, dt * 8); e.lage = 'steht'; return; }
   if (e.zustand === 'haende') { e.v = 0; e.lage = 'kniet'; e.hoch += (17 - e.hoch) * Math.min(1, dt * 8); drehe(e, Math.atan2(h.y - e.y, h.x - e.x), dt, 3); if (e.seit > 4 && (abst(e, h) > 190 || e.seit > 14)) { e.zustand = 'flieht'; S.verschont++; } return; }
   /* Handgranate in der Nähe: weg da */
   const b = S.bomben.find(b => b.art === 'mills' && b.liegt && b.t > .75 && Math.hypot(b.x - e.x, b.y - e.y) < 90); if (b && !e.fix) { if (!b.gerufen) { b.gerufen = 1; S.rufT = -9; ruf(S, e, 'Bomb!'); } const a = Math.atan2(e.y - b.y, e.x - b.x); lauf(S, e, e.x + Math.cos(a) * 60, e.y + Math.sin(a) * 60, TEMPO.renn, dt); e.lage = 'steht'; e.hoch += (20 - e.hoch) * Math.min(1, dt * 8); e.merk = 1; return; }
@@ -331,7 +334,7 @@ function gegnerTick(S, e, dt) {
   if (e.mut < .36 && e.zustand === 'kampf') { if (abst(e, h) < 170 && e.sicht > .5 && zuf(S) < .7) { e.zustand = 'haende'; e.seit = 0; S.rufT = -9; ruf(S, e, eines(S, 'haende')); regie(S, 'haende'); } else { e.zustand = 'flieht'; ruf(S, e, eines(S, 'weg')); } S.geflohen++; return; }
   e.mut = Math.min(1, e.mut + dt * .008);
   /* Sehen */
-  if (!e.fried && (e.warte <= 0 || e.zustand !== 'kampf')) { let r = h.tot ? 0 : bemerkt(S, e, h), wen = h; if (g.da && !g.fort) { const q = bemerkt(S, e, g) * (g.feuert ? 2 : .8); if (q > r) { r = q; wen = g; } } if (S.gspur) for (const p of gaeste(S)) if (abst(p, e) < 420) { const q = bemerkt(S, e, p); if (q > r) { r = q; wen = p; } }
+  if (!e.fried && (e.warte <= 0 || e.zustand !== 'kampf')) { let r = h.tot ? 0 : bemerkt(S, e, h), wen = h; if (g.da && !g.fort) { const q = bemerkt(S, e, g) * (g.feuert ? 2 : .8); if (q > r) { r = q; wen = g; } } if (S.kam) for (const p of S.kam) if (!p.aus && !p.fort) { const q = bemerkt(S, e, { ...p, auffaellig: .55, licht: .8 }) * .9; if (q > r) { r = q; wen = p; } } if (S.gspur) for (const p of gaeste(S)) if (abst(p, e) < 420) { const q = bemerkt(S, e, p); if (q > r) { r = q; wen = p; } }
     if (e.zustand === 'kampf') { if (r > (frie ? S.D.tarn ? .3 : .45 : .05)) { Object.assign(S.trupps[e.trupp], { x: wen.x, y: wen.y, t: S.t, wen: wen.id }); e.sah = S.t; } }
     else { e.merk = klemm(e.merk + (r > (frie ? .08 : .03) ? r * dt : -dt * .09), 0, 1); e.schaut = r; if (e.merk >= 1) return alarm(S, e, wen.x, wen.y, wen.id); if (e.merk > .42 && r > .03) horch(S, e, wen.x + zuf2(S) * 20, wen.y + zuf2(S) * 20); } }
   const licht = leuchtet(S);
@@ -359,7 +362,7 @@ function jagd(S, e, dt) {
   if (lauf(S, e, T.x, T.y, TEMPO.jagd, dt)) drehe(e, e.a + Math.sin(S.t * 3 + e.nr) * 2, dt, 3); return [24, 'steht'];
 }
 function kampf(S, e, dt, W) {
-  const T = S.trupps[e.trupp], z = T.wen === 'egon' && !S.egon.fort ? S.egon : S.held, d = Math.hypot(T.x - e.x, T.y - e.y), alt = S.t - T.t, a = Math.atan2(T.y - e.y, T.x - e.x); e.dt = (e.dt || 0) + dt;
+  const T = S.trupps[e.trupp], z = kamZiel(S, T.wen), d = Math.hypot(T.x - e.x, T.y - e.y), alt = S.t - T.t, a = Math.atan2(T.y - e.y, T.x - e.x); e.dt = (e.dt || 0) + dt;
   if (z.tot || alt > 15 && !e.fix || alt > 8 && e.fix) { e.zustand = e.fix ? 'wacht' : 'such'; e.ziel = { x: T.x, y: T.y }; e.seit = 0; e.merk = .5; e.deckung = null; if (zuf(S) < .5) ruf(S, e, eines(S, 'verloren')); return [15, 'kniet']; }
   if (e.warte > 0) { e.v *= .8; drehe(e, a, dt, 5); return [15, 'kniet']; }
   if (e.druck > .62) { e.v *= .7; e.zt = 0; if (zuf(S) < dt * .25) ruf(S, e, eines(S, 'unten')); if (e.deckung && !e.fix && Math.hypot(e.deckung.x - e.x, e.deckung.y - e.y) > 9) lauf(S, e, e.deckung.x, e.deckung.y, TEMPO.kriech, dt); return [5, 'liegt']; }
@@ -375,7 +378,7 @@ function kampf(S, e, dt, W) {
   if (e.pause > 0) { e.pause -= dt; return [W.salve ? HOCH[l] : 6, W.salve ? l : 'liegt']; }
   if (e.hoch < HOCH[l] - 3) return [HOCH[l], l]; e.zt = (e.zt || 0) + dt;
   if (e.zt > W.ziel * (alt > .6 ? 1.5 : 1) && e.takt <= 0 && Math.abs(winkel(a - e.a)) < .12) {
-    const st = W.streu * (1 + e.druck * 1.4) * ((z.licht || 0) < .22 ? 1.5 : 1) * (alt > .6 ? 1.6 : 1) * (z.v > 60 ? 1.25 : 1) * (S.w.hart ?? 1); feuer(S, e, e.waffe, e.a + zuf2(S) * st, T.x, T.y, zz + zuf2(S) * d * .02); e.takt = W.takt;
+    const st = (W.fstreu || W.streu) * (1 + e.druck * 1.4) * ((z.licht || 0) < .22 ? 1.5 : 1) * (alt > .6 ? 1.6 : 1) * (z.v > 60 ? 1.25 : 1) * (S.w.hart ?? 1); feuer(S, e, e.waffe, e.a + zuf2(S) * st, T.x, T.y, zz + zuf2(S) * d * .02); e.takt = W.takt;
     if (W.salve) { e.salve = (e.salve ?? (W.salve[0] + zuf(S) * (W.salve[1] - W.salve[0]) | 0)) - 1; e.mag--; if (e.mag <= 0) { e.laedt = W.laden; S.rufT = -9; ruf(S, e, eines(S, 'laden')); regie(S, 'trommel'); } if (e.salve <= 0) { e.salve = undefined; e.pause = W.pause + zuf(S) * .7; } } else { e.zt = 0; e.pause = W.takt * .6 + zuf(S) * 1.1; }
   }
   return [HOCH[l], l];
@@ -387,11 +390,12 @@ function kampf(S, e, dt, W) {
        szenen { name: Text wie in den Akten }, ausgaenge [Marken in der Szene], tafel { ausgang: [Titel, Satz] } (hält an und bietet einen neuen Versuch an), ende { y, t } (Ziel für die Meterzahl oben), bericht(S, w, aus) }
      Ohne Waffe (ohne: 1): Rechter Daumen wirft Kohle statt zu schießen, Entdeckte werden gejagt und gefasst (Ausgang gefasst). tarn: 1 heißt, dass aufrechtes Gehen kaum auffällt, scharf (sonst 1), wie genau die Leute hinsehen. Dazu:
        arbeit [{ id, x, y, r, dauer, takt, laut, knopf, wenn, licht }] (was Hannes mit den Händen tut, siehe 01-regeln.js), brav: 1 (nur gehen: kein Hinlegen, kein Werfen, das Gefolge bleibt immer dabei), wurf { n Name, nie: 1 } (was er wirft; mit nie wirft er nicht, sondern verbraucht es bei der Arbeit), tag: 1 (heller Tag, man sieht Leute von Weitem), sonne: 1 (warmes Licht statt Mondlicht), fang (Ausgang, wenn ihn jemand greift), Leute mit bleibt: 1 (Posten, der nicht nachläuft, sondern Leuchtkugeln schießt), fried: 1 (sieht und tut nichts), deckt: 1 (zwischen dreien davon fällt man nicht auf) oder geht: 1 (verschwindet am Ende seines Wegs),
+       flucht: 1 (die Gegner fliehen nach oben, ein Mann mit bisy verschwindet dort), schwer (Ausgang nach vier Treffern), fuer: L => Merker aus dem Leben (L.hat(fakt), L.wenn(Bedingung)),
        lampen [[x, y, Höhe, Kraft, Reichweite, flackert]], winden [[x, y, Reichweite, Ruhe, Lauf]] (Lärm, der Schritte schluckt), mit { id, x, y } ein Begleiter, der in Hannes' Spur geht, rufen { anlass: [Ruf, …] };
        Leute in trupps mit tracht (siehe TRACHT) und licht: 1 (trägt eine Laterne). leucht, mg, stoer und egon dürfen dann fehlen.
    Ereignis { id, wann, tu, oft (nach so vielen Sekunden wieder möglich) }: wann ist eine Liste von Bedingungen, alle müssen gelten, tu eine Liste von Anweisungen, beides als Wörter.
      wann: zeit 5 · seit id 4 · oben 2000 (Hannes ist nördlich davon) · unten 2000 · nah egon 40 · nah x y r · egonnah x y r · egonoben 200 · merk name · nicht name · ruhig · fertig trupp (tot oder geflohen) · war anlass (einmal gemeldet) · zieht · mitnah x y r · folgt (der Begleiter geht mit) · winde n (läuft gerade) · getan arbeit · tut arbeit, nichttut arbeit (er ist gerade dabei) · fertige n (so viele Arbeiten sind getan) · gesehen (jemand jagt dich) · zahl n · heil n · gefolge n · fort wer (weggebracht) · gefolgenah x y r (siehe 04-lagen.js)
-     tu:   sag wer Text · ziel Text · tipp Text · punkt (hier geht es nach einem Scheitern weiter) · blatt name (Szene) · merk name · vergiss name · rein trupp · leucht x0 y0 x y Dauer · granate x y · geh trupp x y · stoer an|aus · mit folgt|wartet|weg · mitgeh x y (danach wartet er) · lampe n an|aus · fort trupp · frieden trupp|alle (niemand sucht mehr, auch wer erst noch kommt) · tracht wer name · winde n aus · lass arbeit (er hört damit auf und fängt später von vorn an) · last trupp (zieht eine Zeltbahn hinter sich her) · ende y Text oder ende x,y Text (neues Ziel für die Meterzahl) · setz x y · zaehl an|aus|+20|halt 15 · kommt gruppe x y · zug folgt|wartet|hin x y · brennt n · hinlegen|auf trupp · egon da · mond n · aus heim|gefangen
+     tu:   sag wer Text · ziel Text · tipp Text · punkt (hier geht es nach einem Scheitern weiter) · blatt name (Szene) · merk name · vergiss name · rein trupp · leucht x0 y0 x y Dauer · granate x y · geh trupp x y · stoer an|aus · mit folgt|wartet|weg · mitgeh x y (danach wartet er) · lampe n an|aus · fort trupp · frieden trupp|alle (niemand sucht mehr, auch wer erst noch kommt) · tracht wer name · winde n aus · lass arbeit (er hört damit auf und fängt später von vorn an) · last trupp (zieht eine Zeltbahn hinter sich her) · ende y Text oder ende x,y Text (neues Ziel für die Meterzahl) · setz x y · zaehl an|aus|+20|halt 15 · kommt gruppe x y · zug folgt|wartet|hin x y · brennt n · hinlegen|auf trupp · flieh trupp (gibt auf und läuft zurück) · egon da · mond n · aus heim|gefangen
    Szenen setzen Tatsachen; die gelten als Merker (merk). Ins Logbuch kommen nur die, die einen Satz in fakten haben. Was vorher und nachher geschieht, steht in der Akte (Zeile „! name“, siehe kern/03-text.js). */
 function wahrheit(S, c) {
   const [w, ...r] = c.split(' '), h = S.held, e = S.egon, n = r.map(Number);
@@ -402,6 +406,8 @@ function wahrheit(S, c) {
     case 'getan': return S.getan[r[0]] !== undefined; case 'tut': return S.tut === r[0]; case 'nichttut': return S.tut !== r[0]; case 'fertige': return Object.keys(S.getan).length >= n[0]; case 'mitnah': return !!S.mit && !S.mit.fort && Math.hypot(S.mit.x - n[0], S.mit.y - n[1]) < n[2]; case 'folgt': return !!S.mit?.folgt; case 'winde': return !!S.wi?.[n[0]].an; case 'gesehen': return S.leute.some(m => m.ki && da(m) && m.zustand === 'kampf');
     case 'zahl': return !!S.z && S.z.n >= n[0]; case 'heil': return (S.heil || 0) >= n[0]; case 'fort': return S.leute.some(m => m.id === r[0] && m.fort && !m.heil); case 'gefolge': return gaeste(S).length >= n[0]; case 'gefolgenah': return gaeste(S).some(m => Math.hypot(m.x - n[0], m.y - n[1]) < n[2]);
     case 'beschattet': return schatten_(S).length > 0; case 'allein': return !schatten_(S).length; case 'schattennah': return schatten_(S).some(e => e.was === 'folgt' && abst(e, h) < n[0]);
+    case 'seiten': return S.bw.reduce((s, w) => s + seitenVon(w), 0) >= n[0]; case 'wand': return S.bw[n[0]].b.length >= n[1]; case 'steckt': return S.steckt >= n[0]; case 'traegt': return !!h.traegt; case 'gestapelt': return (S.gestapelt || 0) >= n[0]; case 'waffe': return h.waffe === r[0];
+    case 'los': return losKinder(S).length >= n[0]; case 'reihe': return !losKinder(S).length; case 'gesungen': return !!S.w.gesungen_; case 'unterlaub': return unterLaub(S);
     default: throw new Error('Bedingung unbekannt: ' + c);
   }
 }
@@ -422,6 +428,10 @@ function tu(S, a) {
     case 'zaehl': if (r[0] === 'halt') S.z.halt = n[1]; else if (r[0] === 'an') S.z.an = 1; else if (r[0] === 'aus') S.z.an = 0; else S.z.n = Math.min(S.D.zaehl.bis - 1, S.z.n + n[0]); break; case 'kommt': kommt(S, r[0], n[1], n[2]); break; case 'brennt': brennt(S, n[0]); break; case 'mond': S.mond_ = n[0]; break;
     case 'zug': if (r[0] === 'hin') { for (const m of gaeste(S)) if (abst(m, S.held) < 330) m.hin = [n[1] + (m.nr % 5 - 2) * 13, n[2] + (m.nr % 3 - 1) * 13]; } else S.gfolgt = r[0] === 'folgt' ? 1 : 0; break; case 'egon': if (r[0] === 'da') S.egon.da = 1; else { S.egon.fort = 1; S.held.zieht = 0; } break;
     case 'hinlegen': case 'auf': for (const m of S.leute) if (m.trupp === rest) { m.liegt = w === 'hinlegen' ? 1 : 0; if (m.liegt) { m.a += zuf2(S) * .9; m.pfad = null; m.zustand = 'wacht'; } } break;
+    case 'losreissen': reisstLos(S, kindVon(S, n[0]), n[1], n[2]); break; case 'ohnesie': for (const m of losKinder(S)) m.fort = 1; break; case 'bombe': S.bomben.push({ art: 'granate', x: n[0], y: n[1], z: 0, t: 0, lunte: n[2] || 2.6 }); fx(S, 'heult', n[0], n[1]); break; case 'schlag': for (const m of kinder_(S)) m.mut = Math.max(0, (m.mut ?? .85) - n[0] * (S.lied.an ? .5 : 1) * (.7 + zuf(S) * .6)); fx(S, 'schlag', S.held.x, S.held.y, { k: n[0] }); break; case 'faellt': (S.neigt ??= []).push({ r: n.slice(0, 4), h: n[4], t: n[5], T: n[5] }); fx(S, 'knackt', (n[0] + n[2]) / 2, (n[1] + n[3]) / 2); break;
+    case 'flieh': for (const m of S.leute) if (m.trupp === rest && da(m)) m.zustand = 'flieht'; break;
+    case 'stuerz': hebe(S, [n[0], n[1], n[2], n[3], n[4] || 20, 1, STOFF.schutt], 1); fx(S, 'stuerz', (n[0] + n[2]) / 2, (n[1] + n[3]) / 2, { b: n[2] - n[0], h: n[3] - n[1] }); break;
+    case 'kam': { const m = S.kam.find(q => q.id === r[0]); if (r[1] === 'weg') m.fort = 1; else { m.fort = 0; m.px = n[1]; m.py = n[2]; if (r[3] === 'gleich') { m.x = n[1]; m.y = n[2]; } if (r[4]) m.a0 = n[4]; } break; }
     default: throw new Error('Anweisung unbekannt: ' + a);
   }
 }
@@ -437,7 +447,7 @@ function neuerEinsatz(D, saat = 1) {
   S.held = neuerMensch(S, { id: 'held', seite: 'd', druck: .4, mag: 8, vorrat: 8, granaten: 0, verband: 0, takt: 0, ...D.held }); if (!D.tarn) { S.held.liegt = 1; S.held.lage = 'liegt'; S.held.hoch = 6; }
   S.egon = neuerMensch(S, { id: 'egon', seite: 'd', lage: 'liegt', da: D.egon ? 1 : 0, fort: D.egon ? 0 : 1, blut: 100, mg: 0, takt: 0, a: 2.2, ...D.egon });
   if (D.ohne) { Object.assign(S.held, { mag: 0, vorrat: 0, kohle: D.ohne > 1 ? D.ohne : 3 }); for (const [x, y, z, k, r, fl] of D.lampen || []) S.lichter.push({ art: 'lampe', x, y, z, k, k0: k, r, fl, t: 0 }); if (D.winden) S.wi = D.winden.map(w => ({ an: 0, t: w[3] * .6 })); if (D.mit) { S.mit = neuerMensch(S, { seite: 'd', leise: 1, folgt: 1, ...D.mit }); S.spur = []; } }
-  lagenNeu(S); return S;
+  buchNeu(S); lagenNeu(S); reiheNeu(S); return S;
 }
 /* Der Begleiter geht in der Spur, die Hannes gelegt hat, und legt sich hin, wenn der sich hinlegt */
 function mitTick(S, dt) {
@@ -447,20 +457,20 @@ function mitTick(S, dt) {
   if (z) { const a = Math.atan2(z[1] - m.y, z[0] - m.x); drehe(m, a, dt, 7); bewege(S, m, Math.cos(a) * v, Math.sin(a) * v, dt); } else { m.v *= Math.max(0, 1 - dt * 10); drehe(m, Math.atan2(h.y - m.y, h.x - m.x), dt, 2); } m.licht = hell(S, m.x, m.y, boden(S, m) + m.hoch);
 }
 /* Zwischenstand: alles außer Karte und Daten; die Karte entsteht neu und bekommt ihre Einschläge und Schnitte zurück */
-const sichere = S => { const { D, karte, held, egon, mit, fx: f, ...o } = S; return JSON.stringify({ ...o, punkt: 0 }); };
+const sichere = S => { const { D, karte, held, egon, mit, kam, fx: f, ...o } = S; return JSON.stringify({ ...o, punkt: 0 }); };
 function lade(D, txt) {
   const S = { D, karte: new Karte(D.karte), fx: [], ...JSON.parse(txt) }; S.held = S.leute.find(m => m.id === 'held'); S.egon = S.leute.find(m => m.id === 'egon'); if (D.mit) S.mit = S.leute.find(m => m.id === D.mit.id);
-  for (const [x, y, r, t, z] of S.neu) S.karte.senke(x, y, r, t, 0, wuerfler(z)); for (const q of S.schnitte) S.karte.schneide(...q); return S;
+  for (const [x, y, r, t, z] of S.neu) S.karte.senke(x, y, r, t, 0, wuerfler(z)); for (const q of S.schnitte) S.karte.schneide(...q); if (D.buecher) for (const q of D.buecher.waende) S.karte.heben([...q, D.buecher.hoch[0], 1]); for (const q of S.heb || []) S.karte.heben(q.slice(0, -1), q.at(-1)); if (D.kameraden) S.kam = D.kameraden.map(k => S.leute.find(m => m.id === k.id)); return S;
 }
 
 function tick(S, E, dt) {
-  if (S.aus || S.szene) return; if (S.D.brav) E.runter = E.zug = E.zielt = E.schuss = 0; S.t += dt; const D = S.D, h = S.held; S.taub = Math.max(0, S.taub - dt); S.mond = S.mond_ ?? misch(D.mond[0], D.mond[1], klemm(S.t / D.mond[2], 0, 1));
-  lichtTick(S, dt); if (S.wi) windeTick(S, dt); heldTick(S, E, dt); egonTick(S, dt); mitTick(S, dt); lagenTick(S, dt);
+  if (S.aus || S.szene) return; if (S.D.brav) E.runter = E.zug = E.zielt = E.schuss = 0; if (S.lied) E.zielt = E.schuss = 0; S.t += dt; const D = S.D, h = S.held; S.taub = Math.max(0, S.taub - dt); S.mond = S.mond_ ?? misch(D.mond[0], D.mond[1], klemm(S.t / D.mond[2], 0, 1));
+  lichtTick(S, dt); if (S.wi) windeTick(S, dt); heldTick(S, E, dt); egonTick(S, dt); mitTick(S, dt); lagenTick(S, dt); if (S.kam) kamTick(S, dt); if (S.lied) reiheTick(S, E, dt);
   for (const m of S.leute) if (m.ki && da(m)) gegnerTick(S, m, dt); else if (m.tot) m.hoch += (4 - m.hoch) * Math.min(1, dt * 6);
   for (const a of S.leute) if (a.ki && da(a) && !a.fix) for (const b of S.leute) if (b !== a && b.ki && da(b)) { const d = abst(a, b); if (d < 24 && d > .1) { const s = (24 - d) * dt * 1.6; if (!S.karte.fest(a.x + (a.x - b.x) / d * s, a.y + (a.y - b.y) / d * s)) { a.x += (a.x - b.x) / d * s; a.y += (a.y - b.y) / d * s; } } }
   kugelTick(S, dt); bombeTick(S, dt); for (const q of S.laut) q.t += dt; S.laut = S.laut.filter(q => q.t < 1);
   /* Fundstücke */
-  D.dinge.forEach((q, i) => { if (S.weg[i] || q.wenn && !wahrheit(S, q.wenn)) return; if (Math.hypot(q.x - h.x, q.y - h.y) < 24) { S.weg[i] = 1; if (q.art === 'mg') S.egon.mg = q.n; else if (q.art === 'magazin') h.vorrat += q.n; else h[q.art] = (h[q.art] || 0) + (q.n || 1); S.tipps.push(q.t); fx(S, 'fund', q.x, q.y); regie(S, 'fund_' + q.art); } });
+  D.dinge.forEach((q, i) => { if (S.weg[i] || q.wenn && !wahrheit(S, q.wenn)) return; if (Math.hypot(q.x - h.x, q.y - h.y) < 24) { S.weg[i] = 1; if (q.art === 'mg') S.egon.mg = q.n; else if (q.art === 'magazin') h.vorrat += q.n; else if (q.art === 'gewehr') { h.waffe = q.w; h.mag = WAFFE[q.w].mag; h.vorrat = q.n; h.laedt = 0; } else h[q.art] = (h[q.art] || 0) + (q.n || 1); S.tipps.push(q.t); fx(S, 'fund', q.x, q.y); regie(S, 'fund_' + q.art); } });
   /* Leuchtkugeln: von beiden Seiten, bei Alarm öfter. Nie zwei auf einmal */
   if (D.leucht && !S.lichter.some(q => q.art === 'leucht')) S.lt -= dt; if (D.leucht && S.lt <= 0) { const L = D.leucht, kampf = S.leute.some(m => m.ki && da(m) && m.zustand === 'kampf'), [a, b] = kampf ? L.alarm : L.takt; S.lt = a + zuf(S) * (b - a); const d = zuf(S) < h.y / S.karte.h ? 'b' : 'd', y0 = L[d]; leucht(S, klemm(h.x + zuf2(S) * 260, 40, S.karte.w - 40), y0, klemm(h.x + zuf2(S) * 190, 30, S.karte.w - 30), h.y + (d === 'b' ? 1 : -1) * (30 + zuf(S) * 150), 6.5 + zuf(S) * 2.5, d); }
   /* Das schwere MG im englischen Graben: Wer im Licht der Leuchtkugel steht, ist sein Ziel */
@@ -475,7 +485,7 @@ function tick(S, E, dt) {
      zonen [[x0, y0, x1, y1], …]: Teile der Karte, die nichts voneinander sehen (Hof, dritter Stock, Dächer). Das Bild bleibt in der Zone, in der Hannes ist; die Anweisung „setz x y“ bringt ihn samt Gefolge hinüber.
      zaehl { wer, bis, takt, ab }: Jemand zählt laut. Bedingung „zahl 60“, Anweisungen „zaehl an|aus|+20“. Wirft man etwas in seine Nähe (ab), hält er kurz inne, aber nur zweimal. Mit worte [[Anzeige, wer, Satz], …] zählt niemand, sondern es kommt etwas näher (Männer im Treppenhaus): Oben steht das Wort zur Zahl, und wer spricht den Satz dazu. „zaehl halt 15“ hält sie so viele Sekunden auf.
      schuss [{ x0, y0, x1, y1, von [x, y], z, vor, n, ruhe, wenn }]: Wer in diesem Rechteck den Kopf hebt, auf den schießt jemand von dort (durch ein Fenster). Mit immer: 1 fliegt es ohne Ansehen der Person, von irgendwo auf der Strecke von … bis bis … Wer liegt, liegt darunter.
-     flieger { takt [von, bis], wenn }: Eine Maschine kommt immer wieder und schießt einen Streifen. Schornsteine halten ab, was sie abhalten.
+     flieger { takt [von, bis], wenn, schiesst (0 oder eine Bedingung), typ ('i15', 'he51'), zahl }: Eine Maschine kommt immer wieder und schießt einen Streifen. Schornsteine halten ab, was sie abhalten.
      gruppen { name: [Mensch, …] }: Leute, die Hannes in seiner Spur nachgehen. Anweisung „kommt name x y“; „zug wartet|folgt“, „zug hin x y“ (sie gehen dorthin und sind in Sicherheit, S.heil). Bedingung „heil 5“, „gefolge 1“, „gefolgenah x y r“. laut n: macht alle n Sekunden ein Geräusch (ton, sonst Husten), das ruft t; ist der Merker stumm gesetzt, nicht mehr.
      Anweisung „brennt n“: Haus n (Nummer in kasten) brennt von jetzt an. „hinlegen trupp“, „auf trupp“, „egon da|fort“.
      Leute in trupps mit liegt: 1 liegen und bleiben liegen, mit blut: n verlieren sie Blut, bis die Arbeit mit derselben id getan ist, schiesst: 1 heißt, dass einer auf Flüchtende feuert. */
@@ -511,7 +521,7 @@ function fliegerTick(S, dt) {
   if (!F.an) { F.t -= dt; if (F.t > 0) return; const quer = zuf(S) < .5, v = zuf(S) < .5 ? 1 : -1; F.a = quer ? (v > 0 ? 0 : Math.PI) : v * 1.571; F.a += zuf2(S) * .3; F.an = 1; F.v = 330; F.l = -1050; F.zx = h.x; F.zy = h.y; F.n = (F.n || 0) + 1; F.s = 0; fx(S, 'flieger', h.x, h.y, { a: F.a }); S.fw = F.a; if (F.n < 3) S.tipps.push('flieger'); }
   if (F.l < -260) { F.zx += klemm(h.x - F.zx, -70 * dt, 70 * dt); F.zy += klemm(h.y - F.zy, -70 * dt, 70 * dt); } // bis kurz vorher zielt er nach
   F.l += F.v * dt; const c = Math.cos(F.a), s = Math.sin(F.a); F.x = F.zx + c * F.l; F.y = F.zy + s * F.l;
-  if (F.l > -240 && F.l < 170 && D.schiesst !== 0) { F.s -= dt; while (F.s <= 0) { F.s += .042; const q = (F.w = -(F.w || 1)) * (6 + zuf(S) * 5) + zuf2(S) * 5, l = F.l + 60, X = F.zx + c * l - s * q, Y = F.zy + s * l + c * q, d = 210, z = S.karte.z(X, Y); S.kugeln.push({ x: X - c * d, y: Y - s * d, z: 118, a: F.a, vz: (2 - 118) / d * V0, rest: 460, von: 'flieger', seite: 'b', w: 2, nah: [] }); if (S.t - (F.k || 0) > .09) { F.k = S.t; fx(S, 'mgfern', X, Y); } if (z < 0) continue; } }
+  if (F.l > -240 && F.l < 170 && !(D.laub && unterLaub(S)) && (typeof D.schiesst === 'string' ? wahrheit(S, D.schiesst) : D.schiesst !== 0)) { F.s -= dt; while (F.s <= 0) { F.s += .042; const q = (F.w = -(F.w || 1)) * (6 + zuf(S) * 5) + zuf2(S) * 5, l = F.l + 60, X = F.zx + c * l - s * q, Y = F.zy + s * l + c * q, d = 210, z = S.karte.z(X, Y); S.kugeln.push({ x: X - c * d, y: Y - s * d, z: 118, a: F.a, vz: (2 - 118) / d * V0, rest: 460, von: 'flieger', seite: 'b', w: 2, nah: [] }); if (S.t - (F.k || 0) > .09) { F.k = S.t; fx(S, 'mgfern', X, Y); } if (z < 0) continue; } }
   if (F.l > 1050) { F.an = 0; F.t = D.takt[0] + zuf(S) * (D.takt[1] - D.takt[0]); }
 }
 /* Leute, die ihm nachgehen: einer hinter dem anderen in seiner Spur */
@@ -525,7 +535,7 @@ function gefolgeTick(S, dt) { // jeder geht Punkt für Punkt durch dieselbe Spur
     if (z) { const a = Math.atan2(z[1] - m.y, z[0] - m.x), x = m.x, y = m.y; drehe(m, a, dt, 7); bewege(S, m, Math.cos(a) * v, Math.sin(a) * v, dt); if (Math.hypot(m.x - x, m.y - y) < v * dt * .25) { m.fest = (m.fest || 0) + dt; if (m.fest > .5) { const w = a + (m.nr % 2 ? 1.4 : -1.4); bewege(S, m, Math.cos(w) * 60, Math.sin(w) * 60, dt); } if (m.fest > 2) { m.x = z[0]; m.y = z[1]; m.fest = 0; } } else m.fest = 0; } else m.v *= Math.max(0, 1 - dt * 10);
     const liegt = (h.liegt && S.gfolgt || kriecht) && !kuh && !m.hin; m.lage = liegt ? 'liegt' : 'steht'; m.hoch += ((liegt ? 6 : m.klein ? 14 : 20) - m.hoch) * Math.min(1, dt * 8);
     if ((m.lt_ = (m.lt_ || 0) - dt) <= 0) { m.lt_ = .15; m.licht = hell(S, m.x, m.y, boden(S, m) + m.hoch * .8); m.auffaellig = auffaellig(S, m) * .8; }
-    if (m.laut && !m.hin && S.w[m.stumm] === undefined && (m.t0 -= dt) <= 0) { m.t0 = m.laut * (.8 + zuf(S) * .4); if (m.ruft) S.rufe.push({ wer: m.id, t: m.ruft[zuf(S) * m.ruft.length | 0], zeit: S.t, d: 1.7 }); laerm(S, m.x, m.y, m.weit || 170, { seite: 'd', id: m.id }, 'schritt'); fx(S, kuh ? 'glocke' : m.ton || 'husten', m.x, m.y); } }
+    if (m.laut && !m.kind && !m.hin && S.w[m.stumm] === undefined && (m.t0 -= dt) <= 0) { m.t0 = m.laut * (.8 + zuf(S) * .4); if (m.ruft) S.rufe.push({ wer: m.id, t: m.ruft[zuf(S) * m.ruft.length | 0], zeit: S.t, d: 1.7 }); laerm(S, m.x, m.y, m.weit || 170, { seite: 'd', id: m.id }, 'schritt'); fx(S, kuh ? 'glocke' : m.ton || 'husten', m.x, m.y); } }
 }
 /* Haus n brennt: Licht, das flackert und immer heller wird; die Flammen malt 14-lagenbild.js */
 function brennt(S, n) { if ((S.brand ??= []).some(b => b.k === n)) return; const [a, b, c, d] = S.D.karte.kasten[n]; S.brand.push({ k: n, t: 0, max: 1.05 }); S.lichter.push({ art: 'lampe', brand: n, x: (a + c) / 2, y: (b + d) / 2, z: 74, k: 0, k0: .02, r: 430, fl: 1, t: 0 }); fx(S, 'brand', (a + c) / 2, (b + d) / 2); }
@@ -580,6 +590,90 @@ function tramTick(S, dt) {
   const vor = S.leute.some(m => da(m) && Math.abs(m.y - D.y) < D.b / 2 + 14 && (m.x - T.x) * T.ri > D.l / 2 - 6 && (m.x - T.x) * T.ri < D.l / 2 + 84); T.v += klemm((vor ? 0 : D.v) - T.v, -260 * dt, 70 * dt); T.steht = vor && T.v < 6 ? (T.steht || 0) + dt : 0; if (vor && (T.gl -= dt) <= 0) { T.gl = 1.3; fx(S, 'glocke', T.x, D.y); }
   T.x += T.v * T.ri * dt; if (T.ri > 0 ? T.x > D.x1 : T.x < D.x0) { T.an = 0; T.t = D.takt[0] + zuf(S) * (D.takt[1] - D.takt[0]); }
 }
+/* ===== ZU FUSS: Bücherwand und Kameraden (Madrid 1936) =====
+   buecher { regale [{ x, y, r, n Armladungen, seiten je Armladung, titel [Bücher], schwer }], waende [[x0, y0, x1, y1], …] (Fensteröffnungen), hoch [Höhe ohne Bücher, mit einer, zwei, drei Armladungen] }:
+     Hannes nimmt am Regal einen Arm voll (Knopf BÜCHER) und stapelt ihn in ein Fenster. Jede Armladung macht die Wand höher und dicker. Ein Geschoss kommt 200 bis 500 Seiten weit: Ist die Wand dicker, bleibt es stecken, sonst kommt es matt hindurch.
+     Jeder Treffer reißt Seiten heraus. Wer trägt, kann nicht rennen und nicht schießen; wer zielt oder sich hinlegt, lässt fallen. Bedingungen: seiten n (alle Wände zusammen), wand i n (Armladungen im Fenster i), steckt n (so viele Geschosse stecken).
+   kameraden [{ id, x, y, tracht, waffe }]: Leute an ihrem Fenster, die selbst schießen, sich ducken und verwundet werden, aber nicht sterben. Zweimal getroffen, liegen sie, bis Hannes sie verbindet.
+   S.heb [[x0, y0, x1, y1, Höhe, fest, Stoff], …]: Stellen, die während des Einsatzes höher oder niedriger werden (Bücher, eingestürzte Mauern). Anweisung „stuerz x0 y0 x1 y1 Höhe“. */
+Karte.prototype.heben = function ([x0, y0, x1, y1, h, fest = 1, stoff], mit) { for (let j = Math.max(0, Math.ceil(y0 / ZELLE)); j <= Math.min(this.ny - 1, Math.floor(y1 / ZELLE)); j++) for (let i = Math.max(0, Math.ceil(x0 / ZELLE)); i <= Math.min(this.nx - 1, Math.floor(x1 / ZELLE)); i++) { const p = j * this.nx + i; this.Z[p] = h + (mit ? Math.sin(i * 1.7 + j * 2.3) * h * .22 : 0); this.F[p] = fest; if (stoff !== undefined) this.M[p] = stoff; } this.stand++; };
+function hebe(S, q, mit) { (S.heb ??= []).push([...q, mit ? 1 : 0]); S.karte.heben(q, mit); }
+const BWEIT = [200, 500], BSTAPEL = 3;
+function buchNeu(S) { const B = S.D.buecher; if (B) { S.bw = B.waende.map(() => ({ b: [], t: -9 })); S.br = B.regale.map(q => q.n); S.bz = []; S.steckt = 0; S.durch = 0; for (const q of B.waende) S.karte.heben([...q, B.hoch[0], 1]); } if (S.D.kameraden) S.kam = S.D.kameraden.map(q => neuerMensch(S, { seite: 'd', kam: 1, leise: 1, lage: 'kniet', takt: 1 + zuf(S) * 2, nr: S.leute.length, a: -1.57, a0: -1.57, px: q.x, py: q.y, ...q })); }
+const seitenVon = w => w.b.reduce((s, q) => s + q.s, 0);
+function buchHoehe(S, i) { const B = S.D.buecher, w = S.bw[i], h = B.hoch[w.b.length]; if (w.h !== h) { w.h = h; hebe(S, [...B.waende[i], h, 1]); } }
+/* Was es an den Büchern gerade zu tun gibt; arbeitHier (01-regeln.js) fragt hier zuerst */
+function buchArbeit(S) {
+  const h = S.held, B = S.D.buecher; if (h.zielt) return; if (!h.traegt) { const i = B.regale.findIndex((q, i) => S.br[i] > 0 && Math.hypot(q.x - h.x, q.y - h.y) < q.r); if (i < 0) return; const q = B.regale[i]; return { id: 'regal' + i, x: q.x, y: q.y, dauer: q.schwer ? 1.5 : 1.05, takt: .3, laut: 40, knopf: 'BÜCHER', b: 'buch', nach(S) { S.br[i]--; S.held.traegt = { s: q.seiten, t: q.titel[S.br[i] % q.titel.length], schwer: q.schwer ? 1 : 0, f: i }; fx(S, 'buch', q.x, q.y); regie(S, 'nimmt'); } }; }
+  const i = B.waende.findIndex(([a, b, c, d], i) => S.bw[i].b.length < BSTAPEL && h.x > a - 14 && h.x < c + 14 && Math.abs(h.y - (h.y > d ? d : b)) < 38); if (i < 0) return; const [a, b, c, d] = B.waende[i];
+  return { id: 'fenster' + i, x: (a + c) / 2, y: (b + d) / 2, dauer: .75, takt: .25, laut: 40, knopf: 'STAPELN', b: 'buch', nach(S) { const q = S.held.traegt; S.bw[i].b.push({ s: q.s, t: q.t, f: q.f }); S.held.traegt = null; S.gestapelt = (S.gestapelt || 0) + 1; buchHoehe(S, i); fx(S, 'buch', (a + c) / 2, d); regie(S, 'stapelt'); } };
+}
+function buchFallen(S) { const h = S.held; if (h.traegt && (h.zielt || h.liegt)) { fx(S, 'buchfall', h.x, h.y); h.traegt = null; } }
+/* Ein Geschoss trifft die Bücher: 1 heißt, es bleibt stecken */
+function buchTrifft(S, q) {
+  const B = S.D.buecher; for (let i = 0; i < B.waende.length; i++) { const [a, b, c, d] = B.waende[i]; if (q.x < a || q.x > c || q.y < b - 2 || q.y > d + 2) continue; const w = S.bw[i]; if (!w.b.length || q.durch === i) return 0;
+    const n = BWEIT[0] + zuf(S) * (BWEIT[1] - BWEIT[0]) | 0, dick = seitenVon(w), o = w.b.at(-1), weg = 26 + zuf(S) * 34; q.durch = i; w.t = S.t; o.s -= weg; const steckt = dick > n; S.bz.push({ x: q.x, y: (b + d) / 2, t: S.t, n, titel: o.t, steckt }); if (S.bz.length > 6) S.bz.shift(); fx(S, 'papier', q.x, d, { a: q.a });
+    if (o.s <= 0) { w.b.pop(); buchHoehe(S, i); fx(S, 'buchfall', q.x, d + 8); regie(S, 'buchweg'); } if (steckt) { S.steckt++; if (S.steckt === 1 || n > 344 && n < 358) S.seite = n; regie(S, 'steckt'); return 1; } S.durch++; q.w = 1; q.rest = Math.min(q.rest, 260); regie(S, 'durch'); return 2; }
+  return 0;
+}
+/* Kameraden: schießen auf den nächsten, den sie sehen, und ducken sich, wenn es pfeift */
+function kamTick(S, dt) {
+  for (const m of S.kam) { if (m.fort) continue; m.druck = Math.max(0, m.druck - dt * .3); m.takt -= dt; m.licht = .5; let ho = 10; m.lage = 'kniet';
+    if (Math.hypot(m.px - m.x, m.py - m.y) > 12 && !m.aus) { lauf(S, m, m.px, m.py, 62, dt); m.lage = 'steht'; m.hoch += (20 - m.hoch) * Math.min(1, dt * 8); continue; } m.v = 0;
+    if (m.aus || m.druck > .55 || S.sz?.some(q => q.n > 0)) { m.lage = 'liegt'; m.hoch += (6 - m.hoch) * Math.min(1, dt * 9); continue; }
+    let z = null, zd = 1e9; if (!S.D.ohne) for (const g of S.leute) if (g.ki && da(g) && !g.fried && g.zustand !== 'haende' && g.zustand !== 'flieht') { const d = abst(g, m) * (m.vorn ? 1 : 1 + Math.abs(winkel(Math.atan2(g.y - m.y, g.x - m.x) - m.a0)) * .6); if (d < 640 && d < zd && haltungFuer(S, m, g.x, g.y, mitte(S, g))) { zd = d; z = g; } }
+    if (z) { const l = haltungFuer(S, m, z.x, z.y, mitte(S, z)), a = Math.atan2(z.y - m.y, z.x - m.x); drehe(m, a, dt, 4); if (m.takt < .7) { ho = HOCH[l]; m.lage = l; } if (m.takt <= 0 && m.hoch > ho - 3 && Math.abs(winkel(a - m.a)) < .1) { feuer(S, m, m.waffe || 'mauser', a + zuf2(S) * (m.streu ?? .075), z.x, z.y, mitte(S, z)); S.schuesse--; m.takt = 2.6 + zuf(S) * 2.6; } } else drehe(m, m.a0 + Math.sin(S.t * .4 + m.nr) * .3, dt, 2);
+    m.hoch += (ho - m.hoch) * Math.min(1, dt * 7); }
+}
+function kamTrifft(S, m, q) { if (m.aus || S.t < (m.schon || 0)) return; m.schon = S.t + 2.5; m.druck = 1; m.wund = (m.wund || 0) + 1; fx(S, 'wund', m.x, m.y, { a: q.a }); if (m.wund >= 3) { m.aus = 1; regie(S, 'kamaus'); } else regie(S, 'kamwund'); }
+const kamZiel = (S, id) => id === 'egon' && !S.egon.fort ? S.egon : S.kam?.find(m => m.id === id && !m.aus && !m.fort) || S.held;
+/* ===== ZU FUSS: Eine Reihe Kinder (Guernica 1937) =====
+   reihe { kinder [Nummer in gruppen, …] entfällt: Jedes Kind steht in gruppen mit kind: 1 und zahl (1 bis 9),
+     lied [Wort zur Zahl, …], nester [[x, y], …] (wohin ein Kind läuft, das sich losreißt), sag { los, da, hand } (Sätze der Heldin) }:
+     Die Kinder gehen in der Spur wie jedes Gefolge. Jedes hat Mut (m.mut, 1 bis 0). Einschläge, Tiefflieger, Hitze und Abstand kosten Mut, Nähe und Singen geben ihn zurück.
+     Ist er weg, reißt sich das Kind los (m.los) und kauert im nächsten Nest. Es ruft nicht. Aber wenn gesungen wird, antwortet es mit seiner Zahl, und man sieht für ein paar Sekunden, woher. Wer hingeht, nimmt es an die Hand.
+     Singen (Taste E.lied) braucht Luft (S.lied.luft) und geht nur im Schritt; im Rauch und im Keller ist die Luft schneller weg.
+     Kinder werden nie getroffen: Schüsse und Einschläge machen Angst, sonst nichts. Wie viele da sind, zeigt keine Zahl, das hört man nur am Lied.
+   Bedingungen: los n (mindestens n haben sich losgerissen) · reihe (keins fehlt) · gesungen (ein Lied ging einmal ganz durch) · unterlaub.
+   Anweisungen: losreissen zahl x y (dieses Kind ist schon dort) · ohnesie (wer jetzt fehlt, bleibt weg) · bombe x y Sekunden · faellt x0 y0 x1 y1 Höhe Sekunden (eine Wand neigt sich und stürzt dorthin).
+   laub und flieger: Unter einer Krone schießt der Flieger nicht, wenn flieger.laub gesetzt ist. */
+const kinder_ = S => S.leute.filter(m => m.kind && !m.fort), losKinder = S => kinder_(S).filter(m => m.los);
+const unterLaub = (S, m = S.held) => (S.D.karte.laub || []).some(([x, y, r]) => Math.hypot(x - m.x, y - m.y) < r * .92) || (S.brand || []).some(b => { if (b.t < 3) return 0; const [x0, y0, x1, y1] = S.D.karte.kasten[b.k]; return Math.hypot(Math.max(x0 - m.x, 0, m.x - x1), Math.max(y0 - m.y, 0, m.y - y1)) < 66; }); // auch der Rauch neben einem brennenden Haus verdeckt
+function hitze_(S, m) { let h = 0; for (const b of S.brand || []) { if (b.t < 4) continue; const [x0, y0, x1, y1] = S.D.karte.kasten[b.k], d = Math.hypot(Math.max(x0 - m.x, 0, m.x - x1), Math.max(y0 - m.y, 0, m.y - y1)); h = Math.max(h, klemm(1 - d / 46, 0, 1) * Math.min(1, b.t / 14)); } return h; }
+function reiheNeu(S) { if (S.D.reihe) S.lied = { an: 0, luft: 1, i: 0, t: 0, ganz: 0, lueckenlos: 1 }; }
+const kindVon = (S, z) => S.leute.find(m => m.kind && m.zahl === z);
+function reisstLos(S, m, x, y) {
+  m.los = 1; m.gast = 0; m.hin = null; m.lage = 'steht'; m.hoer = -9; if (x !== undefined) { m.x = x; m.y = y; m.nest = [x, y]; } else { const Z = zoneVon(S, m.x, m.y), n = S.D.reihe.nester.filter(([a, b]) => zoneVon(S, a, b) === Z && !S.karte.fest(a, b) && !kinder_(S).some(k => k.nest && k.nest[0] === a && k.nest[1] === b)).map(q => [Math.hypot(q[0] - m.x, q[1] - m.y), q]).filter(q => q[0] > 50).sort((a, b) => a[0] - b[0]); m.nest = (n[Math.min(n.length - 1, zuf(S) * 2 | 0)] || [0, [m.x, m.y]])[1]; m.weg_ = wegNach(S, m, m.nest); fx(S, 'losriss', m.x, m.y); regie(S, 'losriss'); }
+}
+/* Weg für ein Kind auf einem groben Raster, damit es um Häuser herumläuft */
+function wegNach(S, m, z) {
+  const K = S.karte, G = 15, w = Math.ceil(K.w / G), h = Math.ceil(K.h / G), frei = p => { const x = (p % w + .5) * G, y = ((p / w | 0) + .5) * G; return !K.fest(x, y) && !K.fest(x + 6, y) && !K.fest(x - 6, y) && !K.fest(x, y + 6) && !K.fest(x, y - 6); }, a = (m.y / G | 0) * w + (m.x / G | 0), b = (z[1] / G | 0) * w + (z[0] / G | 0), von = new Map([[b, -1]]); let o = [b];
+  while (o.length && !von.has(a) && von.size < 9000) { const n = []; for (const p of o) for (const q of [p - 1, p + 1, p - w, p + w]) if (q >= 0 && q < w * h && !von.has(q) && Math.abs(q % w - p % w) < 2 && (q === a || frei(q))) { von.set(q, p); n.push(q); } o = n; }
+  if (!von.has(a)) return [z]; const r = []; for (let p = von.get(a); p > 0 && p !== b; p = von.get(p)) r.push([(p % w + .5) * G, ((p / w | 0) + .5) * G]); r.push(z); return r;
+}
+function nimmtHand(S, m) { m.los = 0; m.gast = 1; m.nest = null; m.weg_ = null; delete m.sp; m.mut = .62; m.schon = S.t + 5; S.gfolgt = 1; S.rufe.push({ wer: m.id, t: S.D.reihe.lied[m.zahl - 1] + '!', zeit: S.t, d: 1.6 }); fx(S, 'hand', m.x, m.y, { n: m.zahl }); regie(S, losKinder(S).length ? 'hand' : 'alleda'); }
+function reiheTick(S, E, dt) {
+  const D = S.D.reihe, L = S.lied, h = S.held, keller = S.w.keller_ ? 1 : 0, rauch = Math.max(keller * .5, hitze_(S, h)), fl = S.fl?.an && Math.abs(S.fl.l) < 420 && !(S.D.flieger.laub && unterLaub(S)); h.heiss = hitze_(S, h) > .82 ? (h.heiss || 0) + dt : 0; if (h.heiss > 1.6) { h.heiss = 0; treffer(S, h, 1, { a: 0, x: h.x, y: h.y }); regie(S, 'heiss'); }
+  if (S.w.laeuten_ && (L.gl = (L.gl || 0) - dt) <= 0) { L.gl = 1.15; fx(S, 'kirche', 200, 900); }
+  if (E.lied) { L.an = L.an || L.luft < .12 ? 0 : 1; if (L.an) { L.i = 0; L.t = .1; L.lueckenlos = 1; } }
+  if (L.an) {
+    L.luft -= dt * (.105 + rauch * .12); L.t -= dt; if (L.luft <= 0) { L.luft = 0; L.an = 0; fx(S, 'husten', h.x, h.y); regie(S, 'luftweg'); }
+    else if (L.t <= 0) { L.t = .56; const n = L.i % D.lied.length, m = kindVon(S, n + 1), da_ = m && !m.fort && !m.los && Math.hypot(m.x - h.x, m.y - h.y) < 340, fern = m && !m.fort && m.los && !m.weg_?.length && zoneVon(S, m.x, m.y) === zoneVon(S, h.x, h.y); L.i++;
+      if (da_) fx(S, 'ton', m.x, m.y, { n, t: D.lied[n] }); else if (fern) { m.hoer = S.t; L.lueckenlos = 0; fx(S, 'ton', m.x, m.y, { n, t: D.lied[n], fern: 1 }); } else { L.lueckenlos = 0; fx(S, 'luecke', h.x, h.y, { n }); }
+      if (L.i % D.lied.length === 0) { S.w.gesungen_ = 1; if (L.lueckenlos) S.w.ganz_ = 1; L.lueckenlos = 1; regie(S, 'lied'); } }
+  } else L.luft = Math.min(1, L.luft + dt * (.15 - rauch * .09));
+  for (const m of kinder_(S)) {
+    const d = Math.hypot(m.x - h.x, m.y - h.y); if (m.los) {
+      m.v = 0; if (m.weg_?.length) { const z = m.weg_[0], a = Math.atan2(z[1] - m.y, z[0] - m.x), x = m.x, y = m.y; drehe(m, a, dt, 9); bewege(S, m, Math.cos(a) * 128, Math.sin(a) * 128, dt); if (Math.hypot(z[0] - m.x, z[1] - m.y) < 10) m.weg_.shift(); else if (Math.hypot(m.x - x, m.y - y) < 128 * dt * .2 && (m.fest = (m.fest || 0) + dt) > .6) { m.x = z[0]; m.y = z[1]; m.fest = 0; m.weg_.shift(); } }
+      const still = !m.weg_?.length; m.lage = still && !S.w.laeuten_ ? 'kniet' : 'steht'; m.hoch += ((still ? 9 : 14) - m.hoch) * Math.min(1, dt * 8); if (d < 34 && still) nimmtHand(S, m); else if ((m.lt_ = (m.lt_ || 0) - dt) <= 0) { m.lt_ = .2; m.licht = hell(S, m.x, m.y, boden(S, m) + 10); } continue; }
+    const v = (d < 150 ? .035 : d > 230 ? -.07 : 0) + (L.an && d < 340 ? .15 : 0) - (fl ? m.lage === 'liegt' ? .03 : .13 : 0) - hitze_(S, m) * .2 - keller * .012; m.mut = klemm((m.mut ?? .85) + v * dt, 0, 1); if (m.mut <= 0 && S.t > (m.schon || 0)) reisstLos(S, m); }
+  /* Wände, die sich neigen */
+  if (S.neigt?.length) { for (const q of S.neigt) { q.t -= dt; if (q.t > 0) { if ((q.k = (q.k || 0) - dt) <= 0) { q.k = .35; fx(S, 'riesel', misch(q.r[0], q.r[2], zuf(S)), misch(q.r[1], q.r[3], zuf(S))); } continue; } const [a, b, c, d] = q.r, drin = m => m.x > a - 6 && m.x < c + 6 && m.y > b - 6 && m.y < d + 6, wen = S.leute.filter(m => !m.fort && drin(m)); hebe(S, [a, b, c, d, q.h, 1, STOFF.schutt], 1); fx(S, 'stuerz', (a + c) / 2, (b + d) / 2, { b: c - a, h: d - b }); erschrickt(S, (a + c) / 2, (b + d) / 2, 260, .34); for (const m of wen) { heraus_(S, m); if (m === h) treffer(S, h, 1, { a: 0, x: m.x, y: m.y }); else if (m.kind && !m.los) { m.mut = 0; m.schon = 0; } } }
+    S.neigt = S.neigt.filter(q => q.t > 0); }
+}
+/* Ein Schreck: Je näher, desto mehr Mut kostet er; wer liegt oder singt, erschrickt weniger */
+function erschrickt(S, x, y, r, w) { for (const m of kinder_(S)) if (!m.los) { const d = Math.hypot(m.x - x, m.y - y); if (d < r) m.mut = Math.max(0, (m.mut ?? .85) - w * (1 - d / r) * (m.lage === 'liegt' ? .5 : 1) * (S.lied.an ? .55 : 1)); } }
+function heraus_(S, m) { for (let r = 6; r < 260; r += 6) for (let i = 0; i < 16; i++) { const w = i * .3927 + 1.57, x = m.x + Math.cos(w) * r, y = m.y + Math.sin(w) * r; if (x > 14 && y > 14 && x < S.karte.w - 14 && y < S.karte.h - 14 && !S.karte.fest(x, y) && !S.karte.fest(x + 9, y) && !S.karte.fest(x - 9, y) && !S.karte.fest(x, y + 9) && !S.karte.fest(x, y - 9)) { m.x = x; m.y = y; return; } } }
 /* ===== ZU FUSS: Bild des Geländes =====
    Der Boden ist eine lavierte Zeichnung, die im Bild beleuchtet wird: Mond (vorgerechnet), Leuchtkugeln und Mündungsfeuer (je Bildpunkt, mit Schatten aus dem
    Höhenfeld). Vier Kacheln gehen an die Grafikkarte: Höhe und Neigung, Mondlicht und Verdeckung, die Tuschezeichnung der Dinge (Draht, Stümpfe, Bretter, Wrack)
@@ -615,7 +709,7 @@ const VERT = 'attribute vec2 a;varying vec2 uv;void main(){uv=vec2(a.x*.5+.5,.5-
 class Gelaende {
   constructor(S) { this.neu(S); }
   neu(S) {
-    const K = this.k = S.karte; this.D = S.D; this.masse = 1; this.stand = 0; this.nk = S.neu.length; this.ns = S.schnitte.length;
+    const K = this.k = S.karte; this.D = S.D; this.masse = 1; this.stand = 0; this.nk = S.neu.length; this.ns = S.schnitte.length; this.nh = (S.heb || []).length;
     this.c = this.c || W2.leinwand(480, 800); let gl = this.gl; if (gl === undefined) { try { gl = this.c.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' }); } catch { gl = null; } if (!gl?.createShader || !gl.getExtension) gl = null; }
     this.H = new Uint8Array(K.nx * K.ny * 4); this.B = new Uint8Array(K.nx * K.ny * 4); this.rechne(0, 0, K.nx - 1, K.ny - 1);
     this.t = this.t || W2.leinwand(1, 1); const zb = this.zb = gl && gl.getParameter(gl.MAX_TEXTURE_SIZE) < K.h * ZB ? gl.getParameter(gl.MAX_TEXTURE_SIZE) / K.h : ZB; this.t.width = Math.round(K.w * zb); this.t.height = Math.round(K.h * zb);
@@ -666,7 +760,7 @@ class Gelaende {
   }
   /* Zeichnet den Ausschnitt ab (kx, ky), w × h Spielpunkte, auf den Bildschirm */
   zeig(k, S, kx, ky, w, h, bw, bh) {
-    this.blick(S); while (this.nk < S.neu.length) this.einschlag(S.neu[this.nk++]); while (this.ns < S.schnitte.length) this.schnitt(S.schnitte[this.ns++]);
+    this.blick(S); while (this.nk < S.neu.length) this.einschlag(S.neu[this.nk++]); while (this.ns < S.schnitte.length) this.schnitt(S.schnitte[this.ns++]); while (this.nh < (S.heb || []).length) { const [a, b, c, d] = S.heb[this.nh++]; this.flicken((a + c) / 2, (b + d) / 2, Math.max(c - a, d - b) / 2 + 40); }
     if (!this.gl || this.weg) return this.zeig2d(k, S, kx, ky, w, h, bw, bh);
     const gl = this.gl, c = this.c, m = Math.min(DPR, 1.5) * this.masse, W_ = Math.round(bw * m), H_ = Math.round(bh * m), u = this.u; if (c.width !== W_ || c.height !== H_) { c.width = W_; c.height = H_; } gl.viewport(0, 0, W_, H_);
     const mx_ = kx + w / 2, my_ = ky + h / 2, nah_ = S.D.ohne ? l => 1 + (Math.max(0, Math.hypot(l.x - mx_, (l.y - my_) * .7) - 130) / 90) ** 2 : () => 1; this.bind(3); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 256, 64, gl.LUMINANCE, gl.UNSIGNED_BYTE, this.V); const q = [...S.lichter].filter(l => l.k > .01).sort((a, b) => b.k * b.r / nah_(b) - a.k * a.r / nah_(a)).slice(0, 4), L = new Float32Array(16), Lk = new Float32Array(4); q.forEach((l, i) => { L.set([l.x, l.y, l.z, l.r * 1.12], i * 4); Lk[i] = l.k * (l.art === 'leucht' ? .8 : l.art === 'blitz' ? 1.05 : .95); });
@@ -796,6 +890,7 @@ function kopf(k, T, c, ink, x, y, l, ab) {
   const kreis = (a, b, r, f) => { k.beginPath(); k.ellipse(a, b, r, r, 0, 0, 7); k.fillStyle = f; k.fill(); };
   if (T.helm && !ab) { kreis(x, y, 9.1, ink); kreis(x, y, 7.9, c(T.kopf)); k.beginPath(); k.arc(x, y, 6.6, 2.4, 4.8); k.strokeStyle = c('#a7a27c'); k.lineWidth = 1.2; k.stroke(); kreis(x + .6, y + .5, 4.9, ink); kreis(x + .2, y, 4.5, c('#7c785b')); kreis(x - 1.2, y - 1.4, 1.6, c('#b0ab86')); return; }
   if (T.muetze && !ab) { kreis(x, y, 7.2, ink); kreis(x + 2.6, y, 5.2, ink); kreis(x + 3, y, 3.9, c(T.haut)); kreis(x - .5, y, 6, c(T.kopf)); k.beginPath(); k.ellipse(x + 4, y, 2.4, 4.6, 0, 0, 7); k.fillStyle = ink; k.fill(); k.beginPath(); k.ellipse(x + 3.7, y, 1.7, 3.8, 0, 0, 7); k.fillStyle = c(T.kopf); k.fill(); kreis(x - 1, y, 1, ink); return; }
+  if (T.baske && !ab) { kreis(x, y, 7.6, ink); kreis(x + 2.8, y, 4.6, c(T.haut)); k.beginPath(); k.ellipse(x - 1, y, 6.6, 6.9, 0, 0, 7); k.fillStyle = c(T.kopf); k.fill(); kreis(x - 1.4, y, 1, ink); return; }
   if (T.stahl && !ab) { kreis(x, y, 9.3, ink); k.beginPath(); k.ellipse(x - 1.4, y, 8.4, 7.8, 0, 0, 7); k.fillStyle = c(T.kopf); k.fill(); kreis(x - .6, y, 5.9, ink); kreis(x - .9, y - .2, 5.3, c('#747a66')); kreis(x - 2, y - 1.8, 1.7, c('#9aa08a')); for (const q of [-5.6, 5.6]) kreis(x + 1.4, y + q, 1.1, ink); return; }
   if (T.hut && !ab) { kreis(x, y, 9, ink); kreis(x, y, 7.8, c(T.kopf)); kreis(x - .3, y, 5, ink); k.beginPath(); k.ellipse(x - .5, y, 4.3, 3.7, 0, 0, 7); k.fillStyle = c(T.band || '#6a6154'); k.fill(); k.strokeStyle = ink; k.lineWidth = 1.2; k.beginPath(); k.moveTo(x - 3.6, y); k.lineTo(x + 2.4, y); k.stroke(); return; }
   if (T.bobby && !ab) { kreis(x, y, 8, ink); kreis(x, y, 6.8, c(T.kopf)); kreis(x - .4, y - .4, 4.4, ink); kreis(x - .8, y - .8, 3.8, c('#3b4759')); kreis(x - 1.2, y - 1.2, 1.3, c('#b9b7a8')); return; }
@@ -835,6 +930,11 @@ const SR = 22050, KLANG = {
   k2_feuer: [1, 2, { b: 'sfx', g: .42, n: 1, loop: 1 }, R => { const f = tief(R, .05), h = tief(R, .8), Q = Array.from({ length: 26 }, () => [R() * 1.95, .4 + R()]); return t => { let v = f() * 2.4; for (const [a, w] of Q) if (t > a) v += h() * w * Math.exp(-(t - a) * 220); return v; }; }],
   k2_glocke: [2, .8, { b: 'sfx', g: .3, n: 2, gap: .2, rv: .3 }, R => { const f = 520 + R() * 30; return t => [0, .16].reduce((v, a) => t > a ? v + (Math.sin(6.283 * f * (t - a)) + .6 * Math.sin(6.283 * f * 2.4 * (t - a)) + .3 * Math.sin(6.283 * f * 4.1 * (t - a))) * Math.exp(-(t - a) * 13) : v, 0) * .4; }],
   k2_husten: [2, .5, { b: 'sfx', g: .3, n: 2, gap: .2, rv: .15 }, R => { const f = tief(R, .22); return t => [0, .22].reduce((v, a) => t > a ? v + f() * 2.2 * Math.exp(-(t - a) * 22) * Math.min(1, (t - a) * 60) : v, 0); }],
+  /* Guernica: eine große Glocke, singende Kinder, viele schwere Motoren, ein Balken, der reißt */
+  k2_kirche: [1, 3.4, { b: 'sfx', g: .42, n: 3, gap: .3, rv: .6 }, R => t => [[1, 1, .9], [2.01, .7, 1.5], [2.4, .55, 1.9], [3.02, .4, 2.6], [4.1, .28, 3.6], [.5, .5, .7]].reduce((v, [m, g_, d]) => v + Math.sin(6.283 * 214 * m * t) * g_ * Math.exp(-t * d), 0) * .3 * Math.min(1, t * 300)],
+  k2_kind: [3, .52, { b: 'sfx', g: .3, n: 5, gap: .03, rv: .25 }, R => { const w = 5 + R() * 2, h = tief(R, .5), o = 1 + R() * .04, f1 = 780 + R() * 160; let p = 0; return t => { const f = 392 * o * (1 + .012 * Math.sin(6.283 * w * t)) * (t < .06 ? .93 + t * 1.2 : 1); p += 6.283 * f / SR; const e = Math.min(1, t * 22) * Math.min(1, (.5 - t) * 7); let v = 0; for (let i = 1; i < 7; i++) v += Math.sin(p * i) / i * Math.exp(-(((f * i - f1) / 520) ** 2)); return (v * .8 + Math.sin(p) * .25 + h() * .08) * Math.max(0, e); }; }],
+  k2_bomber: [1, 2, { b: 'sfx', g: .5, n: 1, loop: 1 }, R => { const f = tief(R, .08); return t => { let v = 0; for (const [a, b] of [[43, 1], [44.5, .9], [58, .5], [86.5, .4], [89, .35]]) v += Math.sin(6.283 * a * t) * b; return v * .36 * (1 + .3 * Math.sin(6.283 * 1.5 * t)) + f() * 1.3; }; }],
+  k2_knack: [2, .5, { b: 'sfx', g: .5, n: 2, gap: .1, rv: .3 }, R => { const h = tief(R, .5), Q = Array.from({ length: 7 }, () => [R() ** 2 * .34, .4 + R()]); return t => Q.reduce((v, [a, w]) => t > a ? v + (h() * 1.4 + Math.sin(6.283 * 310 * (t - a))) * w * Math.exp(-(t - a) * 70) : v, 0); }],
   k2_trill: [1, .9, { b: 'sfx', g: .3, n: 1, rv: .5, p: 2 }, R => { let p = 0; return t => { p += 6.283 * (2350 + 260 * Math.sin(6.283 * 23 * t)) / SR; return Math.sin(p) * Math.min(1, t * 30) * Math.min(1, (.86 - t) * 9); }; }],
   k2_tuten: [1, 2.6, { b: 'sfx', g: .4, n: 1, rv: .7, p: 2 }, R => { const z = tief(R, .1); return t => (Math.sin(6.283 * 98 * t) * .6 + Math.sin(6.283 * 147.5 * t) * .4 + Math.sin(6.283 * 196 * t) * .25 + z() * .5) * Math.min(1, t * 5) * Math.min(1, (2.5 - t) * 3); }],
   k2_pfiff: [1, 1, { b: 'sfx', g: .3, n: 1, rv: .4 }, R => { let p = 0; return t => { const n = [784, 880, 988, 784, 659][Math.min(4, t * 5.5 | 0)]; p += 6.283 * n / SR; return Math.sin(p) * .3 * Math.min(1, (t * 5.5 % 1) * 9) * (1 - t); }; }],
@@ -848,29 +948,31 @@ function toene() {
 /* Ein Klang an einem Ort: weiter weg leiser und dumpfer */
 function klang(S, k, x, y, o = {}) { const h = S.held, d = Math.hypot(x - h.x, y - h.y), n = klemm(1 - d / (o.weit || 700), 0, 1); if (n <= .02 && !o.immer) return; snd(k, { ...o, x: 240 + (x - h.x) * .5, far: 1 - Math.max(n, o.immer ? .12 : 0) ** .8, v: (o.v ?? 1) * (S.taub > .3 && !o.laut ? .45 : 1) }); }
 const TONFX = {
+  kirche: (S, f) => klang(S, 'k2_kirche', f.x, f.y, { weit: 2600, immer: 1, v: .7 }), ton: (S, f) => { const r = 2 ** ([0, 2, 4, 7, 9, 7, 4, 2, 0][f.n % 9] / 12); klang(S, 'k2_kind', f.x, f.y, { r, weit: 900, v: f.fern ? .8 : 1, laut: 1 }); }, luecke: () => { }, losriss: (S, f) => klang(S, 'k2_kind', f.x, f.y, { r: 1.7, v: .7, weit: 700 }), hand: (S, f) => klang(S, 'k2_kind', f.x, f.y, { r: 2 ** ([0, 2, 4, 7, 9, 7, 4, 2, 0][(f.n - 1) % 9] / 12), v: .9 }), riesel: (S, f) => klang(S, 'k2_schnitt', f.x, f.y, { r: .4, v: .25, weit: 420, rj: .3 }), knackt: (S, f) => klang(S, 'k2_knack', f.x, f.y, { weit: 900, v: 1.2, laut: 1 }), schlag: (S, f) => { snd('boomL', { far: .3, v: .5 + f.k * 1.4, rj: .15, r: .8 }); snd('k2_knack', { v: .5, r: .6, rj: .2, dl: .15 }); },
   schritt: (S, f) => klang(S, 'k2_schritt', f.x, f.y, { v: klemm(f.v / 130, .2, 1.1), rj: .16, weit: 330, ...(f.s === STOFF.kohle && { r: 1.35 }) }),
   stein: (S, f) => klang(S, 'k2_stein', f.x, f.y, { weit: 700, rj: .1 }), windean: (S, f) => klang(S, 'k2_tuten', f.x, f.y, { r: 2.4, v: .35, weit: 1100 }), windeaus: () => { }, lage: S => snd('k2_heult', { far: .4, v: .5, r: .8 }), lageaus: () => { }, lagefern: S => { snd('k2_heult', { far: .3, v: .35, rj: .25, r: .7 }); snd('boomL', { far: .75, v: .5, rj: .2, dl: .25 }); }, gefasst: () => snd('k2_kriech', { v: 1.3, r: .7 }), tuten: (S, f) => klang(S, 'k2_tuten', f.x, f.y, { weit: 3200, immer: 1 }), kriech: (S, f) => f.wer === 'held' && klang(S, 'k2_kriech', f.x, f.y, { v: .6, rj: .2 }), eis: (S, f) => klang(S, 'k2_eis', f.x, f.y, { rj: .2, v: .8 }), draht: (S, f) => klang(S, 'k2_draht', f.x, f.y, { rj: .1 }), schnitt: (S, f) => klang(S, 'k2_schnitt', f.x, f.y),
   schuss: (S, f) => { if (f.ton === 'gewehr') { klang(S, 'k2_gewehr', f.x, f.y, { weit: 1500, rj: .08, laut: 1 }); klang(S, 'k2_repetier', f.x, f.y, { dl: .5, weit: 420 }); } else klang(S, f.ton === 'pistole' ? 'k2_pistole' : 'k2_mg', f.x, f.y, { weit: 1500, rj: .06, laut: 1, r: f.w === 'lewis' ? .92 : f.w === 'webley' ? .8 : 1 }); },
+  buch: (S, f) => klang(S, 'k2_schritt', f.x, f.y, { r: .55, v: 1, weit: 420 }), papier: (S, f) => klang(S, 'k2_schnitt', f.x, f.y, { r: .5, v: .5, weit: 520, rj: .2 }), buchfall: (S, f) => { klang(S, 'k2_schritt', f.x, f.y, { r: .42, v: 1.3, weit: 520 }); klang(S, 'k2_schritt', f.x, f.y, { r: .5, v: .9, weit: 520, dl: .12 }); }, stuerz: (S, f) => { klang(S, 'boomL', f.x, f.y, { weit: 1500, r: .7, immer: 1 }); klang(S, 'crunch', f.x, f.y, { weit: 900, r: .6 }); },
   flieger: () => { }, setz: () => snd('k2_kriech', { v: 1, r: .8 }), brand: (S, f) => klang(S, 'boomM', f.x, f.y, { weit: 1600, v: .5, r: .7 }), tuerauf: (S, f) => klang(S, 'k2_schritt', f.x, f.y, { r: .6, v: .8, weit: 420 }), entwischt: () => snd('klack', { v: .5, r: .8 }), donner: () => { snd('boomM', { v: .8, r: .5 }); snd('k2_schnitt', { v: .5, r: .5 }); }, glocke: (S, f) => klang(S, 'k2_glocke', f.x, f.y, { weit: 500, rj: .04 }), husten: (S, f) => klang(S, 'k2_husten', f.x, f.y, { weit: 420, rj: .2 }), gewehrfern: (S, f) => klang(S, 'k2_gewehr', f.x, f.y, { weit: 1800, v: .8, rj: .12, immer: 1 }),
   mgfern: S => snd('k2_mg', { far: .55, v: .7, rj: .05, r: .82 }), zisch: (S, f) => f.wer === 'held' && snd('whiz', { v: .8, rj: .2 }), knall: (S, f) => { klang(S, f.gross ? 'boomL' : 'boomM', f.x, f.y, { weit: 1900, laut: 1, immer: 1, rj: .1 }); klang(S, 'crunch', f.x, f.y, { weit: 500, v: .5 }); }, heult: (S, f) => klang(S, 'k2_heult', f.x, f.y, { weit: 1200, v: .9, rj: .1 }),
   abschuss: (S, f) => snd('k2_leucht', { far: .35, r: .95 }), leucht: () => { }, wurf: (S, f) => klang(S, 'k2_wurf', f.x, f.y, { weit: 420 }), aufschlag: (S, f) => klang(S, 'k2_schritt', f.x, f.y, { r: .7, weit: 320 }), laden: S => snd('k2_repetier', { v: 1.2, r: 1.25 }), geladen: S => snd('klack', { v: .7, r: 1.3 }), leer: () => snd('klack', { v: .8, r: 1.7 }), kleid: () => snd('k2_kriech', { v: .9, r: 1.2 }), fund: () => snd('tok', { v: .8 }), verband: () => snd('k2_kriech', { v: 1.2, r: .8 }),
   wund: () => { snd('hitP', { v: .5 }); snd('crunch', { v: .4 }); }, treffer: (S, f) => klang(S, 'crunch', f.x, f.y, { v: .4, r: 1.3, weit: 600 }), faellt: (S, f) => klang(S, 'k2_schritt', f.x, f.y, { r: .5, v: 1.2 }), dreck: (S, f) => klang(S, 'k2_schritt', f.x, f.y, { r: .62, v: .7, weit: 300 }), splitter: (S, f) => klang(S, 'k2_schnitt', f.x, f.y, { r: .7, v: .5, weit: 420 }), alarm: (S, f) => { if (S.D.ohne) klang(S, 'k2_trill', f.x, f.y, { weit: 1200, v: .9 }); },
 };
 /* Dauerton im Hafen: die Kohlenwinde, je nach Entfernung */
-function hafenton(S) { if (S.fl) { const F = S.fl; lp('b_motor', 'k2_motor', { v: A.pause || !F.an ? 0 : klemm(1.1 - Math.abs(F.l) / 1000, 0, 1) * .9, r: F.l < 0 ? 1.06 : .92, lp: 600 + klemm(1 - Math.abs(F.l) / 900, 0, 1) * 5000 }); } if (S.brand) { let v = 0; for (const b of S.brand) { const [a, , c] = S.D.karte.kasten[b.k], y = S.D.karte.kasten[b.k][1]; v = Math.max(v, Math.min(1, b.t * .15) * klemm(1.05 - Math.hypot((a + c) / 2 - S.held.x, y - S.held.y) / 760, 0, 1)); } lp('b_feuer', 'k2_feuer', { v: A.pause ? 0 : v, lp: 500 + v * 5000 }); }  let v = 0; const q = { bahn: 0, leier: 0 }; (S.wi || []).forEach((w, i) => { const [x, y, r, , , art] = S.D.winden[i]; if (art in q) q[art] = Math.max(q[art], w.an ? klemm(1.15 - Math.hypot(x - S.held.x, y - S.held.y) / (r * 1.5), 0, 1) : 0); else if (w.an) { v = Math.max(v, klemm(1.1 - Math.hypot(x - S.held.x, y - S.held.y) / 1100, 0, 1)); } }); lp('b_winde', 'k2_winde', { v: A.pause ? 0 : v * .7, lp: 900 + v * 2600 }); if (S.wi?.some((_, i) => S.D.winden[i][5] in q)) for (const k in q) lp('b_' + k, 'k2_' + k, { v: A.pause ? 0 : q[k] * .75, lp: 700 + q[k] * 4200 }); }
+function hafenton(S) { if (S.lied) lp('b_bomber', 'k2_bomber', { v: A.pause ? 0 : S.w.keller_ && !S.w.nord_ ? (S.war.k4 !== undefined && !S.w.montag_keller ? 0 : .5) : S.w.brumm_ ? .7 : 0, r: 1, lp: S.w.keller_ ? 240 : 1400 }); if (S.fl) { const F = S.fl; lp('b_motor', 'k2_motor', { v: A.pause || !F.an ? 0 : klemm(1.1 - Math.abs(F.l) / 1000, 0, 1) * .9, r: F.l < 0 ? 1.06 : .92, lp: 600 + klemm(1 - Math.abs(F.l) / 900, 0, 1) * 5000 }); } if (S.brand) { let v = 0; for (const b of S.brand) { const [a, , c] = S.D.karte.kasten[b.k], y = S.D.karte.kasten[b.k][1]; v = Math.max(v, Math.min(1, b.t * .15) * klemm(1.05 - Math.hypot((a + c) / 2 - S.held.x, y - S.held.y) / 760, 0, 1)); } lp('b_feuer', 'k2_feuer', { v: A.pause ? 0 : v, lp: 500 + v * 5000 }); }  let v = 0; const q = { bahn: 0, leier: 0 }; (S.wi || []).forEach((w, i) => { const [x, y, r, , , art] = S.D.winden[i]; if (art in q) q[art] = Math.max(q[art], w.an ? klemm(1.15 - Math.hypot(x - S.held.x, y - S.held.y) / (r * 1.5), 0, 1) : 0); else if (w.an) { v = Math.max(v, klemm(1.1 - Math.hypot(x - S.held.x, y - S.held.y) / 1100, 0, 1)); } }); lp('b_winde', 'k2_winde', { v: A.pause ? 0 : v * .7, lp: 900 + v * 2600 }); if (S.wi?.some((_, i) => S.D.winden[i][5] in q)) for (const k in q) lp('b_' + k, 'k2_' + k, { v: A.pause ? 0 : q[k] * .75, lp: 700 + q[k] * 4200 }); }
 /* ===== ZU FUSS: Schirm =====
    Kamera, Zeichnen, Anzeigen und Steuerung. Linker Daumen geht (Ausschlag ist das Tempo), rechter Daumen zielt, Loslassen schießt.
    Knöpfe unten am Bildrand. Am Rechner: WASD oder Pfeile, Umschalt läuft, Maus zielt, Loslassen schießt, Leertaste legt sich hin, E Egon, F Feuerschutz, G Handgranate, V Verband.
    A ist der laufende Einsatz: { S Zustand, D Daten, fertig(S, wie), szene(name, was bisher geschah, weiter) }. */
 let A = null; const ZOOM = 1.32, INK_ = '#14110e', BLASS = '#ece4cf';
 const oben = () => SAT - XT, unten = () => H + XB - SAB;
-function starte(D, { szene, fertig, saat, touch = true }) {
-  toene(); const S = neuerEinsatz(D, saat ?? (Math.random() * 1e9 | 0)); A = { D, S, szene, fertig, teile: [], spuren: [], blasen: new Map(), E: { sx: 0, sy: 0 }, k: { x: S.held.x, y: S.held.y - 60 }, finger: {}, tipp: null, tippT: 0, pause: 0, zoom: ZOOM, blende: 1, bebt: 0, ms: 16, n: 0, stand: null, maus: null, touch }; A.boden = A0 ? (A0.neu(S), A0) : A0 = new Gelaende(S); A.stand = sichere(S); return A;
+function starte(D, { szene, fertig, saat, leben, touch = true }) {
+  toene(); const S = neuerEinsatz(D, saat ?? (Math.random() * 1e9 | 0)), fuer = leben && D.fuer?.(leben) || {}; Object.assign(S.w, fuer); A = { D, S, fuer, szene, fertig, teile: [], spuren: [], blasen: new Map(), E: { sx: 0, sy: 0 }, k: { x: S.held.x, y: S.held.y - 60 }, finger: {}, tipp: null, tippT: 0, pause: 0, zoom: ZOOM, blende: 1, bebt: 0, ms: 16, n: 0, stand: null, maus: null, touch }; A.boden = A0 ? (A0.neu(S), A0) : A0 = new Gelaende(S); A.stand = sichere(S); return A;
 }
 let A0 = null; // Das Gelände bleibt zwischen zwei Versuchen liegen
 function zurueckZu(txt) { const S = lade(A.D, txt); A.S = S; A.teile = []; A.spuren = []; A.blasen.clear(); A.finger = {}; A.pause = 0; A.ende = 0; A.blende = 1; A.k = { x: S.held.x, y: S.held.y - 60 }; A.boden.neu(S); A.E = { sx: 0, sy: 0 }; A.szeneAn = 0; A.n = 0; }
-function schluss(wie) { for (const k of ['b_wind', A.D.tarn ? 'b_winde' : 'b_front', ...(A.D.zugbahn ? ['b_bahn', 'b_leier'] : []), ...(A.D.flieger ? ['b_motor'] : []), ...(A.D.gruppen ? ['b_feuer'] : [])]) lpOff(k, 1); const a = A; a.pause = a.ende = 0; a.fertig(a.S, wie); }
-const vonVorn = () => { const S = neuerEinsatz(A.D, Math.random() * 1e9 | 0); A.stand = sichere(S); zurueckZu(A.stand); };
+function schluss(wie) { for (const k of ['b_wind', A.D.tarn ? 'b_winde' : 'b_front', ...(A.D.zugbahn ? ['b_bahn', 'b_leier'] : []), ...(A.D.flieger ? ['b_motor'] : []), ...(A.D.reihe ? ['b_bomber'] : []), ...(A.D.gruppen ? ['b_feuer'] : [])]) lpOff(k, 1); const a = A; a.pause = a.ende = 0; a.fertig(a.S, wie); }
+const vonVorn = () => { const S = neuerEinsatz(A.D, Math.random() * 1e9 | 0); Object.assign(S.w, A.fuer); A.stand = sichere(S); zurueckZu(A.stand); };
 
 /* ----- Ablauf eines Bildes ----- */
 function zeig(dt) {
@@ -891,7 +993,7 @@ function zeig(dt) {
 function sparen() {
   const b = A.boden; if (A.n < 80 || A.n % 50 || b.fertig) return; if (b.vorher) { if (A.ms > b.vorher * .92) { b.masse /= .8; b.fertig = 1; return; } b.vorher = 0; } if (A.ms > 25 && b.masse > .62) { b.vorher = A.ms; b.masse *= .8; }
 }
-const KANTEN = ['runter', 'egon', 'feuer', 'verband', 'schuss', 'wurf', 'arbeit', 'zug'];
+const KANTEN = ['runter', 'egon', 'feuer', 'verband', 'schuss', 'wurf', 'arbeit', 'zug', 'lied'];
 function eingabe() {
   const E = A.E, F = A.finger, k = typeof K === 'object' ? K : {}, t = (...c) => c.some(q => k[q]); let x = (t('KeyD', 'ArrowRight') ? 1 : 0) - (t('KeyA', 'ArrowLeft') ? 1 : 0), y = (t('KeyS', 'ArrowDown') ? 1 : 0) - (t('KeyW', 'ArrowUp') ? 1 : 0);
   if (x || y) { const l = Math.hypot(x, y), v = t('ShiftLeft', 'ShiftRight') ? 1 : .8; E.sx = x / l * v; E.sy = y / l * v; } else if (F.geh) { const dx = F.geh.x - F.geh.x0, dy = F.geh.y - F.geh.y0, l = Math.hypot(dx, dy), v = klemm((l - 6) / 44, 0, 1); if (l > 62) { F.geh.x0 = F.geh.x - dx / l * 62; F.geh.y0 = F.geh.y - dy / l * 62; } E.sx = l ? dx / l * v : 0; E.sy = l ? dy / l * v : 0; } else E.sx = E.sy = 0;
@@ -905,9 +1007,9 @@ function bild(S, dt) {
   const Z = zoneVon(S, h.x, h.y) || [0, 0, K.w, K.h], in_ = (v, a, b) => a > b ? (a + b) / 2 : klemm(v, a, b), kx = in_(zx, Z[0] + w / 2, Z[2] - w / 2), ky = in_(zy, Z[1] + o - 30, Z[3] - (hh - o) + 90); if (A.sprung) { A.sprung = 0; A.k.x = kx; A.k.y = ky; } A.k.x += (kx - A.k.x) * Math.min(1, dt * 4.5); A.k.y += (ky - A.k.y) * Math.min(1, dt * 4.5); A.bebt = Math.max(0, A.bebt - dt * 2.2); const bx = Math.sin(A.uhr * 71) * A.bebt * 7, by = Math.cos(A.uhr * 83) * A.bebt * 7, x0 = A.k.x - w / 2 + bx, y0 = A.k.y - o + by;
   g.save(); g.translate(0, -XT); A.boden.zeig(g, S, x0, y0, w, hh, W, VH()); g.restore();
   g.save(); g.translate(240, 400); g.scale(A.zoom, A.zoom); g.translate(-A.k.x - bx, -A.k.y - by); const da_ = (x, y, r = 60) => x > x0 - r && x < x0 + w + r && y > y0 - r && y < y0 + hh + r;
-  spuren(S); dinge(S); for (const q of S.laut) if (!q.eigen || q.r > 60) ring(S, q);
-  for (const m of S.leute) if (m.tot && da_(m.x, m.y) && (m.ki || m === h)) figur(S, m); if (S.egon.da && !S.egon.fort) figur(S, S.egon); if (S.mit && !S.mit.fort) figur(S, S.mit); if (S.gspur) for (const m of S.leute) if (m.gast && !m.fort && da_(m.x, m.y)) figur(S, m); for (const m of S.leute) if (m.ki && da(m) && m.sicht > .02 && da_(m.x, m.y)) figur(S, m); if (!h.tot) figur(S, h);
-  if (S.D.zugbahn) hochbahn(S); zielkegel(S); geschosse(S, dt); teilchen(S, dt); leuchten(S); lagenOben(S, dt, da_); g.restore(); if (S.D.zonen) lagenRand(S); koepfe(S); rufe(S);
+  spuren(S); if (S.bw) buecherBild(S); if (S.D.tuecher) tuecherBild(S); if (S.heb) truemmerBild(S); if (S.lied) reiheBild(S); dinge(S); for (const q of S.laut) if (!q.eigen || q.r > 60) ring(S, q);
+  for (const m of S.leute) if (m.tot && da_(m.x, m.y) && (m.ki || m === h)) figur(S, m); if (S.egon.da && !S.egon.fort) figur(S, S.egon); if (S.mit && !S.mit.fort) figur(S, S.mit); if (S.kam) for (const m of S.kam) if (!m.fort && da_(m.x, m.y)) figur(S, m); if (S.gspur) for (const m of S.leute) if ((m.gast || m.los) && !m.fort && da_(m.x, m.y)) figur(S, m); for (const m of S.leute) if (m.ki && da(m) && m.sicht > .02 && da_(m.x, m.y)) figur(S, m); if (!h.tot) figur(S, h);
+  if (S.D.zugbahn) hochbahn(S); zielkegel(S); geschosse(S, dt); teilchen(S, dt); leuchten(S); lagenOben(S, dt, da_); g.restore(); if (S.D.zonen) lagenRand(S); if (S.bw) buecherZeichen(S); if (S.lied) reiheZeichen(S, dt); koepfe(S); rufe(S);
 }
 /* Die Hochbahn: drei gelbe Wagen mit hellen Fenstern fahren über den Viadukt, solange man sie hört */
 function hochbahn(S) {
@@ -915,10 +1017,11 @@ function hochbahn(S) {
   g.save(); g.globalCompositeOperation = 'lighter'; const l = g.createLinearGradient(0, y - 90, 0, y - 20); l.addColorStop(0, 'rgba(255,206,120,0)'); l.addColorStop(1, 'rgba(255,206,120,.2)'); g.fillStyle = l; g.fillRect(x - 330, y - 90, 330, 70); g.restore();
   for (let i = 0; i < 3; i++) { const a = x - 112 - i * 114; g.fillStyle = '#0f0e0d'; g.fillRect(a - 2, y - 24, 110, 48); g.fillStyle = i === 1 ? '#7d3527' : '#a98436'; g.fillRect(a, y - 22, 106, 44); g.fillStyle = '#4c4a43'; g.fillRect(a + 3, y - 15, 100, 30); g.fillStyle = 'rgba(15,14,13,.7)'; for (let q = 0; q < 4; q++) g.fillRect(a + 14 + q * 25, y - 5, 10, 10); g.fillStyle = '#ffdf98'; for (let q = 0; q < 8; q++) { g.fillRect(a + 5 + q * 12.4, y - 22, 8.6, 4); g.fillRect(a + 5 + q * 12.4, y + 18, 8.6, 4); } }
 }
+const LANG_ = { mauser: 'enfield' }; // sieht von oben aus wie das englische Gewehr
 function figur(S, m) {
   if (m.last) zeltbahn(S, m);
   const l = klemm((m.tot ? m.licht = misch(m.licht ?? .2, hell(S, m.x, m.y, 8 + boden(S, m)), .1) : m.licht ?? .2) * 1.15 + .08, 0, 1); g.globalAlpha = m.ki && !m.tot ? m.sicht : 1; if (!m.tot) schatten(g, S, m);
-  mensch(g, m, { wer: m.tracht || (m.ki ? 'b' : m.id), l, t: S.t, tot: m.tot, waffe: m.ki ? m.waffe : S.D.ohne ? 0 : m.id === 'held' ? m.zieht ? 0 : 'p08' : m.feuert ? 'mg14' : 0, zielt: S.D.ohne ? 0 : m.ki ? m.zustand === 'kampf' : !!m.zielt, haende: m.zustand === 'haende', haelt: m.zieht || m.last || m === S.held && S.tut, wurf: m.wurf ? S.t - m.wurf : 9 }); g.globalAlpha = 1;
+  mensch(g, m, { wer: m.tracht || (m.ki ? 'b' : m.id), l, t: S.t, tot: m.tot, waffe: m.ki ? LANG_[m.waffe] || m.waffe : S.D.ohne ? 0 : m.kam ? m.aus ? 0 : 'enfield' : m.id === 'held' ? m.zieht || m.traegt || S.tut ? 0 : LANG_[m.waffe] || 'p08' : m.feuert ? 'mg14' : 0, zielt: S.D.ohne ? 0 : m.ki ? m.zustand === 'kampf' : m.kam ? m.hoch > 12 : !!m.zielt, haende: m.zustand === 'haende', haelt: m.zieht || m.traegt || m.last || m === S.held && S.tut, wurf: m.wurf ? S.t - m.wurf : 9 }); if (m.traegt) stapelBild(S, m); g.globalAlpha = 1;
   if (m === S.held && m.zieht) { const e = S.egon, a = Math.atan2(e.y - m.y, e.x - m.x); g.strokeStyle = '#0f0e0d'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(m.x + Math.cos(a) * 14, m.y + Math.sin(a) * 14); g.lineTo(e.x - Math.cos(a) * 8, e.y - Math.sin(a) * 8); g.stroke(); }
 }
 /* Was jemand hinter sich herzieht, liegt unter einer Zeltbahn */
@@ -931,7 +1034,7 @@ function spuren(S) { g.fillStyle = 'rgba(12,13,15,.4)'; for (const p of A.spuren
 function dinge(S) {
   S.D.dinge.forEach((q, i) => { if (S.weg[i] || q.wenn && !wahrheit(S, q.wenn)) return; const d = Math.hypot(q.x - S.held.x, q.y - S.held.y); if (d > 230) return; const l = klemm(hell(S, q.x, q.y, 20) + .4, 0, 1), c = h => TON(h, l), P = .5 + .5 * Math.sin(S.t * 3); g.save(); g.translate(q.x, q.y); g.strokeStyle = `rgba(236,228,207,${.2 + P * .4})`; g.lineWidth = 1.2; g.setLineDash([3, 4]); g.beginPath(); g.arc(0, 0, 14 + P * 2, 0, 7); g.stroke(); g.setLineDash([]); g.rotate(i * 1.3); const kasten = (a, b, w, h, f) => { g.fillStyle = '#0f0e0d'; g.fillRect(a - 1.2, b - 1.2, w + 2.4, h + 2.4); g.fillStyle = c(f); g.fillRect(a, b, w, h); };
     if (q.art === 'kohle') { for (const [x, y, w] of [[-7, -2, .3], [3, 5, 1.2], [7, -5, -.6]]) { g.save(); g.translate(x, y); g.rotate(w); kasten(-3, -4.4, 6, 8.8, '#8f897b'); g.fillStyle = c('#5a554b'); g.fillRect(-3, -1.4, 6, 1.2); g.restore(); } } else if (q.art === 'verband') { kasten(-6, -4, 12, 8, '#d9d0bb'); g.fillStyle = c('#8f2c1c'); g.fillRect(-1, -3, 2, 6); g.fillRect(-3, -1, 6, 2); } else if (q.art === 'schere') { kasten(-9, -1, 12, 2, '#6a6a66'); kasten(1, -4, 9, 2.4, '#8a5c3a'); kasten(1, 2, 9, 2.4, '#8a5c3a'); } else if (q.art === 'magazin') { kasten(-3, -7, 5, 13, '#77736a'); kasten(-3, 5, 7, 2, '#77736a'); } else if (q.art === 'granaten') { for (const o of [-4, 5]) { g.beginPath(); g.ellipse(o, 0, 4.6, 5.8, 0, 0, 7); g.fillStyle = '#0f0e0d'; g.fill(); g.beginPath(); g.ellipse(o, 0, 3.4, 4.6, 0, 0, 7); g.fillStyle = c('#5b5a4c'); g.fill(); } } else { kasten(-15, -1.4, 28, 2.8, '#4c4e4d'); kasten(-20, -2.2, 8, 4.4, '#6e4f33'); kasten(-4, 1, 6, 5, '#4a4c4a'); } g.restore(); });
-  if (S.D.arbeit) arbeitsring(S);
+  if (S.D.arbeit) arbeitsring(S); if (S.bw) buchringe(S);
   for (const b of S.bomben) if (b.art === 'kohle') { const z = b.z - S.karte.z(b.x, b.y), s = 3 + z / 26; g.fillStyle = 'rgba(8,9,12,.4)'; g.beginPath(); g.arc(b.x + z * .4, b.y + z * .25, 3, 0, 7); g.fill(); g.fillStyle = '#0d0c0b'; g.beginPath(); g.arc(b.x, b.y - z * .3, s + 1, 0, 7); g.fill(); g.fillStyle = '#4b4742'; g.beginPath(); g.arc(b.x - .6, b.y - z * .3 - .8, s * .6, 0, 7); g.fill(); } else if (b.art === 'mills') { const z = b.z - S.karte.z(b.x, b.y), s = 1 + z / 60; g.fillStyle = 'rgba(8,9,12,.4)'; g.beginPath(); g.ellipse(b.x + z * .5, b.y + z * .3, 4, 3, 0, 0, 7); g.fill(); g.save(); g.translate(b.x, b.y); g.rotate(b.dreh); g.scale(s, s); g.beginPath(); g.ellipse(0, 0, 4.6, 3.8, 0, 0, 7); g.fillStyle = '#0f0e0d'; g.fill(); g.beginPath(); g.ellipse(-.4, -.4, 3.2, 2.5, 0, 0, 7); g.fillStyle = '#77745f'; g.fill(); g.restore(); if (b.liegt || b.von !== 'held') { const r = 1 - b.t / b.lunte; g.strokeStyle = `rgba(190,74,48,${.55 + .4 * Math.sin(b.t * 18)})`; g.lineWidth = 2; g.beginPath(); g.arc(b.x, b.y, 12, -1.57, -1.57 + 6.283 * r); g.stroke(); g.lineWidth = 1; g.globalAlpha = .4; g.beginPath(); g.arc(b.x, b.y, REICH.mills * .9, 0, 7); g.stroke(); g.globalAlpha = 1; } } else { const u = b.t / b.lunte; g.strokeStyle = `rgba(16,15,14,${.15 + u * .5})`; g.lineWidth = 3; g.setLineDash([7, 6]); g.beginPath(); g.arc(b.x, b.y, 60 - u * 30, 0, 7); g.stroke(); g.setLineDash([]); g.strokeStyle = `rgba(200,90,60,${u * .6})`; g.lineWidth = 1.4; g.beginPath(); g.arc(b.x, b.y, 60 - u * 30, 0, 7); g.stroke(); }
 }
 /* Wo es etwas zu tun gibt: ein Ring, der sich beim Arbeiten schließt */
@@ -940,6 +1043,8 @@ function arbeitsring(S) {
   if (S.D.wrack?.typ === 'nieuport') { const { x, y, a } = S.D.wrack, l = klemm(hell(S, 379, 591, 14) + .22, 0, 1); g.save(); g.translate(379, 591); g.rotate(a + .35 + 1.57); if (S.w.nummer || S.w.nummer_verzicht) { g.fillStyle = '#0d0c0b'; g.beginPath(); for (const p of [[-11, -5], [2, -6.4], [11, -4.4], [10, 5], [-1, 6], [-11, 4.4]]) g.lineTo(...p); g.fill(); } else { g.strokeStyle = TON('#26231f', l * .6); g.lineWidth = 1.5; const z = (...p) => { g.beginPath(); p.forEach(q => g.lineTo(...q)); g.stroke(); }; z([-10, -4], [-10, 4], [-7, 3.4], [-6.6, 1], [-10, 0], [-7, -1], [-7.2, -3.4], [-10, -4]); z([-3, -3], [-2, -4], [-2, 4]); z([5, -4], [1.4, -4], [1.4, -.6], [4.4, -.4], [4.6, 3], [1.2, 4]); z([11, -4], [8, -1], [8, 3.4], [11, 3.4], [11, .4], [8, .4]); } g.restore(); }
   const h = S.held, q = arbeitHier(S), P = .5 + .5 * Math.sin(S.t * 3); for (const a of S.D.arbeit) { if (S.getan[a.id] !== undefined || a.nimmt && !h.kohle || a.wenn && !a.wenn.split(' & ').every(c => wahrheit(S, c)) || Math.hypot(a.x - h.x, a.y - h.y) > 240) continue; const u = (S.werk[a.id] || 0) / a.dauer; g.strokeStyle = `rgba(236,228,207,${a === q ? .55 + P * .4 : .2 + P * .25})`; g.lineWidth = 1.4; g.setLineDash([3, 4]); g.beginPath(); g.arc(a.x, a.y, 16 + P * 2, 0, 7); g.stroke(); g.setLineDash([]); if (u) { g.strokeStyle = '#d9b878'; g.lineWidth = 3.4; g.beginPath(); g.arc(a.x, a.y, 21, -1.57, -1.57 + 6.283 * u); g.stroke(); } }
 }
+/* Regale und Fenster, an denen es etwas zu tun gibt */
+function buchringe(S) { const h = S.held, B = S.D.buecher, P = .5 + .5 * Math.sin(S.t * 3), q = arbeitHier(S), l = h.traegt ? B.waende.map(([a, b, c, d], i) => S.bw[i].b.length < BSTAPEL && [(a + c) / 2, d + 14, 'fenster' + i]) : B.regale.map((r, i) => S.br[i] > 0 && [r.x, r.y, 'regal' + i]); for (const r of l) { if (!r || Math.hypot(r[0] - h.x, r[1] - h.y) > 260) continue; g.strokeStyle = `rgba(236,228,207,${q?.id === r[2] ? .55 + P * .4 : .2 + P * .25})`; g.lineWidth = 1.4; g.setLineDash([3, 4]); g.beginPath(); g.arc(r[0], r[1], 15 + P * 2, 0, 7); g.stroke(); g.setLineDash([]); const u = (S.werk[r[2]] || 0) / (q?.id === r[2] ? q.dauer : 9); if (u) { g.strokeStyle = '#d9b878'; g.lineWidth = 3.4; g.beginPath(); g.arc(r[0], r[1], 20, -1.57, -1.57 + 6.283 * u); g.stroke(); } } }
 /* Geräusche: fremde als Ringe am Ort, die eigenen als dünner Kreis, so weit sie reichen */
 function ring(S, q) { if (q.art === 'stein') { const u = q.t; g.strokeStyle = `rgba(236,214,150,${.9 * (1 - u)})`; g.lineWidth = 2; for (const r of [9, 24, 44]) { g.beginPath(); g.arc(q.x, q.y, r * (.3 + u), 0, 7); g.stroke(); } return; } const e = !q.eigen && S.leute.find(m => m.id === q.wer); if (e && e.sicht > .6) return; const u = q.t; g.strokeStyle = q.eigen ? `rgba(236,228,207,${.13 * (1 - u)})` : `rgba(222,206,164,${.75 * (1 - u)})`; g.lineWidth = q.eigen ? 1 : 1.8; g.beginPath(); g.arc(q.x, q.y, q.eigen ? q.r * Math.min(1, .3 + u * 2) : 5 + u * 26, 0, 7); g.stroke(); if (!q.eigen) { g.beginPath(); g.arc(q.x, q.y, 2 + u * 13, 0, 7); g.stroke(); } }
 function zielkegel(S) {
@@ -954,9 +1059,12 @@ function geschosse(S, dt) { for (const q of S.kugeln) { const c = Math.cos(q.a),
 /* Aus Ereignissen werden Teilchen und Töne */
 function fxAus(S) {
   for (const f of S.fx) { TONFX[f.art]?.(S, f); const T = A.teile, R = Math.random, l = hell(S, f.x, f.y, boden(S, f) + 15), auf = (n, o) => { for (let i = 0; i < n; i++) T.push(o(i)); }, d = Math.hypot(f.x - S.held.x, f.y - S.held.y);
+    if (S.lied) reiheFx(S, f, auf, R);
     if (f.art === 'schritt' || f.art === 'kriech') { const m = S.leute.find(q => q.id === f.wer); if (m && (m.sicht === undefined || m.sicht > .3)) { const q = f.art === 'kriech' ? 0 : m.letzt % 2 ? 4 : -4; A.spuren.push([f.x - Math.sin(m.a) * q, f.y + Math.cos(m.a) * q, m.a]); if (A.spuren.length > 260) A.spuren.shift(); } }
     else if (f.art === 'schuss') { T.push({ a: 'feuer', x: f.x, y: f.y, w: f.a, t: 0, d: .07, g: f.w === 'p08' || f.w === 'webley' ? .8 : 1.15 }); auf(3, () => ({ a: 'rauch', x: f.x, y: f.y, vx: Math.cos(f.a) * 26 + (R() - .5) * 14, vy: Math.sin(f.a) * 26 + (R() - .5) * 14, r: 3, w: 12, t: 0, d: .8 + R() * .5, l })); if (f.wer === 'held') A.bebt = Math.max(A.bebt, .22); }
     else if (f.art === 'dreck' || f.art === 'splitter') auf(6, () => { const a = f.a + Math.PI + (R() - .5) * 1.7, v = 30 + R() * 90; return { a: 'korn', x: f.x, y: f.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 1 + R() * 1.6, t: 0, d: .3 + R() * .3, l, h: f.art === 'splitter' }; });
+    else if (f.art === 'papier' || f.art === 'buchfall') auf(f.art === 'papier' ? 7 : 12, () => { const a = 1.57 + (R() - .5) * 2.2, v = 26 + R() * 70; return { a: 'blatt', x: f.x + (R() - .5) * 14, y: f.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 2.2 + R() * 2.2, w: R() * 6, t: 0, d: 1 + R() * 1.4, l }; });
+    else if (f.art === 'stuerz') { auf(26, () => ({ a: 'rauch', x: f.x + (R() - .5) * f.b, y: f.y + (R() - .5) * f.h, vx: (R() - .5) * 60, vy: (R() - .5) * 60, r: 12, w: 34, t: 0, d: 1.6 + R() * 1.6, l: .5 })); A.bebt = Math.max(A.bebt, klemm(1.3 - d / 420, .2, 1)); }
     else if (f.art === 'knall') { const s = f.gross ? 1.35 : 1; T.push({ a: 'blitz', x: f.x, y: f.y, t: 0, d: .16, g: s }); auf(34 * s | 0, () => { const a = R() * 6.283, v = (50 + R() * 230) * s; return { a: 'korn', x: f.x, y: f.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 1.4 + R() * 3.4, t: 0, d: .5 + R() * .6, l: .4 }; }); auf(12, () => { const a = R() * 6.283, v = 16 + R() * 40; return { a: 'rauch', x: f.x + Math.cos(a) * 12, y: f.y + Math.sin(a) * 12, vx: Math.cos(a) * v + 8, vy: Math.sin(a) * v, r: 12 * s, w: 24, t: 0, d: 1.6 + R() * 1.6, l: .35, dunkel: 1 }; }); A.bebt = Math.max(A.bebt, klemm(1.25 - d / 420, .15, 1)); }
     else if (f.art === 'setz') { A.sprung = 1; A.blende = 1; A.spuren.length = 0; }
     else if (f.art === 'wund') { A.wund = f.x === S.held.x ? 1 : A.wund; auf(4, () => ({ a: 'korn', x: f.x, y: f.y, vx: (R() - .5) * 50, vy: (R() - .5) * 50, r: 1.2, t: 0, d: .35, l: .3, rot: 1 })); } }
@@ -966,6 +1074,7 @@ function teilchen(S, dt) {
   A.teile = A.teile.filter(p => (p.t += dt) < p.d); for (const p of A.teile) { const u = p.t / p.d; if (p.vx !== undefined) { p.x += p.vx * dt; p.y += p.vy * dt; const f = Math.exp(-dt * (p.a === 'korn' ? 3.4 : 1.4)); p.vx *= f; p.vy *= f; }
     if (p.a === 'rauch') { const v = 60 + 150 * klemm(p.l, 0, 1), q = p.dunkel ? v * .55 : v; g.fillStyle = `rgba(${q | 0},${q * .98 | 0},${q * .93 | 0},${(1 - u) * (p.z || .32)})`; g.beginPath(); g.arc(p.x, p.y, p.r + p.w * Math.sqrt(u), 0, 7); g.fill(); }
     else if (p.a === 'korn') { g.fillStyle = p.rot ? '#6e231a' : p.h ? '#a08c6c' : u < .25 && p.l > .35 ? '#6b6457' : '#191715'; const s = p.r * (1 - u * .5); g.fillRect(p.x - s, p.y - s, s * 2, s * 2); }
+    else if (p.a === 'blatt') { g.save(); g.translate(p.x, p.y); g.rotate(p.w + p.t * 3); g.globalAlpha = Math.min(1, (1 - u) * 2); g.fillStyle = TON('#e6dcc2', klemm(p.l + .2, 0, 1)); g.fillRect(-p.r, -p.r * .7 * Math.abs(Math.cos(p.t * 5)) - .4, p.r * 2, p.r * 1.4 * Math.abs(Math.cos(p.t * 5)) + .8); g.globalAlpha = 1; g.restore(); }
     else if (p.a === 'feuer') { g.save(); g.translate(p.x, p.y); g.rotate(p.w); g.scale(p.g, p.g); for (const [f, s] of [['rgba(214,140,70,.8)', 1.25], ['#fdf3d6', .8]]) { g.fillStyle = f; g.beginPath(); for (const [x, y] of [[-3, -3], [9, -5], [7, -2], [22, 0], [7, 2], [9, 5], [-3, 3]]) g.lineTo(x * s, y * s); g.fill(); } g.restore(); }
     else if (p.a === 'blitz') { const r = (34 + 60 * u) * p.g; const q = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, r); q.addColorStop(0, `rgba(255,246,218,${1 - u})`); q.addColorStop(.45, `rgba(224,160,88,${.8 * (1 - u)})`); q.addColorStop(1, 'rgba(120,60,30,0)'); g.fillStyle = q; g.beginPath(); g.arc(p.x, p.y, r, 0, 7); g.fill(); } }
 }
@@ -996,23 +1105,24 @@ function blaseBild(t, eng) {
 
 /* ----- Anzeigen und Knöpfe ----- */
 function knoepfe() {
-  const S = A.S, h = S.held, e = S.egon, y = unten() - 66, o = [], nah = abst(h, e) < NAH, tut = S.D.arbeit && arbeitHier(S); if (S.aus) return o; if (tut) o.push(['arbeit', S.tut ? 'AUFHÖREN' : tut.knopf, tut.b, 1]); if (!S.D.brav) o.push(['runter', h.liegt ? 'AUF' : 'HINLEGEN', h.liegt ? 'hoch' : 'runter', h.liegt]); if (e.da && !e.fort) o.push(['egon', h.zieht ? 'LOSLASSEN' : nah ? `${(S.D.egon.n || 'Egon').toUpperCase()} ZIEHEN` : e.folgt ? 'BLEIB' : 'KOMM', 'egon', h.zieht || nah && !h.zieht && S.t < 60]);
+  const S = A.S, h = S.held, e = S.egon, y = unten() - 66, o = [], nah = abst(h, e) < NAH, tut = (S.D.arbeit || S.bw) && arbeitHier(S); if (S.aus) return o; if (tut) o.push(['arbeit', S.tut ? 'AUFHÖREN' : tut.knopf, tut.b, 1]); if (!S.D.brav) o.push(['runter', h.liegt ? 'AUF' : 'HINLEGEN', h.liegt ? 'hoch' : 'runter', h.liegt]); if (e.da && !e.fort) o.push(['egon', h.zieht ? 'LOSLASSEN' : nah ? `${(S.D.egon.n || 'Egon').toUpperCase()} ZIEHEN` : e.folgt ? 'BLEIB' : 'KOMM', 'egon', h.zieht || nah && !h.zieht && S.t < 60]);
   if (S.gspur && gaeste(S).length && !S.D.brav) o.push(['zug', S.gfolgt ? 'WARTET' : 'KOMMT', 'egon', !S.gfolgt]);
-  if (e.mg > 0 && !e.fort) o.push(['feuer', e.feuert ? 'FEUER AUS' : 'FEUERSCHUTZ', 'mg', e.feuert, e.mg]); if (h.verband > 0 && verbandFuer(S)) o.push(['verband', verbandFuer(S) === h ? 'VERBINDEN' : 'EGON VERB.', 'verband', 0, h.verband]); if (h.granaten > 0) o.push(['wurf', 'GRANATE', 'granate', A.finger.wurf, h.granaten]);
+  if (S.lied) o.push(['lied', S.lied.an ? 'STILL' : S.D.reihe.knopf || 'SINGEN', 'lied', S.lied.an]);
+  if (e.mg > 0 && !e.fort) o.push(['feuer', e.feuert ? 'FEUER AUS' : 'FEUERSCHUTZ', 'mg', e.feuert, e.mg]); if (h.verband > 0 && verbandFuer(S)) o.push(['verband', verbandFuer(S) === h ? 'VERBINDEN' : verbandFuer(S).kam ? 'IHN VERB.' : 'EGON VERB.', 'verband', 0, h.verband]); if (h.granaten > 0) o.push(['wurf', 'GRANATE', 'granate', A.finger.wurf, h.granaten]);
   const w = Math.min(112, (464 - (o.length - 1) * 6) / o.length); return o.map((q, i) => ({ k: q[0], t: q[1], b: q[2], an: q[3], n: q[4], x: 8 + i * (w + 6), y, w, h: 58 }));
 }
 function sinnbild(b, x, y, f) { g.save(); g.translate(x, y); g.strokeStyle = g.fillStyle = f; g.lineWidth = 2.6; g.lineCap = g.lineJoin = 'round'; const l = (...p) => { g.beginPath(); p.forEach(q => g.lineTo(...q)); g.stroke(); }, r = (a, b, c) => { g.beginPath(); g.arc(a, b, c, 0, 7); g.fill(); };
-  if (b === 'klopfen') { g.strokeRect(-1, -13, 15, 25); r(10, 0, 1.4); l([-15, 9], [-9, 1], [-4, -2]); r(-5, -4, 3.4); for (const y of [-11, -6]) l([-9, y], [-13, y - 3]); } else if (b === 'runter') { r(13, 1, 3.6); l([-15, 6], [-4, 4], [8, 4], [16, 7]); l([-15, 6], [-8, 7]); } else if (b === 'hoch') { r(3, -9, 3.6); l([2, -5], [-1, 2], [4, 8]); l([-1, 2], [-6, 8]); l([2, -3], [8, 0]); } else if (b === 'egon') { r(-9, -5, 3.4); l([-9, -1], [-5, 4], [-1, 3]); l([-5, 4], [-8, 9]); r(5, 4, 3); l([8, 6], [17, 7]); } else if (b === 'mg') { l([-15, 1], [15, -3]); l([-15, 1], [-17, 5]); l([4, -1], [1, 8]); l([4, -1], [9, 7]); r(-3, -4, 3.4); } else if (b === 'verband') { g.fillRect(-11, -6, 22, 13); g.fillStyle = '#8f2c1c'; g.fillRect(-1.6, -4, 3.2, 9); g.fillRect(-4.6, -1.1, 9.2, 3.2); } else if (b === 'messer') { g.lineWidth = 4; l([-14, 7], [-5, 2]); g.beginPath(); for (const p of [[-5, -1], [12, -9], [15, -8], [-3, 5]]) g.lineTo(...p); g.closePath(); g.fill(); } else if (b === 'heben') { l([-12, 9], [12, 9]); for (const x of [-6, 6]) { l([x, 4], [x, -8]); l([x - 4, -4], [x, -8], [x + 4, -4]); } } else if (b === 'lampe') { g.lineWidth = 6; l([-13, 1], [-4, 1]); g.lineWidth = 2; for (const y of [-7, 1, 9]) l([2, 1 + (y - 1) * .3], [14, y]); } else { g.beginPath(); g.ellipse(0, 2, 6, 7.4, 0, 0, 7); g.fill(); l([0, -5], [6, -8], [9, -3]); } g.restore(); }
+  if (b === 'lied') { for (const [x, y] of [[-8, 7], [6, 4]]) { g.beginPath(); g.ellipse(x, y, 4.4, 3.4, -.4, 0, 7); g.fill(); } l([-4, 6], [-4, -10], [10, -13], [10, 3]); g.lineWidth = 4.4; l([-4, -8], [10, -11]); } else if (b === 'buch') { g.lineWidth = 2; for (const [y, w] of [[8, 14], [2, 12], [-4, 13]]) { g.strokeRect(-w, y - 3, w * 2, 5); } l([-6, -12], [0, -9], [6, -12]); } else if (b === 'klopfen') { g.strokeRect(-1, -13, 15, 25); r(10, 0, 1.4); l([-15, 9], [-9, 1], [-4, -2]); r(-5, -4, 3.4); for (const y of [-11, -6]) l([-9, y], [-13, y - 3]); } else if (b === 'runter') { r(13, 1, 3.6); l([-15, 6], [-4, 4], [8, 4], [16, 7]); l([-15, 6], [-8, 7]); } else if (b === 'hoch') { r(3, -9, 3.6); l([2, -5], [-1, 2], [4, 8]); l([-1, 2], [-6, 8]); l([2, -3], [8, 0]); } else if (b === 'egon') { r(-9, -5, 3.4); l([-9, -1], [-5, 4], [-1, 3]); l([-5, 4], [-8, 9]); r(5, 4, 3); l([8, 6], [17, 7]); } else if (b === 'mg') { l([-15, 1], [15, -3]); l([-15, 1], [-17, 5]); l([4, -1], [1, 8]); l([4, -1], [9, 7]); r(-3, -4, 3.4); } else if (b === 'verband') { g.fillRect(-11, -6, 22, 13); g.fillStyle = '#8f2c1c'; g.fillRect(-1.6, -4, 3.2, 9); g.fillRect(-4.6, -1.1, 9.2, 3.2); } else if (b === 'messer') { g.lineWidth = 4; l([-14, 7], [-5, 2]); g.beginPath(); for (const p of [[-5, -1], [12, -9], [15, -8], [-3, 5]]) g.lineTo(...p); g.closePath(); g.fill(); } else if (b === 'heben') { l([-12, 9], [12, 9]); for (const x of [-6, 6]) { l([x, 4], [x, -8]); l([x - 4, -4], [x, -8], [x + 4, -4]); } } else if (b === 'lampe') { g.lineWidth = 6; l([-13, 1], [-4, 1]); g.lineWidth = 2; for (const y of [-7, 1, 9]) l([2, 1 + (y - 1) * .3], [14, y]); } else { g.beginPath(); g.ellipse(0, 2, 6, 7.4, 0, 0, 7); g.fill(); l([0, -5], [6, -8], [9, -3]); } g.restore(); }
 function anzeigen(S, dt) {
-  const h = S.held, e = S.egon, o = oben(); let q = g.createLinearGradient(0, o, 0, o + 96); q.addColorStop(0, 'rgba(10,11,13,.82)'); q.addColorStop(1, 'rgba(10,11,13,0)'); g.fillStyle = q; g.fillRect(0, -XT, W, o + 96 + XT);
+  const h = S.held, e = S.egon, o = oben(); const hg = S.D.sonne && !S.D.brav ? 138 : 96; let q = g.createLinearGradient(0, o, 0, o + hg); q.addColorStop(0, `rgba(10,11,13,${hg > 96 ? .9 : .82})`); if (hg > 96) q.addColorStop(.55, 'rgba(10,11,13,.72)'); q.addColorStop(1, 'rgba(10,11,13,0)'); g.fillStyle = q; g.fillRect(0, -XT, W, o + hg + XT);
   if (A.wund > 0) { A.wund -= dt * .9; q = g.createRadialGradient(240, 400, 200, 240, 400, 560); q.addColorStop(0, 'rgba(110,30,20,0)'); q.addColorStop(1, `rgba(110,30,20,${.75 * A.wund})`); g.fillStyle = q; g.fillRect(0, -XT, W, VH()); } if (h.wunden) { q = g.createRadialGradient(240, 400, 260, 240, 400, 580); q.addColorStop(0, 'rgba(20,6,5,0)'); q.addColorStop(1, `rgba(40,10,8,${.17 * h.wunden + .05 * Math.sin(S.t * 5)})`); g.fillStyle = q; g.fillRect(0, -XT, W, VH()); }
   /* Ziel und Weg */
-  W2.schrift(17, 'jost', 800); W2.schreib(S.ziel, 14, o + 25, Math.min(17, 17 * 424 / Math.max(1, g.measureText(S.ziel || '').width)), 'jost', BLASS, 'left', 800); const m = Math.max(0, Math.round((S.ende ? Math.hypot(S.ende.x === undefined ? 0 : h.x - S.ende.x, h.y - S.ende.y) : h.y - A.D.ende.y) / 18)); W2.schreib(m > 0 ? `noch ${m} Meter` : (S.ende || A.D.ende).t, 14, o + 45, 15, 'jost', '#b8a888');
+  W2.schrift(17, 'jost', 800); W2.schreib(S.ziel, 14, o + 25, Math.min(17, 17 * 424 / Math.max(1, g.measureText(S.ziel || '').width)), 'jost', BLASS, 'left', 800); const m = Math.max(0, Math.round((S.ende ? Math.hypot(S.ende.x === undefined ? 0 : h.x - S.ende.x, h.y - S.ende.y) : h.y - A.D.ende.y) / 18)); W2.schreib(m > 2 ? `noch ${m} Meter` : (S.ende || A.D.ende).t, 14, o + 45, 15, 'jost', '#b8a888');
   g.strokeStyle = BLASS; g.lineWidth = 3; g.beginPath(); g.moveTo(449, o + 15); g.lineTo(449, o + 33); g.moveTo(458, o + 15); g.lineTo(458, o + 33); g.stroke();
   /* Patronen, Wunden, Egon */
-  if (S.D.ohne) { const y = o + 60, laut = getoese(S, h.x, h.y), D = S.D; if (!D.brav) W2.schreib(D.wurf?.n || 'Kohle', 14, y + 13, 14.5, 'jost', '#b8a888', 'left', 800); if (!D.brav) for (let i = 0; i < 4; i++) { g.fillStyle = i < h.kohle ? D.wurf?.nie ? '#d9d0bb' : '#0d0c0b' : 'rgba(236,228,207,.14)'; g.strokeStyle = i < h.kohle ? '#b8a888' : 'rgba(236,228,207,.25)'; g.lineWidth = 1.2; g.beginPath(); for (const [a, r] of [[0, 5], [1.1, 6], [2.3, 5], [3.3, 6], [4.4, 5], [5.3, 6]]) g.lineTo((D.wurf ? 84 : 66) + i * 15 + Math.cos(a) * r, y + 8 + Math.sin(a) * r); g.closePath(); g.fill(); g.stroke(); } if (D.mg || D.schuss) for (let i = 0; i < 4; i++) { g.fillStyle = i < 4 - h.wunden ? BLASS : '#a5361f'; g.beginPath(); g.arc(164 + i * 12, y + 8, 4, 0, 7); g.fill(); } W2.schreib(laut ? D.laut || 'Die Winde läuft: Man hört dich kaum' : S.leute.some(m => m.ki && da(m) && m.zustand === 'kampf') ? D.flucht || 'Gesehen! Lauf ins Dunkle' : '', D.brav ? 14 : D.mg || D.schuss ? 218 : D.wurf ? 156 : 142, y + 13, 14.5, 'jost', laut ? '#d9b878' : '#d9674a', 'left', 800); }
-  let x = 14; const y = o + 60; if (!S.D.ohne) { for (let i = 0; i < 8; i++) { g.fillStyle = i < h.mag ? '#d9b878' : 'rgba(236,228,207,.22)'; g.fillRect(x, y + 3, 4, 10); if (i < h.mag) { g.fillStyle = '#9b6b46'; g.beginPath(); g.arc(x + 2, y + 3, 2, 3.14, 6.29); g.fill(); } x += 7; } W2.schreib(h.laedt > 0 ? 'lädt …' : h.vorrat ? `+ ${h.vorrat}` : h.mag ? '' : 'leer', x + 4, y + 13, 14.5, 'jost', h.mag || h.vorrat ? '#b8a888' : '#d9674a', 'left', 800);
-  W2.schreib('Hannes', 142, y + 13, 14.5, 'jost', '#b8a888', 'left', 800); for (let i = 0; i < 4; i++) { g.fillStyle = i < 4 - h.wunden ? BLASS : '#a5361f'; g.beginPath(); g.arc(203 + i * 13, y + 8, 4, 0, 7); g.fill(); } if (e.da) { W2.schreib(e.fort ? 'Egon: weg' : 'Egon', 270, y + 13, 14.5, 'jost', e.fort ? '#d9674a' : '#b8a888', 'left', 800); if (!e.fort) { g.fillStyle = 'rgba(236,228,207,.22)'; g.fillRect(308, y + 4, 76, 8); g.fillStyle = e.blut < 40 ? '#c04a30' : e.blut < 62 ? '#b98d52' : BLASS; g.fillRect(308, y + 4, 76 * e.blut / 100, 8); if (e.verbunden) W2.schreib('verbunden', 392, y + 13, 13, 'jost', '#b8a888'); } } }
+  if (S.lied) reiheAnzeige(S); else if (S.D.ohne) { const y = o + 60, laut = getoese(S, h.x, h.y), D = S.D; if (!D.brav) W2.schreib(D.wurf?.n || 'Kohle', 14, y + 13, 14.5, 'jost', '#b8a888', 'left', 800); if (!D.brav) for (let i = 0; i < 4; i++) { g.fillStyle = i < h.kohle ? D.wurf?.nie ? '#d9d0bb' : '#0d0c0b' : 'rgba(236,228,207,.14)'; g.strokeStyle = i < h.kohle ? '#b8a888' : 'rgba(236,228,207,.25)'; g.lineWidth = 1.2; g.beginPath(); for (const [a, r] of [[0, 5], [1.1, 6], [2.3, 5], [3.3, 6], [4.4, 5], [5.3, 6]]) g.lineTo((D.wurf ? 84 : 66) + i * 15 + Math.cos(a) * r, y + 8 + Math.sin(a) * r); g.closePath(); g.fill(); g.stroke(); } if (D.mg || D.schuss) for (let i = 0; i < 4; i++) { g.fillStyle = i < 4 - h.wunden ? BLASS : '#a5361f'; g.beginPath(); g.arc(164 + i * 12, y + 8, 4, 0, 7); g.fill(); } W2.schreib(laut ? D.laut || 'Die Winde läuft: Man hört dich kaum' : S.leute.some(m => m.ki && da(m) && m.zustand === 'kampf') ? D.flucht || 'Gesehen! Lauf ins Dunkle' : '', D.brav ? 14 : D.mg || D.schuss ? 218 : D.wurf ? 156 : 142, y + 13, 14.5, 'jost', laut ? '#d9b878' : '#d9674a', 'left', 800); }
+  let x = 14; const y = o + 60; if (!S.D.ohne) { const mg_ = WAFFE[h.waffe || 'p08'].mag; for (let i = 0; i < mg_; i++) { g.fillStyle = i < h.mag ? '#d9b878' : 'rgba(236,228,207,.22)'; g.fillRect(x, y + 3, 4, 10); if (i < h.mag) { g.fillStyle = '#9b6b46'; g.beginPath(); g.arc(x + 2, y + 3, 2, 3.14, 6.29); g.fill(); } x += 7; } W2.schreib(h.laedt > 0 ? 'lädt …' : h.vorrat ? `+ ${h.vorrat}` : h.mag ? '' : 'leer', x + 4, y + 13, 14.5, 'jost', h.mag || h.vorrat ? '#b8a888' : '#d9674a', 'left', 800);
+  W2.schreib(S.D.wer || 'Hannes', 142, y + 13, 14.5, 'jost', '#b8a888', 'left', 800); for (let i = 0; i < 4; i++) { g.fillStyle = i < 4 - h.wunden ? BLASS : '#a5361f'; g.beginPath(); g.arc(203 + i * 13, y + 8, 4, 0, 7); g.fill(); } if (e.da) { W2.schreib(e.fort ? 'Egon: weg' : 'Egon', 270, y + 13, 14.5, 'jost', e.fort ? '#d9674a' : '#b8a888', 'left', 800); if (!e.fort) { g.fillStyle = 'rgba(236,228,207,.22)'; g.fillRect(308, y + 4, 76, 8); g.fillStyle = e.blut < 40 ? '#c04a30' : e.blut < 62 ? '#b98d52' : BLASS; g.fillRect(308, y + 4, 76 * e.blut / 100, 8); if (e.verbunden) W2.schreib('verbunden', 392, y + 13, 13, 'jost', '#b8a888'); } } }
   lagenAnzeige(S);
   /* Hinweis */
   if (A.tippT > 0 && !A.pause && !A.ende) { A.tippT -= dt; g.globalAlpha = klemm(A.tippT * 2, 0, 1); W2.schrift(17.5, 'jost'); const z = W2.umbruch(A.tipp, 400), b = z.length * 23 + 16, Y = unten() - 88 - b; W2.rahmen(24, Y, 432, b, 'rgba(24,21,18,.86)'); z.forEach((t, i) => W2.schreib(t, 240, Y + 25 + i * 23, 17.5, 'jost', BLASS, 'center')); g.globalAlpha = 1; }
@@ -1045,7 +1155,7 @@ function los(x, y, id = 0) {
 }
 function abbruch(id) { const F = A?.finger; if (!F) return; for (const k of ['geh', 'ziel', 'wurf']) if (id === undefined || F[k]?.id === id) F[k] = null; }
 function taste(c) {
-  if (!A || A.szeneAn) return; A.touch = false; if (A.pause || A.ende > .9) { if (c === 'Enter') tafelZeilen(A.S)[0].f(); return; } const h = A.S.held; if (c === 'Space' || c === 'KeyC') A.E.runter = 1; else if (c === 'KeyE') A.E.egon = A.E.arbeit = 1; else if (c === 'KeyF') A.E.feuer = 1; else if (c === 'KeyQ') A.E.zug = 1; else if (c === 'KeyV') A.E.verband = 1; else if (c === 'KeyG' && h.granaten > 0) { const [x, y] = A.maus ? welt(...A.maus) : [h.x + Math.cos(h.a) * 140, h.y + Math.sin(h.a) * 140], d = Math.hypot(x - h.x, y - h.y) || 1, r = Math.min(230, d); A.E.wurf = { x: h.x + (x - h.x) / d * r, y: h.y + (y - h.y) / d * r }; }
+  if (!A || A.szeneAn) return; A.touch = false; if (A.pause || A.ende > .9) { if (c === 'Enter') tafelZeilen(A.S)[0].f(); return; } const h = A.S.held; if (c === 'Space' || c === 'KeyC') A.E.runter = 1; else if (c === 'KeyE') A.E.egon = A.E.arbeit = 1; else if (c === 'KeyF') A.E.feuer = A.E.lied = 1; else if (c === 'KeyQ') A.E.zug = 1; else if (c === 'KeyV') A.E.verband = 1; else if (c === 'KeyG' && h.granaten > 0) { const [x, y] = A.maus ? welt(...A.maus) : [h.x + Math.cos(h.a) * 140, h.y + Math.sin(h.a) * 140], d = Math.hypot(x - h.x, y - h.y) || 1, r = Math.min(230, d); A.E.wurf = { x: h.x + (x - h.x) / d * r, y: h.y + (y - h.y) / d * r }; }
 }
 /* Zurück-Taste: erst Pause, aus der Pause wieder hinein */
 function zurueck() { if (!A || A.szeneAn) return false; if (A.ende) { if (A.D.tafel?.[A.S.aus]) schluss(A.S.aus); return true; } A.pause = A.pause ? 0 : 1; A.finger = {}; return true; }
@@ -1218,7 +1328,7 @@ function flammen(S, b, dt, da_) {
 }
 /* Ein Zweisitzer von 1918 von oben, darunter sein Schatten auf den Dächern */
 function maschine(S) {
-  const F = S.fl; if (F.x === undefined) return; const form = f => { const p = (l, c) => { g.beginPath(); l.forEach(q => g.lineTo(...q)); g.closePath(); g.fillStyle = f || c; g.fill(); if (!f) { g.lineWidth = 2.4; g.strokeStyle = '#100e0c'; g.stroke(); } };
+  if (S.D.flieger.typ) return ketteBild(S); const F = S.fl; if (F.x === undefined) return; const form = f => { const p = (l, c) => { g.beginPath(); l.forEach(q => g.lineTo(...q)); g.closePath(); g.fillStyle = f || c; g.fill(); if (!f) { g.lineWidth = 2.4; g.strokeStyle = '#100e0c'; g.stroke(); } };
     p([[14, -92], [18, -86], [16, 0], [18, 86], [14, 92], [-12, 90], [-15, 0], [-12, -90]], '#6f7159'); p([[46, -6], [50, 0], [46, 6], [20, 9], [-58, 3], [-58, -3], [20, -9]], '#5b5a48'); p([[-48, -27], [-44, 0], [-48, 27], [-62, 24], [-60, 0], [-62, -24]], '#6f7159'); if (f) return;
     for (const v of [-64, 64]) { g.fillStyle = '#d8d0bb'; g.fillRect(-9, v - 11, 22, 22); g.fillStyle = '#100e0c'; g.fillRect(-1.4, v - 9.6, 7, 19.2); g.fillRect(-7.6, v - 3.4, 19.2, 7); } g.fillStyle = '#100e0c'; for (const u of [6, -12]) { g.beginPath(); g.arc(u, 0, 6, 0, 7); g.fill(); g.beginPath(); g.fillStyle = '#6b4d30'; g.arc(u + 1, 0, 3.6, 0, 7); g.fill(); g.fillStyle = '#100e0c'; } g.strokeStyle = 'rgba(216,208,187,.4)'; g.lineWidth = 2; g.beginPath(); g.arc(50, 0, 27, -1.4, 1.4); g.stroke(); };
   g.save(); g.translate(F.x + 46, F.y + 40); g.rotate(F.a); g.scale(1.1, 1.1); form('rgba(6,8,11,.4)'); g.restore(); g.save(); g.translate(F.x, F.y); g.rotate(F.a); g.scale(1.45, 1.45); form(); g.restore();
@@ -1227,7 +1337,7 @@ function maschine(S) {
 function lagenRand(S) { const Z = zoneVon(S, S.held.x, S.held.y); if (!Z) return; const [ax, ay] = schirm(Z[0], Z[1]), [bx, by] = schirm(Z[2], Z[3]); g.fillStyle = '#0b0b0c'; if (ay > -XT) g.fillRect(-2, -XT, W + 4, ay + XT); if (by < H + XB) g.fillRect(-2, by, W + 4, H + XB - by); if (ax > 0) g.fillRect(-2, -XT, ax + 2, VH()); if (bx < W) g.fillRect(bx, -XT, W - bx + 2, VH()); }
 /* Zählwerk, Gefolge, Blut */
 function lagenAnzeige(S) {
-  if (S.hspur) spitzelAnzeige(S); const o = oben(); if (S.D.zaehl?.worte) { if (S.z.an) { const n = S.z.n, r = n > 4; W2.schreib('Sie sind', 466, o + 74, 13, 'jost', '#b8a888', 'right'); W2.schreib(S.D.zaehl.worte[n][0], 466, o + 94, 20 * (r ? 1 + .04 * Math.sin(S.t * 7) : 1), 'jost', S.z.halt > 0 ? '#d9b878' : r ? '#d9674a' : BLASS, 'right', 800); } } else if (S.z && (S.z.an || S.z.n)) { const n = S.z.n, r = n > 79, p = r ? 1 + .06 * Math.sin(S.t * 7) : 1; W2.schreib(String(n), 466, o + 88, 46 * p, 'jost', S.z.halt > 0 ? '#8f8a7c' : r ? '#d9674a' : BLASS, 'right', 800); W2.schreib(S.z.halt > 0 ? 'er horcht' : 'von hundert', 466, o + 104, 13, 'jost', '#b8a888', 'right'); }
+  if (S.hspur) spitzelAnzeige(S); const o = oben(); if (S.D.zaehl?.worte) { if (S.z.an) { const n = S.z.n, r = n > 4; W2.schreib(S.D.zaehl.kopf || 'Sie sind', 466, o + 74, 13, 'jost', '#b8a888', 'right'); W2.schreib(S.D.zaehl.worte[n][0], 466, o + 94, 20 * (r ? 1 + .04 * Math.sin(S.t * 7) : 1), 'jost', S.z.halt > 0 ? '#d9b878' : r ? '#d9674a' : BLASS, 'right', 800); } } else if (S.z && (S.z.an || S.z.n)) { const n = S.z.n, r = n > 79, p = r ? 1 + .06 * Math.sin(S.t * 7) : 1; W2.schreib(String(n), 466, o + 88, 46 * p, 'jost', S.z.halt > 0 ? '#8f8a7c' : r ? '#d9674a' : BLASS, 'right', 800); W2.schreib(S.z.halt > 0 ? 'er horcht' : 'von hundert', 466, o + 104, 13, 'jost', '#b8a888', 'right'); }
   if (S.gspur && S.D.gruppenwort && !S.D.brav && (gaeste(S).length || S.heil)) { const n = gaeste(S).length; W2.schreib(`${S.D.gruppenwort[0]} ${n}${S.D.gruppenwort[1] ? `, ${S.D.gruppenwort[1]} ${S.heil}` : ''}`, 14, o + 94, 14.5, 'jost', '#d9b878', 'left', 800); }
   const h = S.held; for (const m of S.leute) if (m.ki && m.blut !== undefined && !m.fort && !m.ruhig && (m.gemerkt > S.t - 3 || abst(m, h) < 260) && S.war[S.D.blutab] !== undefined) { const [x, y] = schirm(m.x, m.y); if (y < o + 70 || y > unten() - 80) continue; g.fillStyle = 'rgba(14,12,10,.75)'; g.fillRect(x - 21, y - 32, 42, 7); g.fillStyle = m.blut < 35 ? '#c04a30' : m.blut < 60 ? '#b98d52' : BLASS; g.fillRect(x - 20, y - 31, 40 * m.blut / 100, 5); }
 }
@@ -1257,6 +1367,97 @@ Object.assign(KASTEN, {
   stuhl(k, [a, b, c, d], { INK, voll }) { voll(a, b, c, d, INK); voll(a + 1.4, b + 1.4, c - 1.4, d - 1.4, '#8a6d49'); voll(a, d - 4, c, d, INK); },
   auto34(k, [a, b, c, d], { INK, voll, linie, flaeche, rund, strich }) { const y = (b + d) / 2; for (const x of [a + 17, c - 21]) for (const q of [b - 2, d - 5]) { flaeche(k, rund(x, q + 3.5, 11, 5, 10), INK); } const form = s => [[a + 2 - s, y - 15], [a + 8, b + 4 - s], [a + 30, b + 1 - s], [c - 40, b + 1 - s], [c - 12, b + 7 - s], [c + s, y - 8], [c + s, y + 8], [c - 12, d - 7 + s], [c - 40, d - 1 + s], [a + 30, d - 1 + s], [a + 8, d - 4 + s], [a + 2 - s, y + 15]]; flaeche(k, form(1.6), INK); flaeche(k, form(-.6), '#25272b'); voll(a + 14, b + 6, c - 44, d - 6, '#2f3237'); voll(a + 16, b + 7.5, c - 47, b + 10, '#5a6068'); voll(c - 46, b + 7, c - 39, d - 7, '#8b979c'); voll(a + 9, b + 9, a + 14, d - 9, '#6d777c'); for (const q of [b + 3.4, d - 6]) voll(a + 24, q, c - 52, q + 2.6, '#7d888d'); for (let x = c - 34; x < c - 12; x += 5) linie(k, x, b + 12, x, d - 12, 1, 'gleich', '#0d0e10'); linie(k, c - 38, y, c - 3, y, 1.8, 'gleich', '#6a7078'); for (const q of [y - 14, y + 14]) { flaeche(k, rund(c - 6, q, 4.6, 4.6, 9), INK); flaeche(k, rund(c - 5.4, q, 3.2, 3.2, 8), '#d8d0b4'); } flaeche(k, rund(a + 1, y, 4, 10, 10), INK); flaeche(k, rund(a + .6, y, 2, 6, 9), '#4a4d52'); },
 });
+/* ===== ZU FUSS: Bilder zu Guernica, 26. April 1937 =====
+   Ziegeldächer, Marktstände, der Unterstand aus Sandsäcken, die Casa de Juntas mit der Eiche, dazu die Kinderreihe: Schatten der Bomben, Wände, die sich neigen, und die Zahlen des Lieds. Regeln dazu in 07-reihe.js */
+const zopf_ = (k, c, INK, glied) => { for (const q of [-1, 1]) glied([[-1, 4.2 * q], [-6, 6.4 * q], [-10, 5.4 * q]], 2, '#4a3324'); }, rock37 = f => (k, c, INK, glied, oval) => { oval(-5, 0, 6.4, 9.6, f, 1.2); };
+Object.assign(TRACHT, {
+  itziar37: { mantel: '#33475a', arm: '#d8cfb8', hose: '#33475a', kopf: '#2a201a', haut: '#c4a284', kragen: '#d8cfb8', extra(k, c, INK, glied, oval) { oval(-5.4, 0, 6.8, 10, '#33475a', 1.2); oval(-4.6, 0, 3.2, 3.2, '#2a201a', 1); } },
+  kind370: { mantel: '#6f7f8c', arm: '#7b8b98', hose: '#4c463d', kopf: '#4a3424', haut: '#caa98b', klein: 1 }, kind371: { mantel: '#a4513e', arm: '#b05d49', hose: '#5a4032', kopf: '#3a2a20', haut: '#caa98b', klein: 1, extra: zopf_ }, kind372: { mantel: '#7f8a5c', arm: '#8b9668', hose: '#4c463d', kopf: '#2f3338', baske: 1, haut: '#caa98b', klein: 1 },
+  kind373: { mantel: '#c0a063', arm: '#caab70', hose: '#5a4a34', kopf: '#6b4a2f', haut: '#caa98b', klein: 1, extra: zopf_ }, kind374: { mantel: '#5b4f6b', arm: '#675b78', hose: '#3f3a44', kopf: '#5a3c26', haut: '#caa98b', klein: 1 },
+  frau37: { mantel: '#4a4038', arm: '#564b42', hose: '#4a4038', kopf: '#8f8470', haut: '#c0a083', extra: rock37('#4a4038') }, frau37b: { mantel: '#74503f', arm: '#c0a083', hose: '#74503f', kopf: '#33271f', haut: '#c0a083', extra: rock37('#54463c') }, alter37: { mantel: '#3a3b3c', arm: '#454647', hose: '#33302c', kopf: '#1f2326', baske: 1, haut: '#b2947a' }, baske37: { mantel: '#3f5468', arm: '#4b6176', hose: '#4c463a', kopf: '#1f2326', baske: 1, haut: '#b2947a' }, wart37: { mantel: '#4d4a40', arm: '#59554a', hose: '#3f3c34', kopf: '#23272a', baske: 1, haut: '#b2947a', binde: 1 },
+});
+const ziegel_ = (k, [a, b, c, d], { R, INK, voll, linie, rand }, putz = '#c3b79c') => { const q = c - a >= d - b, m = q ? (b + d) / 2 : (a + c) / 2, F = ['#8a4f38', '#7d4632', '#965a40', '#6f3f2e']; voll(a, b, c, d, '#6b3c2b'); if (q) for (let y = b; y < d; y += 8) for (let x = a - (y * 3 % 7); x < c; x += 7) voll(Math.max(a, x), y, Math.min(c, x + 5.8), Math.min(d, y + 7), F[R() * 4 | 0]); else for (let x = a; x < c; x += 8) for (let y = b - (x * 3 % 7); y < d; y += 7) voll(x, Math.max(b, y), Math.min(c, x + 7), Math.min(d, y + 5.8), F[R() * 4 | 0]);
+  q ? voll(a, m, c, d, 'rgba(14,8,6,.22)') : voll(a, b, m, d, 'rgba(14,8,6,.22)'); q ? linie(k, a, m, c, m, 5, 'gleich', INK) : linie(k, m, b, m, d, 5, 'gleich', INK); q ? linie(k, a, m - 1, c, m - 1, 2, 'gleich', '#b0755a') : linie(k, m - 1, b, m - 1, d, 2, 'gleich', '#b0755a');
+  const n = Math.max(1, Math.round((c - a) * (d - b) / 26000)); for (let i = 0; i < n; i++) { const x = a + 18 + R() * Math.max(1, c - a - 48), y = b + 18 + R() * Math.max(1, d - b - 44); voll(x, y, x + 18, y + 14, INK); voll(x + 1.4, y + 1.4, x + 16.6, y + 12.6, putz); voll(x + 5, y + 4, x + 13, y + 10, '#1a1512'); } rand(a, b, c, d, 3.2); for (const [x0, y0, x1, y1] of [[a, b + 2.4, c, b + 2.4], [a, d - 2.4, c, d - 2.4]]) linie(k, x0, y0, x1, y1, 2, 'gleich', putz); };
+const saecke_ = (k, [a, b, c, d], { R, INK, voll, flaeche, rund }) => { voll(a, b, c, d, '#2b241b'); for (let y = b + 5; y < d; y += 9) for (let x = a + 7 - (y * 5 % 13); x < c + 4; x += 15) { const X = klemm(x, a + 7, c - 7); flaeche(k, rund(X, y, 8, 5.2, 9), INK); flaeche(k, rund(X - .4, y - .4, 6.7, 4, 9), ['#a08e68', '#93825d', '#ab9973'][R() * 3 | 0]); } };
+Object.assign(KASTEN, {
+  casa37: ziegel_,
+  schule37(k, q, H) { ziegel_(k, q, H, '#d8ccb0'); schild_(k, 'ESCUELAS', (q[0] + q[2]) / 2, q[1] + 24, 17, '#e6dcc2'); },
+  mauer37(k, [a, b, c, d], { R, INK, voll }) { voll(a, b, c, d, INK); const q = c - a > d - b; for (let t = 0; t < (q ? c - a : d - b);) { const w = 8 + R() * 9; q ? voll(a + t + 1, b + 1.2, Math.min(c - .5, a + t + w), d - 1.4, ['#8f8672', '#7c745f', '#9d947e'][R() * 3 | 0]) : voll(a + 1.2, b + t + 1, c - 1.4, Math.min(d - .5, b + t + w), ['#8f8672', '#7c745f', '#9d947e'][R() * 3 | 0]); t += w + 1; } },
+  refugio37(k, q, H) { const [a, b, c, d] = q, { INK, rand, brett, voll } = H; saecke_(k, q, H); rand(a, b, c, d, 3); if (c - a > 150) { brett(c - 40, (b + d) / 2 - 26, c, (b + d) / 2 + 26, '#6a5238', 5, 1); voll(c - 6, (b + d) / 2 - 20, c + 2, (b + d) / 2 + 20, '#0d0b0a'); schild_(k, 'REFUGIO', a + 92, (b + d) / 2, 22, '#e6dcc2'); } else voll(a + 22, b - 2, c - 22, b + 8, '#0d0b0a'); },
+  sack37: saecke_,
+  tuer37(k, [a, b, c, d], { INK, voll, brett }) { voll(a, b, c, d, INK); brett(a + 2, b + 1, c - 2, d - 1, '#6d5337', 3); }, bank37(k, [a, b, c, d], { INK, brett, rand }) { brett(a, b, c, d, '#7a6244', 3); rand(a, b, c, d, 2); },
+  pfosten37(k, [a, b, c, d], { INK, voll, linie, flaeche, rund }) { const x = (a + c) / 2, y = (b + d) / 2; for (const u of [-1, 1]) { linie(k, x, y, x + 118 * u, y, 11, 'gleich', 'rgba(14,11,8,.55)'); linie(k, x, y, x + 116 * u, y, 7, 'gleich', 'rgba(106,82,54,.5)'); } voll(a - 1, b - 1, c + 1, d + 1, INK); voll(a + 1, b + 1, c - 1, d - 1, '#6d5337'); flaeche(k, rund(x, y, 5, 5, 9), '#8a6b48'); flaeche(k, rund(x, y, 2.2, 2.2, 7), '#5a4330'); },
+  gebuesch37(k, [a, b, c, d], { R, INK, voll, flaeche, rund }) { voll(a, b, c, d, '#1c2415'); for (let i = 0; i < (c - a) * (d - b) / 150; i++) { const x = a + 7 + R() * (c - a - 14), y = b + 7 + R() * (d - b - 14), r = 7 + R() * 5; flaeche(k, rund(x, y, r, r, 9), INK); flaeche(k, rund(x - .6, y - .8, r - 1.6, r - 1.6, 9), ['#33452a', '#3c5030', '#2b3b23'][R() * 3 | 0]); } },
+  stand37(k, [a, b, c, d], { R, INK, voll, linie, rand }) { const f = R() < .5 ? '#a4513e' : '#4d6a63'; voll(a, b, c, d, '#d8ccb0'); for (let x = a; x < c; x += 16) voll(x, b, Math.min(c, x + 8), d, f); for (let x = a + 6; x < c - 4; x += 11) { voll(x, d - 1, x + 8, d + 7, INK); voll(x + 1, d, x + 7, d + 6, ['#c9a35a', '#7f8a5c', '#a4513e', '#e0d6bd'][R() * 4 | 0]); } rand(a, b, c, d, 2.6); linie(k, a, (b + d) / 2, c, (b + d) / 2, 1.4, 'gleich', 'rgba(20,16,12,.4)'); },
+  wagen37(k, [a, b, c, d], { INK, brett, rand, voll, linie }) { for (const x of [a + 22, c - 30]) for (const y of [b - 4, d - 2]) voll(x - 11, y, x + 11, y + 6, INK); brett(a, b, c, d, '#6b553a', 5, 1); rand(a, b, c, d, 2.6); for (let x = a + 10; x < c - 14; x += 24) { voll(x, b + 2, x + 20, d - 3, INK); voll(x + 1.4, b + 3.4, x + 18.6, d - 4.4, '#8b7550'); linie(k, x + 10, b + 3, x + 10, d - 4, 1.4, 'gleich', INK); } },
+  juntas37(k, q, H) { const [a, b, c, d] = q, { INK, voll, rand, flaeche, rund } = H; ziegel_(k, [a, b, c, d - 22], H, '#d8ccb0'); voll(a + 20, d - 24, c - 20, d, INK); voll(a + 22, d - 22, c - 22, d - 2, '#cfc4a8'); for (let i = 0; i < 5; i++) { const x = a + 32 + i * (c - a - 64) / 4; flaeche(k, rund(x, d - 8, 5.4, 5.4, 10), INK); flaeche(k, rund(x - .4, d - 8.4, 4.2, 4.2, 10), '#e8dfc8'); } rand(a, b, c, d - 22, 3); },
+  baenke37(k, [a, b, c, d], { INK, voll }) { voll(a, b, c, d, INK); voll(a + 1.6, b + 1.6, c - 1.6, d - 1.6, '#b9ae94'); voll(a + 1.6, b + 1.6, c - 1.6, b + 9, '#d3c8ac'); },
+});
+/* Am Boden: der Schatten der fallenden Bombe wächst, die Wand wirft ihren Schatten voraus */
+function reiheBild(S) {
+  for (const b of S.bomben) if (b.art === 'granate') { const u = klemm(b.t / b.lunte, 0, 1), r = 12 + u * 26; g.fillStyle = `rgba(8,7,7,${.25 + u * .45})`; g.beginPath(); g.ellipse(b.x, b.y, r * .5, r, .5, 0, 7); g.fill(); g.strokeStyle = `rgba(217,103,74,${.35 + .5 * u})`; g.lineWidth = 2; g.setLineDash([7, 6]); g.beginPath(); g.arc(b.x, b.y, REICH.granate * .72, 0, 7); g.stroke(); g.setLineDash([]); }
+  for (const q of S.neigt || []) { const u = klemm(1 - q.t / q.T, 0, 1), [a, b, c, d] = q.r, von = S.karte.fest(c + 9, (b + d) / 2) && !S.karte.fest(a - 9, (b + d) / 2) ? 1 : 0; g.fillStyle = `rgba(8,7,7,${.3 + u * .4})`; const w = (c - a) * (.25 + .75 * u * u); von ? g.fillRect(c - w, b, w, d - b) : g.fillRect(a, b, w, d - b); g.strokeStyle = `rgba(217,103,74,${.4 + .5 * Math.abs(Math.sin(S.t * 7))})`; g.lineWidth = 2.2; g.setLineDash([9, 7]); g.strokeRect(a, b, c - a, d - b); g.setLineDash([]); }
+}
+/* Teilchen und Zeichen zu den Ereignissen der Reihe */
+function reiheFx(S, f, auf, R) {
+  if (f.art === 'ton') (A.lieder ??= []).push({ x: f.x, y: f.y, t: f.t, u: 0, fern: f.fern }); else if (f.art === 'luecke') (A.lieder ??= []).push({ x: f.x, y: f.y, t: '…', u: 0, leer: 1 });
+  else if (f.art === 'riesel') auf(5, () => ({ a: 'korn', x: f.x, y: f.y, vx: (R() - .5) * 26, vy: 16 + R() * 34, r: 1 + R() * 2, t: 0, d: .5 + R() * .5, l: .5, h: 1 }));
+  else if (f.art === 'schlag') { A.bebt = Math.max(A.bebt, .5 + f.k * 1.6); auf(46, () => ({ a: 'korn', x: f.x + (R() - .5) * 460, y: f.y + (R() - .5) * 420, vx: (R() - .5) * 14, vy: 24 + R() * 40, r: 1 + R() * 1.8, t: 0, d: .7 + R() * .9, l: .5, h: 1 })); auf(9, () => ({ a: 'rauch', x: f.x + (R() - .5) * 420, y: f.y + (R() - .5) * 360, vx: 0, vy: 14, r: 16, w: 30, t: 0, d: 2 + R(), l: .3, z: .2 })); }
+}
+/* Über den Köpfen: die Zahlen des Lieds, Angst als kleine Striche, ein Pfeil dorthin, woher jemand geantwortet hat */
+function reiheZeichen(S, dt) {
+  A.lieder = (A.lieder || []).filter(q => (q.u += dt / 1.1) < 1); for (const q of A.lieder) { const [x, y] = schirm(q.x, q.y); if (x < -20 || x > 500) continue; const Y = y - 22 - q.u * 26, px = q.fern ? 19 : 21; g.globalAlpha = Math.min(1, (1 - q.u) * 2.4) * (q.fern ? .8 : 1); W2.schreib(q.t, x + 1.4, Y + 1.4, px, 'hand', INK_, 'center', 600); W2.schreib(q.t, x, Y, px, 'hand', q.leer ? '#d9674a' : '#f3e6c0', 'center', 600); } g.globalAlpha = 1;
+  for (const m of S.leute) { if (!m.kind || m.fort) continue; const [x, y] = schirm(m.x, m.y); if (m.los) { if (S.t - (m.hoer ?? -9) < 5 && (x < 10 || x > 470 || y < oben() + 80 || y > unten() - 100)) rand(x, y, '#f3e6c0', S.D.reihe.lied[m.zahl - 1]); continue; } if ((m.mut ?? 1) < .42 && x > 0 && x < 480) { const n = m.mut < .2 ? 3 : 2, z = Math.sin(S.t * 26 + m.zahl) * 1.2; g.strokeStyle = m.mut < .2 ? '#d9674a' : 'rgba(243,230,192,.9)'; g.lineWidth = 1.8; for (let i = 0; i < n; i++) { const w = -1.57 + (i - (n - 1) / 2) * .6; g.beginPath(); g.moveTo(x + Math.cos(w) * 15 + z, y + Math.sin(w) * 15); g.lineTo(x + Math.cos(w) * 22 + z, y + Math.sin(w) * 22); g.stroke(); } } }
+}
+function reiheAnzeige(S) { const o = oben(), y = o + 60, h = S.held, L = S.lied; W2.schreib(S.D.wer, 14, y + 13, 14.5, 'jost', '#b8a888', 'left', 800); for (let i = 0; i < 4; i++) { g.fillStyle = i < 4 - h.wunden ? BLASS : '#a5361f'; g.beginPath(); g.arc(68 + i * 13, y + 8, 4, 0, 7); g.fill(); } W2.schreib('Luft', 142, y + 13, 14.5, 'jost', '#b8a888', 'left', 800); g.fillStyle = 'rgba(236,228,207,.22)'; g.fillRect(176, y + 4, 84, 8); g.fillStyle = L.luft < .3 ? '#c04a30' : L.an ? '#d9b878' : BLASS; g.fillRect(176, y + 4, 84 * L.luft, 8); }
+/* ===== ZU FUSS: Bilder zu Madrid im November 1936 =====
+   Lesesaal der Philosophischen Fakultät mit Regalen und Bücherwänden, Treppenhaus, Dach mit Stoffbahnen, dazu Soldaten beider Seiten und die „Chatos“. Regeln dazu in 06-buecher.js */
+const RUECKEN = ['#7a3a2c', '#5d6b4a', '#3f5268', '#8a6d3c', '#5b4a5e', '#a08a5c', '#4a3a2c', '#8f8571', '#6d2f28', '#38504c'];
+const gewehr_ = (k, c, INK, glied) => { glied([[-7, -9], [-17, 6]], 2, '#4a3524'); };
+Object.assign(TRACHT, {
+  hannes36: { mantel: '#4f3d2c', arm: '#5b4733', hose: '#4c4a3f', kopf: '#6b5238', haut: '#b79a7c', schal: '#b8ad90', gurt: '#2c241b' }, cath36: { mantel: '#5f6354', arm: '#6b6f5f', hose: '#565040', kopf: '#b08a4e', haut: '#c6a685', schal: '#7a2f2a', gurt: '#3a3025' },
+  erwin36: { mantel: '#5b4530', arm: '#67503a', hose: '#4a4c52', kopf: '#3b4150', muetze: 1, haut: '#b79a7c', gurt: '#3a3025' }, marcel36: { mantel: '#4d5563', arm: '#596172', hose: '#5c5644', kopf: '#2b2f3a', muetze: 1, haut: '#b2947a', gurt: '#3a3025' },
+  regular36: { mantel: '#7d7350', arm: '#897f5a', hose: '#6f6646', kopf: '#8f2f25', haut: '#96714f', gurt: '#4a3a26' }, regular36b: { mantel: '#86765a', arm: '#917f61', hose: '#6f6646', kopf: '#cfc3a2', haut: '#8d6a4a', gurt: '#4a3a26' }, tercio36: { mantel: '#5f6b4e', arm: '#6a7758', hose: '#56613f', kopf: '#56613f', muetze: 1, haut: '#b2947a', gurt: '#4a3a26' },
+  hamido36: { mantel: '#7d7350', arm: '#897f5a', hose: '#6f6646', kopf: '#8f2f25', haut: '#96714f', gurt: '#4a3a26', verband: 1 },
+});
+Object.assign(KASTEN, {
+  bregal(k, [a, b, c, d], { R, INK, voll, rand, linie }) { voll(a, b, c, d, '#4f3826'); const q = c - a > d - b; for (let t = 2; t < (q ? c - a : d - b) - 4;) { const w = 2.4 + R() * 3.4, i = R() * 9 < 1 ? 0 : 1, f = RUECKEN[R() * RUECKEN.length | 0]; if (i) q ? voll(a + t, b + 2 + R() * 2, a + t + w, d - 2 - R() * 3, f) : voll(a + 2 + R() * 2, b + t, c - 2 - R() * 3, b + t + w, f); t += w + .7; } if ((q ? d - b : c - a) > 18) q ? linie(k, a, (b + d) / 2, c, (b + d) / 2, 2, 'gleich', INK) : linie(k, (a + c) / 2, b, (a + c) / 2, d, 2, 'gleich', INK); rand(a, b, c, d, 2.6); },
+  ltisch(k, [a, b, c, d], { INK, brett, rand, linie }) { brett(a, b, c, d, '#7d6040', 4, c - a > d - b); rand(a, b, c, d, 2.4); for (const [x, y] of [[a + 5, b - 3], [c - 5, b - 3]]) linie(k, x, y, x, y - 8, 3.4, 'gleich', INK); },
+  brust(k, [a, b, c, d], { INK, voll, linie }) { voll(a, b, c, d, INK); const q = c - a > d - b; for (let t = 1; t < (q ? c - a : d - b) - 2; t += 15) q ? voll(a + t, b + 1.4, Math.min(c - 1, a + t + 13.6), d - 1.4, '#a58f73') : voll(a + 1.4, b + t, c - 1.4, Math.min(d - 1, b + t + 13.6), '#a58f73'); q ? linie(k, a, b + 2.6, c, b + 2.6, 1, 'gleich', '#c9b594') : linie(k, a + 2.6, b, a + 2.6, d, 1, 'gleich', '#c9b594'); },
+  aufbau(k, [a, b, c, d], { R, INK, voll, rand, linie }) { voll(a, b, c, d, '#8b7a63'); voll(a + 4, b + 4, c - 4, d - 4, '#a08d72'); for (let i = 0; i < 6; i++) voll(a + 5 + R() * (c - a - 12), b + 5 + R() * (d - b - 10), a + 8 + R() * (c - a - 12), b + 7 + R() * (d - b - 10), 'rgba(40,32,24,.22)'); rand(a, b, c, d, 2.8); linie(k, a + 4, d - 4, c - 4, d - 4, 1.4, 'gleich', 'rgba(20,16,12,.5)'); },
+  kies(k, [a, b, c, d], { R, voll }) { for (let i = 0; i < (c - a) * (d - b) / 90; i++) { const x = a + R() * (c - a), y = b + R() * (d - b); voll(x, y, x + 1.6, y + 1.4, R() < .5 ? 'rgba(190,176,150,.5)' : 'rgba(40,34,28,.45)'); } },
+});
+/* Bücher im Fenster: Reihe um Reihe, die Rücken nach innen. Darüber, wie viele Seiten noch da sind und wo die letzte Kugel steckt */
+function buecherBild(S) {
+  const B = S.D.buecher, h = S.held; B.waende.forEach(([a, b, c, d], i) => { const w = S.bw[i], R = wuerfler(i * 77 + 5); if (Math.hypot((a + c) / 2 - h.x, (b + d) / 2 - h.y) > 620) return; const l = klemm(hell(S, (a + c) / 2, d + 6, 18) + .15, 0, 1);
+    w.b.forEach((q, j) => { const f = klemm(q.s / 420, .35, 1.4), y0 = b - 3 - j * 1.5 - f * 2.5, y1 = d + 1 - j * 1.5; g.fillStyle = '#100e0c'; g.fillRect(a - 1, y0 - 1.4, c - a + 2, y1 - y0 + 2.8); for (let t = 1; t < c - a - 2;) { const b_ = 3 + R() * 4.6, tief = R() * 2.6; if (R() < Math.min(1, .55 + q.s / 700)) { g.fillStyle = TON(RUECKEN[(q.f * 3 + (R() * 4 | 0)) % RUECKEN.length], l); g.fillRect(a + t, y0 + tief, Math.min(b_, c - a - t - 1), y1 - y0 - tief); g.fillStyle = TON('#e2d9c0', l * .9); g.fillRect(a + t + .6, y0 + tief, Math.max(1, b_ - 1.6), 1.6); } t += b_ + .6; } }); });
+  for (const q of S.bz) if (q.steckt) { g.fillStyle = 'rgba(16,14,12,.8)'; g.beginPath(); g.arc(q.x, q.y - 4, 1.7, 0, 7); g.fill(); }
+}
+function buecherZeichen(S) {
+  const B = S.D.buecher, h = S.held; B.waende.forEach(([a, , c, d], i) => { const w = S.bw[i], x = (a + c) / 2, D = Math.hypot(x - h.x, d - h.y); if (D > 330 && S.t - w.t > 3) return; const [X, Y] = schirm(x, d + 44), s = Math.round(seitenVon(w)); if (Y < oben() + 110 || X < -20 || X > 500) return; g.globalAlpha = D < 330 ? .95 : .6; W2.schreib(s ? `${s} Seiten` : 'offen', X + 1, Y + 1, 14.5, 'jost', INK_, 'center', 800); W2.schreib(s ? `${s} Seiten` : 'offen', X, Y, 14.5, 'jost', s > 500 ? '#d9d0bb' : s ? '#d9b878' : '#d9674a', 'center', 800); g.globalAlpha = 1; });
+  for (const q of S.bz) { const u = (S.t - q.t) / 2.4; if (u > 1 || u < 0) continue; const [X, Y] = schirm(q.x, q.y); g.globalAlpha = Math.min(1, (1 - u) * 2); const t = q.steckt ? `${q.titel}, Seite ${q.n}` : 'durch!', y = klemm(Y + 52 + u * 14, oben() + 120, 700), f = q.steckt ? '#ece4cf' : '#d9674a'; W2.schrift(18, 'hand', 600); const b = g.measureText(t).width / 2 + 6, x = klemm(X, b, 480 - b); W2.schreib(t, x + 1.2, y + 1.2, 18, 'hand', INK_, 'center', 600); W2.schreib(t, x, y, 18, 'hand', f, 'center', 600); g.globalAlpha = 1; }
+}
+/* Der Bücherstapel vor der Brust */
+function stapelBild(S, m) { const q = m.traegt; if (!q) return; const l = klemm((m.licht ?? .4) * 1.15 + .08, 0, 1); g.save(); g.translate(m.x, m.y); g.rotate(m.a); const n = q.schwer ? 5 : q.s < 200 ? 3 : 4; for (let i = 0; i < n; i++) { const b = 8.4 - i * .7; g.fillStyle = '#100e0c'; g.fillRect(7.4 + i * .9, -b - 1.2, 9.6, b * 2 + 2.4); g.fillStyle = TON(RUECKEN[(q.f * 3 + i) % RUECKEN.length], l); g.fillRect(8.4 + i * .9, -b, 7.4, b * 2); g.fillStyle = TON('#e2d9c0', l); g.fillRect(14.4 + i * .9, -b + .8, 1.5, b * 2 - 1.6); } g.restore(); }
+/* Polikarpow I-15 „Chato“ und Heinkel He 51 von oben, zu dritt in einer Kette */
+const VONOBEN = {
+  i15(p, f) { p([[13, -78], [18, -70], [17, 0], [18, 70], [13, 78], [-9, 76], [-12, 0], [-9, -76]], '#4f5a3f'); p([[33, -9], [36, 0], [33, 9], [14, 10], [-46, 3], [-46, -3], [14, -10]], '#46503a'); p([[-38, -24], [-34, 0], [-38, 24], [-50, 21], [-50, -21]], '#4f5a3f'); if (f) return; g.fillStyle = '#8f2c1c'; for (const v of [-60, 60]) g.fillRect(-10, v - 9, 26, 18); g.fillRect(-26, -4, 7, 8); g.fillStyle = '#100e0c'; g.beginPath(); g.arc(-4, 0, 5, 0, 7); g.fill(); g.fillStyle = '#6b4d30'; g.beginPath(); g.arc(-4, 0, 3.4, 0, 7); g.fill(); },
+  he51(p, f) { p([[14, -84], [18, -78], [16, 0], [18, 78], [14, 84], [-9, 82], [-12, 0], [-9, -82]], '#6b6f68'); p([[42, -5], [46, 0], [42, 5], [16, 8], [-50, 3], [-50, -3], [16, -8]], '#5c605a'); p([[-42, -25], [-38, 0], [-42, 25], [-54, 22], [-54, -22]], '#6b6f68'); if (f) return; for (const v of [-58, 58]) { g.fillStyle = '#100e0c'; g.beginPath(); g.arc(3, v, 9, 0, 7); g.fill(); } g.strokeStyle = '#d8d0bb'; g.lineWidth = 2.6; for (const v of [-78, 78]) { g.beginPath(); g.moveTo(-6, v - 4); g.lineTo(12, v + 4); g.moveTo(-6, v + 4); g.lineTo(12, v - 4); g.stroke(); } g.fillStyle = '#d8d0bb'; g.fillRect(-55, -2.6, 9, 5.2); g.fillStyle = '#100e0c'; g.beginPath(); g.arc(-6, 0, 5, 0, 7); g.fill(); g.fillStyle = '#4a4238'; g.beginPath(); g.arc(-6, 0, 3.4, 0, 7); g.fill(); },
+};
+function ketteBild(S) {
+  const F = S.fl, Z = VONOBEN[S.D.flieger.typ]; if (F.x === undefined) return; const form = f => { const p = (l, c) => { g.beginPath(); l.forEach(q => g.lineTo(...q)); g.closePath(); g.fillStyle = f || c; g.fill(); if (!f) { g.lineWidth = 2.4; g.strokeStyle = '#100e0c'; g.stroke(); } }; Z(p, f); if (!f) { g.strokeStyle = 'rgba(216,208,187,.4)'; g.lineWidth = 2; g.beginPath(); g.arc(38, 0, 25, -1.4, 1.4); g.stroke(); } };
+  const n = S.D.flieger.zahl || 1, c = Math.cos(F.a), s = Math.sin(F.a), alle = [[0, 0], [-150, -120], [-150, 120]].slice(0, n); for (const [u, v] of alle) { const x = F.x + c * u - s * v, y = F.y + s * u + c * v; g.save(); g.translate(x + 50, y + 44); g.rotate(F.a); g.scale(1.1, 1.1); form('rgba(6,8,11,.38)'); g.restore(); } for (const [u, v] of alle) { const x = F.x + c * u - s * v, y = F.y + s * u + c * v; g.save(); g.translate(x, y); g.rotate(F.a); g.scale(1.4, 1.4); form(); g.restore(); }
+}
+/* Stoffbahnen auf dem Dach: weiß, mit Ziegeln beschwert, zusammen ein Pfeil */
+function tuecherBild(S) { for (const q of S.D.tuecher || []) { if (S.getan[q.id] === undefined) continue; const l = klemm(hell(S, q.x, q.y, 10) * 1.1, .2, 1); g.save(); g.translate(q.x, q.y); g.rotate(q.a); g.fillStyle = 'rgba(10,9,8,.5)'; g.fillRect(-q.l / 2 + 2, -8, q.l, 20); g.fillStyle = '#14120f'; g.fillRect(-q.l / 2 - 1.4, -11.4, q.l + 2.8, 22.8); g.fillStyle = TON('#e9e2cf', l); g.fillRect(-q.l / 2, -10, q.l, 20); g.strokeStyle = TON('#b9b09a', l); g.lineWidth = 1.2; for (const u of [-.3, -.05, .22]) { g.beginPath(); g.moveTo(u * q.l, -10); g.quadraticCurveTo(u * q.l + 5, 0, u * q.l - 2, 10); g.stroke(); } g.fillStyle = TON('#7d5140', l); for (const u of [-.46, .42]) for (const v of [-8, 4]) g.fillRect(u * q.l, v, 8, 5); g.restore(); } }
+/* Eingestürzte Mauern: Steine und Balken, wo S.heb Schutt eingetragen hat */
+function truemmerBild(S) {
+  for (const [a, b, c, d, , , stoff] of S.heb) { if (stoff !== STOFF.schutt || Math.hypot((a + c) / 2 - S.held.x, (b + d) / 2 - S.held.y) > 640) continue; const R = wuerfler(a * 7 + b | 0), l = klemm(hell(S, (a + c) / 2, d + 10, 26) + .12, 0, 1), n = Math.min(90, (c - a) * (d - b) / 130 | 0);
+    g.fillStyle = 'rgba(14,12,10,.55)'; g.beginPath(); for (let i = 0; i < 22; i++) { const w = i / 22 * 6.283, q = .92 + R() * .2; g.lineTo((a + c) / 2 + Math.cos(w) * (c - a) / 2 * q, (b + d) / 2 + Math.sin(w) * (d - b) / 2 * q); } g.fill();
+    for (let i = 0; i < n; i++) { const x = a + R() * (c - a), y = b + R() * (d - b), w = R() * 3, s = 4 + R() * 6; g.save(); g.translate(x, y); g.rotate(w); g.fillStyle = '#100e0c'; g.fillRect(-s - 1, -s * .6 - 1, s * 2 + 2, s * 1.2 + 2); g.fillStyle = TON(['#a89878', '#8d7a60', '#7d5140', '#b8ab8c'][R() * 4 | 0], l); g.fillRect(-s, -s * .6, s * 2, s * 1.2); g.restore(); }
+    for (let i = 0; i < 3; i++) { const x = a + 14 + R() * (c - a - 28), y = b + 6 + R() * (d - b - 12), w = R() * 3; g.save(); g.translate(x, y); g.rotate(w); g.fillStyle = '#100e0c'; g.fillRect(-26, -4, 52, 8); g.fillStyle = TON('#4a3a2c', l); g.fillRect(-25, -2.6, 50, 5.2); g.restore(); } }
+}
 /* ===== ZU FUSS: Bilder zu Berlin im Juli 1936 =====
    Kaufhaus, Potsdamer Platz, Saarlandstraße, Rheinterrasse, Anhalter Bahnhof. Dazu Leute im Sommer, die Straßenbahn, das Zeichen über einem Beschatter. Regeln dazu in 05-spitzel.js.
    Böden: fliesen [[x0, y0, x1, y1, hell, dunkel]], asphalt [[…]], schienen [[y, x0, x1]], teppich [[…]]. */
@@ -2827,11 +3028,294 @@ held: Ich rede mit dem Herrn.
 > Er greift nicht zu. Er stellt sich neben euch, zieht den Hut und fragt Nanni auf Deutsch, wie ihre Mama heißt. Und Nanni sagt es ihm, weil man auf so eine Frage antwortet.`,
   },
 };
+/* ===== Einsatz „Seite 350“, Madrid, November 1936 =====
+   Belegt: In der Universitätsstadt wurde vom 15. bis 23. November 1936 um einzelne Stockwerke gekämpft. Die Philosophische Fakultät war Stab der XI. Internationalen Brigade, im Clínico nebenan saßen Francos Leute, Marokkaner und Legionäre.
+   Britische Freiwillige bauten Barrikaden aus den Büchern der Bibliothek; einer nannte die Bände über indische Metaphysik und deutsche Philosophie kugelsicher. Über der Stadt flogen seit dem 4. November I-15, genannt Chatos.
+   Erfunden: Hannes, Cathcart, Marcel, der Leihschein, die Stoffbahnen auf diesem Dach, Hamido auf der Treppe. Dass die Kugeln immer bis Seite 350 kamen, ist eine Anekdote.
+   Drei Teile der Karte, von oben nach unten: Lesesaal mit dem Gelände davor, Treppenhaus, Dach. Regeln für Bücher und Kameraden in 06-buecher.js. */
+const maure = (x, y, pfad, o = {}) => ({ waffe: 'mauser', tracht: 'regular36', x, y, a: 1.57, mut: .95, pfad, ...o });
+const KIEFERN36 = [[70, 120, 0], [210, 90, 1], [330, 230, 2], [500, 90, 0], [640, 240, 1], [700, 110, 2], [90, 300, 1]];
+EINSAETZE.seite350 = {
+  id: 'seite350', name: 'Seite 350', ort: 'Madrid, Philosophische Fakultät', wann: '21. November 1936, vormittags', mond: [.72, .82, 300], tag: 1, sonne: 1, flucht: 1, schwer: 'verwundet',
+  fuer: L => L.hat('erwin_geholt') ? { erwin_: 1 } : L.wenn('willi.da & willi.weg = rot') ? { willi_: 1 } : {},
+  zonen: [[0, 0, 760, 960], [140, 1000, 620, 1410], [0, 1440, 760, 2310]],
+  karte: {
+    w: 760, h: 2310, saat: 336, wellen: [[190, 5], [64, 2], [21, .6]],
+    trichter: [[120, 376, 34, 13], [232, 306, 30, 12], [342, 396, 32, 13], [430, 300, 34, 13], [528, 384, 32, 13], [646, 330, 30, 12], [180, 196, 30, 11], [384, 190, 32, 12], [566, 186, 30, 11], [300, 110, 28, 10], [456, 104, 30, 11], [690, 200, 28, 10]],
+    tannen: KIEFERN36, dielen: [[36, 484, 724, 936]], fliesen: [[156, 1130, 604, 1396, '#9d937d', '#857b67'], [310, 1016, 450, 1130, '#9d937d', '#857b67'], [450, 1100, 604, 1130, '#9d937d', '#857b67']], stufen: [[156, 1016, 296, 1130], [464, 1016, 604, 1100]], dach: [[14, 1454, 746, 2296]],
+    kasten: [
+      ...KIEFERN36.map(([x, y]) => [x - 6, y - 6, x + 6, y + 6, 60, 'tanne']),
+      [20, 468, 112, 484, 60, 'wand'], [188, 468, 262, 484, 60, 'wand'], [338, 468, 422, 484, 60, 'wand'], [498, 468, 572, 484, 60, 'wand'], [648, 468, 740, 484, 60, 'wand'], [20, 484, 36, 952, 60, 'wand'], [724, 484, 740, 952, 60, 'wand'], [36, 936, 350, 952, 60, 'wand'], [420, 936, 724, 952, 60, 'wand'], [350, 940, 420, 952, 60, 'gtuer'],
+      [36, 560, 54, 704, 44, 'bregal'], [706, 560, 724, 704, 44, 'bregal'], [250, 752, 512, 780, 44, 'bregal'], [570, 884, 706, 906, 44, 'bregal'], [60, 884, 236, 906, 44, 'bregal'], [340, 596, 420, 624, 14, 'ltisch'], [120, 800, 214, 824, 14, 'ltisch'], [596, 786, 680, 812, 14, 'ltisch'], [180, 640, 204, 664, 60, 'saeule36'], [556, 640, 580, 664, 60, 'saeule36'],
+      /* Treppenhaus: links geht es hinunter, rechts aufs Dach, in der Mitte die Sperre aus Tischen */
+      [140, 1000, 620, 1016, 60, 'wand'], [140, 1016, 156, 1410, 60, 'wand'], [604, 1016, 620, 1410, 60, 'wand'], [156, 1396, 340, 1410, 60, 'wand'], [410, 1396, 604, 1410, 60, 'wand'], [340, 1400, 410, 1410, 60, 'gtuer'], [296, 1016, 310, 1130, 30, 'gelaender'], [450, 1016, 464, 1100, 30, 'gelaender'], [214, 1240, 300, 1258, 14, 'ltisch'], [326, 1230, 420, 1248, 14, 'ltisch'], [470, 1250, 540, 1268, 14, 'ltisch'], [332, 1330, 432, 1346, 14, 'ltisch'], [372, 1130, 396, 1154, 60, 'saeule36'],
+      /* Dach: Brüstung, Schornsteine, Oberlichter, ein Aufbau für den Fahrstuhl */
+      [14, 1454, 746, 1466, 9, 'brust'], [14, 1466, 26, 2296, 9, 'brust'], [734, 1466, 746, 2296, 9, 'brust'], [26, 2284, 734, 2296, 9, 'brust'], [340, 2210, 420, 2270, 40, 'aufbau'],
+      [120, 2070, 210, 2104, 34, 'schlot'], [330, 2030, 430, 2062, 34, 'schlot'], [556, 2080, 646, 2112, 34, 'schlot'], [214, 1890, 306, 1922, 34, 'aufbau'], [470, 1880, 566, 1914, 34, 'aufbau'], [70, 1760, 160, 1790, 34, 'schlot'], [336, 1726, 430, 1756, 34, 'schlot'], [604, 1738, 694, 1768, 34, 'schlot'], [214, 1590, 296, 1620, 34, 'schlot'], [466, 1584, 556, 1614, 34, 'schlot'], [40, 1900, 130, 1990, 12, 'oberlicht'], [620, 1900, 710, 1990, 12, 'oberlicht'],
+    ],
+  },
+  buecher: {
+    hoch: [6, 11, 16, 20], waende: [[112, 468, 188, 484], [262, 468, 338, 484], [422, 468, 498, 484], [572, 468, 648, 484]],
+    regale: [
+      { x: 66, y: 632, r: 46, n: 7, seiten: 150, titel: ['Gedichte', 'Sonette', 'Liebeslieder', 'Oden'] }, { x: 694, y: 632, r: 46, n: 7, seiten: 330, titel: ['Romane', 'Don Quijote', 'Reisen', 'Novellen'] },
+      { x: 318, y: 740, r: 44, n: 5, seiten: 620, titel: ['Hegel', 'Kant', 'Fichte', 'Schelling', 'Schopenhauer'] }, { x: 448, y: 740, r: 44, n: 5, seiten: 580, titel: ['Indische Metaphysik', 'Upanischaden', 'Veda'] },
+      { x: 638, y: 866, r: 46, n: 4, seiten: 1150, schwer: 1, titel: ['Enzyklopädie, A bis C', 'Enzyklopädie, D bis G', 'Enzyklopädie, H bis M'] }, { x: 380, y: 644, r: 40, n: 5, seiten: 80, titel: ['Zeitungen von gestern'] },
+    ],
+  },
+  kameraden: [{ id: 'cath', x: 150, y: 508, tracht: 'cath36' }, { id: 'marcel', x: 300, y: 508, tracht: 'marcel36' }, { id: 'freund', x: 610, y: 508, tracht: 'erwin36' }],
+  tuecher: [{ id: 't1', x: 170, y: 1664, l: 120, a: 2.5 }, { id: 't2', x: 382, y: 1530, l: 120, a: 1.571 }, { id: 't3', x: 590, y: 1664, l: 120, a: .64 }],
+  held: { x: 385, y: 896, a: -1.57, tracht: 'hannes36', liegt: 0, lage: 'steht', verband: 3, druck: 0 },
+  arbeit: ['t1', 't2', 't3'].map((id, i) => ({ id, x: [170, 382, 590][i], y: [1664, 1530, 1664][i], r: 40, dauer: 2.4, takt: .6, laut: 0, knopf: 'AUSLEGEN', b: 'heben', flach: 1, wenn: 'merk dach_' })).concat({ id: 'verw', x: 506, y: 1150, r: 44, dauer: .4, takt: .4, laut: 0, knopf: 'HINKNIEN', b: 'verband', wenn: 'merk frei_' }),
+  dinge: [{ art: 'gewehr', x: 540, y: 560, w: 'mauser', n: 30, t: 'gewehr' }, { art: 'magazin', x: 250, y: 560, n: 15, t: 'Ein Gurt mit Ladestreifen, fünfzehn Schuss. Marcel hat ihn dir hingelegt.' }, { art: 'verband', x: 100, y: 720, n: 1, t: 'Ein Verbandpäckchen aus einem Kasten an der Wand' }, { art: 'magazin', x: 230, y: 1300, n: 15, t: 'Noch fünfzehn Schuss, aus einem Brotbeutel' }, { art: 'verband', x: 560, y: 1330, n: 2, t: 'Zwei Verbandpäckchen in einer Schublade, unter Karteikarten' }],
+  schuss: [
+    ...[[112, 188], [262, 338], [422, 498], [572, 648]].map(([x0, x1], i) => ({ x0: x0 + 8, y0: 500, x1: x1 - 8, y1: 520, von: [330, 30], bis: [430, 40], z: 26, zz: 11, n: 5, ruhe: 11 + i * 2.3, takt: .1, streu: .03, immer: 1, wenn: 'merk mg_' })),
+    { x0: 26, y0: 1470, x1: 734, y1: 2210, von: [640, 1450], z: 46, zz: 17, art: 'gewehr', n: 1, vor: 1, ruhe: 2.2, streu: .035, wenn: 'merk dach_' },
+  ],
+  flieger: { takt: [1, 2], wenn: 'merk kette_', schiesst: 'nicht tuch_da', typ: 'i15', zahl: 3 },
+  zaehl: { kopf: 'Die Flugzeuge', wer: 'freund', bis: 6, takt: 20, worte: [['kommen um zehn'], ['kommen um zehn'], ['sind zu hören', 'cath', 'Hören Sie? Ihre Freunde sind pünktlich.'], ['sind zu sehen', 'cath', 'Drei Stück. Über dem Park.'], ['drehen ein', 'cath', 'Sie drehen ein! Ist alles ausgelegt?'], ['sind da']] },
+  trupps: {
+    w1: [maure(150, 60, [[170, 180, .4], [180, 260, .4]]), maure(400, 44, [[384, 170, .4], [400, 280, .3]], { tracht: 'regular36b' }), maure(560, 60, [[560, 170, .3], [540, 280, .4]]), maure(650, 50, [[650, 200, .4], [640, 290, .3]], { tracht: 'tercio36' })],
+    w2: [maure(110, 60, [[110, 260, .3]]), maure(260, 50, [[236, 280, .3]], { granaten: 1, tracht: 'regular36b' }), maure(400, 40, [[430, 260, .3]], { tracht: 'tercio36', granaten: 1 }), maure(520, 60, [[540, 240, .3]]), maure(690, 60, [[660, 280, .3]], { tracht: 'regular36b' })],
+    treppe: [maure(220, 1050, null, { mut: .8, bisy: 1052 }), maure(264, 1090, null, { mut: .8, bisy: 1052, tracht: 'regular36b' }), maure(430, 1040, null, { mut: .75, bisy: 1052, tracht: 'tercio36' })],
+    junge: [{ id: 'hamido', waffe: 'keule', tracht: 'hamido36', fried: 1, liegt: 1, x: 506, y: 1140, a: 2.6 }],
+  },
+  ablauf: [
+    { id: 'start', wann: ['zeit .3'], tu: ['ziel Bücher in die Fenster stapeln', 'ende 484 bis zu den Fenstern', 'tipp gehen', 'sag cath Sie sind der Flieger? Gut. Nehmen Sie etwas Schweres.'] },
+    { id: 'wer1', wann: ['seit start 5', 'merk erwin_'], tu: ['sag freund Hollmann! Nee, Wieland. Ich zähl für Sie, wie früher.'] },
+    { id: 'wer2', wann: ['seit start 5', 'merk willi_'], tu: ['sag freund Hannes! Komm vom Fenster weg, du bist hier nicht im Himmel.'] },
+    { id: 'wer3', wann: ['seit start 5', 'nicht erwin_', 'nicht willi_'], tu: ['sag freund Schorsch, aus Altona. Fenster drei ist frei, da zieht es.'] },
+    { id: 'nimmt', wann: ['war nimmt'], tu: ['blatt schein'] },
+    { id: 'nachschein', wann: ['seit nimmt .5'], tu: ['tipp stapeln', 'ziel Bücher in die Fenster stapeln, bis sie kommen'] },
+    { id: 'erste', wann: ['war stapelt', 'seiten 500'], tu: ['merk dick_', 'sag cath Sehr schön. Das versteht auch eine Kugel nicht.', 'tipp seiten'] }, { id: 'erste2', wann: ['war stapelt', 'nicht dick_'], tu: ['merk dick_', 'sag marcel La poésie, non. Da kommt alles durch.', 'tipp seiten'] },
+    { id: 'gewehr', wann: ['seit start 20', 'nicht gew_'], tu: ['sag freund Da liegt ein Gewehr, neben der Säule. Dem es gehört hat, der braucht es nicht mehr.', 'merk gew_'] },
+    { id: 'mg', wann: ['seit nachschein 36'], tu: ['merk mg_', 'sag cath Jetzt räuspert sich das Clínico. Unten bleiben!', 'tipp mg'] },
+    { id: 'an1', wann: ['seit nachschein 46'], tu: ['punkt', 'rein w1', 'ziel Halte den Lesesaal', 'sag freund Da kommen sie. Von Loch zu Loch.', 'tipp schiessen'] },
+    { id: 'aus1', wann: ['fertig w1'], tu: ['merk pause_'] }, { id: 'aus1b', wann: ['seit an1 70'], tu: ['flieh w1', 'merk pause_'] },
+    { id: 'pause', wann: ['merk pause_'], tu: ['punkt', 'vergiss mg_', 'ziel Flick die Fenster, sie kommen wieder', 'sag marcel Fenster zwei, da fehlt ein Band. Vite!'] },
+    { id: 'pause2', wann: ['seit pause 6', 'merk erwin_'], tu: ['sag freund Einundneunzig, zweiundneunzig … Ich hab mal gelernt, wie lang hundert ist.'] },
+    { id: 'pause3', wann: ['seit pause 6', 'nicht erwin_'], tu: ['sag freund Wer das hier mal abstauben muss, der tut mir leid.'] },
+    { id: 'an2', wann: ['seit pause 24'], tu: ['punkt', 'merk mg_', 'rein w2', 'ziel Halte den Lesesaal', 'sag cath Zweiter Akt. Diesmal mit Handgranaten.'] },
+    { id: 'aus2', wann: ['fertig w2'], tu: ['merk haus_'] }, { id: 'aus2b', wann: ['seit an2 75'], tu: ['flieh w2', 'merk haus_'] },
+    { id: 'haus', wann: ['merk haus_'], tu: ['punkt', 'vergiss mg_', 'ziel Durch die Tür ins Treppenhaus', 'ende 385,930 bis zur Tür', 'sag freund Ruhig! Hört ihr das? Die sind im Haus. Auf der Treppe!', 'tipp tuer'] },
+    { id: 'tuer', wann: ['merk haus_', 'nah 385 916 44'], tu: ['setz 376 1372', 'rein treppe', 'kam freund 300 1376 gleich', 'ziel Mach das Treppenhaus frei', 'ende 526,1040 bis zur Dachtreppe', 'sag freund Eine Etage gehört uns, eine denen. Die Treppe gehört keinem.', 'punkt'] },
+    { id: 'frei', wann: ['fertig treppe'], tu: ['merk frei_'] }, { id: 'weg2', wann: ['seit tuer 40'], tu: ['flieh treppe'] }, { id: 'frei2', wann: ['seit tuer 55'], tu: ['merk frei_', 'fort treppe'] },
+    { id: 'liegt', wann: ['merk frei_'], tu: ['punkt', 'rein junge', 'ziel Die rechte Treppe hinauf aufs Dach', 'sag freund Da liegt noch einer. Neben der Treppe. Der lebt.', 'zaehl an'] },
+    { id: 'agua', wann: ['seit liegt 4'], tu: ['sag hamido Agua. Paisa … agua.'] },
+    { id: 'knien', wann: ['getan verw'], tu: ['blatt hamido'] },
+    { id: 'schulter', wann: ['merk madrid_getragen', 'seit knien .3'], tu: ['zaehl +1', 'fort junge', 'sag freund Den Umweg hättest du dir sparen können. Schnell jetzt!'] },
+    { id: 'hoch', wann: ['merk frei_', 'nah 526 1064 34'], tu: ['merk dach_', 'setz 380 2186', 'hinlegen niemand', 'kam cath 330 2240 gleich -1.57', 'kam freund 300 1376', 'ziel Drei Stoffbahnen auslegen, zusammen ein Pfeil', 'ende 1530 bis zum letzten Tuch', 'tipp dach', 'punkt', 'sag cath Der Mann mit dem Zielfernrohr sitzt da oben rechts. Er frühstückt nie.'] },
+    { id: 'tuch', wann: ['getan t1'], tu: ['merk tuch_'] }, { id: 'tuchb', wann: ['getan t2'], tu: ['merk tuch_'] }, { id: 'tuchc', wann: ['getan t3'], tu: ['merk tuch_'] },
+    { id: 'eins', wann: ['merk tuch_'], tu: ['sag cath Von oben sieht das hoffentlich nicht aus wie Wäsche.'] },
+    { id: 'alle', wann: ['getan t1', 'getan t2', 'getan t3'], tu: ['merk tuch_da', 'ziel Liegen bleiben, sie kommen', 'sag cath Alle drei! Und jetzt Kopf runter.', 'zaehl aus'] },
+    { id: 'kommt1', wann: ['seit alle 4'], tu: ['merk kette_'] }, { id: 'gut', wann: ['seit kommt1 5'], tu: ['sag cath Sie haben es gesehen! Sie nehmen sich das Clínico vor!'] }, { id: 'ausgut', wann: ['seit kommt1 11'], tu: ['aus dach'] },
+    { id: 'zuspaet', wann: ['zahl 5', 'nicht tuch_da'], tu: ['merk kette_', 'ziel In Deckung! Sie halten uns für die anderen', 'sag cath Sie sehen den Pfeil nicht! Deckung!', 'merk spaet_'] },
+    { id: 'ausspaet', wann: ['seit zuspaet 17'], tu: ['aus spaet'] },
+  ],
+  tipps: {
+    gehen: ['Linker Daumen: gehen. Am Regal steht unten ein Knopf: Bücher. Schwere Bände halten mehr auf, aber sie machen dich langsam.', 'W A S D: gehen. Am Regal: E nimmt Bücher. Schwere Bände halten mehr auf, aber sie machen dich langsam.'],
+    stapeln: ['Trag sie an ein Fenster und stapel sie dort. Drei Lagen passen hinein.', 'Trag sie an ein Fenster, dort stapelt E. Drei Lagen passen hinein.'],
+    seiten: ['Unter jedem Fenster steht, wie viele Seiten darin liegen. Unter 200 kommt jede Kugel durch, über 500 keine.', 'Unter jedem Fenster steht, wie viele Seiten darin liegen. Unter 200 kommt jede Kugel durch, über 500 keine.'],
+    mg: ['Das MG drüben schießt auf die Fenster. Steh nicht davor. Hinter den Büchern bist du kniend sicher.', 'Das MG drüben schießt auf die Fenster. Steh nicht davor. Hinter den Büchern bist du kniend sicher.'],
+    gewehr: ['Ein Mauser-Gewehr, fünf Schuss im Kasten. Es trifft weiter als die Pistole, aber es braucht Zeit zwischen zwei Schüssen.', 'Ein Mauser-Gewehr, fünf Schuss im Kasten. Es trifft weiter als die Pistole, aber es braucht Zeit zwischen zwei Schüssen.'],
+    schiessen: ['Rechter Daumen: zielen, Loslassen schießt. Er richtet sich nur so weit auf, wie er muss.', 'Maustaste halten: zielen. Loslassen schießt. Er richtet sich nur so weit auf, wie er muss.'],
+    tuer: ['Die Tür ist unten in der Mitte. Wer liegt, blutet: Verbinde ihn vorher, wenn du etwas dabeihast.', 'Die Tür ist unten in der Mitte. Wer liegt, blutet: Verbinde ihn vorher (V), wenn du etwas dabeihast.'],
+    dach: ['Kriech, dann sieht er dich nicht. Hinter einem Schornstein kannst du aufstehen. Auslegen geht im Liegen.', 'Kriech (Leertaste), dann sieht er dich nicht. Hinter einem Schornstein kannst du aufstehen. Auslegen (E) geht im Liegen.'],
+  },
+  ausgaenge: ['dach', 'spaet', 'verwundet'], tafel: { verwundet: ['Getroffen', 'Sie tragen dich auf einem Bibliothekswagen hinaus.'] }, ende: { y: 484, t: 'bis zu den Fenstern' },
+zahlen: S => ({ seite: S.seite || 350 }), bericht(S, w, aus) { if (aus === 'verwundet') for (const k of ['madrid_wasser', 'madrid_vorbei', 'madrid_getragen']) delete w[k]; },
+  rufen: { horch: ['¿Qué ha sido eso?'], alarm: ['¡Allí, en la ventana!', '¡Fuego!', '¡Adelante!'], bombe: ['¡Granada!'], verloren: ['¿Dónde está?'], laden: ['¡Cargando!'], vor: ['¡Cúbreme!', '¡Voy!'], unten: ['¡Al suelo!'], haende: ['¡No tires, paisa!', '¡No tires!'], weg: ['¡Atrás, atrás!'] },
+  rufe: { steckt: ['cath: Steckt! Lesen Sie mir die Seite vor.', 'marcel: Encore une. Der Deutsche hält gut.', 'cath: Kant ist kugelsicher. Bei Fichte bin ich nicht überzeugt.'], durch: ['marcel: Das war durch! Mehr Papier!', 'cath: Zu dünn. Wie die meisten Romane.'], buchweg: ['cath: Der Band ist ausgelesen.', 'freund: Da ist wieder ein Loch!'], kamwund: ['marcel: Merde. Nur der Arm.', 'freund: Geht schon. Geht schon!'], kamaus: ['cath: Es hat ihn erwischt! Haben Sie Verbandzeug?', 'cath: Noch einer liegt!'], wund: ['freund: Du blutest! Verbinden, Mensch!', 'cath: Runter vom Fenster!'], verband: ['cath: Danke. Das ist sehr unphilosophisch von Ihnen.'], gefallen: ['marcel: Einer weniger.'] },
+  szenen: {
+    schein: `
+@ bibliothek | cath36 l nah +brief | du r leder barhaupt
+> Der junge Engländer legt sein Gewehr weg und holt einen Block aus der Tasche. Darauf steht: Universidad Central, Biblioteca, Leihschein.
+cath36: Cathcart, Cambridge. Verzeihen Sie mein Deutsch, ich habe es aus Hegel. Ich kann über den Weltgeist sprechen, aber ich kann kein Bier bestellen.
+cath36: Wir sind keine Diebe. Wer hier Bücher entnimmt, unterschreibt. Titel, Datum, Zweck.
+> Auf den Scheinen vor deinem steht unter Zweck immer dasselbe Wort: Fenster.
+?? Der Bleistift hängt an einer Schnur. Welchen Namen schreibst du auf den Leihschein?
+? Den richtigen: Wieland, Hannes, Berlin-Treptow. {leihschein_echt} -> echt
+? Immanuel Kant, Königsberg. {leihschein_kant} -> kant
+? Gar keinen. Hier ist jeder Name gefährlich. {leihschein_leer} -> leer
+:echt
+cath36: Berlin. Das ist mutig. Oder unvorsichtig, ich verwechsle die beiden Wörter immer.
+> Er reißt den Schein ab und steckt ihn in das oberste Buch, zwischen den Deckel und die erste Seite.
+-> ende
+:kant
+> Er liest es, und dann freut er sich so sehr, dass er sich hinsetzen muss.
+cath36: Herr Kant. Ihre Frist beträgt vier Wochen. Ich fürchte, Sie werden sie versäumen.
+-> ende
+:leer
+cath36: Dann unterschreibe ich für Sie. Ein Deutscher, unbekannt, zurückgegeben: vielleicht.`,
+    hamido: `
+@ treppe | hamido36 l nah liegt verband angst | du r leder barhaupt
+> Er ist vielleicht sechzehn. Die rote Mütze liegt neben ihm auf der Stufe. Sein Bein hat jemand mit einem Gewehrriemen abgebunden, vermutlich er selbst.
+hamido36: Agua. Agua, paisa.
+{wenn hamido_raus | hamido_zurueck}> Du kennst solche Gesichter. Vierzig davon hast du einmal über das Meer geflogen.
+> An deinem Gürtel hängt die Feldflasche. In den Boden ist dein Name gekratzt, damit sie auf dem Platz keiner vertauscht. Es ist die letzte, in der noch etwas ist: Die Leitung im Haus ist seit Tagen tot.
+?? Die Flugzeuge sind in ein paar Minuten hier, und auf dem Dach liegt noch kein Tuch. Der Junge sieht auf deine Flasche. Was tust du?
+? Ihm die Flasche geben und weitergehen. {madrid_wasser} -> gibt
+? Ihn hinunter zum Verbandplatz tragen. Das kostet Zeit. {madrid_wasser, madrid_getragen} -> traegt
+? Weitergehen. Er hat gerade noch auf euch geschossen. {madrid_vorbei} -> vorbei
+:gibt
+> Er trinkt nicht sofort. Er hält sie erst mit beiden Händen fest, als wäre sie das, worum es geht.
+-> ende
+:traegt
+> Er wiegt fast nichts. Auf dem Treppenabsatz macht einer mit Rotkreuzbinde große Augen. „Der gehört doch zu denen“, sagt er. „Im Moment gehört er hierher“, sagst du.
+-> ende
+:vorbei
+> Er sagt es noch einmal, leiser. Dann sagt er nichts mehr und sieht nur zu, wie du die Treppe hinaufgehst.`,
+  },
+};
+/* ===== Einsatz „Montag“, Guernica, 26. April 1937 =====
+   Belegt: Gegen 16:20 läuteten die Glocken von Andra Mari, gegen 16:30 kam das erste Flugzeug allein. Danach Welle auf Welle bis gegen 19:30, nach einer Pause ab etwa 18:15 die Ju 52, dazu Tiefflieger, die auf Flüchtende schossen.
+   Der größte Unterstand stand in der Calle Santa María: Sandsäcke auf Holzbalken. Er stürzte nach Treffern zum Teil ein. Die Brücke von Rentería, die Casa de Juntas und die Eiche blieben heil, von der Stadt der größte Teil nicht.
+   Erfunden: Itziar Olabarri, ihre Klasse, das Zahlenlied und ihr Weg. Die Karte ist stark zusammengerückt.
+   Drei Teile, von unten nach oben auf dem Blatt: Schule, Markt und Gasse (unten), der Unterstand (ganz unten für sich), die brennende Stadt (oben). Regeln für die Kinder in 07-reihe.js.
+   Kinder werden nie getroffen und nie gezählt. Itziar erzählt das 1937 Hannes, darum geht sie in jedem Ausgang. */
+const PLATANEN37 = [[664, 728, 66, 0], [668, 588, 64, 1], [662, 456, 62, 2], [664, 158, 60, 0]], GEM37 = 'nicht drin_';
+const wer37 = (x, y, tracht, pfad, o = {}) => ({ waffe: 'knueppel', tracht, x, y, a: pfad ? Math.atan2(pfad[0][1] - y, pfad[0][0] - x) : 1.57, fried: 1, ...(pfad ? { geht: 1, pfad, eile: 1 } : { fix: 1, schwenk: .3 }), ...o });
+EINSAETZE.montag = {
+  id: 'montag', name: 'Montag', ort: 'Guernica', wann: '26. April 1937, zwanzig nach vier', mond: [1, .94, 200], tag: 1, sonne: 1, tarn: 1, ohne: 1, wer: 'Itziar', schwer: 'erzaehlt', fang: 'erzaehlt', wurf: { nie: 1, n: '' },
+  zonen: [[0, 1156, 900, 2420], [0, 0, 900, 1152], [256, 2460, 644, 2880]],
+  karte: {
+    w: 900, h: 2900, saat: 2604, wellen: [[170, 3], [60, 1.4]], laub: PLATANEN37.concat([[238, 176, 88, 1], [110, 300, 52, 2], [372, 300, 50, 0], [360, 2196, 44, 1]]),
+    pflaster: [[392, 1160, 508, 2420], [508, 1880, 640, 1952], [600, 1556, 876, 1960], [380, 900, 520, 1152], [120, 776, 780, 916], [160, 372, 272, 776], [272, 500, 500, 612], [430, 612, 500, 776], [610, 344, 716, 776], [256, 2460, 644, 2880]],
+    wiese: [[40, 40, 436, 372], [505, 40, 900, 236]], wasser: [[505, 244, 900, 344]], bruecke: [[612, 232, 716, 356]],
+    kasten: [
+      /* Schulhof und Gasse */
+      [96, 2304, 392, 2420, 92, 'schule37'], [96, 2130, 112, 2304, 26, 'mauer37'], [112, 2130, 392, 2142, 26, 'mauer37'], [380, 2142, 392, 2200, 26, 'mauer37'], [380, 2256, 392, 2304, 26, 'mauer37'],
+      [96, 1912, 392, 2128, 92, 'casa37'], [96, 1690, 392, 1900, 92, 'casa37'], [96, 1470, 392, 1680, 92, 'casa37'], [96, 1356, 392, 1460, 92, 'casa37'], [180, 1196, 384, 1340, 34, 'refugio37'], [0, 1156, 96, 2420, 92, 'casa37'], [96, 1156, 392, 1186, 92, 'casa37'],
+      [508, 1960, 900, 2420, 92, 'casa37'], [508, 1690, 598, 1872, 92, 'casa37'], [508, 1440, 900, 1548, 92, 'casa37'], [508, 1156, 900, 1432, 92, 'casa37'], [880, 1548, 900, 1960, 92, 'casa37'], [392, 1156, 508, 1176, 40, 'wagen37'],
+      /* Markt: Stände, Pferche, Wagen */
+      [640, 1580, 720, 1612, 20, 'stand37'], [760, 1584, 840, 1616, 20, 'stand37'], [640, 1730, 712, 1762, 20, 'stand37'], [756, 1756, 850, 1764, 12, 'zaun'], [756, 1660, 764, 1764, 12, 'zaun'], [842, 1660, 850, 1764, 12, 'zaun'], [776, 1836, 860, 1868, 20, 'stand37'], [650, 1850, 712, 1880, 18, 'karren'], [806, 1906, 862, 1940, 22, 'heu'],
+      /* Oben: Platz mit Brunnen, die Gasse zur Eiche, die Straße zur Brücke */
+      [96, 926, 380, 1152, 92, 'casa37'], [520, 926, 804, 1152, 92, 'casa37'], [404, 1120, 496, 1152, 34, 'refugio37'], [548, 826, 588, 866, 16, 'springbrunnen'], [0, 372, 24, 1152, 92, 'casa37'], [804, 776, 900, 1152, 92, 'casa37'], [24, 776, 110, 1152, 92, 'casa37'],
+      [24, 566, 160, 776, 92, 'casa37'], [272, 614, 428, 776, 92, 'casa37'], [24, 384, 160, 556, 92, 'casa37'], [272, 384, 430, 498, 92, 'casa37'], [502, 560, 606, 776, 92, 'casa37'], [502, 356, 606, 552, 92, 'casa37'], [722, 604, 900, 776, 92, 'casa37'], [784, 356, 900, 590, 92, 'casa37'],
+      [40, 372, 160, 382, 24, 'mauer37'], [272, 372, 440, 382, 24, 'mauer37'], [437, 24, 505, 500, 60, 'gebuesch37'], [44, 44, 190, 122, 80, 'juntas37'], [300, 60, 420, 84, 30, 'baenke37'], [716, 344, 726, 590, 22, 'mauer37'],
+      ...PLATANEN37.map(([x, y]) => [x - 7, y - 7, x + 7, y + 7, 60, 'stamm']), [229, 167, 247, 185, 60, 'stamm'], [105, 295, 115, 305, 60, 'stamm'], [367, 295, 377, 305, 60, 'stamm'], [355, 2191, 365, 2201, 60, 'stamm'],
+      /* Unterstand von innen: Sandsäcke, Stützen, Bänke */
+      [256, 2460, 408, 2484, 60, 'sack37'], [492, 2460, 644, 2484, 60, 'sack37'], [408, 2460, 492, 2470, 60, 'tuer37'], [256, 2484, 280, 2856, 60, 'sack37'], [620, 2484, 644, 2856, 60, 'sack37'], [256, 2856, 408, 2880, 60, 'sack37'], [492, 2856, 644, 2880, 60, 'sack37'], [408, 2870, 492, 2880, 60, 'tuer37'],
+      ...[2560, 2660, 2760].flatMap(y => [[356, y, 372, y + 16, 60, 'pfosten37'], [528, y, 544, y + 16, 60, 'pfosten37']]), [286, 2510, 302, 2640, 12, 'bank37'], [286, 2676, 302, 2820, 12, 'bank37'], [598, 2510, 614, 2640, 12, 'bank37'], [598, 2676, 614, 2820, 12, 'bank37'],
+    ],
+  },
+  held: { x: 330, y: 2232, a: 0, tracht: 'itziar37', druck: 0 }, lampen: [[450, 2620, 30, .85, 330, 1], [450, 2790, 30, .6, 260, 1]],
+  gruppen: { klasse: [['josu', .85], ['edurne', .9], ['inaki', .7], ['peio', .7], ['begona', .75], ['koldo', .85], ['miren', .8], ['arantxa', .7], ['andoni', .65]].map(([id, mut], i) => ({ id, kind: 1, zahl: i + 1, mut, tracht: 'kind37' + (i % 5), klein: 1, v0: 112 })) },
+  reihe: {
+    lied: ['Bat', 'Bi', 'Hiru', 'Lau', 'Bost', 'Sei', 'Zazpi', 'Zortzi', 'Bederatzi'],
+    nester: [[430, 1220], [414, 1690], [486, 1450], [486, 1900], [560, 1916], [660, 1790], [800, 1800], [700, 1920], [860, 1700], [650, 1660], [140, 2180], [300, 2160], [414, 2330], [490, 2100],
+      [130, 850], [540, 900], [760, 880], [480, 640], [330, 556], [176, 800], [180, 440], [690, 560], [630, 700], [700, 860], [80, 200], [340, 200], [140, 330], [560, 120], [770, 140], [840, 200],
+      [330, 2570], [570, 2560], [330, 2830], [572, 2836], [390, 2740], [510, 2620]],
+  },
+  trupps: {
+    gasse: [wer37(420, 2060, 'frau37', [[424, 1300, 1]]), wer37(470, 1980, 'alter37', [[420, 1310, 1]], { eile: 0 }), wer37(440, 2380, 'baske37', [[440, 1290, 1]]), wer37(480, 1700, 'frau37b', [[430, 1290, 1]])],
+    markt: [wer37(800, 1712, 'kuh', 0, { id: 'kalb1', a: .4 }), wer37(792, 1690, 'kuh', 0, { id: 'kalb2', a: 2.8 }), wer37(736, 1690, 'baske37', 0, { id: 'bauer', a: .2 }), wer37(690, 1630, 'frau37', 0, { a: 1.2 }), wer37(790, 1640, 'frau37b', 0, { a: 1.8 })],
+    marktweg: [wer37(700, 1836, 'baske37', [[620, 1916, 0], [450, 1910, 0], [440, 1300, 1]]), wer37(760, 1890, 'frau37', [[620, 1916, 0], [450, 1900, 0], [430, 1300, 1]])],
+    tuer: [wer37(402, 1236, 'wart37', 0, { id: 'wart', a: .4 })],
+    drin: [[314, 2530, 0], [316, 2612, .2], [314, 2700, 0], [316, 2784, -.2], [586, 2524, 3.1], [584, 2600, 3], [586, 2710, 3.2], [584, 2794, 3.1]].map(([x, y, a], i) => wer37(x, y, ['frau37', 'alter37', 'frau37b', 'baske37', 'frau37b', 'frau37', 'alter37', 'frau37'][i], 0, { a, id: 'drin' + i })).concat(wer37(500, 2500, 'wart37', 0, { id: 'wart2', a: 2 })),
+    oben: [wer37(300, 860, 'frau37b', [[216, 760, 0], [216, 520, 0], [216, 300, 0], [100, 250, 1]]), wer37(560, 890, 'baske37', [[666, 780, 0], [690, 420, 0], [664, 260, 0], [780, 70, 1]]), wer37(420, 880, 'alter37', [[660, 840, 0], [640, 660, 0], [640, 260, 0], [560, 70, 1]], { eile: 0 })],
+  },
+  dinge: [],
+  arbeit: [420, 450, 480].map((x, i) => ({ id: 'g' + i, x, y: 2538, r: 26, dauer: 2.6, takt: .5, laut: 0, knopf: 'GRABEN', b: 'heben', wenn: 'merk graben_' })),
+  stoer: { y0: 1230, y1: 2280, takt: [6, 10] },
+  flieger: { takt: [6, 10], wenn: 'merk tief_', typ: 'he51', zahl: 2, laub: 1 },
+  ablauf: [
+    { id: 'los', wann: ['zeit 0.3'], tu: ['kommt klasse 280 2226', 'losreissen 4 706 1796', 'losreissen 7 812 1816', 'merk laeuten_', 'rein gasse', 'rein markt', 'rein tuer', 'ziel Zum Unterstand in der Calle Santa María', 'ende 420,1262 bis zum Unterstand', 'tipp gehen', 'sag held Die Glocken. Aufstellen, jeder hält den vor sich am Kittel!'] },
+    { id: 'zaehl', wann: ['seit los 7'], tu: ['tipp singen', 'sag held Und jetzt das Zahlenlied, dann weiß ich, wer da ist.'] },
+    { id: 'fehlt', wann: ['gesungen', 'los 1', GEM37], tu: ['merk weiss_', 'sag held Vier fehlt. Und sieben. Peio und Miren.', 'tipp markt'] },
+    { id: 'petzt', wann: ['seit los 24', 'los 1', 'nicht weiss_'], tu: ['merk weiss_', 'sag edurne Andereño, Peio und Miren sind auf dem Markt. Ich durfte es nicht sagen.', 'tipp markt'] },
+    { id: 'bauer', wann: ['nah 720 1800 130', 'los 1'], tu: ['sag bauer Die zwei? Die zählen mir seit einer Stunde die Kälber.'] },
+    { id: 'stille', wann: ['seit los 46'], tu: ['vergiss laeuten_', 'sag held Die Glocken haben aufgehört.'] },
+    { id: 'eins', wann: ['seit los 54', GEM37], tu: ['merk brumm_', 'sag josu Ein Flugzeug! Andereño, nur eins!', 'rein marktweg'] },
+    { id: 'faellt1', wann: ['seit los 61', GEM37], tu: ['bombe 700 1660 3.2', 'bombe 820 1900 3.8', 'bombe 470 2360 3.4', 'tipp bombe'] },
+    { id: 'wand1', wann: ['seit los 68', GEM37], tu: ['faellt 604 1700 676 1850 26 4', 'fort markt'] }, { id: 'welle', wann: ['seit los 74', GEM37], tu: ['stoer an', 'sag held Mehr. Das sind mehr.'] },
+    { id: 'wand2', wann: ['seit los 92', GEM37], tu: ['faellt 396 1560 452 1660 26 4'] },
+    { id: 'zu', wann: ['nah 420 1262 46', 'reihe'], tu: ['merk drin_', 'merk montag_markt', 'sag wart Sind das alle? Rein, rein, rein!'] },
+    { id: 'offen', wann: ['nah 420 1262 46', 'los 1', GEM37], tu: ['blatt fehlen'], oft: 15 }, { id: 'ohne', wann: ['merk montag_ohne', GEM37], tu: ['merk drin_', 'ohnesie'] },
+    /* Im Unterstand */
+    { id: 'hinein', wann: ['merk drin_'], tu: ['stoer aus', 'vergiss laeuten_', 'vergiss brumm_', 'zug folgt', 'mond .1', 'merk keller_', 'rein drin', 'fort gasse', 'setz 450 2830', 'ziel Setzt euch dicht zusammen', 'ende 450,2650 bis zur Mitte', 'punkt', 'sag wart2 Nach hinten durchgehen! Da kommen noch mehr!'] },
+    { id: 'k0', wann: ['seit hinein 5'], tu: ['tipp keller'] }, ...[[9, .16], [15, .2], [21, .24], [28, .2], [35, .26]].map(([t, s], i) => ({ id: 'schlag' + i, wann: ['seit hinein ' + t], tu: ['schlag ' + s] })),
+    { id: 'k1', wann: ['seit hinein 12'], tu: ['sag drin2 Sandsäcke. Das sind nur Sandsäcke auf Balken.'] }, { id: 'k2', wann: ['seit hinein 24'], tu: ['sag drin5 Man bekommt keine Luft.', 'lampe 1 aus'] }, { id: 'k3', wann: ['seit hinein 31'], tu: ['sag koldo Andereño, die Lampe wird kleiner.'] },
+    { id: 'k4', wann: ['seit hinein 41'], tu: ['sag held Hört ihr? Nichts.'] }, { id: 'k5', wann: ['seit hinein 44'], tu: ['blatt luft'] },
+    { id: 'k6', wann: ['seit k5 .1', 'merk montag_raus'], tu: ['ziel Alle zur hinteren Tür hinaus', 'ende 450,2512 bis zur hinteren Tür'] }, { id: 'k7', wann: ['seit k6 3', 'los 1', 'nicht nord_'], tu: ['sag held Noch nicht. Es fehlt jemand.'], oft: 12 },
+    { id: 'raus', wann: ['merk montag_raus', 'nah 450 2512 48', 'reihe'], tu: ['merk nord_', 'merk tief_'] },
+    { id: 'b0', wann: ['seit k5 .1', 'merk montag_keller'], tu: ['ziel Bleib bei ihnen und halt sie ruhig', 'ende 450,2600 bis zur Mitte'] }, ...[[4, .26], [9, .3], [14, .34], [19, .3]].map(([t, s], i) => ({ id: 'schwer' + i, wann: ['seit b0 ' + t], tu: ['schlag ' + s] })),
+    { id: 'b1', wann: ['seit b0 12'], tu: ['sag drin3 Der Balken. Seht euch den Balken an.'] }, { id: 'b2', wann: ['seit b0 16'], tu: ['faellt 284 2690 616 2850 34 5', 'sag wart2 Weg von der vorderen Tür! Alle nach hinten!', 'ziel Weg von der vorderen Tür!', 'tipp balken'] },
+    { id: 'b3', wann: ['seit b0 22'], tu: ['fort drin', 'sag held Alle hierher. Zu mir. Zu mir!'] }, { id: 'b4', wann: ['seit b0 25'], tu: ['merk graben_', 'merk hintenzu_', 'schlag .1', 'ziel Grab die hintere Tür frei', 'ende 450,2540 bis zur hinteren Tür', 'sag held Hinten ist noch Luft. Helft mir, mit den Händen!'] },
+    { id: 'spaet', wann: ['getan g0', 'getan g1', 'getan g2', 'reihe'], tu: ['merk nord_', 'merk spaet_'] }, { id: 'spaetlos', wann: ['getan g0', 'getan g1', 'getan g2', 'los 1', 'nicht nord_'], tu: ['sag held Offen! Aber es fehlt noch jemand.'], oft: 12 },
+    /* Die brennende Stadt */
+    { id: 'nord', wann: ['merk nord_'], tu: ['vergiss keller_', 'zug folgt', 'mond .82', 'rein oben', 'setz 450 1084', 'ziel Hinaus aus der Stadt', 'ende 450,850 bis zum Platz', 'punkt', 'brennt 35', 'brennt 36'] },
+    { id: 'n_f', wann: ['seit nord .2', 'nicht spaet_'], tu: ['sag held Zehn nach sechs. So still.'] }, { id: 'n_s', wann: ['seit nord .2', 'merk spaet_'], tu: ['mond .5', 'brennt 27', 'brennt 28', 'brennt 34', 'brennt 37', 'brennt 38', 'brennt 40', 'sag held Es ist halb acht, und es ist hell. Das ist das Feuer.'] },
+    { id: 'gabel', wann: ['nah 450 850 110'], tu: ['sag held Links hinauf zur Eiche. Oder rechts über die Brücke.', 'ziel Links zur Eiche oder rechts zur Brücke', 'ende 170 bis aus der Stadt'] }, { id: 'gab2', wann: ['seit gabel 4', 'nicht spaet_'], tu: ['tipp gabel'] }, { id: 'gab3', wann: ['seit gabel 4', 'merk spaet_'], tu: ['tipp gabelspaet'] },
+    { id: 'w1', wann: ['nah 216 742 46'], tu: ['faellt 162 622 270 706 28 3.6', 'brennt 34', 'sag held Die Wand kommt! Zurück!', 'tipp wand'] }, { id: 'w1b', wann: ['seit w1 6'], tu: ['sag begona Da, Andereño, zwischen den Häusern durch!'] }, { id: 'w2', wann: ['nah 330 556 60'], tu: ['brennt 37', 'sag held Dicht bei mir. In der Mitte bleiben.'] },
+    { id: 'w3', wann: ['nah 216 520 50'], tu: ['faellt 214 396 270 480 26 3.2', 'sag held Links! Ganz links!'] },
+    { id: 'r1', wann: ['nah 660 770 60', 'nicht spaet_'], tu: ['sag held Unter die Bäume. Von Baum zu Baum.'] }, { id: 'r2', wann: ['nah 664 330 60'], tu: ['sag held Die Brücke steht. Kein Kratzer.'] }, { id: 'r3', wann: ['nah 664 640 90', 'merk spaet_'], tu: ['faellt 612 500 676 560 24 3.4', 'sag held Vorsicht, die Mauer!'] },
+    { id: 'eiche0', wann: ['nah 226 262 52', 'los 1', 'nicht montag_luecke'], tu: ['blatt zaehlen'], oft: 16 }, { id: 'brueck0', wann: ['nah 664 116 56', 'los 1', 'nicht montag_luecke'], tu: ['blatt zaehlen'], oft: 16 },
+    { id: 'eiche1', wann: ['nah 226 262 60', 'reihe'], tu: ['aus eiche'] }, { id: 'eiche2', wann: ['nah 226 262 90', 'merk montag_luecke'], tu: ['aus eiche'] }, { id: 'brueck1', wann: ['nah 664 116 60', 'reihe'], tu: ['aus bruecke'] }, { id: 'brueck2', wann: ['nah 664 116 90', 'merk montag_luecke'], tu: ['aus bruecke'] },
+  ],
+  tipps: {
+    gehen: ['Du bist Itziar. Linker Daumen: gehen. Die Kinder kommen in deiner Spur nach.', 'Du bist Itziar. W A S D: gehen. Die Kinder kommen in deiner Spur nach.'],
+    singen: ['SINGEN: Jedes Kind singt seine Zahl. Bleibt eine aus, fehlt dieses Kind. Ist es in der Nähe, antwortet es, und du siehst, woher.', 'F: singen. Jedes Kind singt seine Zahl. Bleibt eine aus, fehlt dieses Kind. Ist es in der Nähe, antwortet es, und du siehst, woher.'],
+    markt: ['Der Markt liegt rechts, durch die Quergasse. Der Unterstand liegt oben links. Wie viel Zeit bleibt, weiß niemand.', 'Der Markt liegt rechts, durch die Quergasse. Der Unterstand liegt oben links. Wie viel Zeit bleibt, weiß niemand.'],
+    bombe: ['Wo der Schatten wächst, schlägt es ein. Weg davon, und weg von den Hauswänden. HINLEGEN nimmt den Kindern die halbe Angst.', 'Wo der Schatten wächst, schlägt es ein. Weg davon, und weg von den Hauswänden. Leertaste: hinlegen, das nimmt den Kindern die halbe Angst.'],
+    los: ['Ein Kind hat sich losgerissen. Es ruft nicht. Sing, dann antwortet es mit seiner Zahl.', 'Ein Kind hat sich losgerissen. Es ruft nicht. Sing (F), dann antwortet es mit seiner Zahl.'],
+    keller: ['Jeder Schlag nimmt den Kindern Mut. Singen gibt ihn zurück, aber hier drin reicht die Luft nicht lange.', 'Jeder Schlag nimmt den Kindern Mut. Singen (F) gibt ihn zurück, aber hier drin reicht die Luft nicht lange.'],
+    balken: ['Der Schatten zeigt, wohin die Decke fällt. Alle nach oben, zur hinteren Tür.', 'Der Schatten zeigt, wohin die Decke fällt. Alle nach oben, zur hinteren Tür.'],
+    gabel: ['Links brennt es, aber der Rauch verdeckt euch. Rechts ist der Himmel frei: Unter den Kronen der Platanen sehen euch die Flieger nicht.', 'Links brennt es, aber der Rauch verdeckt euch. Rechts ist der Himmel frei: Unter den Kronen der Platanen sehen euch die Flieger nicht.'],
+    gabelspaet: ['Die Flieger sind fort. Jetzt ist es das Feuer: Bleibt in der Mitte der Straße.', 'Die Flieger sind fort. Jetzt ist es das Feuer: Bleibt in der Mitte der Straße.'],
+    wand: ['Wo der Schatten liegt, fällt die Wand hin. Danach ist dort kein Weg mehr.', 'Wo der Schatten liegt, fällt die Wand hin. Danach ist dort kein Weg mehr.'],
+    flieger: ['Tiefflieger! Hinlegen oder unter die Bäume. Sie folgen der Straße.', 'Tiefflieger! Hinlegen (Leertaste) oder unter die Bäume. Sie folgen der Straße.'],
+  },
+  ausgaenge: ['eiche', 'bruecke', 'erzaehlt'], tafel: { erzaehlt: ['Hier hört sie auf', 'Ab hier, sagt Itziar, weiß sie es nur aus Erzählungen.'] }, ende: { y: 1262, t: 'an der Tür' },
+  rufe: { losriss: ['held: Bleib da! Bleib bei mir!', 'held: Nein, nicht dorthin!', 'held: Komm zurück!', 'held: Nicht loslassen!'], alleda: ['held: Da bist du ja. Jetzt sind wir alle.', 'held: Alle. Es sind alle da.'], hand: ['held: Komm. Meine Hand. So.', 'held: Ich habe dich.'], luftweg: ['held: Einen Moment. Ich muss atmen.'], heiss: ['held: Zu nah. Weg vom Feuer!'], wund: ['held: Nichts. Es ist nichts. Weiter.', 'held: Nicht hinsehen. Weitergehen.'] },
+  rufen: {},
+  szenen: {
+    fehlen: `
+@ strasse | wart37 l nah hebt | itziar r angst
+> Der Mann mit der Armbinde hält die Tür mit der Schulter auf. Hinter ihm ist es dunkel und voll. Über den Dächern brummt es, und es wird lauter.
+wart37: Andereño, ich muss zumachen. Sind das alle?
+> Du hast eben gesungen. Es waren nicht alle.
+?? Die Kinder hinter dir halten sich am Kittel fest. Was tust du?
+? Hineingehen, mit denen, die da sind. {montag_ohne} -> hinein
+? Noch einmal hinaus und die Fehlenden suchen. {montag_zurueck} -> hinaus
+:hinein
+wart37: Andere bringen sie mit. Da draußen laufen noch genug Leute.
+> Er sagt es freundlich. Er sieht dich dabei nicht an.
+-> ende
+:hinaus
+wart37: Ich lasse sie einen Spalt offen. Beeilen Sie sich.
+> Die Kinder drehen sich mit dir um. Keines fragt, warum.`,
+    luft: `
+@ keller | kind37 l nah angst | itziar r muede
+> Die Kerze brennt klein und blau. Es riecht nach nassem Jutesack und nach Menschen. Zum ersten Mal seit anderthalb Stunden ist draußen nichts zu hören.
+> Der Mann mit der Armbinde hat das Ohr an der hinteren Tür. „Sie sind weg“, sagt einer. „Sie kommen wieder“, sagt eine Frau, die ihren Hut noch aufhat.
+kind37: Andereño, warum knackt das Holz?
+?? Über euch liegen vier Lagen Sandsäcke auf ein paar Balken. Draußen brennt die Stadt, aber es ist still. Was tust du?
+? Jetzt hinaus, solange es still ist. {montag_raus} -> raus
+? Bleiben. Hier sind wenigstens Wände. {montag_keller} -> bleiben
+:raus
+> Du klopfst zweimal in die Hände, wie nach der Pause. Die Köpfe gehen hoch. Es ist zu dunkel, um sie zu zählen.
+-> ende
+:bleiben
+> Du setzt dich so hin, dass du alle berühren kannst, wenn du die Arme ausstreckst. Dann fängt es wieder an, und es ist ein anderer Ton als vorher. Tiefer.`,
+    zaehlen: `
+@ strasse rauch | glut 78 60 s60 | kind37 30 traurig | itziar r nah angst
+> Hier ist Gras. Hier brennt nichts. Du drehst dich um und zählst, und dann zählst du noch einmal von der anderen Seite.
+> Das letzte Kind hält die Hand noch nach hinten, als ginge dort jemand.
+?? Hinter euch ist die Straße, durch die ihr gekommen seid. Was tust du?
+? Noch einmal zurück. {montag_zurueck} -> zurueck
+? Diese hier in Sicherheit bringen. {montag_luecke} -> weiter
+:zurueck
+> „Ihr kommt mit“, sagst du, denn hier steht niemand, bei dem du sie lassen könntest.
+-> ende
+:weiter
+> Du gehst als Letzte. So siehst du alle, die vor dir sind, und niemand sieht dich.`,
+  },
+};
 /* ===== ZU FUSS: Schnittstelle ===== */
 /* Was am Ende in die Geschichte geht: Tatsachen und Zahlen für die Meldung. Was ein Einsatz daraus macht, steht bei ihm (bericht) */
 function bericht(S, aus = S.aus) {
   const w = { ...S.w }, min = Math.max(1, Math.round(S.t / 10)); S.D.bericht?.(S, w, aus);
-  return { w, zahl: { zeit: min, schuesse: S.schuesse, tote: S.gefallen, wunden: S.held.wunden, gesehen: S.alarme, heil: S.heil || 0, verloren: S.verloren || 0, zahl: S.z?.n || 0 } };
+  return { w, zahl: { zeit: min, schuesse: S.schuesse, tote: S.gefallen, wunden: S.held.wunden, gesehen: S.alarme, heil: S.heil || 0, verloren: S.verloren || 0, zahl: S.z?.n || 0, ...S.D.zahlen?.(S) } };
 }
 K2.boden = { neuerEinsatz, tick, sichere, lade, Karte, EINSAETZE, WAFFE, HOCH, STOFF, hell, abst, leuchtet, haltungFuer, zielpunkt, bericht, starte, zeig, ab, zieh, los, abbruch, taste, zurueck, get lauf() { return A; } };
 })();

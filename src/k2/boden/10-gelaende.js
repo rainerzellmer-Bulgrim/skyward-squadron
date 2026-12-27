@@ -33,7 +33,7 @@ const VERT = 'attribute vec2 a;varying vec2 uv;void main(){uv=vec2(a.x*.5+.5,.5-
 class Gelaende {
   constructor(S) { this.neu(S); }
   neu(S) {
-    const K = this.k = S.karte; this.D = S.D; this.masse = 1; this.stand = 0; this.nk = S.neu.length; this.ns = S.schnitte.length;
+    const K = this.k = S.karte; this.D = S.D; this.masse = 1; this.stand = 0; this.nk = S.neu.length; this.ns = S.schnitte.length; this.nh = (S.heb || []).length;
     this.c = this.c || W2.leinwand(480, 800); let gl = this.gl; if (gl === undefined) { try { gl = this.c.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' }); } catch { gl = null; } if (!gl?.createShader || !gl.getExtension) gl = null; }
     this.H = new Uint8Array(K.nx * K.ny * 4); this.B = new Uint8Array(K.nx * K.ny * 4); this.rechne(0, 0, K.nx - 1, K.ny - 1);
     this.t = this.t || W2.leinwand(1, 1); const zb = this.zb = gl && gl.getParameter(gl.MAX_TEXTURE_SIZE) < K.h * ZB ? gl.getParameter(gl.MAX_TEXTURE_SIZE) / K.h : ZB; this.t.width = Math.round(K.w * zb); this.t.height = Math.round(K.h * zb);
@@ -84,7 +84,7 @@ class Gelaende {
   }
   /* Zeichnet den Ausschnitt ab (kx, ky), w × h Spielpunkte, auf den Bildschirm */
   zeig(k, S, kx, ky, w, h, bw, bh) {
-    this.blick(S); while (this.nk < S.neu.length) this.einschlag(S.neu[this.nk++]); while (this.ns < S.schnitte.length) this.schnitt(S.schnitte[this.ns++]);
+    this.blick(S); while (this.nk < S.neu.length) this.einschlag(S.neu[this.nk++]); while (this.ns < S.schnitte.length) this.schnitt(S.schnitte[this.ns++]); while (this.nh < (S.heb || []).length) { const [a, b, c, d] = S.heb[this.nh++]; this.flicken((a + c) / 2, (b + d) / 2, Math.max(c - a, d - b) / 2 + 40); }
     if (!this.gl || this.weg) return this.zeig2d(k, S, kx, ky, w, h, bw, bh);
     const gl = this.gl, c = this.c, m = Math.min(DPR, 1.5) * this.masse, W_ = Math.round(bw * m), H_ = Math.round(bh * m), u = this.u; if (c.width !== W_ || c.height !== H_) { c.width = W_; c.height = H_; } gl.viewport(0, 0, W_, H_);
     const mx_ = kx + w / 2, my_ = ky + h / 2, nah_ = S.D.ohne ? l => 1 + (Math.max(0, Math.hypot(l.x - mx_, (l.y - my_) * .7) - 130) / 90) ** 2 : () => 1; this.bind(3); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 256, 64, gl.LUMINANCE, gl.UNSIGNED_BYTE, this.V); const q = [...S.lichter].filter(l => l.k > .01).sort((a, b) => b.k * b.r / nah_(b) - a.k * a.r / nah_(a)).slice(0, 4), L = new Float32Array(16), Lk = new Float32Array(4); q.forEach((l, i) => { L.set([l.x, l.y, l.z, l.r * 1.12], i * 4); Lk[i] = l.k * (l.art === 'leucht' ? .8 : l.art === 'blitz' ? 1.05 : .95); });

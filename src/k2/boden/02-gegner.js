@@ -48,7 +48,7 @@ function gegnerTick(S, e, dt) {
   e.licht = hell(S, e.x, e.y, boden(S, e) + e.hoch * .8); const siehtMich = m => { const d = abst(m, e); return d < 105 + 640 * e.licht && K.frei(m.x, m.y, auge(S, m) + (m === h && !m.zielt ? 3 : 0), e.x, e.y, boden(S, e) + e.hoch * .9); }, s = !h.tot && (e.fried ? abst(h, e) < (e.seh || (S.D.tag ? 900 : 210)) : siehtMich(h)) || g.da && !g.fort && !h.zieht && siehtMich(g); e.sicht = klemm(e.sicht + (s ? dt * 6 : -dt * 2.2), 0, 1); if (s) e.gemerkt = S.t;
   if (e.liegt) { e.v = 0; e.lage = 'liegt'; e.hoch += (6 - e.hoch) * Math.min(1, dt * 7); return; }
   if (e.spitzel && e.zustand !== 'kampf') return spitzelTick(S, e, dt);
-  if (e.zustand === 'flieht') { const a = Math.atan2(e.y - h.y + 260, e.x - h.x), x = klemm(e.x + Math.cos(a) * 90, 30, K.w - 30); lauf(S, e, x, e.y + Math.sin(a) * 90 + 30, TEMPO.renn, dt); if (e.y > K.h - 40 || abst(e, h) > 560 && e.sicht < .1) { e.fort = 1; regie(S, 'weg'); } e.hoch += (24 - e.hoch) * Math.min(1, dt * 8); e.lage = 'steht'; return; }
+  if (e.zustand === 'flieht') { const auf = S.D.flucht ? -1 : 1, a = Math.atan2(e.y - h.y + 260 * auf, e.x - h.x), x = klemm(e.x + Math.cos(a) * 90, 30, K.w - 30); lauf(S, e, x, e.y + Math.sin(a) * 90 + 30 * auf, TEMPO.renn, dt); if (e.y > K.h - 40 || auf < 0 && e.y < (e.bisy || 40) || abst(e, h) > 560 && e.sicht < .1) { e.fort = 1; regie(S, 'weg'); } e.hoch += (24 - e.hoch) * Math.min(1, dt * 8); e.lage = 'steht'; return; }
   if (e.zustand === 'haende') { e.v = 0; e.lage = 'kniet'; e.hoch += (17 - e.hoch) * Math.min(1, dt * 8); drehe(e, Math.atan2(h.y - e.y, h.x - e.x), dt, 3); if (e.seit > 4 && (abst(e, h) > 190 || e.seit > 14)) { e.zustand = 'flieht'; S.verschont++; } return; }
   /* Handgranate in der Nähe: weg da */
   const b = S.bomben.find(b => b.art === 'mills' && b.liegt && b.t > .75 && Math.hypot(b.x - e.x, b.y - e.y) < 90); if (b && !e.fix) { if (!b.gerufen) { b.gerufen = 1; S.rufT = -9; ruf(S, e, 'Bomb!'); } const a = Math.atan2(e.y - b.y, e.x - b.x); lauf(S, e, e.x + Math.cos(a) * 60, e.y + Math.sin(a) * 60, TEMPO.renn, dt); e.lage = 'steht'; e.hoch += (20 - e.hoch) * Math.min(1, dt * 8); e.merk = 1; return; }
@@ -56,7 +56,7 @@ function gegnerTick(S, e, dt) {
   if (e.mut < .36 && e.zustand === 'kampf') { if (abst(e, h) < 170 && e.sicht > .5 && zuf(S) < .7) { e.zustand = 'haende'; e.seit = 0; S.rufT = -9; ruf(S, e, eines(S, 'haende')); regie(S, 'haende'); } else { e.zustand = 'flieht'; ruf(S, e, eines(S, 'weg')); } S.geflohen++; return; }
   e.mut = Math.min(1, e.mut + dt * .008);
   /* Sehen */
-  if (!e.fried && (e.warte <= 0 || e.zustand !== 'kampf')) { let r = h.tot ? 0 : bemerkt(S, e, h), wen = h; if (g.da && !g.fort) { const q = bemerkt(S, e, g) * (g.feuert ? 2 : .8); if (q > r) { r = q; wen = g; } } if (S.gspur) for (const p of gaeste(S)) if (abst(p, e) < 420) { const q = bemerkt(S, e, p); if (q > r) { r = q; wen = p; } }
+  if (!e.fried && (e.warte <= 0 || e.zustand !== 'kampf')) { let r = h.tot ? 0 : bemerkt(S, e, h), wen = h; if (g.da && !g.fort) { const q = bemerkt(S, e, g) * (g.feuert ? 2 : .8); if (q > r) { r = q; wen = g; } } if (S.kam) for (const p of S.kam) if (!p.aus && !p.fort) { const q = bemerkt(S, e, { ...p, auffaellig: .55, licht: .8 }) * .9; if (q > r) { r = q; wen = p; } } if (S.gspur) for (const p of gaeste(S)) if (abst(p, e) < 420) { const q = bemerkt(S, e, p); if (q > r) { r = q; wen = p; } }
     if (e.zustand === 'kampf') { if (r > (frie ? S.D.tarn ? .3 : .45 : .05)) { Object.assign(S.trupps[e.trupp], { x: wen.x, y: wen.y, t: S.t, wen: wen.id }); e.sah = S.t; } }
     else { e.merk = klemm(e.merk + (r > (frie ? .08 : .03) ? r * dt : -dt * .09), 0, 1); e.schaut = r; if (e.merk >= 1) return alarm(S, e, wen.x, wen.y, wen.id); if (e.merk > .42 && r > .03) horch(S, e, wen.x + zuf2(S) * 20, wen.y + zuf2(S) * 20); } }
   const licht = leuchtet(S);
@@ -84,7 +84,7 @@ function jagd(S, e, dt) {
   if (lauf(S, e, T.x, T.y, TEMPO.jagd, dt)) drehe(e, e.a + Math.sin(S.t * 3 + e.nr) * 2, dt, 3); return [24, 'steht'];
 }
 function kampf(S, e, dt, W) {
-  const T = S.trupps[e.trupp], z = T.wen === 'egon' && !S.egon.fort ? S.egon : S.held, d = Math.hypot(T.x - e.x, T.y - e.y), alt = S.t - T.t, a = Math.atan2(T.y - e.y, T.x - e.x); e.dt = (e.dt || 0) + dt;
+  const T = S.trupps[e.trupp], z = kamZiel(S, T.wen), d = Math.hypot(T.x - e.x, T.y - e.y), alt = S.t - T.t, a = Math.atan2(T.y - e.y, T.x - e.x); e.dt = (e.dt || 0) + dt;
   if (z.tot || alt > 15 && !e.fix || alt > 8 && e.fix) { e.zustand = e.fix ? 'wacht' : 'such'; e.ziel = { x: T.x, y: T.y }; e.seit = 0; e.merk = .5; e.deckung = null; if (zuf(S) < .5) ruf(S, e, eines(S, 'verloren')); return [15, 'kniet']; }
   if (e.warte > 0) { e.v *= .8; drehe(e, a, dt, 5); return [15, 'kniet']; }
   if (e.druck > .62) { e.v *= .7; e.zt = 0; if (zuf(S) < dt * .25) ruf(S, e, eines(S, 'unten')); if (e.deckung && !e.fix && Math.hypot(e.deckung.x - e.x, e.deckung.y - e.y) > 9) lauf(S, e, e.deckung.x, e.deckung.y, TEMPO.kriech, dt); return [5, 'liegt']; }
@@ -100,7 +100,7 @@ function kampf(S, e, dt, W) {
   if (e.pause > 0) { e.pause -= dt; return [W.salve ? HOCH[l] : 6, W.salve ? l : 'liegt']; }
   if (e.hoch < HOCH[l] - 3) return [HOCH[l], l]; e.zt = (e.zt || 0) + dt;
   if (e.zt > W.ziel * (alt > .6 ? 1.5 : 1) && e.takt <= 0 && Math.abs(winkel(a - e.a)) < .12) {
-    const st = W.streu * (1 + e.druck * 1.4) * ((z.licht || 0) < .22 ? 1.5 : 1) * (alt > .6 ? 1.6 : 1) * (z.v > 60 ? 1.25 : 1) * (S.w.hart ?? 1); feuer(S, e, e.waffe, e.a + zuf2(S) * st, T.x, T.y, zz + zuf2(S) * d * .02); e.takt = W.takt;
+    const st = (W.fstreu || W.streu) * (1 + e.druck * 1.4) * ((z.licht || 0) < .22 ? 1.5 : 1) * (alt > .6 ? 1.6 : 1) * (z.v > 60 ? 1.25 : 1) * (S.w.hart ?? 1); feuer(S, e, e.waffe, e.a + zuf2(S) * st, T.x, T.y, zz + zuf2(S) * d * .02); e.takt = W.takt;
     if (W.salve) { e.salve = (e.salve ?? (W.salve[0] + zuf(S) * (W.salve[1] - W.salve[0]) | 0)) - 1; e.mag--; if (e.mag <= 0) { e.laedt = W.laden; S.rufT = -9; ruf(S, e, eines(S, 'laden')); regie(S, 'trommel'); } if (e.salve <= 0) { e.salve = undefined; e.pause = W.pause + zuf(S) * .7; } } else { e.zt = 0; e.pause = W.takt * .6 + zuf(S) * 1.1; }
   }
   return [HOCH[l], l];

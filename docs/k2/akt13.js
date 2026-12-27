@@ -22,6 +22,7 @@ const LUEGE = f => `
 `;
 K2.akt({ nr: 13, titel: 'Der Fragebogen', zeit: '1945-06..1955', frage: 'Bemerkungen',
 fakten: {
+  mahnung_zurueck: 'Du hast ein Buch aus Madrid nach achtzehn Jahren zurückgegeben, samt der Kugel.', mahnung_wartet: 'Du hast ein Buch aus Madrid, das du erst zurückgibst, wenn Franco weg ist.', mahnung_seite: 'In deinem Regal steht ein Kant mit einer Kugel darin.',
   rheindorf: 'Auf deinem Fensterbrett steht eine Brandbombe aus Guernica, die nicht gebrannt hat.', nummern: 'In deiner Schublade liegt die Nummer, mit der Ruth 1939 nach England gefahren ist.',
   nanni_zeuge54: 'Du hast 1954 beim Entschädigungsamt für Nanni ausgesagt, was in Marzahn geschah.', nanni_eis54: 'Du hast 1954 im Entschädigungsamt den Sachverständigen gefragt, ob ihm 1936 sein Eis geschmeckt hat.', nanni_stumm54: 'Du hast 1954 im Entschädigungsamt nichts gesagt.',
   wachbuch_ganz50: 'Du hast 1950 das Wachbuch vor Gericht gelegt, ganz, mit Willis Namen darin.', willi_aussage50: 'Willi hat 1950 vor Gericht gesagt, dass er an der Tür stand.', wachbuch_seiten50: 'Du hast 1950 elf Seiten aus dem Wachbuch getrennt, bevor du es abgegeben hast.',
@@ -329,6 +330,36 @@ zabel50: Er hat auch nie danach gefragt.
 :nachwort
 # Was davon stimmt
 > Der Prozess dauerte vom 5. Juni bis zum 19. Juli 1950. Das Landgericht in Ost-Berlin verurteilte fünfzehn Männer zum Tode, sechs wurden 1951 hingerichtet. Viele Verurteilte lebten in der Bundesrepublik, die sie nicht auslieferte. Das Wachbuch, Willis Aussage und Frau Zabel sind erfunden.
+` },
+{ id: 'mahnung54', ort: 'Berlin', art: 'folge', zeit: '1954-03..1954-10', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.ausland & !bei.england', t: `
+# Überfällig
+@ stube | cath54 l nah +koffer | du r nah
+> Ein Herr mit Regenschirm steht vor der Tür. Er hat graue Schläfen und lehrt in Cambridge Philosophie. Er spricht jetzt sehr gutes Deutsch, und ein Bier bestellen kann er auch.
+cath54: Es geht um ein Buch.
+@ stube +tisch | cath54 l nah +buch | du r nah
+> Er wickelt es aus einem Handtuch. Kant, Kritik der reinen Vernunft. In der Mitte ist ein Loch, das vorn sauber ist und hinten nicht mehr da. Er hat es 1937 im Rucksack nach England getragen. Beim Zoll hat man ihn gefragt, ob das Absicht sei.
+{wenn leihschein_echt}cath54: Und das hier kam im Februar. An meine Universität, denn Ihre Adresse gibt es nicht mehr.
+{wenn leihschein_echt}> Eine Karte der Bibliothek von Madrid, höflich und gestempelt: Der Leser Wieland, Hannes, sei mit der Rückgabe eines Bandes seit siebzehn Jahren im Verzug.
+{wenn leihschein_kant}cath54: Und das hier kam im Februar. Es ist der dritte Versuch.
+{wenn leihschein_kant}> Eine Karte der Bibliothek von Madrid, adressiert an Herrn Immanuel Kant, Königsberg. Sie ist dreimal zurückgekommen. Beim dritten Mal trägt sie einen russischen Stempel, denn Königsberg heißt jetzt Kaliningrad. Jemand hat mit der Hand dazugeschrieben: verstorben.
+{wenn leihschein_leer}cath54: Und das hier kam im Februar. An mich, denn ich habe damals für Sie unterschrieben.
+{wenn leihschein_leer}> Eine Karte der Bibliothek von Madrid, höflich und gestempelt. Ein Deutscher, unbekannt, sei mit der Rückgabe eines Bandes seit siebzehn Jahren im Verzug.
+> In Madrid regiert noch immer Franco. Die Fakultät ist wieder aufgebaut, und an die Kämpfe darf dort nichts erinnern.
+?? „Ich habe versprochen, es zurückzubringen“, sagt Cathcart. „Aber es ist Ihr Buch. Was machen wir?“
+? Zurückschicken, mit der Kugel darin. {mahnung_zurueck, ruf_grund +1} -> zurueck
+? Erst zurückgeben, wenn man in Madrid wieder alles lesen darf. {mahnung_wartet} -> wartet
+? Behalten. „Das Ding hat für mich gearbeitet.“ {mahnung_seite} -> seite
+:zurueck
+@ amt +tisch | beamter l nah +buch | du r nah
+> Auf der Post will der Beamte wissen, was darin ist. Ein Buch, sagst du. Er schüttelt es. Es klappert.
+> Im Sommer kommt eine Karte aus Madrid. Der Band sei eingegangen, in beschädigtem Zustand. Man sehe von einer Gebühr ab. Darunter steht mit Bleistift, sehr klein, ein Wort, das nicht zum Vordruck gehört: Gracias.
+-> ende
+:wartet
+> „Das kann dauern“, sagt Cathcart. Ihr setzt zusammen einen Brief auf, mit einer Bitte um Fristverlängerung. Als Grund gebt ihr an: die Umstände.
+> Er unterschreibt, du unterschreibst. Eine Antwort kommt nie. Ihr habt also Zeit.
+-> ende
+:seite
+> Cathcart schlägt es auf und liest dir die Zeile vor, in der die Kugel stehen geblieben ist. Es ist ein sehr langer Satz. „Kein Wunder“, sagt er. „Da bin ich auch nie weitergekommen.“
 ` },
 { id: 'nanni54', ort: 'Berlin', art: 'folge', zeit: '1954-05..1954-08', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.ausland & !bei.england', t: `
 # Drei Wasserhähne
@@ -863,6 +894,9 @@ bittender: Nur ein paar Zeilen für die Kammer. Dass ich im Grunde immer dagegen
 = brief
 @ klasse | itziar l +brief | kind mr | kind r
 ~ Sie erinnern sich vielleicht an das Lazarett [kam.rep ? in Barcelona | bei Bilbao]. Ich unterrichte wieder. In der Klasse sind achtzehn. Ein Kind hat gefragt, ob Flieger Namen haben. Ich habe gesagt, ich kenne einen.
+{wenn montag_ohne}~ Von den beiden, die damals auf dem Markt bei den Kälbern standen, weiß ich es jetzt. Eine Frau hat sie unter ihrem Karren festgehalten. Im Mai sind sie mit dem Schiff nach England gekommen. Peio ist geblieben, in Wales. Er spielt Fußball und schreibt mir auf Englisch.
+{wenn montag_luecke}~ Von dem Kind, das ich auf dem Weg aus der Stadt verloren hatte, weiß ich es jetzt. Es ist hinter einer anderen Klasse hergelaufen, weil die auch gesungen hat. Im Mai kam es mit dem Schiff nach England. Es ist jetzt größer als ich und schreibt mir auf Englisch.
+{wenn montag_markt & !montag_luecke}~ Vier und Sieben, die ich damals vom Markt geholt habe, sind beide in England geblieben. Vier hat ein Bild geschickt, darauf steht er neben einem Kalb.
 ~ Itziar Olabarri
 ?? Schreibst du der Lehrerin aus Guernica zurück?
 ? Ja. {itziar_antwort #brief, itziar_brief #brief, schuld -1}
