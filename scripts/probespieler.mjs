@@ -249,7 +249,59 @@ const WERK40 = ({ licht = 1, hoert = 1, klopft = 0, nische = 1 } = {}) => (S, E,
   if (an(324, 124, 12)) tu(); return 1;
 };
 const WE = { leise: { ein: 'werk', je: WERK40(), weg: [[310, 300]], wahl: { jules: '', tuer: '', hinter: '' }, soll: 'werk' }, warnt: { ein: 'werk', je: WERK40({ klopft: 1, hoert: 0 }), weg: [[310, 300]], wahl: { jules: '', tuer: 'werk_gewarnt', hinter: '' }, soll: 'werk' }, feucht: { ein: 'werk', je: WERK40({ klopft: 1 }), weg: [[310, 300]], wahl: { jules: '', tuer: 'werk_feucht', hinter: '' }, soll: 'oben' }, gang: { ein: 'werk', je: WERK40({ nische: 0 }), weg: [[310, 300]], wahl: { jules: '', tuer: '', hinter: '' }, soll: 'werk', offen: 1 }, stur: { ein: 'werk', je: WERK40({ licht: 0, hoert: 0 }), weg: [[310, 300]], wahl: { jules: '', tuer: '', hinter: '' }, soll: '' } };
-export const LAGEN = { dach: DA, werk: WE, glas: GL, hundert: HUNDERT, dorf: DORF, minute: MINUTE, licht: LICHT, etage: ETAGE, schatten: SCHATTEN, seite350: SEITE350, montag: MO };
+/* „À terre!“ (Landstraße 1940): ruft (warnt die anderen), holt (geht zurück), hilft (hebt den Karren an) */
+const STR40 = ({ ruft = 1, holt = 1, hilft = 1, graben = 1 } = {}) => (S, E, geh, dist) => {
+  const h = S.held, w = S.w, F = S.fl, such = S.such_ ??= wegsucher(S, 10), an = (x, y, r = 12, v = .8) => { if (dist(x, y) < r) return 1; if (h.liegt) E.runter = 1; geh(...such(x, y), v); return 0; }, tu = () => { if (h.liegt) E.runter = 1; else if (!S.tut) E.arbeit = 1; }, G = Math.abs(h.x - 314) < Math.abs(h.x - 586) ? 314 : 586;
+  if (F?.an && F.l < 230) { if (ruft && F.n !== S.rn_ && F.l > -960 && (S.arg || 0) < .6) { E.ruf = 1; S.rn_ = F.n; } if (graben) { if (Math.abs(h.x - G) > 6 && h.y > 430) { if (h.liegt) E.runter = 1; geh(G, h.y - 4, 1); } else if (!h.liegt) E.runter = 1; } return 1; }
+  const B = S.bomben.find(b => dist(b.x, b.y) < 190); if (B && graben) { if (Math.abs(h.x - G) > 6 && h.y > 430) { if (h.liegt) E.runter = 1; geh(G, h.y + 20, 1); } else if (!h.liegt) E.runter = 1; return 1; }
+  if (h.liegt && !S.gz_) { S.gz_ = S.t; } if (h.liegt) { if (S.t - S.gz_ > .4) { E.runter = 1; S.gz_ = 0; } return 1; } S.gz_ = 0;
+  if (hilft && w.fuhre_ && S.getan.fuhre === undefined) { if (an(462, 2276, 14)) tu(); return 1; } if (w.wasser_pumpt && S.getan.pumpe === undefined) { if (an(290, 1740, 14)) tu(); return 1; }
+  if (h.y < 2000 && !w.wasser_ && hilft) { an(300, 1730, 16); return 1; } if (h.y > 1420) { an(410, h.y > 2380 ? 2360 : 1400, 14, .8); return 1; } if (!w.sperre_) { an(410, 1372, 14, .6); return 1; }
+  if (w.zurueck_ && S.getan.lustig === undefined) { if (an(420, 800, 14, 1)) tu(); return 1; } an(450, h.y > 480 ? 440 : 20, 14, 1); return 1;
+};
+const ST40 = { ruft: { ein: 'strasse', je: STR40(), weg: [[450, 30]], wahl: { wasser: 'wasser_pumpt', sperre: '', bruecke: 'strasse_vor' }, soll: 'bruecke' }, holt: { ein: 'strasse', je: STR40(), weg: [[450, 30]], wahl: { wasser: 'strasse_wasser', sperre: 'strasse_wahr', bruecke: 'strasse_zurueck' }, soll: 'bruecke', offen: 1 }, stumm: { ein: 'strasse', je: STR40({ ruft: 0, hilft: 0 }), weg: [[450, 30]], wahl: { wasser: '', sperre: '', bruecke: 'strasse_vor' }, soll: 'bruecke', offen: 1 }, stur: { ein: 'strasse', je: STR40({ ruft: 0, hilft: 0, graben: 0 }), weg: [[450, 30]], wahl: { wasser: '', sperre: '', bruecke: 'strasse_vor' }, soll: '' } };
+/* „Brandwache“ (Coventry 1940): sand (löscht, was er erreicht), klopft (horcht erst am linken Haufen), sucht (gräbt überall), stur (geht nur hinauf) */
+const BRAND40 = ({ loescht = 1, haelt = 1, folge = ['1'], weicht = 1 } = {}) => (S, E, geh, dist) => {
+  const h = S.held, w = S.w, such = S.such_ ??= wegsucher(S, 10), an = (x, y, r = 14, v = .9) => { if (dist(x, y) < r) return 1; if (h.liegt) E.runter = 1; geh(...such(x, y), v); return 0; }, tu = () => { if (h.liegt) E.runter = 1; else if (!S.tut) E.arbeit = 1; };
+  if (weicht) { const B = S.bomben.find(b => dist(b.x, b.y) < 170); if (B && !w.wasser_) { if (dist(B.x, B.y) < 120) { const a = Math.atan2(h.y - B.y, h.x - B.x); geh(klemm_(h.x + Math.cos(a) * 60, 316, 484), h.y + Math.sin(a) * 60, 1); } else if (!h.liegt) E.runter = 1; return 1; } if (h.liegt && !B) { E.runter = 1; return 1; } const N = (S.neigt || []).find(q => h.x > q.r[0] - 26 && h.x < q.r[2] + 26 && h.y > q.r[1] - 26 && h.y < q.r[3] + 26); if (N) { geh(N.r[2] + 60, h.y, 1); return 1; } }
+  if (!w.wasser_ && !w.trocken_) { if (!loescht) { an(400, 1720); return 1; } const f = S.eb.l.filter(b => !b.aus && b.y > 1690).sort((p, q) => dist(p.x, p.y) - dist(q.x, q.y))[0]; if (!f) { an(400, S.er.s3 ? 1760 : S.er.s2 ? 1960 : 2240); return 1; } if (!h.traegt) { const e = S.D.sand.eimer.reduce((a, b) => dist(...a) + Math.hypot(a[0] - f.x, a[1] - f.y) < dist(...b) + Math.hypot(b[0] - f.x, b[1] - f.y) ? a : b); if (an(e[0], e[1], 26)) tu(); return 1; } if (an(f.x, f.y, 28)) tu(); return 1; }
+  if (w.wasser_) { if (!haelt) { an(400, 1560); return 1; } if (an(400, 1470, 22)) tu(); return 1; }
+  if (!w.haende_) { an(440, 1030); return 1; }
+  if (!w.brand_keller && !w.brand_still) { const O = { 1: [312, 640], 2: [496, 660], 3: [426, 466] }, n = folge.find(i => S.getan['hoer' + i] === undefined || S.getan['grab' + i] === undefined); if (!n) { return 1; } if (an(...O[n], 20)) tu(); return 1; }
+  an(400, 146, 12, .6); return 1;
+};
+const klemm_ = (x, a, b) => Math.max(a, Math.min(b, x)), BR40 = Object.fromEntries(Object.entries({ klopft: { folge: ['1'] }, sucht: { folge: ['2', '3', '1'] }, ohne: { loescht: 0, haelt: 0, folge: ['1'] }, stur: { loescht: 0, haelt: 0, folge: ['2', '3'], weicht: 0 } }).map(([k, o]) => [k, { ein: 'brandwache', je: BRAND40(o), weg: [[400, 60]], wahl: { keller: k === 'sucht' ? 'brand_luege' : 'brand_wahr' }, soll: 'morgen', offen: k === 'stur' }]));
+/* „Unter den Ölbäumen“ (Kreta 1941): links (am Steinhaus vorbei, nur Pistole), rot (holt die Maschinenpistole von der offenen Terrasse), allein (lässt ihn liegen), stur (geradeaus) */
+const OEL40 = ({ weg = 'links', bahr = 1, schiesst = 1, stur = 0 } = {}) => (S, E, geh, dist) => {
+  const h = S.held, w = S.w, such = S.such_ ??= wegsucher(S, 12), auf = () => { if (h.liegt) E.runter = 1; }, an = (x, y, r = 14, v = .62) => { if (dist(x, y) < r) return 1; auf(); geh(...such(x, y), v); return 0; }, tu = () => { if (h.liegt) auf(); else if (!S.tut) E.arbeit = 1; };
+  if (stur) { an(430, 60, 14, 1); return 1; }
+  const G = S.leute.filter(m => m.ki && da_(m) && !m.fried && m.zustand !== 'haende' && m.zustand !== 'flieht' && m.sicht > .3).sort((p, q) => dist(p.x, p.y) - dist(q.x, q.y)), K = G.filter(m => m.zustand === 'kampf'), z = K[0] || G[0], P = h.mag + h.vorrat > 0;
+  if (z && P && schiesst && (K.length && dist(z.x, z.y) < (h.waffe === 'p38' ? 330 : 440) || dist(z.x, z.y) < 120)) { if (!h.liegt && dist(z.x, z.y) > 80 && !S.neulich_) { E.runter = 1; S.neulich_ = 1; } E.zielt = 1; E.za = Math.atan2(z.y - h.y, z.x - h.x); if (h.zielt > .7) E.schuss = 1; S.ks_ = S.t; return 1; } S.neulich_ = 0;
+  if (h.wunden > 0 && h.verband > 0 && !K.length) { E.verband = 1; if (!h.liegt && S.t - (S.vl_ || -9) > 6) { E.runter = 1; S.vl_ = S.t; } if (h.liegt) { S.vz_ = (S.vz_ || 0) + 1; if (S.vz_ < 260) return 1; } } S.vz_ = 0;
+  const nahe = G.find(m => dist(m.x, m.y) < 210); if (nahe && P && !K.length && S.t - (S.ws_ || -99) > 14) { S.ws_ = S.t; S.wa_ = S.t + 7; } if (S.t < (S.wa_ || 0)) { if (!h.liegt) E.runter = 1; return 1; }
+  if (bahr && S.getan.schneiden === undefined) { if (an(236, 1974, 24)) tu(); return 1; }
+  if (S.getan.gelb === undefined && weg !== 'allein' && h.y > 1700) { if (an(640, 1812, 24)) tu(); return 1; }
+  if (weg === 'rot') { if (S.getan.rot === undefined) { if (an(428, 1412, 30, 1)) tu(); return 1; } }
+  if (h.y > 1250) { an(weg === 'rot' ? 330 : 110, weg === 'rot' ? 1230 : h.y > 1560 ? 1500 : 1230, 16); return 1; } if (weg !== 'rot' && !w.alter_ && h.y > 1100) { an(184, 1130, 20); return 1; }
+  if (h.y > 930) { an(210, 915, 14); return 1; } if (S.getan.heben === undefined) { if (an(512, 812, 20)) tu(); return 1; }
+  if (!w.rief_ && h.y < 640) { if (S.t - (S.rz_ || -9) > 2) { E.ruf = 1; S.rz_ = S.t; } }
+  if (w.rief_ || h.y > 625) an(w.oliven_lass ? 430 : 400, w.rief_ ? 90 : 560, 12, w.oliven_lass ? .8 : .5); return 1;
+};
+const da_ = m => !m.tot && !m.fort, OL40 = Object.fromEntries(Object.entries({ links: {}, rot: { weg: 'rot' }, allein: { weg: 'allein', bahr: 0 }, stur: { stur: 1 } }).map(([k, o]) => [k, { ein: 'oliven', je: OEL40(o), weg: [[430, 60]], wahl: { alter: k === 'allein' ? 'oliven_wasser' : 'oliven_gruss', fremder: k === 'allein' ? 'oliven_lass' : 'oliven_fremder', kalle: k === 'allein' ? 'oliven_lass' : 'oliven_kalle' }, soll: k === 'stur' ? '' : 'bett', offen: k === 'stur' || k === 'rot' }]));
+/* „Niemand“ (Kreta, Juni 1941): herde (klopft an drei Türen), glocke (läutet), ohne (ohne Ziegen hinauf), stur */
+const NIE41 = ({ herde = 1, glocke = 0, stur = 0 } = {}) => (S, E, geh, dist) => {
+  const h = S.held, w = S.w, such = S.such_ ??= wegsucher(S, 10), an = (x, y, r = 14, v = .62) => { if (dist(x, y) < r) return 1; geh(...such(x, y), v); return 0; }, tu = () => { if (!S.tut) E.arbeit = 1; }, rudel = () => S.leute.filter(m => m.ziege && da_(m) && dist(m.x, m.y) < 70).length;
+  if (stur) { an(450, 60, 14, 1); return 1; }
+  const wer = S.leute.find(m => m.zustand === 'kampf' && dist(m.x, m.y) < 260); if (wer) { const a = Math.atan2(h.y - wer.y, h.x - wer.x); geh(Math.max(60, Math.min(840, h.x + Math.cos(a) * 90)), h.y + Math.sin(a) * 90 - 20, 1); return 1; }
+  if (herde && S.getan.gatter === undefined) { if (an(296, 2694 - 60, 18)) { tu(); } return 1; }
+  if (w.herde_ && (S.hd_ === 'folgt') && rudel() < 3 && S.t - (S.pz_ || -99) > 3) { E.ruf = 1; S.pz_ = S.t; S.pw_ = S.t + 2.4; } if (S.t < (S.pw_ || 0)) return 1;
+  if (!herde && !w.alt_) { const nah = S.leute.some(m => m !== h && da_(m) && !m.ziege && !m.gast && dist(m.x, m.y) < 300), flach = h.lage === 'liegt'; if (nah !== flach && S.t - (S.rn_ || -9) > 1.2) { E.runter = 1; S.rn_ = S.t; return 1; } if (nah && S.leute.some(m => m !== h && da_(m) && !m.ziege && !m.gast && dist(m.x, m.y) < 150)) return 1; }
+  const v = w.herde_ ? .5 : .62; if (!herde && !w.alt_ && h.y > 1490) { an(44, h.y > 2700 ? 2690 : h.y > 2250 ? 2230 : h.y > 1920 ? 1900 : h.y > 1700 ? 1660 : 1470, 14, .5); return 1; } if (!w.dorf_) { an(...(h.y > 2460 ? [380, 2440] : h.y > 2200 ? [400, 2180] : h.y > 1920 ? [370, 1900] : [410, 1630]), 14, v); return 1; } if (!w.alt_) { if (an(200, 1474, 18)) tu(); return 1; }
+  if (!w.weckt_) return 1; if (glocke && !w.niemand_glocke) { if (an(730, 1240, 22)) tu(); return 1; } if (!glocke) for (const [t, x, y] of [['tuer4', 590, 1560], ['tuer3', 630, 1340], ['tuer2', 274, 1360]]) if (S.getan[t] === undefined) { if (an(x, y, 20)) tu(); return 1; }
+  if (w.niemand_glocke && !w.h4_) return 1; const Z = [[470, 1260], [458, 1000], [458, 690], [450, 300]]; S.zn_ ??= 0; if (an(...Z[S.zn_], 14, v) && S.zn_ < 3) S.zn_++; return 1;
+};
+const NI41 = Object.fromEntries(Object.entries({ herde: {}, glocke: { glocke: 1 }, ohne: { herde: 0 }, stur: { stur: 1 } }).map(([k, o]) => [k, { ein: 'niemand', je: NIE41(o), weg: [[450, 60]], wahl: { fremd: 'versteht_', name: 'niemand_name' }, soll: k === 'stur' ? '' : 'schlucht', offen: k !== 'herde' }]));
+export const LAGEN = { niemand: NI41, oliven: OL40, brandwache: BR40, strasse: ST40, dach: DA, werk: WE, glas: GL, hundert: HUNDERT, dorf: DORF, minute: MINUTE, licht: LICHT, etage: ETAGE, schatten: SCHATTEN, seite350: SEITE350, montag: MO };
 export function lage(F, { ein, weg, wahl = {}, saat = 1, stur = 0, bis = 700, tempo = .8, beiBild, je } = {}) {
   const S = F.neuerEinsatz(F.EINSAETZE[ein], saat), dt = 1 / 30, h = S.held, dist = (x, y) => Math.hypot(x - h.x, y - h.y); let i = 0, w = 0, fest = 0, lx = h.x, ly = h.y, liegt = 0;
   while (!S.aus && S.t < bis) {

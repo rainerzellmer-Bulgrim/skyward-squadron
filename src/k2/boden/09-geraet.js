@@ -10,6 +10,7 @@
    WAFFE mit stoss: Ein Druck gibt so viele Schuss nacheinander. */
 Object.assign(WAFFE, {
   mp38: { n: 'Maschinenpistole 38', mag: 32, takt: .11, stoss: 4, laden: 2, streu: [.3, .055], ruhig: .55, weite: 470, laut: 640, w: 1, ton: 'pistole' }, // 32 Schuss im Stangenmagazin
+  bren: { n: 'Bren-MG', takt: .12, salve: [4, 7], pause: 1.3, mag: 30, laden: 3, ziel: .5, streu: .08, weite: 740, laut: 780, w: 2, ton: 'lewis', lang: 1 }, flinte: { n: 'Vogelflinte', takt: 2.6, ziel: .9, streu: .16, weite: 240, laut: 620, w: 1, ton: 'gewehr', lang: 1 },
   k98: { n: 'Karabiner 98k', mag: 5, takt: 1.1, laden: 2.1, ziel: .8, streu: [.26, .02], fstreu: .12, ruhig: 1, weite: 720, laut: 720, w: 2, ton: 'gewehr', lang: 1 },
   p38: { n: 'Pistole', mag: 8, takt: .3, laden: 1.5, streu: [.3, .03], ruhig: .9, weite: 480, laut: 560, w: 2, ton: 'pistole' },
   fn30: { n: 'FN-Maschinengewehr', takt: .1, salve: [5, 8], pause: 1.5, mag: 20, laden: 3.4, ziel: .6, streu: .1, weite: 760, laut: 800, w: 2, ton: 'lewis', lang: 1 }, // 20 Schuss im Kasten
@@ -35,7 +36,7 @@ function geraetTick(S, E, dt) {
   if (G?.zu) { const Z = G.zu; Z.t -= dt; const n = Math.ceil(Z.t); if (n < Z.n) { Z.n = n; fx(S, 'zuender', h.x, h.y, { n }); } if (Z.t <= 0) { G.zu = null; sprengt(S, ladZiel(S, Z.id)); } }
   if (S.eb) for (const b of S.eb.l) { if (b.aus) continue; b.t += dt; const l = S.lichter.find(q => q.stab === b.i); if (l) l.k0 = Math.min(.95, b.t * 1.2); if (b.t > S.D.sand.brenn) { b.aus = S.t; b.durch = 1; S.eb.weg++; if (l) l.weg = 1; if (b.haus >= 0) brennt(S, b.haus); regie(S, 'verbrannt'); } }
   if (S.eb) for (const l of S.lichter) if (l.stab !== undefined && S.eb.l[l.stab].aus) l.weg = 1;
-  if (S.D.ruf) { S.duckt = Math.max(0, (S.duckt || 0) - dt); S.arg = Math.max(0, S.arg - dt * .011); if (E.ruf && S.t - (S.rufZ ?? -9) > 1.6) ruft(S); }
+  if (S.D.ruf) { S.duckt = Math.max(0, (S.duckt || 0) - dt); S.arg = Math.max(0, S.arg - dt * .011); if (E.ruf && (!S.D.ruf.wenn || S.D.ruf.wenn.split(' & ').every(q => wahrheit(S, q))) && S.t - (S.rufZ ?? -9) > 1.6) ruft(S); }
   if (S.neigt?.length && !S.lied) neigtTick(S, dt);
 }
 function sprengt(S, z) {
@@ -46,16 +47,38 @@ function sprengt(S, z) {
 }
 function stab(S, x, y, haus) { const i = S.eb.l.length; S.eb.l.push({ i, x, y, haus, t: 0, aus: 0 }); S.lichter.push({ art: 'lampe', stab: i, x, y, z: 26, k: 0, k0: .05, r: 210, fl: 1, t: 0 }); fx(S, 'stab', x, y); }
 function ruft(S) {
-  const R = S.D.ruf, h = S.held; S.rufZ = S.t; S.rufe_++; S.duckt = 6; const w = R.worte[S.rufe_ % R.worte.length]; S.rufe.push({ wer: 'held', t: w, zeit: S.t, d: 1.6, wichtig: 1 }); fx(S, 'ruf', h.x, h.y); laerm(S, h.x, h.y, R.r * .6, h, 'schritt');
+  const R = S.D.ruf, h = S.held; S.rufZ = S.t; S.rufe_++; S.duckt = 6; for (const m of S.leute) if (m.volk && da(m) && abst(m, h) < R.r) { if (!(m.unten > S.t) && S.fl?.an && S.fl.l < 100) S.gewarnt_ = (S.gewarnt_ || 0) + 1; lagUnten(S, m, 6.4 + zuf(S)); } const w = R.worte[S.rufe_ % R.worte.length]; S.rufe.push({ wer: 'held', t: w, zeit: S.t, d: 1.6, wichtig: 1 }); fx(S, 'ruf', h.x, h.y); if (R.pfiff) S.pfiff_ = S.t; else laerm(S, h.x, h.y, R.r * .6, h, 'schritt');
   const o = S.leute.filter(m => R.fremd.includes(m.trupp) && da(m) && abst(m, h) < R.r); if (o.length) { S.arg = Math.min(1, S.arg + R.arg * (1 + (o.length - 1) * .2)); S.argWer = o[0].id; regie(S, 'argwohn'); if (S.arg >= 1) S.aus = S.D.fang || 'gefasst'; } regie(S, 'ruft');
 }
 function neigtTick(S, dt) { const h = S.held; for (const q of S.neigt) { q.t -= dt; if (q.t > 0) { if ((q.k = (q.k || 0) - dt) <= 0) { q.k = .35; fx(S, 'riesel', misch(q.r[0], q.r[2], zuf(S)), misch(q.r[1], q.r[3], zuf(S))); } continue; } const [a, b, c, d] = q.r, drin = m => m.x > a - 6 && m.x < c + 6 && m.y > b - 6 && m.y < d + 6, wen = S.leute.filter(m => !m.fort && !m.tot && drin(m)); hebe(S, [a, b, c, d, q.h, 1, STOFF.schutt], 1); fx(S, 'stuerz', (a + c) / 2, (b + d) / 2, { b: c - a, h: d - b }); for (const m of wen) { heraus_(S, m); if (m === h) treffer(S, h, 1, { a: 0, x: m.x, y: m.y }); } } S.neigt = S.neigt.filter(q => q.t > 0); }
+/* Leute auf der Landstraße: trupps mit volk: 1, dazu strasse { graben: [x, …] } und ruf. Sie gehen mit v0 nach oben. Wer den Ruf hört, läuft in den nächsten Graben und legt sich hin; wer stehen bleibt, wenn die Garbe kommt, bleibt liegen. Gezeigt wird nur, dass er nicht mehr aufsteht. Kinder trifft es nie. */
+const lagUnten = (S, m, d) => { m.unten = Math.max(m.unten || 0, S.t + d); m.gx ??= S.D.strasse.graben.reduce((b, x) => Math.abs(x - m.x) < Math.abs(b - m.x) ? x : b); };
+function volkTick(S, m, dt) {
+  const F = S.fl; m.licht = .8; m.sicht = 1; if (m.getr) { m.v = 0; m.lage = 'liegt'; m.hoch += (6 - m.hoch) * Math.min(1, dt * 7); return; }
+  if (F?.an && F.n !== m.sahn && F.l > -330) { m.sahn = F.n; if (F.n > 1 && zuf(S) < .3 || m.klein) lagUnten(S, m, 5); } /* beim zweiten Mal wissen es manche von selbst */
+  if (m.unten > S.t) { const d = m.gx - m.x; if (Math.abs(d) > 7 && Math.abs(d) < 150) { drehe(m, d > 0 ? 0 : Math.PI, dt, 9); bewege(S, m, Math.sign(d) * 118, 0, dt); m.lage = 'steht'; m.hoch += (18 - m.hoch) * Math.min(1, dt * 8); } else { m.v = 0; m.lage = 'liegt'; m.hoch += (6 - m.hoch) * Math.min(1, dt * 9); } return; }
+  if (m.gx !== undefined) { const d = m.x0 - m.x; if (Math.abs(d) > 8 && (m.zur = (m.zur || 0) + dt) < 5) { m.lage = 'steht'; m.hoch += (24 - m.hoch) * Math.min(1, dt * 6); drehe(m, d > 0 ? -.4 : Math.PI + .4, dt, 6); bewege(S, m, Math.sign(d) * 44, -16, dt); return; } delete m.gx; m.zur = 0; }
+  m.lage = 'steht'; m.hoch += (24 - m.hoch) * Math.min(1, dt * 6); m.x0 ??= m.x; const halt = S.leute.some(q => q !== m && !q.fort && q.y < m.y && m.y - q.y < 24 && Math.abs(q.x - m.x) < 15) || m.y < (m.bis ?? 60); if (halt) { m.v = 0; return; } drehe(m, -1.57 + Math.sin(S.t * .7 + m.nr) * .12, dt, 3); bewege(S, m, Math.sin(S.t * .5 + m.nr) * 3, -(m.v0 || 26), dt); if (m.y < 40) m.fort = 1;
+}
+function volkTrifft(S, m) { if (m.getr || m.klein) return; m.getr = 1; S.volk_ = (S.volk_ || 0) + 1; fx(S, 'faellt', m.x, m.y, { wer: m.id }); regie(S, 'volkwund'); }
+/* Ziegenherde: trupps mit ziege: 1, deckt: 1 (wer zwischen dreien geht, fällt nicht auf, siehe inMenge). Mit herde folgt gehen sie um Hannes herum mit, die Schwächeren hinten bei den Leuten. Bleibt er stehen, fressen sie und laufen auseinander; ein Pfiff (ruf mit pfiff: 1) holt sie wieder. Rennt er, erschrecken sie. */
+function ziegeTick(S, m, dt) {
+  const h = S.held; m.licht = hell(S, m.x, m.y, boden(S, m) + 14); m.sicht = klemm(m.sicht + dt * 3, 0, 1); m.lage = 'steht'; m.hoch = 13; m.i_ ??= S.leute.filter(q => q.ziege && q.nr < m.nr).length; m.glocke = m.i_ % 3 === 0;
+  if (m.glocke && (m.gl_ = (m.gl_ ?? zuf(S) * 3) - dt) <= 0) { m.gl_ = (m.v > 6 ? .7 : 2.4) * (.7 + zuf(S)); fx(S, 'glocke', m.x, m.y); }
+  const d = abst(m, h), ruht = h.v < 6 && S.hd_ === 'folgt'; m.ruh = ruht ? (m.ruh || 0) + dt : 0; if (S.pfiff_ && S.t - S.pfiff_ < 5) { m.eilt = S.t + 3; m.ruh = 0; }
+  if (S.scheu_ > S.t && d < 200) { const a = Math.atan2(m.y - h.y, m.x - h.x) + Math.sin(m.i_ * 2) * .8; drehe(m, a, dt, 8); m.frisst = 0; return void bewege(S, m, Math.cos(a) * 84, Math.sin(a) * 84, dt); }
+  let x = m.x, y = m.y, v = 0; if (S.hd_ === 'folgt') { const p = S.gspur || [], L = [h, ...gaeste(S)], w = m.i_ * 2.4, u = L.length > 1 ? m.i_ / Math.max(1, S.leute.filter(q => q.ziege).length - 1) * (L.length - 1) : 0, A = L[u | 0], B = L[Math.min(L.length - 1, (u | 0) + 1)], s = L.length > 1 ? 20 + m.i_ * 5 % 11 : 24 + m.i_ * 7 % 24; x = misch(A.x, B.x, u % 1) + Math.cos(w) * s; y = misch(A.y, B.y, u % 1) + Math.sin(w) * s; const D = Math.hypot(x - m.x, y - m.y); if (D > 110 && p.length > 6) { let b = -1, bw = 1e9; for (let j = p.length - 1; j >= 0; j -= 2) { const w = Math.hypot(p[j][0] - m.x, p[j][1] - m.y); if (w < bw) { bw = w; b = j; } } if (b >= 0 && b < p.length - 5) { const z = p[bw > 40 ? b : b + 4]; x = z[0] + Math.sin(m.i_ * 2) * 7; y = z[1] + Math.cos(m.i_ * 2) * 7; } } const e = Math.hypot(x - m.x, y - m.y); v = e > 14 ? Math.min(m.eilt > S.t ? 112 : D > 70 ? 92 : 74, 22 + e * 1.1) : 0; if (m.ruh > 5) { const w = Math.sin(S.t * .23 + m.i_ * 1.9) * 3 + m.i_; x = m.x + Math.cos(w) * 30; y = m.y + Math.sin(w) * 30; v = m.ruh % 9 < 4 && d < 230 ? 17 : 0; } } else if (S.hd_) { const w = Math.sin(S.t * .19 + m.i_ * 2.3) * 3; x = m.x + Math.cos(w) * 30; y = m.y + Math.sin(w) * 30; v = (S.t + m.i_ * 1.7) % 8 < 3 ? 14 : 0; }
+  m.frisst = v < 20 ? 1 : 0; if (v > 0) { const a = Math.atan2(y - m.y, x - m.x), X = m.x, Y = m.y; drehe(m, a, dt, 5); bewege(S, m, Math.cos(a) * v, Math.sin(a) * v, dt); if (Math.hypot(m.x - X, m.y - Y) < v * dt * .25 && v > 20) { const w = a + (m.i_ % 2 ? 1.3 : -1.3); bewege(S, m, Math.cos(w) * 60, Math.sin(w) * 60, dt); } } else m.v *= Math.max(0, 1 - dt * 8);
+}
 /* Bedingungen und Anweisungen, die zu diesem Gerät gehören (03-regie.js fragt hier nach) */
 const GERAETWENN = {
+  herde: (S, r) => S.leute.filter(m => m.ziege && da(m) && abst(m, S.held) < 95).length >= +r[0], imrudel: S => inMenge(S, S.held),
   /* phase id 30 0 15: Seit dem Ereignis id läuft ein Takt von 30 Sekunden, und gerade ist er zwischen 0 und 15 */
+  gewarnt: (S, r) => (S.gewarnt_ || 0) >= +r[0], liegen: (S, r) => (S.volk_ || 0) >= +r[0], ueberflogen: (S, r) => (S.fl?.n || 0) >= +r[0] && !(S.fl.an && S.fl.l < 240), kommtan: S => !!S.fl?.an && S.fl.l < -240,
   phase: (S, r) => S.war[r[0]] !== undefined && ((S.t - S.war[r[0]]) % +r[1]) >= +r[2] && ((S.t - S.war[r[0]]) % +r[1]) < +r[3],
   angesetzt: (S, r) => (S.gt.teile[r[0]] || 0) >= +r[1], zuendet: S => !!S.gt.zu, hatladung: S => !!S.held.traegt?.lad, geloescht: (S, r) => S.eb.gut >= +r[0], verbrannt: (S, r) => S.eb.weg >= +r[0], staebe: (S, r) => S.eb.l.filter(b => !b.aus).length >= +r[0], arg: (S, r) => S.arg >= +r[0], gerufen: (S, r) => S.rufe_ >= +r[0], hatsand: S => !!S.held.traegt?.sand,
 };
 const GERAETTU = {
-  helfer: (S, r) => { const z = ladZiel(S, r[0]); S.gt.teile[z.id] = Math.min(z.n, (S.gt.teile[z.id] || 0) + 1); fx(S, 'eisen', z.x, z.y); }, stab: (S, r) => stab(S, +r[0], +r[1], r[2] === undefined ? -1 : +r[2]), arg: (S, r) => { S.arg = klemm(S.arg + +r[0], 0, .97); }, lastab: S => { S.held.traegt = null; }, heil: (S, r) => { S.heil = (S.heil || 0) + (+r[0] || 1); }, waffe: (S, r) => { const h = S.held; h.waffe = r[0]; h.mag = WAFFE[r[0]].mag; h.vorrat = +r[1] || 0; h.laedt = 0; },
+  herde: (S, r) => { S.hd_ = r[0]; }, scheu: (S, r) => { S.scheu_ = S.t + (+r[0] || 4); },
+  helfer: (S, r) => { const z = ladZiel(S, r[0]); S.gt.teile[z.id] = Math.min(z.n, (S.gt.teile[z.id] || 0) + 1); fx(S, 'eisen', z.x, z.y); }, stab: (S, r) => stab(S, +r[0], +r[1], r[2] === undefined ? -1 : +r[2]), arg: (S, r) => { S.arg = klemm(S.arg + +r[0], 0, .97); }, lastab: S => { S.held.traegt = null; }, heil: (S, r) => { S.heil = (S.heil || 0) + (+r[0] || 1); }, fundgranaten: (S, r) => { S.held.granaten = (S.held.granaten || 0) + +r[0]; }, verbandzeug: (S, r) => { S.held.verband = (S.held.verband || 0) + +r[0]; }, waffe: (S, r) => { const h = S.held; h.waffe = r[0]; h.mag = WAFFE[r[0]].mag; h.vorrat = +r[1] || 0; h.laedt = 0; },
 };
