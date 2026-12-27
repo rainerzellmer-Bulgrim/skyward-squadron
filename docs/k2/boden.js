@@ -1162,7 +1162,7 @@ function blaseBild(t, eng, name) {
 
 /* ----- Anzeigen und Knöpfe ----- */
 function knoepfe() {
-  const S = A.S, h = S.held, e = S.egon, y = unten() - 66, o = [], nah = abst(h, e) < NAH, tut = (S.D.arbeit || S.bw) && arbeitHier(S); if (S.aus) return o; if (tut) o.push(['arbeit', S.tut ? 'AUFHÖREN' : tut.knopf, tut.b, 1]); if (S.wa) { const W = S.wa; if (!W.gast && !S.w.leer_) o.push(['duck', W.duck ? 'KÖPFE HOCH' : 'KÖPFE RUNTER', 'koepfe', W.duck]); o.push(['lampe', W.licht ? 'LICHT AUS' : 'LICHT AN', 'lampe', !W.licht], ['hupe', 'HUPE', 'hupe', W.hupe > 0]); } else if (!S.D.brav) o.push(['runter', h.liegt ? 'AUF' : 'HINLEGEN', h.liegt ? 'hoch' : 'runter', h.liegt]); if (e.da && !e.fort) o.push(['egon', h.zieht ? 'LOSLASSEN' : nah ? `${(S.D.egon.n || 'Egon').toUpperCase()} ZIEHEN` : e.folgt ? 'BLEIB' : 'KOMM', 'egon', h.zieht || nah && !h.zieht && S.t < 60]);
+  const S = A.S, h = S.held, e = S.egon, y = unten() - 66, o = [], nah = abst(h, e) < NAH, tut = arbeitHier(S); if (S.aus) return o; if (tut) o.push(['arbeit', S.tut ? 'AUFHÖREN' : tut.knopf, tut.b, 1]); if (S.wa) { const W = S.wa; if (!W.gast && !S.w.leer_) o.push(['duck', W.duck ? 'KÖPFE HOCH' : 'KÖPFE RUNTER', 'koepfe', W.duck]); o.push(['lampe', W.licht ? 'LICHT AUS' : 'LICHT AN', 'lampe', !W.licht], ['hupe', 'HUPE', 'hupe', W.hupe > 0]); } else if (!S.D.brav) o.push(['runter', h.liegt ? 'AUF' : 'HINLEGEN', h.liegt ? 'hoch' : 'runter', h.liegt]); if (e.da && !e.fort) o.push(['egon', h.zieht ? 'LOSLASSEN' : nah ? `${(S.D.egon.n || 'Egon').toUpperCase()} ZIEHEN` : e.folgt ? 'BLEIB' : 'KOMM', 'egon', h.zieht || nah && !h.zieht && S.t < 60]);
   if (S.gspur && gaeste(S).length && !S.D.brav) o.push(['zug', S.gfolgt ? 'WARTET' : 'KOMMT', 'egon', !S.gfolgt]);
   if (S.lied) o.push(['lied', S.lied.an ? 'STILL' : S.D.reihe.knopf || 'SINGEN', 'lied', S.lied.an]);
   if (e.mg > 0 && !e.fort) o.push(['feuer', e.feuert ? 'FEUER AUS' : 'FEUERSCHUTZ', 'mg', e.feuert, e.mg]); if (h.verband > 0 && verbandFuer(S)) o.push(['verband', verbandFuer(S) === h ? 'VERBINDEN' : verbandFuer(S).kam ? 'IHN VERB.' : 'EGON VERB.', 'verband', 0, h.verband]); if (h.granaten > 0) o.push(['wurf', 'GRANATE', 'granate', A.finger.wurf, h.granaten]);
@@ -3628,5 +3628,5 @@ function bericht(S, aus = S.aus) {
   const w = { ...S.w }, min = Math.max(1, Math.round(S.t / 10)); S.D.bericht?.(S, w, aus);
   return { w, zahl: { zeit: min, schuesse: S.schuesse, tote: S.gefallen, wunden: S.held.wunden, gesehen: S.alarme, heil: S.heil || 0, verloren: S.verloren || 0, zahl: S.z?.n || 0, ...S.D.zahlen?.(S) } };
 }
-K2.boden = { neuerEinsatz, tick, sichere, lade, Karte, EINSAETZE, WAFFE, HOCH, STOFF, hell, abst, leuchtet, haltungFuer, zielpunkt, bericht, starte, zeig, ab, zieh, los, abbruch, taste, zurueck, get lauf() { return A; } };
+K2.boden = { neuerEinsatz, tick, sichere, lade, Karte, EINSAETZE, WAFFE, HOCH, STOFF, hell, abst, arbeitHier, leuchtet, haltungFuer, zielpunkt, bericht, starte, zeig, ab, zieh, los, abbruch, taste, zurueck, get lauf() { return A; } };
 })();

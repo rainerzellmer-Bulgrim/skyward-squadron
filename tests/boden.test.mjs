@@ -87,3 +87,9 @@ test('Zu Fuß: Wer an den Fenstern liegt, wird nicht getroffen, wer steht, schon
   const D = F.EINSAETZE.hundert, steh = liegt => { const S = F.neuerEinsatz(D, 4); S.held.x = 500; S.held.y = 1500; for (let i = 0; i < 240 && !S.aus; i++) { S.szene = ''; F.tick(S, { ...LEER, runter: liegt && i === 0 }, 1 / 30); } return S.held.wunden; };
   assert.equal(steh(1), 0); assert.ok(steh(0) > 0);
 });
+
+test('Im Wagen: Ein platter Reifen lässt sich im Stand wechseln, aber nur einmal', () => {
+  const S = F.neuerEinsatz(F.EINSAETZE.glas, 4), W = S.wa, lauf = (E, n) => { for (let i = 0; i < n && !S.aus; i++) { S.szene = ''; F.tick(S, { ...LEER, ...(i ? {} : E) }, 1 / 30); } };
+  assert.equal(F.arbeitHier(S), null); W.platt = 1; W.reif = 0; assert.equal(F.arbeitHier(S).knopf, 'RAD WECHSELN');
+  lauf({ arbeit: 1 }, 330); assert.equal(W.platt, 0); assert.ok(W.reif > .5); assert.equal(W.ersatz, 0); W.platt = 1; assert.equal(F.arbeitHier(S), null);
+});
