@@ -22,6 +22,7 @@ function wahrheit(S, c) {
     case 'zahl': return !!S.z && S.z.n >= n[0]; case 'heil': return (S.heil || 0) >= n[0]; case 'fort': return S.leute.some(m => m.id === r[0] && m.fort && !m.heil); case 'gefolge': return gaeste(S).length >= n[0]; case 'gefolgenah': return gaeste(S).some(m => Math.hypot(m.x - n[0], m.y - n[1]) < n[2]);
     case 'beschattet': return schatten_(S).length > 0; case 'allein': return !schatten_(S).length; case 'schattennah': return schatten_(S).some(e => e.was === 'folgt' && abst(e, h) < n[0]);
     case 'seiten': return S.bw.reduce((s, w) => s + seitenVon(w), 0) >= n[0]; case 'wand': return S.bw[n[0]].b.length >= n[1]; case 'steckt': return S.steckt >= n[0]; case 'traegt': return !!h.traegt; case 'gestapelt': return (S.gestapelt || 0) >= n[0]; case 'waffe': return h.waffe === r[0];
+    case 'aufsehen': return S.wa.auf >= n[0]; case 'platt': return !!S.wa.platt; case 'liegtfest': return !!S.wa.platt && !S.wa.ersatz; case 'steht': return (S.wa.steht || 0) > (n[0] || .5); case 'dunkel': return !S.wa.licht; case 'abseits': return abseits_(S, n[0]);
     case 'los': return losKinder(S).length >= n[0]; case 'reihe': return !losKinder(S).length; case 'gesungen': return !!S.w.gesungen_; case 'unterlaub': return unterLaub(S);
     default: throw new Error('Bedingung unbekannt: ' + c);
   }
@@ -43,7 +44,7 @@ function tu(S, a) {
     case 'zaehl': if (r[0] === 'halt') S.z.halt = n[1]; else if (r[0] === 'an') S.z.an = 1; else if (r[0] === 'aus') S.z.an = 0; else S.z.n = Math.min(S.D.zaehl.bis - 1, S.z.n + n[0]); break; case 'kommt': kommt(S, r[0], n[1], n[2]); break; case 'brennt': brennt(S, n[0]); break; case 'mond': S.mond_ = n[0]; break;
     case 'zug': if (r[0] === 'hin') { for (const m of gaeste(S)) if (abst(m, S.held) < 330) m.hin = [n[1] + (m.nr % 5 - 2) * 13, n[2] + (m.nr % 3 - 1) * 13]; } else S.gfolgt = r[0] === 'folgt' ? 1 : 0; break; case 'egon': if (r[0] === 'da') S.egon.da = 1; else { S.egon.fort = 1; S.held.zieht = 0; } break;
     case 'hinlegen': case 'auf': for (const m of S.leute) if (m.trupp === rest) { m.liegt = w === 'hinlegen' ? 1 : 0; if (m.liegt) { m.a += zuf2(S) * .9; m.pfad = null; m.zustand = 'wacht'; } } break;
-    case 'losreissen': reisstLos(S, kindVon(S, n[0]), n[1], n[2]); break; case 'ohnesie': for (const m of losKinder(S)) m.fort = 1; break; case 'bombe': S.bomben.push({ art: 'granate', x: n[0], y: n[1], z: 0, t: 0, lunte: n[2] || 2.6 }); fx(S, 'heult', n[0], n[1]); break; case 'schlag': for (const m of kinder_(S)) m.mut = Math.max(0, (m.mut ?? .85) - n[0] * (S.lied.an ? .5 : 1) * (.7 + zuf(S) * .6)); fx(S, 'schlag', S.held.x, S.held.y, { k: n[0] }); break; case 'faellt': (S.neigt ??= []).push({ r: n.slice(0, 4), h: n[4], t: n[5], T: n[5] }); fx(S, 'knackt', (n[0] + n[2]) / 2, (n[1] + n[3]) / 2); break;
+    case 'losreissen': reisstLos(S, kindVon(S, n[0]), n[1], n[2]); break; case 'ohnesie': for (const m of losKinder(S)) m.fort = 1; break; case 'bombe': S.bomben.push({ art: 'granate', x: n[0], y: n[1], z: 0, t: 0, lunte: n[2] || 2.6 }); fx(S, 'heult', n[0], n[1]); break; case 'aufsehen': S.wa.auf = klemm(/^[+-]/.test(r[0]) ? S.wa.auf + n[0] : n[0], 0, 1); delete S.w.halt_; break; case 'folger': folgerLos(S); break; case 'gast': S.wa.gast = r[0] === 'an' ? 1 : 0; S.wa.duck = S.wa.gast; S.wa.luft = 1; break; case 'vornsitz': S.wa.vorn = 1; break; case 'wagen': S.held.a = n[0] * Math.PI / 180; S.wa.v = 0; break; case 'licht': S.wa.licht = r[0] === 'an' ? 1 : 0; break; case 'schlag': for (const m of kinder_(S)) m.mut = Math.max(0, (m.mut ?? .85) - n[0] * (S.lied.an ? .5 : 1) * (.7 + zuf(S) * .6)); fx(S, 'schlag', S.held.x, S.held.y, { k: n[0] }); break; case 'faellt': (S.neigt ??= []).push({ r: n.slice(0, 4), h: n[4], t: n[5], T: n[5] }); fx(S, 'knackt', (n[0] + n[2]) / 2, (n[1] + n[3]) / 2); break;
     case 'flieh': for (const m of S.leute) if (m.trupp === rest && da(m)) m.zustand = 'flieht'; break;
     case 'stuerz': hebe(S, [n[0], n[1], n[2], n[3], n[4] || 20, 1, STOFF.schutt], 1); fx(S, 'stuerz', (n[0] + n[2]) / 2, (n[1] + n[3]) / 2, { b: n[2] - n[0], h: n[3] - n[1] }); break;
     case 'kam': { const m = S.kam.find(q => q.id === r[0]); if (r[1] === 'weg') m.fort = 1; else { m.fort = 0; m.px = n[1]; m.py = n[2]; if (r[3] === 'gleich') { m.x = n[1]; m.y = n[2]; } if (r[4]) m.a0 = n[4]; } break; }
@@ -62,7 +63,7 @@ function neuerEinsatz(D, saat = 1) {
   S.held = neuerMensch(S, { id: 'held', seite: 'd', druck: .4, mag: 8, vorrat: 8, granaten: 0, verband: 0, takt: 0, ...D.held }); if (!D.tarn) { S.held.liegt = 1; S.held.lage = 'liegt'; S.held.hoch = 6; }
   S.egon = neuerMensch(S, { id: 'egon', seite: 'd', lage: 'liegt', da: D.egon ? 1 : 0, fort: D.egon ? 0 : 1, blut: 100, mg: 0, takt: 0, a: 2.2, ...D.egon });
   if (D.ohne) { Object.assign(S.held, { mag: 0, vorrat: 0, kohle: D.ohne > 1 ? D.ohne : 3 }); for (const [x, y, z, k, r, fl] of D.lampen || []) S.lichter.push({ art: 'lampe', x, y, z, k, k0: k, r, fl, t: 0 }); if (D.winden) S.wi = D.winden.map(w => ({ an: 0, t: w[3] * .6 })); if (D.mit) { S.mit = neuerMensch(S, { seite: 'd', leise: 1, folgt: 1, ...D.mit }); S.spur = []; } }
-  buchNeu(S); lagenNeu(S); reiheNeu(S); return S;
+  buchNeu(S); lagenNeu(S); reiheNeu(S); wagenNeu(S); return S;
 }
 /* Der Begleiter geht in der Spur, die Hannes gelegt hat, und legt sich hin, wenn der sich hinlegt */
 function mitTick(S, dt) {
@@ -80,7 +81,7 @@ function lade(D, txt) {
 
 function tick(S, E, dt) {
   if (S.aus || S.szene) return; if (S.D.brav) E.runter = E.zug = E.zielt = E.schuss = 0; if (S.lied) E.zielt = E.schuss = 0; S.t += dt; const D = S.D, h = S.held; S.taub = Math.max(0, S.taub - dt); S.mond = S.mond_ ?? misch(D.mond[0], D.mond[1], klemm(S.t / D.mond[2], 0, 1));
-  lichtTick(S, dt); if (S.wi) windeTick(S, dt); heldTick(S, E, dt); egonTick(S, dt); mitTick(S, dt); lagenTick(S, dt); if (S.kam) kamTick(S, dt); if (S.lied) reiheTick(S, E, dt);
+  lichtTick(S, dt); if (S.wi) windeTick(S, dt); (S.wa ? wagenTick : heldTick)(S, E, dt); egonTick(S, dt); mitTick(S, dt); lagenTick(S, dt); if (S.kam) kamTick(S, dt); if (S.lied) reiheTick(S, E, dt);
   for (const m of S.leute) if (m.ki && da(m)) gegnerTick(S, m, dt); else if (m.tot) m.hoch += (4 - m.hoch) * Math.min(1, dt * 6);
   for (const a of S.leute) if (a.ki && da(a) && !a.fix) for (const b of S.leute) if (b !== a && b.ki && da(b)) { const d = abst(a, b); if (d < 24 && d > .1) { const s = (24 - d) * dt * 1.6; if (!S.karte.fest(a.x + (a.x - b.x) / d * s, a.y + (a.y - b.y) / d * s)) { a.x += (a.x - b.x) / d * s; a.y += (a.y - b.y) / d * s; } } }
   kugelTick(S, dt); bombeTick(S, dt); for (const q of S.laut) q.t += dt; S.laut = S.laut.filter(q => q.t < 1);

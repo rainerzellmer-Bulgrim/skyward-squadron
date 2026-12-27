@@ -20,6 +20,7 @@ const LUEGE = f => `
 `;
 K2.akt({ nr: 13, titel: 'Der Fragebogen', zeit: '1945-06..1955', frage: 'Bemerkungen',
 fakten: {
+  hanna_wahr: 'Du hast Hanna Liebrecht erzählt, wie ihr Vater am 10. November 1938 aus deinem Wagen gestiegen ist.', hanna_schuld: 'Du hast Hanna Liebrecht gesagt, dass du in jener Nacht hättest Gas geben können.', fahrgeld_stimmt: 'Hanna Liebrecht hat dir nach neun Jahren die zwei Mark gebracht, die ihre Großmutter dir zu wenig gegeben hatte.', fahrgeld_zurueck: 'Hanna Liebrecht wollte dir nach neun Jahren zwei Mark nachzahlen. Du hast sie nicht genommen.', loeffel_wolff: 'Du hast Hanna Liebrecht den Löffel der Familie Wolff gegeben.',
   mahnung_zurueck: 'Du hast ein Buch aus Madrid nach achtzehn Jahren zurückgegeben, samt der Kugel.', mahnung_wartet: 'Du hast ein Buch aus Madrid, das du erst zurückgibst, wenn Franco weg ist.', mahnung_seite: 'In deinem Regal steht ein Kant mit einer Kugel darin.',
   rheindorf: 'Auf deinem Fensterbrett steht eine Brandbombe aus Guernica, die nicht gebrannt hat.', nummern: 'In deiner Schublade liegt die Nummer, mit der Ruth 1939 nach England gefahren ist.',
   nanni_zeuge54: 'Du hast 1954 beim Entschädigungsamt für Nanni ausgesagt, was in Marzahn geschah.', nanni_eis54: 'Du hast 1954 im Entschädigungsamt den Sachverständigen gefragt, ob ihm 1936 sein Eis geschmeckt hat.', nanni_stumm54: 'Du hast 1954 im Entschädigungsamt nichts gesagt.',
@@ -887,6 +888,33 @@ bittender: Nur ein paar Zeilen für die Kammer. Dass ich im Grunde immer dagegen
 ?> Es sind vier Zeilen. $bittender.name faltet sie zusammen und sagt, $er(bittender) hätte auf mehr gehofft.
 ? Du schließt die Tür. {persil_nein, bittender.bez -2}
 ?> Eine Weile bleibt es draußen still. Dann gehen die Schritte die Treppe hinunter, Stufe für Stufe.
+` },
+{ id: 'fahrgeld47', art: 'folge', zeit: '1947-08..1948-06', held: 'alle', wenn: 'november_geholfen & !bei.haft & !bei.fern', t: `
+@ treppe | hanna47 l nah | du r
+> Vor deiner Tür steht eine junge Frau in einem Mantel, der für ein wärmeres Land gemacht ist. Sie sieht dich an, dann eine Adresse auf einem Zettel, dann wieder dich.
+hanna47: Sie haben einen Wagen gehabt. Hinten hat es nach Benzin gerochen und nach Hund. Ich lag unter der Decke.
+> Hanna Liebrecht ist jetzt achtzehn. Von der Haustür am Wannsee sind sie noch im Frühjahr 1939 nach Genua gefahren und von da mit dem Schiff nach Schanghai, weil man dort kein Visum brauchte. Im Juli hat ein amerikanisches Truppenschiff sie mit ein paar Hundert anderen zurückgebracht.
+{wenn !glas_gestellt}-> rest
+hanna47: Mein Vater kam im Januar aus Sachsenhausen. Er hat unterschrieben, dass er auswandert, und über den Rest hat er nie geredet. Er sagt, er sei an dem Abend selbst ausgestiegen. Stimmt das?
+?? Sie fragt es im Treppenhaus, im Stehen, und wartet auf die Antwort. Was sagst du ihr?
+? „Ja. Er hat den Schlafanzug geradegezogen und ist ausgestiegen.“ {schuld -1, hanna_wahr} -> rest
+? „Ich habe angehalten. Ich hätte Gas geben können.“ {hanna_schuld} -> rest
+:rest
+{wenn glas_zufuss}hanna47: Den Weg vom Wagen bis zum Wannsee weiß ich noch. Sie haben mich getragen. Mein Vater hatte Ihren Mantel an, er hat ihn in Schanghai für einen Sack Reis verkauft. Das soll ich Ihnen sagen.
+{wenn glas_heim & glas_sechs}hanna47: Und Herr Perl lässt grüßen. In Hongkew hat er an einer Kiste gesessen und Uhren repariert, für Chinesen und Japaner. Er sagt, Ihre geht nach, das habe er damals im Wagen gehört.
+{wenn glas_vorbei}hanna47: Meine Mutter fragt manchmal nach dem Mann mit dem Koffer. Ob Sie später noch einmal vorbeigefahren sind.
+{wenn glas_gast}hanna47: Ich habe gehustet, wissen Sie das noch? Und er hat gefragt, was das war. Und Sie haben gesagt: das Getriebe.
+> Dann greift sie in die Manteltasche und zählt dir zwei Mark in die Hand, in alten Reichsmark, für die es gerade noch eine Zigarette gibt.
+hanna47: Großmutter hat sich verrechnet. In Schanghai ist sie jeden Abend darauf zurückgekommen. Sie hat Ihnen zwei Mark zu wenig gegeben. Ich habe es ihr versprochen.
+?? Sie hält dir die Münzen hin wie jemand, der neun Jahre dafür gebraucht hat. Was tust du?
+? Das Geld nehmen und nachzählen. {fahrgeld_stimmt #mappe, schuld -1}
+?> Du zählst laut, eins, zwei. „Stimmt“, sagst du. Sie atmet aus. Beim Kaffee fragt sie, ob du noch Auto fährst.
+? „Behalten Sie es. Ich habe damals selbst nicht nachgezählt.“ {fahrgeld_zurueck}
+?> „Das dürfen Sie nicht“, sagt sie und legt die Münzen auf das Treppengeländer. Dort liegen sie, bis die Hausmeisterin sie findet.
+{wenn glas_loeffel}? Ihr den Löffel mit dem W geben. {loeffel_wolff, schuld -2} -> loeffel
+-> ende
+:loeffel
+> Sie dreht ihn um und liest das W. „Wolffs, zweiter Stock“, sagt sie. „Die sind nicht nach Schanghai gefahren.“ Sie steckt den Löffel ein. Es ist jetzt der einzige von zwölf, von dem jemand weiß, wem er gehört hat.
 ` },
 { id: 'itziar_brief', art: 'folge', zeit: '1946..1952', wenn: 'itziar.lebt', t: `
 = brief

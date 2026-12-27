@@ -18,6 +18,7 @@ fakten: {
   prag_durch: 'Du hast am 15. März 1939 ein Flugzeug voller Leute über das Erzgebirge gebracht.', prag_eis: 'Über dem Erzgebirge ist dir 1939 der Flügel zugefroren.', prag_zurueck: 'Du bist am 15. März 1939 nach Prag umgekehrt, wo schon die Wehrmacht stand.', prag_junge: 'Du hast den letzten Platz aus Prag einem Jungen gegeben, der Tomáš hieß.', prag_geld: 'Du hast den letzten Platz aus Prag dem Mann mit dem Geld gegeben.', prag_leer: 'Du hast in Prag einen Sitz leer gelassen, weil keiner auf der Liste stand.',
   vorf_schoen: 'Du hast 1939 vor der Führung so geflogen, dass niemand den Fehler sah.', vorf_wahr: 'Du bist 1939 vor der ganzen Führung mit einer qualmenden Rakete stehen geblieben.',
   goole_spaet: 'Du hast dem Luftschiffer Tiedens erst nach über zwanzig Jahren gesagt, dass seine Bomben Goole getroffen haben. Er plante da schon den nächsten Krieg.', goole_prost: 'Du hast vor dem Krieg mit Tiedens auf Hull angestoßen, obwohl du wusstest, dass es Goole war.',
+  glas_heim: 'Am 10. November 1938, nach drei Uhr früh, hast du die Familie Liebrecht und ihren Untermieter durch Berlin bis zum Wannsee gefahren.', glas_gestellt: 'In der Nacht zum 10. November 1938 haben sie deinen Wagen angehalten und den Mann im Schlafanzug herausgeholt.', glas_zufuss: 'In der Nacht zum 10. November 1938 sind dir im Glas zwei Reifen geplatzt. Den Rest seid ihr zu Fuß gegangen.', glas_gast: 'Auf dem Vordersitz saß ein betrunkener SA-Mann, während hinten fünf unter der Decke lagen.', glas_loeffel: 'Du hast als Fahrgeld einen silbernen Löffel genommen, der einer Familie Wolff gehörte.', glas_sechs: 'Du hast in dieser Nacht noch einen sechsten mitgenommen, den Uhrmacher Perl.', glas_vorbei: 'In einer Haustür stand einer mit Hut und Koffer. Der Wagen war voll, du bist vorbeigefahren.', glas_zweite: 'Im Grunewald ist dir ein zweiter Wagen begegnet, mit einer Frau am Steuer und vier Leuten unter Mänteln.',
   montag_markt: 'Itziar hat dir erzählt, wie sie am 26. April 1937 zwei ihrer Kinder noch vom Markt geholt hat.', montag_ohne: 'Itziar ist am 26. April 1937 in den Unterstand gegangen, ohne dass alle ihre Kinder da waren.', montag_raus: 'Itziar hat ihre Klasse in der Pause zwischen den Angriffen aus dem Unterstand geführt.', montag_keller: 'Itziar ist mit ihrer Klasse im Unterstand geblieben, bis die Decke kam.', montag_zurueck: 'Itziar ist in Guernica noch einmal umgekehrt, weil ein Kind fehlte.', montag_luecke: 'Itziar hat Guernica verlassen, ohne dass alle hinter ihr waren.',
   guernica: 'Du warst am 26. April 1937 über Guernica.', guernica_frueh: 'Du hast am 26. April 1937 vor der Brücke ausgelöst.', itziar_brief: 'Eine Lehrerin aus Guernica hat dir geschrieben.', buergschaft: 'Harlow hat für einen Flüchtling gebürgt.',
   november_geholfen: 'Du hast am 9. November 1938 fünf Menschen durch Berlin gefahren.', november_gesehen: 'Du hast am 9. November 1938 zugesehen.', kindertransport: 'Ruth und Emil sind 1939 mit dem Zug nach England gekommen.', ruth_blieb: 'Ruth und Emil sind 1939 in Berlin geblieben.',
@@ -25,6 +26,13 @@ fakten: {
   tetuan: 'Du hast 1936 Francos Truppen über die Meerenge geflogen.', willi_madrid: 'Du hast Willi in Madrid wiedergesehen.', dora_draussen: 'Dora ist nach London entkommen.', eigenes_visum: 'Du hast Harlows Bürgschaft für dich selbst benutzt.', jonas_karte: 'Du hast Jonas die Schiffskarte bezahlt.', egon_gemeldet: 'Du hast Egon 1938 gemeldet.', franzoesisch: 'Du sprichst Französisch.',
 },
 einsaetze: {
+  glas: { modul: 'boden', n: 'Glas', art: 'Einsatz im Wagen', wahl: ['Losfahren, nach Westen.', 'Die Fahrt nur erzählen lassen.'], laedt: 'Hinten zieht jemand die Wagendecke über fünf Köpfe …', probe: { stn: 'heim', hat: 'taxi' },
+    schluss: 'Im Leben von Hannes Wieland kommt diese Fahrt am 9. November 1938, wenn er in Berlin ist und anhält.', meldet: 'glas_heim glas_gestellt glas_zufuss glas_gast glas_loeffel glas_sechs glas_vorbei glas_zweite', raffer: [
+    { g: 2, aus: 'heim', w: 'glas_heim, glas_sechs', zahl: {}, t: 'Du nimmst die dunkle Parallelstraße, das Glas liegt auf dem Kurfürstendamm. Vor jeder Uniform sagst du „runter“, und hinten werden fünf Köpfe zu einer Decke. In einer Haustür steht einer mit Hut und Koffer. Du setzt ihn nach vorn, als wäre er dein Schwager. An der Brücke leuchtet ein Posten hinein und sagt, du seist leer. Im Grunewald macht ihr zehn Minuten lang das Licht aus, bis ein anderer Wagen vorbei ist.' },
+    { g: 1.6, aus: 'heim', w: 'glas_heim, glas_gast, glas_loeffel', zahl: {}, t: 'Am Olivaer Platz tritt ein betrunkener SA-Mann vor den Kühler und steigt ein. Vorn sitzt er und erzählt, hinten liegen fünf unter einer Decke und hören zu. Solange er neben dir sitzt, hält euch niemand an. Er zahlt mit einem silbernen Löffel, in den ein W graviert ist.' },
+    { g: 1.4, aus: 'heim', w: 'glas_heim, glas_zweite', zahl: {}, t: 'Einmal rufen sie „Halt“, und die alte Frau singt so falsch vom Westerwald, dass sie euch für Betrunkene halten. Im Grunewald ist ein Wagen hinter euch, zwei Lichter, die nicht weggehen. Dann zieht er neben dich. Es ist eine Frau allein am Steuer. Auf ihrer Rückbank liegen Mäntel, und einer der Mäntel hat Hände.' },
+    { g: 1, aus: 'zufuss', w: 'glas_zufuss', zahl: {}, t: 'Das Glas liegt auf der ganzen Breite. Der erste Reifen hält bis zur Uhlandstraße, das Ersatzrad bis zum Olivaer Platz. Dann steht der Wagen schief am Randstein, und es ist erst halb vier.' },
+    { g: .8, aus: 'gestellt', w: 'glas_gestellt, glas_vorbei', zahl: {}, t: 'In einer Haustür steht einer mit Hut und Koffer. Der Wagen ist voll, du fährst vorbei. Zwei Straßen weiter stehen sie auf der Fahrbahn, und diesmal glaubt euch niemand, dass ihr von einer Feier kommt.' } ] },
   montag: { modul: 'boden', n: 'Montag', art: 'Einsatz zu Fuß', wahl: ['Mitgehen, von unten.', 'Nur zuhören.'], laedt: 'Sie zählt an den Fingern ab, wer in der ersten Reihe saß …', probe: { stn: 'condk', hat: 'guernica', r: { lehrerin: 'itziar' } },
     schluss: 'Im Leben von Hannes Wieland erzählt ihm Itziar Olabarri das im Sommer 1937, in einem Lazarett.', meldet: 'montag_markt montag_ohne montag_raus montag_keller montag_zurueck montag_luecke', raffer: [
     { g: 2, aus: 'eiche', w: 'montag_markt, montag_raus', zahl: {}, t: 'Die Glocken, sagt sie, und beim Zahlenlied fehlten Vier und Sieben. Die standen auf dem Markt bei den Kälbern. Sie hat beide geholt. Dann saßen sie im Unterstand, Sandsäcke auf Balken, anderthalb Stunden lang. In der Pause ist sie mit allen hinaus, durch die Gasse zwischen den brennenden Häusern, hinauf zur Eiche. Hinter ihnen kamen die großen Flugzeuge.' },
@@ -593,7 +601,7 @@ ivan36: Guter Pfeil.
 > Dass die Kugeln immer bis Seite 350 kamen, wird bis heute erzählt. Belegt ist es nicht. Die Front blieb dort bis zum März 1939 stehen.
 > Cathcart, Marcel, die Leihscheine, der Pfeil aus Laken und Hannes’ Weg auf das Dach sind erfunden.
 ` },
-{ id: 'leihschein39', ort: 'Berlin', art: 'folge', zeit: '1939-04..1939-08', wenn: 'stn = lg39 & held = hannes', t: `
+{ id: 'leihschein39', ort: 'Berlin', art: 'folge', bei: 'haft', zeit: '1939-04..1939-08', wenn: 'stn = lg39 & held = hannes', t: `
 # Zweck: Fenster
 @ amt +schreibtisch | beamter l nah +brief | du r nah
 > Du wirst aus der Baracke geholt und in ein Zimmer mit Teppich gestellt. Seit März gehört Madrid Franco, und Franco schickt Berlin, was er in den Kellern findet. Vor dem Beamten liegt ein Zettel, klein, gelb, sauber abgeheftet.
@@ -872,15 +880,46 @@ major38: Den zweiten habe ich selbst schreiben müssen. Dafür gab es kein Muste
 @ strasse nacht | glut 78 62 s60 | alte 22 weit mantel | herr 34 weit nachthemd barhaupt | kind 43 weit | auto 74 94 s130
 > Glas auf der Fasanenstraße, so viel, dass [held = lene ? der Wagen darauf rutscht | es unter den Reifen singt]. Die Schaufenster der jüdischen Geschäfte sind eingeschlagen, und die Synagoge brennt. Vor einem Hoftor stehen fünf Menschen, einer davon im Schlafanzug.
 ?? Sie wissen nicht, wohin. Was tust du?
-? Anhalten und alle fünf einsteigen lassen. {november_geholfen ~kasulke, gerettet +2, ruf_grund +2, akte +1} -> auf
+? Anhalten und alle fünf einsteigen lassen. {november_geholfen ~kasulke, gerettet +2, ruf_grund +2, akte +1, folge fahrgeld47 1947-08..1948-03} -> auf
 ? Vorbeifahren. {november_gesehen, schuld +2, wissen +2} -> vorbei
 :auf
+@ strasse nacht | oma38 l nah angst | hanna38 ml | mann38x 60 nah nachthemd barhaupt angst | du r
+> Die alte Frau heißt Liebrecht. Der im Schlafanzug ist ihr Sohn, dann kommen seine Frau und das Kind, Hanna, neun Jahre alt. Der fünfte ist der Untermieter, Herr Aronson, er hat noch die Serviette vom Abendbrot am Kragen. Fünf passen hinein, wenn einer liegt.
+oma38: Meine Tochter hat ein Haus am Wannsee. Da fragt heute Nacht keiner.
+{wenn held = lene}-> erzaehlt
+> Es ist drei Uhr früh. Auf dem Kurfürstendamm stehen die Trupps, dahinter liegt der Grunewald. Du drehst den Schlüssel um.
+! glas
+:heim
+@ gut nacht | oma38 l nah reicht | hanna38 ml muede | du r
+> Das Tor geht auf, ohne dass jemand geläutet hätte. Hinter dem Tor brennt eine einzige Kerze. Sie steigen aus, einer nach dem anderen, und keiner schlägt eine Wagentür zu.
+{wenn hier.glas_sechs}> Der Mann mit dem Koffer steigt als Letzter aus. Er nimmt den Hut ab. „Perl, Uhrmacher“, sagt er. „Wenn Sie einmal etwas haben, das nicht mehr geht.“
+{wenn hier.glas_vorbei}> Die junge Frau sagt: „In der Haustür, vorhin, der mit dem Koffer.“ Dann sagt sie nichts mehr.
+oma38: Was macht das, bitte?
+> Sie will kein Geschenk. Sie zählt dir das Fahrgeld in die Hand, Groschen für Groschen, im Licht der Kerze.
+-> ende
+:zufuss
+@ wald nacht | mann38x l nah nachthemd barhaupt | oma38 ml | hanna38 m muede | du r
+> Den Wagen lasst ihr stehen. Bis zum Wannsee sind es zu Fuß vier Stunden. Ihr geht hintereinander, das Kind trägt abwechselnd jeder. Als es hell wird, fegen die Leute vor ihren Häusern das Laub zusammen und sehen nicht hoch.
+> Am Gartentor gibt dir die alte Frau trotzdem Fahrgeld. Es ist abgezählt. „Für den Weg, den Sie gefahren sind“, sagt sie.
+-> ende
+:gestellt
+@ strasse nacht | sa38 l nah zorn | mann38x 40 nachthemd barhaupt | oma38 66 angst | sa38p 86
+> „Der da“, sagt der mit der Taschenlampe. Sie wollen nur den Mann. Er steigt aus, barfuß in Hausschuhen, und zieht den Schlafanzug gerade, als käme es darauf an. „Fahren Sie die anderen“, sagt er zu dir. Er sagt es so ruhig, dass du es tust.
+> Am Gartentor am Wannsee zählt dir die alte Frau das Fahrgeld in die Hand. Sie zählt zweimal. Es ist für fünf.
+-> ende
+:erzaehlt
 @ strasse nacht | alte ml reicht | du r
-> Fünf passen hinein, wenn einer liegt. [taxi ? Du kennst jede Durchfahrt zwischen hier und Wannsee. | Zweimal verfährst du dich.] Niemand sagt ein Wort. An der letzten Ecke gibt dir die alte Frau das Fahrgeld, abgezählt.
+> Du fährst, wie du es immer tust, du siehst mehr als andere. Im Rückspiegel siehst du an den Lippen, dass vorn an der Brücke jemand Halt ruft, und biegst ab, bevor er winkt. An der letzten Ecke gibt dir die alte Frau das Fahrgeld, abgezählt.
 -> ende
 :vorbei
 @ strasse nacht | glut 78 62 s60 | alte 26 weit mantel | herr 38 weit nachthemd barhaupt | kind 47 weit
 > Im Rückspiegel sehen sie dir nach. Sie haben nicht gewinkt. Das ist es, was du später erzählst.
+:ende
+= druck
+# Was davon stimmt
+> In der Nacht zum 10. November 1938 brannte in der Fasanenstraße die Synagoge. Die Feuerwehr stand dabei und schützte nur die Nachbarhäuser, davor stand eine Menge, von der Zeugen sagen, sie sei stumm gewesen. Auf dem Kurfürstendamm schlugen Männer mit Eisenstangen die Schaufenster ein. Der Schriftsteller Erich Kästner fuhr in dieser Nacht mit dem Taxi durch den Westen Berlins. Dreimal wollte er aussteigen, und dreimal schickte ihn ein Mann in Zivil zurück in den Wagen. Es waren Kriminalbeamte.
+> Gegen vier Uhr früh begannen die Verhaftungen. In ganz Deutschland kamen rund 30 000 jüdische Männer in Lager, fast 6000 davon nach Sachsenhausen. Viele wurden erst entlassen, wenn sie unterschrieben, dass sie auswandern.
+> Die Familie Liebrecht, Herr Aronson, Herr Perl, der Mann mit den Löffeln, die Sperre an der Halenseer Brücke und diese Fahrt sind erfunden. Der Weg ist im Spiel viel kürzer als in Wirklichkeit.
 ` },
 { id: 'november_jonas', art: 'tag', zeit: '1938-11-09', bei: 'berlin', wenn: 'jonas.lebt & jonas.kennt & !jonas_draussen', wahl: 'Zu Jonas gehen. Bei ihm brennt noch Licht.', t: `
 @ lazarett | sa 78 weit hebt | jonas l arzt | herr 40 sitzt verband muede | du r
