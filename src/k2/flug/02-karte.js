@@ -16,7 +16,7 @@
      1936 bis 1939: stuka87|heinkel111|messer109|dornier17|zivil37 x y Grad [Farbe] (abgestellt) · ruzyne (Prag)|loewe (Aspern)|riesenrad x y Grad
      1933 bis 1936: tor (Brandenburger Tor)|reichstag|siegessaeule|columbia (Gefängnis, Hof nach Süden)|werktor|croydon|funkfeuer x y Grad · fahnenmast x y Grad [weiss] · klemm|junkers52|heinkel51|prager x y Grad [Farbe]|rhoenad x y Grad|uhrturm|schaltwerk (Siemensstadt) (abgestellt; junkers52 mit 0, 33 oder 35 für das Band am Leitwerk)
      1939 bis 1941: sperrballon x y Höhe (Stahlseil, siehe 04-blitz.js) · spital x y Grad (rotes Kreuz auf dem Dach) · panzerkuppel x y Grad [attrappe] · kasematte|wrack52|wuerzburg|oelbaum x y Grad · oliven x y Radius Anzahl · jede Maschine unter ihrem Namen (bf110 x y Grad)
-     1941 bis 1943: t34 x y Grad [weiss] · schuppen (Holzlager)|moschee (Sidi Abdel Rahman)|gransasso (Hotel Campo Imperatore)|seilbahn (Bergstation)|birke|schneemauer x y Grad · Landschaft zeit wueste|steppe|hochland
+     1941 bis 1943: t34 x y Grad [weiss] · schuppen (Holzlager)|moschee (Sidi Abdel Rahman)|gransasso (Hotel Campo Imperatore)|seilbahn (Bergstation)|birke|schneemauer x y Grad · Landschaft zeit wueste|steppe|hochland · wild wueste|berg: Boden ohne Felder · null 870: Meereshöhe des tiefsten Punkts, nur für die Anzeige
    kalk [[ring, x, y, r], [kreuz, x, y, r], [strich, x, y, x, y]]: weiße Zeichen im Gras */
 const GRUND = { // r Rollreibung, kipp ab dieser Fahrt über Grund überschlägt sie sich, hart: hier gibt es keine Landung
   gras: { r: .05 }, wiese: { r: .055 }, stoppel: { r: .06 }, saat: { r: .08 }, sand: { r: .13 }, strasse: { r: .035 }, hof: { r: .04 }, schnee: { r: .09 }, heide: { r: .09 },

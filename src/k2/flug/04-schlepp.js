@@ -21,7 +21,7 @@ function strahlTick(S, dt) {
 
 /* ----- Am Seil: nur Zug, kein Druck. Wer dem Schlepper nachläuft, bekommt ein loses Seil und danach den Ruck ----- */
 function seilTick(S, dt) {
-  const c = S.seil; S.schieb = 0; if (!c) return; const q = S.andere[c.von]?.p, p = S.p; if (!q || q.bruch || p.bruch) { S.seil = null; return; } const dx = q.x - p.x, dy = q.y - p.y, dz = q.h - p.h, d = Math.hypot(dx, dy, dz) || 1, vor = c.d ?? d; c.d = d; const s = d - c.l, rel = (d - vor) / (dt || 1), a = s > 0 ? lage(s * .5 + rel * .55, 0, 26) : 0, wk = winkel(Math.atan2(dx, dy) - p.k);
+  const c = S.seil; S.schieb = 0; if (!c) return; const q = S.andere[c.von]?.p, p = S.p; if (!q || q.bruch || p.bruch) { S.seil = null; return; } const dx = q.x - p.x, dy = q.y - p.y, dz = hoehe(S, q) - hoehe(S, p), d = Math.hypot(dx, dy, dz) || 1, vor = c.d ?? d; c.d = d; const s = d - c.l, rel = (d - vor) / (dt || 1), a = s > 0 ? lage(s * .5 + rel * .55, 0, 26) : 0, wk = winkel(Math.atan2(dx, dy) - p.k);
   c.zug = misch_(c.zug || 0, a, Math.min(1, dt * 14)); c.lose = s < -3; S.schieb = a * Math.max(0, Math.cos(wk)) * d / Math.max(d, Math.hypot(dx, dy)); if (!p.boden) p.k += wk * Math.min(1, dt * a * .05); S.zahl.zug = Math.max(S.zahl.zug || 0, c.zug); q.kraft = misch_(q.kraft, lage(1 - a * .02, .6, 1), dt);
   if (c.zug > 12 || Math.abs(wk) > 1.1 && s > 0 || dz < -28 || dz > 46) { S.seil = null; S.seilwar = 1; er(S, 'seilriss'); }
 }
