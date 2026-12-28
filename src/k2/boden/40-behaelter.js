@@ -6,7 +6,7 @@
    Die Regel ist die Kälte (09-kaelte.js), dazu ein Schlitten und eine Last, die einer allein nicht bewegt. */
 const cholm_ = (tracht, x, y, a, o = {}) => ({ waffe: 'knueppel', fried: 1, fix: 1, schwenk: .16, tracht, x, y, a, seh: 260, ...o });
 EINSAETZE.behaelter = {
-  id: 'behaelter', name: 'Zwischen den Linien', ort: 'Cholm', wann: '6. Februar 1942, kurz vor Mitternacht, einundvierzig Grad Kälte', mond: [.44, .52, 400], schnee: { sturm: .25 }, ohne: 1, tarn: 1, scharf: .55, fang: 'gefangen', schwer: 'verwundet', wurf: { n: 'Eis' }, laut: '', grenze: [0, 1500],
+  id: 'behaelter', name: 'Zwischen den Linien', ort: 'Cholm', wann: '5. Februar 1942, kurz vor Mitternacht, einundvierzig Grad Kälte', mond: [.44, .52, 400], schnee: { sturm: .25 }, ohne: 1, tarn: 1, scharf: .55, fang: 'gefangen', schwer: 'verwundet', wurf: { n: 'Eis' }, laut: '', grenze: [0, 1500],
   karte: {
     w: 900, h: 2040, saat: 4202, wellen: [[210, 4], [70, 2.4], [22, .9]], keller: [[300, 1740, 600, 1950]], stufen: [[424, 1690, 478, 1740]], verschneit: 1,
     schutt: [[60, 1580, 210, 1680, 20], [690, 1590, 860, 1690, 20]], draht: [{ p: [[40, 1412], [210, 1404], [370, 1418]], b: 30 }, { p: [[540, 1408], [700, 1416], [870, 1402]], b: 30 }, { p: [[80, 480], [240, 474], [400, 486]], b: 30 }, { p: [[560, 450], [700, 458], [830, 446]], b: 30 }],

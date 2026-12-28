@@ -60,7 +60,7 @@ Die frühere Arcade-Fassung (Upgrades, Drohnen, Ultima-Waffen) liegt im Branch `
 
 ## Kampagne II „Bleihimmel“ (im Bau)
 
-Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1910 neben dem Flugplatz Johannisthal auf. In der Auswahl die untere Hälfte antippen. Akt I bis IX sind spielbar, danach geht das ganze Leben bis 1955 im Zeitraffer weiter, mit 178 Stationen, rund 450 Szenen und einem Fragebogen am Ende, der sich an alles erinnert. Jede Szene ist eine Tuschezeichnung mit den Beteiligten, gesprochen wird in Sprechblasen; die Zeichnungen entstehen auf dem Handy selbst, aus einer Zeile Bildangabe je Szene. Stirbt Hannes, führt jemand aus der Familie die Akte weiter. Die übrigen Akte werden nach und nach gebaut; Konzept und Bauplan stehen im [Konzeptdokument](https://claude.ai/artifact/6e9osEGSBh2sXVH1Cd7yyA).
+Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1910 neben dem Flugplatz Johannisthal auf. In der Auswahl die untere Hälfte antippen. Akt I bis X sind spielbar, danach geht das ganze Leben bis 1955 im Zeitraffer weiter, mit 178 Stationen, rund 540 Szenen und einem Fragebogen am Ende, der sich an alles erinnert. Jede Szene ist eine Tuschezeichnung mit den Beteiligten, gesprochen wird in Sprechblasen; die Zeichnungen entstehen auf dem Handy selbst, aus einer Zeile Bildangabe je Szene. Stirbt Hannes, führt jemand aus der Familie die Akte weiter. Die übrigen Akte werden nach und nach gebaut; Konzept und Bauplan stehen im [Konzeptdokument](https://claude.ai/artifact/6e9osEGSBh2sXVH1Cd7yyA).
 
 ### Akt I: Johannisthal (fliegen)
 
@@ -122,6 +122,18 @@ Fünfzehn Flüge durch die ersten beiden Kriegsjahre, je nach Leben von anderen 
 - „Unter den Ölbäumen“ (Kreta, 20. Mai 1941): eine Pistole und vier Schirme in vier Farben.
 - „Niemand“ (Kreta, 2. Juni 1941): nachts zwischen den Ziegen in ein Dorf, das am Morgen niemand mehr antreffen soll.
 
+### Akt X: Weites Land (1941 bis 1943)
+
+Achtzehn Flüge, je nach Leben im Osten, in der Wüste, über dem Rhein oder in England: ein Flugplatz vor Sonnenaufgang am 22. Juni 1941, die Lagerhäuser von Leningrad, ein Kurierflug nach Kiew, zwei Winter Luftbrücke (Demjansk, Pitomnik, Tazinskaja am Heiligabend, der letzte Platz in der letzten Maschine), Marseille, der blind neben einem herfliegt, Palmsonntag vor Kap Bon, das Schleppseil zum Gran Sasso, tausend Bomber über Köln, drei kleine Röhren über Wuppertal, eine Nacht im Doppeldecker mit abgestelltem Motor, eine Pilotin, die auf der Heide fehlt, eine Zielkarte von Berlin, ein Motor, der brennen wird, das erste Flugzeug ohne Propeller und eine Fokker, die seit 1918 in einer Scheune steht. Neun Werkbankspiele, darunter zwei kleine Wirtschaftssimulationen: „Dreihundert Tonnen“, eine Rechnung, die nicht aufgehen kann, und „Hochebene“, ein Lager junger Franzosen im Vercors. Sieben Einsätze zu Fuß:
+
+- „Zwischen den Linien“ (Cholm, 5. Februar 1942): mit dem Schlitten zu einem Behälter, den auch die andere Seite haben will.
+- „Der Geigenbauer“ (vor Welikije Luki, 18. Februar 1942): Minen im Strafbataillon. Man klopft auf den Boden und hört zu.
+- „Mondfeld“ (nördlich von Lyon, 24. September 1942): drei Lampen, ein Wind, den keine Anzeige nennt, und fünf Kühe.
+- „Sechzig Gramm“ (Stalingrad, 22. Januar 1943): zwei Straßen weiter gibt es Brot. Die Kälte ist schneller.
+- „Von Tür zu Tür“ (Berlin, Nacht zum 27. Februar 1943): sieben Namen auf einem Zettel, und um sechs kommen die Lastwagen.
+- „Rosenstraße“ (Berlin, 1. März 1943): stehen bleiben, solange jemand neben einem steht.
+- „Campo Imperatore“ (Gran Sasso, 12. September 1943): dafür sorgen, dass niemand schießt.
+
 ### Achselstücke (zu Fuß)
 
 Berlin, November 1918, vom Schlesischen Tor nach Treptow. An jeder Brücke stehen Leute mit roten Armbinden und Scheren und suchen Offiziere. Hier schießt keiner. Man kann durch die Höfe schleichen, im Umzug mitgehen, sich beim Bäcker anstellen oder über das Wehr, oder man trennt sie sich selbst ab und geht mitten auf der Straße. An der zweiten Brücke steht der eigene Vater.
@@ -155,7 +167,7 @@ Voraussetzung: Node.js 20 oder neuer, keine weiteren Abhängigkeiten.
 npm run build   # baut docs/index.html und docs/k2/ aus src/
 npm test        # Rauchtests ohne Browser
 npm run fuss    # Einsätze zu Fuß: Probespieler in allen Spielweisen (-- leise 77 druckt einen Versuch, -- goole 8 spielt nur einen Einsatz)
-npm run flug    # Akt I bis IX: Probepilot fliegt jeden Einsatz auf jedem Weg
+npm run flug    # Akt I bis X: Probepilot fliegt jeden Einsatz auf jedem Weg
 npm run sim     # Kampagne II: 10.000 Zufallsleben durchspielen (-- 500 für weniger, -- --leben 4711 druckt eines)
 ```
 
