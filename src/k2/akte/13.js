@@ -20,6 +20,9 @@ const LUEGE = f => `
 `;
 K2.akt({ nr: 13, titel: 'Der Fragebogen', zeit: '1945-06..1955', frage: 'Bemerkungen',
 fakten: {
+  zucker_gesagt: 'Du hast einer Frau aus Leningrad gesagt, dass du am 8. September 1941 über ihrer Stadt warst.', zucker_weg: 'Du hast einer Frau aus Leningrad gesagt, du seist im Osten gewesen.', lettau_zahl: 'In Lettaus Buch steht eine Fußnote mit deiner Frage.', hoffer_gast: 'Hoffer, der Leutnant mit dem Brot, hat nach zwölf Jahren Gefangenschaft bei dir gewohnt.',
+  pjotr_bleibt: 'Pjotr hat sich 1946 bei euch vor der Rückführung versteckt.', pjotr_fort: 'Pjotr ist 1946 mit dem Zug in die Sowjetunion zurückgefahren, mit deinen Handschuhen.', liste_gesagt: 'Du hast der Mutter von Werner Fromm gesagt, dass er nicht wiederkommt.', rauch_rand: 'In einigen Exemplaren von Skorzenys Erinnerungen steht am Rand, wie es war.',
+  halina_feuer: 'Halinas Feuerzeug liegt bei dir.', karte_gelesen: 'Der Navigator, der Lenes Haus kannte, hat bei ihr in der Küche gesessen.',
   klopse: 'Lorenz hat dir das Rezept für Königsberger Klopse gesetzt. Kapern erst zum Schluss.',
   hanna_wahr: 'Du hast Hanna Liebrecht erzählt, wie ihr Vater am 10. November 1938 aus deinem Wagen gestiegen ist.', hanna_schuld: 'Du hast Hanna Liebrecht gesagt, dass du in jener Nacht hättest Gas geben können.', fahrgeld_stimmt: 'Hanna Liebrecht hat dir nach neun Jahren die zwei Mark gebracht, die ihre Großmutter dir zu wenig gegeben hatte.', fahrgeld_zurueck: 'Hanna Liebrecht wollte dir nach neun Jahren zwei Mark nachzahlen. Du hast sie nicht genommen.', loeffel_wolff: 'Du hast Hanna Liebrecht den Löffel der Familie Wolff gegeben.',
   mahnung_zurueck: 'Du hast ein Buch aus Madrid nach achtzehn Jahren zurückgegeben, samt der Kugel.', mahnung_wartet: 'Du hast ein Buch aus Madrid, das du erst zurückgibst, wenn Franco weg ist.', mahnung_seite: 'In deinem Regal steht ein Kant mit einer Kugel darin.',
@@ -1480,5 +1483,164 @@ kind: Es ist später.
 ?> Es sind mehr, als dort Platz haben.
 ? Das Feld leer lassen. {leer_abgegeben}
 ?> Neun Zeilen, weiß. Diese Seite sieht sich der Vorsitzende am längsten an.
+` },
+{ id: 'zucker46', ort: 'Berlin', art: 'folge', zeit: '1946-04..1951', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern & !bei.england', t: `
+@ stube +tisch | dolmetsch46 l nah +buch | du r +glas
+> Die sowjetische Dolmetscherin vom Bezirksamt ist wegen deiner Papiere gekommen. Sie heißt Sinaida Pawlowna, ist zweiunddreißig und sieht aus wie fünfzig. Du hast Tee gemacht. Für den Gast gibt es Zucker, den letzten, zwei Stück auf einem Teller.
+> Sie nimmt keinen. Sie sieht ihn nur an.
+dolmetsch46: Wissen Sie, wonach Erde schmeckt? Es kommt darauf an, aus welcher Tiefe. Der erste Meter war teurer, hundert Rubel das Glas, da war noch viel Zucker darin. Weiter unten kostete sie fünfzig. Man hat heißes Wasser daraufgegossen und durch ein Tuch laufen lassen. Meine Mutter hat gesagt, wir trinken jetzt Kaffee wie die Grafen.
+held: Wo war das?
+dolmetsch46: In Leningrad. Da ist ein Lager verbrannt, am achten September. Man hat es bis zu uns gerochen, wie Bonbons. Wir standen am Fenster, und mein Bruder hat gesagt: Riecht das gut.
+> In der Stube tickt eine Uhr. Sie legt die beiden Stücke in ein Taschentuch, für später, und fragt, wo du im September einundvierzig gewesen bist. Sie fragt es, weil das Feld auf ihrem Blatt noch leer ist.
+?? Der Stift wartet. Was sagst du?
+? „Darüber.“ {zucker_gesagt, schuld -1, nerven +2, akte +1}
+?> Sie schreibt es nicht hin. Sie trinkt den Tee aus, bis auf den Grund. „Mein Bruder war elf“, sagt sie an der Tür. „Er hieß Ljowa. Sie müssen das nicht aufschreiben. Sie müssen es nur wissen.“ Das Taschentuch hat sie liegen lassen.
+? „Im Osten.“ {zucker_weg, luegen +1, schuld +1}
+?> „Der Osten ist groß“, sagt sie und schreibt es hin. Unten im Hof bleibt sie stehen. Vom Fenster aus siehst du, wie sie ein Stück Zucker auspackt, daran riecht und es wieder einpackt.
+` },
+{ id: 'lettau46', ort: 'Berlin', art: 'folge', zeit: '1946-04..1950', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern & !bei.england', t: `
+@ stube +tisch | lettau46 l nah +buch | du r +glas
+> Ein Herr mit einer Aktentasche aus gutem Leder. Major a. D. Lettau. Er hat zugenommen, das kann in diesem Jahr nicht jeder. Er schreibt für die Amerikaner, Historical Division, zusammen mit ein paar Hundert anderen ehemaligen Offizieren. Es gibt eine Kantine.
+lettau46: Mein Kapitel heißt: Luftversorgung großer Verbände. Die Amerikaner sind sehr interessiert. Demjansk ist das Musterbeispiel. Sie waren doch damals bei mir im Zelt.
+{wenn demj_ja}lettau46: Ich hatte Sie gefragt, ob das auch mit einer ganzen Armee ginge. Sie haben gesagt: Es geht. Ich würde Sie gern zitieren, mit Namen. Es wirkt überzeugender, wenn es ein Flugzeugführer sagt.
+{wenn demj_nein}lettau46: Ich hatte Sie gefragt, ob das auch mit einer ganzen Armee ginge. Sie haben gesagt: Nein. Das habe ich damals etwas anders weitergegeben. Es würde jetzt sehr gut passen, wissen Sie. Dass die Truppe gewarnt hat.
+{wenn demj_still}lettau46: Ich hatte Sie gefragt, ob das auch mit einer ganzen Armee ginge. Sie haben nichts gesagt. Ich habe das damals als Zustimmung verstanden. Wäre es Ihnen recht, wenn ich es heute als Ablehnung verstehe?
+{wenn stalingrad | letzter_platz}> In Stalingrad hat man dir nach dem zehnten Januar die Fluggäste mit der Pistole abgezählt. Er war nicht dort. Er hat eine Kurve gezeichnet.
+?? Er schraubt den Füller auf. Was darf er schreiben?
+? „Schreiben Sie, was ein Mann am Tag gewogen hat. Am Anfang und am Schluss.“ {lettau_zahl, wissen +1, nerven +1}
+?> Er blättert. In seinem Kapitel stehen Tonnen, Maschinen und Wetterlagen, aber keine Männer. „Dafür haben wir keine Spalte“, sagt er. Drei Jahre später schickt er dir das gedruckte Heft. Auf Seite 214 steht eine Fußnote mit deiner Frage und ohne Antwort.
+? „Schreiben Sie meinen Namen nicht hinein.“ {nerven -1}
+?> „Ein Flugzeugführer“, schreibt er. Er lässt dir eine Packung Kaffee da, als Honorar. Sie steht lange ungeöffnet im Schrank, neben den anderen Dingen, die man nicht wegwerfen kann.
+` },
+{ id: 'hoffer', ort: 'Friedland', art: 'folge', zeit: '1953-10..1955', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern & !bei.england', t: `
+@ bahnhof | hoffer55 l nah | frau 38 weit damenmantel kopftuch hebt | frau 46 weit damenmantel hebt | du r mantel
+> Wieder kommt ein Zug mit Heimkehrern, und am Bahnsteig stehen die Frauen mit den Schildern. Auf jedem Schild ein Name, ein Foto, eine Frage: Wer kennt ihn? Du bist hier, weil in der Zeitung eine Nummer stand, die du kennst: die einer Transportkompanie.
+> Ein Mann ohne Schild und ohne Frau bleibt vor dir stehen. Wattejacke, ein Holzkoffer, die Zähne aus Stahl.
+hoffer55: Pitomnik. Neunzehnter Dezember. Sie haben mir einen Schlauch gegeben und nicht gefragt, wofür.
+held: Der Leutnant mit den Lastwagen.
+hoffer55: Zwei haben wir vollbekommen. Mit Brot. Ich saß darauf, damit unterwegs keiner etwas nimmt, und ich habe geschossen, auf einen von uns, der es versucht hat. In die Luft. Ich sage seit zwölf Jahren: in die Luft.
+> Aus dem Lautsprecher singt ein Kinderchor. Er wartet, bis das Lied zu Ende ist.
+hoffer55: Vierhundertzehn Mann haben davon zwei Tage gegessen. Sechs sind zurückgekommen. Ich bin der sechste.
+?? Er hält dir die Hand hin, und du weißt nicht, ob er sich bedanken will oder ob er eine Antwort erwartet. Was tust du?
+? Ihn mit nach Hause nehmen. {hoffer_gast, nerven -1, geld -1}
+?> Er schläft auf dem Boden, das Bett ist ihm zu weich. Nachts hört man ihn in der Küche. Er schneidet das Brot in lauter gleiche Scheiben und legt es wieder zusammen, so dass es aussieht wie vorher.
+? Ihn fragen, wie der hieß, auf den er geschossen hat. {wissen +1, nerven +1}
+?> „Obergefreiter Dietrich“, sagt er sofort. „Aus Zwickau.“ Dann geht er am Bahnsteig entlang, von einem Schild zum nächsten, und liest sie alle. Beim vorletzten bleibt er stehen.
+` },
+{ id: 'pjotr46', ort: 'Berlin', art: 'folge', zeit: '1945-07..1947', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern & !bei.england', t: `
+@ strasse +schutt | pjotr46 l nah | rotarmist 40 weit +gewehr | du r mantel
+> Vor dem Bahnhof Lichtenberg stehen Güterwagen, mit Birkenzweigen geschmückt und mit einem roten Tuch: „Die Heimat erwartet euch.“ Davor warten ein paar Hundert Leute mit Bündeln, alle, die nach Deutschland verschleppt waren. Einer hinkt.
+{wenn pjotr_ofen}pjotr46: Ofen, einer, mit Zubehör. Ich bin das Zubehör, Hauptmann.
+{wenn !pjotr_ofen}pjotr46: Guten Tag, Hauptmann. Dir ist nicht kalt geworden?
+> Er war danach noch auf drei Flugplätzen und zuletzt in einer Ziegelei bei Königs Wusterhausen. Jetzt steht er auf einer Liste. Alle stehen auf einer Liste.
+pjotr46: Sie werden fragen: Warum bist du nicht tot? Bei uns ist das eine Frage. Wer Motoren gewärmt hat, der ist Verräter. Fünf Jahre, zehn Jahre. Mein Bruder schreibt, ich soll nicht kommen. Er schreibt es so: Die Äpfel sind dieses Jahr schlecht.
+?? Der Zug geht in einer Stunde, und der Posten mit der Liste zählt nur bis zum nächsten Pfiff. Ein paar S-Bahn-Stationen weiter beginnt der britische Sektor. Was sagst du?
+? „Ich brauche jemanden, der sich mit Öfen auskennt.“ {pjotr_bleibt, gerettet +1, akte +2, ruf_grund +1}
+?> Er wohnt vier Monate in Ottos Werkstatt, unter der Treppe, und repariert alles, was brennt. Dann geht er nach Westen und später nach Kanada. Zu Weihnachten kommt jedes Jahr ein Stern aus Blech, immer mit fünf Zacken, eine davon lässt sich umbiegen.
+? Ihm deine Handschuhe geben und warten, bis der Zug fährt. {pjotr_fort, nerven +1, schuld +1}
+?> Er zieht sie an, sie passen. An der Tür dreht er sich um und winkt, so wie man es jemandem beibringt, der es noch nie gesehen hat. Neun Jahre später kommt eine Karte aus Workuta. Darauf steht nur: Warm.
+` },
+{ id: 'pjotr_muetze', ort: 'Berlin', art: 'folge', zeit: '1946-06..1955', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
+@ stube | ofen 40 88 s120 | du r nah traurig
+> In der Kiste mit den Fliegersachen liegt ein Blechofen, nicht größer als ein Eimer. Du hast ihn durch den ganzen Krieg mitgeschleppt und nie angezündet. Innen klebt etwas. Es ist eine Mütze, zusammengefaltet, damit sie warm bleibt.
+> Im Futter steht mit Tinte ein Name und ein Dorf. Er hatte dir gesagt, er sei aus Charkow. Er war aus einem Dorf, das es nicht mehr gibt, weil dort im Sommer 1941 zuerst die Bomber waren.
+?? Der Name ist gut lesbar. Pjotr Iwanowitsch Tkatschenko, geboren 1919. Was machst du damit?
+? Dem Roten Kreuz schreiben, in Moskau und in Genf. {wissen +1, nerven +1}
+?> Genf antwortet nach einem halben Jahr: Gefangene dieser Seite habe man nie zählen dürfen. Moskau antwortet nach sechs Jahren, mit einem Satz und einem Stempel. Vermisst sei er seit September 1942, und Vermisste seien keine Helden.
+? Den Ofen anheizen, ein einziges Mal. {nerven -1}
+?> Er zieht sofort. Er wird rot bis oben hin, und in der ganzen Wohnung riecht es nach Schnee und Benzin. Die Mütze liegt auf dem Tisch und wird langsam wieder rund.
+` },
+{ id: 'liste47', ort: 'Berlin', art: 'folge', zeit: '1947..1951', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern & !bei.england', t: `
+@ amt +schreibtisch | suchfrau47 l nah +buch | dame 40 weit | frau 48 weit kopftuch damenmantel | du r mantel
+> Der Suchdienst hat zwei Räume im Souterrain und Karteikästen bis unter die Rohre. Wer etwas weiß, soll kommen. Du kommst.
+{wenn letzter_liste}> Du legst die Liste auf den Tisch. Zweihundertvier Namen, mit Bleistift, vorn die Häkchen. Die Frau am Schreibtisch wischt sich zuerst die Hände am Rock ab, bevor sie das Papier anfasst.
+{wenn !letzter_liste & letzter_leer}> Es sind vier Namen, die du nie gefragt hast, und zweihundert, die du gar nicht hattest. Du sagst nur: Gumrak, Ende Januar, der mit der Liste. Die Frau am Schreibtisch hört auf zu schreiben.
+{wenn !letzter_liste & !letzter_leer}> Du sagst die Namen auf, die du noch weißt. Baumann. Eckert. Heise. Der kleine Fromm. Die Frau am Schreibtisch hört auf zu schreiben.
+suchfrau47: Fromm, Werner? Aus Köpenick?
+> Draußen auf der Bank sitzt seine Mutter. Sie kommt jeden Dienstag. Vor drei Monaten ist einer zurückgekehrt, der gesagt hat, der Werner sei noch ausgeflogen worden, ganz am Schluss.
+{wenn letzter_leer}> Du bist mit acht leeren Plätzen geflogen. Nach deiner Maschine kam an diesem Tag keine mehr.
+{wenn letzter_acht | letzter_vierzehn}> Er war dabei. Du hast ihn hineingehoben, er wog nichts. Er ist in Saporoschje im Lazarett gestorben, am vierten Tag, das hat dir ein Arzt geschrieben.
+?? Die Frau am Schreibtisch sieht zur Tür. „Wollen Sie es ihr sagen?“, fragt sie. „Mir glaubt sie es nicht.“ Was tust du?
+? Hinausgehen und es ihr sagen. {liste_gesagt, nerven +2, schuld -1}
+?> Du setzt dich neben sie auf die Bank. Es dauert eine Stunde. [letzter_leer ? Am Ende fragt sie, ob auf einem von den Plätzen wenigstens seine Post gelegen hat. | Am Ende fragt sie nicht, wie er gestorben ist. Sie fragt, ob es in dem Flugzeug warm war.]
+? Es der Frau am Schreibtisch überlassen. {schuld +1}
+?> Du nimmst den Ausgang über den Hof. Am nächsten Dienstag gehst du auf der anderen Straßenseite vorbei. Sie sitzt wieder auf der Bank, mit einem Paket auf den Knien. Es ist weich, ein Hemd vielleicht oder ein Schal.
+` },
+{ id: 'adam46', ort: 'Berlin', art: 'folge', zeit: '1946-06..1950', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern & !bei.england', t: `
+@ strasse | adam46 l nah lacht | kind 44 weit | du r mantel
+> Ein Mann mit einem Schweißbrenner repariert Kinderwagen, vor einer Tür, auf der „Panzerschlosserei“ steht. Das Wort „Panzer“ ist durchgestrichen. Er macht die Flamme aus und schiebt die Brille hoch.
+{wenn palm_strand}adam46: Eine Stunde, haben Sie gesagt. Nach zwanzig Minuten saßen wir im Sand. Ich bin dann in Texas gewesen, drei Jahre, Baumwolle. Mein Bruder stand am Zaun, ohne Schein. Am nächsten Abend haben sie ihm meinen gegeben, weil sie dachten, ich brauche ihn nicht mehr.
+{wenn palm_strand}> Er dreht den Brenner zu, obwohl er schon zu ist.
+{wenn !palm_strand}adam46: Eine Stunde, haben Sie gesagt, und es hat gestimmt. Mein Bruder stand am Zaun, ohne Schein. Er war nur Koch. Er war dann drei Jahre in Texas, hat Baumwolle gepflückt und ist dick geworden. Und mich haben sie im Juli bei Kursk wieder in einen Panzer gesetzt.
+{wenn !palm_strand}> Er zeigt dir seinen Rücken nicht. Man sieht nur, wie er sich bückt.
+?? „Ich habe mich oft gefragt, ob ich Ihnen danken soll“, sagt er. Er meint es freundlich. Was antwortest du?
+? „Nein.“ {nerven -1}
+?> Er lacht so laut, dass sich der Junge mit dem Kinderwagen umdreht. „Gut“, sagt er. „Dann sind wir ja beide derselben Ansicht.“ Er schweißt dir den Bollerwagen, ohne Geld.
+? „Sie hatten den Schein. Ich habe nur gelesen, was darauf stand.“ {schuld +1}
+?> Er nickt. „So war das ja bei allen“, sagt er. Dann schiebt er die Brille wieder herunter, und man sieht seine Augen nicht mehr.
+` },
+{ id: 'rauch50', ort: 'Berlin', art: 'folge', zeit: '1950-10..1953', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
+@ kaufhaus | rauch50s l nah +buch | dame 40 weit | du r mantel
+> In der Buchabteilung liegt ein Stapel: Skorzeny, seine Erinnerungen. Davor steht Rauch aus Linz, Vertreter für Handtaschen, und liest im Stehen.
+rauch50s: Ich komme nicht vor. Du auch nicht. Und der Major, der das Ganze geplant hat, so gut wie nicht. Hinauf ist er allein, über eine Mauer, auf den Schultern von einem Scharführer.
+held: Das mit der Mauer stimmt sogar.
+rauch50s: Das ist ja das Gemeine daran.
+> Eine Dame kauft zwei Stück, eins für ihren Schwager. Auf dem Umschlag ist das Bild, für das man damals gestanden hat.
+{wenn gran_sasso & sasso_tal}rauch50s: Den Waldhüter unten an der Seilbahn, den hat er auch nicht. Vitocco. Ich habe den Namen damals auf eine Fahrkarte geschrieben. Ich habe sie noch.
+?? Rauch hat einen Bleistift hinter dem Ohr. „Am Rand ist viel Platz“, sagt er. Was tust du?
+? Hineinschreiben, wie es war, in alle zwölf Exemplare. {ruf_grund +1, rauch_rand}
+?> „Kein Schuss. Zwei Tote im Tal: Pasqualino Vitocco, Giovanni Natale. Der General hat gerufen.“ Ihr teilt euch den Stapel. Ein Verkäufer bittet euch, die Bücher zu bezahlen oder zu gehen. Vier Exemplare sind da schon verkauft.
+? „Lass ihn. Es glaubt ja doch jeder, was er will.“ {nerven +1}
+?> Rauch legt das Buch zurück, mit dem Umschlag nach unten. Im Vorbeigehen dreht es eine Verkäuferin wieder um.
+` },
+{ id: 'dahl46', ort: 'Berlin', art: 'folge', zeit: '1946-03..1950', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern & !bei.england', t: `
+@ stube | dahl46 l nah | kaefig 34 60 s60 | du r
+> Dahl steht vor deiner Tür, mit einem Käfig, über dem ein Tuch liegt. Er ist auf der Durchreise zu einer Spinnerei, die wieder einen Weber sucht.
+{wenn dahl_urlaub}dahl46: Die vier Tage. Ich habe ihr doch an die Mauer geschrieben, wo sie mich findet. Sie hat es gelesen, im August, da war sie zum ersten Mal wieder in der Straße. Sie war gar nicht im Keller, Herr Hauptmann. Sie war bei ihrer Schwester in Remscheid und hatte Streit mit mir, weil ich nicht geschrieben habe.
+{wenn !dahl_urlaub}dahl46: Sie war gar nicht im Keller, Herr Hauptmann. Sie war bei ihrer Schwester in Remscheid. Sie ist jeden Sonntag zu dem Haus gegangen und hat geschaut, ob etwas von mir an der Mauer steht. Es stand nichts da. Im November hat sie aufgehört. Das hat mir die Schwester erzählt.
+{wenn !dahl_urlaub}> Er sagt nicht, was dann war. Hanni ist mit einem Straßenbahner nach Hagen gezogen, das erzählt er erst nach dem zweiten Glas.
+dahl46: Der Vogel ist noch derselbe. Der saß auf dem Balkon.
+{wenn roehr_drueber}> Er denkt nach. Damals über dem Tal, sagt er, da hat er etwas Blaues gesehen, in all dem Rot, und es keinem gesagt, weil es nicht sein konnte.
+?? Er hat eine Frage, und man merkt, dass er sie die ganze Reise lang geübt hat: „Wenn wir an dem Abend zwei mehr erwischt hätten, wären es dann zwei weniger gewesen, bei uns im Tal?“ Was sagst du?
+? „Ja. Zwei weniger von siebenhundert.“ {nerven +1, wissen +1}
+?> Er rechnet, wie Weber rechnen, mit den Fingern. „Dann war es kein Loch, das man stopfen kann“, sagt er. Er ist erleichtert. Der Vogel sagt etwas, es klingt wie „links, links“.
+? „Ich weiß es nicht, Dahl.“ {nerven -1}
+?> „Gut“, sagt er. „Ich nämlich auch nicht.“ Ihr sitzt noch eine Stunde da und seht dem Vogel zu, der nur dann singt, wenn man die Lampe ausmacht.
+` },
+{ id: 'halina47', ort: 'Berlin', art: 'folge', zeit: '1946-06..1950', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern & !bei.england', t: `
+@ flugplatz | c47 66 60 s150 boden steht | halina47s l nah | du r mantel
+> In Gatow steht ein Transporter der Engländer. Die Frau, die ihn abliefert, hinkt ein wenig. Sie erkennt dich zuerst, das ist sie gewohnt.
+halina47s: Der Taxifahrer.
+> Sie kann nicht nach Warschau zurück. Dort verhaften sie jetzt die, die in England gekämpft haben. In England brauchen sie keine Pilotinnen mehr. Sie überführt noch bis Ende des Monats, dann lernt sie Stenografie.
+{wenn taxi_halina | taxi_gemeldet}halina47s: Neunzehn Mal habe ich es angezündet, in dem Farn. Beim neunzehnten Mal habe ich gedacht, jetzt kommt gleich jemand. Und dann kam jemand, und er sprach Deutsch.
+{wenn taxi_heim | taxi_nichts}halina47s: Ich habe Sie gehört, in dem Farn. Sie waren sehr laut, und dann waren Sie weg. Ich sage das nicht als Vorwurf. Ich wäre auch heimgeflogen. Dunkel ist dunkel.
+?? Sie hält dir das Feuerzeug hin, es ist zerkratzt und funktioniert noch. „Behalten Sie es“, sagt sie. „In einem Büro braucht man so etwas nicht.“ Was tust du?
+? Es nehmen und ihr etwas dafür geben. {halina_feuer, nerven -1}
+?> Du hast nur einen alten Höhenmesser aus Ottos Werkstatt, von 1911, er zeigt immer noch etwas an. Sie steckt ihn ein. Fünf Jahre später schickt sie ein Foto: eine Segelflugschule in Argentinien, auf dem Pult liegt der Höhenmesser, dahinter sitzt eine Klasse Mädchen.
+? Es ihr zurückgeben. „Sie werden es noch brauchen. Oben.“ {ruf_grund +1, nerven -1}
+?> „Sie sind ein Romantiker“, sagt sie. Aber sie steckt es ein, in die Brusttasche, wo es hingehört. Beim Start wackelt sie mit den Flächen. Das ist verboten.
+` },
+{ id: 'karte46', ort: 'Berlin', art: 'folge', zeit: '1945-09..1949', wenn: 'lene.lebt & held = hannes & hannes.lebt & !bei.haft & !bei.fern & !bei.england', t: `
+@ treppe | whitby46 l nah barhaupt | lene 46 weit | du r
+> Es klopft im zweiten Stock. Klopfen nützt bei Lene nichts, aber sie sieht die Lampe, die an der Klinke hängt und wackelt. Draußen steht ein junger Engländer in Zivil, mit einer Kartenrolle, und hat rote Ohren.
+whitby46: Ich suche Lene. Zweiter Stock. Hört die Sirene nicht.
+> Er sagt es wie eine Adresse, die er auswendig gelernt hat. Er rollt die Karte auf dem Küchentisch aus. Berlin in Ringen, an den Rändern Kaffee und Bleistift. In der Mitte, auf einem grauen Feld, steht deine Schrift.
+whitby46: Ich war der Navigator. Neunzehn Mal Berlin. Ich habe den ersten Ring gesehen und das Haus und immer gedacht: zweiter Stock. Ich habe nicht danebengezielt. Das kann man gar nicht, von da oben. Ich wollte nur wissen, ob sie noch da ist.
+> Lene liest es ihm von den Lippen ab, bis auf das Wort Navigator. Dann sieht sie auf die Karte, sehr lange. Sie nimmt den Stift, streicht dein „Hört die Sirene nicht“ durch und schreibt etwas darunter.
+?? Er sieht dich an, er kann kein Deutsch lesen. „Was schreibt sie?“, fragt er. Du liest es. Was sagst du ihm?
+? Genau das, was dasteht: „Im Keller stand das Wasser. Oben war ich allein. Ich habe Sie an der Fensterscheibe gespürt.“ {karte_gelesen, nerven +1, wissen +1}
+?> Er nickt mehrmals. Dann legt er die flache Hand auf die Scheibe, so wie sie es ihm zeigt, und unten fährt eine Straßenbahn vorbei. Er zieht die Hand nicht weg.
+? „Sie schreibt: Setzen Sie sich, es gibt Suppe.“ {luegen +1, nerven -1}
+?> Lene sieht deinen Mund und weiß, dass du lügst. Sie holt trotzdem drei Teller. Es ist auch nicht ganz gelogen, denn es gibt Suppe.
+` },
+{ id: 'neben46', ort: 'Berlin', art: 'folge', zeit: '1945-07..1950', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
+@ messe +tisch | pilot46 l nah lacht +glas | du r +glas
+> Der Engländer am Nebentisch zeichnet mit dem Finger ein Flugzeug in den Bierschaum. Zwei Rohre, kein Propeller. Er war Aufklärer, sagt er, auf einer Spitfire ohne Waffen, nur Kameras und Benzin. Kein Deutscher ist ihm je nachgekommen, bis zu einem Nachmittag im Mai 1943, über dem Lech.
+pilot46: Auf einmal ist er da. Neben mir, nicht hinter mir. Er sieht herüber, und ich sehe hinüber und drücke auf den Auslöser. Dann hebt er die Hand und ist weg. Ich meine: weg. Ich habe seitdem nie wieder geglaubt, dass ich schnell bin.
+?? Er malt den Mann in dem Flugzeug, einen Punkt mit einem Strich, der winkt. „Man hat mir das Foto abgenommen“, sagt er. „Ich wüsste gern, warum er nicht geschossen hat.“ Was sagst du?
+? „Sie waren so schön langsam.“ {nerven -2}
+?> Es dauert drei Sekunden. Dann lacht er so, dass die Militärpolizei hereinsieht. Er zahlt den ganzen Abend. Ein Jahr später kommt ein Abzug, an einer Ecke gestempelt: „Most Secret“.
+? „Vielleicht waren keine Patronen darin.“ {luegen +1}
+?> Er denkt darüber nach und ist ein wenig enttäuscht. „Ja“, sagt er, „das wird es gewesen sein.“ Er wischt das Flugzeug vom Tisch.
 ` },
 ] });

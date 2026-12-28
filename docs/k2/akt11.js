@@ -6,6 +6,7 @@ kalender: { // Tage, an denen man nur an einem Ort sein kann: [was los ist, Frag
   '1944-07-20': ['Kurz vor ein Uhr mittags ist in Hitlers Hauptquartier eine Bombe explodiert. Die einen sagen, er ist tot. Die anderen sagen, er lebt. In Berlin versuchen Offiziere, die Regierung zu stürzen.', 'Wo bist du an diesem Nachmittag?'],
 },
 fakten: {
+  brand_gesagt: 'Du hast dem Vater eines Bordfunkers gesagt, dass du wusstest, wie die He 177 brennt.',
   sultanine_kohl: 'Du hast der Schildkröte Sultanine 1943 einen Lastwagen voll Kohl besorgt.', sultanine_karten: 'Du hast dem Wärter Lüdecke 1943 deine Lebensmittelkarten für die Schildkröte gegeben.',
   hamburg: 'Du hast im Juli 1943 Hamburg brennen sehen.', name_am_rumpf: 'Du hast einen Bomber abgeschossen, dessen Namen du lesen konntest.', juli20: 'Du warst am 20. Juli 1944 dabei.', juli20_zuschauer: 'Du hast am 20. Juli 1944 abgewartet.', liste_verbrannt: 'Du hast am 20. Juli 1944 eine Liste verbrannt.',
   egon_verraten: 'Du hast Egon von Rathen 1944 belastet.', egon_tot: 'Egon von Rathen wurde hingerichtet.', vassieux: 'Du warst im Juli 1944 in Vassieux.', normandie: 'Du bist am 6. Juni 1944 über den Strand geflogen.', nowotny: 'Du hast das erste Düsenjagdkommando fliegen sehen.', agentin: 'Du hast eine Agentin abgesetzt und den Ort falsch angegeben.',
@@ -375,6 +376,18 @@ luedecke43: Neunzehn Kilo Grünzeug braucht sie im Winter jeden Tag. Ich kriege 
 ?> $kind2 merkt es an der Kirchturmuhr und sagt nichts. Der Zug hat ohnehin zwei Stunden Verspätung.
 ? Einen Arzt suchen, der eine Krankheit bescheinigt. {kind2.bez +1, akte +1}
 ?> Der dritte findet eine Blinddarmreizung. Sie hält zwei Wochen.
+` },
+{ id: 'brand44', ort: 'Rechlin', art: 'folge', zeit: '1944-01..1944-05', wenn: 'he177_unterschrift & held = hannes & !bei.haft & !bei.fern', t: `
+@ buero +schreibtisch | vater44 l nah mantel barhaupt +brief | du r
+> Ein Mann im Sonntagsmantel, Tischler aus Celle, hat zwei Tage gebraucht, um bis zu dir vorgelassen zu werden. Auf der Fahrt hat er einen Umschlag auf den Knien gehalten, und jetzt will er ihn nicht loslassen.
+vater44: Mein Sohn war Bordfunker auf der He 177. Man hat uns geschrieben: Feindeinwirkung. Sein Kamerad hat uns geschrieben, sie seien noch über dem eigenen Platz gewesen.
+> Aus dem Umschlag kommt ein Durchschlag, die Kopie einer Kopie. Der Kamerad muss ihn gestohlen haben. „Dauerleistung zehn Minuten. Ohne Beanstandung.“ Darunter steht deine Unterschrift. Man kann sie gut lesen.
+vater44: Ich mache Treppen. Unter jede schreibe ich meinen Namen, unten, wo es keiner sieht. Wenn eine bricht, weiß man, zu wem man gehen muss. Darum bin ich gekommen.
+?? Er ist nicht laut geworden. Er wartet. Was sagst du ihm?
+? „Sie hat gebrannt. Ich habe es gewusst.“ {brand_gesagt, akte +1, nerven +2, schuld -1}
+?> Er faltet das Blatt zusammen, an den alten Kanten. „Das wollte ich hören“, sagt er. „Seine Mutter glaubt, er hätte etwas falsch gemacht.“ An der Tür gibt er dir die Hand. Du hättest lieber gehabt, er hätte es nicht getan.
+? „Als ich sie flog, hat sie gehalten.“ {luegen +1, schuld +2}
+?> „Zehn Minuten“, sagt er. „Ja. Steht ja da.“ Er sieht sich in deinem Büro um, als suche er etwas, und fährt dann mit der Hand am Türrahmen entlang. „Fichte“, sagt er. „Schlecht verleimt.“
 ` },
 ] });
 })();

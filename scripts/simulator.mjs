@@ -80,7 +80,7 @@ export function pruefeDaten(K) {
     const folgt = i => { for (let n = 0; n < 200 && i < T.ops.length; n++) { const o = T.ops[i]; if (['text', 'rede', 'hand', 'amt', 'einsatz', 'wahl'].includes(o.k)) return true; if (o.k === 'los') return o.o.every(q => folgt(T.marke[q.z])); if (o.k === 'geh' && !o.c) { if (o.z === 'ende') return false; i = T.marke[o.z]; } else i++; } return false; };
     if (!weiche) T.ops.forEach((o, i) => { if (o.k === 'wahl') for (const q of o.o) if (!q.f?.some(f => !f.c) && (q.z === 'ende' || (!q.z || q.z in T.marke) && !folgt(q.z ? T.marke[q.z] : i + 1))) sagt('Antwort ohne Folge (?>): ' + q.t, wo); });
     if (T.ops.at(-1)?.k === 'frage' && !weiche) sagt('Frage ohne Antworten', wo);
-    for (const m in T.marke) if (!T.ops.some(o => o.z === m || o.o?.some(q => q.z === m) || K.EINS[o.e]?.raffer?.some(q => q.aus === m))) sagt('Marke ohne Weg dorthin: ' + m, wo);
+    const weg = m => T.ops.some(o => o.z === m || o.o?.some(q => q.z === m) || K.EINS[o.e]?.raffer?.some(q => q.aus === m)); for (const m in T.marke) if (!Object.keys(T.marke).some(n => T.marke[n] === T.marke[m] && weg(n))) sagt('Marke ohne Weg dorthin: ' + m, wo); // zwei Marken an derselben Stelle zählen als eine
   };
   const satz1 = (t, wo) => { for (const [, c] of (t || '').matchAll(/\[([^[\]?|]+)\?/g)) beding(c.trim(), wo); };
   for (const A of Object.values(K.AKTE)) for (const d in A.tage) if (A.tage[d].length > 1) { const T = K.TAGE[d]; if (!T || !T[0] || !/\?$/.test(T[1] || '')) sagt('Kalendertag ohne Einleitung und Frage (kalender am Akt): ' + d, 'Akt ' + A.nr); T?.forEach(t => satz1(t, 'Kalendertag ' + d)); }

@@ -1,26 +1,184 @@
 (() => {
 'use strict';
-/* Akt X: Weites Land, 1941–1943. Zeitraffer-Fassung. */
+/* Akt X: Weites Land, 1941–1943. Spielbar: Einsätze in einsaetze, die Flüge liegen in src/k2/flug/a10-*.js. */
 K2.akt({ nr: 10, titel: 'Weites Land', zeit: '1941-06-22..1943-06', frage: 'Hatten Sie Kenntnis von Verbrechen?',
 kalender: { // Tage, an denen man nur an einem Ort sein kann: [was los ist, Frage]
   '1943-02-27': ['Samstag früh, noch dunkel. Heute sollen die letzten Juden Berlins verhaftet werden, direkt an ihren Arbeitsplätzen in den Fabriken. Offiziell weiß niemand davon. Die Lastwagen stehen schon in den Seitenstraßen.', 'Was tust du?'],
 },
+einsaetze: {
+  juni41: { modul: 'flug', n: 'Vor Sonnenaufgang', art: 'Flug', wahl: ['Einsteigen. Es ist kurz vor drei.', 'Den Morgen nur erzählen lassen.'], laedt: 'Im Osten wird ein Streifen Himmel grau, und auf der Brücke fährt noch ein Zug …', probe: { stn: 'jost' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Morgen am 22. Juni 1941, wenn er als Jagdflieger an die Ostfront geht.', meldet: 'juni_zug juni_boden juni_schuss juni_ramm juni_bremer juni_fort', raffer: [
+    { g: .2, aus: 'gefangen', w: 'juni_zug, juni_ramm', zahl: {}, t: 'Der Mann im Hemd hat keine Patronen mehr, und er dreht nicht ab. Es kracht hinter deinem Sitz. Als dein Schirm aufgeht, ist unter dir ein Kornfeld und keine Front, nur Leute auf einer Straße.' },
+    { g: 1.4, aus: 'heim', w: 'juni_zug, juni_boden', zahl: {}, t: 'Als ihr den Bug überfliegt, rollt unter euch noch ein Güterzug mit russischem Getreide nach Deutschland, pünktlich nach Vertrag. Zehn Minuten später brennt ein Flugplatz. Aus einem Zelt läuft einer im Hemd zu der letzten heilen Maschine, ohne Schuhe. Du schießt, als er gerade anrollt.' },
+    { g: 1.3, aus: 'heim', w: 'juni_schuss', zahl: {}, t: 'Die Maschinen stehen in Reihen, als hätte sie jemand für euch hingestellt. Eine kommt trotzdem hoch, mitten durch den Rauch. Der Mann darin trägt ein Hemd und schießt nicht. Du schießt. Als er fällt, fragt Bremer über Funk, warum der andere nicht geschossen habe.' },
+    { g: 1.2, aus: 'heim', w: 'juni_zug, juni_ramm', zahl: {}, t: 'Eine einzige kommt hoch. Sie schießt nicht, sie weicht auch nicht aus. Dann fehlt dir ein Meter der linken Fläche, und über dem brennenden Platz hängt ein Mann im Hemd am Fallschirm. Du bringst die Maschine heim, schief wie einen Regenschirm.' },
+    { g: 1.2, aus: 'heim', w: 'juni_bremer', zahl: {}, t: 'Du hast den Mann ohne Schuhe vorbeigelassen. Er hat sich Bremer ausgesucht und ihm mit dem Propeller das Leitwerk abgesägt. Zwei weiße Schirme sinken nebeneinander in einen Wald, der an diesem Morgen noch russisch ist.' },
+    { g: 1.2, aus: 'heim', w: 'juni_zug, juni_fort', zahl: {}, t: 'Eine kommt hoch, mit einem Mann im Hemd. Du lässt sie ziehen. Er fliegt nach Osten, so tief, dass sein Schatten ihn berührt, und wohin er auch fliegt, am Abend werden wir dort sein.' },
+    { g: .5, aus: 'not', w: 'juni_boden', zahl: {}, t: 'Beim dritten Anflug fliegt dir ein brennendes Stück Holz in den Kühler. Du kommst noch über den Bug und setzt sie in ein Roggenfeld, auf der Seite, von der wir gekommen sind.' },
+    { g: .3, aus: 'bruch', w: 'juni_schuss', zahl: {}, t: 'Du siehst dem Fallenden nach, eine Sekunde zu lange. Ein Birkenwipfel nimmt dir die halbe Fläche. Die Infanterie, die dich herauszieht, ist schon weiter östlich als du.' } ] },
+  zucker41: { modul: 'flug', n: 'Süße Erde', art: 'Flug', wahl: ['Selbst fliegen, der ersten Kette nach.', 'Den Abend nur erzählen lassen.'], laedt: 'Auf der Karte ist ein Lagerhaus angekreuzt, und Doktor Ohm rechnet etwas aus …', probe: { stn: 'kost' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Abend am 8. September 1941, wenn er Kampfflieger an der Ostfront ist.', meldet: 'lenin_lager lenin_bahn lenin_wasser lenin_stadt lenin_acker lenin_heim lenin_geruch lenin_bild lenin_ohnebild', raffer: [
+    { g: .2, aus: 'gefangen', w: 'lenin_lager, lenin_geruch', zahl: {}, t: 'Auf dem Rückweg halten euch drei Scheinwerfer fest, bis der linke Motor brennt. Ihr springt nacheinander. Unten ist die Stadt.' },
+    { g: 1.7, aus: 'heim', w: 'lenin_lager, lenin_geruch, lenin_bild', zahl: {}, t: 'Achtunddreißig Holzschuppen, dicht an dicht. Sie brennen weiß, nicht rot, das ist das Mehl. Dann kommt der Geruch durch die Ritzen der Kanzel: gebrannter Zucker, wie auf dem Jahrmarkt. Ihr fliegt noch einmal hindurch, für das Bild.' },
+    { g: 1, aus: 'heim', w: 'lenin_lager, lenin_ohnebild', zahl: {}, t: 'Die Schuppen brennen, mit euren Bomben und mit denen der anderen. Man verlangt noch ein Bild vom Ziel. Du drehst nach Süden ab. Die Klappe war verklebt, meldet Doktor Ohm, und das stimmt vielleicht sogar.' },
+    { g: .9, aus: 'heim', w: 'lenin_bahn, lenin_ohnebild', zahl: {}, t: 'Du ziehst nach rechts, zu den Gleisen. Eure Brandbomben liegen zwischen leeren Wagen. Das Lager brennt auch ohne euch. „Seitenwind“, schreibt Doktor Ohm.' },
+    { g: .8, aus: 'heim', w: 'lenin_wasser, lenin_ohnebild', zahl: {}, t: 'Tausend Brandbomben fallen in die Newa. Jupp sagt, es zische, als ob einer eine Pfanne abspült. Hinter euch steht der Rauch der anderen fünftausend Meter hoch.' },
+    { g: .9, aus: 'heim', w: 'lenin_stadt, lenin_geruch, lenin_bild', zahl: {}, t: 'Ihr werft zu spät. Es trifft Wohnhäuser, vier, fünf Stockwerke, und auf einem Dach steht schon jemand und tritt die Funken aus. Dann fliegt ihr durch den Rauch der Schuppen zurück, und die ganze Kanzel riecht nach Karamell.' },
+    { g: .6, aus: 'heim', w: 'lenin_acker, lenin_ohnebild', zahl: {}, t: 'Eure Bomben brennen auf einem Kohlfeld aus. „Auf Kohl steht auch Mangel, da drüben“, sagt Doktor Ohm.' },
+    { g: .7, aus: 'heim', w: 'lenin_heim, lenin_ohnebild', zahl: {}, t: 'Du wirfst nicht. „Das Schloss, nehme ich an“, sagt Doktor Ohm nach einer Weile, und ihr ladet alles über einem Sumpf ab. Hinter euch brennt das Lager trotzdem.' },
+    { g: .4, aus: 'not', w: 'lenin_lager, lenin_geruch, lenin_ohnebild', zahl: {}, t: 'Mehlstaub geht hoch wie Pulver. Er wirft euch die Maschine auf die Seite, und ein Motor bleibt stehen. Ihr kommt bis zu einer Wiese hinter der eigenen Linie. Auf den Scheiben klebt Zucker.' },
+    { g: .2, aus: 'bruch', w: 'lenin_stadt, lenin_ohnebild', zahl: {}, t: 'Zwei kleine dicke Jäger kommen von hinten. Du bringst die Maschine noch bis zum Platz, aber nicht mehr heil hinunter.' } ] },
+  kiew41: { modul: 'flug', n: 'Kurier nach Kiew', art: 'Flug', wahl: ['Den Storch selbst fliegen.', 'Den Vormittag nur erzählen lassen.'], laedt: 'Ein Oberzahlmeister schnallt sich eine Aktentasche ans Handgelenk …', probe: { stn: 'jost' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Vormittag am 29. September 1941, wenn er als Jäger oder Kampfflieger im Osten ist.', meldet: 'kiew_reihe kiew_wink kiew_gehoert kiew_schlucht kiew_sued', raffer: [
+    { g: 1.4, aus: 'heim', w: 'kiew_reihe, kiew_wink', zahl: {}, t: 'Links zieht eine Reihe Menschen aus der Stadt, mit Koffern und Bettzeug, in Wintermänteln, bei fünfzehn Grad. Ein Kind bleibt stehen und winkt. Du wackelst mit den Flächen, wie du es immer machst, wenn Kinder winken.' },
+    { g: 1.2, aus: 'heim', w: 'kiew_reihe', zahl: {}, t: 'Auf der Straße nach Nordwesten gehen Leute, so weit du sehen kannst, alle in eine Richtung. Alte, Frauen, Kinder, kein junger Mann. Umsiedlung, sagt Grebe und zeigt nach vorn, da sei der Platz.' },
+    { g: 1.2, aus: 'heim', w: 'kiew_sued', zahl: {}, t: 'Du fliegst den Bogen nach Süden, den der Befehl vorschreibt. Weit links hängt Staub über einer Straße. Grebe hat sich den Hut ins Gesicht gezogen und schläft, oder er tut so.' },
+    { g: .4, aus: 'not', w: 'kiew_reihe', zahl: {}, t: 'Eine rote Leuchtkugel steigt auf, dann schießt jemand. Du setzt den Storch auf eine Wiese im Süden der Stadt. Grebe steigt aus und geht die letzten zwei Kilometer zu Fuß, sehr schnell, mit der Tasche vor der Brust.' } ] },
+  demj42: { modul: 'flug', n: 'Weiß in Weiß', art: 'Flug', wahl: ['Selbst im Pulk mitfliegen.', 'Den Mittag nur erzählen lassen.'], laedt: 'Bommel wärmt die Zündkerzen im Backofen vor, und hinten liegen zwei Tonnen Hafer …', probe: { stn: 'demj' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Mittag am 1. März 1942, wenn er als Transportflieger im Osten ist.', meldet: 'demj_da demj_allein demj_zwanzig demj_alle demj_ja demj_nein demj_still', raffer: [
+    { g: .15, aus: 'gefangen', w: 'demj_alle, demj_ja', zahl: {}, t: 'Achtundzwanzig Verwundete sind zu viel für eine Maschine mit einem kalten Motor. Sie sinkt, ganz langsam, fast freundlich, in einen Wald, in dem Leute wohnen.' },
+    { g: 1.4, aus: 'heim', w: 'demj_da, demj_alle, demj_ja', zahl: {}, t: 'Ihr landet zwischen zwei Schneewällen und bringt Hafer für Pferde, die seit Februar gegessen sind. Der Arzt hat achtundzwanzig Verwundete, die Vorschrift sagt zwanzig. Ihr nehmt alle. Im Laderaum steht ein Major vom Stab und fragt, ob so etwas auch anderswo ginge, mit mehr Leuten. „Es geht“, sagst du, müde, wie man es eben sagt. Er schreibt es wörtlich auf.' },
+    { g: 1.2, aus: 'heim', w: 'demj_da, demj_zwanzig, demj_nein', zahl: {}, t: 'Der Arzt hat achtundzwanzig, du nimmst zwanzig, wie es im Handbuch steht, und er sucht sie aus. Auf dem Rückweg fragt ein Major vom Stab, ob man auch ein größeres Heer aus der Luft versorgen könnte. „Gerade noch“, sagst du. Das könne er nicht schreiben, sagt er. Das lese keiner.' },
+    { g: 1, aus: 'heim', w: 'demj_da, demj_allein, demj_alle, demj_still', zahl: {}, t: 'Im Schneetreiben reißt du vom Pulk ab und findest den Platz allein, an den Birken. Ihr fliegt mit achtundzwanzig Verwundeten hinaus, wo zwanzig erlaubt sind. Der Major im Laderaum fragt etwas, und du antwortest nicht. „Die Besatzungen sind zuversichtlich“, schreibt er.' },
+    { g: .6, aus: 'not', w: 'demj_allein', zahl: {}, t: 'Hinter Staraja Russa verlierst du den Pulk, und zwei kleine dicke Jäger verlieren dich nicht. Ihr setzt die Maschine in den Schnee und geht acht Stunden nach Westen. Bommel zieht den Hafer auf einem Türblatt hinter sich her.' },
+    { g: .3, aus: 'bruch', w: 'demj_allein', zahl: {}, t: 'Oben weiß, unten weiß. Du merkst, wo der Boden ist, als er da ist.' } ] },
+  pitom42: { modul: 'flug', n: 'Der beste Tag', art: 'Flug', wahl: ['Selbst über den Don fliegen.', 'Den Tag nur erzählen lassen.'], laedt: 'Heute fliegt alles, was Flügel hat. Zahlmeister Wrede schreibt mit …', probe: { stn: 'stal' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Tag am 19. Dezember 1942, wenn er Nachschub nach Stalingrad fliegt.', meldet: 'pit_benzin pit_wenig pit_voll pit_leer pit_trage pit_geher pit_trocken', raffer: [
+    { g: .2, aus: 'gefangen', w: 'pit_benzin', zahl: {}, t: 'Du hast einem Leutnant Benzin gegeben, für das Brot, das an der Rampe liegt. Es war mehr, als du hattest. Zwischen Kessel und Don werden die Motoren still, einer nach dem anderen.' },
+    { g: 1.2, aus: 'heim', w: 'pit_benzin, pit_trage', zahl: { mit: 19 }, t: 'Ihr bringt Munition und einen Zentner Orden. Ein Leutnant bittet um euer eigenes Benzin, damit ein Wagen das Brot der anderen in die Stadt fahren kann. Du lässt den Schlauch lange laufen, länger, als Bommel lieb ist. Über dem Don zittert die Nadel am unteren Strich.' },
+    { g: 1, aus: 'heim', w: 'pit_benzin, pit_voll, pit_geher', zahl: { mit: 27 }, t: 'Ihr bringt Munition, gebt fünfhundert Liter aus den eigenen Tanks und nehmt siebenundzwanzig Mann mit, wo achtzehn hineingehen. Den auf der Trage nicht. „Komm, Fritz“, sagt der Träger. „Wir gehen zur nächsten.“' },
+    { g: 1, aus: 'heim', w: 'pit_wenig, pit_geher', zahl: { mit: 16 }, t: 'Den Rest eures Benzins behaltet ihr. „Verstehe“, sagt der Leutnant und sieht zu den Lastwagen hinüber, die mit dem Brot davor stehen und nicht fahren können. Beim Start laufen noch eine Weile Leute neben der Bahn her.' },
+    { g: .6, aus: 'heim', w: 'pit_leer, pit_wenig, pit_geher', zahl: { mit: 6 }, t: 'Als die Tiefflieger kommen, gibst du Gas. Hinten sitzen sechs Mann, wo achtzehn Platz gehabt hätten.' },
+    { g: .9, aus: 'not', w: 'pit_benzin, pit_trocken, pit_trage', zahl: { mit: 21 }, t: 'Du hast ihnen alles gegeben, was der Rechenschieber erlaubt, und noch etwas mehr. Dreißig Kilometer vor dem Platz stehen alle drei Motoren. Die Steppe ist flach, da vorn ist alles, was es gibt. Ein Mann hinten fragt, ob das schon Deutschland ist.' },
+    { g: .2, aus: 'bruch', w: 'pit_voll, pit_geher', zahl: { mit: 30 }, t: 'Sie ist zu schwer und zu müde, und du bist es auch. Auf dem eigenen Platz reißt das Fahrwerk in einer Rinne aus Eis.' } ] },
+  taz42: { modul: 'flug', n: 'Fünf Uhr zwanzig', art: 'Flug', wahl: ['Zur Maschine rennen.', 'Den Morgen nur erzählen lassen.'], laedt: 'Heiligabend, zwanzig nach fünf. Irgendwo wird geschossen, wo nicht geschossen werden dürfte …', probe: { stn: 'stal' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Morgen am 24. Dezember 1942, wenn er Nachschub nach Stalingrad fliegt.', meldet: 'taz_mech taz_zwei taz_pjotr taz_ohnepj taz_leer', raffer: [
+    { g: .3, aus: 'bruch', w: 'taz_zwei, taz_ohnepj', zahl: {}, t: 'Der Panzer hat das Leitwerk nur gestreift. Zwanzig Minuten lang glaubt ihr, das sei nichts gewesen.' },
+    { g: 1.3, aus: 'heim', w: 'taz_mech, taz_pjotr', zahl: {}, t: 'Am Nordrand stehen Panzer. Hundertachtzig Maschinen starten gleichzeitig, in jede Richtung, zwei fahren ineinander. Du wartest, bis Bommel da ist, und dann noch, bis Pjotr da ist, der Gefangene, der euch seit September die Motoren vorwärmt und der hinkt.' },
+    { g: 1.3, aus: 'heim', w: 'taz_mech, taz_zwei, taz_ohnepj', zahl: {}, t: 'Bommel springt auf, dann zwei Nachrichtenhelferinnen, die sich in eine Ecke drücken. Hinter euch rollt ein Panzer auf das Leitwerk zu. Pjotr läuft noch ein Stück, er hinkt. Dann bleibt er stehen und nimmt die Mütze ab.' },
+    { g: .6, aus: 'heim', w: 'taz_leer', zahl: {}, t: 'Du gibst Gas, als der erste Turm sich dreht. Hinten ist niemand. Achtzehn Sitze, und auf einem liegt Bommels Handschuh.' },
+    { g: .6, aus: 'not', w: 'taz_mech, taz_ohnepj', zahl: {}, t: 'Ihr kommt hoch, mit einem Loch im Tank, durch das man eine Faust stecken könnte. Hinter dem nächsten Fluss ist Schluss. Bommel hat im Schnee gelegen und gelacht, sehr lange, bis es kein Lachen mehr war.' },
+    { g: .5, aus: 'gefangen', w: 'taz_mech', zahl: {}, t: 'Der Panzer fährt nicht schnell. Er fährt euch einfach ins Leitwerk, wie man eine Tür zudrückt. Dann steht ein Mann mit einer Lederhaube auf dem Turm und winkt, dass ihr herauskommen sollt.' } ] },
+  letzter43: { modul: 'flug', n: 'Der letzte Platz', art: 'Flug', wahl: ['Selbst entscheiden und selbst fliegen.', 'Den Nachmittag nur erzählen lassen.'], laedt: 'Zweihundert Mann stehen im Schneesturm, und einer hat eine Liste …', probe: { stn: 'stal' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Nachmittag im Januar 1943, wenn er Nachschub nach Stalingrad fliegt.', meldet: 'letzter_acht letzter_vierzehn letzter_leer letzter_haenger letzter_los', raffer: [
+    { g: .3, aus: 'bruch', w: 'letzter_acht', zahl: {}, t: 'Ein Splitter hat die Räder getroffen, noch auf der Bahn von Gumrak. Das merkt ihr erst zweihundert Kilometer weiter westlich, beim Aufsetzen.' },
+    { g: .5, aus: 'heim', w: 'letzter_acht, letzter_haenger', zahl: { mit: 12 }, t: 'Zwölf Mann, wie es der Vorschrift entspricht. Beim Anrollen wird das Heck schwer. Einer hängt draußen, am Leitwerk, mit bloßen Händen. Bommel legt sich auf den Bauch, und zwei halten ihn an den Stiefeln. Es dauert so lange, wie man bis hundert zählt.' },
+    { g: .3, aus: 'not', w: 'letzter_vierzehn', zahl: { mit: 18 }, t: 'Achtzehn Mann in einer Maschine für zwölf. Sie kommt erst hinter den Zelten vom Boden weg, und sie steigt nicht über zweihundert Meter. Kurz hinter dem Donez ist der Tank leer.' },
+    { g: .3, aus: 'gefangen', w: 'letzter_vierzehn', zahl: {}, t: 'Achtzehn Mann, und ein Trichter, den der Schnee zugeweht hat.' },
+    { g: 1, aus: 'frage', w: '', zahl: {}, t: 'Ihr seid mit Brot gekommen und habt es ausgeladen, drei Mann mit Gewehren haben daneben gestanden. Jetzt soll die Maschine wieder hinaus. Die Motoren laufen, denn wenn sie stehen, springen sie nicht mehr an.' } ] },
+  gelb42: { modul: 'flug', n: 'Gelbe Vierzehn', art: 'Flug', wahl: ['Neben ihm fliegen und ihn führen.', 'Den Mittag nur erzählen lassen.'], laedt: 'Den ganzen Vormittag nichts. Als hätten sie heute frei …', probe: { stn: 'afr' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Mittag am 30. September 1942, wenn er Jagdflieger in Afrika ist.', meldet: 'gelb_gut gelb_andere gelb_stumm gelb_kreis gelb_heim', raffer: [
+    { g: 1.4, aus: 'heim', w: 'gelb_gut, gelb_kreis', zahl: {}, t: 'Rauch steht in seiner Kabine, er sieht nichts mehr, und du bist am nächsten. „Links“, sagst du. „Noch etwas. Gut so.“ Vier Minuten lang bist du seine Augen. Über der weißen Moschee sagt er, jetzt müsse er raus. Er dreht sie auf den Rücken, wie man es lernt. Der Schirm geht nicht auf. Du kreist, bis ein Kübelwagen hält.' },
+    { g: 1.2, aus: 'heim', w: 'gelb_andere, gelb_heim', zahl: {}, t: 'Er sieht nichts mehr in seinem Rauch. Du redest auf ihn ein, zu viel und durcheinander, dann nimmt dir ein anderer das Wort ab. Über der weißen Moschee steigt er aus. Es fällt etwas Dunkles, sehr schnell, und nichts geht auf. Ihr fliegt nach Hause. Am Funk sagt keiner ein Wort.' },
+    { g: .6, aus: 'heim', w: 'gelb_stumm, gelb_andere, gelb_kreis', zahl: {}, t: 'Du drückst die Taste und bringst nichts heraus. Die anderen führen ihn. Du fliegst daneben und siehst den Rauch, bis er sich auf den Rücken dreht.' },
+    { g: .3, aus: 'not', w: 'gelb_gut, gelb_kreis', zahl: {}, t: 'Ihr führt ihn bis über die eigenen Linien. Danach kreist du über der Stelle, bis dein eigener Tank leer ist, und setzt sie daneben in den Sand.' } ] },
+  palm43: { modul: 'flug', n: 'Palmsonntag', art: 'Flug', wahl: ['Selbst fliegen, dicht über dem Wasser.', 'Den Abend nur erzählen lassen.'], laedt: 'Fünfundsechzig Transporter ziehen über den Golf von Tunis, wie die Gänse …', probe: { stn: 'tun' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Abend am 18. April 1943, wenn er in Tunesien Transporte fliegt.', meldet: 'palm_schert palm_strand palm_durch palm_nass', raffer: [
+    { g: 1.4, aus: 'strand', w: 'palm_schert, palm_strand', zahl: {}, t: 'Sie kommen aus der Sonne, so viele, dass Reiter aufhört zu zählen. „Zusammenbleiben!“, ruft der Verbandsführer. Du scherst aus, drehst um und setzt die Maschine am Kap Bon in den Sand. Neunzehn Mann klettern heraus, und einer küsst Afrika.' },
+    { g: 1.1, aus: 'heim', w: 'palm_durch', zahl: {}, t: 'Du bleibst im Verband, bis es keinen Verband mehr gibt. Aus den Fenstern schießen Schlosser und Gelbsüchtige mit Gewehren. Hinter euch steht der Rauch auf dem Wasser, in einer Linie, wie Telegrafenstangen. Vor Trapani brennt der Leuchtturm nicht, aber er steht.' },
+    { g: 1, aus: 'wasser', w: 'palm_nass', zahl: {}, t: 'Die See ist glatt wie Glas, und du siehst sie zu spät. Sie ist sehr hart. Ihr treibt die halbe Nacht an einem Reifen, ihr singt abwechselnd, damit man weiß, wer noch da ist. Ein italienisches Lazarettschiff findet acht.' } ] },
+  sasso43: { modul: 'flug', n: 'Am Seil zum Gran Sasso', art: 'Flug', wahl: ['Selbst am Seil hängen.', 'Den Mittag nur erzählen lassen.'], laedt: 'Zehn Segler, zehn Schlepper und eine Wiese, die auf dem Foto flach aussah …', probe: { stn: 'sturm', hat: 'segelschein' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Mittag am 12. September 1943, wenn er bei den Lastenseglern im Süden ist.', meldet: 'sasso_nah sasso_weit sasso_tal sasso_frueh sasso_riss', raffer: [
+    { g: 1.5, aus: 'hotel', w: 'sasso_nah', zahl: {}, t: 'Die flache Wiese vom Luftbild ist eine Sprungschanze voller Steine. Du landest bergauf, der Bremssporn reißt eine Furche, und als alles still ist, sind es zwanzig Schritte bis zur Hoteltür. Davor stehen Männer mit Gewehren und schauen nur.' },
+    { g: 1.1, aus: 'hotel', w: 'sasso_weit', zahl: {}, t: 'Du kommst zu hoch und landest hinter dem Hotel, zwischen zwei Felsen, wo auf dem Foto ein Schatten war. In zweitausend Metern Höhe läuft es sich, als hätte jemand Sand in die Lunge geschüttet.' },
+    { g: .8, aus: 'tal', w: 'sasso_tal', zahl: {}, t: 'Du siehst die Wiese und siehst, dass es keine ist. Der Befehl heißt: Gleitflug oder ins Tal. Du bringst zehn Mann heil nach Assergi hinunter und hörst am Abend im Radio, was oben war.' },
+    { g: .4, aus: 'tal', w: 'sasso_frueh, sasso_tal', zahl: {}, t: 'Hinter der Wolke hängt das Seil durch, dann ruckt es, und deine Hand ist schneller als dein Kopf. Ihr seid zu früh los. Bis zum Hotel reicht die Höhe nicht, bis zu einem Maisfeld schon.' },
+    { g: .3, aus: 'tal', w: 'sasso_riss, sasso_tal', zahl: {}, t: 'In der Wolke wird das Seil lose, dann kommt der Ruck, dann ist es weg. Ihr findet einen Acker, und einen Bauern, der keine Fragen stellt.' },
+    { g: .5, aus: 'bruch', w: '', zahl: {}, t: 'Ein Fallwind drückt euch auf die Steine. Der Segler geht auseinander wie eine Obstkiste. Alle leben, aber keiner steht sofort auf.' } ] },
+  koeln42: { modul: 'flug', n: 'Tausend', art: 'Flug', wahl: ['Selbst in den Strom fliegen.', 'Die Nacht nur erzählen lassen.'], laedt: 'Auf dem Glastisch liegen zwei Lichtpunkte. Draußen sind es tausend …', probe: { stn: 'nj42' },
+    schluss: 'Im Leben von Hannes Wieland kommt diese Nacht am 30. Mai 1942, wenn er Nachtjäger in Venlo ist.', meldet: 'koeln_ab koeln_raum koeln_hin koeln_lahm koeln_lahmfrei', raffer: [
+    { g: 1, aus: 'frage', w: 'koeln_hin', zahl: {}, t: 'Leutnant Vogel kann dir immer nur einen geben, sein Tisch hat nicht mehr Punkte. Ihr zählt vierunddreißig, die an euch vorbeifliegen. Dann verlässt du deinen Raum, ohne Erlaubnis, und fliegst dahin, wo der Himmel rot ist.' },
+    { g: .7, aus: 'heim', w: 'koeln_ab, koeln_raum', zahl: { ab: 1 }, t: 'Einen findet ihr, er brennt, und es gehen vier Schirme auf. Dann kreist ihr, wie es befohlen ist, bis Leutnant Vogel den Nächsten hat. Er bekommt die Nadel nicht schnell genug herum. Am Horizont brennt Köln, und ihr wartet, bis ihr aufgerufen werdet.' },
+    { g: .3, aus: 'not', w: 'koeln_raum', zahl: {}, t: 'Zwei Stunden kreist ihr, und ihr zählt. Dann ist der Tank leer und der Nebel unten.' },
+    { g: .3, aus: 'bruch', w: 'koeln_ab', zahl: { ab: 1 }, t: 'Einen findet ihr, und sein Heckschütze findet euch. Mit einem Motor und ohne Klappen ist die Bahn von Venlo sehr kurz.' },
+    { g: .5, aus: 'heim', w: 'koeln_ab, koeln_hin, koeln_lahmfrei', zahl: { ab: 1 }, t: 'Über Köln kann man Zeitung lesen. Auf dem Rückweg fliegt einer verkehrt herum, nach Westen, ganz tief, ein Motor steht. Sein Heckschütze sieht euch an und schwenkt nicht. Ihr fliegt eine Weile nebenher. Dann lasst ihr ihn ins Dunkle.' } ] },
+  roehren43: { modul: 'flug', n: 'Drei Röhren', art: 'Flug', wahl: ['Selbst fliegen, Dahl liest die Röhren ab.', 'Die Nacht nur erzählen lassen.'], laedt: 'Dahl haucht die drei kleinen Glasscheiben an und wischt sie mit dem Ärmel blank …', probe: { stn: 'njr' },
+    schluss: 'Im Leben von Hannes Wieland kommt diese Nacht am 29. Mai 1943, wenn er Nachtjäger über dem Ruhrgebiet ist.', meldet: 'roehr_ab roehr_drueber roehr_weiter', raffer: [
+    { g: 1.5, aus: 'heim', w: 'roehr_ab, roehr_drueber', zahl: { ab: 1 }, t: 'Dahl sagt die Zahlen an, du fliegst, und einer brennt. Dann sagt er keine Zahlen mehr. Das da unten sei nicht Düsseldorf. Das sei Barmen, dritter Stock, Hanni mache im Mai das Fenster auf. Du drehst ab und fliegst mit ihm einmal darüber. Er sucht seine Straße und findet nur, dass es dort hell ist.' },
+    { g: 1.4, aus: 'heim', w: 'roehr_ab, roehr_weiter', zahl: { ab: 2 }, t: 'Er bittet dich, einmal tiefer zu gehen, nur dass er es sieht. Du sagst, da fliegen noch welche. „Jawohl“, sagt Dahl und liest weiter ab: neunhundert, links, tiefer. Ihr holt noch einen herunter. Seine Stimme ist dabei so ruhig wie eine Zeitansage.' },
+    { g: .6, aus: 'heim', w: 'roehr_drueber', zahl: { ab: 0 }, t: 'Ihr findet in dieser Nacht keinen einzigen. Dafür findet ihr Barmen. Es brennt auf beiden Seiten der Wupper, darum sieht man sie.' },
+    { g: .4, aus: 'not', w: 'roehr_drueber', zahl: { ab: 0 }, t: 'Du gehst mit ihm hinunter, bis die eigene Flak euch für einen Engländer hält. Mit einem Motor kommt ihr bis zu einem Rübenfeld bei Neuss. Dahl steigt aus und geht nach Osten, bis du ihn zurückholst.' },
+    { g: .2, aus: 'bruch', w: 'roehr_weiter', zahl: { ab: 0 }, t: 'Ein Heckschütze war wacher als ihr. Beim Aufsetzen knickt das linke Bein weg, und Dahl sagt noch im Rutschen die Entfernung an.' } ] },
+  nina42: { modul: 'flug', n: 'Motor aus', art: 'Flug', wahl: ['Ihre Nacht mitfliegen.', 'Nur zuhören.'], laedt: 'Leinwand, Sperrholz, zwei Frauen, zwei Bomben und kein Fallschirm …', probe: { stn: 'sugef' },
+    schluss: 'Im Leben von Hannes Wieland erzählt Nina von dieser Nacht im Oktober 1942, wenn er in russischer Gefangenschaft ist und sie ihn verhört hat.', meldet: 'nina_bruecke nina_bahnhof nina_behalten nina_lockt nina_weg', raffer: [
+    { g: 1.5, aus: 'heim', w: 'nina_bruecke, nina_lockt', zahl: {}, t: '„Eine brummt laut und lässt sich von den Scheinwerfern jagen“, sagt sie, „und die andere stellt den Motor ab und gleitet hinein. Dann tauscht man. Sonja hat für uns gelärmt, und wir haben die Brücke getroffen. Dann waren wir der Lärm. Klawa hat laut gezählt, dann geht es schneller. Bei neun hat es gekracht. Das war Sonja, und wir durften weg.“' },
+    { g: 1, aus: 'heim', w: 'nina_bahnhof, nina_lockt', zahl: {}, t: '„Die Brücke stand noch, also haben wir den Bahnhof genommen“, sagt sie. „Da standen Wagen. Klawa wollte nicht wissen, was für welche. Danach waren wir an der Reihe, im Licht zu bleiben. Fünfzehn Sekunden. Probieren Sie es einmal, mit einer Uhr.“' },
+    { g: .8, aus: 'heim', w: 'nina_bruecke, nina_weg', zahl: {}, t: '„Ich bin zu früh weg“, sagt sie. „Nach neun Sekunden. Sonja war noch nicht über der Brücke, und die Lichter sind einfach zu ihr hinübergegangen. Leinwand brennt schnell. Klawa hat gesagt, man hätte nicht einmal bis drei zählen können.“' },
+    { g: .4, aus: 'not', w: 'nina_behalten, nina_lockt', zahl: {}, t: '„Die Bomben hingen fest“, sagt sie. „Also sind wir mit ihnen zurückgeflogen und haben sie in den Terek geworfen. Der Motor stand schon, wir sind neben einer Kuh gelandet. Die Kuh hat nicht einmal aufgesehen.“' },
+    { g: .2, aus: 'bruch', w: 'nina_bruecke, nina_lockt', zahl: {}, t: '„Beim Landen sind wir in einen Graben gefallen“, sagt sie. „Drei Lampen, und keine stand da, wo sie stehen sollte. Daher die Narbe. Nicht von Ihnen, falls Sie das gedacht haben.“' } ] },
+  taxi42: { modul: 'flug', n: 'Wer fehlt?', art: 'Flug', wahl: ['Die Runde selbst fliegen.', 'Den Abend nur erzählen lassen.'], laedt: 'Morgens werden sie ausgesetzt wie Tauben, abends sammelt man sie wieder ein …', probe: { stn: 'ata42' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Abend im Dezember 1941, wenn er für die Air Transport Auxiliary fliegt.', meldet: 'taxi_heim taxi_suche taxi_gemeldet taxi_halina taxi_nichts', raffer: [
+    { g: 1.4, aus: 'heim', w: 'taxi_suche, taxi_halina', zahl: {}, t: 'Fünf stehen auf der Liste, vier sitzen in der Kabine. Halina aus Warschau ist um drei weggeflogen und nirgends angekommen. In zwanzig Minuten ist es dunkel. Ihr sucht die Heide ab, alle an den Fenstern, bis jemand ein Feuerzeug brennen sieht. Sie sitzt neben ihrer Spitfire im Farn und fragt, ob ihr noch Tee habt.' },
+    { g: 1, aus: 'heim', w: 'taxi_suche, taxi_gemeldet', zahl: {}, t: 'Ihr findet sie: ein Licht im Farn, ein Flügel daneben. Der Boden ist zu weich, um dort zu landen. Muriel schreibt sich die Stelle auf den Arm, und am Boden ruft sie jeden an, der eine Trage hat.' },
+    { g: 1, aus: 'heim', w: 'taxi_heim', zahl: {}, t: 'Vier sind vier, sagst du, und es wird dunkel. Ihr fliegt nach Hause. In der Kabine sagt keiner etwas. Muriel ruft noch im Mantel die Polizei in Lyndhurst an.' },
+    { g: .5, aus: 'heim', w: 'taxi_suche, taxi_nichts', zahl: {}, t: 'Ihr sucht, bis da unten nur noch schwarz ist. „Flieg heim“, sagt Joan. „Sonst sind wir sechs.“' },
+    { g: .4, aus: 'not', w: 'taxi_suche, taxi_nichts', zahl: {}, t: 'Im letzten Licht findest du keinen Flugplatz mehr, nur noch eine Weide mit Schafen. Ihr übernachtet bei einem Pfarrer. Er zählt die Tassen und fragt, ob noch jemand komme.' },
+    { g: .2, aus: 'bruch', w: 'taxi_heim', zahl: {}, t: 'Die Wiese von Hamble ist schwarz wie alles andere. Ihr kommt zu kurz und bleibt in einer Hecke hängen. Vier steigen aus und zählen sich noch einmal.' } ] },
+  karte43: { modul: 'flug', n: 'Zielkarte Berlin', art: 'Flug', wahl: ['Den Bomber selbst abliefern.', 'Den Vormittag nur erzählen lassen.'], laedt: 'Vier Motoren, zwei Leute und unter dem Navigatortisch etwas, das jemand vergessen hat …', probe: { stn: 'ata43' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Vormittag im März 1943, wenn er für die Engländer Bomber überführt.', meldet: 'karte_rueck karte_ein karte_schrift', raffer: [
+    { g: 1, aus: 'heim', w: 'karte_rueck', zahl: {}, t: 'Miss Farrow findet unter dem Navigatortisch eine Karte mit Ringen darauf, wie eine Schießscheibe. In der Mitte liegt Berlin, und mit Bleistift ist Johannisthal angekreuzt. Du siehst sie dir an, bis Sheffield. Dann legt sie sie dahin zurück, wo sie lag.' },
+    { g: 1, aus: 'heim', w: 'karte_ein', zahl: {}, t: 'Die Karte mit den Ringen um deine Straße steckt links innen in deinem Overall. „Da sucht bei einem Mann keiner“, hat Miss Farrow gesagt. Auf dem Platz in Lincolnshire steht die Besatzung schon an der Tür, sieben Jungen, und bedankt sich fürs Bringen.' },
+    { g: 1.2, aus: 'heim', w: 'karte_schrift', zahl: {}, t: 'Auf dem dritten Ring liegt eure Straße. Du leihst dir einen Bleistift und schreibst neben das Kreuz: „Lene, 2. Stock. Hört die Sirene nicht.“ Miss Farrow legt die Karte obenauf, damit man sie findet.' },
+    { g: .3, aus: 'not', w: 'karte_rueck', zahl: {}, t: 'Der Dunst macht zu, und Miss Farrow findet einen Platz, der nicht auf eurem Zettel steht. Die Karte liegt wieder unter dem Tisch. Am nächsten Tag holt jemand anderes die Maschine.' } ] },
+  kupplung42: { modul: 'flug', n: 'Ohne Beanstandung', art: 'Flug', wahl: ['Den Dauerlauf selbst fliegen.', 'Den Vormittag nur erzählen lassen.'], laedt: 'Verlangt sind zehn Minuten Volllast. Mehr als vier hat sie noch nie gehalten …', probe: { stn: 'rech' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Vormittag zwischen Herbst 1941 und Herbst 1942, wenn er in Rechlin Flugzeuge erprobt.', meldet: 'kupp_fertig kupp_heiss kupp_hahn kupp_blas kupp_raus kupp_bleib kupp_sprung', raffer: [
+    { g: 1.2, aus: 'heim', w: 'kupp_heiss, kupp_hahn, kupp_raus', zahl: {}, t: 'In der sechsten Minute kommt links eine Flamme aus der Verkleidung, so lang wie zwei Männer. Du drehst den Hahn zu. Die Besatzung springt über dem See, du bringst sie allein hinunter, und die Feuerwehr fährt schon neben dir her, bevor du stehst.' },
+    { g: 1.1, aus: 'heim', w: 'kupp_fertig, kupp_hahn, kupp_bleib', zahl: {}, t: 'Zehn Minuten Volllast, zum ersten Mal, mit Pausen, von denen im Protokoll nichts stehen darf. In der elften brennt sie. Tegeler bleibt an Bord, um zu sehen, welcher Schlauch es ist. Er zeigt ihn dir am Boden: Er ist so dick wie ein kleiner Finger.' },
+    { g: .8, aus: 'heim', w: 'kupp_heiss, kupp_blas, kupp_bleib', zahl: {}, t: 'Du drückst an, um die Flamme auszublasen. Sie flackert, und dann sitzt sie am Tank. Ihr kommt noch auf die Bahn. Beim Aussteigen legt sich die linke Fläche hin, ganz langsam, wie jemand, der müde ist.' },
+    { g: .8, aus: 'sprung', w: 'kupp_heiss, kupp_blas, kupp_raus, kupp_sprung', zahl: {}, t: 'Die anderen sind schon draußen. Der Lack auf der Fläche schlägt Blasen, dann hebt sie sich, von allein. Du bist mit vierundvierzig noch ziemlich schnell durch eine Dachluke.' },
+    { g: .4, aus: 'not', w: 'kupp_heiss, kupp_hahn, kupp_bleib', zahl: {}, t: 'Bis zur Bahn reicht es nicht. Du legst dreißig Tonnen in ein Rübenfeld, das danach noch zwei Tage brennt.' },
+    { g: .3, aus: 'bruch', w: 'kupp_heiss, kupp_blas, kupp_bleib', zahl: {}, t: 'Auf der Bahn knickt das Fahrwerk ein, auf der Seite, die gebrannt hat. Pretz zieht dich durch das Kanzelglas.' } ] },
+  strahl43: { modul: 'flug', n: 'Ohne Propeller', art: 'Flug', wahl: ['Einsteigen und den Hebel sehr langsam schieben.', 'Den Morgen nur erzählen lassen.'], laedt: 'Da schaut jeder hin, wo der Propeller sein müsste …', probe: { stn: 'test43' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Morgen im Mai 1943, wenn er das Strahlflugzeug erprobt.', meldet: 'strahl_tritt strahl_aus strahl_neben strahl_weg', raffer: [
+    { g: 1.2, aus: 'heim', w: 'strahl_tritt, strahl_neben', zahl: {}, t: 'Bei hundertachtzig tippst du auf die Bremse, sonst kommt der Schwanz nie hoch. Dann schiebt sie. In neuntausend Metern fliegt ein englischer Aufklärer, den seit zwei Jahren keiner einholt. Du hältst neben ihm. Er dreht den Kopf und sucht deinen Propeller, dann hebt er die Kamera.' },
+    { g: 1.2, aus: 'heim', w: 'strahl_tritt, strahl_weg', zahl: {}, t: 'Es rüttelt nicht, es heult nur, und hinter dir läuft der Boden davon. Ein englischer Aufklärer zieht hoch über euch nach Norden, und er darf dich nicht sehen, so steht es im Befehl. Du gehst nach Süden und bleibst unten.' },
+    { g: .8, aus: 'heim', w: 'strahl_aus, strahl_weg', zahl: {}, t: 'Du nimmst den Hebel zu schnell zurück, und ein Triebwerk geht aus. Es wird sehr still auf der linken Seite. Beim dritten Versuch brummt es, dann heult es wieder.' },
+    { g: .4, aus: 'not', w: 'strahl_aus', zahl: {}, t: 'Beide Triebwerke stehen. Ein Triebwerk, das steht, ist kein Segelflugzeug, es ist ein Schrank. Du stellst den Schrank in eine Wiese am Lech.' },
+    { g: .2, aus: 'bruch', w: 'strahl_tritt', zahl: {}, t: 'Der Schwanz kommt nicht hoch, die Bahn ist zu Ende, und dahinter beginnt ein Kartoffelacker.' } ] },
+  scheune43: { modul: 'flug', n: 'Zweihundert Kilometer', art: 'Flug', wahl: ['Selbst fliegen. Den Motor anwerfen.', 'Die Nacht nur erzählen lassen.'], laedt: 'Otto hat jeden Winter Öl hineingegossen, wie man Blumen gießt …', probe: { stn: 'vers', hat: 'scheune' },
+    schluss: 'Im Leben von Hannes Wieland kommt diese Nacht im Frühjahr 1943, wenn er 1918 eine Fokker in der Scheune versteckt hat und jemanden aus Deutschland hinausbringen muss.', meldet: 'scheu_rakete scheu_radar scheu_jaeger scheu_an', raffer: [
+    { g: 1.7, aus: 'drueben', w: 'scheu_an', zahl: {}, t: 'Kein Radar der Welt sucht nach einem Doppeldecker aus Leinwand. Ihr habt eine Schnur zwischen den Handgelenken: Einmal ziehen heißt, es geht. Über dem Meer fliegst du so tief wie die Möwen. Dann brennt da vorn Licht, in Fenstern, an einer Straße, einfach so. Die Schnur hört gar nicht mehr auf zu ziehen.' },
+    { g: 1.1, aus: 'drueben', w: 'scheu_rakete, scheu_an', zahl: {}, t: 'An der Küste haben sie einen Wald abgesperrt, den es auf keiner Karte gibt. Aus ihm steigt ein Licht und hört nicht auf zu steigen. Ihr wisst beide nicht, was das ist. Achtzig Kilometer später liegt unter euch Schweden, und es ist hell.' },
+    { g: .8, aus: 'drueben', w: 'scheu_radar, scheu_jaeger, scheu_an', zahl: {}, t: 'Über dem Meer hast du die Nase einmal zu hoch genommen, und sie haben euch gesehen. Der Nachtjäger ist doppelt so schnell und kommt nicht hinter dich, weil du in der Luft stehst wie ein Drachen. Nach dem zweiten Versuch gibt er auf. Was hätte er auch melden sollen.' },
+    { g: .6, aus: 'wasser', w: 'scheu_radar', zahl: {}, t: 'Vor Trelleborg hustet der Motor. Wasser im Benzin, oder das Benzin war im Grunde Schnaps. Du setzt sie auf die See, so sanft du kannst.' },
+    { g: .2, aus: 'bruch', w: '', zahl: {}, t: 'Sie trägt mehr, als sie soll. Am Ende der Wiese stehen Kiefern, und du bekommst sie nicht darüber.' } ] },
+},
 fakten: {
+  wrede_liste: 'Du hast mit Zahlmeister Wrede aufgeschrieben, was wirklich in Stalingrad ankam.', letzter_liste: 'Du hast die Liste des Feldwebels aus Gumrak behalten: zweihundertvier Namen, vorn die Häkchen.', dahl_urlaub: 'Du hast deinem Funker Dahl vier Tage Fieber bescheinigt, damit er nach Barmen konnte.', messer_frage: 'Du hast den General gefragt, wer die Me 262 baut.',
+  pjotr_ofen: 'Pjotr stand in der Geräteliste: Ofen, einer, mit Zubehör.', zielkarte: 'Du hast eine englische Zielkarte von Berlin eingesteckt.',
+  juni_zug: 'Am 22. Juni 1941 um drei Uhr fuhr unter dir noch ein Zug mit russischem Getreide nach Deutschland.', juni_boden: 'Du hast am 22. Juni 1941 einen Flieger im Hemd erschossen, bevor er vom Boden wegkam.', juni_schuss: 'Dein erster Gegner im Osten trug ein Hemd und hatte keine Patronen.', juni_ramm: 'Ein Flieger im Hemd hat dich am 22. Juni 1941 mit seinem Propeller gerammt.', juni_bremer: 'Bremer ist am 22. Juni 1941 über Russland abgesprungen, neben dem Mann, der ihn gerammt hat.', juni_fort: 'Du hast am 22. Juni 1941 einen Flieger im Hemd nach Osten entkommen lassen.', juni_leer: 'In deiner Abschussmeldung vom 22. Juni 1941 steht: „Gegner unbewaffnet“.', bremer_wiese: 'Du hast Bremer gesagt, was mit den Gefangenen auf der Wiese geschieht.',
+  lenin_lager: 'Deine Brandbomben lagen am 8. September 1941 in den Lebensmittellagern von Leningrad.', lenin_bahn: 'Du hast am 8. September 1941 neben das Lager gezielt, auf leere Güterwagen.', lenin_wasser: 'Du hast am 8. September 1941 tausend Brandbomben in die Newa geworfen.', lenin_stadt: 'Deine Brandbomben sind in Leningrad auf Wohnhäuser gefallen.', lenin_acker: 'Deine Brandbomben sind vor Leningrad auf einem Kohlfeld ausgebrannt.', lenin_heim: 'Über Leningrad hast du nicht geworfen. Das Schloss habe geklemmt, stand im Bordbuch.', lenin_geruch: 'Du bist durch den Rauch von brennendem Zucker geflogen.', lenin_bild: 'Du hast das Zielbild der brennenden Lager gemacht.', lenin_ohnebild: 'Vom Brand der Lager in Leningrad gibt es kein Bild von dir.', ohm_rechnung: 'Doktor Ohms Rechnung, wann Leningrad verhungert, liegt bei deinen Papieren.',
+  kiew_reihe: 'Du hast am 29. September 1941 die Reihe gesehen, die aus Kiew hinausging.', kiew_wink: 'Du hast einem Kind zugewinkt, das in dieser Reihe ging.', kiew_gehoert: 'Du hast den Motor abgestellt und gehört, was in der Schlucht geschah.', kiew_schlucht: 'Du bist über Babyn Jar geflogen und hast hinuntergesehen.', kiew_sued: 'Du bist am 29. September 1941 den Bogen nach Süden geflogen, wie es im Befehl stand.',
+  demj_da: 'Du bist am 1. März 1942 in Demjansk gelandet, mit zwei Tonnen Hafer.', demj_allein: 'Vor Demjansk hast du den Pulk verloren.', demj_zwanzig: 'In Demjansk hast du zwanzig Verwundete mitgenommen und acht stehen lassen.', demj_alle: 'In Demjansk hast du achtundzwanzig Verwundete mitgenommen, wo zwanzig erlaubt waren.', demj_ja: '„Es geht“, hast du zu Major Lettau gesagt.', demj_nein: '„Gerade noch“, hast du zu Major Lettau gesagt. Er konnte es nicht schreiben.', demj_still: 'Major Lettau hat dich gefragt, und du hast geschwiegen. Er schrieb: „Zuversichtlich“.', demj_eis: 'Du hast über einem See bei Staraja Russa Decken für Thoms abgeworfen.',
+  pit_benzin: 'Du hast in Pitomnik dein eigenes Benzin abgegeben, damit ein Wagen Brot fahren konnte.', pit_wenig: 'In Pitomnik hast du dein Benzin behalten.', pit_voll: 'Du bist überladen aus Pitomnik gestartet, mit mehr als vierundzwanzig Mann.', pit_leer: 'Du bist fast leer aus Pitomnik gestartet.', pit_trage: 'In Pitomnik hast du einen Mann auf der Trage mitgenommen, gegen den Befehl.', pit_geher: 'In Pitomnik hast du nur mitgenommen, wer gehen konnte.', pit_trocken: 'Auf dem Rückweg aus Pitomnik blieben alle drei Motoren stehen.',
+  taz_mech: 'Bommel ist in Tazinskaja noch auf deine Maschine gesprungen.', taz_zwei: 'Du hast zwei Nachrichtenhelferinnen aus Tazinskaja ausgeflogen.', taz_pjotr: 'Du hast in Tazinskaja auf Pjotr gewartet, den Gefangenen, der eure Motoren heizte.', taz_ohnepj: 'Pjotr stand am Rand der Bahn von Tazinskaja und nahm die Mütze ab.', taz_leer: 'Du bist aus Tazinskaja geflohen, mit achtzehn leeren Sitzen.',
+  letzter_acht: 'In Gumrak hast du acht Namen von der Liste mitgenommen.', letzter_vierzehn: 'In Gumrak hast du vierzehn Mann mitgenommen, sechs zu viel.', letzter_leer: 'In Gumrak bist du mit vier Mann gestartet.', letzter_haenger: 'Du hast einen Mann vom Leitwerk hereingeholt, über dem Kessel, bei dreißig Grad Kälte.', letzter_los: 'Über dem Kessel ist ein Mann von deinem Leitwerk gefallen.',
+  gelb_gut: 'Du hast Marseille durch den Rauch geführt, bis über die weiße Moschee.', gelb_andere: 'Andere haben Marseille nach Hause geführt, du flogst daneben.', gelb_stumm: 'Als Marseille nichts mehr sah, hast du kein Wort herausgebracht.', gelb_kreis: 'Du hast über Marseille gekreist, bis ein Wagen kam.', gelb_heim: 'Du bist nach Hause geflogen, als Marseille gefallen war.',
+  palm_schert: 'Du bist am Palmsonntag 1943 aus dem Verband ausgeschert, gegen den Befehl.', palm_strand: 'Du hast am Kap Bon neunzehn Mann an den Strand gesetzt.', palm_durch: 'Du bist am Palmsonntag 1943 durchgekommen, bis Sizilien.', palm_nass: 'Du bist am Palmsonntag 1943 ins Mittelmeer gestürzt.',
+  sasso_nah: 'Du bist zwanzig Schritte vor der Hoteltür auf dem Gran Sasso gelandet.', sasso_weit: 'Du bist hinter dem Hotel auf dem Gran Sasso gelandet, zwischen zwei Felsen.', sasso_tal: 'Am 12. September 1943 bist du im Tal gelandet, wie es erlaubt war.', sasso_frueh: 'Du hast das Seil zum Gran Sasso zu früh gelöst.', sasso_riss: 'Auf dem Weg zum Gran Sasso ist dein Seil gerissen.',
+  koeln_ab: 'In der Nacht der tausend Bomber hast du einen abgeschossen.', koeln_raum: 'Du hast in deinem Raum gekreist, während Köln brannte.', koeln_hin: 'Du hast deinen Raum verlassen und bist nach Köln geflogen.', koeln_lahm: 'Du hast auf dem Rückweg von Köln einen abgeschossen, der nicht mehr schoss.', koeln_lahmfrei: 'Du hast auf dem Rückweg von Köln einen ziehen lassen, der sich nicht mehr wehren konnte.',
+  roehr_ab: 'Dahl hat dich in der Nacht von Barmen an einen Bomber herangeführt.', roehr_drueber: 'Du bist mit Dahl über Barmen geflogen, damit er seine Straße suchen konnte.', roehr_weiter: 'Dahl hat dir weiter die Zahlen angesagt, während unter ihm sein Haus brannte.',
+  nina_bruecke: 'Nina hat im Oktober 1942 am Terek eine Brücke getroffen.', nina_bahnhof: 'Nina hat im Oktober 1942 am Terek einen Bahnhof getroffen.', nina_behalten: 'Nina ist mit ihren Bomben zurückgeflogen und hat sie in den Terek geworfen.', nina_lockt: 'Nina ist im Licht der Scheinwerfer geblieben, bis Sonja geworfen hatte.', nina_weg: 'Nina ist zu früh weggeflogen. Sonja und Ira sind nicht zurückgekommen.',
+  taxi_heim: 'Du bist mit vier Leuten heimgeflogen, und eine hat gefehlt.', taxi_suche: 'Du bist in der Dämmerung über die Heide geflogen, um Halina zu suchen.', taxi_gemeldet: 'Du hast Halina auf der Heide gefunden und die Stelle gemeldet.', taxi_halina: 'Du bist neben Halina auf der Heide gelandet und hast sie mitgenommen.', taxi_nichts: 'Du hast Halina gesucht und nicht gefunden.',
+  karte_rueck: 'Du hast 1943 in einem englischen Bomber deine eigene Straße auf einer Zielkarte gesehen.', karte_ein: 'Du hast 1943 eine englische Zielkarte von Berlin eingesteckt.', karte_schrift: 'Du hast auf eine englische Zielkarte geschrieben, wo Lene wohnt und dass sie die Sirene nicht hört.',
+  kupp_fertig: 'Du hast mit der He 177 zehn Minuten Volllast geflogen.', kupp_heiss: 'Die He 177 hat gebrannt, bevor die zehn Minuten um waren.', kupp_hahn: 'Du hast in der brennenden He 177 den Hahn zugedreht.', kupp_blas: 'Du hast versucht, das Feuer der He 177 auszublasen.', kupp_raus: 'Du hast die Besatzung der He 177 springen lassen und bist allein geblieben.', kupp_bleib: 'Tegeler und Pretz sind in der brennenden He 177 bei dir geblieben.', kupp_sprung: 'Du bist über der Müritz aus der brennenden He 177 gesprungen.', he177_unterschrift: 'Du hast für die He 177 unterschrieben: „Ohne Beanstandung“.',
+  strahl_tritt: 'Du hast im Mai 1943 beim Start auf die Bremse getreten, damit der Schwanz hochkam.', strahl_aus: 'Dir ist in der Luft ein Strahltriebwerk ausgegangen.', strahl_neben: 'Du bist mit einem Strahlflugzeug neben einem unbewaffneten Engländer geflogen, bis er dich fotografiert hat.', strahl_weg: 'Du hast dich vor dem Aufklärer versteckt, wie es im Befehl stand.',
+  scheu_rakete: 'Du hast 1943 an der Ostsee ein Licht gesehen, das nicht aufhörte zu steigen.', scheu_radar: 'Über der Ostsee hat euch 1943 ein Funkmessgerät gesehen.', scheu_jaeger: 'Ein Nachtjäger hat dich 1943 gejagt und kam nicht hinter dich, weil du zu langsam warst.', scheu_an: 'Du bist 1943 mit einer Fokker von 1918 in Schweden gelandet.',
   babyn_jar: 'Du hast im September 1941 die Schlucht bei Kiew gesehen.', babyn_jar_gemeldet: 'Du hast von der Schlucht bei Kiew erzählt.', babyn_jar_weg: 'Du bist über Kiew nach Osten abgebogen, um nicht hinunterzusehen.', letzter_platz: 'Du hast im Januar 1943 das letzte Flugzeug aus einem Kessel geflogen.',
   stalingrad: 'Du warst in Stalingrad.', rosenstrasse: 'Du hast 1943 in der Rosenstraße gestanden.', gewarnt43: 'Du hast vor der Fabrikaktion gewarnt.', dora_deportiert: 'Dora ist 1943 abgeholt worden.', jonas_deportiert: 'Jonas ist 1943 abgeholt worden.', scheune_geflogen: 'Du hast 1943 mit einem Flugzeug von 1918 Menschen nach Schweden geflogen.',
   nina_verhoer: 'Nina Sorokina hat dich in der Gefangenschaft verhört.', nkfd: 'Du hast den Aufruf des Nationalkomitees unterschrieben.', gran_sasso: 'Du warst am 12. September 1943 auf dem Gran Sasso.', denunziert: 'Jemand hat dich angezeigt.', maass_warnung: 'Kommissar Maaß hat dich gewarnt.',
   hundert: 'Du hast aufgehört, deine Siege zu zählen.', bericht_he177: 'Du hast geschrieben, dass die He 177 brennt.', koeln: 'Du warst in der Nacht der tausend Bomber über Köln.', kind_gefallen: 'Dein Kind ist gefallen.', ruth_deportiert: 'Ruth und Emil sind abgeholt worden.', kasulke_geholfen: 'Frau Kasulke hat für dich gelogen.',
 },
 stationen: {
-jost: { n: 'Jäger im Osten', zeit: '1941-06-22..1942-10', ort: 'Smolensk', bei: 'front2 jagd2 flug soldat osten', tuer: 'Als Jäger an die Ostfront.', ruf: 'Smolensk, dann immer weiter. Am ersten Tag zerstört ihr mehr Flugzeuge, als ihr selbst habt.', dann: 'nerven +1', weiter: 'stal tun njr bao', zuege: 3, t: `
+jost: { n: 'Jäger im Osten', auftakt: 'juni41', zeit: '1941-06-22..1942-10', ort: 'Smolensk', bei: 'front2 jagd2 flug soldat osten', tuer: 'Als Jäger an die Ostfront.', ruf: 'Smolensk, dann immer weiter. In den ersten Wochen zerstört ihr mehr Flugzeuge, als ihr selbst habt, die meisten am Boden.', dann: 'nerven +1', weiter: 'stal tun njr sugef bao', zuege: 3, t: `
 @ flugplatz | me109 62 64 s130 boden steht | flieger l lacht | flieger ml lacht | du r
-> Am ersten Tag zerstört ihr mehr Flugzeuge, als ihr selbst habt. Die Jungen lachen beim Zählen. Wintersachen seien nicht nötig, sagt der Zahlmeister. Bis dahin sei alles vorbei.`, weg: `
+> In den ersten Wochen zerstört ihr mehr Flugzeuge, als ihr selbst habt, die meisten am Boden. Die Jungen lachen beim Zählen. Wintersachen seien nicht nötig, sagt der Zahlmeister. Bis dahin sei alles vorbei.`, weg: `
 @ zelt schnee | offizier l muede | du mr pelzmuetze | flieger r muede
 > Im ersten Winter habt ihr das Öl mit dem Messer geschnitten. Im Oktober 1942 zählt keiner mehr mit. Für jede Maschine, die ihr abschießt, stehen zwei neue auf dem Gras. Die Jungen, die im Sommer 1941 beim Zählen gelacht haben, liegen an drei Stellen zwischen Smolensk und Rschew.
 offizier: Wir geben Leute ab. Der Nachschub für Stalingrad braucht Piloten, die im Schnee landen können. Und Rommel sitzt in Afrika ohne Benzin. Da fliegt man wenigstens über Wasser.
 {wenn frei.njr}offizier: Oder die Nachtjagd zu Hause. Dort sind es auch jede Nacht mehr, aber man stirbt auf Deutsch.
 ?? Wo fehlst du am meisten?` },
-kost: { n: 'Kampfflieger im Osten', zeit: '1941-06-22..1942-10', ort: 'Orscha', bei: 'front2 bomben2 flug soldat osten', tuer: 'Mit den Bombern an die Ostfront.', ruf: 'Bahnhöfe, Brücken, Dörfer. Das Land hört nicht auf, und auf der Karte ist nichts eingezeichnet.', dann: 'nerven +1', weiter: 'stal tun njr bao kess', t: `
+kost: { n: 'Kampfflieger im Osten', zeit: '1941-06-22..1942-10', ort: 'Orscha', bei: 'front2 bomben2 flug soldat osten', tuer: 'Mit den Bombern an die Ostfront.', ruf: 'Bahnhöfe, Brücken, Dörfer. Das Land hört nicht auf, und auf der Karte ist nichts eingezeichnet.', dann: 'nerven +1', weiter: 'stal tun njr kess sugef bao', t: `
 @ luft | he111 34 28 s110 g-24 | he111 66 52 s180 g-24
 > Das Land hört nicht auf. Auf der Karte ist zwischen zwei Städten nichts eingezeichnet, und in dem Nichts wohnen Leute. Du siehst ihre Dächer.`, weg: `
 @ zelt schnee | oberst l +buch | du mr pelzmuetze | flieger r muede
@@ -29,7 +187,7 @@ oberst: Stalingrad, meine Herren! Noch vor Weihnachten. Wir brauchen Transportfl
 {wenn frei.tun}> Ein Teil des Geschwaders verlegt ans Mittelmeer. In Afrika sind die Amerikaner gelandet, und Rommel hat kein Benzin mehr.
 {wenn frei.njr}> Und ein Platz wäre bei der Nachtjagd am Rhein. Er sagt es nur der Ordnung halber.
 ?? Wohin gehst du in diesem Winter?` },
-demj: { n: 'Demjansk', zeit: '1942-02..1942-10', ort: 'Pleskau', bei: 'front2 transport2 flug soldat osten', tuer: 'Transportflieger im Osten.', ruf: 'Bei Demjansk sind hunderttausend Mann eingeschlossen. Ihr versorgt sie aus der Luft, durch Schnee und Flak.', dann: 'mehrmot +1', weiter: 'stal sturm kess vers', t: `
+demj: { n: 'Demjansk', zeit: '1942-02..1942-10', ort: 'Pleskau', bei: 'front2 transport2 flug soldat osten', tuer: 'Transportflieger im Osten.', ruf: 'Bei Demjansk sind hunderttausend Mann eingeschlossen. Ihr versorgt sie aus der Luft, durch Schnee und Flak.', dann: 'mehrmot +1', weiter: 'stal sturm kess vers sugef bao', t: `
 @ schnee | ju52 60 40 s150 g-24 | soldat 24 weit helm winkt | soldat 34 weit helm | kiste 46 92 s70
 > Hunderttausend Mann in einem Sack aus Schnee, und ihr füttert ihn aus der Luft. Es gelingt. Das ist das Schlimmste daran, sagt später ein Zahlmeister: Seitdem glauben sie, dass es überall gelingt.`, weg: `
 @ flugplatz schnee | ju52 66 64 s160 boden steht | offizier l | du mr pelzmuetze
@@ -50,7 +208,7 @@ nj42: { n: 'Nachtjagd', zeit: '1941-06-22..1942-10', ort: 'Venlo', bei: 'front2 
 @ stube nacht | du 40 nah schlaf hemd barhaupt
 > Du schläfst am Tag, hinter schwarzem Papier. Wenn du aufwachst, weißt du manchmal nicht, ob es der erste Krieg ist oder der zweite.`, weg: `
 @ buero nacht | offizier l | du mr | funker r weit muede
-> Im Mai kamen sie zum ersten Mal zu tausend, nach Köln. Du hast in dieser Nacht drei abgeschossen, und am Morgen brannte Köln trotzdem. Im Oktober 1942 verlegt man euch dichter an das Ruhrgebiet.
+> Im Mai kamen sie zum ersten Mal zu tausend, nach Köln. Von über tausend habt ihr Nachtjäger in dieser Nacht vier abgeschossen, alle zusammen, und am Morgen brannte Köln. Im Oktober 1942 verlegt man euch dichter an das Ruhrgebiet.
 offizier: Dahin kommen sie als Nächstes. Es wird schlimmer als alles bisher. Ich sage es Ihnen lieber gleich.
 {wenn frei.test43}offizier: Oder Sie gehen nach Lechfeld. Dort fliegt ein Jäger ohne Propeller. Wenn der rechtzeitig fertig wird, brauchen wir vielleicht keine Nachtjagd mehr.
 ?? Bleibst du Nachtjäger?` },
@@ -105,16 +263,16 @@ strf: { n: 'Strafbataillon', zeit: '1941-06-22..1942-10', ort: 'Welikije Luki', 
 @ gericht | richter l | du mr barhaupt
 > Es sind mehrere Meldungen, die jemand gesammelt hat, eine Bemerkung hier, eine nicht gemeldete Beobachtung dort. Das Kriegsgericht braucht elf Minuten. Das Wort heißt „Wehrkraftzersetzung“, und das Urteil heißt Strafbataillon.
 @ schnee | unteroffizier l weit | du mr feldgrau feld | landser r weit
-> Man hat dir das Fliegerabzeichen abgenommen und eine Schaufel gegeben. Ihr räumt Minen, indem ihr über sie hinweggeht.`, weg: `
+> Man hat dir das Fliegerabzeichen abgenommen und eine Schaufel gegeben. Ihr räumt Minen. Es gibt für zwölf Mann ein Suchgerät, und die Batterie ist leer.`, weg: `
 @ graben schnee nacht | unteroffizier l muede | du mr feldgrau feld
 > Im Oktober 1942 seid ihr noch sechzehn. Der Unteroffizier hat früher Geigen gebaut und redet nur nachts. Zwischen euch und den Russen liegen zweihundert Meter und die Minen, die ihr selbst gezählt habt.
 unteroffizier: Morgen verlegen sie uns, nach Stalingrad. Wer da hinkommt, der bleibt da. Ich kenne die Lücken im Feld. Du auch.
 > Mehr sagt er nicht. Ihr seht beide hinüber, wo jemand auf einer Ziehharmonika übt, immer dieselbe Stelle.
 ?? Was machst du in dieser Nacht?` },
-stal: { n: 'Stalingrad, Luftbrücke', zeit: '1942-11-23..1943-02', ort: 'Tazinskaja', bei: 'front2 transport2 flug soldat osten', tuer: 'Nachschub nach Stalingrad fliegen.', ruf: 'Die Armee an der Wolga steht am Ende einer einzigen Bahnlinie. Was fehlt, sollen Flugzeuge bringen.', dann: 'stalingrad, nerven +2', weiter: 'rv ost44 norm stab44', zuege: 3, t: `
+stal: { n: 'Stalingrad, Luftbrücke', zeit: '1942-11-23..1943-02', ort: 'Tazinskaja', bei: 'front2 transport2 flug soldat osten', tuer: 'Nachschub nach Stalingrad fliegen.', ruf: 'Die Armee an der Wolga steht am Ende einer einzigen Bahnlinie. Was fehlt, sollen Flugzeuge bringen.', dann: 'stalingrad, nerven +2', weiter: 'rv ost44 norm stab44 bao', zuege: 3, t: `
 @ flugplatz schnee | ju52 66 64 s160 boden steht | landser l muede | kiste 34 92 s80 | du r pelzmuetze
 > Am 22. November 1942 schließen die Russen den Ring um Stalingrad. Eine Viertelmillion Mann sitzt in der Falle, und die einzige Straße hinein ist jetzt der Himmel.
-> Göring hat fünfhundert Tonnen am Tag versprochen. An einem guten Tag sind es hundert. Einmal ladet ihr für die Hungernden aus und findet eine Kiste mit Majoran.`, weg: `
+> Göring hat fünfhundert Tonnen am Tag versprochen. Im Durchschnitt kommen vierundneunzig an. Einmal, erzählen sie, lud einer für die Hungernden aus und fand eine Kiste mit Majoran.`, weg: `
 @ buero schnee | offizier l muede | du mr +brief | landser r weit
 > Am 2. Februar 1943 meldet ein Aufklärer: In Stalingrad keine Kampftätigkeit mehr. Ihr habt vierundzwanzigtausend Verwundete ausgeflogen. Die anderen Zahlen kennt auch jeder, aber keiner sagt sie laut.
 offizier: Was von uns übrig ist, wird aufgeteilt. Der Osten braucht Transporter, das hat sich nicht geändert. Zu Hause brauchen sie Jäger, jeden, der ein Steuer halten kann. In Frankreich warten sie auf die Landung.
@@ -125,7 +283,7 @@ kess: { n: 'Im Kessel', zeit: '1942-11-23..1943-02-02', ort: 'Stalingrad', bei: 
 @ keller nacht | klavier 70 88 s80 | landser l muede | du mr feldgrau feld | landser r weit
 > Am 22. November 1942 schließen die Russen den Ring um die Stadt. Aus den drei Wochen wird ein Winter.
 {wenn held = hannes & masuren_korps}> Du kennst das von oben. Im Februar 1915, im Wald von Augustów: ein ganzes Korps auf einer Straße, das nicht weiß, wohin.
-> Ein Keller, neunzehn Mann, ein Klavier ohne Deckel. Oben fahren Panzer, unten gibt es Brot, dreißig Gramm am Tag. Man hört die Transporter kommen und zählt, wie viele wieder gehen.`, weg: `
+> Ein Keller, neunzehn Mann, ein Klavier ohne Deckel. Oben fahren Panzer, unten gibt es Brot, erst dreihundert Gramm am Tag, dann hundert, zuletzt sechzig. Man hört die Transporter kommen und zählt, wie viele wieder gehen.`, weg: `
 @ flugplatz schnee | he111 66 66 s170 boden steht | arzt l | du mr feldgrau verband | landser r weit
 > Ende Januar 1943 liegt auf dem letzten Flugplatz die letzte Maschine. Ringsum im Schnee stehen Hunderte, die mitwollen, und keiner schreit mehr. Der Arzt hat noch einen Zettel, einen einzigen, und dreht ihn in den Händen.
 arzt: Sie haben ein Loch in der Schulter und können fliegen. Das spart uns einen Piloten. Nehmen Sie ihn, oder ich gebe ihn dem Nächsten.
@@ -151,20 +309,20 @@ njr: { n: 'Nachtjagd über dem Ruhrgebiet', zeit: '1942-11..1943-06', ort: 'Sank
 @ luft nacht | glut 44 90 s120 | scheinwerfer 16 104 | me109 60 38 s160 g-24
 > Den Winter über suchen sie noch. Ab März 1943 kommen sie jede klare Nacht. Unter dir liegt Essen, und du weißt, in welcher Straße deine Kusine wohnt. Dann ist die Straße nicht mehr da.`, weg: `
 @ buero nacht | offizier l muede | du mr | funker r muede
-> Im Juni 1943 werfen die Engländer Streifen aus Silberpapier ab, und bald, sagt man, sehen eure Geräte nur noch Schnee. Wuppertal ist fort. Dein Funker hat dort gewohnt. Er fliegt weiter, weil er nicht weiß, wohin sonst.
+> Im Juni 1943 heißt es, die Engländer hätten etwas gegen eure Geräte: Streifen aus Silberpapier, die man nur abzuwerfen braucht. Noch tun sie es nicht. Der Befehl lautet, nicht darüber zu reden. Wuppertal ist fort. Dein Funker hat dort gewohnt. Er fliegt weiter, weil er nicht weiß, wohin sonst.
 offizier: Wir versuchen etwas Verrücktes. Einsitzer, bei Nacht, ohne Geräte, über der brennenden Stadt, da ist es hell genug. Sie nennen es „Wilde Sau“. Oder Sie jagen am Tag die Amerikaner.
 {wenn frei.me}offizier: Oder Sie warten auf das Flugzeug ohne Propeller. Dafür suchen sie erfahrene Leute. Angeblich.
 ?? Wie jagst du weiter?` },
 test43: { n: 'Strahlflugzeug', zeit: '1942-11..1943-06', ort: 'Lechfeld', bei: 'flug erprobung geheim', tuer: 'Das Flugzeug ohne Propeller erproben.', ruf: 'Die Me 262, der erste Düsenjäger der Welt. Zweihundert Kilometer schneller als alles andere, wenn er nicht brennt.', wenn: 'motor >= 2 | kunst >= 2', dann: 'motor +1, orden +1', weiter: 'me stab44 kg200', t: `
 @ luft | me262 54 48 s200 g-24
-> Es rüttelt nicht. Es schiebt, als hätte jemand die Hand in deinem Rücken. Nach zwanzig Minuten ist der Tank leer und nach zehn Stunden das Triebwerk hin.`, weg: `
+> Es rüttelt nicht. Es schiebt, als hätte jemand die Hand in deinem Rücken. Nach zwanzig Minuten ist der Tank leer und nach fünfundzwanzig Stunden das Triebwerk hin.`, weg: `
 @ halle | me262 64 72 s160 boden steht | offizier l +brief | du mr
 > Im Juni 1943 ist sie gut genug. Du hast es aufgeschrieben, zum ersten Mal ohne Einschränkung: Dieses Flugzeug gewinnt gegen alles. Du hast dabei vergessen zu fragen, für wen.
 {wenn frei.me}offizier: Es wird eine Einheit aufgestellt, die damit kämpft. Sie bringen den Leuten bei, wie man sie heil herunterbringt. Oder wenigstens hinauf.
 {wenn frei.stab44}offizier: Berlin will Sie auch. Im Stab wollen sie Zahlen, und zwar schöne.
 {wenn frei.kg200}offizier: Und ein Sondergeschwader hat gefragt, ob Sie auch fremde Flugzeuge fliegen. Amerikanische zum Beispiel. Mehr stand da nicht.
 ?? Wem bringst du dieses Flugzeug?` },
-bao: { n: 'Nationalkomitee', zeit: '1943-02..1943-06', ort: 'Krasnogorsk', bei: 'haft osten politik', tuer: '[kam.strf ? Zu den Russen überlaufen. | Zu den Offizieren bei Moskau fahren.]', fall: 'gefangen >= 1', wenn: 'bei.haft | stn = strf', ruf: '[kam.strf ? Durch die Minen, die ihr selbst gezählt habt, mit erhobenen Händen. | Gefangene und geflohene Deutsche, die gemeinsam gegen Hitler reden wollen. Zuhören kostet nichts.]', dann: 'wissen +1', weiter: 'bao44', t: `
+bao: { n: 'Nationalkomitee', zeit: '1943-02..1943-06', ort: 'Krasnogorsk', bei: 'haft osten politik', tuer: '[kam.strf ? Zu den Russen überlaufen. | Zu den Offizieren bei Moskau fahren.]', fall: 'gefangen >= 1', wenn: 'bei.haft | stn = strf | gefangen', ruf: '[kam.strf ? Durch die Minen, die ihr selbst gezählt habt, mit erhobenen Händen. | Gefangene und geflohene Deutsche, die gemeinsam gegen Hitler reden wollen. Zuhören kostet nichts.]', dann: 'wissen +1', weiter: 'bao44', t: `
 @ lager +tisch | offizier l muede | russe ml | du r
 {wenn !kam.sugef & !kam.strf}> Drei Lager und ein Winter. Dann fragt dich jemand auf Deutsch, was du von Hitler hältst.
 {wenn kam.strf}> Zweihundert Meter durch das Minenfeld, und dann rufst du das eine russische Wort, das der Geigenbauer dir beigebracht hat. Sie schießen nicht. Drei Monate später fragt dich in einem Lager bei Moskau jemand auf Deutsch, was du von Hitler hältst.
@@ -201,7 +359,7 @@ res43: { n: 'Maquis', zeit: '1942-11..1943-06', ort: 'Vercors', bei: 'frankreich
 @ wald | poilu l +gewehr froh schieber | fremder ml baske +gewehr | du r
 > Junge Franzosen, die nicht zur Arbeit nach Deutschland wollen, und ein Deutscher, der auch nicht will. Ihr habt vierzig Gewehre und einen Käse.`, weg: `
 @ berg abend | partisan l +gewehr | du mr baske | partisan r weit
-> Im Juni 1943 seid ihr auf der Hochebene schon dreihundert. Nachts brennen drei Feuer, und aus einem englischen Flugzeug fallen Kisten: Gewehre, Schokolade und links gebundene Stiefel. London lässt grüßen und fragt nach dir.
+> Im Juni 1943 seid ihr auf der Hochebene schon dreihundert. Nachts brennen drei Feuer auf der Wiese, und ihr wartet auf ein englisches Flugzeug, das Waffen bringen soll. Statt der Waffen kommt über das Radio ein Satz: Der Onkel fragt nach dem Uhrmacher. Der Uhrmacher bist du.
 partisan: Sie wollen dich drüben haben. Als Dolmetscher, für die Landung. Ich würde gehen. Aber ich bin auch nicht der Einzige hier, der weiß, wie man eine Landebahn baut.
 ?? Bleibst du auf dem Berg?` },
 lag43: { n: 'Lager', zeit: '1942-11..1943-06', ort: 'Buchenwald', bei: 'haft kz', fall: 'akte >= 4 | stn = strf | ruf_grund >= 7', chance: .3, dann: 'nerven +3, wissen +3', weiter: 'kz44', erbe: 'kz44', t: `
@@ -212,6 +370,551 @@ lag43: { n: 'Lager', zeit: '1942-11..1943-06', ort: 'Buchenwald', bei: 'haft kz'
 > Das Lager heißt Buchenwald. Im Tor steht „Jedem das Seine“, so gesetzt, dass man es von innen lesen kann. Du lernst, wo man im Block steht, damit man morgens noch steht. Einer gibt dir eine halbe Scheibe Brot und will nichts dafür.` },
 },
 szenen: [
+{ id: 'juni41', ort: 'Bei Brest', art: 'folge', zeit: '1941-06-22', bei: 'jost', wenn: 'held = hannes', t: `
+@ wald nacht | oberst l +lampe | flieger 40 weit | bremer41 m | du r leder schirm
+> Zehn Uhr abends, ein Birkenwald westlich des Bug. Vor der Taschenlampe klebt blaues Papier. Der Kommandeur liest einen Aufruf vor, vier Seiten, und braucht dafür so lange wie andere für einen Brief von zu Hause. Um Viertel nach drei beginnt der Krieg gegen die Sowjetunion.
+bremer41: Aber mit denen haben wir doch einen Vertrag.
+oberst: Hatten, Bremer.
+> Leutnant Bremer ist zwanzig und dein Rottenflieger. Es ist sein erster Einsatz. Er hat sich noch einmal rasiert, obwohl da nichts ist.
+oberst: Ein Flugplatz hinter der Grenze. Es ist Sonntag, sie schlafen. Ich lese hier noch etwas vor, das kommt von ganz oben: Der Kommunist sei vorher kein Kamerad und nachher auch keiner. Das ist für die vom Heer. Wir sollen es nur wissen.
+> Er faltet das Blatt zusammen und findet die Tasche nicht. Im Osten ist es um diese Jahreszeit schon um halb drei nicht mehr dunkel.
+! juni41
+:heim
+@ flugplatz | me109 62 64 s140 boden steht | schreiber l +buch | du mr leder barhaupt
+-> abend
+:gefangen
+{dann nerven +2}
+@ land | me109 60 66 s140 boden kaputt | panzer 34 88 s90 | du mr leder barhaupt
+> Du liegst zwei Tage in einem Kornfeld, neben einer Straße, auf der Menschen mit Kinderwagen und Kühen nach Osten gehen. Keiner sieht dich, oder jeder tut so. Am dritten Morgen gehen auf derselben Straße deutsche Panzer, und die Leute stehen im Graben daneben.
+-> abend
+:not
+@ land | me109 60 66 s140 boden kaputt | schreiber l +buch | du mr leder barhaupt
+> Man holt dich mit einem Beiwagen. Auf der Straße nach Osten fahren sie zu dritt nebeneinander, und du bist der Einzige, der nach Westen will.
+-> abend
+:bruch
+{dann verwundet +1}
+@ lazarett | schreiber l +buch | du r verband
+> Zwei Rippen und ein Zahn. Der Schreiber kommt ans Bett, weil die Zahlen heute noch nach Berlin müssen.
+:abend
+{wenn hier.juni_boden}{dann schuld +2, nerven +1}
+{wenn hier.juni_schuss}{dann siege +1, gemeldet +1, schuld +1, nerven +1}
+{wenn hier.juni_ramm}{dann nerven +2}
+{wenn hier.juni_bremer}{dann nerven +2, schuld +1, folge juni_zwei 1941-06-26..1941-07-12}
+{wenn hier.juni_fort}{dann nerven +1}
+> Bis zum Abend fliegt ihr vier Mal zu demselben Platz. Beim zweiten Mal rauchte er. Beim dritten Mal flogt ihr so tief, dass keiner mehr zu den Gräben kam. Beim vierten Mal war nichts mehr da, worauf man hätte schießen können, und ihr habt trotzdem geschossen.
+{wenn hier.juni_zug}> Der Güterzug von drei Uhr früh steht auf einem Abstellgleis hinter der Brücke. Vierzig Wagen Roggen. Jemand hat mit Kreide „Danke“ an den letzten geschrieben.
+{wenn hier.juni_ramm}> Am linken Flügel deiner Maschine fehlt ein Meter. Der Wart hält die flache Hand an die Bruchkante und misst, wie weit es bis zu deinem Kopf gewesen wäre. Dann misst er noch einmal.
+{wenn hier.juni_bremer}> Bremers Bett ist gemacht. Auf dem Kissen liegt der Rasierapparat.
+{wenn hier.juni_fort}bremer41: Ich habe gemeldet, dass er zu schnell war. War das richtig, Herr Wieland?
+{wenn hier.juni_boden | hier.juni_schuss}-> formular
+schreiber: Unsere Karten hören bei Smolensk auf. Ich habe gefragt, was wir danach nehmen. Sie haben gelacht und gesagt, danach sei der Krieg zu Ende.
+-> nachwort
+:formular
+@ buero +schreibtisch | schreiber l +buch | du r leder barhaupt
+> In der Schreibstube klappert die Maschine seit dem Vormittag. Für jeden Gegner gibt es ein Formular, mit elf Zeilen.
+{wenn hier.juni_schuss}schreiber: Zeile sieben. Bewaffnung und Verhalten des Gegners.
+{wenn hier.juni_boden}schreiber: Am Boden zerstört zählt nicht als Abschuss, ich schreibe es trotzdem auf. Zeile sieben. Bewaffnung und Verhalten des Gegners.
+?? Der Mann hatte keine Schuhe an und keine Patronen. Was soll in Zeile sieben stehen?
+? „Unbewaffnet.“ {juni_leer #formular, nerven +1}
+?> Er tippt es, dreht das Blatt ein Stück heraus und liest es noch einmal. „Das kommt zurück“, sagt er. Es kommt nicht zurück. Es liest nur nie jemand.
+? „Lassen Sie sie leer.“ {schuld +1}
+?> Er zieht einen Strich hinein, mit dem Lineal. An diesem Tag hat er schon siebenunddreißig Striche gezogen.
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Am 22. Juni 1941 um 3.15 Uhr überfiel Deutschland die Sowjetunion. In der Nacht rollten noch Güterzüge mit sowjetischem Getreide über den Bug nach Westen, wie es im Vertrag stand. Viele Flugplätze an der Grenze waren weder getarnt noch geschützt, die Maschinen standen in Reihen. Das 33. Jagdregiment verlor auf seinem Platz bei Pruschany 46 Jäger an das Jagdgeschwader 51, der vierte Angriff an diesem Tag war der schlimmste. Die Luftwaffe meldete über 1.800 zerstörte Flugzeuge, wahrscheinlich waren es mehr. Mindestens neun sowjetische Flieger rammten an diesem Tag absichtlich einen Gegner.
+> Den Satz vom Kommunisten, der kein Kamerad sei, sagte Hitler am 30. März 1941 vor seinen Generälen. Daraus wurde der Befehl, gefangene politische Offiziere zu erschießen. Fast sechs Millionen sowjetische Soldaten gerieten in deutsche Gefangenschaft, rund drei Millionen von ihnen starben.
+> Der Aufruf, den die Truppe in dieser Nacht hörte, ist echt. Der Kommandeur, Bremer und der Mann ohne Schuhe sind erfunden.
+` },
+{ id: 'juni_zwei', ort: 'Bei Smolensk', art: 'folge', zeit: '1941-06-24..1941-07-20', bei: 'osten', wenn: 'juni_bremer & bei.flug', t: `
+@ zelt +tisch | bremer41 l muede barhaupt | du mr | flieger r weit
+> Nach neun Tagen steht Bremer im Zelteingang. Er trägt russische Stiefel, zwei linke, und isst im Stehen ein halbes Brot, bevor er etwas sagt.
+bremer41: Er ist fünfzig Schritte neben mir heruntergekommen. Ich hatte die Pistole. Er hatte nicht einmal Schuhe. Wir haben beide gewartet, dass der andere etwas macht.
+bremer41: Dann hat er auf meinen Knöchel gezeigt und auf seinen Kopf. Der eine war verstaucht, der andere hat geblutet. Und dann hat er mit dem Daumen nach Westen gezeigt. Er hat mich gestützt, Herr Wieland. Zwei Stunden. Barfuß.
+held: Und dann?
+bremer41: Dann kamen unsere Panzer. Ich habe gerufen, dass er in Ordnung ist. Sie haben ihn auf eine Wiese gebracht, zu den anderen. Da stehen Tausende. Ich habe ihm meine Strümpfe gegeben.
+?? Er sieht dich an. „Von da kommen sie doch in ein Lager?“, fragt er. „Mit Baracken und so?“ Du bist gestern über die Wiese geflogen. Kein Dach, kein Brunnen, und das Gras war fort, bis auf die Wurzeln. Was sagst du ihm?
+? Was du gesehen hast. {bremer_wiese, nerven +1, ruf_grund +1}
+?> Er kaut nicht weiter. Dann steckt er das Brot in die Jacke, ganz langsam, und fragt, wer einen Wagen hat. Am Abend ist er wieder da. Auf der Wiese lassen sie niemanden durch, sagt er. Das Brot hat er noch.
+? „Bestimmt. Mit Baracken.“ {schuld +1}
+?> „Dann ist es ja gut“, sagt er und fängt an, sich zu rasieren. Mitten darin hört er auf. „Strümpfe“, sagt er. „So etwas Dummes. Ich hätte ihm die Stiefel geben sollen.“
+` },
+{ id: 'zucker41', ort: 'Vor Leningrad', art: 'fest', zeit: '1941-09-08', bei: 'kost', t: `
+@ zelt abend +tisch | oberst l zeigt | ohm41 ml +brief | jupp41 m weit | du r leder schirm
+> Leningrad, zweieinhalb Millionen Einwohner. Heute früh ist am Ladogasee die letzte Straße gefallen, die noch hineinführte. Auf dem Kartentisch liegt ein Luftbild, darauf achtunddreißig Rechtecke, dicht an dicht.
+oberst: Karte vierzehn. Badajew-Lager.
+jupp41: Was lagert denn da, Herr Oberst?
+oberst: Das steht drauf.
+> Es steht drauf: Mehl, Zucker, Fett. Doktor Ohm, dein Beobachter, war vor dem Krieg beim Statistischen Amt. Er hat schon den Bleistift in der Hand, und wenn er rechnet, bewegt er die Lippen.
+! zucker41
+:heim
+@ flugplatz nacht | he111 66 66 s150 boden steht | ohm41 l +lampe | jupp41 ml | du mr leder barhaupt
+-> nacht
+:gefangen
+{dann gefangen = 1, nerven +3, schuld +1}
+@ strasse nacht rauch | rotarmist 34 weit +gewehr | alte ml +eimer | jupp41 m barhaupt | du mr leder barhaupt
+> Ihr kommt in einem Hof herunter, am Obwodny-Kanal, zwischen Holzstapeln und Wäsche. Der ganze Himmel ist orange. Frauen mit Eimern stehen um euch herum und sagen nichts. Eine alte Frau hält dir ihren Eimer hin. Erst nach einer Weile verstehst du, dass sie Hilfe beim Löschen braucht und nicht gesehen hat, wer du bist.
+> Den Winter verbringst du in der Stadt, die du angezündet hast, in einem Keller unter einem Gericht. Du bekommst hundertfünfundzwanzig Gramm, wie alle. Der Posten vor der Tür bekommt auch nicht mehr. Im Januar liegt er eines Morgens da und steht nicht auf. Der neue teilt sich den Stuhl mit dir, weil es wärmer ist. Im März fahren sie euch auf Lastwagen über das Eis.
+-> nachwort
+:not
+@ land nacht | he111 64 68 s150 boden steht | ohm41 l +lampe | jupp41 ml | du mr leder barhaupt
+> Eine Wiese hinter der eigenen Linie, zwei Kühe, ein Posten, der erst schießt und dann fragt. Zum Glück schießt er schlecht.
+-> nacht
+:bruch
+{dann verwundet +1}
+@ lazarett nacht | ohm41 l +brief | jupp41 ml verband barhaupt | du r verband
+> Euch dreien ist wenig passiert. Die Maschine liegt am Platzrand auf dem Rücken, und die Schweißer schneiden schon Teile für andere heraus.
+:nacht
+{wenn hier.lenin_lager}{dann schuld +3, nerven +1}
+{wenn hier.lenin_stadt}{dann schuld +2, nerven +1}
+{wenn hier.lenin_heim}{dann akte +1}
+{dann folge zucker46 1946-04..1950}
+{wenn hier.lenin_geruch}> Der Geruch geht nicht aus den Kombinationen. Jupp wäscht seine zweimal und hängt sie weit vom Zelt entfernt auf. Am Morgen steht der Platzhund auf den Hinterbeinen und leckt das Fahrwerk ab.
+{wenn hier.lenin_heim}oberst: Das Schloss. So. Bei den anderen dreiundzwanzig hat es aufgemacht.
+{wenn hier.lenin_bild}> Das Zielbild ist scharf geworden. Der Oberst lässt es vergrößern. Man sieht den Rauch, den Kanal und eine Straßenbahn, die auf der Brücke stehen geblieben ist.
+> Leningrad wird nicht gestürmt, heißt es am nächsten Tag. Ohm hat gefragt, was wir mit der Stadt machen, wenn sie aufgibt. Man hat ihm gesagt, sie dürfe gar nicht aufgeben. Man habe dort keine Verwendung für zweieinhalb Millionen Esser.
+@ zelt nacht +tisch | ohm41 l +brief | du r +lampe
+ohm41: Ich habe es zu Ende gerechnet. Zweieinhalb Millionen, geteilt durch das, was noch drin ist. Hunger ist eine sehr regelmäßige Sache. Ab November sterben die Alten, im Januar sind es dreitausend am Tag. Es ist eine glatte Kurve.
+> Er schiebt dir das Blatt hin. Eine Spalte Zahlen, sauber untereinander, und unten zweimal unterstrichen eine Summe mit sechs Nullen.
+?? „Nehmen Sie es“, sagt er. „Ich will es nicht bei mir haben.“ Was machst du damit?
+? Es behalten. Einer muss es aufheben. {ohm_rechnung #rechnung, wissen +2, nerven +1}
+?> Du legst es in das Futter der Kartentasche. Ohm sagt danke, als hättest du ihm etwas abgenommen, das schwer war. Er rechnet nie wieder laut.
+? Damit zum Oberst gehen. {wissen +1, akte +1, ruf_grund +1}
+?> Der Oberst liest es bis unten. „Das ist kein Rechenfehler“, sagt er. „Das ist der Plan.“ Dann hält er das Blatt an die Lampe und macht das Fenster auf, bis der Rauch hinaus ist.
+? Es ihm zurückgeben. „Rechnen Sie nicht so viel, Doktor.“ {schuld +1}
+?> „Das ist mein Beruf“, sagt er. In der Nacht hörst du ihn, er flüstert. Es sind Zahlen.
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Am 8. September 1941 war Leningrad eingeschlossen. Am selben Abend brannten die Badajew-Lager: rund vierzig Holzschuppen mit 3.000 Tonnen Mehl und 2.500 Tonnen Zucker. Der geschmolzene Zucker lief in den Boden. Im Winter gruben die Menschen die süße Erde aus und verkauften sie auf dem Heumarkt.
+> Das Mehl hätte für anderthalb Tage gereicht. Nicht der Brand brachte den Hunger, sondern der Beschluss, nichts mehr hineinzulassen und keine Übergabe anzunehmen. So stand es im Herbst 1941 in den Weisungen der deutschen Führung. In 872 Tagen starben mehr als eine Million Menschen, die meisten verhungerten. Im schlimmsten Winter gab es 125 Gramm Brot am Tag, zur Hälfte aus Sägemehl und Zellstoff.
+> Welche Staffeln an diesem Abend flogen, haben wir nicht sicher gefunden. Doktor Ohm, Jupp, der Oberst und die Rechnung sind erfunden. Dass deutsche Stellen solche Rechnungen angestellt haben, ist belegt.
+` },
+{ id: 'demj42', ort: 'Demjansk', art: 'fest', zeit: '1942-03-01', bei: 'demj', t: `
+@ schnee | ju52 66 60 s150 boden steht | bommel42 l +lampe | soldat 40 weit +eimer | du r leder pelzmuetze
+> Einunddreißig Grad unter null. Bommel, dein Bordfunker, hat die Zündkerzen in der Feldküche warm gehalten, neben den Kartoffeln. Bei Demjansk sind seit drei Wochen fast hunderttausend Mann eingeschlossen, und alles, was sie essen, verschießen und verbinden, kommt durch die Luft.
+bommel42: Zwei Tonnen Hafer, Herr Hauptmann. Für die Pferde.
+held: Und Brot?
+bommel42: Steht nicht auf dem Zettel. Zwanzigtausend Pferde stehen drauf.
+> Ihr fliegt im Pulk, dicht an dicht wie eine Schafherde, weil sich die Jäger den Letzten holen. Neben dir rollt Unteroffizier Thoms an. Er winkt, wie er immer winkt, mit einem Topflappen, den ihm seine Frau gestrickt hat.
+! demj42
+:heim
+@ flugplatz schnee abend | ju52 66 64 s150 boden steht | bommel42 l | du mr leder pelzmuetze
+-> abend
+:gefangen
+{dann gefangen = 1, nerven +2}
+@ wald schnee | rotarmist 38 weit +gewehr | bauer43 ml pelzmuetze | bommel42 m muede | du mr leder pelzmuetze
+> Es sind Bauern mit Jagdgewehren, und einer trägt eine Schulmütze. Sie bringen euch in ein Dorf, von dem nur die Öfen stehen, zwölf gemauerte Öfen im Schnee, mit Schornstein, ohne Haus. In einem davon wohnt eine Familie. Einer der Männer zeigt auf dich, dann nach oben, dann auf die Öfen. Du schüttelst den Kopf. Du fliegst Hafer. Er sieht nicht aus, als käme es ihm darauf an.
+> Der mit der Schulmütze setzt durch, dass man euch lebend abliefert. Er will Russisch, Deutsch und Geografie unterrichten, wenn es wieder eine Schule gibt.
+-> nachwort
+:not
+{dann verwundet +1}
+@ schnee | ju52 60 66 s140 boden steht | bommel42 l muede | du mr leder pelzmuetze
+> Acht Stunden durch den Wald. Einmal liegt ein Dorf vor euch, warm und mit Rauch aus zwei Schornsteinen, und ihr macht einen Bogen darum, weil ihr nicht wisst, wem es gerade gehört.
+-> abend
+:bruch
+{dann verwundet +1}
+@ lazarett | bommel42 l verband barhaupt | du r verband
+> Bommel hat sich die Nase gebrochen. Er sagt, sie sei jetzt gerader als vorher.
+:abend
+{wenn hier.demj_alle}{dann gerettet +2}
+{wenn hier.demj_zwanzig}{dann gerettet +1, schuld +1, nerven +1}
+{wenn hier.demj_ja}{dann schuld +1, folge lettau46 1946-04..1950}
+{wenn hier.demj_nein | hier.demj_still}{dann folge lettau46 1946-04..1950}
+{wenn hier.demj_alle}> Einer von den achtundzwanzig hat es nicht geschafft. Die Sanitäter tragen ihn als Letzten hinaus, und der, der neben ihm lag, will seine Hand nicht hergeben.
+{wenn hier.demj_zwanzig}> Beim Ausladen sagt ein Sanitäter zwanzig, und du sagst ja. Er wundert sich, dass du es zweimal sagst.
+{wenn hier.demj_da}> In deiner Tasche ist noch eine Handvoll Hafer. Du weißt nicht, wohin damit. Wegwerfen kann man ihn nicht mehr.
+> Thoms fehlt. Er ist auf einem gefrorenen See niedergegangen, fünfzig Kilometer hinter der Front, und Bommel hat noch gesehen, dass die Maschine heil geblieben ist.
+offizier: Suchflüge sind verboten, wegen des Benzins. Bei dreißig Grad hat er bis morgen früh, vielleicht bis morgen Mittag. Ich sage Ihnen das nur, weil Ihr Weg morgen ungefähr da vorbeiführt.
+?? Hinten in deiner Maschine liegen morgen zwei Tonnen für hunderttausend Mann, und der Pulk wartet auf keinen. Was tust du?
+? Ausscheren, tief über den See gehen und Decken, Brot und einen Kompass abwerfen. {demj_eis, akte +1, ruf_truppe +1, nerven +1}
+?> Auf dem Eis steht die Maschine, darauf sitzt eine Krähe. Um sie herum hat jemand mit Asche einen Pfeil gestreut, nach Westen. Ihr werft die Decken einen Kilometer weiter ab, in der Richtung. Nach fünf Tagen kommt Thoms in einem Lazarett an, mit euren Decken und ohne Zehen. Den Topflappen hat er noch.
+? Im Pulk bleiben. Hinten liegt das Brot für viele. {schuld +1, nerven +1}
+?> Ihr fliegt drei Kilometer nördlich am See vorbei. Bommel sieht die ganze Zeit nach Süden und sagt nichts. Im April, als das Eis bricht, meldet ein Aufklärer, die Maschine sei fort.
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Vom 8. Februar bis zum 21. April 1942 waren bei Demjansk rund 95.000 deutsche Soldaten eingeschlossen und lebten nur vom Nachschub aus der Luft. Über 14.000 Mal flog jemand hinein. 24.303 Tonnen kamen an, 22.093 Verwundete wurden ausgeflogen, 265 Maschinen gingen verloren. Die Zahl der toten Zivilisten in dem Gebiet kennt niemand genau, man schätzt zwanzigtausend bis hunderttausend.
+> Es gelang, knapp und teuer. Als neun Monate später eine dreimal so große Armee in Stalingrad eingeschlossen war, verwies man in Hitlers Hauptquartier auf Demjansk.
+> Thoms, Bommel, der Arzt, der Hafer und Major Lettau mit seiner Frage sind erfunden.
+` },
+{ id: 'pitom42', ort: 'Pitomnik', art: 'fest', zeit: '1942-12-19', bei: 'stal', t: `
+@ flugplatz schnee | ju52 66 62 s150 boden steht | bommel42 l | wrede42 ml +buch | du r leder pelzmuetze
+> Sonnabend, 19. Dezember 1942, zum ersten Mal seit Wochen klares Wetter. Hundertfünfzig Maschinen laufen warm. Die Armee in Stalingrad ist seit vier Wochen eingeschlossen. Dreihundert Tonnen am Tag braucht sie, damit niemand verhungert. Im Durchschnitt bekommt sie nicht einmal hundert.
+bommel42: Heute wird der beste Tag, sagt der General. Er hat es gesagt wie der Wirt auf einem Fest.
+{wenn demj_ja}> In der Schreibstube hängt ein Rundschreiben über die Luftbrücke bei Demjansk. Unter den Zahlen steht in Anführungszeichen ein Satz: „Es geht. Ein Flugzeugführer.“ Du liest ihn zweimal, um sicher zu sein, dass es deiner ist.
+{wenn demj_nein | demj_still}> In der Schreibstube hängt ein Rundschreiben über die Luftbrücke bei Demjansk. „Die Besatzungen sind zuversichtlich“, steht unter den Zahlen, gezeichnet Lettau, Major.
+wrede42: Ich fliege heute mit hinein. Einer muss drüben aufschreiben, was ankommt. Hier schreibt man nur auf, was abfliegt.
+> In den Kisten, die ihr ladet, ist Munition. In einer sind Orden. Wrede hat zweimal hineingesehen.
+! pitom42
+:heim
+@ flugplatz schnee abend | ju52 66 64 s150 boden steht | bommel42 l muede | du mr leder pelzmuetze
+-> abend
+:gefangen
+{dann gefangen = 1, nerven +3}
+@ schnee nacht | ju52 58 66 s140 boden kaputt | rotarmist 40 weit +gewehr | bommel42 m muede | du mr leder pelzmuetze
+> Zwischen Kessel und Don, da, wo keiner von uns mehr ist. Die Männer auf den Schlitten tragen Weiß und haben Filzstiefel und rote Backen, und es dauert eine Weile, bis du begreifst, was dich daran so wundert. Sie sind satt.
+> Einer hebt eine von den Kisten auf, die herausgefallen sind. Er liest die Aufschrift, bricht sie auf und hält lange einen Orden in der Hand. Dann sieht er zu den Lichtern hinüber, wo der Kessel liegt, und schüttelt den Kopf wie über ein Kind.
+-> nachwort
+:not
+{dann verwundet +1}
+@ schnee abend | ju52 58 66 s140 boden steht | bommel42 l muede | du mr leder pelzmuetze
+> Ihr macht ein Feuer aus zwei Sitzen. Von den Männern hinten geht keiner weg. Sie fragen immer wieder, auf welcher Seite des Don ihr seid, und jedes Mal, wenn Bommel es sagt, lacht einer.
+-> abend
+:bruch
+{dann verwundet +1}
+@ schnee abend | ju52 58 66 s140 boden kaputt | bommel42 l muede | du mr verband
+> Alle kommen heraus. Für den Weg zum Verbandszelt nimmt jeder einen anderen auf den Rücken, und es dauert eine Weile, bis klar ist, wer von euch wen trägt.
+:abend
+{wenn hier.pit_benzin}{dann ruf_truppe +1, nerven +1, folge hoffer 1953-10..1955}
+{wenn hier.pit_wenig}{dann schuld +1}
+{wenn hier.pit_trage}{dann gerettet +1, akte +1}
+{wenn hier.pit_geher}{dann nerven +1}
+{wenn hier.pit_voll}{dann gerettet +2, nerven +1}
+{wenn hier.pit_leer}{dann schuld +2}
+{wenn hier.mit >= 1}> §§mit Mann steigen aus. Einer bleibt vor der Küche stehen, bis ihn jemand hineinschiebt. Er habe geglaubt, sagt er, da müsse man eine Karte haben.
+{wenn hier.pit_benzin}> Du hast ihnen Benzin aus den eigenen Tanks gegeben. In der Tankliste fehlen fünfhundert Liter. Der Zahlmeister hier fragt, ob du ein Leck gehabt hast. Ja, sagst du. Ein Leck.
+{wenn hier.pit_wenig}> Im Abflugbericht steht, was in deinen Tanks übrig war. Es hätte für zwei Lastwagen gereicht, bis in die Stadt und zurück. Es fragt keiner danach.
+{wenn hier.pit_trage}> Der Mann auf der Trage heißt Fritz und wiegt zweiundvierzig Kilo. Er hat acht Kilometer im Schnee gelegen und zwei Stunden bei dir im Gang. Die Träger sind nicht mitgekommen. Sie hatten keinen Zettel.
+> Am Abend rechnen sie im Stab zusammen: hundertvierundfünfzig Flugzeuge, zweihundertneunundachtzig Tonnen. Es wird der beste Tag von einundsiebzig bleiben. Es sind immer noch elf Tonnen zu wenig.
+@ zelt abend +tisch | wrede42 l +buch | du r +glas
+wrede42: Ich habe drüben eine Liste gemacht. Was heute angekommen ist: zuerst Benzin, dann Munition, dann eine Weile nichts, dann Brot. Und das hier.
+> Er legt etwas auf den Tisch. Es ist ein Orden aus deiner Kiste. Der Leutnant, der ihn bekommen sollte, sagt er, habe gefragt, ob man ihn kochen könne.
+?? Wrede will die Liste morgen abgeben, mit den Orden darauf und dem Gewicht dahinter. Du bist der Zeuge, dein Name soll darunter. Unterschreibst du?
+? Ja. {akte +1, ruf_truppe +1, wissen +1, wrede_liste #liste}
+?> Der Stab schickt sie zurück, weil das Formular veraltet sei. Wrede füllt das neue aus. Am nächsten Tag steht in deiner Ladeliste: Brot. Einmal.
+? Nein. Du willst morgen wieder fliegen dürfen. {schuld +1}
+?> Er nickt und unterschreibt allein. In der folgenden Woche haben sie einen neuen Zahlmeister. Der alte, heißt es, sei als Schütze in die Stadt geflogen worden, da fehlten Leute.
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Am 22. November 1942 war die 6. Armee eingeschlossen, zwischen 195.000 und 300.000 Mann. Göring hatte fünfhundert Tonnen am Tag versprochen. Am 19. Dezember flogen 154 Maschinen 289 Tonnen hinein, mehr als an jedem anderen Tag. Der Durchschnitt lag bei 94. In der ersten Woche waren von 350 Tonnen nur 14 Verpflegung.
+> Pitomnik war der einzige gut ausgerüstete Platz im Kessel. An seinen Rändern lagen Wracks, und an der Bahn lagen die Verwundeten. Mitgenommen wurde vor allem, wer noch gehen konnte.
+> Dass in den Kisten auch Unbrauchbares lag, erzählen viele, die dabei waren. Eine Liste dazu haben wir nicht gefunden. Die Orden, das Benzin aus den eigenen Tanks, Bommel, Wrede und Leutnant Hoffer sind erfunden.
+` },
+{ id: 'taz42', ort: 'Tazinskaja', art: 'fest', zeit: '1942-12-24', bei: 'stal', t: `
+@ zelt nacht +tisch | bommel42 l +kerze | ofen 58 92 s70 | pjotr42 ml muede | du r leder pelzmuetze
+> Heiligabend, fünf Uhr früh. Bommel hat aus Draht und Klopapier einen Baum gebaut. Pjotr hat dafür einen Stern aus einer Konservendose geschnitten, einen mit fünf Zacken. Bommel hat ihn angesehen und eine sechste dazugebogen, dann eine wieder weg.
+> Pjotr ist Kriegsgefangener, seit September bei euch. Er wärmt die Motoren mit einem Blechofen vor, sonst springt bei dieser Kälte nichts an. Er hinkt, weil einer von den Eigenen auf ihn geschossen hat. Von welchen Eigenen, das sagt er nicht.
+bommel42: Seit zwei Tagen hört man im Norden Artillerie. Und keiner darf räumen. Befehl vom Reichsmarschall.
+pjotr42: Nicht Artillerie. Panzer. Ich höre Ketten. Mein Bruder hat gebaut, in Charkow.
+! taz42
+:heim
+@ flugplatz schnee | ju52 66 62 s150 boden steht | [hier.taz_mech ? bommel42 l muede | soldat l weit] | du mr leder barhaupt
+-> drueben
+:not
+@ schnee | ju52 60 66 s140 boden steht | [hier.taz_mech ? bommel42 l muede | soldat l weit] | du mr leder barhaupt
+> Ihr geht in der Spur eines Schlittens nach Südwesten. Gegen Mittag kommt euch eine Kolonne entgegen, die von nichts weiß. Sie bringen Christbäume nach Tazinskaja, vierhundert Stück.
+-> drueben
+:gefangen
+{dann gefangen = 1, nerven +2}
+@ schnee nacht | panzer 66 76 s120 | rotarmist l +gewehr | bommel42 m hebt | du mr hebt leder
+> Der Mann auf dem Turm ist höchstens zwanzig und genauso erschrocken wie ihr. Er zeigt auf Bommels Handschuhe. Bommel zieht sie aus und gibt sie ihm. Der Mann schüttelt den Kopf. Er hat gemeint, Bommel solle sie anziehen.
+> Neben der Bahn brennt das Verpflegungslager. Pjotr steht bei zwei Offizieren und redet schnell. Einer von ihnen hält eine Pistole an der Seite. Dann zeigt Pjotr auf dich, und du weißt nicht, was er sagt. Man bringt dich nicht an die Mauer, sondern zu den Lastwagen.
+-> nachwort
+:bruch
+{dann verwundet +1}
+@ schnee | ju52 60 66 s140 boden kaputt | [hier.taz_mech ? bommel42 l muede | soldat l weit] | du mr leder barhaupt
+> Sie liegt in einer Senke, vierzig Kilometer westlich, mit einem halben Flügel. Eine Kolonne liest euch auf, die von nichts weiß. Sie bringen Christbäume nach Tazinskaja, vierhundert Stück. Die Bäume werfen sie ab, damit ihr Platz habt.
+:drueben
+{wenn hier.taz_zwei}{dann gerettet +1}
+{wenn hier.taz_pjotr}{dann gerettet +1, ruf_truppe +1, folge pjotr46 1945-07..1947}
+{wenn hier.taz_ohnepj}{dann schuld +2, nerven +1, folge pjotr_muetze 1946-06..1955}
+{wenn hier.taz_leer}{dann schuld +3, nerven +2}
+> In Nowotscherkassk landen den ganzen Morgen Maschinen, mit offenen Türen, mit Ästen im Fahrwerk, zwei auf derselben Bahn gegeneinander. Von hundertachtzig fehlt am Mittag fast ein Drittel. Es fehlt auch alles, was in Tazinskaja lag: das Brot für eine Viertelmillion Mann.
+{wenn hier.taz_zwei}> Die beiden Helferinnen heißen Uschi und Grete, neunzehn und zwanzig. Uschi hat in der Aufregung den Telefonhörer mitgenommen. Sie hält ihn noch in der Hand, und ein Stück Kabel hängt daran.
+{wenn hier.taz_leer}> Du steigst aus und gehst um die Maschine herum. Neben der Tür sind im Eis zwei Kratzer, dicht nebeneinander, wie von Fingern. Sie können auch von etwas anderem sein.
+{wenn hier.taz_ohnepj}> Der Blechofen ist noch an Bord, Pjotr hat ihn in der Nacht hineingestellt, damit er nicht einfriert. Bommel macht ihn auf. Er ist noch warm.
+{wenn !hier.taz_pjotr}-> nachwort
+@ flugplatz schnee | feldwebel l +buch | pjotr42 m muede | du mr leder barhaupt
+feldwebel: Der da gehört nicht zur Besatzung. Gefangene kommen in das Sammellager hinter dem Bahnhof.
+> Hinter dem Bahnhof ist ein Acker mit Draht. Pjotr sieht dich nicht an. Er sieht den Ofen an, als überlege er, wer ihn jetzt anheizt.
+?? Der Feldwebel hält den Bleistift über die Liste. Was sagst du?
+? „Der gehört zum Ofen. Und ohne Ofen fliegt hier niemand.“ {akte +1, ruf_grund +1, pjotr_ofen}
+?> Der Feldwebel denkt darüber nach. Dann schreibt er in die Spalte Gerät: Ofen, einer, mit Zubehör. Pjotr fragt Bommel später, was Zubehör heißt, und lacht zum ersten Mal, so dass man es hört.
+? Nichts. Befehl ist Befehl. {schuld +2}
+?> Pjotr nickt, als habe er es dir schon vorher ausgerichtet bekommen. Er zieht die Handschuhe aus, die Bommel ihm geschenkt hat, und legt sie auf den Ofen. „Dir wird kalt“, sagt er.
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Am Morgen des 24. Dezember 1942 stand das sowjetische 24. Panzerkorps auf dem Flugplatz Tazinskaja, von dem aus Stalingrad versorgt wurde. Göring hatte verboten, ihn zu räumen. Im Durcheinander kamen rund 124 Maschinen heraus, je nach Quelle blieben zwischen 46 und über 70 zurück. Panzer fuhren in die Leitwerke, Flugzeuge stießen am Boden zusammen. General Fiebig flog als einer der Letzten.
+> Hunderttausende sowjetische Kriegsgefangene und Zivilisten mussten für die Wehrmacht arbeiten, viele, weil sie im Lager sonst verhungert wären. Die Sowjetunion behandelte sie danach als Verräter. Pjotr, Bommel, die beiden Helferinnen und die Christbäume sind erfunden.
+` },
+{ id: 'gelb42', ort: 'El Alamein', art: 'fest', zeit: '1942-09-30', bei: 'afr', t: `
+@ wueste +sand | me109 62 62 s140 boden steht | flieger l hemd schirm | mars42 ml hemd barhaupt lacht | du r hemd schirm
+> Seit gestern stehen neue Maschinen auf dem Platz, das neueste Muster. Hauptmann Marseille wollte seine alte behalten. Ein Feldmarschall hat angerufen. Jetzt steht auf der neuen eine gelbe Vierzehn, die Farbe ist noch weich.
+> Er ist zweiundzwanzig, Berliner und hat hundertachtundfünfzig Abschüsse, mehr als irgendwer im Westen. Seit vier Wochen schläft er kaum noch. Man sieht es an den Händen. Vor seinem Zelt sitzt Mathias, so nennen sie ihn, ein schwarzer Soldat aus Südafrika, der bei Tobruk gefangen wurde. Er soll Bursche sein. Meistens sitzen die beiden vor dem Grammophon und reden.
+> Heute begleitet ihr Sturzkampfbomber. Kein Engländer lässt sich sehen. Auf dem Rückweg ist es halb zwölf, und ihr redet schon vom Essen.
+! gelb42
+:heim
+@ wueste | me109 62 64 s140 boden steht | flieger l traurig hemd barhaupt | du r hemd barhaupt
+-> abend
+:gefangen
+:bruch
+:not
+@ wueste | me109 60 66 s140 boden steht | flieger l hemd barhaupt | du r hemd barhaupt
+> Mit dem Wagen sind es zwei Stunden bis zum Platz. Der Fahrer hat noch nichts gehört und erzählt die ganze Zeit einen Witz, den Marseille ihm erzählt hat.
+:abend
+{wenn hier.gelb_gut}{dann ruf_truppe +1, nerven +2}
+{wenn hier.gelb_stumm}{dann nerven +3, schuld +1}
+{wenn hier.gelb_andere & !hier.gelb_stumm}{dann nerven +2}
+{wenn hier.gelb_kreis}{dann ruf_truppe +1}
+{wenn hier.gelb_gut}> Seine letzten Minuten bestehen aus deiner Stimme. „Links. Noch etwas. Gut so.“ Der Mann vom Leitstand hat mitgeschrieben und gibt dir den Zettel. Er wüsste nicht, sagt er, wem sonst.
+{wenn hier.gelb_stumm}> Du hattest die Taste gedrückt. Im Leitstand haben sie ein Rauschen gehört, elf Sekunden lang, und dann hat ein anderer gesprochen. Niemand macht dir einen Vorwurf. Einer legt dir im Vorbeigehen die Hand auf die Schulter, und das ist schlimmer.
+@ wueste abend | grammophon 66 82 s90 | flieger l hemd barhaupt traurig | flieger ml hemd barhaupt | du r hemd barhaupt
+> Am Abend spielt jemand auf seinem Grammophon eine Platte, die er den ganzen Sommer gespielt hat. Danach noch einmal. Mathias dreht die Kurbel. Er weint nicht, er sieht nur sehr genau auf die Nadel.
+offizier: Morgen kommt einer von der Propaganda. Er will wissen, wie der Stern von Afrika gefallen ist. Im Kampf wäre es ihm lieber.
+?? Ihr sitzt alle da, und alle wissen, dass ein Motor gebrannt hat, den vorher keiner prüfen durfte. Was sagst du dem Mann morgen?
+? „Er hatte Rauch in der Kabine. Schreiben Sie das.“ {ruf_truppe +1, ruf_partei -1}
+?> Er schreibt es auf. In der Zeitung steht dann: „Unbesiegt vom Feind.“ Das ist nicht einmal falsch.
+? „Schreiben Sie, was Sie wollen.“ {nerven +1}
+?> Er schreibt, was er will. Mathias bekommt in dem Artikel einen Satz: Auch der treue Diener habe geweint. Mathias lässt ihn sich übersetzen und fragt, wer gemeint sei.
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Hans-Joachim Marseille starb am 30. September 1942. Seine neue Bf 109 G-2 fing ohne Feindeinwirkung an zu qualmen. Er ließ sich blind nach Westen führen, bis die weiße Moschee von Sidi Abdel Rahman unter ihm lag. Beim Aussteigen schlug er gegen das Leitwerk, der Fallschirm öffnete sich nicht. Seine letzten Worte sind nur sinngemäß überliefert.
+> Mathew Letuku, den die Deutschen Mathias nannten, war ein südafrikanischer Soldat, bei Tobruk gefangen. Marseille und er wurden Freunde, so haben es viele erzählt, auch er selbst. Von einem Schwarzen, der als Gefangener in dieser Wehrmacht diente, wissen wir trotzdem fast nur, was andere über ihn sagten. Er starb 1984.
+> Geführt haben Marseille seine Rottenflieger. Dass Hannes dabei war, der Mann von der Propaganda und sein Artikel sind erfunden.
+` },
+{ id: 'palm43', ort: 'Kap Bon', art: 'fest', zeit: '1943-04-18', bei: 'tun', t: `
+@ flugplatz abend | ju52 66 62 s150 boden steht | reiter43 l | adam43 ml +gewehr | du r leder barhaupt
+> Palmsonntag. Von Tunesien sind noch zwei Städte und ein Kap übrig. Jeden Tag fliegt ein Schwarm Transporter mit Benzin hinüber und mit Menschen zurück. Seit zwei Wochen warten Amerikaner und Engländer über dem Wasser darauf.
+reiter43: Neunzehn, Herr Hauptmann. Lauter Leute mit einem gelben Schein. Panzerschlosser, Funker. Am Zaun stehen noch zweitausend ohne Schein.
+adam43: Ist es weit?
+held: Eine Stunde. Wenn man uns lässt.
+> Er nickt, als wäre das eine gute Antwort, und hängt sein Gewehr um. Jemand hat ihm gesagt, im Flugzeug könne man die Scheiben herausnehmen.
+! palm43
+:strand
+{dann ruf_truppe +1, akte +1, gerettet +3, folge adam46 1946-06..1950}
+@ strand abend | ju52 64 70 s150 boden steht | reiter43 l | adam43 ml +gewehr froh | du mr leder barhaupt
+> Ihr sitzt im warmen Sand und zählt den Rauch. Nach und nach kommen Leute aus dem Wasser, erst ein paar, dann keine mehr. Ein tunesischer Fischer bringt einen Krug und fragt nichts.
+> Am nächsten Tag will ein Oberst wissen, warum deine Maschine heil ist. Du hast den Verband ohne Befehl verlassen. Es gibt aber niemanden mehr, der den Befehl gegeben hat.
+-> frage
+:heim
+{dann gerettet +3, nerven +1, folge adam46 1946-06..1950}
+@ flugplatz nacht | ju52 64 64 s150 boden steht | reiter43 l muede | adam43 ml | du mr leder barhaupt
+> In Trapani stehen Krankenwagen am Rand der Bahn, zwanzig Stück, mit offenen Türen. Man hatte fünfundsechzig Maschinen angemeldet. Die Fahrer warten bis Mitternacht. Dann macht einer nach dem anderen die Türen wieder zu.
+-> frage
+:wasser
+{dann verwundet +1, nerven +2}
+@ meer nacht | reifen 56 84 s90 | reiter43 l muede barhaupt | du mr muede barhaupt
+> Als es hell wird, sind von neunzehn noch acht da. Reiter hat den Reifen nicht losgelassen, er muss ihm aus den Armen genommen werden. Adam ist nicht dabei. Er konnte nicht schwimmen und hatte es keinem gesagt, weil er sich geschämt hat.
+:frage
+@ buero +schreibtisch | offizier l +brief | du mr leder barhaupt
+offizier: Es bleibt dabei. Morgen fliegt der nächste Verband. In Tunis steht eine Viertelmillion Mann.
+{wenn hier.palm_strand}?? Reiter und du, ihr seid zwei von wenigen, die beschreiben können, was da oben wartet. Der Offizier hat den Startbefehl vor sich. Was sagst du?
+{wenn !hier.palm_strand}?? Du bist einer von wenigen, die beschreiben können, was da draußen wartet. Der Offizier hat den Startbefehl vor sich. Was sagst du?
+? „Bei Nacht. Oder gar nicht.“ {akte +1, ruf_truppe +1}
+?> Er hört zu und schreibt mit. Dann ruft er jemanden an, und dann hört er selbst zu. Am nächsten Tag fliegt wieder ein Verband, bei Sonne. Erst als am 22. April auch die großen mit den sechs Motoren ins Wasser fallen, eine nach der anderen, fliegt man nur noch bei Nacht. Der Offizier hebt deinen Zettel auf.
+? Nichts. Du fragst nur, um wie viel Uhr. {nerven +1, ruf_partei +1}
+?> „Um dieselbe Zeit“, sagt er. Er schiebt dir die Liste hin und einen Stift, der nicht schreibt. Er merkt es erst, als du schon unterschrieben hast.
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Am Abend des 18. April 1943 flogen rund 65 Ju 52 mit gut zwanzig Begleitjägern dicht über dem Wasser von Tunis nach Sizilien. Vor Kap Bon trafen sie auf 47 amerikanische P-40 und zwölf Spitfires. Die Hälfte der Transporter wurde abgeschossen oder musste an den Strand, manche Quellen nennen mehr als fünfzig. Die Fluggäste schossen mit Gewehren aus den Fenstern. Am 22. April fielen dort auch 16 bis 21 der sechsmotorigen Me 323, beladen mit Benzin.
+> Am 13. Mai 1943 kapitulierten in Tunesien rund 240.000 deutsche und italienische Soldaten.
+> Reiter, Adam und der Offizier sind erfunden.
+` },
+{ id: 'roehren43', ort: 'Barmen', art: 'fest', zeit: '1943-05-29', bei: 'njr', t: `
+@ flugplatz nacht | bf110 66 64 s150 boden steht | dahl43 l | du mr leder haube
+> Vorn an der Maschine sitzt jetzt ein Drahtgestell mit zweiunddreißig Stäben. Der Kommandeur nennt es Matratze. Drinnen sitzt Unteroffizier Dahl hinter dir und liest es ab: drei kleine Röhren, drei grüne Striche. Wo ein Bomber fliegt, zuckt eine Zacke.
+dahl43: Eine sagt, wie weit. Eine sagt, wie hoch. Eine sagt, links oder rechts. Man braucht gar nicht mehr hinauszusehen, Herr Hauptmann.
+held: Und das können Sie?
+dahl43: Ich bin Weber. Aus Barmen. Ich habe zwölf Jahre lang auf drei Fäden gleichzeitig geachtet.
+> Er hat ein Foto neben die mittlere Röhre geklemmt. Seine Frau Hanni, auf einem Balkon, mit einem Wellensittich.
+! roehren43
+:heim
+@ flugplatz nacht | bf110 66 64 s150 boden steht | dahl43 l muede barhaupt | du mr leder barhaupt
+-> morgen
+:not
+@ land nacht | bf110 60 68 s140 boden steht | dahl43 l muede barhaupt | du mr leder barhaupt
+-> morgen
+:gefangen
+:bruch
+{dann verwundet +1}
+@ lazarett nacht | dahl43 l verband barhaupt | du r verband
+:morgen
+{wenn hier.roehr_ab}{dann siege +1, gemeldet +1}
+{wenn hier.ab >= 2}{dann siege +1, gemeldet +1}
+{wenn hier.roehr_drueber}{dann nerven +2, ruf_truppe +1, akte +1}
+{wenn hier.roehr_weiter}{dann nerven +2, schuld +1}
+{dann folge dahl46 1946-03..1950}
+> Es war nicht Düsseldorf. Es war Barmen. In einer Viertelstunde haben sie dort das halbe Tal angezündet, und das Feuer hat sich seine Luft durch die Straßen geholt, so stark, dass es die Leute hineinzog.
+{wenn hier.roehr_drueber}> Das Foto klemmt nicht mehr neben der mittleren Röhre. Dahl hat es in der Hand. Er sagt, von oben erkenne man eine Straße an den Laternen, und die hätten nicht gebrannt.
+{wenn hier.roehr_weiter}> Dahl steigt aus, klappt den Deckel über die Röhren und dreht beide Verschlüsse zu, wie es im Handbuch steht. Dann bleibt er vor der Tragfläche stehen und fragt, ob du ihm sagen kannst, wo Osten ist.
+@ buero | offizier l +brief | dahl43 m muede barhaupt | du r leder barhaupt
+offizier: Sonderurlaub gibt es, wenn der Tod bestätigt ist. Er ist nicht bestätigt. Es ist dort niemand mehr da, der ihn bestätigen könnte.
+?? Dahl steht neben dir und sagt nichts. Heute Abend fliegt ihr wieder, und ohne den Mann an den Röhren findest du nachts keinen. Was tust du?
+? „Er hat Fieber. Vier Tage. Ich habe es selbst gemessen.“ {ruf_truppe +2, akte +1, dahl_urlaub}
+?> Nach vier Tagen ist er wieder da, mit Ruß in den Ohren. „Da steht nichts mehr, wo man klingeln könnte“, sagt er. Er hat mit Kreide an eine Mauer geschrieben: Hanni, ich lebe. Paul. Es standen noch zweihundert andere Namen darauf.
+? „Er bleibt. Ich brauche ihn heute Abend.“ {schuld +2}
+?> „Jawohl“, sagt Dahl. Er sagt an diesem Abend alle Zahlen richtig an. Das Foto steckt wieder neben der mittleren Röhre, mit der Rückseite nach vorn.
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> In der Nacht auf den 30. Mai 1943 warfen 719 Bomber ihre Last auf Barmen, den östlichen Teil von Wuppertal. Es entstand ein Feuersturm, rund 3.400 Menschen starben in einer Nacht. Knapp vier Wochen später traf es Elberfeld, den westlichen Teil.
+> Das Lichtenstein-Gerät zeigte sein Ziel auf drei kleinen Röhren und sah etwa vier Kilometer weit. Dass Angehörige mit Kreide an die Ruinen schrieben, wer lebte und wo, gab es in jeder zerstörten Stadt.
+> Dahl, Hanni und der Flug über das Tal sind erfunden.
+` },
+{ id: 'nina42', art: 'folge', zeit: '1942-11..1946', bei: 'haft', wenn: 'nina.lebt & bei.osten', t: `
+@ kueche nacht +tisch | nina l +glas | du r muede
+> Die Küche ist nachts der einzige Raum im Lager, in dem keiner zuhört. Nina kommt spät, allein, mit einer Flasche und zwei Gläsern. Du sollst Kartoffeln schälen, während sie redet. Dann sieht es nach Arbeit aus.
+nina: Sie haben mich nie gefragt, was ich im Krieg mache.
+held: Ich dachte, das darf ich nicht.
+nina: Dürfen Sie auch nicht. Schälen Sie weiter. Mein Regiment besteht aus Frauen. Alle. Pilotinnen, Navigatorinnen, die Mädchen, die die Bomben anhängen. Wir fliegen Schulflugzeuge aus Sperrholz, bei Nacht, ohne Fallschirm. Ihre Leute haben ein Wort für uns. Sie nennen uns Hexen.
+> Sie sagt es, als hätte ihr jemand ein Kompliment gemacht, von dem sie noch nicht weiß, ob sie es annehmen soll.
+nina: Am Terek, im Oktober. Ich habe es noch niemandem erzählt. Sie sind der Einzige hier, der weiß, wie es sich anhört, wenn man oben den Motor abstellt.
+! nina42
+:gefangen
+:not
+:bruch
+:heim
+@ kueche nacht +tisch | nina l | du r muede
+{wenn hier.nina_weg}{dann nerven +1, nina.bez +1}
+{wenn hier.nina_lockt}{dann nina.bez +1}
+{wenn hier.nina_lockt}nina: Man muss nur sitzen bleiben. Mehr ist es nicht. Sitzen bleiben, während sie auf einen schießen, damit sie nicht auf die andere schießen. Ich glaube, das kann nicht jeder.
+{wenn hier.nina_weg}nina: Neun Sekunden. Fünfzehn waren ausgemacht. Klawa hat laut gezählt, darum weiß ich es so genau. Es steht nicht im Bericht. Im Bericht steht: Feindliche Flak.
+{wenn hier.nina_behalten}nina: Zwei Bomben zurückgebracht. Unten hat man mir eine Rede gehalten, über den Wert von zweihundert Kilo Stahl. Klawa hat danach gefragt, was wir beide wiegen.
+?? Sie schenkt nach und sieht zu, wie du eine Kartoffel zu Ende schälst. Sie wartet auf etwas. Was sagst du?
+{wenn hier.nina_weg}? „Ich wäre nach fünf weggeflogen.“ {nina.bez +2, nerven -1}
+?> Sie dreht das Glas um, stellt es auf den Tisch und legt die Hand darauf. „Das ist gelogen“, sagt sie. „Aber es ist freundlich gelogen.“
+{wenn !hier.nina_weg}? „Ich habe Sie gehört. In Lipezk. Sie sind immer geblieben.“ {nina.bez +2, nerven -1}
+?> Sie lacht kurz. „In Lipezk musste ich“, sagt sie. „Es war mein Auftrag.“ Dann schenkt sie dir ein.
+? „Warum erzählen Sie das mir?“ {nina.bez +1, wissen +1}
+?> „Weil Sie morgen keiner fragt“, sagt sie. „Und weil Sie es verstehen. Das ist das Schlimme an diesem Krieg. Am besten verstehen mich die, auf die ich werfe.“
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Das 588. Nachtbomberregiment bestand ganz aus Frauen, von der Kommandeurin bis zur Wartin. Es flog ab Juni 1942 mit Doppeldeckern aus Holz und Stoff, die Polikarpow vor dem Krieg für Flugschüler gebaut hatte. Meistens flogen zwei zusammen: Eine zog die Scheinwerfer auf sich, die andere stellte den Motor ab und glitt zum Ziel. Bis 1944 hatten sie keine Fallschirme. In mehr als 23.000 Einsätzen fielen je nach Zählung rund dreißig Frauen. Die Deutschen nannten sie Nachthexen.
+> Nina, Klawa, Sonja und Ira sind erfunden, auch der Weg einer Fliegerin in ein Gefangenenlager. Die Frauen dieses Regiments waren meist um die zwanzig.
+` },
+{ id: 'taxi42', ort: 'Hamble', art: 'fest', zeit: '1941-12-01..1941-12-20', bei: 'ata42', wenn: 'held.fliegt', t: `
+@ flugplatz | cub 64 62 s140 boden steht | muriel41 l +buch | joan41 ml lacht | du r leder barhaupt
+> Morgens bringst du mit der alten Anson ein Dutzend Pilotinnen zu den Fabriken, und jede steigt dort in ein fabrikneues Flugzeug. Abends sammelst du sie wieder ein, von Plätzen, die auf keiner Karte stehen. Sie nennen dich den Taxifahrer. Es gibt schlechtere Namen, du hattest einige davon.
+> Kein Funk, keine Waffen, und im Dezember um halb sechs kein Licht mehr. Wer dann noch oben ist, kommt nicht mehr herunter, jedenfalls nicht so, wie er wollte.
+muriel41: Fünf stehen auf der Liste, Hannes. Und um sechs gibt es Pudding.
+! taxi42
+:gefangen
+:not
+@ land nacht | muriel41 l | joan41 ml | du mr leder barhaupt
+-> spaet
+:bruch
+{dann verwundet +1}
+@ lazarett nacht | muriel41 l | du r verband
+> Muriel hat den Pudding mitgebracht, in einer Fliegerhaube.
+-> spaet
+:heim
+{wenn hier.taxi_halina}@ messe nacht +tisch | muriel41 l | joan41 ml | halina41 m muede | du r leder barhaupt
+{wenn !hier.taxi_halina}@ messe nacht +tisch | muriel41 l | joan41 ml | du r leder barhaupt
+:spaet
+{wenn hier.taxi_halina}{dann gerettet +1, ruf_truppe +1, folge halina47 1946-06..1950}
+{wenn hier.taxi_gemeldet}{dann gerettet +1, folge halina47 1946-06..1950}
+{wenn hier.taxi_heim}{dann schuld +1}
+{wenn hier.taxi_nichts}{dann nerven +1}
+{wenn hier.taxi_halina}> Halina sitzt mit dem Bein auf einem Stuhl und isst Muriels Pudding. Sie war vor dem Krieg die jüngste Fluglehrerin in Warschau. Bis eben hat sie nie neben dir gesessen, wenn es sich vermeiden ließ.
+{wenn hier.taxi_halina}halina41: Sie sind Deutscher. Ich habe Sie im Farn an der Stimme erkannt. Ich habe kurz überlegt, ob ich das Feuerzeug ausmache.
+{wenn hier.taxi_gemeldet}> Um neun ruft Lyndhurst an: Ein Förster hat sie gefunden, mit Muriels Zahlen vom Unterarm. Knöchel gebrochen, sonst nichts. Sie lasse fragen, wer der Idiot gewesen sei, der im Dunkeln so tief geflogen ist. Und sie lasse danken.
+{wenn hier.taxi_heim | hier.taxi_nichts}> Um neun ruft niemand an. Um zehn auch nicht. Am Morgen findet ein Junge auf dem Schulweg die Spitfire. Halina sitzt daneben, in ihren Fallschirm gewickelt. Sie lebt, zwei Zehen lebten die Nacht über nicht mit. Das Feuerzeug ist leer.
+{wenn hier.taxi_heim | hier.taxi_nichts}{dann folge halina47 1946-06..1950}
+?? Joan holt das große Buch, in dem steht, wer wann zurück war. In deine Zeile muss hinein, warum es heute so spät geworden ist, und im Haus liest das Buch jeder. Was schreibst du?
+? „Umweg.“ {ruf_truppe +1}
+?> Joan liest es und schreibt darunter: „Der schönste.“ Am nächsten Morgen haben alle, die mit dir fliegen, ein Feuerzeug dabei, auch die Nichtraucherinnen.
+? „Eine zu wenig gezählt.“ {wissen +1, nerven +1}
+?> Muriel macht daraus eine Regel. Von da an hängt am Schlüsselbrett eine Tafel mit Namen, und die Anson fliegt erst zurück, wenn bei jedem ein Haken steht.
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Die Air Transport Auxiliary brachte in diesem Krieg 309.000 Flugzeuge von den Fabriken zu den Verbänden, ohne Funk und nach Sicht. In ihr flogen gut 1.300 Leute aus vielen Ländern, 168 von ihnen Frauen, drei davon Polinnen. In Hamble war von Herbst 1941 an eine Gruppe nur aus Frauen. Mehr als 170 Menschen kamen dabei um, die meisten durch schlechtes Wetter. Seit 1943 bekamen die Frauen denselben Lohn wie die Männer.
+> Eine Anson sammelte sie abends wieder ein. Dass in England auch im Winter die Sommerzeit galt, erklärt, warum es im Dezember erst gegen sechs dunkel ist.
+> Muriel, Joan, Halina und ein deutscher Taxipilot sind erfunden.
+` },
+{ id: 'karte43', ort: 'Lincolnshire', art: 'fest', zeit: '1943-03-02..1943-03-26', bei: 'ata43', wenn: 'held.fliegt & lene.lebt', t: `
+@ flugplatz | lancaster 66 60 s170 boden steht | farrow43 l +buch | du r leder barhaupt
+> Eine Lancaster kommt aus der Reparatur und muss zurück zu ihrem Platz. Zu ihr gehören sieben Mann, überführt wird sie von zweien: einem, der fliegt, und einem, der auf die Motoren achtet. Miss Farrow achtet auf die Motoren. Sie ist vierundzwanzig, hat an einer Universität Brücken berechnet und spricht mit den Maschinen, aber nur, wenn sie glaubt, dass du es nicht hörst.
+farrow43: Sie hat elf Fahrten hinter sich. Hinten haben sie einen neuen Boden eingebaut und frisch gestrichen. Man riecht noch, was darunter war.
+held: Wohin fliegt sie danach?
+farrow43: Das fragen wir nicht. Wir liefern sie nur ab.
+! karte43
+:gefangen
+:bruch
+:not
+> Ein Platz, der nicht auf eurem Zettel steht. Am nächsten Morgen holt jemand anders sie ab.
+:heim
+@ flugplatz abend | lancaster 66 60 s170 boden steht | farrow43 l | tommy ml leder haube0 | tommy 46 weit leder haube0 | du r leder barhaupt
+{wenn hier.karte_rueck}{dann nerven +2, wissen +1}
+{wenn hier.karte_ein}{dann zielkarte @Berlin #zielkarte, nerven +1, akte +1}
+{wenn hier.karte_schrift}{dann nerven +1, folge karte46 1945-09..1949}
+> An der Tür steht schon die Besatzung. Der Älteste ist zweiundzwanzig. Der Heckschütze hat eine Thermosflasche und einen Stoffhasen unter dem Arm, und der Pilot bedankt sich bei euch, als hättet ihr ihm ein Fahrrad geliehen.
+{wenn hier.karte_rueck}> Der mit der Kartentasche klettert als Erster hinein. Du siehst durch das kleine Fenster, wie er etwas unter dem Tisch hervorzieht, es ansieht und wieder faltet, an denselben Stellen.
+{wenn hier.karte_ein}> Der mit der Kartentasche sucht etwas unter dem Tisch. Er flucht leise. Er werde sich eine neue holen müssen, sagt er, und die sei genauso.
+{wenn hier.karte_schrift}> Der mit der Kartentasche klettert als Erster hinein. Durch das kleine Fenster siehst du, wie er liest. Er liest es zweimal. Dann hebt er den Kopf und sieht hinaus, genau zu dir, und du kannst nicht erkennen, was er denkt.
+@ messe abend +tisch | farrow43 l +glas | du r leder barhaupt
+farrow43: Wie alt ist sie? Ihre Schwester, die mit dem zweiten Stock.
+?? In der Nacht fliegen sie. Man hört es bis hier, wie sie über euch hinwegziehen, einer nach dem anderen, zwanzig Minuten lang. Miss Farrow sieht dich an. „Wir können morgen auch etwas anderes überführen“, sagt sie. „Schulflugzeuge. Es fragt keiner.“ Was antwortest du?
+? „Nein. Weiter Lancasters.“ {ruf_truppe +1, nerven +2, schuld +1}
+?> „Gut“, sagt sie. „Ich auch.“ Ihr Bruder ist im November über Hamburg geblieben. Sie erzählt es, als wäre es eine Frage der Statik.
+? „Schulflugzeuge.“ {nerven +1, ruf_truppe -1}
+?> Am nächsten Tag stehen auf eurem Zettel zwei gelbe Tiger Moths. Keiner sagt etwas. In der Kantine rückt jemand ein Stück zur Seite, damit du dich setzen kannst, und du weißt nicht, wie es gemeint ist.
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Die ATA überführte auch viermotorige Bomber, meist mit nur zwei Leuten an Bord, einem zum Fliegen und einem für die Motoren. Einige der Bordingenieure waren Frauen. Die Besatzungen, die auf die Flugzeuge warteten, waren im Schnitt zweiundzwanzig. Von 125.000 Männern im britischen Bomberkommando fielen 55.573.
+> Die Zielkarten zeigten die Städte in Ringen und groben Farben, so wie sie nachts im Radarbild oder im Feuerschein aussahen. In der Nacht auf den 2. März 1943 traf Berlin der bis dahin schwerste Angriff. Es folgten hunderte. Wie viele Gehörlose die Sirene verschliefen, hat niemand gezählt.
+> Miss Farrow, die Karte und der Satz darauf sind erfunden.
+` },
+{ id: 'strahl43', ort: 'Lechfeld', art: 'fest', zeit: '1943-05-10..1943-05-28', bei: 'test43', t: `
+@ halle | me262 64 72 s170 boden steht | zirngibl43 l | du r leder haube
+> Auf Papier heißt sie Me 262. Unter den Flächen hängen zwei Rohre, vorn und hinten offen. Innen brennt es, und hinten kommt es heraus. Der Triebwerksmeister Zirngibl erklärt es allen, indem er einen Luftballon aufbläst und loslässt.
+zirngibl43: Fünfundzwanzig Stunden, dann ist so ein Rohr verbraucht. Wenn einer den Hebel reißt, sind es fünfundzwanzig Sekunden.
+held: Und beim Start?
+zirngibl43: Sie sitzt auf dem Schwanz, und der Strahl geht in den Boden. Das Ruder kriegt keine Luft. Da hat sich einer etwas ausgedacht, letzten Sommer. Mitten beim Rollen, bei hundertachtzig, tritt man auf die Bremse. Ganz kurz. Dann verneigt sie sich.
+held: Wer denkt sich so etwas aus?
+zirngibl43: Einer, der das Ende der Bahn gesehen hat.
+! strahl43
+:gefangen
+:not
+{dann verwundet +1}
+@ land | me262 60 74 s150 boden steht | zirngibl43 l | du mr leder barhaupt
+-> bericht
+:bruch
+{dann verwundet +1}
+@ lazarett | zirngibl43 l | du r verband
+-> bericht
+:heim
+@ halle | me262 64 72 s170 boden steht | zirngibl43 l | du mr leder barhaupt
+:bericht
+{wenn hier.strahl_neben}{dann akte +1, folge neben46 1945-07..1950}
+{wenn hier.strahl_aus}{dann nerven +1}
+{wenn hier.strahl_tritt}{dann kunst +1}
+{wenn hier.strahl_neben}> Drei Wochen später liegt in Berlin ein Funkspruch: Die Engländer haben ein Foto. Es zeigt ein Flugzeug ohne Propeller, etwas verwackelt, und einen Piloten, der die Hand hebt. Man fragt dich, ob du das warst. Es gibt zurzeit nur vier Leute, die es sein können.
+{wenn hier.strahl_weg}> Am Abend fragt der Turm, warum du nicht wenigstens einmal nah herangeflogen bist. Verstehen, sagt er, könne er es ja. Aber dreihundert Kilometer schneller als alles andere, und dann hinter einer Wolke.
+{wenn hier.strahl_aus}> Zirngibl schraubt das linke Rohr auf und hält dir eine Schaufel hin, so groß wie ein Daumen, blau angelaufen. „Die merkt sich jede Handbewegung“, sagt er.
+@ messe +tisch | zirngibl43 l +glas | offizier ml +buch | du r leder barhaupt
+offizier: Nächste Woche kommt der General der Jagdflieger noch einmal. Er will hören, was Sie sagen. Er selbst hat gesagt, es sei, als ob ein Engel schiebt.
+?? Zirngibl sieht in sein Glas. In seinem Werk in Augsburg schlafen seit dem Frühjahr Männer in gestreiften Jacken hinter Draht. Sie bauen die Rümpfe. Er hat es dir vorhin gesagt, leise, unter der laufenden Turbine. Was sagst du dem General?
+? „Sie ist das beste Flugzeug, das ich je geflogen habe.“ {ruf_presse +1, orden +1}
+?> Es ist die Wahrheit. Der General strahlt wie ein Junge. Zirngibl steht auf und geht nach seinen Rohren sehen, obwohl sie längst kalt sind.
+? „Sie ist das beste Flugzeug, das ich je geflogen habe. Fragen Sie einmal, wer sie baut.“ {wissen +2, akte +2, ruf_grund +1, messer_frage}
+?> Es wird sehr höflich still. „Das ist nicht mein Bereich“, sagt der General. Zirngibl bringt dir am nächsten Tag die blaue Schaufel, eingewickelt in ein Taschentuch. Innen hat jemand etwas eingeritzt, eine Nummer und drei Buchstaben.
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Am 18. Juli 1942 flog die Me 262 in Leipheim zum ersten Mal nur mit Strahltriebwerken. Weil sie noch ein Spornrad hatte, kam ihr Heck beim Start nicht hoch, bis der Pilot Fritz Wendel mitten im Rollen kurz auf die Bremse trat. Adolf Galland, General der Jagdflieger, flog sie im Frühjahr 1943 und schrieb später, es sei gewesen, als ob ein Engel schiebe.
+> Die Messerschmitt-Werke ließen von 1943 an Häftlinge aus den Lagern Dachau, Flossenbürg und Mauthausen für sich arbeiten. Tausende von ihnen starben.
+> Zirngibl, das Foto des Aufklärers und das Gespräch in der Messe sind erfunden. Im Mai 1943 war die Maschine noch geheim, die Engländer kannten sie von Luftbildern der Flugplätze.
+` },
 { id: 'hundert', zeit: '1941-07-15..1942-10', bei: 'jagd2', wenn: 'siege >= 1', gew: 1, t: `
 @ buero +schreibtisch | schreiber l +buch | du r
 > Mölders hat hundert Abschüsse, als Erster. Man dachte, achtzig, das war Richthofen, das ist die Grenze. Jetzt haben in jeder Gruppe drei Leute hundert. In der Schreibstube druckt man längere Formulare.
@@ -221,14 +924,33 @@ szenen: [
 ? Keinen mehr eintragen lassen. Du hast genug davon. {hundert, ruf_truppe +1}
 ?> Der Schreiber fragt, ob du krank bist. In deiner Spalte bleibt die Zahl stehen, und nach einer Woche fragt keiner mehr.
 ` },
-{ id: 'kiew', art: 'fest', zeit: '1941-09-29..1941-09-30', bei: 'osten', wenn: 'bei.flug', t: `
-@ luft | du l nah seite haube leder
-> Kurierflug nach Kiew. Vor der Stadt liegt eine Schlucht, Babyn Jar. Lastwagen, Kleiderhaufen, eine Reihe Menschen, die bis zu den ersten Häusern reicht. Es ist sehr hell, und man hört nichts als den eigenen Motor.
-?? Du weißt noch nicht, was du da siehst. Was tust du?
-? Eine Schleife fliegen und hinuntersehen, bis du es verstehst. {babyn_jar @Kiew, wissen +4, nerven +3} -> sehen
+{ id: 'kiew', ort: 'Kiew', art: 'fest', zeit: '1941-09-29..1941-09-30', bei: 'osten', wenn: 'bei.flug', t: `
+@ flugplatz | storch 64 62 s140 boden steht | grebe41 l +koffer | du r leder haube
+> Kiew ist seit zehn Tagen deutsch, und seit fünf Tagen brennt es dort. Man braucht jemanden für einen Kurierflug, mit dem Storch, weil der auf jedem Hof landen kann. Dein Fluggast ist ein Oberzahlmeister mit einer Aktentasche, die er sich ans Handgelenk geschnallt hat.
+grebe41: Grebe. Quartierwesen. Anflug bitte nur von Süden. Der Nordwesten der Stadt ist heute gesperrt und morgen auch.
+held: Warum?
+grebe41: Es steht nicht dabei. Es ist nur dreimal unterstrichen.
+! kiew41
+:gefangen
+:bruch
+:not
+{dann nerven +1}
+:heim
+{wenn hier.kiew_schlucht | hier.kiew_gehoert}{dann babyn_jar @Kiew #aufzeichnung, wissen +4, nerven +3}
+{wenn hier.kiew_schlucht | hier.kiew_gehoert}-> sehen
+@ messe +tisch | grebe41 l +glas | offizier ml | du r leder barhaupt
+{wenn hier.kiew_sued}> In der Kantine am Südplatz redet man über den Staub im Nordwesten. Grebe bestellt Tee und rührt darin, obwohl kein Zucker darin ist.
+{wenn hier.kiew_reihe}> Von der Straße, auf der sie gingen, spricht in der Kantine am Südplatz niemand, also fragst du. „Umsiedlung“, sagt einer. „Die Juden der Stadt.“ Er sieht dich dabei nicht an. Grebe rührt in seinem Tee, obwohl kein Zucker darin ist.
+{wenn hier.kiew_wink}> Du denkst an das Kind, das gewinkt hat. Es trug eine rote Mütze und einen Mantel, der für das nächste Jahr gekauft war.
+grebe41: Ab übermorgen habe ich hier Wohnungen für zweihundert Mann. Möbliert, mit Bettwäsche. Fragen Sie mich nicht.
+?? Du weißt noch nicht, was da draußen geschieht. Du musst zurückfliegen, allein, und bis zum Dunkelwerden fragt niemand, wo du bist. Was tust du?
+? Eine Schleife fliegen und hinuntersehen, bis du es verstehst. {babyn_jar @Kiew #aufzeichnung, kiew_schlucht, wissen +4, nerven +3} -> flug
 ? Nach Osten abbiegen und auf den Kompass sehen. {babyn_jar_weg @Kiew, wissen +1, schuld +1}
-?> Der Kompass stimmt. In der Stadt heißt es beim Kaffee, da draußen werde umgesiedelt. Keiner sieht dich dabei an.
--> ende
+?> Der Kompass stimmt. In der Stadt heißt es beim Kaffee weiter, da draußen werde umgesiedelt. Keiner sieht dich dabei an.
+-> nachwort
+:flug
+@ luft | du l nah seite haube leder
+> Vor der Stadt liegt eine Schlucht. Lastwagen, Kleiderhaufen, Mäntel zu Mänteln, Schuhe zu Schuhen, und eine Reihe Menschen, die bis zu den ersten Häusern reicht. Es ist sehr hell, und man hört nichts als den eigenen Motor. Dann nimmst du das Gas weg, und man hört es.
 :sehen
 @ flugplatz | feldwebel ml nah | du r
 > In zwei Tagen erschießen sie dort mehr als dreiunddreißigtausend Juden. Nach der Landung wartet ein Feldwebel auf dich.
@@ -242,6 +964,13 @@ feldwebel: Besser so.
 ?> Du schreibst nach Hause, das Wetter sei gut. Nachts siehst du die Reihe wieder. Bei den Häusern hört sie nicht auf.
 ? Es aufschreiben und nach Hause schmuggeln. {babyn_jar_gemeldet #aufzeichnung, ruf_grund +1}
 ?> Es werden zwei Seiten, klein gefaltet, im Futter der Haube. Zu Hause liest sie jemand am Küchentisch und legt dann beide Hände darauf.
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Am 28. September 1941 hing in Kiew ein Aushang auf Russisch, Ukrainisch und Deutsch: Alle Juden der Stadt haben sich am nächsten Morgen bis acht Uhr an einer Straßenecke im Nordwesten einzufinden, mit Papieren, Geld und warmer Kleidung. Viele glaubten an eine Umsiedlung, der Güterbahnhof lag in der Nähe.
+> In der Schlucht Babyn Jar ermordeten das Sonderkommando 4a, Polizeibataillone und ihre Helfer am 29. und 30. September 33.771 Menschen. Die Zahl steht in ihrem eigenen Bericht. Die Wehrmacht half beim Absperren. Mit der Kleidung der Toten füllte man 137 Lastwagen.
+> Bis zum Herbst 1943 wurden dort noch Zehntausende erschossen: Juden, Roma, sowjetische Kriegsgefangene, Kranke. Dass ein Kurierflugzeug darüberflog, ist erfunden, ebenso Grebe und der Feldwebel. Dass es Flieger gab, die es wussten und darüber redeten, steht in den Abhörprotokollen aus England.
 ` },
 { id: 'udet_tot', art: 'fest', zeit: '1941-11-18..1941-11-25', bei: 'berlin rech', wenn: 'udet.tot', t: `
 @ friedhof | sarg 50 82 s90 | oberst 28 | offizier 45 weit | du 74
@@ -254,23 +983,108 @@ feldwebel: Besser so.
 ? Weiterarbeiten, als wäre nichts. {}
 ?> Um elf stellt jemand den Motor auf dem Prüfstand ab, für eine Minute. Dann läuft er weiter.
 ` },
-{ id: 'he177', zeit: '1941-09..1942-10', bei: 'rech', t: `
+{ id: 'he177', ort: 'Rechlin', art: 'fest', zeit: '1942-08-20..1942-09-20', bei: 'rech', t: `
 @ halle rauch | glut 60 70 s80 | oberst l reicht +buch | du r
-> Ein neuer Bomber: vier Motoren, je zwei an einem Propeller. Sie brennt im Stand, im Start und einmal in der Halle. Trotzdem soll sie an die Front. Das Protokoll liegt schon ausgefüllt da: „Ohne Beanstandung“. Es fehlt nur deine Unterschrift.
-?? Unterschreibst du?
-? Ja. {schuld +1, orden +1}
+> Der neue Bomber heißt He 177 und hat vier Motoren, von denen man nur zwei sieht. Je zwei stecken Rücken an Rücken in einer Verkleidung und drehen gemeinsam einen Propeller. Das spart Luftwiderstand, und stürzen soll sie auch können. Sie brennt im Stand, beim Start und einmal in der Halle. Die Besatzungen nennen sie Reichsfeuerzeug.
+oberst: Berlin verlangt zehn Minuten mit voller Leistung, am Stück. Dann geht sie an die Front. Das Protokoll ist schon ausgefüllt, sehen Sie: „Ohne Beanstandung.“ Es fehlt nur der Flug.
+tegeler42: Und die Unterschrift.
+> Tegeler ist dein Bordingenieur. Er hat an jede Leitung zwischen den beiden linken Motoren ein Stück Papier gebunden, um zu sehen, welches zuerst braun wird.
+! kupplung42
+:heim
+@ flugplatz rauch | bruch 66 78 s130 | tegeler42 l muede barhaupt | pretz42 ml weit barhaupt | du mr leder barhaupt
+-> papier
+:gefangen
+:not
+{dann verwundet +1}
+@ land rauch | glut 64 74 s110 | tegeler42 l muede barhaupt | pretz42 ml weit barhaupt | du mr leder barhaupt
+> Es brennt zwei Tage. Ein Bauer verlangt Geld für die Rüben, und zwar für gebratene.
+-> papier
+:bruch
+{dann verwundet +2}
+@ lazarett | tegeler42 l verband | du r verband
+-> papier
+:sprung
+{dann verwundet +1, nerven +1}
+@ bach | fallschirm 66 60 s80 | pretz42 l barhaupt | du mr leder barhaupt
+> Du hängst in einer Erle über der Müritz, und unter dir steht Pretz bis zum Bauch im Schilf und fragt, ob du dir den Baum ausgesucht hast.
+:papier
+{wenn hier.kupp_bleib}{dann ruf_truppe +1}
+{wenn hier.kupp_raus}{dann ruf_truppe +1}
+{wenn hier.kupp_heiss}> Sechs Minuten hat sie gehalten, oder etwas weniger. Es waren zehn verlangt.
+{wenn hier.kupp_fertig}> Zehn Minuten hat sie gehalten. Dass du dazwischen fünfmal das Gas weggenommen hast, steht nirgends, und dass sie in der elften gebrannt hat, zählt nicht. Die elfte war nicht verlangt.
+{wenn hier.kupp_hahn}> Der Hahn hat ihr die Hälfte vom Feuer weggenommen. Tegeler schreibt es sich in die Mütze, für den Nächsten.
+{wenn hier.kupp_blas}> „Ausblasen geht nicht“, schreibt Tegeler in seine Mütze. „Rieke hat Glück gehabt.“
+@ buero +schreibtisch | oberst l reicht +brief | tegeler42 ml weit | du r
+> Auf dem Schreibtisch des Obersts liegt das Protokoll, und es ist kein Fleck darauf. „Ohne Beanstandung“. Er schiebt es dir hin und legt den Füller daneben, parallel zur Tischkante.
+oberst: Zweihundert sind schon im Bau. Wenn Sie nicht unterschreiben, unterschreibt es ein anderer. Der ist sie dann nur nicht geflogen.
+?? In diesen Flugzeugen werden je sechs Mann sitzen, die glauben, dass jemand sie vorher ausprobiert hat. Unterschreibst du?
+? Ja. {he177_unterschrift, schuld +1, orden +1, folge brand44 1944-01..1944-05}
 ?> Sechs Wochen später liegt das nächste Protokoll da. Den Piloten, der darin steht, hast du gekannt.
 ? Ja, aber du schreibst darunter: „Sie brennt.“ {bericht_he177 #protokoll, ruf_partei -1, ruf_truppe +1}
-?> Das Blatt kommt zurück, mit der Bitte, es noch einmal sauber auszufüllen. Du behältst das alte.
+?> Das Blatt kommt zurück, mit der Bitte, es noch einmal sauber auszufüllen. Du behältst das alte. Tegeler hat ein Stück braunes Papier daran geheftet.
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Die Heinkel He 177 sollte mit vier Motoren stürzen können wie ein Sturzkampfbomber. Dafür koppelte man je zwei Motoren an einem Propeller. Dazwischen war zu wenig Platz, Öl und Benzin liefen auf heiße Auspuffrohre. Von den ersten Mustern verbrannten mehrere in der Luft. Görings Erprobungsstelle in Rechlin meldete es immer wieder. Im September 1942 strich er die Forderung nach dem Sturzflug, gebaut wurde sie trotzdem weiter, über tausend Stück.
+> Tegeler, Pretz, der Oberst und das Protokoll, das schon vor dem Flug ausgefüllt war, sind erfunden.
 ` },
 { id: 'koeln', ort: 'Köln', art: 'fest', zeit: '1942-05-30', bei: 'nj42', t: `
+@ buero nacht +tisch | vogel42 l | brandes41 ml | du r leder barhaupt
+> Eine klare Nacht mit einem fast vollen Mond. Leutnant Vogel sitzt vor seinem Tisch aus Glas. Von unten wirft man ihm zwei Lichtpunkte auf die Platte, einen roten und einen blauen: den Feind und dich. Damit führt er dich durch das Dunkel, bis du den anderen siehst. Das geht sehr gut, solange sie einzeln kommen.
+vogel42: Das große Gerät an der Küste zählt seit einer Stunde. Es hört nicht auf zu zählen. Sie sagen, es sei kaputt.
+brandes41: Und wenn es nicht kaputt ist?
+vogel42: Dann habe ich zu wenig Tisch.
+! koeln42
+:heim
+@ flugplatz nacht | bf110 66 64 s150 boden steht | brandes41 l muede | du mr leder barhaupt
+-> morgen
+:not
+@ land nacht | bf110 60 68 s140 boden steht | brandes41 l muede | du mr leder barhaupt
+> Ein Acker, Nebel, und im Osten ein Licht, das nicht die Sonne ist.
+-> morgen
+:gefangen
+:bruch
+{dann verwundet +1}
+@ lazarett nacht | brandes41 l verband barhaupt | du r verband
+> Der Verband drückt. Durch das Fenster ist der Himmel rot, und die Schwester sagt, das sei schon seit Stunden so, sie habe gedacht, es werde früh hell.
+-> morgen
+:frage
 @ luft nacht | glut 58 86 s130 | scheinwerfer 88 104 | lancaster 64 26 s90 g150 | du l nah haube leder
-> Tausend Bomber auf Köln. Es ist so hell, dass du das Zifferblatt lesen kannst. Der Dom steht schwarz darin, wie etwas, das man vergessen hat anzuzünden.
+> Es ist so hell, dass du das Zifferblatt lesen kannst. Der Dom steht schwarz darin, wie etwas, das man vergessen hat anzuzünden.
 ?? Du brauchst nicht einmal zu suchen, sie fliegen vor dir durch das Licht. Was tust du?
-? Schießen, bis die Trommeln leer sind. {koeln @Köln, siege +1, gemeldet +1, nerven +2}
+? Schießen, bis die Trommeln leer sind. {koeln @Köln, koeln_ab, siege +1, gemeldet +1, nerven +2}
 ?> Er brennt lange, bevor er fällt. Von unten sieht es keiner, dort brennt alles.
-? Einem folgen, der schon brennt, bis die Fallschirme aufgehen. {koeln @Köln, nerven +1}
+? Einem folgen, der schon brennt, bis die Fallschirme aufgehen. {koeln @Köln, koeln_lahmfrei, nerven +1}
 ?> Es sind vier. In so einer Maschine sitzen fünf.
+-> nachwort
+:morgen
+{wenn hier.koeln_ab}{dann siege +1, gemeldet +1, nerven +1}
+{wenn hier.koeln_hin}{dann koeln @Köln, nerven +1, akte +1}
+{wenn hier.koeln_raum}{dann nerven +1}
+{wenn hier.koeln_lahm}{dann siege +1, gemeldet +1, schuld +1}
+{wenn hier.koeln_ab}> Vier Schirme habt ihr gezählt. Am Vormittag bringt ein Gendarm drei junge Engländer auf einem Milchwagen vorbei. Einer fragt dich, sehr höflich, ob du weißt, wo der Vierte ist.
+{wenn hier.koeln_raum}> Vierunddreißig habt ihr an euch vorbeifliegen sehen, während ihr im Kreis geflogen seid, wie es Vorschrift ist. Vogel hat sie alle in sein Buch geschrieben, mit Uhrzeit. Daneben steht jedes Mal: Kein Jäger frei.
+{wenn hier.koeln_hin}vogel42: Sie waren dreiundfünfzig Minuten von meinem Tisch verschwunden. Ich muss das melden. Sagen Sie mir vorher, ob es schön war.
+{wenn hier.koeln_lahm}> Zwei Schirme. Für den Dritten war es zu tief. Brandes schreibt es ins Buch und fragt, ob er bei Bewaffnung einen Strich machen soll.
+{wenn hier.koeln_lahmfrei}> „Feind in der Dunkelheit verloren“, hat Brandes geschrieben. Der Kommandeur liest es und sagt, dunkel sei es gestern ja nun wirklich nicht gewesen. Dann blättert er um.
+@ strasse rauch +schutt | frau l kopftuch | alte ml +koffer | du r luftwaffe schirm
+> Am Montag fährst du nach Köln, in Uniform. Auf den Straßen liegt Glas, so hoch wie Laub. Leute schieben Betten auf Kinderwagen über den Ring. Der Dom steht noch, und eine Frau sieht zuerst ihn an und dann dich.
+frau: Wo waren Sie denn heute Nacht?
+?? Sie fragt es nicht böse. Sie will es wissen. Hinter ihr hört ein halbes Dutzend Leute auf zu schaufeln. Was sagst du?
+? „In der Luft. Wir waren zu wenige.“ {ruf_truppe +1, nerven +1}
+?> „Zu wenige“, sagt sie. Sie gibt dir ihre Schaufel. Du gräbst bis zum Abend mit, in der guten Uniform. Ihr findet eine Nähmaschine und eine Katze.
+{wenn guernica_stadt | rotterdam | rotterdam_gedreht | coventry | warschau_feuer | wielun_ort}? „Ich habe so etwas schon einmal gesehen. Von oben.“ {wissen +1, nerven +1, akte +1}
+?> Es wird still. „Von oben“, sagt ein alter Mann. „Wo denn?“ Du sagst es ihm. Er nickt und schaufelt weiter. Er war im letzten Krieg in Löwen, sagt er nach einer Weile.
+? Nichts. Du salutierst und gehst weiter. {schuld +1}
+?> Bis zur nächsten Ecke hörst du keine Schaufel. Dann fangen sie wieder an.
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> In der Nacht auf den 31. Mai 1942 griffen 1.047 britische Bomber Köln an, die größte Luftflotte, die es bis dahin gegeben hatte. Zum ersten Mal flogen sie in einem Strom, alle auf demselben Weg, um die deutsche Nachtjagd zu überrennen. Diese war in Räume aufgeteilt, in denen ein Leitoffizier immer nur einen Jäger führen konnte. Von 43 verlorenen Bombern gingen nur vier auf Nachtjäger.
+> In Köln starben 469 Menschen. 12.840 Gebäude wurden beschädigt oder zerstört, 45.000 Menschen hatten kein Dach mehr. Der Dom blieb stehen.
+> Leutnant Vogel, Brandes, der lahme Bomber und die Frau mit der Schaufel sind erfunden.
 ` },
 { id: 'stern', art: 'fest', zeit: '1941-09-19..1941-10', bei: 'berlin', held: 'alle', wenn: '(dora.da & ehe != dora) | jonas.da', rolle: { gast: 'jude & da & !partner & !emil' }, t: `
 @ stube +tisch | gast ml +schere seite | du r
@@ -382,27 +1196,76 @@ held (ruft): Und meine Frau!
 @ strasse | dora ml froh mantel | du r
 > Nach einer Woche geht die Tür auf. Sie trägt noch denselben Mantel. Sie sagt, sie habe deine Stimme erkannt, du rufst wie auf dem Flugplatz.
 ` },
-{ id: 'letzter_platz', art: 'fest', zeit: '1943-01-10..1943-01-22', bei: 'stal', t: `
-@ schnee schnee | ju52 66 58 s150 boden steht | feldwebel l +buch mantel | soldat 28 weit muede verband | soldat 40 weit muede verband | du r
-> Gumrak, ein Flugplatz im Kessel von Stalingrad. Schneesturm, Wracks links und rechts der Bahn. Zwölf passen hinein. Zweihundert stehen da. Ein Feldwebel mit einer Liste sieht dich an: Du entscheidest.
+{ id: 'letzter_platz', ort: 'Gumrak', art: 'fest', zeit: '1943-01-19..1943-01-22', bei: 'stal', t: `
+@ schnee schnee | ju52 66 58 s150 boden steht | feldwebel43 l +buch | soldat 28 weit muede verband | soldat 40 weit muede verband | du r leder pelzmuetze
+> Pitomnik ist gefallen. Von sieben Flugplätzen im Kessel von Stalingrad ist noch einer übrig, Gumrak, und die Artillerie erreicht ihn schon. Schneesturm, Wracks links und rechts der Bahn. Zwölf Mann passen hinein. Zweihundert stehen da, still wie auf einem Bahnhof. Feldgendarmen halten sie mit Maschinenpistolen zurück.
+> Ein Feldwebel mit einer Liste kommt an die Tür. Er hat sie selbst geschrieben, mit Bleistift, im Lazarettzelt, die Schwersten oben.
+feldwebel43: Vier sind schon drin, die hat der Stab geschickt. Den Rest entscheiden Sie. Ich kann es nicht mehr.
+! letzter43
+:heim
+@ flugplatz schnee abend | ju52 64 64 s150 boden steht | bommel42 l muede | du mr leder pelzmuetze
+-> westen
+:bruch
+{dann verwundet +1}
+@ schnee abend | ju52 58 66 s140 boden kaputt | bommel42 l muede | du mr verband
+> Sie hat gehalten, bis ihr unten wart, und nicht länger. Aus dem Rumpf hört man, wie einer die anderen zählt. Bei jeder Zahl antwortet jemand.
+-> westen
+:not
+{dann verwundet +1}
+@ schnee abend | ju52 58 66 s140 boden steht | bommel42 l muede | du mr leder pelzmuetze
+> Es ist ein Feld kurz hinter dem Donez, und es ist unseres, noch. Bommel geht mit der Lampe durch den Laderaum und sagt jedem einzeln, dass er jetzt aufhören kann, sich festzuhalten.
+-> westen
+:gefangen
+{dann gefangen = 1, nerven +3, letzter_platz @Stalingrad}
+@ schnee schnee | bruch 66 78 s130 | feldwebel43 l muede | soldat 34 weit muede verband | du mr muede leder
+> Sie ist über einen Trichter gerollt und liegt auf der Seite. Keiner schreit. Die Leute, die eben noch gelaufen sind, bleiben stehen und gehen dann zurück zu den Zelten, einer nach dem anderen. Der Feldwebel hakt nichts ab. Er sieht auf seine Liste und setzt deinen Namen darunter.
+> Zehn Tage später kommen Männer in weißen Mänteln in den Keller und sagen „Raus“. Eins von den wenigen Wörtern, die auf beiden Seiten gleich klingen.
+-> nachwort
+:frage
+@ schnee schnee | feldwebel43 l +buch | soldat 34 weit muede verband | soldat 46 weit muede verband | du r leder pelzmuetze
 ?? Die ersten vier sitzen schon. Wen nimmst du noch mit?
-? Die acht, die auf der Liste oben stehen. Die Schwersten zuerst. {letzter_platz @Stalingrad ~otto, gerettet +2, nerven +3}
+? Die acht, die auf der Liste oben stehen. Die Schwersten zuerst. {letzter_platz @Stalingrad ~otto, letzter_acht, gerettet +2, nerven +3, folge liste47 1947..1951}
 ?> Der Feldwebel hakt acht Namen ab. Er selbst steigt nicht ein. Beim Anrollen schiebt er noch am Leitwerk, bis ihr zu schnell für ihn seid.
-? Vierzehn, das sind sechs zu viel. Vielleicht kommt sie trotzdem hoch. {letzter_platz @Stalingrad ~otto, gerettet +3, nerven +3} -> schwer
-? Niemanden mehr. Sie stürmen schon die Tür, und du startest. {letzter_platz @Stalingrad, schuld +3, nerven +3} -> leer
--> ende
+? Vierzehn, das sind sechs zu viel. Vielleicht kommt sie trotzdem hoch. {letzter_platz @Stalingrad ~otto, letzter_vierzehn, gerettet +3, nerven +3, folge liste47 1947..1951} -> schwer
+? Niemanden mehr. Sie stürmen schon die Tür, und du startest. {letzter_platz @Stalingrad, letzter_leer, schuld +3, nerven +3, folge liste47 1947..1951} -> leer
+-> nachwort
 :schwer
 % heil 78, gefallen 22
 :heil
 > Der Motor schreit, und das Heck hebt sich erst hinter dem letzten Wrack. An der Tür hat jemand seinen Handschuh verloren, von außen.
--> ende
+-> nachwort
 :gefallen
 {dann stirbt held Stalingrad}
 > Sie hebt ab. Sie steigt nicht.
--> ende
+-> nachwort
 :leer
 @ schnee schnee | ju52 62 44 s150 g-24
 > An den Flächen hängen noch Hände. Dann nicht mehr. Hinten sitzen vier Mann, wo zwölf Platz gehabt hätten.
+-> nachwort
+:westen
+{dann letzter_platz @Stalingrad ~otto, nerven +3, folge liste47 1947..1951}
+{wenn hier.letzter_acht}{dann gerettet +2}
+{wenn hier.letzter_vierzehn}{dann gerettet +3}
+{wenn hier.letzter_leer}{dann schuld +3}
+{wenn hier.letzter_haenger}{dann gerettet +1}
+{wenn hier.letzter_los}{dann schuld +1, nerven +1}
+{wenn hier.letzter_acht}> Acht Namen hat der Feldwebel abgehakt. Baumann, Eckert, der kleine Fromm, Heise. Du kannst sie auswendig, obwohl du sie nur einmal gehört hast. Er hat ein Lineal unter jede Zeile gelegt.
+{wenn hier.letzter_vierzehn}> Beim Aussteigen stehen sie übereinander wie nasse Mäntel. Einer sagt, er habe die ganze Zeit auf jemandem gestanden und sich nicht zu fragen getraut, auf wem.
+{wenn hier.letzter_leer}> Vier Mann steigen aus, die ein Stab geschickt hat. Einer hat eine Aktentasche, einer einen Hund. Der Hund sieht dich als Einziger an.
+{wenn hier.letzter_haenger}> Der Mann vom Leitwerk sitzt in der Ecke. Er heißt Kurt und ist Bäcker. Seine Finger sind noch gekrümmt, und Bommel hat ihm die eigenen Handschuhe darübergezogen, so weit es ging. Der Arzt sagt, er behält die Daumen.
+{wenn hier.letzter_los}> Am Höhenleitwerk hängt ein Schal, festgefroren. Der Wart will ihn abschlagen. Bommel sagt, er solle ihn hängen lassen, bis es taut.
+?? Bommel hat die Liste in der Tasche. Der Feldwebel hat sie ihm im letzten Moment hineingeschoben: zweihundertvier Namen, vorn die Häkchen. „Was machen wir damit?“, fragt er.
+? Abgeben, beim Stab. {ruf_truppe +1}
+?> Der Stab nimmt sie, stempelt sie und legt sie auf einen Stapel. Der Stapel ist aus lauter solchen Listen. Am nächsten Tag darf niemand mehr davon sprechen.
+? Behalten. {letzter_liste #liste, nerven +1}
+?> Sie riecht nach Karbol und nach kaltem Rauch. Du legst sie in das Fach, in dem du sonst die Briefe hast. Auf der Rückseite hat er seinen eigenen Namen geschrieben, ohne Nummer, ganz klein.
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Pitomnik fiel am 16. Januar 1943, danach landete man in Gumrak, bis zum 22. Januar. Feldgendarmen drängten die Verwundeten mit Waffen zurück, Männer hängten sich an anfahrende Maschinen. Am 23. Januar kam das letzte Flugzeug aus dem Kessel, eine He 111 mit neun Verwundeten. Rund 25.000 Verwundete und Spezialisten sind ausgeflogen worden. 495 Maschinen gingen verloren.
+> Bis zum 2. Februar 1943 gerieten rund 100.000 deutsche Soldaten in Gefangenschaft, die meisten schon halb verhungert. Etwa 6.000 kehrten zurück. In der Schlacht starben auf sowjetischer Seite wohl eine halbe Million Soldaten und Zehntausende Einwohner der Stadt, allein beim Luftangriff vom 23. August 1942 Tausende.
+> Der Feldwebel, seine Liste, Bommel und der Mann am Leitwerk sind erfunden.
 ` },
 { id: 'nina_verhoer', art: 'folge', zeit: '1941-09..1945-04', wenn: 'nina.lebt & bei.haft & bei.osten', rolle: { hauptmann: 'fort: nina' }, t: `
 @ amt +schreibtisch | hauptmann l | du r
@@ -411,6 +1274,7 @@ hauptmann: Es brennt gerade kein Flugzeug. Also: Wie soll ich Sie rufen?
 ? „Hannes.“ {nina_verhoer #akte, nina.bez +1, nina.weg = da} -> gut
 ? Den falschen Namen sagen. {nina_verhoer #akte} -> falsch
 :gut
+{dann folge nina42 1942-11..1944-10}
 @ kueche | du ml muede | rotarmist r weit
 > Sie schließt die Akte und setzt dich auf die Liste derer, die in der Küche arbeiten. [wahr.nina = ja ? Beim Hinausgehen sagt sie: „Ich musste damals jede Woche über Sie berichten. Ich habe geschrieben, dass Sie langweilig sind.“ | Beim Hinausgehen sagt sie: „Ich sollte damals über Sie berichten. Ich habe es nie getan. Es hat mich vier Jahre Lager gekostet.“]
 -> ende
@@ -428,14 +1292,44 @@ hauptmann: Es brennt gerade kein Flugzeug. Also: Wie soll ich Sie rufen?
 ? Nein. {ruf_truppe +1, nerven +1}
 ?> Man nimmt dir den Füller wieder ab. In der Baracke rücken die einen näher an dich heran und die anderen weg.
 ` },
-{ id: 'gran_sasso', art: 'fest', zeit: '1943-09-12', bei: 'sturm', t: `
-@ berg | bruch 26 86 s80 | herr 48 weit mantel homburg muede | offizier 60 weit froh | soldat 76 weit helm  | du r
-> Die Wiese ist ein Hang voller Steine. Du drückst den Segler hinein, bis er zerbricht. Kaum ein Schuss fällt. Aus dem Hotel tritt ein müder Mann im Mantel, Mussolini. Ein großer Österreicher, Skorzeny, stellt sich neben ihn, für den Fotografen.
-?? Man winkt dich ins Bild. Was tust du?
+{ id: 'gran_sasso', ort: 'Gran Sasso', art: 'fest', zeit: '1943-09-12', bei: 'sturm', t: `
+@ flugplatz | segler 62 66 s150 boden steht | offizier l zeigt | rauch43 ml | pichler43 m weit | du r
+> Der italienische König hat Mussolini abgesetzt und eingesperrt, in einem Hotel auf zweitausend Metern Höhe, zu dem nur eine Seilbahn führt. Vor vier Tagen hat Italien aufgegeben, und seitdem entwaffnen wir die, die gestern noch neben uns standen. Zehn Segler sollen neben dem Hotel landen. Ein Major der Fallschirmjäger hat den Plan gemacht, und seine Leute nehmen gleichzeitig unten die Seilbahn.
+> Es war für den Morgen gedacht. Jetzt ist es Mittag, die Luft über dem Platz flimmert, und in eurem Segler sitzt der Oberjäger Rauch aus Linz und isst Weintrauben aus dem Helm.
+rauch43: Wen holen wir da eigentlich?
+offizier: Das sage ich Ihnen, wenn Sie angeschnallt sind.
+{wenn schlepp_genau | schlepp_dach | schlepp_wiese}> Du hast das schon einmal gemacht, am Seil auf einen Punkt zu, auf den keiner freiwillig landet. Damals war er wenigstens flach.
+! sasso43
+:hotel
+{dann gran_sasso @Gran_Sasso, folge rauch50 1950-10..1953}
+{wenn hier.sasso_nah}{dann ruf_truppe +1, segel +1}
+@ berg | segler 26 80 s120 boden steht | herr 48 weit mantel homburg muede | offizier 62 weit froh | soldat 76 weit helm  | du r
+> Kein Schuss. Ein italienischer General, den sie gezwungen haben mitzufliegen, ist vorneweg gelaufen und hat gerufen, nicht zu schießen. Aus dem Hotel tritt ein müder Mann im Mantel, unrasiert: Mussolini. Ein großer Österreicher von der SS, Skorzeny, stellt sich neben ihn, für den Fotografen. Er war Fluggast, wie der General.
+-> foto
+:tal
+{dann gran_sasso @Assergi, folge rauch50 1950-10..1953}
+@ land | segler 60 72 s140 boden steht | rauch43 l | pichler43 ml | du mr
+> An der Talstation hat die Truppe des Majors die Seilbahn genommen. Zwei Italiener sind tot, ein Waldhüter und ein Carabiniere. Es sind die einzigen an diesem Tag, und in keiner Zeitung stehen ihre Namen. Sie hießen Pasqualino Vitocco und Giovanni Natale.
+> Mit der ersten Gondel fahrt ihr hinauf. Oben steht ein müder Mann im Mantel vor dem Hotel, Mussolini, daneben ein großer Österreicher von der SS, Skorzeny, und davor ein Fotograf.
+-> foto
+:bruch
+{dann gran_sasso @Gran_Sasso, verwundet +1, folge rauch50 1950-10..1953}
+@ berg | bruch 60 80 s110 | pichler43 l muede verband | rauch43 ml | du mr verband
+> Der Segler ist auf dem Hang voller Steine zerbrochen. Pichlers Bein zeigt in eine Richtung, in die es nicht gehört. Oben vor dem Hotel fällt kein Schuss. Du hörst sie „Avanti“ rufen und lachen.
+> Dann tritt ein müder Mann im Mantel aus dem Haus, Mussolini. Ein großer Österreicher von der SS, Skorzeny, stellt sich neben ihn, für den Fotografen.
+:foto
+?? Man winkt dich ins Bild. Weiter unten am Hang liegt noch ein zerbrochener Segler, dort ruft einer nach einem Sanitäter. Was tust du?
 ? Dich dazustellen. {gran_sasso #foto, ruf_presse +2, ruf_partei +1}
 ?> Das Bild steht in allen Zeitungen. Dein Gesicht ist halb verdeckt. Zu Hause erkennt man dich trotzdem.
-? Die Verletzten aus dem vierten Segler holen. {gran_sasso, ruf_truppe +2}
+? Die Verletzten holen. {gran_sasso, ruf_truppe +2}
 ?> Auf den Bildern fehlst du. Einer mit gebrochenem Bein schreibt dir noch nach Jahren.
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Am 12. September 1943 landeten zehn Lastensegler DFS 230 beim Hotel auf dem Campo Imperatore. Einer zerschellte. Oben fiel kein Schuss, auch weil der italienische General Soleti, den man zum Mitfliegen gezwungen hatte, den Wachen zurief, nicht zu schießen. Geplant und geführt hat das Unternehmen die Fallschirmtruppe unter Major Harald Mors. Skorzeny flog mit sechzehn SS-Männern mit und stand auf den Fotos vorn. Die Propaganda machte ihn zum Befreier.
+> Pasqualino Vitocco und Giovanni Natale starben an der Talstation. Mussolini wurde danach an der Spitze eines Staates von deutschen Gnaden eingesetzt. Unter ihm und den Besatzern wurden Tausende Italiener ermordet und mehr als siebentausend Juden aus Italien verschleppt.
+> Rauch, Pichler und Hannes' Segler sind erfunden.
 ` },
 { id: 'abhoeren', art: 'fest', zeit: '1942-12..1944-10', bei: 'trent abh', t: `
 @ salon | offizier l kinn barhaupt | du r
@@ -456,25 +1350,45 @@ hauptmann: Es brennt gerade kein Flugzeug. Also: Wie soll ich Sie rufen?
 {wenn scheune_halb}> Was ihr damals hinter der Scheune verbrannt habt, hat Otto nachgebaut, aus Bettlatten und dem Rohr eines Kinderwagens. Er hat drei Winter dafür gebraucht und nie etwas davon gesagt.
 {wenn scheune_ganz}> Es fehlt nichts. Ihr habt in jener Nacht wirklich alles unter das Heu bekommen, bis zur letzten Schraube.
 ?? Sie trägt zwei, vielleicht drei Leute. Was habt ihr mit ihr vor?
-{wenn gast}? Mit $gast auf dem Schoß starten, im Mondschein. {scheune_geflogen ~otto+willi, gerettet +1, gast.weg = schweden, fort gast, gast.schuld +3, nerven +2, versteckt -1} -> flug
-{wenn !gast | versteckt >= 2}? Die zwei aus deinem Versteck in den Rumpf legen und starten. {scheune_geflogen ~otto+willi, gerettet +2, nerven +2, versteckt = 0} -> flug
+{wenn gast}? Mit $gast auf dem Schoß starten, im Mondschein. {scheune_geflogen ~otto+willi, gast.schuld +3, nerven +2, versteckt -1} -> flug
+{wenn !gast | versteckt >= 2}? Die zwei aus deinem Versteck in den Rumpf legen und starten. {scheune_geflogen ~otto+willi, nerven +2, versteckt = 0} -> zuzweit
 ? Das Benzin lieber gegen Papiere tauschen. {ruf_grund +1, versteck ~willi}
 ?> Dafür gibt es zwei Ausweise, echte Stempel, falsche Namen. Die Fokker deckt ihr wieder zu. Otto klopft ihr auf die Haube wie einem Pferd.
--> ende
+-> nachwort
+:zuzweit
+{dann gerettet +1}
 :flug
-@ luft nacht | doppel 54 46 s170 g-24
-% drueben 82, wasser 18
+{dann gerettet +1}
+{wenn gast}{dann gast.weg = schweden, fort gast}
+! scheune43
+:gefangen
+:bruch
+{dann verwundet +1, nerven +2}
+{wenn hier.scheu_an}-> drueben
+@ scheune nacht | doppel 58 74 s150 boden kaputt | otto l +lampe | du mr verband
+> Ihr hängt in einer Schonung, vier Kilometer von der Scheune. Keiner ist tot. Otto kommt mit dem Pferdewagen, bevor es hell wird, und lädt alles auf, Menschen und Holz. Über die Ostsee gehen sie eine Woche später doch noch, in einem Güterwagen voller Papier, der auf die Fähre nach Trelleborg rollt. Willi kennt den Mann, der ihn verplombt.
+-> nachwort
 :drueben
-> Kein Radar der Welt sucht nach einem Doppeldecker aus Leinwand. In Schonen landest du neben einer Kuhherde. Ein Bauer fragt, welches Jahr ihr habt.
+@ land | doppel 60 70 s150 boden steht | bauer43 l | du mr leder barhaupt
+> In Schonen landest du neben einer Kuhherde. In den Fenstern brennt Licht, einfach so. Ein Bauer kommt mit einer Laterne und fragt, aus welchem Jahr ihr kommt.
 ?? Niemand in Berlin weiß, wo du bist. Was tust du?
 ? Zurückfliegen. Zu Hause sind noch andere. {ruf_grund +2, nerven +1}
 ?> Der Bauer füllt den Tank mit dem, was er hat, und fragt nichts mehr. Bevor es hell wird, liegt sie wieder unter dem Stroh.
 ? Die Maschine stehen lassen und mit der Fähre zurück. {ruf_grund +1}
 ?> Im Hafen von Sassnitz will einer wissen, was du in Schweden zu tun hattest. „Kugellager“, sagst du. Das versteht jeder.
--> ende
+-> nachwort
 :wasser
-> Vor Trelleborg bleibt der Motor stehen. Fischer ziehen euch heraus, bevor es hell ist. Die Fokker schwimmt noch eine Weile, Holz schwimmt.
 {dann nerven +2, verwundet +1}
+@ meer nacht | boot 62 78 s110 | fischer43 l | du mr muede barhaupt
+> Vor Trelleborg geht sie ins Wasser. Fischer ziehen euch heraus, bevor es hell ist. Die Fokker schwimmt noch eine Weile, Holz schwimmt.
+> Sie bringen euch an Land und geben euch Kaffee, richtigen. Dich setzen sie auf die Fähre zurück, weil du es so willst. Die anderen bleiben da. Einer von ihnen hält die Tasse mit beiden Händen und trinkt sie nicht aus, als könnte man sie ihm dann wegnehmen.
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Die Fokker D.VII von 1918, Otto und der Flug sind erfunden. Schweden nahm seit Ende 1942 auch jüdische Flüchtlinge auf, im Herbst 1943 fast alle Juden aus Dänemark. Im Dunkeln konnte man die hellen schwedischen Städte vom Meer aus sehen, viele Flüchtlinge haben davon erzählt.
+> In Peenemünde erprobte man seit Oktober 1942 die Rakete, die später V2 hieß. An ihr starben mehr Menschen beim Bau, in den Stollen von Mittelbau-Dora, als dort, wo sie einschlug.
+> Von den Berliner Juden, die sich versteckten, kam kaum einer nach Schweden, wenige in Güterwagen, mit Hilfe der schwedischen Kirche in Berlin.
 ` },
 { id: 'kind_faellt', art: 'still', zeit: '1941-08..1943-05', held: 'alle', chance: .4, wenn: 'kind1.front & kind1.lebt & held != kind1', dann: 'stirbt kind1 Osten, kind_gefallen, folge kind_nachricht 1941-09..1943-12' },
 { id: 'kind_nachricht', art: 'folge', zeit: '1941-09..1944', held: 'alle', wenn: 'kind_gefallen', t: `
