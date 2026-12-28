@@ -22,6 +22,7 @@ const LUEGE = f => `
 `;
 K2.akt({ nr: 13, titel: 'Der Fragebogen', zeit: '1945-06..1955', frage: 'Bemerkungen',
 fakten: {
+  mond_wahr: 'Du hast Lotte aus Mannheim geschrieben, dass ihre Mutter nicht zurückkommt.', mond_zettel: 'Du hast Lotte aus Mannheim nur geschrieben, was auf dem Zettel ihrer Mutter stand.',
   posten_schein: 'Du hast für den Wachtmeister unterschrieben, der in der Rosenstraße an der Tür stand.', posten_tuer: 'Du hast aufgeschrieben, dass der Wachtmeister Rautenberg die Tür der Rosenstraße bewacht hat.', posten_beides: 'Du hast über den Wachtmeister Rautenberg beides aufgeschrieben, den Schlüssel und die Tür.',
   tueren_zuletzt: 'Auf einer Karteikarte im Jüdischen Krankenhaus steht, wer die Verschwundenen zuletzt gesehen hat: du.', tueren_hut: 'Die Tochter des Justizrats in Haifa weiß jetzt, dass ihr Vater den Hut aufhatte.', peter_zeuge: 'Du hast Peter Marcus bezeugt, dass er zwei Jahre lang verborgen gelebt hat.',
   mitja_wieder: 'Du hast den Rotarmisten von Cholm in Berlin wiedergesehen.',
@@ -1782,6 +1783,27 @@ georg46: Und dreimal die Tür wieder zugemacht.
 ?> Das ist auch wahr. Er bekommt die Stelle nicht. Frau Kutzner räumt deine Tasse ab, bevor sie leer ist, und Georg bringt dich zur Tür und gibt dir lange die Hand.
 ? Beides, in zwei Sätzen, und keinen dritten dazu. {posten_beides, wissen +1}
 ?> Das Amt schreibt zurück, es brauche eine Aussage und nicht zwei. Du schickst denselben Brief noch einmal. Was sie damit gemacht haben, erfährst du nie.
+` },
+{ id: 'mond46', ort: 'Post aus Frankreich', art: 'folge', zeit: '1946-05..1949', held: 'alle', wenn: '!bei.haft', t: `
+= brief
+@ kueche +tisch | toinette46 mr nah +brief
+{wenn mond_name}> Der Umschlag ist richtig adressiert, [held = hannes ? mit deinem echten Namen, | mit $held.name in Druckbuchstaben,] und das ist das Seltsame daran. Diesen Namen hast du in Frankreich nur einem einzigen Menschen gesagt, und auch dem nicht laut.
+{wenn !mond_name}> Auf dem Umschlag steht der falsche Name, der von damals. Das Rote Kreuz hat ihn durchgestrichen und deinen darübergeschrieben. Es gibt dort eine eigene Kartei für falsche Namen.
+{wenn mond_kind | mond_julien}~ Lieber Freund, das Mädchen wohnt in Leeds bei einem Drucker und seiner Frau. Sie ist elf. Sie heißt wieder Lotte, aber sie kann kein Wort Deutsch mehr. Es sei einfach weggegangen, sagt sie, sie habe es nicht weggetan.
+{wenn !mond_kind & !mond_julien}~ Lieber Freund, das Mädchen ist bei mir geblieben. Sie ist elf und melkt beim alten Bonnet die Kühe, und sie redet wie die Leute hier. Sie hat noch ein Jahr lang bei jedem Vollmond den Mantel angezogen und sich auf die Treppe gesetzt. Ich habe ihr nie gesagt, dass sie das lassen soll.
+{wenn mond_kind}~ Monsieur Armand hat in London neun von den elf Adressen gewusst. Es waren gute Leute, die ihn gefragt haben, sie haben ihm Zeit gelassen. Im Oktober haben zwei Männer in Valence an eine Tür geklopft, die auf der Liste gestanden hatte.
+{wenn mond_julien}~ Julien haben sie am 19. Oktober gefunden, auf einem Dach in Villeurbanne. Er hat noch zu Ende gesendet. Seine Mutter hat nach dem Schal gefragt, und Lotte hat ihn geschickt, gewaschen und gebügelt.
+{wenn mond_koffer}~ Julien repariert jetzt Radios in Villeurbanne. Von den elf Adressen hat London keine mehr benutzt. Es war richtig, ich habe es mir oft gesagt. Man kann etwas Richtiges tun und trotzdem noch jahrelang den Teller sehen.
+{wenn mond_leer}~ Julien haben sie im Oktober gefunden, auf einem Dach. Armand ist zu Fuß über die Pyrenäen gekommen. Wir haben nie wieder von dem Flugzeug gesprochen, das umgekehrt ist.
+~ In ihrem Mantel war ein Zettel eingenäht, auf Deutsch. Ich lege ihn bei. Lotte möchte wissen, was darauf steht, und sie will, dass du es ihr sagst, weil du der Letzte bist, der sie mit diesem Mantel gekannt hat.
+~ Ihre Mutter ist nicht zurückgekommen. Das hat ihr noch niemand gesagt. Ich auch nicht. Toinette
+@ stube abend +tisch | du mr nah muede +brief
+> Der Zettel ist so klein wie eine Fahrkarte, mit Tinte, die im Regen gelaufen ist: „Lotte Rosenfeld, geboren am 3. Mai 1935 in Mannheim. Sie friert leicht. Bitte sagen Sie ihr, sie soll ruhig schimpfen. Ich hole sie.“
+?? Lotte wartet auf deine Antwort. Was schreibst du ihr?
+? Jedes Wort von dem Zettel. Und dann, dass ihre Mutter nicht zurückgekommen ist. {mond_wahr, nerven +1, wissen +1}
+?> Nach sechs Wochen kommt eine Karte. „Ich habe es mir gedacht, weil sie immer pünktlich war. Ich habe geschimpft, wie es auf dem Zettel steht. Es ging ganz gut.“ [mond_kind | mond_julien ? Es ist auf Englisch, und du schlägst zwei Wörter nach. | Sie hat es auf Deutsch geschrieben, mit nur einem Fehler.]
+? Nur, was auf dem Zettel steht. Das andere schreibst du Toinette, damit es ihr jemand sagt, der dabei im Zimmer ist. {mond_zettel}
+?> Lotte schreibt zurück: „Danke. Ich weiß jetzt, dass Sie mir etwas nicht geschrieben haben, weil Sie so höflich waren. Toinette hat meine Hand gehalten. Das war besser als ein Brief.“
 ` },
 ] });
 })();

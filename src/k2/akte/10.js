@@ -174,8 +174,17 @@ einsaetze: {
       { g: .8, aus: 'leer', w: 'rosen_schluessel, rosen_da, rosen_fenster, rosen_aufbrechen', zahl: { stehen: 4 }, t: 'Du willst in der Bombennacht die Tür aufbrechen, und Dora sagt dir durch das Gitter, warum das nichts nützt. Am Morgen steht ein Lastwagen da, und einer sagt „zum letzten Mal“. Erst geht eine, dann gehen zwei. Zuletzt gehst du auch.' },
       { g: .6, aus: 'mit', w: 'rosen_karte, rosen_da', zahl: { stehen: 0 }, t: 'Sie ist da drin, das weißt du jetzt, denn sie hat dir auf die Kartoffelkarte geschrieben. Als die Polizei die Straße räumt, gehst du nicht schnell genug zur Seite. Zwei Mann nehmen dich in die Mitte.' },
     ] },
+  mondfeld: { modul: 'boden', n: 'Mondfeld', art: 'Einsatz zu Fuß', wahl: ['Selbst hinausgehen.', 'Nur erzählen lassen.'], laedt: 'Halb elf, und es ist so hell, dass man die Zeitung lesen könnte …', probe: { stn: 'res42', hat: 'fakt', d: '1942-09-24' }, schluss: 'Im Leben von Hannes Wieland kommt vier Jahre später Post von jemandem, der in dieser Nacht dabei war.', meldet: 'mond_name mond_kind mond_koffer mond_julien mond_falsch mond_kuh mond_spuren mond_spurda mond_ab',
+    raffer: [
+      { g: 1.2, aus: 'drueben', w: 'mond_name, mond_kind, mond_ab, mond_kuh, mond_spuren', zahl: { schritte: 149, sekunden: 58, gepaart: 1 }, t: 'Erst treibst du fünf Kühe vom Feld, dann zählst du hundertfünfzig Schritte gegen den Wind. Hinter der Strohmiete schreibt dir das Mädchen mit dem Finger in die Hand, und du schreibst zurück. Um zehn nach zwölf steht ein schwarzes Flugzeug zwischen den Lampen. Der Pilot zeigt zwei Finger. Du lässt die Koffer stehen und hebst das Kind hinein. Als die Gendarmen kommen, hast du eine Kuh am Strick.' },
+      { g: 1.1, aus: 'drueben', w: 'mond_name, mond_julien, mond_ab, mond_spuren', zahl: { schritte: 151, sekunden: 66, gepaart: 1 }, t: 'Drei Lampen, ein L, ein Buchstabe in den Himmel: Er antwortet. Am Boden hat er eine Minute Zeit und zwei Plätze. Julien sagt, er könne auch den nächsten nehmen, und du nimmst ihn beim Wort. Das Mädchen fliegt mit seinem Schal um den Hals. Danach treibst du fünf Kühe über die Radspuren, bis keine mehr da ist.' },
+      { g: 1.2, aus: 'drueben', w: 'mond_koffer, mond_ab, mond_spurda', zahl: { schritte: 147, sekunden: 49, gepaart: 1 }, t: 'Alles geht, wie es besprochen war. Drei Koffer heraus, zwei Koffer und zwei Männer hinein, neunundvierzig Sekunden. Das Mädchen steht unter dem Flügel und macht einen Schritt zurück, damit es niemandem im Weg ist. Um die Spuren kümmert sich keiner, denn von der Hecke her kommt eine Laterne.' },
+      { g: .5, aus: 'leer', w: 'mond_falsch', zahl: { schritte: 150, sekunden: 0, gepaart: 1 }, t: 'Du gibst das Zeichen dem Falschen, zwei Motoren, viel zu hoch. Als das richtige Flugzeug kommt, zittern dir die Finger, und aus dem L wird zweimal etwas anderes. Er kreist, er wartet, und dann wird der Ton dünner.' },
+      { g: .5, aus: 'gefasst', w: 'mond_name, mond_kind, mond_ab', zahl: { schritte: 144, sekunden: 95, gepaart: 0 }, t: 'Er wendet nach der falschen Seite und steckt bis zur Achse fest, und ihr schiebt zu viert. Eineinhalb Minuten steht er da, dann ist er fort, mit dem Kind. Du auch beinahe. An der Hecke sagt jemand „Halt“, und du bist zu müde zum Rennen.' },
+    ] },
 },
 fakten: {
+  mond_name: 'Du hast einem Mädchen aus Mannheim deinen richtigen Namen in die Hand geschrieben.', mond_kind: 'In der Lysander ist ein Kind geflogen, und zwei Koffer sind dageblieben.', mond_koffer: 'Zwei Koffer sind nach England geflogen, und das Kind ist dageblieben.', mond_julien: 'Der Funker Julien hat seinen Platz im Flugzeug dem Mädchen überlassen, und du hast ihn beim Wort genommen.', mond_falsch: 'Du hast das Zeichen dem falschen Flugzeug gegeben.', mond_kuh: 'Als die Gendarmen kamen, hattest du eine Kuh am Strick.', mond_spuren: 'Die Radspuren im Stoppelfeld haben fünf Kühe ausgetreten.', mond_spurda: 'Im Stoppelfeld sind Radspuren geblieben, und der Hauptmann aus Bourg hat sie fotografiert.', mond_ab: 'Von deinem Feld bei Lyon ist ein englisches Flugzeug gestartet.', mond_leer: 'Das Flugzeug aus England ist umgekehrt, ohne zu landen.',
   rosen_schluessel: 'An der Tür der Rosenstraße hast du nach dem Wohnungsschlüssel gefragt. Er kam mit einem roten Faden aus Doras Mantel zurück.', rosen_karte: 'Dora hat dir aus der Rosenstraße auf die Kartoffelkarte geschrieben: „Stehen geht.“', rosen_da: 'Du hast erfahren, dass Dora in der Rosenstraße 2 war.', rosen_alte: 'In der Bombennacht vom 1. März 1943 hast du in der Rosenstraße einer alten Frau aufgeholfen, die auf dem Pflaster betete.', rosen_sand: 'Du hast den Brandstab vor der verschlossenen Tür der Rosenstraße mit Sand gelöscht.', rosen_fenster: 'Während draußen Bomben fielen, hast du mit Dora durch ein vergittertes Fenster gesprochen.', rosen_aufbrechen: 'Du wolltest die Tür in der Rosenstraße aufbrechen. Dora hat Nein gesagt.', rosen_gehoert: 'Dora hat euch drinnen gehört. Sie haben gezählt, wie viele ihr wart.', rosen_hand: 'Du hast durch das Gitter Doras Hand gehalten, bis der Angriff vorbei war.', rosen_geholt: 'Du hast die Frauen aus den Seitenstraßen zurück vor das Haus geholt.',
   rosen_leer: 'Als mit Schüssen gedroht wurde, hat sich die Rosenstraße geleert. Am Nachmittag standen alle wieder da.', rosen_mit: 'Du bist in der Rosenstraße festgenommen worden, für eine Nacht.', rosen_gesagt: 'Du hast Frau Kutzner gesagt, dass man ihren Mann fortgebracht hat.', rosen_verschwiegen: 'Du hast Frau Kutzner nicht gesagt, dass man ihren Mann fortgebracht hat.',
   lene_zettel43: 'Lene hat der Gestapo beim Essen von den Lippen gelesen: Am 27. Februar 1943 holen sie alle.', tueren_marcus: 'In der Nacht vor der Fabrikaktion hast du Edith Marcus und ihren Sohn Peter zu einem Versteck gebracht.', tueren_baer: 'In der Nacht vor der Fabrikaktion hast du die drei Baers unter einer Kegelbahn versteckt.', tueren_wolff: 'In der Nacht vor der Fabrikaktion hast du das Ehepaar Wolff zu einem Versteck gebracht.', tueren_levy: 'In der Nacht vor der Fabrikaktion hast du Kurt Levy zu einem Versteck gebracht.', tueren_levyallein: 'Kurt Levy ist in der Nacht vor der Fabrikaktion allein losgegangen, weil du ihn gewarnt hast.',
@@ -296,7 +305,7 @@ russe: In einem Lager bei Moskau sammeln sich Offiziere, die etwas sagen wollen.
 > Neben dir sagt einer sehr leise „Verräter“. Er meint nicht den Schriftsteller.` },
 res42: { n: 'Résistance', zeit: '1941-06-22..1942-10', ort: 'Lyon', bei: 'frankreich geheim', tuer: 'In Frankreich weitermachen.', ruf: 'Ein neuer Name, eine neue Stadt. In Lyon suchst du Felder aus, auf denen nachts englische Flugzeuge landen können.', dann: 'ruf_grund +2', weiter: 'res43 lag43', t: `
 @ land nacht | cub 60 62 s120 boden steht | fremder l +lampe | du r
-> Du heißt jetzt [held.mann ? Henri und bist Elsässer, | Henriette und bist Elsässerin,] das erklärt [held = lene ? alles, auch das Schweigen. | den Akzent.] Bei Vollmond kommen Flugzeuge, die auf einem Rübenfeld landen. Du suchst die Felder aus.`, weg: `
+> Du heißt jetzt [held.mann ? Henri und bist Elsässer, | Henriette und bist Elsässerin,] das erklärt [held = lene ? alles, auch das Schweigen. | den Akzent.] Bei Vollmond kommen Flugzeuge aus England, die auf einem Stoppelfeld landen und nach drei Minuten wieder fort sind. Du suchst die Felder aus, weil du weißt, was ein Pilot braucht.`, weg: `
 @ stube nacht +tisch | frau l | du mr | arbeiter r muede
 > Im Oktober 1942 kommen von fünf Kurieren drei nicht mehr zurück. Im November werden die Deutschen auch den Süden besetzen, sagt London, und London irrt sich selten nach dieser Seite.
 frau: In der Stadt sind wir in einem Monat tot. Im Vercors sammeln sich Junge, auf einer Hochebene, es führen nur drei Straßen hinauf. Sie haben Gewehre und keine Ahnung.
@@ -408,7 +417,7 @@ partisan: Sie wollen dich drüben haben. Als Dolmetscher, für die Landung. Ich 
 lag43: { n: 'Lager', zeit: '1942-11..1943-06', ort: 'Buchenwald', bei: 'haft kz', fall: 'akte >= 4 | stn = strf | ruf_grund >= 7', chance: .3, dann: 'nerven +3, wissen +3', weiter: 'kz44', erbe: 'kz44', t: `
 @ lager | wache r fern | du ml
 {wenn kam.strf}> Der Kompanieführer braucht Platz in seiner Liste und schreibt „unverbesserlich“ hinter deinen Namen. Du musst die Schaufel abgeben. Sie zählen, ob sie noch heil ist.
-{wenn kam.res42}> Auf dem Rübenfeld brennen drei Lampen, und zu früh kommen Schritte. Es sind keine Freunde. Elf Tage im Keller der Gestapo von Lyon, dann ein Güterwagen nach Deutschland.
+{wenn kam.res42}> Im November marschieren die Deutschen auch in den Süden ein. [mond_spurda ? Ein anderes Feld habt ihr nicht, also nehmt ihr noch einmal das, von dem es Fotos gibt. | Ihr nehmt noch einmal dasselbe Feld.] Es brennen drei Lampen, und zu früh kommen Schritte. Es sind keine Freunde. Elf Tage im Keller der Gestapo von Lyon, dann ein Güterwagen nach Deutschland.
 {wenn kam.ug42}> Sie holen dich in der Fabrik ab, vor allen anderen. [versteckt >= 1 ? Es geht um eine gefälschte Brotkarte, nicht um den Hängeboden. Du redest drei Tage lang nur über Brotkarten. | Es geht um eine gefälschte Brotkarte. Du redest drei Tage lang nur über Brotkarten.]
 > Das Lager heißt Buchenwald. Im Tor steht „Jedem das Seine“, so gesetzt, dass man es von innen lesen kann. Du lernst, wo man im Block steht, damit man morgens noch steht. Einer gibt dir eine halbe Scheibe Brot und will nichts dafür.` },
 },
@@ -1491,14 +1500,65 @@ offizier: Das sage ich Ihnen, wenn Sie angeschnallt sind.
 :frag
 ~ Er hat bis zum Morgen nach Ihnen gerufen. Sie haben gefragt.
 ` },
-{ id: 'mondfeld', art: 'fest', zeit: '1941-10..1942-10', bei: 'res42', held: 'alle', t: `
-@ land nacht | cub 58 58 s140 boden steht | fremder l +lampe | fremder 40 weit geht +koffer | du r
-> Vollmond, drei Taschenlampen in einem Rübenfeld, in Form eines L. Aus dem Dunst sinkt ein kleines, hochbeiniges Flugzeug aus England. Drei Minuten am Boden: zwei Leute hinaus, zwei hinein.
-?? Drei Minuten sind kurz. Worum kümmerst du dich?
-? Um den Funker, den die Gestapo sucht. Er muss in diese Maschine. {gerettet +1, ruf_grund +1}
-?> Er hat nur einen kleinen Koffer und zittert. In der Tür dreht er sich um und wirft dir seine Zigaretten zu.
-? Um den Piloten. Du zeichnest ihm, wo auf dem Rückweg die Flak steht. {gerettet +1, wissen +1}
-?> Er sieht es sich einmal an, merkt sich alles und isst den Zettel auf.
+{ id: 'mondfeld', art: 'fest', zeit: '1942-09-24', bei: 'res42', held: 'alle', t: `
+@ stube nacht +tisch | toinette42 l | julien42 ml muede | du r
+> Das Radio aus London sagt jeden Abend Sätze, die keinen Sinn haben. Heute sagt es: Die Tante hat ihre Brille wiedergefunden. Toinette stellt das Radio ab und nimmt den Mantel vom Haken. Sie ist Lehrerin in einem Dorf nördlich von Lyon, und die Tante seid ihr.
+> Du hast das Feld ausgesucht, ein Stoppelfeld, hart und eben, und es gemessen und nach London beschrieben. Hier im Süden stehen noch keine Deutschen. Hier suchen die Franzosen für sie.
+@ kueche nacht +tisch | armand42 l +koffer | colette42 ml | toinette42 mr | du r
+> Zwei sollen fliegen. Monsieur Armand mit zwei Koffern, weil London hören muss, was er weiß. Und Julien, der Funker, weil seit August deutsche Peilwagen mit französischen Nummern durch Lyon fahren und seine Straße schon zweimal gefunden haben.
+> In der Küche sitzt noch jemand. Ein Mädchen von sieben Jahren, das seine Suppe isst, ohne den Löffel an den Teller zu stoßen.
+toinette42: Das ist Colette, meine Nichte aus Grenoble. Sie redet nicht viel.
+> Dann schickt sie das Mädchen seine Schuhe holen und sagt den Rest. Ende August hat die Polizei des Marschalls in der Gegend von Lyon über tausend ausländische Juden verhaftet, in einer Nacht. In dem Lager in Vénissieux haben Helfer die Kinder herausgeholt, hundertacht, und jede Mutter musste unterschreiben, dass sie ihr Kind hergibt. Danach sind die Busse zum Bahnhof gefahren.
+toinette42: Sie ist aus Mannheim. Sie heißt anders. Mehr hat mir niemand gesagt, und sie sagt es auch nicht. Auf der Liste für heute Nacht steht sie nicht. Ich wollte nur, dass du sie siehst, bevor es schnell gehen muss.
+! mondfeld
+:drueben
+{wenn hier.mond_kind}{dann gerettet +3, ruf_grund -1, nerven -1}
+{wenn hier.mond_julien}{dann gerettet +2, schuld +1, ruf_grund +1}
+{wenn hier.mond_koffer}{dann gerettet +2, schuld +1, ruf_grund +2}
+@ kueche nacht +tisch | toinette42 l muede | du r muede
+> Um vier sitzt ihr wieder in der Küche. Auf dem Tisch steht noch der Teller von der Suppe.
+{wenn hier.mond_kind}> Die beiden Koffer habt ihr in Bonnets Ofen verbrannt, Blatt für Blatt, es hat zwei Stunden gedauert. Bonnet hat zugesehen und nichts gefragt. Die Liste mit den elf Adressen hast du zuletzt hineingelegt.
+{wenn hier.mond_kind}toinette42: Sie ist die Leiter hinaufgeklettert, als hätte sie das geübt. Und oben hat sie sich hingesetzt und die Hände in den Schoß gelegt, wie in der Schule.
+{wenn hier.mond_julien}@ kueche nacht +tisch | julien42 l lacht | toinette42 ml muede | du r muede
+{wenn hier.mond_julien}julien42: Vier Wochen. Was sind vier Wochen? Ich zieh um, ich funk nur noch kurz, und nie zweimal vom selben Dach.
+{wenn hier.mond_julien}> Er isst die kalte Suppe auf, die das Mädchen übrig gelassen hat. Ohne den Schal sieht er aus wie fünfzehn.
+{wenn hier.mond_koffer}@ kueche nacht +tisch | colette42 l schlaf | toinette42 ml muede | du r muede
+{wenn hier.mond_koffer}> Das Mädchen ist am Tisch eingeschlafen, den Kopf neben dem Teller. Um Mitternacht hat es unter einem Flügel gestanden, so nah, dass der Wind ihm die Mütze vom Kopf genommen hat. Die Mütze liegt noch auf dem Feld.
+{wenn hier.mond_koffer}toinette42: Dann bleibt sie eben meine Nichte. Ich muss ihr nur Grenoble beibringen.
+{wenn hier.mond_kuh}> Der Brigadier ist am Sonntag in der Kirche. Er setzt sich eine Bank vor euch und dreht sich nicht um.
+{wenn hier.mond_spuren}> Der Hauptmann aus Bourg war um sieben da. Er hat fünf Kühe gesehen und ein zertrampeltes Feld und ist frühstücken gegangen.
+{wenn hier.mond_spurda}> Am Morgen stehen zwei Striche im Stoppelfeld, vierzehn Zentimeter breit und schnurgerade, und am Ende ein Kringel. Der Hauptmann aus Bourg lässt sie fotografieren. Das Feld steht jetzt in einer Akte.
+{dann folge mond46 1946-05..1949}
+-> nachwort
+:leer
+{dann ruf_grund -1, nerven +1, schuld +1}
+@ wege nacht | toinette42 l +lampe | colette42 ml | julien42 m muede | du r nah mantel
+> Irgendwo über euch hat einer drei Stunden lang mit der Karte auf den Knien hierhergefunden, und jetzt fliegt er drei Stunden zurück. Den ganzen Weg über besetztes Land, allein, für nichts.
+toinette42: In vier Wochen ist wieder Mond.
+> In vier Wochen regnet es. Armand kommt über Spanien heraus, zu Fuß. Das Mädchen bleibt bei Toinette. Julien zieht um, zweimal, und funkt weiter.
+{dann mond_leer, folge mond46 1946-05..1949}
+-> nachwort
+:gefasst
+{dann nerven +2}
+{wenn hier.mond_kind}{dann gerettet +3, ruf_grund -1}
+{wenn hier.mond_julien}{dann gerettet +2, schuld +1}
+{wenn hier.mond_koffer}{dann gerettet +2, schuld +1}
+@ amt nacht +schreibtisch | gend42 l muede | du r
+> Die Wache hat einen Schreibtisch, eine Pritsche und einen Ofen. Der Brigadier schreibt deinen Namen in ein Buch, den falschen, und fragt, was du auf dem Feld gesucht hast.
+gend42: Schreiben wir: ein Schaf.
+> Er schreibt „Schaf“. Dann sieht er lange auf das Wort.
+{wenn hier.mond_ab}gend42: Der Junge will ein Flugzeug gesehen haben. Ich habe ihm gesagt, dass er zu viel Mondlicht verträgt oder zu wenig. Um sechs ist hier niemand, da hole ich Brot. Die Tür klemmt, man muss sie anheben.
+{wenn !hier.mond_ab}gend42: Heute Nacht ist einer dreimal über uns gekreist und wieder weggeflogen. Das hat bestimmt nichts mit dem Schaf zu tun. Um sechs ist hier niemand, da hole ich Brot. Die Tür klemmt, man muss sie anheben.
+{wenn !hier.mond_ab}{dann mond_leer, schuld +1}
+{dann folge mond46 1946-05..1949}
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Bei Vollmond landeten Lysander der Royal Air Force auf Feldern in Frankreich, unbewaffnet, mit einem einzigen Mann, der nach Karte und Uhr flog. Drei Taschenlampen bildeten ein L auf dem Kopf, ungefähr hundertvierzig Meter lang, und vorher musste der verabredete Buchstabe stimmen. Am Boden blieben sie selten länger als drei Minuten. Nasse Wiesen waren gefährlicher als Gendarmen. Insgesamt brachten sie 101 Menschen hinein und 128 heraus.
+> In der Nacht zum 26. August 1942 begann in der unbesetzten Zone die große Razzia auf ausländische Juden. In das Lager von Vénissieux bei Lyon kamen über tausend Menschen. Helfer um den Priester Alexandre Glasberg und das Kinderhilfswerk OSE brachten in der Nacht zum 29. August 108 Kinder heraus und versteckten sie. 545 Menschen wurden ausgeliefert und deportiert.
+> Deutsche Peilwagen mit französischen Kennzeichen suchten seit dem Spätsommer 1942 im Süden nach Funkern, mit Erlaubnis der Regierung in Vichy.
+> Toinette, Julien, Armand, das Mädchen, der alte Bonnet, die Gendarmen und dieses Feld sind erfunden. Dass eines der Kinder ausgeflogen wurde, ist nicht bekannt. Das Feld ist im Spiel kürzer, als es sein müsste.
 ` },
 { id: 'schule_im_wald', art: 'fest', zeit: '1942-12..1943-06', bei: 'res43', held: 'alle', t: `
 @ wald | poilu l +gewehr schieber | poilu 32 weit schieber | poilu 44 weit schieber | du r
