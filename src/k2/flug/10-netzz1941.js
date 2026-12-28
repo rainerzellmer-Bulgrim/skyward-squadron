@@ -5,7 +5,7 @@
    Zeichen der Zeit: Balkenkreuz und Hakenkreuz mit weißem Rand; roter Stern mit dünnem Rand auf Flächen, Rumpf und Leitwerk; amerikanischer weißer Stern auf blauem Grund, noch ohne Balken (bis Juni 1943). */
 /* Farben der Landschaften: Wüste im Herbst, Steppe unter Schnee, Hochland in den Abruzzen Mitte September (gelbes Gras) */
 FARBEN.wueste = { ...FARBEN.kreta, himmel: '#8fb0b4', dunst: '#ecdcb8', gras: '#cdb27c', wiese: '#d2b880', stoppel: '#d8bf86', saat: '#cfb57e', heide: '#c9ac74', acker: '#c6a76e', kartoffel: '#b9a070', sand: '#ead7a8', wald: '#8f8a5a', laub: '#9a945e', nadel: '#8f8a5a', strasse: '#c2ab82', weg: '#d6bf90', wasser: '#5a98a2', ort: '#d9c598', hof: '#dcc89a', schatten: '#8a7f86' };
-FARBEN.steppe = { ...FARBEN.schnee, dunst: '#d3d6d8', wolke: '#dfe0de', schnee: '#e6e6e2', acker: '#cbc6ba', weg: '#c8c2b4', strasse: '#c3bbaa' };
+FARBEN.steppe = { ...FARBEN.schnee, dunst: '#dfe4e8', wolke: '#e4e7e8', licht: '#fdfcfb', schnee: '#f1f3f4', wiese: '#e9edf0', gras: '#e6eaec', stoppel: '#dfdfd8', acker: '#d3d2cb', weg: '#d2d0c8', strasse: '#c9c5ba' };
 FARBEN.hochland = { ...FARBEN.almen, wiese: '#b3a86c', gras: '#aea567', stoppel: '#bfb27a', heide: '#a99a68', saat: '#b6aa70', acker: '#a8946a', fels: '#a39a8c' };
 const SOW41 = ['#4d5a3c', '#39422f'], SAND41 = '#c0a574', WEISS41 = '#d3d2ca', HELL41 = '#8fa6ad';
 /* Ziffern und Buchstaben aus Strichen, an beide Rumpfseiten. x halbe Breite dort, y Mitte, z Unterkante, h Höhe */

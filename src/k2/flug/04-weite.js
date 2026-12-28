@@ -7,7 +7,7 @@
      sporn { ab, bis km/h } ein Strahlflugzeug mit Spornrad: Der Strahl trifft die Bahn, das Höhenruder greift nicht. Erst ein kurzer Tritt auf die Bremse zwischen ab und bis hebt den Schwanz
      flamme 2.6 das Triebwerk geht aus, wenn der Hebel in kürzerem Abstand zweimal bewegt wird; „NEU ZÜNDEN“ braucht Fahrt
      zapf { n Liter je Sekunde, l Liter im Tank, s Sekunden Flug bei vollem Tank } am Boden Benzin abgeben: Knopf halten (Feld zapfen), es fehlt nachher in der Luft
-   Wörter — tu: roehren an|aus · fuehrt an|aus · paar an|aus · lockt name|du · schwerer 1.15 (so viel schwerer als vorgesehen: Fahrt, Rollstrecke und Steigen ändern sich) · zapfen an|aus · menschen art x y h k n (Leute an der Maschine, nur Bild)
+   Wörter — tu: roehren an|aus · fuehrt an|aus · paar an|aus · lockt name|du · schwerer 1.15 (so viel schwerer als vorgesehen: Fahrt, Rollstrecke und Steigen ändern sich) · zapfen an|aus · vorn name rechts vorn [Grad] (stellt eine Figur vor die eigene Maschine, Meter nach rechts und nach vorn) · gehvorn name rechts vorn Tempo (schickt sie dorthin)
      wann: echo 3 (so lange ein Ziel in den Röhren) · echonah 200 · gerade 12 (so lange fliegt der Geführte richtig) · geklebt (der Schwanz ist noch unten) · flammaus · zapfl 400 (so viele Liter abgegeben) */
 const KLAR43 = ['einhundert', 'zweihundert', 'dreihundert', 'vierhundert', 'fünfhundert', 'sechshundert', 'siebenhundert', 'achthundert', 'neunhundert'];
 const weitZahl = d => d < 950 ? KLAR43[lage(Math.round(d / 100) - 1, 0, 8)] : (d / 1000).toFixed(1).replace('.', ',') + ' Kilometer';
@@ -48,6 +48,7 @@ function weitTick(S, E, dt) {
 function weitMach(S, w, r, n) {
   const an = r[0] === 'an' ? 1 : 0; switch (w) {
     case 'roehren': S.roehr = an; if (S.li) { S.li.t = 1; S.li.weg = 1; } return 1; case 'fuehrt': S.fuehrt = an; return 1; case 'paar': S.paar = an; return 1; case 'lockt': S.lockt = r[0]; return 1; case 'schwerer': schwerer(S, n[0]); return 1; case 'zapfen': S.zapfen = an; if (!an) S.zapft = 0; return 1;
+    case 'vorn': case 'gehvorn': { const p = S.p, c = Math.cos(p.k), s = Math.sin(p.k), x = p.x + n[1] * c + n[2] * s, y = p.y - n[1] * s + n[2] * c; if (w === 'vorn') S.figuren[r[0]] = { ...S.D.figuren[r[0]], x, y, k: p.k + (n[3] ?? 180) * RAD, n: r[0] }; else if (S.figuren[r[0]]) { const f = S.figuren[r[0]]; f.zu = [x, y]; f.tempo = n[3] || f.tempo || 1.5; } return 1; }
   }
 }
 function weitGilt(S, w, r, n) { switch (w) { case 'echo': return (S.li?.da || 0) >= n[0]; case 'echonah': return !!S.li?.z && S.li.z.d < n[0]; case 'gerade': return (S.fu?.gut || 0) >= n[0]; case 'geklebt': return !!S.p.klebt; case 'flammaus': return S.p.kraft <= 0 && S.er.flammaus !== undefined; case 'zapfl': return (S.zapfl || 0) >= n[0]; } }

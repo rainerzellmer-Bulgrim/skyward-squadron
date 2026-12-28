@@ -55,7 +55,7 @@ Object.assign(BAU, {
   },
   /* Ju 52/3m im Truppendienst: getarnt, ohne Kabinenfenster zum Hinausträumen, Balkenkreuze. tuer: rechte Ladetür offen, kiste: Bombenkisten in der Tür */
   ju52k(N, o) {
-    const r = BAU.ju52(N, { ...o, rumpf: o.rumpf || '#525f47', f: o.f || '#4c5943', leitz: 0 }), F = { spann: 14.62, vorn: gerade(0, 2.2, .24, 2.05, 1, .32), hinten: gerade(0, -2.35, .24, -2.2, 1, -1.32), hoch: u => 1.9 + 1.5 * u }; flaeche37(N, F, 10.4, {}); for (const s of [1, -1]) kreuzSeite(N, s * .7, -5.6, 2.72, .52, s, 2); hk40(N, -11.05, 4.1, .34); if (o.tuer) { N.kasten(.9, -3.4, 2.3, .06, 1.9, 1.3, rgb_('#1f1d1c')); if (o.mann) flieger3(N, .95, -3.3, 2.5, { jacke: '#5c6150', haube: '#4b5346' }); } N.kasten(0, -5.4, 3.5, .8, .8, .22, rgb_('#2f2c2a')); return r;
+    const r = BAU.ju52(N, { ...o, rumpf: o.rumpf || (o.weiss ? '#b9bdb6' : '#525f47'), f: o.f || (o.weiss ? '#b0b5ae' : '#4c5943'), leitz: 0 }), F = { spann: 14.62, vorn: gerade(0, 2.2, .24, 2.05, 1, .32), hinten: gerade(0, -2.35, .24, -2.2, 1, -1.32), hoch: u => 1.9 + 1.5 * u }; flaeche37(N, F, 10.4, {}); for (const s of [1, -1]) kreuzSeite(N, s * .7, -5.6, 2.72, .52, s, 2); hk40(N, -11.05, 4.1, .34); if (o.tuer) { N.kasten(.9, -3.4, 2.3, .06, 1.9, 1.3, rgb_('#1f1d1c')); if (o.mann) flieger3(N, .95, -3.3, 2.5, { jacke: '#5c6150', haube: '#4b5346' }); } N.kasten(0, -5.4, 3.5, .8, .8, .22, rgb_('#2f2c2a')); return r;
   },
   /* Bücker Bü 131 „Jungmann“: kleiner Doppeldecker mit gepfeilten Flächen, zwei offene Sitze, Reihenmotor hängend */
   bue131(N, o) {
