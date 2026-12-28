@@ -22,6 +22,7 @@ const LUEGE = f => `
 `;
 K2.akt({ nr: 13, titel: 'Der Fragebogen', zeit: '1945-06..1955', frage: 'Bemerkungen',
 fakten: {
+  geige_zurueckgeschickt: 'Du hast Kreidler den Stimmstock nach Mittenwald geschickt.', geige_hingebracht: 'Du hast Kreidler den Stimmstock selbst nach Mittenwald gebracht.', geige_neu: 'Du hast für Kreidlers Geige einen Stimmstock geschnitten, krumm und zu lang, und er hat gepasst.', geige_verloren: 'Du hast Kreidler geschrieben, dass der Stimmstock im Lager geblieben ist.',
   mond_wahr: 'Du hast Lotte aus Mannheim geschrieben, dass ihre Mutter nicht zurückkommt.', mond_zettel: 'Du hast Lotte aus Mannheim nur geschrieben, was auf dem Zettel ihrer Mutter stand.',
   posten_schein: 'Du hast für den Wachtmeister unterschrieben, der in der Rosenstraße an der Tür stand.', posten_tuer: 'Du hast aufgeschrieben, dass der Wachtmeister Rautenberg die Tür der Rosenstraße bewacht hat.', posten_beides: 'Du hast über den Wachtmeister Rautenberg beides aufgeschrieben, den Schlüssel und die Tür.',
   tueren_zuletzt: 'Auf einer Karteikarte im Jüdischen Krankenhaus steht, wer die Verschwundenen zuletzt gesehen hat: du.', tueren_hut: 'Die Tochter des Justizrats in Haifa weiß jetzt, dass ihr Vater den Hut aufhatte.', peter_zeuge: 'Du hast Peter Marcus bezeugt, dass er zwei Jahre lang verborgen gelebt hat.',
@@ -1804,6 +1805,40 @@ georg46: Und dreimal die Tür wieder zugemacht.
 ?> Nach sechs Wochen kommt eine Karte. „Ich habe es mir gedacht, weil sie immer pünktlich war. Ich habe geschimpft, wie es auf dem Zettel steht. Es ging ganz gut.“ [mond_kind | mond_julien ? Es ist auf Englisch, und du schlägst zwei Wörter nach. | Sie hat es auf Deutsch geschrieben, mit nur einem Fehler.]
 ? Nur, was auf dem Zettel steht. Das andere schreibst du Toinette, damit es ihr jemand sagt, der dabei im Zimmer ist. {mond_zettel}
 ?> Lotte schreibt zurück: „Danke. Ich weiß jetzt, dass Sie mir etwas nicht geschrieben haben, weil Sie so höflich waren. Toinette hat meine Hand gehalten. Das war besser als ein Brief.“
+` },
+{ id: 'geige47', ort: 'Post aus Mittenwald', art: 'folge', zeit: '1947-02..1949', wenn: '!bei.haft', t: `
+= brief
+@ stube +tisch | kreidler47 mr nah +brief
+> Der Brief ist in ein Stück Notenpapier gefaltet, weil es kein anderes gab. Die Schrift ist die von einem, der den Stift mit drei Fingern hält.
+~ Lieber Wieland, ich lebe, und die Hände auch, bis auf zwei Finger, die man für Geigen nicht unbedingt braucht. [kam.bao ? Ich bin damals im Oktober zwei Stunden nach dir hinübergegangen, durch dieselbe Lücke. | Ich bin damals im Oktober noch in derselben Nacht hinübergegangen, durch unsere Lücke.] Dann vier Jahre Bäume gefällt, hinter Kirow. Schöne Fichten haben die.
+~ Ich baue wieder eine. Decke Fichte, Boden Ahorn, alles, wie es sein soll. [geige_holz ? Nur der Steg ist aus einem Brettchen Kiefer, schlecht getrocknet und mit einem Nagelloch darin. Ich habe es durch vier Lager gebracht, weil keiner Kiefer stiehlt. Jeder im Ort lacht mich aus, und ich sage nicht, wovon es der Deckel war. | Nur gesungen hat sie noch nicht.]
+~ Dem Ott habe ich geschrieben. Er ist Notar in Kempten. Ich habe gefragt, ob er noch weiß, wie die zwölf geheißen haben. Er antwortet, er könne sich an keine Straße erinnern.
+{wenn geige_frei}~ Ich denke manchmal, dass sie im Wald angekommen sind. Ich stelle mir vor, dass das Mädchen jetzt vierzehn ist und mit seinen Lehrern streitet.
+{wenn !geige_frei}~ Das Mädchen wäre jetzt vierzehn. Ich weiß nicht mehr als du.
+~ Weswegen ich schreibe: Ich habe elf Stimmen für sie geschnitten, und keine passt. Dann ist mir eingefallen, dass du noch meine hast. Kreidler
+{wenn kam.lag43 | kam.bao | kam.bao44 | kam.kz44}-> weg
+@ stube abend +tisch | du mr nah muede
+> Das Stäbchen liegt in der Schublade bei den Knöpfen. Du hast es [geige_zehen ? im Lazarett unter der Zunge gehabt und | drei Kommandos und] eine Entlausung lang in der Faust, und du hast es nie jemandem erklärt.
+?? Kreidler wartet darauf. Was machst du?
+? Du wickelst es in Watte und schickst es ihm. {geige_zurueckgeschickt, nerven -1}
+?> Im Frühjahr kommt eine Karte. „Sie klingt. Wonach, kann ich dir nicht sagen, nach Schnee vielleicht. Eine Musikschülerin hat sie gekauft, auf Raten. Sie weiß von nichts, und das ist mir recht.“
+? Du fährst hin und bringst es ihm selbst. {geige_hingebracht, nerven -2} -> da
+-> ende
+:da
+@ werkstatt | kreidler47 l +geige | geigerin47 ml | du r mantel
+> Zwei Tage im Zug, der zweite auf einem Trittbrett. In der Werkstatt riecht es nach Leim. Kreidler nimmt das Stäbchen, dreht es im Licht und schiebt es mit einem krummen Draht durch das Schallloch, und er braucht dafür so lange, dass keiner von euch atmet.
+> Dann klopft er mit dem Knöchel auf das Holz und legt das Ohr daran. Du merkst, dass du auf seine Füße siehst.
+kreidler47 (froh): Und jetzt kommt der Teil, wo es nicht knallt.
+> Eine Schülerin spielt einen Walzer darauf. Beim dritten Takt seht ihr euch an, und dann hört ihr beide bis zum Schluss zu, auch über die Stelle hinweg, an der der andere damals nie vorbeigekommen ist.
+-> ende
+:weg
+@ stube abend +tisch | du mr nah muede
+> Du hast es nicht mehr. [kam.lag43 ? In Buchenwald haben sie dir alles abgenommen, den Ring, den Gürtel und ein Stäbchen Holz, das der Schreiber lange angesehen und dann in den Ofen geworfen hat. | Bei der ersten Durchsuchung in der Gefangenschaft hat ein Junge mit Pelzmütze es herausgeholt, daran gerochen und sich damit die Zähne geputzt.]
+?? Kreidler wartet darauf. Was antwortest du ihm?
+? Du schreibst ihm, wie es war. {geige_verloren, nerven +1}
+?> „Macht nichts“, schreibt er. „Ich nehme die elfte. Sie klingt ein bisschen heiser, aber sie klingt. Dass du es mir geschrieben hast, statt nichts zu sagen, das kenne ich sonst von keinem aus der Zeit.“
+? Du schneidest ihm eine neue, aus dem Bein eines alten Küchenhockers. {geige_neu, nerven -1}
+?> „Zu lang, krumm gesägt und die falsche Sorte Holz“, schreibt er zurück. „Ich habe sie auf der einen Seite abgenommen und auf der anderen. Jetzt steht sie drin. Ich kann dir nicht erklären, warum diese Geige klingt.“
 ` },
 ] });
 })();

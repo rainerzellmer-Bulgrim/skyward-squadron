@@ -182,8 +182,18 @@ einsaetze: {
       { g: .5, aus: 'leer', w: 'mond_falsch', zahl: { schritte: 150, sekunden: 0, gepaart: 1 }, t: 'Du gibst das Zeichen dem Falschen, zwei Motoren, viel zu hoch. Als das richtige Flugzeug kommt, zittern dir die Finger, und aus dem L wird zweimal etwas anderes. Er kreist, er wartet, und dann wird der Ton dünner.' },
       { g: .5, aus: 'gefasst', w: 'mond_name, mond_kind, mond_ab', zahl: { schritte: 144, sekunden: 95, gepaart: 0 }, t: 'Er wendet nach der falschen Seite und steckt bis zur Achse fest, und ihr schiebt zu viert. Eineinhalb Minuten steht er da, dann ist er fort, mit dem Kind. Du auch beinahe. An der Hecke sagt jemand „Halt“, und du bist zu müde zum Rennen.' },
     ] },
+  geige: { modul: 'boden', n: 'Der Geigenbauer', art: 'Einsatz zu Fuß', wahl: ['Selbst hinausgehen.', 'Nur erzählen lassen.'], laedt: 'Kreidler bricht einen Stab über dem Knie auf die richtige Länge …', probe: { stn: 'strf', hat: 'fakt', d: '1942-02-18' }, schluss: 'Im Leben von Hannes Wieland liegt danach ein Stäbchen Fichtenholz in seiner Brusttasche. Jahre später fragt jemand danach.', meldet: 'geige_zwoelf geige_elf geige_weniger geige_frei geige_weiter geige_zurueck geige_gemeldet geige_gross geige_holz geige_ehrlich geige_zehen',
+    raffer: [
+      { g: 1.6, aus: 'drueben', w: 'geige_zwoelf, geige_ehrlich, geige_frei, geige_holz, geige_gross', zahl: { heil: 12 }, t: 'Du klopfst drei Stunden lang, und der Boden antwortet. Steine sagen fast nichts. Kästen brummen. Drüben übt einer auf der Ziehharmonika, und wenn er absetzt, liegt ihr still. Hinter dem Wrack brummt es tief und lange, eine große für Panzer. Menschen trägt sie, einen Lastwagen nicht. Du sagst nichts, und Kreidler sagt auch nichts. Um sechs reicht der rote Faden bis zum Haselstrauch. Dann gehst du zurück und holst zwölf Menschen, und sie gehen hinter dir her, jeder in deiner Spur, bis die Lehrerin zwölf sagt. Den Obergefreiten mit dem Gewehr hält der Schnee fest: Er weiß nicht, wo man hintreten darf, und ihr sagt es ihm nicht. Links im Wald ruft die Lehrerin ein Wort. Niemand schießt.' },
+      { g: 1.2, aus: 'drueben', w: 'geige_elf, geige_weiter, geige_gemeldet, geige_holz', zahl: { heil: 11 }, t: 'Du klopfst drei Stunden lang, und der Boden antwortet. Hinter dem Wrack steckst du ein Fähnchen auf eine große, die für Panzer gedacht ist. An einer anderen Stelle hast du gezögert und bist weitergegangen, weil es für dich gereicht hat. Als du mit den zwölf zurückkommst, reicht es an dieser Stelle nicht. Danach ist es so still, dass man den Schnee fallen hört. Die Lehrerin sagt: elf. Am Haselstrauch zeigt der Obergefreite nach vorn, und Kreidler geht vor ihnen her und klopft, zwei Kilometer weit.' },
+      { g: .8, aus: 'drueben', w: 'geige_zwoelf, geige_zurueck, geige_gemeldet', zahl: { heil: 12 }, t: 'Um sechs reicht der rote Faden bis zum Haselstrauch. Nur hinter dem Wrack steckt ein Fähnchen, auf einer großen für Panzer. Du holst zwölf Menschen aus dem Graben und führst sie hinüber, und keiner tritt daneben. Dann stehen sie da, und niemand weiß, wohin mit ihnen. Du führst sie zurück ins Dorf, am selben Faden. Die Lehrerin sagt, nächste Woche gebe es eine andere Straße.' },
+      { g: .5, aus: 'drueben', w: 'geige_weniger, geige_frei, geige_ehrlich', zahl: { heil: 9 }, t: 'Der rote Faden liegt an drei Stellen zu nah. Kreidler hat es dir gesagt, und du hast auf die Uhr gesehen. Dann gehen zwölf Menschen in deiner Spur, und die Lehrerin zählt, erst elf, dann zehn, dann neun. Am Haselstrauch schickst du die neun nach links in den Wald. Der Obergefreite sieht auf seine Stiefel und bleibt stehen.' },
+      { g: .6, aus: 'verwundet', w: 'geige_elf, geige_zehen', zahl: { heil: 11 }, t: 'Hinter der Baumsperre machst du drei Schritte, ohne zu klopfen, weil die ersten zwei gut gegangen sind. Du hörst ein kleines Klicken, wie von einer Brotdose. Dann liegst du auf dem Rücken im Schnee, und Kreidler sagt, dass du nicht hinsehen sollst.' } ] },
 },
 fakten: {
+  geige_zwoelf: 'Bei Welikije Luki gingen am 18. Februar 1942 zwölf Menschen an deinem roten Faden über eine verminte Straße, und alle kamen an.', geige_elf: 'Bei Welikije Luki gingen am 18. Februar 1942 zwölf Menschen an deinem roten Faden über eine verminte Straße, und elf kamen an.', geige_weniger: 'Bei Welikije Luki gingen am 18. Februar 1942 zwölf Menschen an deinem roten Faden über eine verminte Straße, und mehrere kamen nicht an.',
+  geige_frei: 'Du hast sie in den Wald geschickt, zu ihren eigenen Leuten.', geige_weiter: 'Du hast sie weitergehen lassen, vor der Kompanie her, wie es befohlen war.', geige_zurueck: 'Du hast sie ins Dorf zurückgeführt.', geige_gemeldet: 'Auf der Panzermine in der Straße nach Norden steckte dein Fähnchen.', geige_gross: 'Du hast die Panzermine gehört und nichts gesagt. Um halb acht fuhr der erste Lastwagen.', geige_holz: 'Du hast eine Mine aus dem Schnee genommen. Das Brettchen vom Deckel hat Kreidler eingesteckt.',
+  geige_ehrlich: 'Du hast der Lehrerin gesagt, dass du nicht weißt, ob es reicht.', geige_zehen: 'Am 18. Februar 1942 hast du bei Welikije Luki drei Zehen verloren.', geige_stimme: 'In deiner Brusttasche lag seit Februar 1942 der Stimmstock einer Geige.',
   mond_name: 'Du hast einem Mädchen aus Mannheim deinen richtigen Namen in die Hand geschrieben.', mond_kind: 'In der Lysander ist ein Kind geflogen, und zwei Koffer sind dageblieben.', mond_koffer: 'Zwei Koffer sind nach England geflogen, und das Kind ist dageblieben.', mond_julien: 'Der Funker Julien hat seinen Platz im Flugzeug dem Mädchen überlassen, und du hast ihn beim Wort genommen.', mond_falsch: 'Du hast das Zeichen dem falschen Flugzeug gegeben.', mond_kuh: 'Als die Gendarmen kamen, hattest du eine Kuh am Strick.', mond_spuren: 'Die Radspuren im Stoppelfeld haben fünf Kühe ausgetreten.', mond_spurda: 'Im Stoppelfeld sind Radspuren geblieben, und der Hauptmann aus Bourg hat sie fotografiert.', mond_ab: 'Von deinem Feld bei Lyon ist ein englisches Flugzeug gestartet.', mond_leer: 'Das Flugzeug aus England ist umgekehrt, ohne zu landen.',
   rosen_schluessel: 'An der Tür der Rosenstraße hast du nach dem Wohnungsschlüssel gefragt. Er kam mit einem roten Faden aus Doras Mantel zurück.', rosen_karte: 'Dora hat dir aus der Rosenstraße auf die Kartoffelkarte geschrieben: „Stehen geht.“', rosen_da: 'Du hast erfahren, dass Dora in der Rosenstraße 2 war.', rosen_alte: 'In der Bombennacht vom 1. März 1943 hast du in der Rosenstraße einer alten Frau aufgeholfen, die auf dem Pflaster betete.', rosen_sand: 'Du hast den Brandstab vor der verschlossenen Tür der Rosenstraße mit Sand gelöscht.', rosen_fenster: 'Während draußen Bomben fielen, hast du mit Dora durch ein vergittertes Fenster gesprochen.', rosen_aufbrechen: 'Du wolltest die Tür in der Rosenstraße aufbrechen. Dora hat Nein gesagt.', rosen_gehoert: 'Dora hat euch drinnen gehört. Sie haben gezählt, wie viele ihr wart.', rosen_hand: 'Du hast durch das Gitter Doras Hand gehalten, bis der Angriff vorbei war.', rosen_geholt: 'Du hast die Frauen aus den Seitenstraßen zurück vor das Haus geholt.',
   rosen_leer: 'Als mit Schüssen gedroht wurde, hat sich die Rosenstraße geleert. Am Nachmittag standen alle wieder da.', rosen_mit: 'Du bist in der Rosenstraße festgenommen worden, für eine Nacht.', rosen_gesagt: 'Du hast Frau Kutzner gesagt, dass man ihren Mann fortgebracht hat.', rosen_verschwiegen: 'Du hast Frau Kutzner nicht gesagt, dass man ihren Mann fortgebracht hat.',
@@ -315,9 +325,9 @@ strf: { n: 'Strafbataillon', zeit: '1941-06-22..1942-10', ort: 'Welikije Luki', 
 > Es sind mehrere Meldungen, die jemand gesammelt hat, eine Bemerkung hier, eine nicht gemeldete Beobachtung dort. Das Kriegsgericht braucht elf Minuten. Das Wort heißt „Wehrkraftzersetzung“, und das Urteil heißt Strafbataillon.
 @ schnee | unteroffizier l weit | du mr feldgrau feld | landser r weit
 > Man hat dir das Fliegerabzeichen abgenommen und eine Schaufel gegeben. Ihr räumt Minen. Es gibt für zwölf Mann ein Suchgerät, und die Batterie ist leer.`, weg: `
-@ graben schnee nacht | unteroffizier l muede | du mr feldgrau feld
-> Im Oktober 1942 seid ihr noch sechzehn. Der Unteroffizier hat früher Geigen gebaut und redet nur nachts. Zwischen euch und den Russen liegen zweihundert Meter und die Minen, die ihr selbst gezählt habt.
-unteroffizier: Morgen verlegen sie uns, nach Stalingrad. Wer da hinkommt, der bleibt da. Ich kenne die Lücken im Feld. Du auch.
+@ graben schnee nacht | kreidler42 l muede | du mr feldgrau feld
+> Im Oktober 1942 seid ihr noch sechzehn. [war.geige ? Kreidler redet nur noch nachts. | Der Unteroffizier heißt Kreidler, hat früher Geigen gebaut und redet nur nachts.] Zwischen euch und den Russen liegen zweihundert Meter und die Minen, die ihr selbst gezählt habt.
+kreidler42: Morgen verlegen sie uns, nach Stalingrad. Wer da hinkommt, der bleibt da. Ich kenne die Lücken im Feld. Du auch.
 > Mehr sagt er nicht. Ihr seht beide hinüber, wo jemand auf einer Ziehharmonika übt, immer dieselbe Stelle.
 ?? Was machst du in dieser Nacht?` },
 stal: { n: 'Stalingrad, Luftbrücke', zeit: '1942-11-23..1943-02', ort: 'Tazinskaja', bei: 'front2 transport2 flug soldat osten', tuer: 'Nachschub nach Stalingrad fliegen.', ruf: 'Die Armee an der Wolga steht am Ende einer einzigen Bahnlinie. Was fehlt, sollen Flugzeuge bringen.', dann: 'stalingrad, nerven +2', weiter: 'rv ost44 norm stab44 bao', zuege: 3, t: `
@@ -377,7 +387,8 @@ bao: { n: 'Nationalkomitee', zeit: '1943-02..1943-06', ort: 'Krasnogorsk', bei: 
 @ lager +tisch | offizier l muede | russe ml | du r
 {wenn kam.kess}> Sie wollten in Stalingrad einen lebend haben, um ihn auszufragen. Danach kamen drei Lager und ein Güterwagen ohne Ofen. Im Frühjahr 1943 fragt dich jemand auf Deutsch, was du von Hitler hältst.
 {wenn !kam.sugef & !kam.strf & !kam.kess}> Drei Lager und ein Winter. Dann fragt dich jemand auf Deutsch, was du von Hitler hältst.
-{wenn kam.strf}> Zweihundert Meter durch das Minenfeld, und dann rufst du das eine russische Wort, das der Geigenbauer dir beigebracht hat. Sie schießen nicht. Drei Monate später fragt dich in einem Lager bei Moskau jemand auf Deutsch, was du von Hitler hältst.
+{wenn kam.strf & geige_frei}> Zweihundert Meter durch das Minenfeld, und dann rufst du das Wort, das die Lehrerin im Februar in den Wald gerufen hat: Swoi. Wir gehören zu euch. Es stimmt nicht, und sie hören es an der Aussprache. Sie schießen trotzdem nicht. Drei Monate später fragt dich in einem Lager bei Moskau jemand auf Deutsch, was du von Hitler hältst.
+{wenn kam.strf & !geige_frei}> Zweihundert Meter durch das Minenfeld, und dann rufst du das eine russische Wort, das der Geigenbauer dir beigebracht hat. Sie schießen nicht. Drei Monate später fragt dich in einem Lager bei Moskau jemand auf Deutsch, was du von Hitler hältst.
 > Kriegsgefangene Generale und Gefreite an einem Tisch mit geflohenen Schriftstellern, das gibt es nur hier. Man legt euch einen Aufruf gegen Hitler vor. Die Fahne darüber ist schwarz-weiß-rot, das sollte die Generale beruhigen.`, weg: `
 @ lager +tisch | russe l | du mr | offizier r muede
 > Im Sommer 1943 ist aus dem Zuhören etwas mit Statuten geworden, das Nationalkomitee Freies Deutschland. Die Generale streiten über die Reihenfolge der Unterschriften. Die Gefreiten unterschreiben und gehen essen.
@@ -1792,4 +1803,70 @@ held: Kohlen.
 > Am 27. Februar 1943 verhafteten Gestapo, SS und Polizei in Berlin über achttausend jüdische Menschen, die meisten an ihren Arbeitsplätzen. Vorher warnten Kollegen, Vorarbeiter und in einem Fall sogar ein Polizist. Rund viertausend entkamen zunächst. Mehr als die Hälfte von ihnen wurde später gefasst, etwa fünfzehnhundert erlebten in Berlin versteckt das Ende. Der Stern an der Wohnungstür, das Ausgangsverbot bei Nacht und das versiegelte Papier sind belegt. Das Jüdische Krankenhaus in der Iranischen Straße arbeitete bis zum Schluss.
 > Die Häuser in der Jagowstraße, alle Bewohner, Zoch, Hübner, Grabowski und die drei Verstecke sind erfunden.
 ` },
+{ id: 'geige', art: 'fest', zeit: '1942-02-18', bei: 'strf', t: `
+@ graben nacht mondlos schnee | ott42 l | kreidler42 m muede | du r feldgrau feld
+> Nördlich von Welikije Luki liegt ein Stützpunkt, und dort warten achtzig Mann seit vier Tagen auf Brot. Es gibt eine Straße dorthin. Auf den ersten hundertvierzig Metern hat jemand sie vermint, bevor der Schnee kam. Am Dienstag ist ein Lastwagen hineingefahren. Er steht noch da.
+ott42: Um halb acht geht der Nachschub hinüber. Um sieben gehen die Leute aus dem Dorf voraus, zwölf Stück. Danach ist die Straße geräumt, so oder so.
+> Er sagt es nicht böse. Er sagt es wie einer, der eine Rechnung vorliest, die ein anderer gemacht hat. Er ist vierundzwanzig und hat Rechtswissenschaft studiert.
+kreidler42: Herr Leutnant. Geben Sie mir bis sieben. Mich und den da.
+ott42: Das Suchgerät ist kaputt, Unteroffizier.
+kreidler42: Es findet auch nur Eisen. Die da draußen sind aus Kiefer.
+@ graben nacht mondlos schnee | kreidler42 l nah | du r feldgrau feld
+> Kreidler war Geigenbauer in Mittenwald, bis er in einem Wirtshaus gesagt hat, was er vom Endsieg hält. Wenn der Leutnant weg ist, holt er etwas aus der Brusttasche, ein Stäbchen Fichtenholz, so lang wie ein kleiner Finger.
+kreidler42: Das steht in jeder Geige. Zwischen der Decke und dem Boden, nur geklemmt, nicht geleimt. Nimm es heraus, und sie klingt wie eine Zigarrenschachtel. Wir sagen Stimme dazu. Die Franzosen sagen Seele.
+> Er kerbt das Stäbchen oben in einen Stab, so lang wie sein Bein. Unten soll man auf den gefrorenen Boden klopfen, oben das Ohr anlegen.
+kreidler42: Holz trägt den Ton. Und ein Kasten klingt wie ein Kasten, ob nun Musik drin ist oder zweihundert Gramm Sprengstoff. Ich hör sie noch, aber ich kann mich nicht mehr bücken, und die Finger sind erfroren. Du bist aus einer Motorenwerkstatt. Du hörst, wenn etwas nicht stimmt.
+@ graben nacht mondlos schnee | kreidler42 l nah | du r nah feldgrau feld
+> Dann fängt er an, seinen Pullover aufzuribbeln, vom linken Ärmel her. Die Wolle ist rot. Ein weißes Band würde im Schnee keiner sehen. Dein Weg muss morgen früh noch dort liegen, wenn die zwölf ihn gehen, und zwar genau.
+! geige
+:drueben
+@ schnee | lehrerin42 l weit | kreidler42 ml | du r nah mantel feld
+{wenn hier.geige_zwoelf}> Zwölf sind losgegangen, und zwölf sind angekommen. Für den Leutnant ist das eine geräumte Straße. Er macht einen Haken.
+{wenn hier.geige_elf}> Elf. Kreidler ist die Stelle noch einmal abgegangen und hat gesagt, sie sei schwer zu hören gewesen, eine Handbreit Eis darüber. Du weißt nicht, ob es stimmt oder ob er es für dich gesagt hat.
+{wenn hier.geige_weniger}> Du gehst den Faden später noch einmal ab und siehst, wo er zu nah liegt. Man sieht es bei Tag ganz leicht. Die Lehrerin hat dir nichts vorgeworfen. Sie hat dir die Namen gesagt, einen nach dem anderen, damit sie jemand weiß.
+{wenn hier.geige_zwoelf}{dann nerven -1}
+{wenn hier.geige_elf}{dann schuld +1, nerven +1}
+{wenn hier.geige_weniger}{dann schuld +3, nerven +3}
+{wenn hier.geige_frei}{dann gerettet +8, akte +1}
+{wenn hier.geige_weiter}{dann schuld +2}
+{wenn hier.geige_zurueck}{dann gerettet +2, schuld +1}
+{wenn hier.geige_frei}@ graben schnee | ott42 l zorn | mohr42 ml muede | kreidler42 mr | du r mantel feld
+{wenn hier.geige_frei}ott42: Wo sind die Leute, Mohr?
+{wenn hier.geige_frei}mohr42: Verlaufen, Herr Leutnant. Im Nebel.
+{wenn hier.geige_frei}> Es ist kein Nebel. Der Leutnant sieht Mohr an, dann Kreidler, dann dich, und du siehst, wie er ausrechnet, was eine Meldung ihn selbst kosten würde. Er schreibt: „Bei der Räumung abgängig.“ Hinter deinen Namen macht er einen Punkt, ganz klein.
+{wenn hier.geige_weiter}> Am Abend kommt Kreidler allein vom Stützpunkt zurück. Zwei Kilometer hat er abgeklopft, gebückt, obwohl er sich nicht bücken kann, und die Leute sind hinter ihm gegangen. Mehr erzählt er nicht. Am nächsten Tag schickt man sie auf die Straße nach Nowosokolniki. Da ist Kreidler nicht dabei.
+{wenn hier.geige_zurueck}> Zwei Wochen später gibt es wirklich eine andere Straße, bei einer anderen Kompanie. Kreidler erfährt es, weil der Samowar beim Tross steht und die Köche Tee darin machen.
+{wenn hier.geige_gemeldet}> Um halb acht fährt der erste Lastwagen hinüber. Bei deinem Fähnchen bremst er, fährt einen Bogen und hupt zweimal, das heißt danke. Der Fahrer heißt Behnke und bringt den achtzig ihr Brot.
+{wenn hier.geige_gross}@ schnee rauch | lkw 50 60 s70 | ott42 l | du r mantel feld muede
+{wenn hier.geige_gross}> Um halb acht fährt der erste Lastwagen hinüber. Du stehst im Graben und zählst mit. Hinter dem Wrack hört er auf zu fahren. Der Fahrer hieß Behnke. Am Abend vorher hat er Zigaretten verteilt.
+{wenn hier.geige_gross}ott42: Sie haben gesagt, die Straße ist frei!
+{wenn hier.geige_gross}kreidler42: Für Menschen, Herr Leutnant. Die war aus Holz. Die hört man nicht.
+{wenn hier.geige_gross}> Das Brot kommt an diesem Tag nicht an. Du weißt, was du getan hast. Ob es richtig war, fragst du Kreidler nicht, und er dich auch nicht.
+{wenn hier.geige_gross}{dann schuld +2, wissen +1}
+{wenn !hier.geige_gross & !hier.geige_gemeldet}> Um halb acht fährt der erste Lastwagen hinüber. Hinter dem Wrack liegt eine, die ihr nicht gehört habt, groß wie ein Koffer und ganz aus Holz. Zwölf Menschen sind darüber gegangen, und sie hat sie getragen. Den Lastwagen trägt sie nicht.
+-> stimme
+:verwundet
+{dann verwundet +1, nerven +1}
+@ lazarett nacht | kreidler42 l | du r liegt verband
+> Drei Zehen, links. Du bist danebengetreten, sagt Kreidler, eine Handbreit, sonst wäre es der Fuß gewesen. Der Arzt hat sie abgeschnitten, ohne dich zu fragen, und den Stiefel hast du behalten dürfen.
+{wenn hier.heil >= 12}kreidler42: Sie sind um sieben losgegangen, an deinem Faden, und wo er aufgehört hat, bin ich vor ihnen her. Alle zwölf. Das Mädchen hat gefragt, wem der Schuh gehört.
+{wenn hier.heil = 11}kreidler42: Sie sind um sieben losgegangen, an deinem Faden, und wo er aufgehört hat, bin ich vor ihnen her. Elf sind drüben. Frag mich nicht weiter.
+{wenn hier.heil < 11}kreidler42: Sie sind um sieben losgegangen, an deinem Faden. Er war zu kurz. Ich hab geklopft, so schnell ich konnte, aber hinter mir stand einer mit der Uhr. §§heil sind drüben.
+{wenn hier.heil < 11}{dann schuld +2, nerven +1}
+> Er bleibt noch eine Weile sitzen, mit einem Ärmel aus Wolle und einem aus Hemd.
+-> stimme
+:stimme
+@ graben nacht mondlos schnee | kreidler42 l nah | du r nah feldgrau [hier.geige_zehen ? barhaupt | feld]
+> In der Nacht, als sonst niemand wach ist, löst er das Stäbchen aus dem Stab und gibt es dir.
+kreidler42: Heb du sie auf. Ich verlier hier draußen alles, zuletzt die Finger. Wenn wir heimkommen, brauch ich sie wieder. Sie ist vierzig Jahre alt, so eine kriegst du nicht mehr.
+{dann geige_stimme, folge geige47 1947-02..1949}
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Die sowjetische Mine PMD-6 war ein Kistchen aus Holz mit einem Klappdeckel und zweihundert Gramm Sprengstoff. Ein bis zwölf Kilo Druck genügten. Metall war fast keines daran, darum fanden die Suchgeräte jener Jahre sie kaum. Auch die großen Minen gegen Panzer wurden aus Holz gebaut.
+> Deutsche Einheiten haben Einwohner über verminte Wege getrieben. Überlebende haben es bezeugt, es gibt Fotos, und es gibt Akten: Die 281. Sicherungsdivision befahl im Juli 1943, die Bevölkerung zum Minenräumen heranzuziehen. Sowjetische Kriegsgefangene mussten schon 1941 Minen räumen, auf Görings Anweisung.
+> Seit dem Frühjahr 1941 gab es die Bewährungstruppe 500 für verurteilte Soldaten. Dass sie bei Welikije Luki Minen räumte, ist nicht belegt.
+> In jeder Geige steht zwischen Decke und Boden ein Stäbchen aus Fichte. Es heißt Stimmstock oder Stimme, auf Französisch âme, die Seele. In Mittenwald baut man seit über dreihundert Jahren Geigen.
+> Kreidler, Leutnant Ott, Mohr, Behnke, die zwölf und ihr Dorf und Hannes' Weg sind erfunden. Dass jemand Minen nach dem Klang gesucht hat, auch.` },
 ] });
