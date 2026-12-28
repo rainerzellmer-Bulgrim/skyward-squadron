@@ -22,6 +22,8 @@ const LUEGE = f => `
 `;
 K2.akt({ nr: 13, titel: 'Der Fragebogen', zeit: '1945-06..1955', frage: 'Bemerkungen',
 fakten: {
+  minna_geflustert: 'Du hast Paul Kortmann zehn Jahre später noch einmal das eine Wort zugeflüstert.', minna_ruf: 'Du hast Paul Kortmann sein Wort quer durch einen vollen Saal zugerufen.', minna_buch: 'Paul Kortmann hat den Satz, bei dem der Vorhang fiel, in deiner Küche zu Ende gesagt.',
+  ruf_fragebogen: 'Uli Maurer hat in seinen Fragebogen geschrieben, dass er übergelaufen ist, und du hast es bezeugt.', ruf_fragebogen_nein: 'Uli Maurer hat in seinen Fragebogen geschrieben, er sei gefangen genommen worden.', ruf_heinz: 'Heinz Kadur lag 1943 drüben im Graben und hat dich gehört. Er ist nicht gekommen.',
   wem_brot: 'Kolb aus Jelabuga ist Bäcker geworden. An deinem Tisch hat er sich zur Wand gedreht und Namen gesagt.', wem_mutter: 'Du hast Kolbs Mutter erzählt, dass ihr Sohn gehungert hat und dass man ihm sein Brot stahl.', wem_mutter_leicht: 'Du hast Kolbs Mutter gesagt, ihr Sohn sei an einer Lungenentzündung gestorben, warm und satt.', riedl_gesagt: 'Du hast vor zweihundert Heimkehrern gesagt, wer in Jelabuga das Brot gestohlen hat.', riedl_geschwiegen: 'Du hast Hauptmann Riedl über Kameradschaft reden lassen.',
   zahlen_richtig: 'In dem Buch über die Luftbrücke steht seit 1951 eine Fußnote von dir, mit der richtigen Zahl.', zahlen_steht: 'In dem Buch über die Luftbrücke steht eine Zahl, die du gemeldet hast und die nicht stimmt.', zahlen_dorf: 'Du hast einem Historiker den Namen des Dorfes Kowylnaja gesagt.',
   timofej_zettel: 'Im Treptower Park hast du 1949 einen Namen unter den Stein gelegt, der auf keinem Stein steht.', timofej_deckel: 'Der Kistendeckel aus dem Dezember 1941 liegt im Sockel der Blumenschale im Treptower Park.', timofej_behalten: 'Den Kistendeckel hast du behalten.',
@@ -2005,6 +2007,67 @@ kolbmutter50: Ich will nur eins wissen. Hat er genug zu essen gehabt?
 :ofen
 > Das Papier brennt gut. Von dem Vortrag hast du nur die Überschrift gelesen. Beim Abendessen schneidest du das Brot, und jemand fragt, warum du dabei nicht atmest.
 -> ende
+:ende
+` },
+{ id: 'ruf50', ort: 'Berlin', art: 'folge', zeit: '1949-11..1953', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
+{wenn laut_stumm}-> heinz
+@ stube +tisch | ueber50 l nah ernst | du r nah
+> Er steht vor der Tür und dreht den Kopf ein wenig, wie einer, der auf eine Stimme horcht. „Sagen Sie mal was“, sagt er. Du sagst: „Bitte?“ Er nickt. „Ja. Das sind Sie.“
+ueber50: Uli Maurer. Ich war der Nasse, im Juni dreiundvierzig. Wir waren ein paar mehr damals. Zwei gibt es noch.
+{wenn laut_versprochen}ueber50: „Nach dem Krieg kommt ihr sofort nach Hause.“ Das kann ich noch auswendig, mit Ihrer Betonung. Der Krieg war im Mai fünfundvierzig aus. Ich bin seit elf Wochen wieder da.
+{wenn laut_versprochen}{dann schuld +1}
+{wenn laut_ehrlich}ueber50: „Versprechen kann ich euch nichts.“ Wissen Sie, dass ich deswegen losgegangen bin? Alle anderen hatten uns etwas versprochen.
+{wenn laut_leben}ueber50: „Ihr bleibt am Leben“, haben Sie gesagt. Bei mir hat es gestimmt. Ich dachte, das sollte Ihnen mal einer sagen. Die anderen können es ja nicht.
+{wenn laut_antwort & laut_weiss}> Er trinkt den Tee erst, als er sieht, dass das Wasser gekocht hat. „Nichts hergeben, was wärmt, für etwas, das satt macht“, sagt er. „Ich hatte im zweiten Winter als Einziger noch meinen Mantel. Das war von Ihnen.“
+{wenn laut_antwort & laut_weiss}{dann schuld -1, nerven -1}
+{wenn laut_ausweich}> „Jetzt gibt es erst mal Suppe“, sagt er, als du ihm einen Teller hinstellst, und lacht, und hört dann auf zu lachen. „Sie haben es gewusst, oder? Schon da.“
+{wenn laut_ausweich}{dann schuld +1}
+> Dann holt er ein Formular aus der Jacke. Er will bei der Bahn anfangen, in Schöneberg, im Westen. Auf der dritten Seite steht: „Umstände der Gefangennahme. Zeugen.“
+ueber50: Mein Schwager sagt, wer überläuft, ist auch 1950 noch ein Verräter. Der Mann im Amt hat dieselbe Narbe wie mein Kompaniechef. Was schreibe ich da hin?
+?? Du bist der einzige Zeuge, den es gibt. Was rätst du ihm?
+? „Übergelaufen. Schreiben Sie es groß. Ich unterschreibe.“ {ruf_fragebogen, ruf_grund +1, akte +1}
+?> Die Bahn nimmt ihn nicht, sie nennt keinen Grund. Er wird Straßenbahnschaffner im Osten, und wenn ihn dort einer fragt, woher er seinen Orden habe, sagt er: fürs Schwimmen.
+? „Gefangen genommen. Das geht die nichts an.“ {ruf_fragebogen_nein, nerven -1}
+?> Er bekommt die Stelle. An Weihnachten schreibt er dir eine Karte: Alles gut, die Kollegen seien in Ordnung. Einer habe neulich gesagt, die Überläufer hätte man alle aufhängen sollen. Er habe das Salz weitergereicht.
+-> ende
+:heinz
+@ kirche | heinz50 l nah | du r nah
+> In einer Kirche in Friedenau, die wieder ein Dach hat, spielt jemand Orgel, nur mit der rechten Hand und den Füßen. Du bleibst sitzen, bis es aus ist. Er kommt die Treppe herunter, sieht dich und fragt, ob du den Schlüssel suchst. Du sagst Nein. Er setzt sich neben dich.
+heinz50: Sagen Sie das noch mal. … Juni dreiundvierzig. Fluss. Ihr habt eine Platte gespielt, einen Tango. Ich habe ihn mitgespielt, auf dem kaputten Klavier.
+held: Sie waren drüben.
+heinz50: Zwölf Mann waren wir. Danach hat bis zum Morgen keiner ein Wort gesagt. Jeder hat gewartet, ob der andere aufsteht. Im August waren wir noch zwei.
+{dann ruf_heinz}
+?? Er sieht nicht dich an, sondern die Stelle, an der sein linker Arm war. „Was hätte ich hören müssen“, fragt er, „damit ich gehe?“ Was sagst du?
+? „Ich weiß es nicht. Ich habe seitdem jede Nacht einen anderen Satz.“ {nerven +1, schuld -1}
+?> „Ich auch“, sagt er. „Sagen Sie mir einen von Ihren, dann sage ich Ihnen einen von meinen.“ Ihr sitzt dort, bis der Küster das Licht ausmacht.
+? „Nichts. Sie hätten es sich selbst sagen müssen.“ {ruf_grund +1}
+?> Er denkt lange nach. „Ja“, sagt er dann. „Das hat mir der liebe Gott auch geantwortet. Bei Ihnen klingt es nur weniger freundlich.“
+:ende
+` },
+{ id: 'minna52', ort: 'Berlin', art: 'folge', zeit: '1950-02..1954', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
+{wenn minna_vorhang}-> kueche
+@ kueche +tisch | du mr +brief
+> In einem Umschlag aus Gelsenkirchen liegt eine Eintrittskarte. Die Laienspielschar einer Zeche gastiert in Berlin, mit „Minna von Barnhelm“. Auf der Rückseite steht: Reihe eins, ganz links, da, wo der Kasten wäre. P. K.
+@ halle | kort52 l nah | frau 48 weit | arbeiter 62 weit | du r nah
+> Er spielt diesmal den Tellheim. Das Fräulein ist Verkäuferin bei Karstadt und viel besser als er damals. Im dritten Akt sagt er: „Dinge noch einmal zu denken, noch einmal zu sagen, die ich so gern …“ Und dann sagt er nichts mehr. Er sieht nicht in den Saal. Er sieht dich an.
+?? Du bist nicht sicher, ob er es wirklich vergessen hat. Was tust du?
+? Flüstern, wie damals. {minna_geflustert, nerven -2}
+?> „Vergessen“, flüsterst du. Er nickt kaum sichtbar. „… vergessen möchte“, sagt er, und in seiner Stimme ist etwas, das nicht im Buch steht. Hinterher gibt er zu, dass er den Satz im Schlaf kann. Er wollte nur wissen, ob du noch da bist.
+? Es laut rufen, durch den ganzen Saal. {minna_ruf, nerven -1}
+?> „Vergessen!“, rufst du, und vierhundert Leute drehen sich nach dir um. Er lacht, und das Fräulein lacht, und dann lacht der Saal, und als es wieder still ist, sagt er den Satz so leise, dass alle sich vorbeugen.
+> Nachher sitzt ihr in einer Kneipe an der Potsdamer Straße. Die Katze Emma ist achtzehn geworden, erzählt er. Sie hat bis zuletzt morgens nachgesehen, ob die Tür wieder da ist. Seit zwei Jahren steht dort ein neues Haus.
+-> ende
+:kueche
+@ kueche +tisch | kort52 l nah | du r nah
+> Er ist Kranführer auf einer Zeche und auf Montage in Berlin, drei Tage. Er hat deine Adresse vom Roten Kreuz. Er trinkt zwei Tassen Kaffee, ehe er sagt, was er will.
+kort52: Haben Sie das Buch noch?
+> Du hast es noch. Es ist in Kanada gedruckt, vom YMCA, und auf der Seite mit dem zwölften Auftritt ist ein Wasserfleck, von der Dosenmilch.
+kort52: Ich träume das immer. Dass ich da stehe und den Satz nicht zu Ende gesagt habe. Können Sie mal … Sie müssen nicht unter den Tisch.
+> Du setzt dich trotzdem auf den Boden. „Jede Zeile sprach den ehrlichen, edlen“, sagt er zum Küchenschrank und stockt.
+held: Mann.
+kort52: … Mann. Jede Weigerung, mich zu besitzen, beteuerte mir seine Liebe.
+> Er sagt es bis zum Ende des Aufzugs, mit allen Pausen. Dann wäscht er seine Tasse ab. „So“, sagt er. „Jetzt kann ich das Stück zumachen.“
+{dann minna_buch, nerven -1, schuld -1}
 :ende
 ` },
 ] });

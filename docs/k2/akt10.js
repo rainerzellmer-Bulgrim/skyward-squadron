@@ -215,8 +215,20 @@ einsaetze: {
     { g: 1.3, aus: 'gerecht', w: 'waage_gerecht, waage_anna, waage_leise, waage_kolb', zahl: { abw: 3 }, t: 'Du teilst jeden Abend einen Laib in acht Stücke. Eine Waage aus einem Stock und zwei Konservendeckeln, ein Stein als Gewicht, und am Ende dreht sich einer zur Wand und sagt zu jedem Stück einen Namen. Dem kranken Fähnrich Kolb stiehlt jemand sein Brot. Unter der Decke von Hauptmann Riedl findest du den Holzspan, der darin steckte. Du gibst ihn ihm draußen, allein. Am nächsten Abend gibt jeder dem Jungen eine Scheibe.' },
     { g: 1, aus: 'gerecht', w: 'waage_gerecht, waage_anna, waage_still, waage_kolbtot', zahl: { abw: 4 }, t: 'Du teilst jeden Abend einen Laib in acht Stücke, auf einer Waage aus einem Stock und zwei Konservendeckeln. Am Ende dreht sich einer zur Wand und sagt zu jedem Stück einen Namen. Dem kranken Fähnrich Kolb stiehlt jemand sein Brot. Der Holzspan daraus liegt unter der Decke von Hauptmann Riedl. Du wirfst ihn in den Ofen und sagst nichts. Kolb stirbt am zwanzigsten Februar.' },
     { g: .9, aus: 'streit', w: 'waage_streit, waage_anna, waage_laut, waage_kolb', zahl: { abw: 17 }, t: 'Du teilst den Laib in acht Stücke, und an einem Abend ist eins zu groß. Es geht um einen Bissen, und sie reden bis in den März davon. Dem kranken Fähnrich Kolb stiehlt jemand sein Brot. Den Holzspan daraus findest du bei Hauptmann Riedl und legst ihn auf den Tisch. In der Nacht verliert Riedl ein Auge. Danach gibt jeder dem Jungen eine Scheibe ab.' } ] },
+  ruf43: { modul: 'flug', n: 'Hier spricht', art: 'Werkbank', wahl: ['Selbst fragen, schreiben und sprechen.', 'Nur erzählen lassen, wer kam.'], laedt: 'Zwei Blechhörner, ein Mikrofon, eine Kiste Schallplatten und fünf Sätze …', probe: { stn: 'bao' },
+    schluss: 'Im Leben von Hannes Wieland kommt diese Nacht nur vor, wenn er im Frühjahr 1943 Gefangener der Russen ist.', meldet: 'laut_rueber laut_stumm laut_versprochen laut_leben laut_ehrlich laut_name laut_deckname laut_dorf laut_papiere laut_getroffen laut_weiss laut_antwort laut_ausweich', raffer: [
+    { g: 1.2, aus: 'rueber', w: 'laut_rueber, laut_ehrlich, laut_name, laut_dorf, laut_papiere, laut_weiss, laut_antwort', zahl: { kamen: 5 }, t: 'Du fragst erst die, die schon da sind, was sie so lange im Graben gehalten hat. Ein Bauer verrät dir den Trick mit dem Helm am Draht, ein Feldwebel sagt dir, wovor er wirklich Angst hatte, und ein Sanitäter nennt dir eine Zahl: elf von zweihundert. Nachts sprichst du über zwei Blechhörner zu den Deutschen am anderen Ufer, mit deinem Namen. Du versprichst ihnen nichts. Gegen Morgen waten fünf durch den Fluss.' },
+    { g: 1.2, aus: 'rueber', w: 'laut_rueber, laut_versprochen, laut_name, laut_weiss, laut_ausweich', zahl: { kamen: 7 }, t: 'Du redest mit denen, die schon gefangen sind, auch mit dem Sanitäter, der sagt: elf von zweihundert. Der Major will trotzdem den Satz haben, der im Ultimatum steht: Nach dem Krieg kommt ihr sofort nach Hause. Du sagst ihn, nachts, über zwei Blechhörner, mit deinem Namen. Sieben waten durch den Fluss. Der Jüngste fragt, wann der erste Zug fährt. Jetzt gibt es erst mal Suppe, sagst du.' },
+    { g: 1, aus: 'stille', w: 'laut_stumm, laut_leben, laut_deckname, laut_getroffen', zahl: { kamen: 0 }, t: 'Du stellst eine Rede aus fünf Sätzen zusammen und sprichst sie nachts über den Fluss. „Hier spricht ein deutscher Flieger“, sagst du. Wie er denn heiße, ruft einer von drüben. Dann haben sie den Wagen gefunden, erst ein Horn, dann das andere. Gegen Morgen kommt ein Hund durch das Wasser, sieht euch an und schwimmt zurück.' } ] },
+  minna42: { modul: 'flug', n: 'Minna, dritter Akt', art: 'Werkbank', wahl: ['In den Souffleurkasten kriechen.', 'Nur erzählen lassen, wie der Abend war.'], laedt: 'Decken als Vorhang, Dosen als Rampenlicht, ein Kleid aus Bettlaken …', probe: { stn: 'pow42' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Abend nur vor, wenn er 1940 oder 1941 Gefangener der Engländer wird.', meldet: 'minna_weiter minna_vorhang minna_glatt minna_fluestern minna_ausreden minna_hand minna_dunkel', raffer: [
+    { g: 1.4, aus: 'weiter', w: 'minna_weiter, minna_glatt, minna_ausreden, minna_hand', zahl: { falsch: 1 }, t: 'Du sitzt mit dem Buch in einer Kiste für Dosenmilch und flüsterst, wenn einer in den Kasten sieht. Im dritten Akt zieht der Bordschütze Kortmann, der die Minna spielt, den falschen Umschlag aus dem Mieder. Er liest vor, was darin steht: Die Straße ist weg, die Eltern waren im Keller. Du klappst das Buch zu und winkst Franziska zu ihm hin. Dann fragt er, wo wir waren, und du zeigst ihm die Stelle. „Er kömmt doch gewiß?“, sagt er. So steht es bei Lessing.' },
+    { g: 1, aus: 'weiter', w: 'minna_weiter, minna_fluestern', zahl: { falsch: 3 }, t: 'Du sitzt mit dem Buch in einer Kiste für Dosenmilch und flüsterst, manchmal zu früh, manchmal das falsche Wort. Im dritten Akt zieht der Bordschütze Kortmann, der die Minna spielt, den falschen Umschlag aus dem Mieder und liest den ersten Satz vor. Lieber Paul, es ist sonst keiner mehr da, der dir schreiben kann. Du flüsterst ihm die richtige Zeile zu, so lange, bis er sie sagt. Er spielt das Stück zu Ende.' },
+    { g: .8, aus: 'vorhang', w: 'minna_vorhang, minna_ausreden, minna_dunkel', zahl: { falsch: 2 }, t: 'Du sitzt mit dem Buch in einer Kiste für Dosenmilch. Im dritten Akt zieht der Bordschütze Kortmann, der die Minna spielt, den falschen Umschlag aus dem Mieder und liest ihn vor, bis zum Ende. Seine Eltern sind tot. Du drehst das Licht herunter. Als er fragt, wo wir waren, ziehst du den Vorhang zu.' } ] },
 },
 fakten: {
+  minna_weiter: 'In Bowmanville hat Paul Kortmann die Minna zu Ende gespielt, nachdem er auf der Bühne vom Tod seiner Eltern gelesen hatte.', minna_vorhang: 'In Bowmanville hast du mitten im dritten Akt den Vorhang zugezogen.', minna_glatt: 'Als Souffleur in Bowmanville hast du fast kein falsches Wort geflüstert.', minna_fluestern: 'Du hast Paul Kortmann den richtigen Text zugeflüstert, als er seinen Brief vorlas.', minna_ausreden: 'Du hast Paul Kortmann seinen Brief zu Ende lesen lassen, vor hundertachtzig Mann.', minna_hand: 'Du hast Franziska ein Zeichen gegeben, und sie hat Kortmanns Hand genommen.', minna_dunkel: 'Du hast das Licht heruntergedreht, als Paul Kortmann seinen Brief las.',
+  laut_rueber: 'Im Juni 1943 sind deutsche Soldaten durch einen Fluss zu den Russen gegangen, weil du es ihnen gesagt hast.', laut_stumm: 'Im Juni 1943 hast du über Lautsprecher zu den Deutschen gesprochen, und fast keiner kam.', laut_versprochen: 'Du hast deutschen Soldaten über Lautsprecher versprochen, sie kämen nach dem Krieg sofort nach Hause.', laut_leben: 'Du hast deutschen Soldaten über Lautsprecher versprochen, sie blieben am Leben.', laut_ehrlich: 'Du hast deutschen Soldaten über Lautsprecher gesagt, dass du ihnen nichts versprechen kannst.', laut_name: 'Du hast an der Front über Lautsprecher deinen vollen Namen gesagt.', laut_deckname: 'An der Front hast du dich nur „ein deutscher Flieger“ genannt.', laut_dorf: 'Du hast über Lautsprecher gesagt, was die Deutschen in den Dörfern getan haben.', laut_papiere: 'Du hast den Männern drüben geraten, den Helm an den Draht zu hängen, damit sie als vermisst gelten.', laut_getroffen: 'Deutsche Granaten haben deinen Lautsprecherwagen getroffen.', laut_weiss: 'Ein Sanitäter hat dir gesagt, wie viele Gefangene aus Stalingrad im Mai 1943 noch lebten.', laut_antwort: 'Du hast dem Jüngsten, der herüberkam, gesagt, was ihn erwartet.', laut_ausweich: 'Du hast dem Jüngsten, der herüberkam, nicht gesagt, was du wusstest.',
   waage_gerecht: 'In Jelabuga hast du das Brot für acht Mann geteilt, und keiner hat sich beschwert.', waage_streit: 'In Jelabuga hast du das Brot einmal schief geteilt. Sie haben noch im März davon gesprochen.', waage_kolb: 'Fähnrich Kolb hat den Winter in Jelabuga überlebt, weil jeder ihm etwas von seinem Brot gab.', waage_kolbtot: 'Fähnrich Kolb ist im Februar 1942 in Jelabuga gestorben, neunzehn Jahre alt.', waage_laut: 'Du hast vor allen gesagt, dass Hauptmann Riedl das Brot gestohlen hat.', waage_leise: 'Hauptmann Riedl hat in Jelabuga Brot gestohlen. Du hast es nur ihm gesagt.', waage_still: 'Du weißt, wer in Jelabuga das Brot gestohlen hat, und hast es niemandem gesagt.', waage_anna: 'Eine Dolmetscherin hat dir gezeigt, wie viel Brot ihre Mutter in Leningrad bekam.',
   tonnen_wahr: 'Du hast dem Stab gemeldet, was wirklich in Stalingrad ankam.', tonnen_schoen: 'Du hast dem Stab gemeldet, was geladen wurde. Was ankam, war weniger.', tonnen_dorf: 'Im Dezember 1942 hast du dem Dorf Kowylnaja elf Tonnen Mehl genommen und dafür unterschrieben.', tonnen_keindorf: 'Du hast dem Dorf Kowylnaja sein Mehl gelassen.', tonnen_brot: 'Mitte Dezember 1942 bekam im Kessel jeder Mann noch wenigstens hundertfünfzig Gramm Brot am Tag.', tonnen_leer: 'Mitte Dezember 1942 bekam im Kessel jeder Mann weniger als achtzig Gramm Brot am Tag.', tonnen_bruch: 'In vier Wochen kamen von deinem Platz über dreißig Maschinen nicht zurück.',
   kalt_laeuft: 'Im Dezember 1941 sprang deine Maschine bei sechsundvierzig Grad Kälte an, mit Benzin im Öl.', kalt_steht: 'Im Dezember 1941 blieb deine Maschine bei sechsundvierzig Grad Kälte stehen.', kalt_brot: 'Du hast einem Gefangenen aus dem Schneekommando dein Brot gegeben.', kalt_name: 'Der Gefangene, der dir gezeigt hat, wie man einen Motor bei vierzig Grad Kälte anlässt, hieß Timofej Sorokin.', kalt_nichts: 'Ein Gefangener hat dir geholfen und dabei auf dein Brot gesehen. Du hast es gemerkt.', kalt_posten: 'Der Posten hat gesehen, wie du einem Gefangenen Brot geben wolltest.', kalt_deckel: 'Den Deckel deiner Werkzeugkiste hast du aufgehoben. Darin ist eine Tabelle eingeritzt.', kalt_gefangener: 'Du hast dem Hauptmann gesagt, dass das Verfahren von einem Gefangenen kam.', kalt_handbuch: 'Du hast dem Hauptmann gesagt, das Verfahren stehe im Handbuch.',
@@ -1660,14 +1672,41 @@ gend42: Schreiben wir: ein Schaf.
 ? „Fragt mich nicht wie die. Fragt mich, wie sie fliegen.“ {ruf_grund +1, wissen +1}
 ?> Du zeigst es ihnen mit drei Tannenzapfen. Am Abend werfen sich alle rechtzeitig hin, und nach der richtigen Seite.
 ` },
-{ id: 'theater', zeit: '1941-07..1943-06', bei: 'pow42 trent', t: `
-@ atelier | landser ml sommerkleid kopftuch traurig  | landser 72 weit | du r
-> Ihr spielt „Minna von Barnhelm“, und die Minna ist ein Bordschütze aus Gelsenkirchen. Im dritten Akt vergisst er den Text und sagt stattdessen, was in dem letzten Brief von zu Hause stand. Das Haus ist weg, die Eltern auch. Niemand im Saal lacht.
-?? Du sitzt mit dem Textbuch im Kasten. Was tust du?
-? Ihm den richtigen Text zuflüstern, damit er wieder hineinfindet. {ruf_truppe +1}
-?> Er sieht zu dir herunter, schluckt und sagt den richtigen Satz. Am Ende stehen alle auf.
-? Das Buch zuklappen und ihn ausreden lassen. {ruf_truppe +1, nerven +1}
-?> Es dauert fast zehn Minuten. Dann setzt er die Haube wieder auf. „Dritter Akt“, sagt er.
+{ id: 'theater', ort: 'Bowmanville', art: 'fest', zeit: '1942-03-07', bei: 'pow42', t: `
+@ lager schnee +zaun | englaender 20 weit | landser 34 weit | landser 46 weit | du r
+> Tausend Mann hinter Stacheldraht, und keiner hat etwas zu tun. Also gibt es einen Sprachkurs, ein Orchester, einen Hühnerstall und eine Theatergruppe. Der Lagerälteste hat „Die Räuber“ verboten, wegen der Stimmung. „Minna von Barnhelm“ hat er erlaubt, weil ein preußischer Major darin vorkommt.
+@ atelier | stett42 l nah | kort42 50 weit | du r nah
+stett42: Ein Lustspiel, Herrschaften! Von einem entlassenen Offizier, der kein Geld mehr hat und glaubt, er sei nichts mehr wert. Und von einer Frau, die da anderer Meinung ist. Hat noch jemand Fragen?
+> Dich hat er zum Souffleur gemacht, weil du beim Vorsprechen jeden Satz so gesagt hast, als stünde er in einer Betriebsanleitung.
+! minna42
+:weiter
+{dann ruf_truppe +2}
+{wenn hier.minna_ausreden}{dann nerven +1}
+@ atelier | landser l hinten | landser ml hinten | kort42 60 | du r
+> Hundertachtzig Männer stehen. Es ist kein Beifall, es ist etwas anderes, für das es im Theater kein Wort gibt. Ein kanadischer Posten an der Tür hat die Mütze abgenommen. Er versteht kein Deutsch.
+{wenn hier.minna_hand}> Franziska heißt eigentlich Ewald und ist Funkmaat auf einem U-Boot gewesen. Er hält Kortmanns Hand noch, als der Vorhang längst zu ist. Keiner macht einen Witz darüber, nicht an diesem Abend und auch später nicht.
+-> danach
+:vorhang
+{dann nerven +2, ruf_truppe +1}
+@ atelier | kort42 l traurig | du r
+> Du setzt dich neben ihn auf die Bretter. Er faltet den Brief zusammen, genau in den alten Kniffen. Dann zieht er sich die Locken vom Kopf, sie sind aus einem Schiffstau, und sagt: „Die Katze heißt Emma. Das hätte sie dazuschreiben können.“
+-> danach
+:danach
+@ lager nacht schnee +zaun | kort42 l mantel | du r
+> Später steht ihr am Zaun. Der See ist zugefroren, man hört ihn arbeiten, ein tiefer Ton, wie von sehr weit weg.
+?? „Sagen Sie mal“, fragt Kortmann, „war Ihre Fliegerei eigentlich für irgendwas gut?“ Was antwortest du?
+? „Nein. Für Ihre Straße nicht und für keine andere.“ {schuld -1, nerven +1}
+?> „Danke“, sagt er. „Alle anderen haben gesagt: Wir zahlen es denen heim.“ Dann hört ihr wieder dem Eis zu.
+? „Ich weiß, wie man so ein Flugzeug baut. Wofür es gut ist, hat mir keiner beigebracht.“ {wissen +1}
+?> Er lacht zum ersten Mal an diesem Tag, ein bisschen. „Dann sind wir schon zwei“, sagt er. „Ich habe nur gelernt, hinten herauszuschießen.“
+{dann folge minna52 1950-02..1954}
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> In Bowmanville am Ontariosee lag seit Ende 1941 das Lager 30, eine frühere Erziehungsanstalt für Jungen. Gefangene deutsche Offiziere hatten dort Sportplätze, ein Schwimmbad, Unterricht und eigene Aufführungen. Sowjetische Gefangene verhungerten zur selben Zeit in deutschen Lagern unter freiem Himmel.
+> „Minna von Barnhelm oder das Soldatenglück“ schrieb Lessing nach dem Siebenjährigen Krieg, gedruckt wurde es 1767. Alles, was auf der Bühne im Buch steht, ist sein Wortlaut, auch „Er kömmt doch gewiß?“.
+> Diese Aufführung, Paul Kortmann, von Stetten und der Brief sind erfunden. Bombenangriffe auf Gelsenkirchen gab es seit 1940.
 ` },
 { id: 'kohlsuppe', art: 'fest', zeit: '1941-08..1943-05', bei: 'sugef bao', t: `
 @ lager schnee | rotarmist l nah | du r muede
@@ -2051,6 +2090,46 @@ riedl42: Von mir aus. Ein Offizier muss auch abgeben können.
 > In Jelabuga an der Kama lag ein Lager für deutsche Gefangene, in dem im April 1942 ein gefangener Hauptmann öffentlich gegen Hitler sprach. In der belagerten Stadt Leningrad bekamen Alte, Kinder und Angestellte vom 20. November bis zum 25. Dezember 1941 am Tag 125 Gramm Brot, und mehr als die Hälfte davon war Beimischung. Im Februar 1942 stieg die Menge wieder. Bis dahin waren Hunderttausende gestorben. Die Wehrmacht ließ die Stadt nach Plan hungern.
 > Zur selben Zeit starben in deutschen Lagern sowjetische Gefangene in einer Zahl, die man sich nicht vorstellen kann: bis zum Frühjahr 1942 rund zwei Millionen, die meisten an Hunger und Kälte.
 > Wie viel Brot es in diesem Winter in Jelabuga gab, ist für dieses Spiel angenommen. Auch die Waage, die Frage „Wem?“, die acht Männer und Anna Lwowna sind erfunden.
+` },
+{ id: 'ruf43', ort: 'Krasnogorsk', art: 'fest', zeit: '1943-06-14', bei: 'bao', t: `
+@ lager +tisch | major43 l nah +brief | du r
+> Major Belkin hat in Moskau Germanistik unterrichtet. Er trägt die Uniform wie einen geliehenen Mantel, und in der Kartentasche steckt ein Band Heine, dem der Einband fehlt.
+major43: Wir werfen jede Woche Flugblätter ab. Ich schreibe sie selbst. Man hat mir gesagt, sie seien grammatisch einwandfrei. Man benutzt sie zum Drehen von Zigaretten.
+major43: Kommen Sie mit an die Front, eine Nacht. Sagen Sie es ihnen mit Ihrer Stimme. Sie klingen, als hätten Sie einmal etwas repariert.
+{wenn nkfd}> Deinen Namen haben sie ja schon, denkst du. Er steht seit dem Frühjahr auf einem Papier. Aber ein Papier kann man auch gefunden haben.
+{wenn kam.kess}> Du hast die Lautsprecher in Stalingrad von der anderen Seite gehört. Erst ein Tango, dann eine Uhr, dann ein Satz. Du weißt noch, wie im Keller keiner den anderen ansah.
+?? Es gibt Männer in deiner Baracke, die einen dafür nachts aus dem Fenster werfen würden. Was sagst du ihm?
+? „Ich komme mit. Aber was ich sage, schreibe ich selbst.“ -> los
+?> „Selbstverständlich“, sagt er. „Ich streiche dann nur.“
+? „Warum ich?“ -> los
+?> „Weil Sie gefragt haben“, sagt er. „Die anderen fragen: Was bekomme ich dafür?“
+:los
+! ruf43
+:rueber
+{dann gerettet +2, ruf_grund +2}
+-> danach
+:stille
+{dann nerven +1, ruf_grund +1}
+-> danach
+:danach
+{wenn hier.laut_ausweich}{dann schuld +1}
+{wenn hier.laut_versprochen & hier.laut_weiss}{dann schuld +2}
+{wenn hier.laut_antwort}{dann nerven +1}
+{wenn hier.laut_name & !nkfd}{dann akte +2, nkfd #aufruf}
+{wenn hier.laut_name}@ amt +schreibtisch | beamter l +brief | sa ml weit
+{wenn hier.laut_name}> In Berlin schreibt jemand am nächsten Mittag deinen Namen auf eine Karteikarte. Er hat ihn aus einem Bataillonsbericht, und dort steht dahinter in Klammern: überzeugend.
+@ lager nacht +zaun | lohr43 l | du r
+{wenn hier.laut_versprochen}lohr43: Man sagt, Sie haben ihnen gesagt, sie kommen gleich nach Hause.
+{wenn !hier.laut_versprochen}lohr43: Man sagt, Sie haben da draußen geredet. Wie viele?
+> Du sagst ihm die Zahl. [hier.kamen >= 1 ? Er rechnet einen Augenblick, man sieht es an den Lippen. | Er nickt.] Dann fragt er dich noch einmal nach Seife.
+{dann folge ruf50 1949-11..1953}
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Schon in Stalingrad sprachen deutsche Emigranten wie Walter Ulbricht, Erich Weinert und Willi Bredel über Lautsprecher zu den Eingeschlossenen. Nach der Gründung des Nationalkomitees im Juli 1943 taten das viele Gefangene. Nur wenige Deutsche liefen darauf über.
+> Im Ultimatum vom 8. Januar 1943 versprach die Rote Armee jedem, der sich ergab, Leben, Sicherheit und nach dem Krieg die Rückkehr nach Hause. Rund 91.000 wurden in Stalingrad gefangen. Etwa 85.000 von ihnen starben, die meisten in den ersten Monaten, an Hunger, Kälte und Fleckfieber. Rund 6.000 kehrten zurück, die letzten 1956. Viele waren schon todkrank, als sie sich ergaben.
+> Dass deutsche Truppen in der Sowjetunion Dörfer mit den Bewohnern verbrannten, ist hundertfach belegt. Major Belkin, die Gefangenen, die Nacht am Fluss und alle Sätze sind erfunden.
 ` },
 ] });
 })();
