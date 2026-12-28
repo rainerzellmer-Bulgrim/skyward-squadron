@@ -338,32 +338,35 @@ szenen: [
 > Leuchtspur, sehr nah, sehr langsam.
 ` },
 { id: 'fz_erde2', zeit: '1941-06-22..1945-04', bei: 'erde2', oft: 3, held: 'alle', t: `
-@ schnee nacht | landser l nah muede | du r nah helm luftwaffe
-> [war.fz_erde2 >= 3 ? Das Loch habt ihr von denen geerbt, die gestern darin saßen. Ein Löffel steckt noch in der Wand. | [war.fz_erde2 >= 2 ? Ein anderes Loch, dieselbe Kälte. Zum Wärmen verbrennt ihr die Leitpfosten der Straße. | [bei.straf ? Zwischen den Minen liegt ihr in Löchern, die ihr mit dem Kochgeschirr gegraben habt. Kälte, Läuse, Brot mit Eis darin. | [stn = kess ? Tagsüber weist du Flugzeuge ein, nachts fehlen Leute im Graben. Man hat dir ein Gewehr gegeben und ein Loch gezeigt. Kälte, Läuse, Brot mit Eis darin. | Sie haben dich zur Infanterie geschickt. Kälte, Läuse, Brot mit Eis darin. Was oben fliegt, geht dich nichts mehr an.]]]] Neben dir im Loch hockt ein Junge, der seit gestern nichts gegessen hat. Du hast noch einen Kanten Brot.
+{wenn monat > 3 & monat < 11}@ land nacht | landser l nah muede | du r nah helm luftwaffe
+{wenn !(monat > 3 & monat < 11)}@ schnee nacht | landser l nah muede | du r nah helm luftwaffe
+> [war.fz_erde2 >= 3 ? Das Loch habt ihr von denen geerbt, die gestern darin saßen. Ein Löffel steckt noch in der Wand. | [war.fz_erde2 >= 2 ? [monat > 3 & monat < 11 ? Ein anderes Loch, dieselben Läuse. Es hat geregnet, und das Wasser steht euch bis an die Knöchel. | Ein anderes Loch, dieselbe Kälte. Zum Wärmen verbrennt ihr die Leitpfosten der Straße.] | [bei.straf ? Zwischen den Minen liegt ihr in Löchern, die ihr mit dem Kochgeschirr gegraben habt. [monat > 3 & monat < 11 ? Mücken, Läuse, Wasser aus dem Graben. | Kälte, Läuse, Brot mit Eis darin.] | [stn = kess ? Tagsüber weist du Flugzeuge ein, nachts fehlen Leute im Graben. Man hat dir ein Gewehr gegeben und ein Loch gezeigt. Kälte, Läuse, Brot mit Eis darin. | Sie haben dich zur Infanterie geschickt. [monat > 3 & monat < 11 ? Mücken, Läuse, Wasser aus dem Graben. | Kälte, Läuse, Brot mit Eis darin.] Was oben fliegt, geht dich nichts mehr an.]]]] Neben dir im Loch hockt ein Junge, der seit gestern nichts gegessen hat. Du hast noch einen Kanten Brot.
 ?? Was machst du mit dem Brot?
 ? Mit dem Jungen teilen. -> teilen
 ? Es behalten. Morgen gibt es vielleicht keines. -> behalten
 :teilen
 {dann ruf_truppe +1}
-> Er isst es in kleinen Stücken und hält die Mütze darunter, damit nichts in den Schnee fällt.
+> Er isst es in kleinen Stücken und hält die Mütze darunter, damit nichts in den [monat > 3 & monat < 11 ? Dreck | Schnee] fällt.
 % heil 86, wund 6, tot 8
 :behalten
 {dann nerven +1}
 > Du isst es mit dem Rücken zu ihm. Er sieht nicht hin. Er sieht so genau nicht hin, dass du es merkst.
 % heil 90, wund 5, tot 5
 :heil
-@ schnee abend | landser ml weit sitzt | du 48 weit sitzt helm luftwaffe | kiste 74 88 s80
+{wenn monat > 3 & monat < 11}@ land | landser ml weit sitzt | du 48 weit sitzt helm luftwaffe | kiste 74 88 s80
+{wenn !(monat > 3 & monat < 11)}@ schnee abend | landser ml weit sitzt | du 48 weit sitzt helm luftwaffe | kiste 74 88 s80
 > [war.fz_erde2 >= 3 ? Am Morgen sagt er dir seinen Vornamen. Das tut man hier sonst nicht. | [war.fz_erde2 >= 2 ? Gegen vier schläft er an deiner Schulter ein. Du bewegst dich nicht, bis es hell ist. | Am Morgen lebt ihr noch, alle beide.]]
 -> ende
 :wund
 @ lazarett | du 50 80 halb liegt luftwaffe barhaupt | arzt l
 {dann verwundet +1}
-> Zwei Zehen. Es hätte der Fuß sein können.
+> [monat > 3 & monat < 11 ? Ein Splitter im Fuß. Es hätte das Bein sein können. | Zwei Zehen. Es hätte der Fuß sein können.]
 -> ende
 :tot
-@ schnee schnee | landser 30 fern hinten geht | landser 42 fern hinten geht | landser 54 fern hinten geht | kreuz 82 86 s60
+{wenn monat > 3 & monat < 11}@ land regen | landser 30 fern hinten geht | landser 42 fern hinten geht | landser 54 fern hinten geht | kreuz 82 86 s60
+{wenn !(monat > 3 & monat < 11)}@ schnee schnee | landser 30 fern hinten geht | landser 42 fern hinten geht | landser 54 fern hinten geht | kreuz 82 86 s60
 {dann stirbt held Osten}
-> Es schneit die ganze Nacht. Am Morgen geht der Zug weiter, und einer fehlt.
+> Es [monat > 3 & monat < 11 ? regnet | schneit] die ganze Nacht. Am Morgen geht der Zug weiter, und einer fehlt.
 ` },
 /* Familie */
 { id: 'hochzeit_dora', ort: 'Berlin', zeit: '1920..1932-12', wenn: 'dora.da & dora.bez >= 3 & !ehe', gew: 2, t: `

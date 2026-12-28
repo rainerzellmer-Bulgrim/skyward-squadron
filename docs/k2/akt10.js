@@ -3,7 +3,7 @@
 /* Akt X: Weites Land, 1941–1943. Spielbar: Einsätze in einsaetze, die Flüge liegen in src/k2/flug/a10-*.js. */
 K2.akt({ nr: 10, titel: 'Weites Land', zeit: '1941-06-22..1943-06', frage: 'Hatten Sie Kenntnis von Verbrechen?',
 kalender: { // Tage, an denen man nur an einem Ort sein kann: [was los ist, Frage]
-  '1943-02-27': ['Samstag früh, noch dunkel. Heute sollen die letzten Juden Berlins verhaftet werden, direkt an ihren Arbeitsplätzen in den Fabriken. Offiziell weiß niemand davon. Die Lastwagen stehen schon in den Seitenstraßen.', 'Was tust du?'],
+  '1943-02-27': ['[war.tueren ? Zehn nach sechs, noch immer dunkel. Solche Lastwagen fahren jetzt überall in der Stadt, auch zu den Fabriken. Um sieben beginnt dort die Schicht. | Samstag früh, noch dunkel. Heute sollen die letzten Juden Berlins verhaftet werden, direkt an ihren Arbeitsplätzen in den Fabriken. Offiziell weiß niemand davon. Die Lastwagen stehen schon in den Seitenstraßen.]', 'Was tust du?'],
 },
 einsaetze: {
   juni41: { modul: 'flug', n: 'Vor Sonnenaufgang', art: 'Flug', wahl: ['Einsteigen. Es ist kurz vor drei.', 'Den Morgen nur erzählen lassen.'], laedt: 'Im Osten wird ein Streifen Himmel grau, und auf der Brücke fährt noch ein Zug …', probe: { stn: 'jost' },
@@ -1593,7 +1593,8 @@ rauch43: Zweihundert sollen in dem Haus sein. Wir sind im Moment keine dreißig.
 ` },
 { id: 'abhoeren', art: 'fest', zeit: '1943-05..1944-10', bei: 'trent abh', t: `
 @ salon | offizier l kinn barhaupt | du r
-> Beim Schach fragt dein Gegenüber beiläufig, ob du im Osten etwas gesehen hast. Er zieht den Läufer. Die Lampe summt. Darin sitzt ein Mikrofon, das weißt du längst.
+{wenn !karam_gewarnt}> Beim Schach fragt dein Gegenüber beiläufig, ob du im Osten etwas gesehen hast. Er zieht den Läufer. Die Lampe summt. Darin sitzt ein Mikrofon, das weißt du längst.
+{wenn karam_gewarnt}> Beim Schach fragt dein Gegenüber, ob du im Osten etwas gesehen hast. Er fragt es laut und deutlich in Richtung der Lampe, zieht den Läufer und grinst. Seit alle von den Mikrofonen wissen, hält er das für einen Witz.
 ?? Unten im Keller schreiben sie jedes Wort mit. Wovon erzählst du?
 {wenn babyn_jar | babyn_jar_weg}? Von Kiew und der Schlucht, langsam und deutlich, in Richtung der Lampe. {babyn_jar_gemeldet #abhoerprotokoll, nerven -1}
 ?> Dein Gegenüber vergisst seinen Läufer. Am nächsten Tag bringt er dir unaufgefordert Papier und einen Stift.
