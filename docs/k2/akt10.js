@@ -284,7 +284,7 @@ kess: { n: 'Im Kessel', zeit: '1942-11-23..1943-02-02', ort: 'Stalingrad', bei: 
 > Am 22. November 1942 schließen die Russen den Ring um die Stadt. Aus den drei Wochen wird ein Winter.
 {wenn held = hannes & masuren_korps}> Du kennst das von oben. Im Februar 1915, im Wald von Augustów: ein ganzes Korps auf einer Straße, das nicht weiß, wohin.
 > Ein Keller, neunzehn Mann, ein Klavier ohne Deckel. Oben fahren Panzer, unten gibt es Brot, erst dreihundert Gramm am Tag, dann hundert, zuletzt sechzig. Man hört die Transporter kommen und zählt, wie viele wieder gehen.`, weg: `
-@ flugplatz schnee | he111 66 66 s170 boden steht | arzt l | du mr feldgrau verband | landser r weit
+@ flugplatz schnee | he111 46 66 s190 boden steht | arzt l | du mr feldgrau verband | landser r weit
 > Ende Januar 1943 liegt auf dem letzten Flugplatz die letzte Maschine. Ringsum im Schnee stehen Hunderte, die mitwollen, und keiner schreit mehr. Der Arzt hat noch einen Zettel, einen einzigen, und dreht ihn in den Händen.
 arzt: Sie haben ein Loch in der Schulter und können fliegen. Das spart uns einen Piloten. Nehmen Sie ihn, oder ich gebe ihn dem Nächsten.
 > Der Nächste sitzt neben dir auf einer Kiste. Er ist neunzehn und hat keine Schuhe mehr. Wer hierbleibt, geht in ein paar Tagen in Gefangenschaft.
@@ -316,7 +316,7 @@ offizier: Wir versuchen etwas Verrücktes. Einsitzer, bei Nacht, ohne Geräte, �
 test43: { n: 'Strahlflugzeug', zeit: '1942-11..1943-06', ort: 'Lechfeld', bei: 'flug erprobung geheim', tuer: 'Das Flugzeug ohne Propeller erproben.', ruf: 'Die Me 262, der erste Düsenjäger der Welt. Zweihundert Kilometer schneller als alles andere, wenn er nicht brennt.', wenn: 'motor >= 2 | kunst >= 2', dann: 'motor +1, orden +1', weiter: 'me stab44 kg200', t: `
 @ luft | me262 54 48 s200 g-24
 > Es rüttelt nicht. Es schiebt, als hätte jemand die Hand in deinem Rücken. Nach zwanzig Minuten ist der Tank leer und nach fünfundzwanzig Stunden das Triebwerk hin.`, weg: `
-@ halle | me262 64 72 s160 boden steht | offizier l +brief | du mr
+@ halle | me262 46 72 s180 boden steht | offizier l +brief | du mr
 > Im Juni 1943 ist sie gut genug. Du hast es aufgeschrieben, zum ersten Mal ohne Einschränkung: Dieses Flugzeug gewinnt gegen alles. Du hast dabei vergessen zu fragen, für wen.
 {wenn frei.me}offizier: Es wird eine Einheit aufgestellt, die damit kämpft. Sie bringen den Leuten bei, wie man sie heil herunterbringt. Oder wenigstens hinauf.
 {wenn frei.stab44}offizier: Berlin will Sie auch. Im Stab wollen sie Zahlen, und zwar schöne.
@@ -380,15 +380,15 @@ oberst: Ein Flugplatz hinter der Grenze. Es ist Sonntag, sie schlafen. Ich lese 
 > Er faltet das Blatt zusammen und findet die Tasche nicht. Im Osten ist es um diese Jahreszeit schon um halb drei nicht mehr dunkel.
 ! juni41
 :heim
-@ flugplatz | me109 62 64 s140 boden steht | schreiber l +buch | du mr leder barhaupt
+@ flugplatz | me109 46 64 s160 boden steht | schreiber l +buch | du mr leder barhaupt
 -> abend
 :gefangen
 {dann nerven +2}
-@ land | me109 60 66 s140 boden kaputt | panzer 34 88 s90 | du mr leder barhaupt
+@ land | me109 46 66 s160 boden kaputt | panzer 34 88 s90 | du mr leder barhaupt
 > Du liegst zwei Tage in einem Kornfeld, neben einer Straße, auf der Menschen mit Kinderwagen und Kühen nach Osten gehen. Keiner sieht dich, oder jeder tut so. Am dritten Morgen gehen auf derselben Straße deutsche Panzer, und die Leute stehen im Graben daneben.
 -> abend
 :not
-@ land | me109 60 66 s140 boden kaputt | schreiber l +buch | du mr leder barhaupt
+@ land | me109 46 66 s160 boden kaputt | schreiber l +buch | du mr leder barhaupt
 > Man holt dich mit einem Beiwagen. Auf der Straße nach Osten fahren sie zu dritt nebeneinander, und du bist der Einzige, der nach Westen will.
 -> abend
 :bruch
@@ -449,7 +449,7 @@ oberst: Das steht drauf.
 > Es steht drauf: Mehl, Zucker, Fett. Doktor Ohm, dein Beobachter, war vor dem Krieg beim Statistischen Amt. Er hat schon den Bleistift in der Hand, und wenn er rechnet, bewegt er die Lippen.
 ! zucker41
 :heim
-@ flugplatz nacht | he111 66 66 s150 boden steht | ohm41 l +lampe | jupp41 ml | du mr leder barhaupt
+@ flugplatz nacht | he111 46 66 s170 boden steht | ohm41 l +lampe | jupp41 ml | du mr leder barhaupt
 -> nacht
 :gefangen
 {dann gefangen = 1, nerven +3, schuld +1}
@@ -458,7 +458,7 @@ oberst: Das steht drauf.
 > Den Winter verbringst du in der Stadt, die du angezündet hast, in einem Keller unter einem Gericht. Du bekommst hundertfünfundzwanzig Gramm, wie alle. Der Posten vor der Tür bekommt auch nicht mehr. Im Januar liegt er eines Morgens da und steht nicht auf. Der neue teilt sich den Stuhl mit dir, weil es wärmer ist. Im März fahren sie euch auf Lastwagen über das Eis.
 -> nachwort
 :not
-@ land nacht | he111 64 68 s150 boden steht | ohm41 l +lampe | jupp41 ml | du mr leder barhaupt
+@ land nacht | he111 46 68 s170 boden steht | ohm41 l +lampe | jupp41 ml | du mr leder barhaupt
 > Eine Wiese hinter der eigenen Linie, zwei Kühe, ein Posten, der erst schießt und dann fragt. Zum Glück schießt er schlecht.
 -> nacht
 :bruch
@@ -723,7 +723,7 @@ offizier: Es bleibt dabei. Morgen fliegt der nächste Verband. In Tunis steht ei
 > Reiter, Adam und der Offizier sind erfunden.
 ` },
 { id: 'roehren43', ort: 'Barmen', art: 'fest', zeit: '1943-05-29', bei: 'njr', t: `
-@ flugplatz nacht | bf110 66 64 s150 boden steht | dahl43 l | du mr leder haube
+@ flugplatz nacht | bf110 46 64 s170 boden steht | dahl43 l | du mr leder haube
 > Vorn an der Maschine sitzt jetzt ein Drahtgestell mit zweiunddreißig Stäben. Der Kommandeur nennt es Matratze. Drinnen sitzt Unteroffizier Dahl hinter dir und liest es ab: drei kleine Röhren, drei grüne Striche. Wo ein Bomber fliegt, zuckt eine Zacke.
 dahl43: Eine sagt, wie weit. Eine sagt, wie hoch. Eine sagt, links oder rechts. Man braucht gar nicht mehr hinauszusehen, Herr Hauptmann.
 held: Und das können Sie?
@@ -731,10 +731,10 @@ dahl43: Ich bin Weber. Aus Barmen. Ich habe zwölf Jahre lang auf drei Fäden gl
 > Er hat ein Foto neben die mittlere Röhre geklemmt. Seine Frau Hanni, auf einem Balkon, mit einem Wellensittich.
 ! roehren43
 :heim
-@ flugplatz nacht | bf110 66 64 s150 boden steht | dahl43 l muede barhaupt | du mr leder barhaupt
+@ flugplatz nacht | bf110 46 64 s170 boden steht | dahl43 l muede barhaupt | du mr leder barhaupt
 -> morgen
 :not
-@ land nacht | bf110 60 68 s140 boden steht | dahl43 l muede barhaupt | du mr leder barhaupt
+@ land nacht | bf110 46 68 s160 boden steht | dahl43 l muede barhaupt | du mr leder barhaupt
 -> morgen
 :gefangen
 :bruch
@@ -885,14 +885,14 @@ zirngibl43: Einer, der das Ende der Bahn gesehen hat.
 :gefangen
 :not
 {dann verwundet +1}
-@ land | me262 60 74 s150 boden steht | zirngibl43 l | du mr leder barhaupt
+@ land | me262 46 74 s170 boden steht | zirngibl43 l | du mr leder barhaupt
 -> bericht
 :bruch
 {dann verwundet +1}
 @ lazarett | zirngibl43 l | du r verband
 -> bericht
 :heim
-@ halle | me262 64 72 s170 boden steht | zirngibl43 l | du mr leder barhaupt
+@ halle | me262 46 72 s190 boden steht | zirngibl43 l | du mr leder barhaupt
 :bericht
 {wenn hier.strahl_neben}{dann akte +1, folge neben46 1945-07..1950}
 {wenn hier.strahl_aus}{dann nerven +1}
@@ -1037,10 +1037,10 @@ brandes41: Und wenn es nicht kaputt ist?
 vogel42: Dann habe ich zu wenig Tisch.
 ! koeln42
 :heim
-@ flugplatz nacht | bf110 66 64 s150 boden steht | brandes41 l muede | du mr leder barhaupt
+@ flugplatz nacht | bf110 46 64 s170 boden steht | brandes41 l muede | du mr leder barhaupt
 -> morgen
 :not
-@ land nacht | bf110 60 68 s140 boden steht | brandes41 l muede | du mr leder barhaupt
+@ land nacht | bf110 46 68 s160 boden steht | brandes41 l muede | du mr leder barhaupt
 > Ein Acker, Nebel, und im Osten ein Licht, das nicht die Sonne ist.
 -> morgen
 :gefangen
@@ -1068,7 +1068,7 @@ vogel42: Dann habe ich zu wenig Tisch.
 {wenn hier.koeln_hin}vogel42: Sie waren dreiundfünfzig Minuten von meinem Tisch verschwunden. Ich muss das melden. Sagen Sie mir vorher, ob es schön war.
 {wenn hier.koeln_lahm}> Zwei Schirme. Für den Dritten war es zu tief. Brandes schreibt es ins Buch und fragt, ob er bei Bewaffnung einen Strich machen soll.
 {wenn hier.koeln_lahmfrei}> „Feind in der Dunkelheit verloren“, hat Brandes geschrieben. Der Kommandeur liest es und sagt, dunkel sei es gestern ja nun wirklich nicht gewesen. Dann blättert er um.
-@ strasse rauch +schutt | frau l kopftuch | alte ml +koffer | du r luftwaffe schirm
+@ ruinen rauch | frau l kopftuch | alte ml +koffer | du r luftwaffe schirm
 > Am Montag fährst du nach Köln, in Uniform. Auf den Straßen liegt Glas, so hoch wie Laub. Leute schieben Betten auf Kinderwagen über den Ring. Der Dom steht noch, und eine Frau sieht zuerst ihn an und dann dich.
 frau: Wo waren Sie denn heute Nacht?
 ?? Sie fragt es nicht böse. Sie will es wissen. Hinter ihr hört ein halbes Dutzend Leute auf zu schaufeln. Was sagst du?
@@ -1308,7 +1308,7 @@ offizier: Das sage ich Ihnen, wenn Sie angeschnallt sind.
 -> foto
 :tal
 {dann gran_sasso @Assergi, folge rauch50 1950-10..1953}
-@ land | segler 60 72 s140 boden steht | rauch43 l | pichler43 ml | du mr
+@ land | segler 46 68 s180 boden steht | rauch43 l | du r
 > An der Talstation hat die Truppe des Majors die Seilbahn genommen. Zwei Italiener sind tot, ein Waldhüter und ein Carabiniere. Es sind die einzigen an diesem Tag, und in keiner Zeitung stehen ihre Namen. Sie hießen Pasqualino Vitocco und Giovanni Natale.
 > Mit der ersten Gondel fahrt ihr hinauf. Oben steht ein müder Mann im Mantel vor dem Hotel, Mussolini, daneben ein großer Österreicher von der SS, Skorzeny, und davor ein Fotograf.
 -> foto
@@ -1365,11 +1365,11 @@ offizier: Das sage ich Ihnen, wenn Sie angeschnallt sind.
 :bruch
 {dann verwundet +1, nerven +2}
 {wenn hier.scheu_an}-> drueben
-@ scheune nacht | doppel 58 74 s150 boden kaputt | otto l +lampe | du mr verband
+@ scheune nacht | doppel 44 74 s160 boden kaputt | otto l +lampe | du mr verband
 > Ihr hängt in einer Schonung, vier Kilometer von der Scheune. Keiner ist tot. Otto kommt mit dem Pferdewagen, bevor es hell wird, und lädt alles auf, Menschen und Holz. Über die Ostsee gehen sie eine Woche später doch noch, in einem Güterwagen voller Papier, der auf die Fähre nach Trelleborg rollt. Willi kennt den Mann, der ihn verplombt.
 -> nachwort
 :drueben
-@ land | doppel 60 70 s150 boden steht | bauer43 l | du mr leder barhaupt
+@ land | doppel 44 72 s170 boden steht | bauer43 l | du mr leder barhaupt
 > In Schonen landest du neben einer Kuhherde. In den Fenstern brennt Licht, einfach so. Ein Bauer kommt mit einer Laterne und fragt, aus welchem Jahr ihr kommt.
 ?? Niemand in Berlin weiß, wo du bist. Was tust du?
 ? Zurückfliegen. Zu Hause sind noch andere. {ruf_grund +2, nerven +1}
