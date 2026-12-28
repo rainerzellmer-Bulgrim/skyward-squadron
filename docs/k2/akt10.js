@@ -241,8 +241,15 @@ einsaetze: {
     { g: .6, aus: 'weiter', w: 'saetze_weiter, saetze_still, saetze_jascha', zahl: { wissen: 100, falsch: 0 }, t: 'In der Nacht zum 3. Februar 1943 hörst du hinter dem Kohlenkeller London. Der Kampf um Stalingrad ist zu Ende, 91.000 Deutsche sind gefangen, Paulus lebt. Am Tag gibst du jedem, dem du traust, einen Satz. Mittags meldet der Lautsprecher, dass alle gefallen sind. Abends sitzt Opitz auf der Bettkante, sein Sohn war bei der 6. Armee. Du weißt die Zahl. Du sagst sie ihm nicht, weil du ihm nichts versprechen kannst.' },
     { g: .8, aus: 'verstummt', w: 'saetze_verstummt, saetze_opitz', zahl: { wissen: 13, falsch: 1 }, t: 'In der Nacht zum 3. Februar 1943 hörst du hinter dem Kohlenkeller London, aber der Störsender ist lauter. Du bringst nur eine Zahl mit hinauf: 91.000 Gefangene bei Stalingrad. Am Tag sieht der Posten fast immer her, und du sagst sie nur wenigen. Mittags meldet der Lautsprecher, dass alle gefallen sind. Abends sitzt Opitz auf der Bettkante, sein Sohn war bei der 6. Armee. Ihm sagst du die Zahl.' },
     { g: .8, aus: 'verraten', w: 'saetze_verraten, saetze_still', zahl: { wissen: 30, falsch: 0 }, t: 'In der Nacht zum 3. Februar 1943 hörst du hinter dem Kohlenkeller London. Der Kampf um Stalingrad ist zu Ende, 91.000 Deutsche sind gefangen, Paulus lebt. Den ersten Satz gibst du morgens Jupp Hellwig, dem Buchdrucker. Den zweiten gibst du einem, der freundlich fragt und trockene Lederschuhe trägt. Abends steht der ganze Block fünf Stunden lang in der Kälte, und dann nehmen sie Hellwig mit. Opitz, dessen Sohn bei der 6. Armee war, sagst du an diesem Abend nichts mehr.' } ] },
+  camp43: { modul: 'flug', n: 'Hochebene', art: 'Wirtschaft', wahl: ['Das halbe Jahr selbst durchrechnen.', 'Nur erzählen lassen, wie es ging.'], laedt: 'Mathieu schlägt ein Schulheft auf und schreibt oben hin: Dienstplan …', probe: { stn: 'res43' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieses halbe Jahr nur vor, wenn er in Frankreich in die Berge geht.', meldet: 'camp_oben camp_zerstreut camp_quittung camp_raub camp_liste camp_kranker camp_luc', raffer: [
+    { g: 1.3, aus: 'oben', w: 'camp_oben, camp_quittung, camp_luc', zahl: { maenner: 36 }, t: 'Sechs Monate lang teilst du Gruppen ein: Wache, Holz, Wasser. Wer übrig ist, hilft den Bauern. Das Mehl kaufst du bei Madame Faure gegen eine Quittung, zahlbar vom freien Frankreich, unterschrieben mit „Der Uhrmacher“. Luc darf zur Hochzeit seiner Schwester und kommt am Montag wieder. Am 17. Mai warnt euch ein Junge aus dem Dorf. Als die Italiener auf der Wiese stehen, ist die Hütte leer und das Heft mit den Namen verbrannt. Den kranken Paul tragt ihr auf der Hüttentür durch den Wald.' },
+    { g: .9, aus: 'oben', w: 'camp_oben, camp_raub, camp_kranker', zahl: { maenner: 30 }, t: 'Sechs Monate lang teilst du Gruppen ein: Wache, Holz, Wasser. Im April ist das Mehl aus, und ihr überfallt den Tabakladen in Saint-Martin. Es dauert vier Minuten. Am 17. Mai hört die Wache die Lastwagen zu spät. Ihr nehmt das Heft mit den Namen mit, das Mehl und die Gewehre. Paul hat Lungenentzündung und liegt noch auf dem Stroh. Mathieu will umkehren, und ihr haltet ihn zu dritt fest.' },
+    { g: .8, aus: 'zerstreut', w: 'camp_zerstreut, camp_raub, camp_liste', zahl: { maenner: 24 }, t: 'Es ist nie genug, und was ihr braucht, holt ihr euch im Tal, zuletzt mit dem Gewehr aus einem Tabakladen. Unten weiß bald jeder von euch. Am 17. Mai kommen die Italiener. Ihr tragt Paul hinaus, auf der Hüttentür, und das Mehl. Das Heft mit den Namen bleibt im Stroh liegen. Vier Tage später klopfen sie unten an Türen, eine nach der anderen. Ihr löst das Lager auf.' },
+    { g: .6, aus: 'zerstreut', w: 'camp_zerstreut, camp_quittung, camp_kranker', zahl: { maenner: 18 }, t: 'Du kaufst Mehl gegen Quittung, zahlbar vom freien Frankreich, unterschrieben mit „Der Uhrmacher“, und es reicht trotzdem nicht. Am 17. Mai kommen die Italiener. Paul hat Lungenentzündung, und ihr lauft ohne ihn in den Wald, ohne Mehl und ohne Decken. Im Juni geht ihr auseinander, immer zu zweit, wie Wasser im Kalk.' } ] },
 },
 fakten: {
+  camp_oben: 'Du hast im Vercors ein Lager über das erste halbe Jahr gebracht.', camp_zerstreut: 'Dein Lager im Vercors musste sich im Sommer 1943 auflösen.', camp_quittung: 'Du hast im Vercors Mehl gegen Quittung gekauft, zahlbar vom freien Frankreich.', camp_raub: 'Du hast im Vercors einen Tabakladen überfallen lassen, um Mehl zu bekommen.', camp_liste: 'In der Hütte im Vercors blieb das Heft mit den Namen liegen.', camp_kranker: 'Ihr habt den kranken Paul in der Hütte zurückgelassen.', camp_luc: 'Du hast Luc zur Hochzeit seiner Schwester gehen lassen, und er kam wieder.',
   saetze_weiter: 'Du hast in Buchenwald drei Sätze aus London weitergegeben, am Tag, an dem der Lautsprecher log.', saetze_verstummt: 'Du hast in Buchenwald London gehört, und fast keiner hat es von dir erfahren.', saetze_verraten: 'In Buchenwald hat dein Satz den Falschen erreicht, und Jupp Hellwig wurde geholt.', saetze_opitz: 'Du hast Opitz am Abend der Sondermeldung gesagt, dass es Gefangene aus Stalingrad gibt.', saetze_still: 'Du hast Opitz nicht gesagt, dass es Gefangene aus Stalingrad gibt.', saetze_jascha: 'Du hast einem Jungen von der Wolga gesagt, dass der Kampf um Stalingrad zu Ende ist.',
   gedeck_leise: 'Eine Nacht lang hast du 1942 Frau Perl, Manfred und Lilo versteckt, und niemand hat sie gefunden.', gedeck_fort: 'Eine Nacht lang hast du 1942 Frau Perl, Manfred und Lilo versteckt und sie noch im Dunkeln über den Hof hinausgebracht.', gedeck_perl: 'In deiner Wohnung ist Frau Perl aus ihrem Versteck gekommen, damit man Manfred und Lilo nicht findet.', gedeck_geuebt: 'Du hast mit Lilo geübt, wie man in zwölf Sekunden in einer Küchenbank verschwindet.', gedeck_bank: 'Lilo hat in deiner Küchenbank gelegen und bis zwanzig gezählt, immer wieder.',
   karam_platte: 'Was General von Brühn beim Billard über Dünaburg erzählt hat, liegt in London auf einer Schallplatte.', karam_teil: 'Von dem, was General von Brühn über Dünaburg erzählt hat, liegt in London die Hälfte auf einer Schallplatte.', karam_leer: 'General von Brühn hat dir von Dünaburg erzählt, und auf der Platte in London hört man fast nur Billardkugeln.', karam_name: 'Du hast den General gefragt, wer die Erschießungen befohlen hat, und er hat einen Namen genannt.', karam_verdacht: 'Oberst Rahn ist aufgefallen, dass der Ball des Generals immer unter derselben Lampe lag.', karam_selbst: 'In Trent Park hast du laut gesagt, was du gesehen hast, in Richtung der Lampe.', karam_geflogen: 'In Trent Park hast du gesagt, du seist nur geflogen.', karam_gewarnt: 'In Trent Park hast du dem General das Mikrofon in der Lampe gezeigt.',
@@ -483,9 +490,9 @@ kasulke: Zwei Herren waren da. Nach Ihnen haben sie gefragt, nicht nach dem Hän
 ?? Wie verschwindest du?` },
 res43: { n: 'Maquis', zeit: '1942-11..1943-06', ort: 'Vercors', bei: 'frankreich geheim', tuer: 'In die Berge, zu den Partisanen.', ruf: 'Auf der Hochebene des Vercors sammeln sich junge Franzosen, die kämpfen wollen. Es führen nur drei Straßen hinauf.', dann: 'ruf_grund +1', weiter: 'maq kz44 aeu', t: `
 @ wald | poilu l +gewehr froh schieber | fremder ml baske +gewehr | du r
-> Junge Franzosen, die nicht zur Arbeit nach Deutschland wollen, und ein Deutscher, der auch nicht will. Ihr habt vierzig Gewehre und einen Käse.`, weg: `
+> Junge Franzosen, die nicht zur Arbeit nach Deutschland wollen, und ein Deutscher, der auch nicht will. Ihr habt sechs Gewehre und einen Käse.`, weg: `
 @ berg abend | partisan l +gewehr | du mr baske | partisan r weit
-> Im Juni 1943 seid ihr auf der Hochebene schon dreihundert. Nachts brennen drei Feuer auf der Wiese, und ihr wartet auf ein englisches Flugzeug, das Waffen bringen soll. Statt der Waffen kommt über das Radio ein Satz: Der Onkel fragt nach dem Uhrmacher. Der Uhrmacher bist du.
+> Im Juni 1943 seid ihr auf der Hochebene schon vierhundert. Nachts brennen drei Feuer auf der Wiese, und ihr wartet auf ein englisches Flugzeug, das Waffen bringen soll. Statt der Waffen kommt über das Radio ein Satz: Der Onkel fragt nach dem Uhrmacher. Der Uhrmacher bist du.
 partisan: Sie wollen dich drüben haben. Als Dolmetscher, für die Landung. Ich würde gehen. Aber ich bin auch nicht der Einzige hier, der weiß, wie man eine Landebahn baut.
 ?? Bleibst du auf dem Berg?` },
 lag43: { n: 'Lager', zeit: '1942-11..1943-06', ort: 'Buchenwald', bei: 'haft kz', fall: 'akte >= 4 | stn = strf | ruf_grund >= 7', chance: .3, dann: 'nerven +3, wissen +3', weiter: 'kz44', erbe: 'kz44', t: `
@@ -1684,7 +1691,7 @@ gend42: Schreiben wir: ein Schaf.
 > Toinette, Julien, Armand, das Mädchen, der alte Bonnet, die Gendarmen und dieses Feld sind erfunden. Dass eines der Kinder ausgeflogen wurde, ist nicht bekannt. Das Feld ist im Spiel kürzer, als es sein müsste.
 ` },
 { id: 'schule_im_wald', art: 'fest', zeit: '1942-12..1943-06', bei: 'res43', held: 'alle', t: `
-@ wald | poilu l +gewehr schieber | poilu 32 weit schieber | poilu 44 weit schieber | du r
+@ wald | partisan l +gewehr | partisan 32 weit | partisan 44 weit | du r
 > Die Neuen sind achtzehn und haben Holzgewehre. Einer fragt, wie die Deutschen denken. Alle sehen dich an.
 ?? Du bist der einzige Deutsche hier. Was sagst du?
 ? „Pünktlich.“ {ruf_truppe +1}
@@ -2263,6 +2270,43 @@ karel43: Das war ihr Bunker. Verwechsle das nicht. Aber sieh dir nächstes Mal d
 > Am 3. Februar 1943 meldete der deutsche Rundfunk um die Mittagszeit den Untergang der 6. Armee, so, als lebte keiner mehr. „Sie starben, damit Deutschland lebe“, hieß es im Wehrmachtbericht. Von den rund 91.000 Gefangenen sagte er nichts. Die BBC hatte sie schon gemeldet. An welchem Tag zum ersten Mal, haben wir nicht gefunden, im Spiel ist es die Nacht davor. Nur etwa 6.000 von ihnen kamen zurück, die letzten 1955.
 > In Buchenwald starben rund 56.000 Menschen, die größte Gruppe waren Bürger der Sowjetunion. Tausende sowjetische Kriegsgefangene wurden dort in einem umgebauten Pferdestall erschossen. Zeugen Jehovas hätten das Lager mit einer Unterschrift verlassen können, fast alle lehnten ab.
 > Karel, Hellwig, Wenzel, Kersten, Jascha, Lemoine und Opitz sind erfunden, ebenso der Keller und Hannes’ Anteil. Wo der Empfänger im Februar 1943 stand, wissen wir nicht.
+` },
+{ id: 'camp43', ort: 'Vercors', art: 'fest', zeit: '1943-06-24', bei: 'res43', wenn: 'held = hannes', t: `
+@ berg abend | mathieu43 l halb +buch | partisan 44 fern | partisan 54 fern | du r halb pullover baske
+> Mathieu war Lehrer in Grenoble und kann nicht anders, er führt Buch. Seit gestern hat er ein neues Heft, ohne einen einzigen Namen darin. Er leckt den Bleistift an.
+mathieu43: Wenn das einmal jemand liest, Uhrmacher, wird er fragen, wie wir das gemacht haben. Mit Mut, werden sie schreiben. Mit Mut! Weißt du noch, womit?
+held: Mit Wasser.
+mathieu43: Mit Wasser und Holz. Fang im Januar an. Und lass nichts aus.
+! camp43
+:oben
+{dann ruf_grund +2, gerettet +3, nerven +1}
+@ berg nacht | mathieu43 l halb | du r halb pullover baske
+> Er schreibt den letzten Satz und klappt das Heft zu. Unten auf der Wiese singen sie. Einer hat eine Gitarre, der zwei Saiten fehlen, und er spielt um die Löcher herum.
+{wenn hier.maenner >= 36}mathieu43: Weißt du, was mich am meisten wundert? Dass keiner mehr fragt, wer von uns der Deutsche ist.
+{wenn hier.maenner < 36}mathieu43: Im Januar habe ich gedacht, ich bringe ihnen etwas bei. Jetzt kann ich melken.
+-> lose
+:zerstreut
+{dann nerven +2, schuld +1, ruf_grund +1}
+@ wald | mathieu43 l halb | du r halb mantel baske
+> Das Heft hat jetzt ein Ende. Drei Tage geht ihr nur nachts. Dann seht ihr auf einer anderen Wiese einen Rauch, dünn und gerade, wie von Leuten, die gelernt haben, trockenes Holz zu nehmen. Acht von euren Jungen sind schon da. Einer hebt die Hand, als hättet ihr euch gestern erst gesehen.
+{wenn camp_liste}> Aus dem Tal kommt die Nachricht erst später. Neun Türen, sieben Verhaftungen. Der das Heft geführt hat, fragt dich, ob es an seiner Schrift lag. Sie war so gut lesbar.
+{wenn camp_liste}{dann schuld +1}
+-> lose
+:lose
+{wenn camp_kranker}> Von Paul hat keiner etwas gehört. Sein Löffel steckt in Mathieus Brusttasche, mit dem Stiel nach oben.
+{wenn camp_kranker}{dann schuld +2}
+{wenn camp_raub}> Der Händler in Saint-Martin hat seinen Laden wieder offen. An der Tür hängt ein Zettel: Tabak aus. Uhrmacher bitte klopfen.
+{wenn camp_quittung}> Die Quittung liegt in Madame Faures Bibel, bei den Klageliedern. Sie hat ausgerechnet, was das freie Frankreich ihr schuldet, und es ist nicht wenig.
+{dann folge quittung48 1947-10..1950}
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Das erste Lager im Vercors entstand Anfang Januar 1943 auf der Ferme d’Ambel, aufgebaut von der Widerstandsgruppe Franc-Tireur. Im Februar verpflichtete Vichy ganze Jahrgänge zur Arbeit in Deutschland, und viele junge Männer gingen lieber in die Berge. Im März waren es etwa vierhundert in acht Lagern.
+> Holz suchen, kochen und mehrmals am Tag Wasser holen waren die tägliche Arbeit. Das Regenwasser versickert dort im Kalk. Die Winter waren hart, die Verpflegung war schlecht.
+> Der Südosten Frankreichs war italienisch besetzt. Am 19. Januar kamen die Italiener zum Col de Rousset, am 10. März zum Lager bei Ambel, beide Male fast ohne Folgen. Am 17. Mai gingen sie gegen das Lager bei Cornouze vor. Es entkam, weil ein Unbekannter aus Saint-Martin es gewarnt hatte. Ende Mai verhafteten sie in Villard-de-Lans mehrere Köpfe des Widerstands, und das Geld blieb aus.
+> Überfälle auf Tabakläden und Lebensmittellager gab es in vielen Gegenden Frankreichs. Ob Bauern solche Quittungen nach dem Krieg eingelöst bekamen, haben wir für den Vercors nicht gefunden.
+> Dieses Lager, Mathieu, Madame Faure, Luc, Paul und alle Zahlen im Spiel sind erfunden, ebenso ein Deutscher unter ihnen an diesem Ort. Deutsche, die in Frankreich gegen Hitler kämpften, gab es wirklich, mehr als tausend.
 ` },
 ] });
 })();

@@ -67,6 +67,7 @@ Object.assign(WAHR, {
 });
 /* Statisten: Leute ohne Namen, die in Bildern stehen und einen Satz sagen dürfen (schreiber: Text). [Name in der Blase, Kleid Hut w kind jung alt bart, Gesicht: wer in mehreren Jahren vorkommt, bekommt hier ein Wort und sieht dann immer gleich aus] */
 const STATIST = {
+  paul48: ['Paul', 'mantel barhaupt', 'paul43', 'paul43'], tabak48: ['Tabakhändler', 'anzug barhaupt bart', 'tabak48'], mathieu43: ['Mathieu', 'pullover baske bart', 'mathieu43'], faure43: ['Madame Faure', 'kittel kopftuch w alt', 'faure43'], luc43: ['Luc', 'mantel baske jung', 'luc43'], paul43: ['Paul', 'lumpen barhaupt jung', 'paul43'],
   heimkehrer: ['Heimkehrer', 'lumpen pelzmuetze bart'], karel43: ['Karel', 'haeftling barhaupt', 'karel43'], opitz43: ['Opitz', 'haeftling barhaupt alt', 'opitz43'], opitz49: ['Opitz', 'mantel schieber alt', 'opitz43', 'opitz43'], emil49: ['Emil Opitz', 'mantel barhaupt jung', 'emil49'],
   perl42: ['Frau Perl', 'damenmantel barhaupt w alt', 'perl42'], mann42: ['Manfred', 'anzug barhaupt jung', 'mann42'], lilo42: ['Lilo', 'kinderkleid kind w', 'lilo42'], wendt42: ['Fräulein Wendt', 'damenmantel damenhut w', 'wendt42'], lilo47: ['Lilo Perl', 'kinderkleid kind w', 'lilo42', 'lilo42'], perl47: ['Frau Perl', 'damenmantel barhaupt w alt', 'perl42', 'perl42'],
   bruehn43: ['General von Brühn', 'offizier barhaupt alt', 'bruehn43'], rahn43: ['Oberst Rahn', 'offizier barhaupt', 'rahn43'], arnold43: ['Sergeant Arnold', 'brite barhaupt', 'arnold43'], arnold48: ['Mr. Arnold', 'anzug barhaupt', 'arnold43', 'arnold43'],

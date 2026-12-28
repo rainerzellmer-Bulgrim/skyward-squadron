@@ -93,7 +93,18 @@ const saetzer41 = (S, wie) => {
   if (S.ph === 'laut') return S.sieht && S.schuh <= 0 ? { schuh: 1 } : {}; if (!takt41(S, .45)) return {}; if (S.ph === 'keller' || S.ph === 'kopf' || S.ph === 'abend') return u > 3.2 ? { weiter: 1 } : {};
   if (S.ph === 'mann') return u < 2.5 ? {} : { satz: wie === 'stumm' || wie === 'taub' ? 'nein' : S.nr === 1 ? wie === 'plump' ? 1 : 'nein' : S.nr === 3 ? 0 : S.nr === 0 ? 0 : S.nr === 2 ? 1 : 2 }; if (S.ph === 'fluester' && u > .8 && !S.sieht && S.bau.n < 3) return { teil: S.bau.m[S.bau.n].indexOf(0) }; if (S.ph === 'opitz' && u > 3) return { opitz: wie === 'gut' || wie === 'stumm' ? 1 : 0 }; return {};
 };
+const camper41 = (S, wie) => {
+  if (!takt41(S, .4)) return {}; const u = S.t - S.phT, HK = ['wache', 'holz', 'wasser', 'hof', 'tal', 'ueben'];
+  if (S.ph === 'ankunft') return { weiter: 1 }; if (S.ph === 'bericht' || S.ph === 'fort') return u > 1.6 ? { weiter: 1 } : {};
+  if (S.ph === 'plan') { const G = S.g, w = S.r < 3, need = { holz: w ? Math.ceil(G / 3) : 1, wasser: Math.ceil(G / (S.r >= 5 ? 3 : 4)) }, frei = G - HK.reduce((a, k) => a + S.n[k], 0); if (!frei) return { fertig: 1 };
+    const L = { gut: ['holz', 'wasser', S.r === 4 ? 'wache' : S.brot < G ? 'tal' : 'hof', 'hof', 'hof', 'wache', 'tal', 'ueben'], tal: ['tal', 'tal', 'holz', 'wasser', 'tal', 'tal', 'tal'], faul: ['wache', 'ueben', 'ueben', 'ueben', 'ueben', 'ueben', 'ueben'] }[wie];
+    for (const k of L) { if (need[k] && wie !== 'faul') { if (S.n[k] < need[k]) return { hin: k }; continue; } if (S.n[k] < L.filter(q => q === k).length) return { hin: k }; } return { fertig: 1 }; }
+  if (S.ph === 'frage') return S.antw >= 0 ? { weiter: 1 } : { antw: { gut: [0, 0, 1, 1, 0], tal: [1, 1, 0, 0, 1], faul: [1, 1, 2, 0, 1] }[wie][S.r] };
+  if (S.ph === 'alarm') { const a = S.a_, da = k => a.fer[k] || a.tun.some(t => t.k === k), L = wie === 'gut' ? ['heft', 'paul', 'mehl', 'feuer', 'decken', 'gewehre', 'kessel'] : ['mehl', 'gewehre', 'decken', 'kessel']; const k = L.find(k => !da(k) && a.frei >= (k === 'paul' ? 2 : 1)); return k ? { trag: k } : a.tun.every(t => t.ok) ? { los: 1 } : {}; }
+  return {};
+};
 export const hand41 = () => ({
+  camp43: { gut: { soll: ['oben'], w: ['camp_oben', 'camp_quittung', 'camp_luc'], f: S => camper41(S, 'gut') }, tal: { soll: ['zerstreut'], w: ['camp_liste', 'camp_raub', 'camp_kranker'], f: S => camper41(S, 'tal') }, faul: { soll: ['zerstreut'], w: ['camp_zerstreut'], f: S => camper41(S, 'faul') } },
   saetze43: { gut: { soll: ['weiter'], w: ['saetze_weiter', 'saetze_opitz', 'saetze_jascha'], f: S => saetzer41(S, 'gut') }, stumm: { soll: ['verstummt'], w: ['saetze_verstummt'], f: S => saetzer41(S, 'stumm') }, taub: { soll: ['verstummt'], w: ['saetze_still'], f: S => saetzer41(S, 'taub') }, plump: { soll: ['verraten'], w: ['saetze_verraten'], f: S => saetzer41(S, 'plump') } },
   gedeck42: { gut: { soll: ['leise'], w: ['gedeck_leise', 'gedeck_bank'], f: S => gedecker41(S, 'gut') }, hastig: { soll: ['fort', 'perl'], w: ['gedeck_bank'], f: S => gedecker41(S, 'hastig') }, plump: { soll: ['perl'], w: ['gedeck_perl'], f: S => gedecker41(S, 'plump') } },
   karam43: { gut: { soll: ['alles', 'teil'], w: ['karam_selbst'], f: S => karamer41(S, 'gut') }, halb: { soll: ['teil', 'nichts', 'alles'], w: ['karam_geflogen'], f: S => karamer41(S, 'halb') }, blind: { soll: ['nichts', 'teil'], w: ['karam_gewarnt'], f: S => karamer41(S, 'blind') } },

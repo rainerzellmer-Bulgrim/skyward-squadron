@@ -22,6 +22,7 @@ const LUEGE = f => `
 `;
 K2.akt({ nr: 13, titel: 'Der Fragebogen', zeit: '1945-06..1955', frage: 'Bemerkungen',
 fakten: {
+  paul_wahr: 'Du hast Paul geschrieben, dass ihr ihn mit Absicht zurückgelassen habt.', paul_vergessen: 'Du hast Paul geschrieben, ihr hättet ihn im Durcheinander vergessen.', uhrmacher_name: 'Du hast die alte Quittung mit deinem richtigen Namen unterschrieben.', uhrmacher_bezahlt: 'Du hast Madame Faure drei Sack Mehl aus eigener Tasche bezahlt.', tabak_bezahlt: 'Du hast den Tabak aus Saint-Martin bezahlt.', tabak_stolz: 'Du hast dem Tabakhändler geschrieben, dass du es wieder tun würdest.',
   opitz_ja: 'Du hast Opitz gesagt, dass du ihm die Zahl auch dann genannt hättest, wenn du die zweite gekannt hättest.', opitz_nein: 'Du hast Opitz gesagt, dass du geschwiegen hättest, wenn du gewusst hättest, wie wenige zurückkommen.', opitz_warum: 'Du hast Opitz erklärt, warum du damals geschwiegen hast.', opitz_leugnet: 'Du hast Opitz gesagt, du hättest damals nichts gewusst.',
   gedeck_angst: 'Du hast Lilo gesagt, dass ihr nur eine Nacht bleiben konntet, weil du Angst hattest.', gedeck_grund: 'Du hast Lilo die Gründe aufgezählt, warum sie nur eine Nacht bleiben konnte.', gedeck_handschuh: 'Lilo trägt die Handschuhe ihrer Großmutter.',
   karam_zeuge: 'Du hast unterschrieben, was General von Brühn dir in Trent Park erzählt hat.', karam_schweig: 'Du hast nicht unterschrieben, was General von Brühn dir in Trent Park erzählt hat.', karam_eingestellt: 'Das Verfahren gegen General von Brühn wurde eingestellt.',
@@ -2152,6 +2153,52 @@ opitz49: Karel hat es mir erzählt. Nach der Befreiung, beim Brot. Sie haben an 
 {wenn datum <= 1949-05-10}> Es steigen vierzig Männer aus. Der dreiunddreißigste bleibt vor dem Schild stehen und liest seinen eigenen Namen. Er muss ihn zweimal lesen. Er hat keine guten Schuhe mehr, er hat Lappen und Draht.
 {wenn datum <= 1949-05-10}emil49: Vater. Das Foto ist ja furchtbar.
 {wenn datum > 1949-05-10}> Es steigen vierzig Männer aus. Opitz hält jedem das Foto hin, jedem einzeln, und jeder sieht es sich lange an, aus Höflichkeit. Dann schüttelt er den Kopf. Am nächsten Dienstag steht Opitz wieder da.
+` },
+{ id: 'quittung48', ort: 'Post aus dem Vercors', art: 'folge', zeit: '1947-10..1950', wenn: 'held = hannes & hannes.lebt & !bei.haft', t: `
+{wenn camp_kranker}-> paul
+{wenn camp_quittung}-> faure
+{wenn camp_raub}-> tabak
+-> mathieu
+:paul
+@ kueche +tisch | du mr halb +brief
+> Ein Umschlag mit französischer Marke, zweimal nachgesandt. Die Schrift ist die eines Mannes, der das Schreiben spät noch einmal gelernt hat.
+> „Sie erinnern sich vielleicht an mich. Ich war der mit der Lungenentzündung. Die Italiener haben mich gefunden. Einer hat mir seinen Mantel gegeben, und sie haben mich nach Grenoble ins Krankenhaus gefahren. Als Italien im September aufgab, bin ich mit dem Mantel hinausgegangen. Ich trage ihn noch.“
+@ dorf | paul48 l halb | lilo47 52 weit | kind 62 weit
+> „Ich habe zwei Kinder. Ich bin nicht böse. Ich möchte nur eine Sache wissen, und Mathieu weicht mir aus. Haben Sie mich damals vergessen? Oder haben Sie mich liegen gelassen?“
+?? Er wird die Antwort nicht nachprüfen können. Was schreibst du ihm?
+? „Liegen gelassen. Mathieu wollte umkehren, und ich habe ihn festgehalten.“ {paul_wahr, schuld -1, nerven +1}
+?> Es dauert zwei Monate, dann kommt ein Paket. Darin ist ein Käse, und auf dem Papier steht: „Danke. Mathieu hat mir gestern dasselbe gesagt, aber er hat behauptet, er sei es gewesen.“
+? „Vergessen. Es ging alles so schnell.“ {paul_vergessen, schuld +1}
+?> Er schreibt zurück, er habe sich das gedacht. In der Hütte habe er allerdings gehört, wie draußen jemand seinen Namen rief und wie ein anderer sagte: Nein. Es sei eine Stimme mit einem deutschen Akzent gewesen. Aber mit Fieber höre man ja alles Mögliche.
+-> ende
+:faure
+@ kueche +tisch | du mr halb +brief
+> Ein Umschlag mit französischer Marke. Darin liegt ein Blatt, das lange in einem dicken Buch gelegen hat, denn es hat keine einzige Falte mehr: „Drei Sack Mehl. Zahlbar vom freien Frankreich. Der Uhrmacher.“
+@ amt +schreibtisch | faure43 l halb +buch | fremder r halb
+> „Monsieur“, schreibt Madame Faure, „den Hof haben die Deutschen im Juli 1944 angezündet. Die Bibel hatte ich unter dem Arm. Nun habe ich Ihr Papier auf das Amt getragen, denn das freie Frankreich gibt es ja jetzt. Der Herr am Schalter sagt, ein Uhrmacher sei keine Unterschrift. Er brauche einen Namen. Mathieu hat mir Ihren gesagt.“
+> „Ich weiß, was ein deutscher Name auf diesem Papier bedeutet. Der Herr am Schalter hat seinen Bruder verloren. Schreiben Sie, was Sie für richtig halten.“
+?? Unterschreibst du?
+? Ja. „Johannes Wieland, Berlin.“ {uhrmacher_name, ruf_grund +1}
+?> Im Frühjahr kommt das Blatt noch einmal, als Abschrift, mit fünf Stempeln. Über dem Betrag steht von Hand: „Bezahlt.“ Und darunter, in einer anderen Schrift: „Mein Bruder war im Lager bei Darbounouze. Er hat das Brot gegessen.“
+? Nein. Du schickst ihr das Geld selbst und behältst das Blatt. {uhrmacher_bezahlt, geld -1}
+?> Sie schickt es zurück. „Von Ihnen wollte ich es nicht“, schreibt sie. „Von Ihnen hatte ich den Dünger auf dem Feld, zwei Winter lang.“ Im Umschlag ist noch etwas Mehl, in ein Taschentuch gebunden.
+-> ende
+:tabak
+@ kueche +tisch | du mr halb +brief
+> Ein Umschlag mit französischer Marke. Darin liegt eine Rechnung, mit der Maschine geschrieben, sauber untereinander: „April 1943. Elf Kisten Tabak. Abzüglich der Hälfte, die ich freiwillig gegeben hätte. Verbleiben fünfeinhalb.“
+@ dorf | tabak48 l halb +brief
+> „Es eilt nicht“, steht darunter. „Ich habe Ihre Adresse von Mathieu. Man hat mir damals erst vorgeworfen, ich hätte mich nicht gewehrt, und ein Jahr später, ich hätte euch nicht gern genug geholfen. Ich hätte es daher gern schriftlich, dass ich überfallen worden bin.“
+?? Was schickst du ihm?
+? Die Bestätigung und das Geld, in Raten. {tabak_bezahlt, geld -1, ruf_grund +1}
+?> Über der letzten Rate vergeht mehr als ein Jahr. Dann kommt eine Quittung und eine Kiste Zigarren. „Die sechste Hälfte“, steht auf dem Deckel. Er hat nie gut rechnen können, schreibt Mathieu, aber er hat vier von euch im Keller gehabt.
+? Die Bestätigung. Und den Satz: Ich würde es wieder tun. {tabak_stolz, nerven +1}
+?> „Das glaube ich“, antwortet er. „Die Miliz hat es auch wieder getan. Sie hatten dieselben Gesichter wie Ihre Jungen, wissen Sie. Achtzehn Jahre und ein Gewehr.“ Mehr schreibt er nicht.
+-> ende
+:mathieu
+@ kueche +tisch | du mr halb +brief
+> Ein Umschlag mit französischer Marke. Mathieu unterrichtet wieder in Grenoble, vierzig Kinder in einem Raum für zwanzig. „Ich teile sie in Gruppen ein“, schreibt er. „Holz, Wasser, Wache. Es ist das Einzige, was ich wirklich gelernt habe.“
+@ klasse | mathieu43 l halb +buch
+> Er schickt dir das Heft ohne Namen. Auf der ersten Seite steht: Fang im Januar an. Und lass nichts aus.
 ` },
 ] });
 })();
