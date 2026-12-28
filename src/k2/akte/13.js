@@ -20,6 +20,7 @@ const LUEGE = f => `
 `;
 K2.akt({ nr: 13, titel: 'Der Fragebogen', zeit: '1945-06..1955', frage: 'Bemerkungen',
 fakten: {
+  nello_gewusst: 'Du hast Nello gesagt, dass du es im Segler erfahren hast und trotzdem geflogen bist.', nello_befehl: 'Du hast Nello gesagt, dass es ein Befehl war. Er kannte den Satz.', nello_bild: 'Nello hat das Bild vom Gran Sasso zerschnitten. Dein Gesicht hat er dir geschenkt.', nello_tuer: 'Im Hotel auf dem Gran Sasso hängt die Tür von Zimmer 214 wieder in den Angeln.',
   geige_zurueckgeschickt: 'Du hast Kreidler den Stimmstock nach Mittenwald geschickt.', geige_hingebracht: 'Du hast Kreidler den Stimmstock selbst nach Mittenwald gebracht.', geige_neu: 'Du hast für Kreidlers Geige einen Stimmstock geschnitten, krumm und zu lang, und er hat gepasst.', geige_verloren: 'Du hast Kreidler geschrieben, dass der Stimmstock im Lager geblieben ist.',
   mond_wahr: 'Du hast Lotte aus Mannheim geschrieben, dass ihre Mutter nicht zurückkommt.', mond_zettel: 'Du hast Lotte aus Mannheim nur geschrieben, was auf dem Zettel ihrer Mutter stand.',
   posten_schein: 'Du hast für den Wachtmeister unterschrieben, der in der Rosenstraße an der Tür stand.', posten_tuer: 'Du hast aufgeschrieben, dass der Wachtmeister Rautenberg die Tür der Rosenstraße bewacht hat.', posten_beides: 'Du hast über den Wachtmeister Rautenberg beides aufgeschrieben, den Schlüssel und die Tür.',
@@ -1837,5 +1838,41 @@ kreidler47 (froh): Und jetzt kommt der Teil, wo es nicht knallt.
 ?> „Macht nichts“, schreibt er. „Ich nehme die elfte. Sie klingt ein bisschen heiser, aber sie klingt. Dass du es mir geschrieben hast, statt nichts zu sagen, das kenne ich sonst von keinem aus der Zeit.“
 ? Du schneidest ihm eine neue, aus dem Bein eines alten Küchenhockers. {geige_neu, nerven -1}
 ?> „Zu lang, krumm gesägt und die falsche Sorte Holz“, schreibt er zurück. „Ich habe sie auf der einen Seite abgenommen und auf der anderen. Jetzt steht sie drin. Ich kann dir nicht erklären, warum diese Geige klingt.“
+` },
+{ id: 'nello47', ort: 'Berlin', art: 'folge', zeit: '1947-03..1950', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
+@ stube +tisch | nello47 l nah | du r
+> Der Mann vor deiner Tür trägt einen guten Anzug und schlechte Schuhe. Er ist Anfang zwanzig und sieht älter aus als du, wenn er sich nicht bewegt. Er spricht Deutsch, wie man es in Fabriken lernt: alle Befehle, keine Höflichkeiten.
+nello47: Wieland? Campo Imperatore. Zwölfter September. Ich bin Nello.
+{wenn campo_traeger}> Er hebt die Hände in Hüfthöhe, als hielte er etwas Schweres, und geht zwei Schritte rückwärts durch deinen Flur. Da erkennst du ihn. Du nimmst das andere Ende.
+{wenn !campo_traeger & campo_geladen}> Er legt den Kopf schief, kneift ein Auge zu und krümmt den Zeigefinger. Da erkennst du ihn.
+{wenn !campo_traeger & !campo_geladen}> Du erkennst ihn nicht. Er zeigt mit der flachen Hand, wie klein die Patrone war, die ihm aus dem Gewehr gefallen ist, und wie sie die Stufen hinuntergerollt ist. Da erkennst du ihn.
+{wenn campo_patrone}> Du holst eine Blechdose vom Schrank, in der Knöpfe sind und eine italienische Patrone. Er dreht sie zwischen den Fingern und legt sie zurück zu den Knöpfen.
+{wenn campo_zurueck}> Er greift in die Brusttasche und legt eine Patrone auf den Tisch. „Die haben sie mir in Deutschland abgenommen, am ersten Tag“, sagt er. „Das hier ist eine andere. Ich hab mir wieder eine besorgt. Ohne fühlt sich die Tasche falsch an.“
+@ strasse | nello43 m weit zu | soldat 24 weit helm +gewehr | soldat 78 weit helm +gewehr
+> Fünfundzwanzig Tage nach dem Hotel, erzählt er, war er in Rom, in der Kaserne. Am 7. Oktober standen deutsche Lastwagen im Hof. Ihre Gewehre hatten sie am Abend vorher abgeben müssen, auf Befehl ihres eigenen Ministers. Zweitausend Mann, in Viehwagen, nach Norden. Zwei Jahre Kohle schaufeln bei Bochum.
+nello47: Der Minister war Marschall. Den Marschall hat der Duce gemacht. Und den Duce habt ihr geholt.
+@ stube +tisch | nello47 l nah | du r
+{wenn campo_foto}> Er legt eine Seite aus einer Illustrierten auf den Tisch. In der Mitte der Mann im großen Mantel. Dahinter, halb verdeckt, dein Gesicht. Er hat einen Kreis darum gemacht, mit Bleistift, ganz dünn, damit nichts kaputtgeht.
+{wenn !campo_foto}> Er legt eine Seite aus einer Illustrierten auf den Tisch, das Bild mit dem Mann im großen Mantel. „Du bist nicht drauf“, sagt er. „Ich habe gesucht. Ennio auch nicht. Ennio ist in Bochum geblieben, auf dem Friedhof.“
+nello47: Ich will nur etwas fragen. Ich bin zwei Tage gefahren für die Frage.
+?? „Hast du gewusst, wen du holst?“ Was antwortest du ihm?
+? „Ja. Man hat es uns im Segler gesagt, und ich bin geflogen.“ {nello_gewusst, schuld +1, nerven -1} -> ja
+? „Es war ein Befehl.“ {nello_befehl, nerven +1} -> befehl
+:ja
+> Er nickt lange. „Ich auch“, sagt er. „Ich habe auch gewusst, wen ich bewache. Ich hätte ihn nicht hinauslassen sollen. Wir waren zweihundert, und ihr wart außer Atem.“
+> Dann sagt er, was er sich in Bochum ausgerechnet hat: Wenn er abgedrückt hätte, wäre er tot, du auch und der General, und vielleicht hätte es keinen siebten Oktober gegeben. „Vielleicht doch“, sagt er. „Es ist eine schlechte Rechnung. Ich rechne sie jeden Abend.“
+{wenn campo_foto}> Beim Gehen nimmt er deine Küchenschere und schneidet das Bild auseinander. Dein Gesicht gibt er dir. Den Rest wirft er in den Ofen.
+{wenn campo_foto}{dann nello_bild}
+{wenn campo_traeger}-> tuer
+-> ende
+:befehl
+> „Ja“, sagt er. „Das haben sie im Hof auch gesagt, am siebten Oktober. Der eine hatte dabei Tränen in den Augen. Geholfen hat es nicht.“
+> Er trinkt den Kaffee aus, weil man Kaffee nicht stehen lässt, und gibt dir die Hand. An der Tür dreht er sich um. „Ich hatte dich im Visier“, sagt er. „Mein Leutnant hat gesagt, nicht schießen. Das war auch ein Befehl. Siehst du, es gibt solche und solche.“
+{wenn campo_traeger}-> tuer
+-> ende
+:tuer
+@ stube +tisch | du m +brief lacht
+> Im Sommer kommt eine Ansichtskarte vom Gran Sasso. Das Hotel soll wieder hergerichtet werden, und er hat dort nach Arbeit gefragt und sie bekommen. Das Erste, was er repariert hat, war eine Zimmertür, die all die Jahre an der Bergstation gelehnt hat. „214“, steht auf der Karte. „Sie schließt wieder. Wer drin schläft, muss es ja nicht wissen.“
+{dann nello_tuer, nerven -1}
 ` },
 ] });

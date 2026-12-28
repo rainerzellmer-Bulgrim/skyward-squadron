@@ -189,8 +189,17 @@ einsaetze: {
       { g: .8, aus: 'drueben', w: 'geige_zwoelf, geige_zurueck, geige_gemeldet', zahl: { heil: 12 }, t: 'Um sechs reicht der rote Faden bis zum Haselstrauch. Nur hinter dem Wrack steckt ein Fähnchen, auf einer großen für Panzer. Du holst zwölf Menschen aus dem Graben und führst sie hinüber, und keiner tritt daneben. Dann stehen sie da, und niemand weiß, wohin mit ihnen. Du führst sie zurück ins Dorf, am selben Faden. Die Lehrerin sagt, nächste Woche gebe es eine andere Straße.' },
       { g: .5, aus: 'drueben', w: 'geige_weniger, geige_frei, geige_ehrlich', zahl: { heil: 9 }, t: 'Der rote Faden liegt an drei Stellen zu nah. Kreidler hat es dir gesagt, und du hast auf die Uhr gesehen. Dann gehen zwölf Menschen in deiner Spur, und die Lehrerin zählt, erst elf, dann zehn, dann neun. Am Haselstrauch schickst du die neun nach links in den Wald. Der Obergefreite sieht auf seine Stiefel und bleibt stehen.' },
       { g: .6, aus: 'verwundet', w: 'geige_elf, geige_zehen', zahl: { heil: 11 }, t: 'Hinter der Baumsperre machst du drei Schritte, ohne zu klopfen, weil die ersten zwei gut gegangen sind. Du hörst ein kleines Klicken, wie von einer Brotdose. Dann liegst du auf dem Rücken im Schnee, und Kreidler sagt, dass du nicht hinsehen sollst.' } ] },
+  campo: { modul: 'boden', n: 'Campo Imperatore', art: 'Einsatz zu Fuß', wahl: ['Selbst hinaufgehen.', 'Nur erzählen lassen.'], laedt: 'Zweitausend Meter über dem Meer macht jemand sehr leise eine Hoteltür auf …', probe: { stn: 'sturm', hat: 'sasso_nah', d: '1943-09-12' }, schluss: 'Im Leben von Hannes Wieland steht danach in jeder Zeitung, wer an diesem Nachmittag vor dem Hotel stand. Vier Jahre später fragt einer, der auch dort stand, ob er gewusst hat, wen er da holt.', meldet: 'campo_ruhig campo_geladen campo_pistole campo_worte campo_patrone campo_zurueck campo_foto campo_traeger',
+    raffer: [
+      { g: 1.5, aus: 'segler', w: 'campo_ruhig, campo_worte, campo_patrone, campo_traeger', zahl: { mal: 0 }, t: 'Du fragst den General, wie das auf Italienisch heißt: nicht schießen. Dann geht ihr nebeneinander hinauf, langsam, weil er keine Luft bekommt und weil Langsamkeit das Einzige ist, was hier hilft. Acht Gewehre zeigen auf euch und dann auf den Boden. Als der Fotograf winkt, gehst du in die andere Richtung, zu dem Segler, der am Hang zerbrochen ist. Zwei Carabinieri, denen man gerade die Gewehre abgenommen hat, hängen im Hotel eine Tür aus und tragen mit dir den Mann mit dem gebrochenen Bein hinauf zur Seilbahn. Unterwegs rollt an euch ein Storch vorbei, zu schwer beladen, und fällt über die Kante ins Tal und fliegt doch.' },
+      { g: 1.2, aus: 'foto', w: 'campo_geladen, campo_zurueck, campo_foto', zahl: { mal: 1 }, t: 'Du gehst neben dem General hinauf. Er ruft, und die Gewehre sinken, bis auf eines: Ein ganz junger Carabiniere lädt durch, und eine Sekunde lang siehst du in den Lauf und er dir ins Gesicht. Dann ruft der General noch einmal. Zehn Minuten später winkt der Fotograf, und du stellst dich dazu.' },
+      { g: .9, aus: 'foto', w: 'campo_ruhig, campo_pistole, campo_patrone, campo_foto', zahl: { mal: 0 }, t: 'Du zeigst dem General die Pistole und dann das Hotel, und er geht. Er ruft, wie er soll. Jeder da oben sieht, warum er ruft, und trotzdem schießt keiner. Vor der Tür winkt der Fotograf, und du stellst dich dazu, in die zweite Reihe.' },
+      { g: .7, aus: 'segler', w: 'campo_geladen, campo_pistole, campo_zurueck, campo_traeger', zahl: { mal: 1 }, t: 'Du zeigst dem General die Pistole, und ein ganz junger Carabiniere sieht sie auch und lädt durch. Es fällt kein Schuss. Danach steckst du sie weg und schämst dich, ohne zu wissen, vor wem. Als unten am Hang einer nach einem Sanitäter ruft, gehst du hinunter, und der Junge, der auf dich gezielt hat, hängt mit einem anderen eine Hoteltür aus und kommt dir nach.' },
+      { g: .5, aus: 'liegen', w: 'campo_geladen', zahl: { mal: 2 }, t: 'Du bist gerannt, weil man im Krieg rennt. Oben lädt einer durch und dann noch einer, und auf einmal liegen alle auf dem Bauch, ihr und sie, das Gesicht im Gras. Nur der General steht noch, dreht sich im Kreis und ruft. Es fällt kein Schuss.' } ] },
 },
 fakten: {
+  campo_ruhig: 'Auf dem Gran Sasso bist du neben dem General Soleti hinaufgegangen, so langsam, dass keiner den Finger krumm gemacht hat.', campo_geladen: 'Auf dem Gran Sasso hat ein junger Carabiniere vor dir durchgeladen. Geschossen hat er nicht.', campo_pistole: 'Du hast den General Soleti mit der Pistole vor dir hergehen lassen.', campo_worte: 'Der General Soleti hat dir zwei Wörter Italienisch beigebracht: Non sparate, nicht schießen.',
+  campo_patrone: 'Du hast vor dem Hotel auf dem Gran Sasso eine Patrone eingesteckt, die einem Carabiniere aus dem Gewehr gefallen war.', campo_zurueck: 'Du hast dem jungen Carabiniere seine Patrone zurückgegeben, ohne das Gewehr dazu.', campo_foto: 'Du stehst auf dem Bild vor dem Hotel, zweite Reihe, halb verdeckt.', campo_traeger: 'Auf dem Gran Sasso hast du mit zwei Carabinieri einen Verletzten auf einer Hoteltür zur Seilbahn getragen.',
   geige_zwoelf: 'Bei Welikije Luki gingen am 18. Februar 1942 zwölf Menschen an deinem roten Faden über eine verminte Straße, und alle kamen an.', geige_elf: 'Bei Welikije Luki gingen am 18. Februar 1942 zwölf Menschen an deinem roten Faden über eine verminte Straße, und elf kamen an.', geige_weniger: 'Bei Welikije Luki gingen am 18. Februar 1942 zwölf Menschen an deinem roten Faden über eine verminte Straße, und mehrere kamen nicht an.',
   geige_frei: 'Du hast sie in den Wald geschickt, zu ihren eigenen Leuten.', geige_weiter: 'Du hast sie weitergehen lassen, vor der Kompanie her, wie es befohlen war.', geige_zurueck: 'Du hast sie ins Dorf zurückgeführt.', geige_gemeldet: 'Auf der Panzermine in der Straße nach Norden steckte dein Fähnchen.', geige_gross: 'Du hast die Panzermine gehört und nichts gesagt. Um halb acht fuhr der erste Lastwagen.', geige_holz: 'Du hast eine Mine aus dem Schnee genommen. Das Brettchen vom Deckel hat Kreidler eingesteckt.',
   geige_ehrlich: 'Du hast der Lehrerin gesagt, dass du nicht weißt, ob es reicht.', geige_zehen: 'Am 18. Februar 1942 hast du bei Welikije Luki drei Zehen verloren.', geige_stimme: 'In deiner Brusttasche lag seit Februar 1942 der Stimmstock einer Geige.',
@@ -359,9 +368,9 @@ offizier: Man sammelt uns ein. Entweder Reichsverteidigung, gegen die amerikanis
 ?? Heimat oder Frankreich?` },
 sturm: { n: 'Gran Sasso', zeit: '1942-11..1943-09-20', ort: 'Pratica di Mare', bei: 'front2 flug soldat segeln', tuer: 'Zu den Lastenseglern im Süden.', ruf: 'Eine Einheit aus Fallschirmjägern und Segelfliegern, die auf einen Auftrag wartet. Wozu, weiß keiner.', wenn: 'segel >= 1', dann: 'orden +1', weiter: 'kg200 norm stab44', t: `
 @ flugplatz | segler 62 66 s150 boden steht | offizier l zeigt | soldat ml helm | du r
-> Monatelang wartet ihr, dann kommt der Befehl: Mussolini wird in einem Hotel auf einem Berg gefangen gehalten, ihr sollt ihn holen. Zehn Segler, eine Wiese, die auf dem Foto flach aussah.`, weg: `
+> Ihr übt Landungen auf immer kürzeren Wiesen, erst mit Sandsäcken, dann mit Männern. Wofür, sagt keiner. Jede Woche gibt es ein neues Gerücht: Malta, Gibraltar, Kairo. Im Sommer 1943 verlegt man euch in die Nähe von Rom, und nachts hört ihr zum ersten Mal, wie die Verbündeten über euch reden, wenn sie glauben, dass ihr sie nicht versteht.`, weg: `
 @ messe abend +tisch | offizier l froh +zeitung | du mr | flieger r +kamera
-> Seit dem 12. September 1943 seid ihr berühmt. Mussolini war in vier Stunden befreit, und auf jedem Foto steht ein SS-Mann vorn, der nur mitgeflogen ist. Du bist auf einem davon zu sehen, unscharf, am Rand.
+> Seit dem 12. September 1943 seid ihr berühmt. Vom Start bis zum letzten Foto hat es drei Stunden gedauert, Mussolini aus einem Berghotel zu holen, und auf jedem dieser Fotos steht ein SS-Mann vorn, der nur mitgeflogen ist. [campo_foto ? Du bist auf einem davon zu sehen, halb verdeckt, in der zweiten Reihe. | Du bist auf keinem davon zu sehen. Dass du dabei warst, steht nur in deinem Flugbuch.]
 offizier: Jetzt wollen sie uns überall haben. Es gibt ein Geschwader, das nur Sonderaufträge fliegt. Ohne Namen, ohne Fotos.
 {wenn frei.stab44}offizier: Oder ein Stab in Berlin. Da freut man sich über Helden, sie dürfen beim Essen neben dem General sitzen.
 > Und die Front? In Nordfrankreich warten alle auf die Landung. Dort bist du einfach nur ein Flieger.
@@ -1409,9 +1418,10 @@ offizier: Das sage ich Ihnen, wenn Sie angeschnallt sind.
 :hotel
 {dann gran_sasso @Gran_Sasso, folge rauch50 1950-10..1953}
 {wenn hier.sasso_nah}{dann ruf_truppe +1, segel +1}
-@ berg | segler 26 80 s120 boden steht | herr 48 weit mantel homburg muede | offizier 62 weit froh | soldat 76 weit helm  | du r
-> Kein Schuss. Ein italienischer General, den sie gezwungen haben mitzufliegen, ist vorneweg gelaufen und hat gerufen, nicht zu schießen. Aus dem Hotel tritt ein müder Mann im Mantel, unrasiert: Mussolini. Ein großer Österreicher von der SS, Skorzeny, stellt sich neben ihn, für den Fotografen. Er war Fluggast, wie der General.
--> foto
+@ berg | segler 60 84 s130 boden steht | carabiniere43 16 weit +gewehr | nello43 34 weit +gewehr | du r
+> Als der Segler steht, ist es so still, dass du die Weintrauben hörst, die Rauch aus dem Helm rollen. Vor dem Hotel stehen Männer in Graugrün mit Gewehren und sehen euch an, wie man etwas ansieht, das vom Himmel gefallen ist. Keiner schießt. Noch nicht.
+{wenn hier.sasso_weit}> Du siehst sie von hinten, zwischen Hauswand und Felsen. Sie haben dich noch nicht bemerkt. Alle schauen den Hang hinunter, wo der nächste Segler hereinkommt.
+-> nachwort
 :tal
 {dann gran_sasso @Assergi, folge rauch50 1950-10..1953}
 @ land | segler 46 68 s180 boden steht | rauch43 l | du r
@@ -1423,9 +1433,15 @@ offizier: Das sage ich Ihnen, wenn Sie angeschnallt sind.
 @ berg | bruch 60 80 s110 | pichler43 l muede verband | rauch43 ml | du mr verband
 > Der Segler ist auf dem Hang voller Steine zerbrochen. Pichlers Bein zeigt in eine Richtung, in die es nicht gehört. Oben vor dem Hotel fällt kein Schuss. Du hörst sie „Avanti“ rufen und lachen.
 > Dann tritt ein müder Mann im Mantel aus dem Haus, Mussolini. Ein großer Österreicher von der SS, Skorzeny, stellt sich neben ihn, für den Fotografen.
+?? Du kannst gehen, Pichler nicht. Oben winkt der Fotograf alle ins Bild. Was tust du?
+? Hinaufgehen und dich dazustellen. {campo_foto, gran_sasso #foto, ruf_presse +2, ruf_partei +1}
+?> Das Bild steht in allen Zeitungen. Der Verband um deinen Kopf macht sich gut darauf. Pichler wird eine Stunde später geholt, von zwei Carabinieri.
+? Bei Pichler bleiben, bis ihn jemand holt. {gran_sasso, ruf_truppe +2}
+?> Es dauert eine Stunde, und es kommen zwei Carabinieri. Auf den Bildern fehlst du. Pichler schreibt dir noch nach Jahren, immer im September.
+-> nachwort
 :foto
-?? Man winkt dich ins Bild. Weiter unten am Hang liegt noch ein zerbrochener Segler, dort ruft einer nach einem Sanitäter. Was tust du?
-? Dich dazustellen. {gran_sasso #foto, ruf_presse +2, ruf_partei +1}
+?? Man winkt dich ins Bild. Weiter unten am Hang liegt ein zerbrochener Segler, dort ruft einer nach einem Sanitäter. Was tust du?
+? Dich dazustellen. {campo_foto, gran_sasso #foto, ruf_presse +2, ruf_partei +1}
 ?> Das Bild steht in allen Zeitungen. Dein Gesicht ist halb verdeckt. Zu Hause erkennt man dich trotzdem.
 ? Die Verletzten holen. {gran_sasso, ruf_truppe +2}
 ?> Auf den Bildern fehlst du. Einer mit gebrochenem Bein schreibt dir noch nach Jahren.
@@ -1433,9 +1449,51 @@ offizier: Das sage ich Ihnen, wenn Sie angeschnallt sind.
 :nachwort
 = druck
 # Was davon stimmt
-> Am 12. September 1943 landeten zehn Lastensegler DFS 230 beim Hotel auf dem Campo Imperatore. Einer zerschellte. Oben fiel kein Schuss, auch weil der italienische General Soleti, den man zum Mitfliegen gezwungen hatte, den Wachen zurief, nicht zu schießen. Geplant und geführt hat das Unternehmen die Fallschirmtruppe unter Major Harald Mors. Skorzeny flog mit sechzehn SS-Männern mit und stand auf den Fotos vorn. Die Propaganda machte ihn zum Befreier.
+> Am 12. September 1943 flogen zehn Lastensegler DFS 230 von Pratica di Mare zum Hotel auf dem Campo Imperatore. Einer zerbrach beim Aufsetzen. Oben fiel kein Schuss. Geplant und geführt hat das Unternehmen die Fallschirmtruppe unter Major Harald Mors. Skorzeny flog mit sechzehn SS-Männern mit und stand auf den Fotos vorn. Die Propaganda machte ihn zum Befreier.
 > Pasqualino Vitocco und Giovanni Natale starben an der Talstation. Mussolini wurde danach an der Spitze eines Staates von deutschen Gnaden eingesetzt. Unter ihm und den Besatzern wurden Tausende Italiener ermordet und mehr als siebentausend Juden aus Italien verschleppt.
 > Rauch, Pichler und Hannes' Segler sind erfunden.
+` },
+{ id: 'campo', ort: 'Gran Sasso', art: 'fest', zeit: '1943-09-12', bei: 'sturm', wenn: 'sasso_nah | sasso_weit', t: `
+@ berg | segler 50 56 s130 boden steht | rauch43 l helm | soleti43 ml weit | du r
+> Fünf nach zwei. Der erste Segler auf der Wiese war nicht eurer. Ein paar Minuten früher ist die Kette mit der SS heruntergekommen, weil sie unterwegs eine Schleife ausgelassen hat, und jetzt rennen ihre Leute links am Haus vorbei und suchen eine Tür.
+> Bei ihrem Segler steht noch einer, allein, in italienischer Uniform, ein General der Polizei, Fernando Soleti. Man hat ihn in Rom abgeholt und mitgenommen, damit er den Wachen hier oben befiehlt, nicht zu schießen. In der Eile haben sie ihn vergessen.
+rauch43: Zweihundert sollen in dem Haus sein. Wir sind im Moment keine dreißig.
+> Alles hängt an einem Mann, der zum Umfallen müde aussieht und den Berg hinaufmuss.
+! campo
+:foto
+{dann campo_foto, gran_sasso #foto, ruf_presse +2, ruf_partei +1, folge nello47 1947-03..1950}
+@ berg | mantel43h 40 weit | skorz43h 54 weit froh | soleti43 26 weit muede | foto43h l +kamera | du mr
+> Der Verschluss klickt sechsmal. Das Bild steht in allen Zeitungen, in der Mitte der Mann im zu großen Mantel, daneben Skorzeny, und so bleibt es: Wer die Zeitung liest, weiß, dass die SS das gemacht hat. Dein Gesicht ist halb verdeckt. Zu Hause erkennt man dich trotzdem.
+> Der General steht auch darauf, ganz links. Er sieht als Einziger nicht in die Kamera.
+> Dann kommt ein Storch herein, auf einem Fleck, auf dem du keinen Hut fallen lassen würdest. Der Pilot will mit einem Fahrgast weg. Skorzeny zwängt sich als Dritter hinein. Ein Dutzend Mann hält die Maschine fest, bis der Motor brüllt, dann rollt sie über die Steine, kippt über die Kante und ist weg. Ihr hört auf zu atmen. Nach einer Ewigkeit kommt sie unten im Tal wieder hervor, ganz klein.
+{wenn hier.campo_geladen}> Der Junge, der auf dich gezielt hat, sitzt mit dem Rücken an der Mauer und isst einen Apfel. Er winkt dir mit dem Apfel. Du winkst zurück.
+> Amrhein, der unten am Hang mit dem gebrochenen Bein lag, haben zwei Carabinieri geholt. Das erfährst du im Tal.
+-> nachwort
+:segler
+{dann campo_traeger, gran_sasso, ruf_truppe +2, nerven -1, folge nello47 1947-03..1950}
+@ berg | carabiniere43 36 weit | nello43 l | amrhein43 m liegt | du r
+> An der Bergstation setzt ihr die Tür ab. Auf dem Messingschild steht 214. Amrhein fragt, ob er jetzt Trinkgeld geben muss. Ihr lacht alle vier, in zwei Sprachen und viel zu lang.
+> Nello, der junge Carabiniere, reibt sich die Hände. [hier.campo_geladen ? Vor einer Stunde hat er mit ihnen durchgeladen und auf dich gezielt. | Vor einer Stunde hat er mit ihnen ein Gewehr auf dich gehalten.] Er zeigt auf dich, auf sich, auf den Hang und macht mit den Fingern zwei Männchen, die eine Tür tragen. Dann zeigt er auf das Hotel, wo sie immer noch fotografieren, und zuckt mit den Schultern.
+> Auf den Bildern fehlst du. Es steht auch in keinem Bericht, dass die Verletzten auf einer Zimmertür zur Seilbahn kamen und wer hinten getragen hat. Amrhein behält das Bein. Es wird zwei Zentimeter kürzer.
+-> nachwort
+:liegen
+{dann campo_geladen, nerven +1, folge nello47 1947-03..1950}
+@ berg | soleti43 m weit ruft | nello43 l weit liegt | du r liegt
+> Du liegst mit dem Gesicht in etwas, das nach Thymian riecht, und wartest auf den Schuss. Er kommt nicht. Zehn Meter vor dir liegt ein junger Carabiniere genauso da. Ihr seht euch an, beide mit Gras im Mund.
+> Der General steht noch und ruft, bis er heiser ist, und nach einer Weile stehen alle auf und klopfen sich die Knie ab. Es ist jedem ein bisschen peinlich. Dann geht die Tür auf, und ein müder Mann im schwarzen Mantel kommt heraus, Mussolini. Skorzeny von der SS stellt sich neben ihn, und der Fotograf winkt alle heran.
+?? Unten am Hang ruft einer aus einem zerbrochenen Segler nach einem Sanitäter. Wohin gehst du?
+? Zum Fotografen. {campo_foto, gran_sasso #foto, ruf_presse +2, ruf_partei +1}
+?> Das Bild steht in allen Zeitungen. Dein Gesicht ist halb verdeckt, und auf dem Knie hast du einen Grasfleck. Zu Hause erkennt man dich trotzdem.
+? Zu dem, der ruft. {campo_traeger, gran_sasso, ruf_truppe +2}
+?> Der Carabiniere, der dir gegenüber im Gras lag, kommt mit und bringt noch einen, und als Trage nehmt ihr eine Zimmertür. Er heißt Nello. Auf den Bildern fehlt ihr beide.
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Am 12. September 1943 landeten zehn Lastensegler auf dem Campo Imperatore, zuerst die Kette mit der SS. Bewacht wurde Mussolini von ein- bis zweihundert Carabinieri und Polizisten. Oben fiel kein Schuss. General Fernando Soleti, der vier Tage vorher noch geholfen hatte, Rom gegen die Deutschen zu verteidigen, war in Rom festgenommen worden, hatte versucht, sich das Leben zu nehmen, und musste mitfliegen. Er rief den Wachen zu, nicht zu schießen. Im Hotel wurde später erzählt, Mussolini habe am Fenster gebeten, kein Blut zu vergießen.
+> Ein Segler zerbrach am Hang, die Insassen wurden verletzt. Major Mors kam gegen Viertel vor drei mit der Seilbahn herauf. Hauptmann Gerlach flog Mussolini im Fieseler Storch aus, und Skorzeny setzte sich dazu, obwohl die Maschine dafür zu schwer war.
+> Am 7. Oktober 1943 umstellten deutsche Truppen in Rom die Kasernen der Carabinieri und verschleppten etwa zweitausend von ihnen nach Deutschland. Hunderte kamen nicht zurück. Neun Tage später begann in Rom die Verhaftung der Juden.
+> Erfunden sind Hannes' Weg neben Soleti, Nello, Amrhein, Rauch und die Trage aus einer Zimmertür. Die Entfernungen am Hang sind verkürzt.
 ` },
 { id: 'abhoeren', art: 'fest', zeit: '1942-12..1944-10', bei: 'trent abh', t: `
 @ salon | offizier l kinn barhaupt | du r
