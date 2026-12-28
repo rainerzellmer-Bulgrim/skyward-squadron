@@ -96,6 +96,21 @@ const MASCHINEN = {
   hurricane: { n: 'Hawker Hurricane', vs: KMH(112), vmax: KMH(480), e: 9.6, steig: 12, quer: 78, traege: .25, hart: 3, spann: 12.19, ps: 1030, motor: 'reihe', mannschaft: 1, nick: [32, 52], zaeh: 52, sanft: 1 },
   wellington: { n: 'Vickers Wellington', vs: KMH(120), vmax: KMH(378), e: 9.6, steig: 3.4, quer: 36, traege: .9, hart: 3, spann: 26.26, ps: 2000, motor: 'reihe', mannschaft: 6, nick: [14, 24], zaeh: 100 },
   gladiator: { n: 'Gloster Gladiator', vs: KMH(85), vmax: KMH(405), e: 7.8, steig: 11, quer: 78, traege: .23, hart: 2.7, spann: 9.83, ps: 840, motor: 'reihe', mannschaft: 1, nick: [32, 48], zaeh: 36, sanft: 1 },
+  /* 1941 bis 1943. Maße, Leistung und Fahrt in Bodennähe nach den Datenblättern der Typen; Überziehfahrt mit Klappen, wo sie nicht angegeben ist, aus Gewicht und Fläche geschätzt.
+     hochlauf: so träge kommt der Motor auf Touren (sonst 1.6 je Sekunde), Strahltriebwerke brauchen lange */
+  bf109f: { n: 'Messerschmitt Bf 109 F', vs: KMH(122), vmax: KMH(515), e: 10.4, steig: 17, quer: 80, traege: .22, hart: 2.6, spann: 9.92, ps: 1200, motor: 'reihe', mannschaft: 1, nick: [34, 60], zaeh: 44, sanft: 1 },
+  bf109g: { n: 'Messerschmitt Bf 109 G', bild: 'bf109f', vs: KMH(130), vmax: KMH(525), e: 10, steig: 18, quer: 80, traege: .23, hart: 2.6, spann: 9.92, ps: 1475, motor: 'reihe', mannschaft: 1, nick: [34, 60], zaeh: 46, sanft: 1 },
+  i16s: { n: 'Polikarpow I-16', vs: KMH(118), vmax: KMH(440), e: 7.6, steig: 14.7, quer: 82, traege: .2, hart: 2.6, spann: 9, ps: 1100, motor: 'reihe', mannschaft: 1, nick: [36, 54], zaeh: 38, sanft: 1 },
+  i153: { n: 'Polikarpow I-153', vs: KMH(95), vmax: KMH(425), e: 7.2, steig: 14, quer: 82, traege: .2, hart: 2.6, spann: 10, ps: 1000, motor: 'reihe', mannschaft: 1, nick: [36, 50], zaeh: 36, sanft: 1 },
+  jak1: { n: 'Jakowlew Jak-1', vs: KMH(122), vmax: KMH(510), e: 10, steig: 15, quer: 80, traege: .23, hart: 2.6, spann: 10, ps: 1180, motor: 'reihe', mannschaft: 1, nick: [34, 56], zaeh: 42, sanft: 1 },
+  u2: { n: 'Polikarpow U-2', vs: KMH(63), vmax: KMH(138), e: 8, steig: 2.4, quer: 46, traege: .5, hart: 3, spann: 11.4, ps: 100, motor: 'reihe', mannschaft: 2, nick: [15, 24], zaeh: 24 },
+  storch: { n: 'Fieseler Fi 156 „Storch“', vs: KMH(50), vmax: KMH(170), e: 8.6, steig: 4.6, quer: 44, traege: .5, hart: 4.6, spann: 14.25, ps: 240, motor: 'reihe', mannschaft: 3, nick: [20, 24], zaeh: 30 },
+  hs126: { n: 'Henschel Hs 126', vs: KMH(95), vmax: KMH(310), e: 8.4, steig: 5, quer: 50, traege: .5, hart: 3.2, spann: 14.5, ps: 850, motor: 'reihe', mannschaft: 2, nick: [18, 28], zaeh: 40 },
+  p40: { n: 'Curtiss P-40 Warhawk', vs: KMH(128), vmax: KMH(490), e: 9.6, steig: 11, quer: 80, traege: .24, hart: 2.8, spann: 11.38, ps: 1300, motor: 'reihe', mannschaft: 1, nick: [32, 54], zaeh: 54, sanft: 1 },
+  he177: { n: 'Heinkel He 177', vs: KMH(155), vmax: KMH(425), e: 12, steig: 3.2, quer: 30, traege: 1.2, hart: 2.8, spann: 31.44, ps: 5400, motor: 'reihe', mannschaft: 6, nick: [13, 34], zaeh: 150 },
+  lancaster: { n: 'Avro Lancaster', vs: KMH(150), vmax: KMH(430), e: 11.4, steig: 4.2, quer: 32, traege: 1.1, hart: 3, spann: 31.09, ps: 5120, motor: 'reihe', mannschaft: 7, nick: [14, 26], zaeh: 150 },
+  anson: { n: 'Avro Anson', vs: KMH(92), vmax: KMH(270), e: 9, steig: 3.6, quer: 40, traege: .75, hart: 3, spann: 17.2, ps: 700, motor: 'reihe', mannschaft: 10, nick: [15, 22], zaeh: 50 },
+  me262: { n: 'Messerschmitt Me 262 V3', vs: KMH(178), vmax: KMH(800), e: 12.5, steig: 17, quer: 70, traege: .36, hart: 2.8, spann: 12.5, ps: 5000, motor: 'strahl', mannschaft: 1, nick: [30, 44], zaeh: 50, sanft: 1, hochlauf: .22 },
     schirm: { n: 'Heinecke-Fallschirm', vs: KMH(20), vmax: KMH(200), e: 1, steig: 0, quer: 25, traege: .5, hart: 7, spann: 3, ps: 0, motor: 'keiner', mannschaft: 1, schirm: 1, zaeh: 9 },
   gleiter: { n: 'Hängegleiter', vs: KMH(30), vmax: KMH(62), e: 5.2, steig: 0, quer: 20, traege: .5, hart: 2.4, spann: 7, ps: 0, motor: 'keiner', mannschaft: 1, lauf: 1 },
 };

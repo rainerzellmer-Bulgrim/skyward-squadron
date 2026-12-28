@@ -19,7 +19,7 @@ export function bundleJs() {
 /* Kampagne II (src/k2): Kern samt Oberfläche, die Einsätze zu Fuß (boden), das Fliegen (flug) und je Akt eine eigene Datei, das Spiel lädt sie erst bei Bedarf nach.
    Jede Datei steckt in einer eigenen Hülle, damit sich ihre Namen nicht mit denen des Spiels beißen. */
 export function bundleK2() {
-  const k2 = join(src, 'k2'), lies = o => readdirSync(join(k2, o)).filter(f => /^\d\d.*\.js$/.test(f)).sort().map(f => [f, readFileSync(join(k2, o, f), 'utf8')]);
+  const k2 = join(src, 'k2'), lies = o => readdirSync(join(k2, o)).filter(f => /^[\da-z].*\.js$/.test(f)).sort().map(f => [f, readFileSync(join(k2, o, f), 'utf8')]);
   const huelle = js => `(() => {\n'use strict';\n${js}})();\n`;
   return { kern: huelle(lies('kern').map(([, js]) => js).join('')), boden: huelle(lies('boden').map(([, js]) => js).join('')), flug: huelle(lies('flug').map(([, js]) => js).join('')), akte: Object.fromEntries(lies('akte').map(([f, js]) => [+f.slice(0, 2), huelle(js)])) };
 }

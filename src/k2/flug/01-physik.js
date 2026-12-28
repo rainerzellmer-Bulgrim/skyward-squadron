@@ -28,7 +28,7 @@ function schwebt(p, E, W, K, dt) {
 function fliege(p, E, W, K, dt) {
   const m = p.m; if (m.schirm) return schwebt(p, E, W, K, dt); p.t += dt; p.sx = misch_(p.sx, lage(E.x, -1, 1), Math.min(1, dt * 7)); p.sy = misch_(p.sy, lage(E.y, -1, 1), Math.min(1, dt * 7));
   p.an = E.gas && p.kraft > 0 ? 1 : 0; // am Hang trägt der Wind nach oben (wz)
-  p.dreh = misch_(p.dreh, p.an ? .35 + .65 * p.kraft : p.boden && !p.steht ? 0 : p.v > m.vs * .5 && !p.steht ? .22 : 0, Math.min(1, dt * (p.an ? 1.6 : 1.1)));
+  p.dreh = misch_(p.dreh, p.an ? .35 + .65 * p.kraft : p.boden && !p.steht ? 0 : p.v > m.vs * .5 && !p.steht ? .22 : 0, Math.min(1, dt * (p.an ? m.hochlauf || 1.6 : m.hochlauf ? .5 : 1.1)));
   const wi = windBei(W, p.x, p.y, p.h, p.t + (p.saat || 0)), [wx, wy] = wi, wz = wi[2] + (K.D?.huegel ? ((K.hoch(p.x + 9, p.y) - K.hoch(p.x - 9, p.y)) * wx + (K.hoch(p.x, p.y + 9) - K.hoch(p.x, p.y - 9)) * wy) / 18 * Math.exp(-p.h / (K.D.hang || 45)) : 0) + (W.auf && !p.boden ? aufw_(W.auf, p.x, p.y, p.h + K.hoch(p.x, p.y)) : 0), sk = Math.sin(p.k), ck = Math.cos(p.k), schub = p.an ? Math.max(0, m.t0 - m.t1 * p.v) * p.kraft * lage((p.dreh - .3) / .5, 0, 1) : 0;
   p.wx = wx; p.wy = wy; const boden = h => h < m.spann * .6 ? .66 + .34 * lage(h / (m.spann * .6), 0, 1) : 1, cv = p.v / m.vs, tief = boden(p.h);
   const cNoetig = lage(1 / Math.max(.05, cv * cv * Math.cos(p.q)), 0, 1.25), aNoetig = cNoetig * (AS + A0_) - A0_;
@@ -40,7 +40,7 @@ function fliege(p, E, W, K, dt) {
     p.v += a * dt; if (p.v + gk < 0) p.v = -gk; const v = Math.max(0, p.v + gk); p.rollt = v; p.g = 0; p.vz = 0; p.n = last;
     p.q = misch_(p.q, 0, Math.min(1, dt * 5)); const quer = wx * ck - wy * sk; p.k += (p.sx * lage(v / 7, 0, 1) * lage(1.5 - v / 40, .4, 1) * (p.an ? .75 : .55) - quer * .012 * lage(v / 10, 0, 1)) * dt; // Der Wind dreht die Nase zu sich
     p.x += sk * v * dt; p.y += ck * v * dt; p.h = 0; p.strecke = (p.strecke || 0) + v * dt;
-    if (R.kipp && v > R.kipp + (p.mild || 0) * m.vs) bricht(p, 'ueberschlag', v / R.kipp); if (R.hart) bricht(p, gr, v / 6); if (auf > G * 1.02 && p.v > m.vs * .97) { p.boden = 0; p.h = .02; p.g = .5 * RAD; p.hoch = 0; p.luft = 0; if (p.er) p.er('abgehoben'); }
+    if (R.kipp && v > R.kipp + (p.mild || 0) * m.vs) bricht(p, 'ueberschlag', v / R.kipp); if (R.hart) bricht(p, gr, v / 6); if (p.klebt) p.th = 11 * RAD; if (auf > G * 1.02 && p.v > m.vs * .97 && !p.klebt) { p.boden = 0; p.h = .02; p.g = .5 * RAD; p.hoch = 0; p.luft = 0; if (p.er) p.er('abgehoben'); }
     return p;
   }
   /* In der Luft: Der Knüppel gibt den Bahnwinkel vor, die Zelle folgt mit Verzug */
