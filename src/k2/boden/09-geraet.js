@@ -32,7 +32,7 @@ function geraetArbeit(S) {
     const e = !h.traegt && D.eimer.findIndex(([x, y]) => Math.hypot(x - h.x, y - h.y) < 40); if (e !== false && e >= 0) return { id: 'eimer' + e, x: D.eimer[e][0], y: D.eimer[e][1], dauer: .5, takt: .25, laut: 0, knopf: 'SANDEIMER', b: 'heben', nach(S) { S.held.traegt = { sand: D.voll || 2 }; } }; }
 }
 /* Er legt die Last ab, statt sie zu verlieren */
-function lastAb(S) { const h = S.held, t = h.traegt; if (!(h.zielt || h.liegt)) return; if (t.lad) S.gt.am.push({ x: h.x + Math.cos(h.a) * 12, y: h.y + Math.sin(h.a) * 12, art: t.lad }); fx(S, 'eisen', h.x, h.y); h.traegt = null; }
+function lastAb(S) { const h = S.held, t = h.traegt; if (!(h.zielt || h.liegt)) return; if (t.holz) return holzAb(S); if (t.lad) S.gt.am.push({ x: h.x + Math.cos(h.a) * 12, y: h.y + Math.sin(h.a) * 12, art: t.lad }); fx(S, 'eisen', h.x, h.y); h.traegt = null; }
 function zuende(S, z) { S.gt.zu = { id: z.id, t: S.D.ladung.lunte, n: 99 }; fx(S, 'lunte40', z.x, z.y); regie(S, 'zuendet'); }
 function geraetTick(S, E, dt) {
   const G = S.gt, h = S.held; if (h.stoss > 0 && h.takt <= 0) { if (h.mag > 0 && h.zielt !== undefined) { const W = WAFFE[h.waffe], q = zielpunkt(S, h, h.a); h.stoss--; h.mag--; h.takt = W.takt; feuer(S, h, h.waffe, winkel(q.a + zuf2(S) * h.streu * 1.25), q.x, q.y, q.z); if (!h.mag) { h.stoss = 0; if (h.vorrat) { h.laedt = W.laden; fx(S, 'laden', h.x, h.y); } } } else h.stoss = 0; }

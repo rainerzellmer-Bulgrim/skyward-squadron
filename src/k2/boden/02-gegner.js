@@ -29,7 +29,7 @@ const inMenge = (S, m) => { if (m.v > 65 || m.lage === 'liegt') return false; co
 /* Wie schnell e den m bemerkt, je Sekunde */
 function bemerkt(S, e, m) {
   const d = abst(e, m); if (d > 470 || S.D.ohne && d > 12 && inMenge(S, m)) return 0; const w = Math.abs(winkel(Math.atan2(m.y - e.y, m.x - e.x) - e.a)), k = w < .95 ? 1 : w < 1.6 ? .35 : d < 46 ? .5 : 0; if (!k || !sieht(S, e, m)) return 0;
-  const f = klemm(1.25 - d / (95 + 430 * (m.licht || 0)), 0, 1.1) * (S.D.schattig && unterLaub(S, m) ? S.D.schattig : 1); if (S.D.tarn) return (S.D.scharf || 1) * (e.wach || 1) * 2.2 * (m.auffaellig || 0) * f * k * (d < 80 ? 1 + (80 - d) / 40 : 1) + (d < 40 ? 2.2 * k : 0); return 2.5 * (m.auffaellig || 0) * f * k + (d < 34 ? 1.8 * k : 0);
+  const f = klemm(1.25 - d / (95 + 430 * (m.licht || 0)), 0, 1.1) * (S.D.schattig && unterLaub(S, m) ? S.D.schattig : 1) * (S.ka && imKeller(S, m) ? .3 : 1); if (S.D.tarn) return (S.D.scharf || 1) * (e.wach || 1) * 2.2 * (m.auffaellig || 0) * f * k * (d < 80 ? 1 + (80 - d) / 40 : 1) + (d < 40 ? 2.2 * k : 0); return 2.5 * (m.auffaellig || 0) * f * k + (d < 34 ? 1.8 * k : 0);
 }
 function deckungFuer(S, e, z, vor) {
   let b = null, bw = 1e9; const soll = vor ? 105 : 190, zz = S.karte.z(z.x, z.y) + 20;
@@ -75,7 +75,7 @@ function gegnerTick(S, e, dt) {
 }
 /* Ohne Waffen: Er läuft dorthin, wo er dich zuletzt gesehen hat. Wer ihm aus den Augen kommt, ist ihn nach ein paar Sekunden los */
 function jagd(S, e, dt) {
-  const T = S.trupps[e.trupp], h = S.held, d = abst(e, h), a = Math.atan2(T.y - e.y, T.x - e.x);
+  const T = S.trupps[e.trupp], h = S.held, d = abst(e, h), a = Math.atan2(T.y - e.y, T.x - e.x); const [go, gu] = [S.D.grenze || 0].flat().length > 1 ? S.D.grenze : [-1, S.D.grenze || 1e9]; if (h.y > gu && e.y > gu - 40 || h.y < go && e.y < go + 40) { e.zustand = e.alt || 'weg'; e.merk = 0; ruf(S, e, eines(S, 'weg')); return [24, 'steht']; } /* weiter wagt er sich nicht */
   if (d < 21 && S.karte.frei(e.x, e.y, auge(S, e), h.x, h.y, boden(S, h) + h.hoch)) { S.aus = S.D.fang || 'gefasst'; fx(S, 'gefasst', h.x, h.y); return [24, 'steht']; }
   /* Wer aus dem Gefolge erwischt wird, den bringt er zurück */
   if (S.gspur) for (const p of gaeste(S)) if (abst(e, p) < 21) { p.fort = 1; S.verloren++; fx(S, 'gefasst', p.x, p.y); regie(S, 'verloren'); e.zustand = 'weg'; e.merk = 0; e.warte = 5; return [24, 'steht']; }

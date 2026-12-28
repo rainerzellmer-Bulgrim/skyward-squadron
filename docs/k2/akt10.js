@@ -142,8 +142,20 @@ einsaetze: {
     { g: .8, aus: 'drueben', w: 'scheu_radar, scheu_jaeger, scheu_an', zahl: {}, t: 'Über dem Meer hast du die Nase einmal zu hoch genommen, und sie haben euch gesehen. Der Nachtjäger ist doppelt so schnell und kommt nicht hinter dich, weil du in der Luft stehst wie ein Drachen. Nach dem zweiten Versuch gibt er auf. Was hätte er auch melden sollen.' },
     { g: .6, aus: 'wasser', w: 'scheu_radar', zahl: {}, t: 'Vor Trelleborg hustet der Motor. Wasser im Benzin, oder das Benzin war im Grunde Schnaps. Du setzt sie auf die See, so sanft du kannst.' },
     { g: .2, aus: 'bruch', w: '', zahl: {}, t: 'Sie trägt mehr, als sie soll. Am Ende der Wiese stehen Kiefern, und du bekommst sie nicht darüber.' } ] },
+  sechzig: { modul: 'boden', n: 'Sechzig Gramm', art: 'Einsatz zu Fuß', wahl: ['Selbst um das Brot gehen.', 'Die Nacht nur erzählen lassen.'], laedt: 'Der Ofen hat noch Holz für eine gute Minute, und das Brot liegt auf der anderen Seite des Platzes …', probe: { stn: 'kess' },
+    schluss: 'Im Leben von Hannes Wieland kommt diese Nacht am 22. Januar 1943, wenn er in Stalingrad eingeschlossen ist.', meldet: 'sechzig_klavier sechzig_holz_genommen sechzig_anton sechzig_frau sechzig_geheizt sechzig_zwei sechzig_leer sechzig_wahrheit sechzig_wahr sechzig_luege sechzig_gehoert sechzig_ehrlich sechzig_zehn sechzig_unterschrift sechzig_abgabe sechzig_brief sechzig_liste sechzig_gleich sechzig_kranke', raffer: [
+    { g: 1.6, aus: 'keller', w: 'sechzig_klavier, sechzig_wahr, sechzig_frau, sechzig_abgabe, sechzig_gleich', zahl: { brot: 4 }, t: 'Zuerst das Klavier, die Seitenwand, dann die Hämmer. Dann von Ofen zu Ofen, über einen Platz, auf dem sechs Gipskinder um ein Krokodil tanzen. In einem Keller sitzt die Frau, der das Klavier gehört hat. Du lässt ihr zwei Stück Brot da. Von sieben kommen drei bis an euren Ofen. Lüdtke schneidet sie mit einer Klaviersaite.' },
+    { g: 1.3, aus: 'keller', w: 'sechzig_ehrlich, sechzig_wahrheit, sechzig_anton, sechzig_brief, sechzig_gleich', zahl: { brot: 6 }, t: 'Du holst Balken aus der Ruine und lässt das Klavier stehen. Einem Jungen ohne Schuhe gibst du ein Stück ab und sagst ihm die Wahrheit über die Flugzeuge. Am Feuer wollen zwei Feldgendarmen das Brot. Du fragst nach dem Befehl. Es gibt keinen. Einer gibt dir einen Brief für seine Frau.' },
+    { g: 1, aus: 'keller', w: 'sechzig_klavier, sechzig_luege, sechzig_holz_genommen, sechzig_zehn, sechzig_liste', zahl: { brot: 10 }, t: 'Zehn, die schießen, sagst du dem Zahlmeister, und er tut, als glaube er es. Der Frau im Keller sagst du, ihr Klavier stehe noch. Sie sieht auf den Lack an deinem Ärmel. Ihr Holz nimmst du trotzdem mit, denn neunzehn sind mehr als vier.' },
+    { g: .8, aus: 'keller', w: 'sechzig_gehoert, sechzig_unterschrift, sechzig_zwei, sechzig_kranke', zahl: { brot: 8 }, t: 'Du bringst acht Stück Brot nach Hause und bist stolz auf das achte. Der Ofen ist aus, zu lange schon. Lüdtke hat das Klavier nicht angerührt, er hat gedacht, du kommst früher. Es sind jetzt siebzehn.' },
+    { g: .5, aus: 'erfroren', w: 'sechzig_wahrheit', zahl: {}, t: 'Auf dem Platz musst du liegen bleiben, solange die Leuchtkugel brennt. Dann kommt noch eine. Der Schnee wird weich und warm, und das ist kein gutes Zeichen.' },
+    { g: .7, aus: 'verwundet', w: 'sechzig_klavier', zahl: {}, t: 'Zwischen dem Brunnen und dem Panzer geht das Licht an. Es ist nur ein Schlag, links oben. Du wunderst dich, wie höflich er dich hinsetzt.' },
+    { g: .5, aus: 'gefangen', w: 'sechzig_klavier', zahl: {}, t: 'Sie liegen seit einer Stunde hinter der Mauer, in weißen Hemden, und warten auf einen wie dich. Einer hält dir den Mund zu. Seine Handschuhe riechen nach Machorka.' } ] },
 },
 fakten: {
+  sechzig_klavier: 'In Stalingrad hast du ein Klavier verheizt, das einer Klavierlehrerin gehörte.', sechzig_holz_genommen: 'In Stalingrad hast du einer Familie das letzte Holz genommen.', sechzig_anton: 'In Stalingrad hast du einem Jungen ohne Schuhe Brot gegeben.', sechzig_frau: 'In Stalingrad hast du einer russischen Familie Brot gelassen.', sechzig_geheizt: 'In Stalingrad hast du einer russischen Familie den Ofen geheizt.', sechzig_zwei: 'In deinem Keller in Stalingrad sind in einer Nacht zwei Mann erfroren, während du Brot geholt hast.', sechzig_leer: 'Du bist in Stalingrad ohne Brot zurückgekommen.',
+  sechzig_wahrheit: 'Du hast Anton Huber gesagt, dass kaum noch ein Flugzeug landet.', sechzig_wahr: 'Du hast der Frau gesagt, dass ihr Klavier verbrannt ist.', sechzig_luege: 'Du hast der Frau gesagt, ihr Klavier stehe noch. Es war verbrannt.', sechzig_gehoert: 'Praskowja Andrejewna hat in Stalingrad durch die Mauern gehört, wie jemand auf ihrem Klavier Schumann spielt.', sechzig_ehrlich: 'Die Frau hat dir gesagt, welches Brett man aus einem Klavier nehmen kann, ohne dass es verstummt.',
+  sechzig_zehn: 'Du hast in Stalingrad drei Portionen Brot erlogen.', sechzig_unterschrift: 'Ein Zahlmeister wollte in Stalingrad nicht unterschreiben, dass zwölf Mann nichts mehr bekommen.', sechzig_abgabe: 'Zwei Portionen Brot sind in Stalingrad an einer Feuertonne liegen geblieben.', sechzig_brief: 'Ein Feldgendarm hat dir in Stalingrad einen Brief an seine Frau mitgegeben.', sechzig_liste: 'In deinem Keller in Stalingrad haben die gegessen, die auf der Liste standen.', sechzig_gleich: 'In deinem Keller in Stalingrad ist das Brot in gleiche Teile geschnitten worden, mit einer Klaviersaite.', sechzig_kranke: 'In deinem Keller in Stalingrad haben zuerst die mit Fieber gegessen.', zehen: 'Dir fehlen seit Stalingrad zwei Zehen.',
   wrede_liste: 'Du hast mit Zahlmeister Wrede aufgeschrieben, was wirklich in Stalingrad ankam.', letzter_liste: 'Du hast die Liste des Feldwebels aus Gumrak behalten: zweihundertvier Namen, vorn die Häkchen.', dahl_urlaub: 'Du hast deinem Funker Dahl vier Tage Fieber bescheinigt, damit er nach Barmen konnte.', messer_frage: 'Du hast den General gefragt, wer die Me 262 baut.',
   pjotr_ofen: 'Pjotr stand in der Geräteliste: Ofen, einer, mit Zubehör.', zielkarte: 'Du hast eine englische Zielkarte von Berlin eingesteckt.',
   juni_zug: 'Am 22. Juni 1941 um drei Uhr fuhr unter dir noch ein Zug mit russischem Getreide nach Deutschland.', juni_boden: 'Du hast am 22. Juni 1941 einen Flieger im Hemd erschossen, bevor er vom Boden wegkam.', juni_schuss: 'Dein erster Gegner im Osten trug ein Hemd und hatte keine Patronen.', juni_ramm: 'Ein Flieger im Hemd hat dich am 22. Juni 1941 mit seinem Propeller gerammt.', juni_bremer: 'Bremer ist am 22. Juni 1941 über Russland abgesprungen, neben dem Mann, der ihn gerammt hat.', juni_fort: 'Du hast am 22. Juni 1941 einen Flieger im Hemd nach Osten entkommen lassen.', juni_leer: 'In deiner Abschussmeldung vom 22. Juni 1941 steht: „Gegner unbewaffnet“.', bremer_wiese: 'Du hast Bremer gesagt, was mit den Gefangenen auf der Wiese geschieht.',
@@ -279,7 +291,7 @@ offizier: Was von uns übrig ist, wird aufgeteilt. Der Osten braucht Transporter
 {wenn frei.stab44 & egon.lebt}> Und da ist ein Brief von Egon von Rathen, ohne Absender.
 {wenn frei.stab44 & egon.lebt}~ Kommen Sie nach Berlin, in meinen Stab. Hier gibt es Leute, die hören sollten, wie so etwas zugeht.
 ?? Wohin nach Stalingrad?` },
-kess: { n: 'Im Kessel', zeit: '1942-11-23..1943-02-02', ort: 'Stalingrad', bei: 'soldat front2 osten erde2', tuer: 'In die Stadt selbst, nach Stalingrad.', ruf: 'Vorn fehlen Leute, die den Flugzeugen vom Boden aus die Front zeigen. Drei Wochen, sagt man euch.', dann: 'stalingrad, nerven +3', weiter: 'bao44 kz44 ost44', t: `
+kess: { n: 'Im Kessel', zeit: '1942-11-23..1943-02-02', ort: 'Stalingrad', bei: 'soldat front2 osten erde2', tuer: 'In die Stadt selbst, nach Stalingrad.', ruf: 'Vorn fehlen Leute, die den Flugzeugen vom Boden aus die Front zeigen. Drei Wochen, sagt man euch.', dann: 'stalingrad, nerven +3', weiter: 'bao44 kz44 ost44 bao', t: `
 @ keller nacht | klavier 70 88 s80 | landser l muede | du mr feldgrau feld | landser r weit
 > Am 22. November 1942 schließen die Russen den Ring um die Stadt. Aus den drei Wochen wird ein Winter.
 {wenn held = hannes & masuren_korps}> Du kennst das von oben. Im Februar 1915, im Wald von Augustów: ein ganzes Korps auf einer Straße, das nicht weiß, wohin.
@@ -324,7 +336,8 @@ test43: { n: 'Strahlflugzeug', zeit: '1942-11..1943-06', ort: 'Lechfeld', bei: '
 ?? Wem bringst du dieses Flugzeug?` },
 bao: { n: 'Nationalkomitee', zeit: '1943-02..1943-06', ort: 'Krasnogorsk', bei: 'haft osten politik', tuer: '[kam.strf ? Zu den Russen überlaufen. | Zu den Offizieren bei Moskau fahren.]', fall: 'gefangen >= 1', wenn: 'bei.haft | stn = strf | gefangen', ruf: '[kam.strf ? Durch die Minen, die ihr selbst gezählt habt, mit erhobenen Händen. | Gefangene und geflohene Deutsche, die gemeinsam gegen Hitler reden wollen. Zuhören kostet nichts.]', dann: 'wissen +1', weiter: 'bao44', t: `
 @ lager +tisch | offizier l muede | russe ml | du r
-{wenn !kam.sugef & !kam.strf}> Drei Lager und ein Winter. Dann fragt dich jemand auf Deutsch, was du von Hitler hältst.
+{wenn kam.kess}> Sie wollten in Stalingrad einen lebend haben, um ihn auszufragen. Danach kamen drei Lager und ein Güterwagen ohne Ofen. Im Frühjahr 1943 fragt dich jemand auf Deutsch, was du von Hitler hältst.
+{wenn !kam.sugef & !kam.strf & !kam.kess}> Drei Lager und ein Winter. Dann fragt dich jemand auf Deutsch, was du von Hitler hältst.
 {wenn kam.strf}> Zweihundert Meter durch das Minenfeld, und dann rufst du das eine russische Wort, das der Geigenbauer dir beigebracht hat. Sie schießen nicht. Drei Monate später fragt dich in einem Lager bei Moskau jemand auf Deutsch, was du von Hitler hältst.
 > Kriegsgefangene Generale und Gefreite an einem Tisch mit geflohenen Schriftstellern, das gibt es nur hier. Man legt euch einen Aufruf gegen Hitler vor. Die Fahne darüber ist schwarz-weiß-rot, das sollte die Generale beruhigen.`, weg: `
 @ lager +tisch | russe l | du mr | offizier r muede
@@ -1460,5 +1473,66 @@ maler: Seite 11 in meinem Adressbuch. Ich hatte dich herausgerissen. Sie hatten 
 ? Um Verzeihung bitten. {viktor.bez +1}
 ?> „Wofür?“, sagt er, ohne aufzusehen. „Es war meine Schrift.“ Dann kommt der Posten.
 ` },
+{ id: 'sechzig', ort: 'Stalingrad', art: 'fest', zeit: '1943-01-22', bei: 'kess', wenn: 'held = hannes & !bei.haft', t: `
+@ keller nacht | klavier 50 86 s90 | luedtke43 l | du r feldgrau feld
+> Es ist ein Uhr nachts und achtundzwanzig Grad kalt. Im Keller liegen neunzehn Mann, dich mitgezählt. Der Funkwagen, für den man dich hergeschickt hat, steht seit Weihnachten ohne Benzin auf der Straße.
+> Obergefreiter Lüdtke war Organist in Stendal. Jede Nacht spielt er auf dem Klavier, das hier schon stand, als ihr kamt. Schumann, „Träumerei“. Es dauert zwei Minuten und vierzig Sekunden, sagt er, so lange friert keiner ein, weil jeder wissen will, ob er den Schluss noch kann.
+luedtke43: Das Holz ist aus. Und Brot gibt es nur noch, wenn es einer holt.
+held: Wo?
+luedtke43: Hinter dem Bahnhof, über den Platz. Ich würde ja gehen. Aber wer spielt dann?
+> Er lacht dabei nicht. Er hat drei Finger an der linken Hand, die er nicht mehr spürt.
+! sechzig
+:keller
+{dann ruf_truppe +1, nerven +1}
+@ keller nacht | luedtke43 l muede | [hier.sechzig_klavier ? kiste 50 90 s80 | klavier 50 86 s90] | du r feldgrau feld sitzt muede
+{wenn hier.sechzig_klavier}> Wo das Klavier stand, ist an der Wand ein helles Rechteck. Lüdtke setzt sich davor und spielt auf dem Rand einer Kiste. Man hört nichts. Alle hören es.
+{wenn !hier.sechzig_klavier}> Lüdtke setzt sich ans Klavier und spielt, was er jede Nacht spielt. Einer summt mit, falsch und sehr leise.
+{wenn hier.sechzig_gehoert}held: Das hohe F leiser. Es ist eine Frage, keine Antwort.
+{wenn hier.sechzig_gehoert}> Er nimmt die Hände von den Tasten und sieht dich an, als hättest du ihn beim Vornamen gerufen. Dann spielt er es noch einmal, leiser.
+{wenn hier.sechzig_zehn}@ keller | kolbe43 l +zeitung | landser m muede | landser mr zu | du r feldgrau feld
+{wenn hier.sechzig_zehn}> Um sieben kommt Kolbe zählen. Zehn Mann stehen an der Wand, jeder mit einem Gewehr. Drei davon werden von den Nebenleuten gehalten, man sieht es an den Händen. Kolbe sieht es auch. Er schreibt: zehn.
+{wenn hier.sechzig_holz_genommen}{dann schuld +2}
+{wenn hier.sechzig_holz_genommen}> Am nächsten Abend stehst du oben an der Treppe. Aus dem Keller drüben kommt kein Rauch. Du sagst dir, dass dort auch vorher keiner kam.
+{wenn hier.sechzig_frau | hier.sechzig_geheizt}{dann schuld -1}
+{wenn hier.sechzig_frau | hier.sechzig_geheizt}> Zwei Tage später liegt vor eurer Tür ein Bündel Holz, ordentlich verschnürt. Im Schnee ist eine Spur, sehr klein, und sie läuft den ganzen Weg zurück.
+{wenn hier.sechzig_zwei}{dann schuld +1, nerven +1}
+{wenn hier.sechzig_zwei}> Die beiden, die nicht mehr aufgewacht sind, legt ihr in den Hof. Der Boden ist zu hart. Lüdtke schreibt die Namen auf ein Notenblatt, auf die Linien, damit sie gerade stehen.
+{wenn hier.sechzig_leer}{dann ruf_truppe -1}
+-> folgen
+:erfroren
+{dann verwundet +1, zehen, nerven +2}
+@ keller nacht | sani43 l muede | du m liegt verband | anton43 r sitzt
+> Der Junge aus dem Lazarettkeller hat dich gefunden. Er ist auf den Knien hinausgekrochen, weil er ohne Schuhe nicht gehen kann, und hat dich an der Kapuze hereingezogen. Es hat eine halbe Stunde gedauert.
+sani43: Zwei Zehen. Mehr nehm ich Ihnen nicht ab. Sie werden kaum merken, dass Sie sie nicht mehr haben.
+> Das Brot hat ein anderer geholt. Im Keller sagt keiner etwas dazu. Lüdtke hat dein Stück aufgehoben.
+-> folgen
+:verwundet
+{dann verwundet +1, nerven +1}
+@ keller nacht | sani43 l muede | du m liegt verband | anton43 r sitzt
+> Es ist ein Loch in der linken Schulter, vorn hinein und hinten hinaus. „Sauber“, sagt der Sanitäter, „so etwas sieht man gern.“ Er verbindet dich mit einem Tischtuch.
+> Neben dir sitzt der Junge ohne Schuhe. Er hat die ganze Nacht auf dich aufgepasst, damit dir keiner deine nimmt.
+-> folgen
+:gefangen
+{dann gefangen = 1, nerven +2}
+@ ruinen nacht +schutt | rotarmist l | russe r | du m liegt
+> Sie ziehen dich in einen Keller auf der anderen Seite. Ein Offizier mit müden Augen stellt dir elf Fragen auf Deutsch. Auf neun weißt du die Antwort, und er weiß sie schon.
+russe: Wie viele leben noch in eurem Keller?
+held: Neunzehn. Achtzehn, ohne mich.
+> Er schreibt es nicht auf. Er schneidet ein Stück Brot ab, wiegt es in der Hand und gibt es dir. Es sind mehr als sechzig Gramm. Du isst es und schämst dich, und beides hört nicht auf.
+-> folgen
+:folgen
+{wenn hier.sechzig_brief}{dann folge karlbrief 1945-08..1950}
+{dann folge luedtke55 1955-10..1955-12}
+{wenn hier.sechzig_anton | hier.sechzig_wahrheit}{dann folge anton46 1946-05..1951}
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Die sechste Armee war seit dem 22. November 1942 eingeschlossen. Göring hatte fünfhundert Tonnen Nachschub am Tag versprochen, im Durchschnitt kamen nicht einmal hundert. Aus dreihundert Gramm Brot wurden hundert, dann sechzig.
+> Dass Verwundete nichts mehr zu essen bekommen sollten, wurde in den letzten Januartagen befohlen. Der Zahlmeister im Spiel kommt diesem Befehl zuvor.
+> Den Satz mit den sieben Sekunden und das Ticken der Uhr haben die sowjetischen Lautsprecher wirklich gesendet. Die Zahl war Propaganda.
+> In den Kellern derselben Stadt lebten Tausende Einwohner. Viele waren aus ihren eigenen Häusern vertrieben worden, man hat ihnen Vorräte und Kleidung genommen, und die meisten sind verschleppt worden oder gestorben. Am Ende zählte man in der zerstörten Stadt rund zehntausend. Von den etwa hunderttausend deutschen Gefangenen kamen fünf- bis sechstausend zurück.
+> Der Brunnen mit den Kindern und dem Krokodil stand am Bahnhof. Das Klavier, der Keller, Praskowja Andrejewna, Lüdtke, Anton Huber und die beiden Feldgendarmen sind erfunden.
+> In der Gedenkhalle von Wolgograd läuft heute Musik, wenn man an den Namen der gefallenen Rotarmisten vorbeigeht. Es ist die „Träumerei“ von Robert Schumann.` },
 ] });
 })();

@@ -64,6 +64,7 @@ offizier: Der Stab wird aufgelöst. Die Papiere kommen in den Ofen und wir an di
 ?? Was trägst du ein?` },
 bao44: { n: 'Lautsprecher an der Front', zeit: '1943-07..1944-12', ort: 'Tscherkassy', bei: 'haft osten politik', tuer: '[stn = kess ? Den Zettel dem Nächsten geben. | An die Front, vor den Lautsprecher.]', ruf: '[stn = kess ? Du bleibst bei den anderen im Keller. In ein paar Tagen seid ihr Gefangene der Russen. | Du sollst den Deutschen drüben sagen, dass sie als Gefangene am Leben bleiben.]', dann: 'lautsprecher, ruf_grund +1', weiter: 'tribo', t: `
 @ schnee nacht | russe l | du mr ruft | panzer 78 74 s90
+{wenn stalingrad & (sechzig_frau | sechzig_geheizt | sechzig_ehrlich)}> Am 2. Februar 1943 steht auf der Kellertreppe die Frau in den zwei Mänteln. Sie sagt dem russischen Leutnant einen Satz, den ihr nicht versteht, und er lässt euch die Decken. Dann geht sie an euch vorbei, zu ihrem Klavier[sechzig_klavier ? . Es ist nicht mehr da. Sie bleibt trotzdem eine Weile stehen. | , und legt die Hand auf das Holz.]
 {wenn kam.kess}> Von den Neunzehn aus dem Keller leben im Sommer noch vier. Der Junge, dem du den Zettel gegeben hast, ist ausgeflogen worden. Im Lager fragt jemand, wer bereit ist, den Deutschen an der Front zu erzählen, wie es in Stalingrad war.
 > Du sprichst nachts mit einem Lautsprecher über ein Feld, zu den Deutschen drüben. „Hier spricht Wieland.“ Drüben steigt eine Leuchtkugel auf, dann kommt eine Granate. Dann ruft jemand deinen Vornamen.`, weg: `
 @ schnee abend | russe l | du mr pelzmuetze | panzer 74 70 s120

@@ -1643,4 +1643,43 @@ pilot46: Auf einmal ist er da. Neben mir, nicht hinter mir. Er sieht herüber, u
 ? „Vielleicht waren keine Patronen darin.“ {luegen +1}
 ?> Er denkt darüber nach und ist ein wenig enttäuscht. „Ja“, sagt er, „das wird es gewesen sein.“ Er wischt das Flugzeug vom Tisch.
 ` },
+{ id: 'karlbrief', ort: 'Magdeburg', art: 'folge', zeit: '1945-08..1950', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.ausland & !bei.fern', t: `
+@ treppe | karlfrau l | du r +brief
+> Du hast ihn im Stiefel gehabt, im Futter der Jacke und einmal unter der Zunge. Er war weich, als du ihn bekommen hast. Jetzt ist er wie Stoff. Die Adresse kann man noch lesen, das Haus steht noch, und an der Klingel steht noch derselbe Name.
+karlfrau: Aus Stalingrad? Das kann nicht sein. Da ist nichts mehr gekommen, seit dem Januar.
+> Sie liest ihn im Stehen, an der Tür. Dann liest sie ihn dir vor, obwohl du nicht gefragt hast. Karl schreibt, dass er am Feuer steht und dass er heute einem Flieger das Brot gelassen hat, weil der nach dem Befehl gefragt hat. „Du hättest gelacht“, schreibt er. Das ist alles, der Rest ist über den Garten.
+?? Sie faltet das Blatt wieder zusammen. „Dieser Flieger“, fragt sie, „waren das Sie?“ Was sagst du?
+? „Ja.“ {ruf_grund +1, nerven -2}
+?> Sie nickt. Dann geht sie in die Küche und schneidet ein Stück Brot ab, ein dickes, und gibt es dir in die Hand, ohne Teller.
+? „Nein. Das war ein anderer.“ {luegen +1}
+?> Sie sieht dich lange an. „Schade“, sagt sie. „Ich hätte ihm gern etwas zu essen gegeben.“
+? „Hat er sonst etwas über mich geschrieben?“ {nerven -1}
+?> Sie sucht die Stelle. „Er zittert“, liest sie, „aber er geht nicht.“ Dann lacht sie zum ersten Mal, und dann weint sie, und dann fragt sie, ob du die Kartoffeln tragen kannst.
+` },
+{ id: 'anton46', ort: 'Berlin', art: 'folge', zeit: '1946-05..1951', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern & !bei.ausland', t: `
+@ strasse | anton46 l | du r
+> Vor einem Schuhgeschäft steht einer und sieht ins Fenster, sehr lange. Es ist nichts darin außer zwei Paar aus Holz. Er geht am Stock, und beide Füße sind kürzer, als sie sein sollten.
+anton46: Sie sind der mit den Zeitungen. Im Keller, in Stalingrad. Huber, Anton. Ich hab noch einen Platz gekriegt, am letzten Tag.
+{wenn kam.bao44 & stalingrad}> Du weißt es. Es war dein Zettel. Er weiß es nicht, und er redet schon weiter.
+{wenn sechzig_wahrheit}anton46: Sie haben mir damals gesagt, dass kaum einer mehr landet. Alle anderen haben gesagt, morgen. Da hab ich mich gleich an den Rand gesetzt, zum Flugplatz hin. Sonst wär ich im Warmen geblieben.
+{wenn !sechzig_wahrheit}anton46: Sie haben mir ein Stück Brot gegeben. Ich hab’s nicht gegessen. Ich hab’s einem gegeben, der mich dafür getragen hat.
+?? Er deutet mit dem Stock auf das Schaufenster. „Suchen Sie auch Schuhe?“ Was sagst du?
+? Mit hineingehen und das zweite Paar bezahlen. {geld -40, nerven -1}
+?> Sie drücken vorn, sagt er, wo gar nichts mehr ist. Dann lacht er, bis die Verkäuferin auch lachen muss.
+? „Ich wollte wissen, ob es dich noch gibt.“ {nerven -2}
+?> „Ein bisschen weniger“, sagt er, „aber sonst schon.“ Er gibt dir die Hand, und keiner lässt zuerst los.
+` },
+{ id: 'luedtke55', ort: 'Berlin', art: 'folge', zeit: '1955-10..1955-12', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern & !bei.ausland', t: `
+@ stube abend | luedtke55 l | du r alt
+> Im Herbst 1955 kommen die Letzten aus Russland zurück. Sie stehen in der Zeitung, in Wattejacken, mit Holzkoffern. Vier Tage später steht einer davon vor deiner Tür. Du erkennst ihn an der linken Hand. Drei Finger bewegen sich nicht.
+luedtke55: Lüdtke. Keller elf. Ich habe Ihnen etwas mitzubringen.
+{wenn sechzig_klavier}> Er legt eine Taste auf den Tisch. Elfenbein, an einer Kante braun vom Feuer. Das a, sagt er, der Kammerton. Er hat es zwölf Jahre lang durch jede Filzung gebracht, im Brot, im Verband, im Mund. Danach hat er im Lager den Chor gestimmt.
+{wenn !sechzig_klavier}> Er setzt sich nicht. Als sie ihn am 2. Februar an dem Haus vorbeigeführt haben, erzählt er, war das Fenster offen, und jemand hat gespielt. Schumann. „Besser als ich“, sagt er. „Das hohe F war ganz leise.“
+{wenn sechzig_gehoert & !sechzig_klavier}> Du sagst ihm, wer das war. Er braucht lange dafür. „Dann hat sie uns die ganze Zeit zugehört“, sagt er.
+?? „Von den Neunzehn“, sagt er, „sind wir beide übrig, glaube ich.“ Er sieht zu dem Radio auf deinem Schrank, aus dem Tanzmusik kommt. Was tust du?
+? Das Radio ausschalten. {nerven -2}
+?> Es ist still. Zwei Minuten und vierzig Sekunden, er zählt sie mit dem Zeigefinger auf dem Tisch, und du hörst jeden Ton.
+? Ihn fragen, wie die anderen hießen. {wissen +1, nerven -1}
+?> Er weiß alle Namen, auch die Vornamen, in der Reihenfolge, in der sie gelegen haben. Du schreibst mit. Es dauert nicht lange. Neunzehn Namen sind schnell geschrieben.
+` },
 ] });
