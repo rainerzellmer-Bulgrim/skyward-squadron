@@ -5,6 +5,8 @@
      wahr verborgene Wahrheiten · ges gesehene Szenen · verp versäumte Szenen · weg [[station, datum, held]] · erben [[wer, datum, grund]] */
 const STN = {}, SZ = {}, AKTE = {}; // geladene Stationen, Szenen und Akte
 const WAHR = {}; // Wahrheit -> { f: Frage, wenn: nur dann am Ende verraten, a: { antwort: [gewicht, Text] } }
+/* Wo die Station gerade ist. 'orte' an der Station: [[ab Datum, Ort], …], wenn sie umzieht, während man dort ist. */
+const ortStn = L => { const s = STN[L.stn] || {}; let o = s.ort || ''; for (const [ab, n] of s.orte || []) if (L.d >= ab) o = n; return o; };
 
 function neuesLeben(saat) {
   const L = { v: 1, saat: saat | 0, r: saat | 0, d: '1910-05-01', akt: 0, stn: 'start', da: 1, zug: 0, nach: null, held: 'hannes', ehe: null,
@@ -15,7 +17,7 @@ function neuesLeben(saat) {
 }
 /* Faktenbuch: Die erste Eintragung zählt, spätere bringen nur neue Zeugen und Beweisstücke. */
 function merke(L, n, { o, z, b } = {}) {
-  const f = L.buch[n] ??= { d: L.d, o: o || L.wo || STN[L.stn]?.ort || '', h: L.held };
+  const f = L.buch[n] ??= { d: L.d, o: o || L.wo || ortStn(L), h: L.held };
   if (z?.length) f.z = [...new Set([...(f.z || []), ...z])];
   if (b) f.b = b;
 }

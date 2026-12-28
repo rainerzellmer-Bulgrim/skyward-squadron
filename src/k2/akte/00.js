@@ -151,7 +151,7 @@ szenen: [
 ` },
 { id: 'fz_jagd2', zeit: '1936-11..1945-04', bei: 'jagd2', oft: 5, held: 'alle', t: `
 @ flugplatz | me109 66 62 s130 boden steht g-34 | flieger l nah barhaupt luftwaffe | du mr leder
-> [war.fz_jagd2 >= 3 ? Auf dem Schwarzen Brett stehen die Namen für morgen. Du liest sie von unten nach oben, weil unten die Jüngsten stehen. | [war.fz_jagd2 >= 2 ? Zwei aus deinem Schwarm sind neu. Du merkst dir zuerst ihre Rufzeichen und erst nach zwei Wochen ihre Namen. | [alter >= 43 ? Du bist $alter. Die Jungen nennen dich hinter deinem Rücken Großvater, und in der Kurve wird dir vor ihnen schwarz vor Augen. | [held = hannes ? Du bist $alter und fliegst mit Leuten, die bei deinem ersten Start noch nicht geboren waren. | Du bist $alter und trägst einen Namen, den hier jeder kennt.]]]]
+> [war.fz_jagd2 >= 5 ? Die Neuen haben weniger Flugstunden, als du Dienstjahre hast. Einer fragt, wo hier der Notausgang ist. Er meint die Kabinenhaube. | [war.fz_jagd2 >= 4 ? Der Spieß sammelt die Postkarten ein, die noch an Leute kommen, die nicht mehr da sind. Er bindet sie mit einem Schnürsenkel zusammen. | [war.fz_jagd2 >= 3 ? Auf dem Schwarzen Brett stehen die Namen für morgen. Du liest sie von unten nach oben, weil unten die Jüngsten stehen. | [war.fz_jagd2 >= 2 ? Zwei aus deinem Schwarm sind neu. Du merkst dir zuerst ihre Rufzeichen und erst nach zwei Wochen ihre Namen. | [alter >= 43 ? Du bist $alter. Die Jungen nennen dich hinter deinem Rücken Großvater, und in der Kurve wird dir vor ihnen schwarz vor Augen. | [held = hannes ? Du bist $alter und fliegst mit Leuten, die bei deinem ersten Start noch nicht geboren waren. | Du bist $alter und trägst einen Namen, den hier jeder kennt.]]]]]]
 ?? Du führst einen Schwarm, vier Maschinen. Wie fliegst du in den nächsten Wochen?
 ? Vorn fliegen. -> jagen
 ? Den Schwarm so führen, dass alle heimkommen. -> neue
@@ -169,20 +169,20 @@ szenen: [
 :sieg
 @ luft | spitfire 34 66 s100 g40 n-30 brennt | me109 70 24 s100 r30 | fallschirm 60 74 s60
 {dann siege +1, gemeldet +1, ruf_presse +1}
-> [war.fz_jagd2 >= 2 ? Kein Fallschirm. Du fliegst trotzdem einen Kreis. | Ein Fallschirm geht auf. Du fliegst einen Kreis um ihn, und er hebt die Hand, oder er hält sich nur fest.]
+> [war.fz_jagd2 >= 4 ? Er brennt nicht. Er wird nur langsamer und fliegt in einem flachen Bogen in den Boden, als wollte er dort landen. | [war.fz_jagd2 >= 2 ? Kein Fallschirm. Du fliegst trotzdem einen Kreis. | Ein Fallschirm geht auf. Du fliegst einen Kreis um ihn, und er hebt die Hand, oder er hält sich nur fest.]]
 -> ende
 :nichts
 @ flugplatz | me109 72 62 s110 boden steht | flieger l sitzt weit | flieger ml sitzt weit | du mr halb verschraenkt
-> [war.fz_jagd2 >= 2 ? Kein Gegner, kein Sprit, kein Kaffee. Ihr sitzt in Liegestühlen und seht Wolken an. | Kondensstreifen, die sich kreuzen und wieder auflösen. Am Ende zählt jeder die Maschinen auf dem Platz.]
+> [war.fz_jagd2 >= 4 ? Drei Wochen Regen. Einer hat einen Hund angeschleppt, und plötzlich reden alle wieder miteinander. | [war.fz_jagd2 >= 2 ? Kein Gegner, kein Sprit, kein Kaffee. Ihr sitzt in Liegestühlen und seht Wolken an. | Kondensstreifen, die sich kreuzen und wieder auflösen. Am Ende zählt jeder die Maschinen auf dem Platz.]]
 -> ende
 :neuer
 @ flugplatz | flieger l froh luftwaffe barhaupt | du mr zeigt | me109 78 60 s90 boden steht
-> Alle vier zurück. Einer von ihnen ist neunzehn und fragt, wie man das macht. Du zeigst es ihm mit den Händen.
+> [war.fz_jagd2 >= 3 ? Alle vier zurück. Keiner hat etwas getroffen. Der Kommandeur sagt, das sei kein Ergebnis. Du sagst, es seien vier. | Alle vier zurück. Einer von ihnen ist neunzehn und fragt, wie man das macht. Du zeigst es ihm mit den Händen.]
 -> ende
 :verloren
 @ stube nacht +schreibtisch | du ml +pinsel traurig barhaupt | koffer 80 84 s120
 {dann nerven +2}
-> Sein Koffer war noch nicht ausgepackt. Du schreibst der Mutter und lässt das weg.
+> [war.fz_jagd2 >= 3 ? Du schreibst den Brief. Beim dritten Satz merkst du, dass es derselbe Brief ist wie der letzte. Du fängst noch einmal an. | Sein Koffer war noch nicht ausgepackt. Du schreibst der Mutter und lässt das weg.]
 -> ende
 :wund
 @ lazarett | arzt l zeigt | du mr verband wunde
@@ -202,7 +202,7 @@ szenen: [
 ` },
 { id: 'fz_bomben2', zeit: '1940-05..1943-06', bei: 'bomben2', oft: 4, held: 'alle', wenn: 'stn != stuka', t: `
 @ kabine nacht | landser l nah haube | du ml haube leder | funker mr haube | landser r haube
-> [war.fz_bomben2 >= 3 ? Zwei der vier in der Kanzel sind neu. Sie atmen schneller. | [war.fz_bomben2 >= 2 ? Dieselbe Heinkel, dieselben vier Mann, eine andere Stadt. Keiner fragt mehr, wie sie heißt. | Vier Mann in der Kanzel einer Heinkel. Jeder kennt den Atem der anderen über die Bordsprechanlage.]] Unter euch liegt eine Stadt, und der Bombenschütze wartet auf dein Zeichen.
+> [war.fz_bomben2 >= 4 ? Der Funker hat eine Liste der Städte in den Deckel seiner Brotdose geritzt. Der Deckel ist voll, er nimmt jetzt den Boden. | [war.fz_bomben2 >= 3 ? Zwei der vier in der Kanzel sind neu. Sie atmen schneller. | [war.fz_bomben2 >= 2 ? Dieselbe Heinkel, dieselben vier Mann, eine andere Stadt. Keiner fragt mehr, wie sie heißt. | Vier Mann in der Kanzel einer Heinkel. Jeder kennt den Atem der anderen über die Bordsprechanlage.]]] Unter euch liegt eine Stadt, und der Bombenschütze wartet auf dein Zeichen.
 ?? Was sagst du ihm?
 ? „Über dem Ziel, wie befohlen.“ -> ziel
 ? „Jetzt.“ Da sind unter euch noch Felder. -> frueh
@@ -210,13 +210,13 @@ szenen: [
 :ziel
 @ land nacht | explosion 26 80 s60 | explosion 48 72 s50 | glut 40 50 | he111 60 28 s150
 {dann schuld +2, nerven +1}
-> Unter dir geht eine Stadt an. Von oben hat Feuer keine Geräusche.
+> [war.fz_bomben2 >= 3 ? Auf dem Rückweg zieht der Bombenschütze die Handschuhe aus und sieht seine Hände an, erst die eine, dann die andere. | [war.fz_bomben2 >= 2 ? Es brennt schon, als ihr kommt. Man braucht nicht zu zielen. Man wirft es einfach dazu. | Unter dir geht eine Stadt an. Von oben hat Feuer keine Geräusche.]]
 {wenn poplar_weiss}> Du weißt, wie es unten aussieht. Du hast es gelesen, vor langer Zeit, in einer englischen Zeitung.
 % heil 80, wund 6, gefangen 8 kann.gefangen, gefallen 7
 :frueh
 @ land nacht | he111 56 40 s180 g-24
 {dann nerven +2}
-> Zehn Sekunden zu früh, dunkles Land. Der Beobachter schaltet die Lampe aus und sagt nichts.
+> [war.fz_bomben2 >= 2 ? Wieder zehn Sekunden zu früh. „Abgedriftet“, sagt der Beobachter, bevor jemand fragt. Er trägt einen Wind ein, den es nicht gibt. | Zehn Sekunden zu früh, dunkles Land. Der Beobachter schaltet die Lampe aus und sagt nichts.]
 % heil 84, gemeldet 8, gefangen 5 kann.gefangen, gefallen 4
 :um
 @ luft nacht | he111 52 50 s190 g40 r24
@@ -224,7 +224,7 @@ szenen: [
 % heil 74, gemeldet 26
 :heil
 @ flugplatz abend | he111 62 62 s130 boden steht | meister l +pinsel seite | du mr muede
-> Ihr landet. Der Wart zählt Löcher und malt Kreidekreise darum.
+> [war.fz_bomben2 >= 3 ? Ihr landet als Dritte. Vor euch stehen zwei Maschinen, hinter euch kommt keine mehr. | [war.fz_bomben2 >= 2 ? Ihr landet. In der Baracke sind noch vier Teller gedeckt, die niemand abräumt. | Ihr landet. Der Wart zählt Löcher und malt Kreidekreise darum.]]
 -> ende
 :gemeldet
 @ buero +schreibtisch | oberst ml froh kinn | du r ernst
@@ -249,7 +249,7 @@ szenen: [
 ` },
 { id: 'fz_transport2', zeit: '1939-09..1945-04', bei: 'transport2', oft: 4, held: 'alle', wenn: 'stn != kreta | datum >= 1941-05-23', t: `
 @ flugplatz | ju52 58 64 s170 boden steht g-30 | landser l haelt | du r
-> [war.fz_transport2 >= 3 ? Die Ladelisten schreibt jetzt ein anderer. Der alte steht seit gestern selbst auf einer. | [war.fz_transport2 >= 2 ? Zwanzigster Flug, oder dreißigster. Die Ju 52 klappert wie ein Küchenwagen. | Du fliegst Kisten hinein und Verwundete hinaus.]] Es warten immer mehr, als hineinpassen.
+> [war.fz_transport2 >= 4 ? Am Rand des Feldes stehen die Maschinen, aus denen man Teile holt. Es sind inzwischen mehr als die, in die man sie einbaut. | [war.fz_transport2 >= 3 ? Die Ladelisten schreibt jetzt ein anderer. Der alte steht seit gestern selbst auf einer. | [war.fz_transport2 >= 2 ? Zwanzigster Flug, oder dreißigster. Die Ju 52 klappert wie ein Küchenwagen. | Du fliegst Kisten hinein und Verwundete hinaus.]]] Es warten immer mehr, als hineinpassen.
 ?? Wie belädst du die Maschine?
 ? Mehr laden, als erlaubt ist. -> mehr
 ? Nach Vorschrift laden. -> recht
@@ -267,12 +267,12 @@ szenen: [
 % einerheil 76, gemeldet 14, gefallen 4, wund 4
 :heil
 @ kabine nacht | landser 26 82 halb liegt verband | landser m weit sitzt verband | schwester r nah
-> [war.fz_transport2 >= 2 ? Auf dem Rückflug singt hinten jemand. Dann singt er nicht mehr, und niemand fragt. | Achtzehn Tragen, zwanzig Männer. Der Letzte hält deinen Ärmel, bis die Tür zu ist.]
+> [war.fz_transport2 >= 4 ? Einer fragt den ganzen Flug über, ob das da unten schon Deutschland ist. Beim fünften Mal sagst du ja. | [war.fz_transport2 >= 3 ? Hinten halten zwei einander fest, die sich nicht kennen. Beim Ausladen muss man ihnen die Hände auseinandernehmen. | [war.fz_transport2 >= 2 ? Auf dem Rückflug singt hinten jemand. Dann singt er nicht mehr, und niemand fragt. | Achtzehn Tragen, zwanzig Männer. Der Letzte hält deinen Ärmel, bis die Tür zu ist.]]]
 -> ende
 :einerheil
 @ flugplatz abend | ju52 26 62 s120 boden steht | fremder 74 weit hinten geht tasche
 {dann gerettet +1, hat_mitgenommen ~otto}
-> Er steigt ganz hinten aus, hebt eine Kiste an, als gehöre er dazu, und geht über das Feld davon.
+> [war.fz_transport2 >= 3 ? Beim Ausrollen springt jemand aus der Ladetür, noch bevor du stehst. In der Kabine liegt danach ein Handschuh, sauber zusammengelegt. | Er steigt ganz hinten aus, hebt eine Kiste an, als gehöre er dazu, und geht über das Feld davon.]
 -> ende
 :gemeldet
 @ flugplatz | polizist l zeigt zorn helm | landser m weit | landser 60 weit | du r
@@ -297,7 +297,7 @@ szenen: [
 ` },
 { id: 'fz_nacht2', zeit: '1940-07..1945-04', bei: 'nacht2', oft: 4, held: 'alle', t: `
 @ luft nacht | he111 52 50 s150 g-20 | scheinwerfer 24 104
-> [war.fz_nacht2 >= 2 ? Dieselbe Frauenstimme, dieselben Zahlen. Du weißt inzwischen, wann sie Luft holt. | Eine Frauenstimme sagt dir Zahlen ins Ohr: Kurs, Höhe, Abstand.] Dann ist da ein Bomber, nur ein Schatten, dunkler als der Himmel.
+> [war.fz_nacht2 >= 4 ? Die Frauenstimme ist eine andere. Die alte sei ausgebombt, heißt es. Die Zahlen sind dieselben. | [war.fz_nacht2 >= 3 ? Sie sagt die Zahlen heute schneller. Hinter ihr in der Leitung reden drei andere, jeder mit einem eigenen Schwarm von Zahlen. | [war.fz_nacht2 >= 2 ? Dieselbe Frauenstimme, dieselben Zahlen. Du weißt inzwischen, wann sie Luft holt. | Eine Frauenstimme sagt dir Zahlen ins Ohr: Kurs, Höhe, Abstand.]]] Dann ist da ein Bomber, nur ein Schatten, dunkler als der Himmel.
 ?? Du hast ihn vor dir. Er hat dich nicht gesehen. Was tust du?
 ? Schießen. -> schuss
 ? Näher heran, bis man ihn erkennt. -> nah
@@ -309,7 +309,7 @@ szenen: [
 :nah
 @ luft nacht | brite 56 44 s230 g-20 | du l nah haube leder
 {dann nerven +2}
-> Am Rumpf ist ein Name aufgemalt. Du kannst ihn lesen.
+> [war.fz_nacht2 >= 3 ? So nah, dass du den Heckschützen siehst. Er isst etwas. | [war.fz_nacht2 >= 2 ? In der Kanzel brennt eine kleine Lampe über einer Karte. Eine Hand deckt sie ab. | Am Rumpf ist ein Name aufgemalt. Du kannst ihn lesen.]]
 % sieg 46, nichts 28, wund 11, gefallen 10
 :weg
 @ luft nacht | me109 56 50 s150 g40 r20
@@ -319,11 +319,11 @@ szenen: [
 :sieg
 @ land nacht | brite 62 40 s130 n-30 r30 brennt | fallschirm 28 50 s40 | fallschirm 40 66 s50
 {dann siege +1, gemeldet +1}
-> Es wird hell, dann dunkler als zuvor. Du zählst die Fallschirme und kommst auf zwei von sieben.
+> [war.fz_nacht2 >= 3 ? Er fällt lange. Als er aufschlägt, siehst du für einen Augenblick jeden Baum. | [war.fz_nacht2 >= 2 ? Er brennt und fliegt geradeaus weiter, damit die anderen springen können. Fünf Schirme. Dann keiner mehr. | Es wird hell, dann dunkler als zuvor. Du zählst die Fallschirme und kommst auf zwei von sieben.]]
 -> ende
 :nichts
 @ strasse nacht | glut 40 60 | me109 62 20 s80
-> Er dreht weg und ist nicht mehr da. Unter euch brennt ein Stadtteil, den du kennst.
+> [war.fz_nacht2 >= 2 ? Er kippt weg wie ein Kork und ist fort. Du suchst zwanzig Minuten, dann fliegst du dem Feuer nach, wie die anderen. | Er dreht weg und ist nicht mehr da. Unter euch brennt ein Stadtteil, den du kennst.]
 -> ende
 :wund
 @ flugplatz nacht | me109 66 66 s120 boden steht kaputt | du l verband
@@ -337,7 +337,7 @@ szenen: [
 ` },
 { id: 'fz_erde2', zeit: '1941-06-22..1945-04', bei: 'erde2', oft: 3, held: 'alle', t: `
 @ schnee nacht | landser l nah muede | du r nah helm luftwaffe
-> [war.fz_erde2 >= 2 ? Ein anderes Loch, dieselbe Kälte. Zum Wärmen verbrennt ihr die Leitpfosten der Straße. | [bei.straf ? Zwischen den Minen liegt ihr in Löchern, die ihr mit dem Kochgeschirr gegraben habt. Kälte, Läuse, Brot mit Eis darin. | Sie haben dich zur Infanterie geschickt. Kälte, Läuse, Brot mit Eis darin. Was oben fliegt, geht dich nichts mehr an.]] Neben dir im Loch hockt ein Junge, der seit gestern nichts gegessen hat. Du hast noch einen Kanten Brot.
+> [war.fz_erde2 >= 3 ? Das Loch habt ihr von denen geerbt, die gestern darin saßen. Ein Löffel steckt noch in der Wand. | [war.fz_erde2 >= 2 ? Ein anderes Loch, dieselbe Kälte. Zum Wärmen verbrennt ihr die Leitpfosten der Straße. | [bei.straf ? Zwischen den Minen liegt ihr in Löchern, die ihr mit dem Kochgeschirr gegraben habt. Kälte, Läuse, Brot mit Eis darin. | Sie haben dich zur Infanterie geschickt. Kälte, Läuse, Brot mit Eis darin. Was oben fliegt, geht dich nichts mehr an.]]] Neben dir im Loch hockt ein Junge, der seit gestern nichts gegessen hat. Du hast noch einen Kanten Brot.
 ?? Was machst du mit dem Brot?
 ? Mit dem Jungen teilen. -> teilen
 ? Es behalten. Morgen gibt es vielleicht keines. -> behalten
@@ -349,7 +349,7 @@ szenen: [
 % heil 90, wund 5, tot 5
 :heil
 @ schnee abend | landser ml weit sitzt | du 48 weit sitzt helm luftwaffe | kiste 74 88 s80
-> Am Morgen lebt ihr noch, alle beide.
+> [war.fz_erde2 >= 3 ? Am Morgen sagt er dir seinen Vornamen. Das tut man hier sonst nicht. | [war.fz_erde2 >= 2 ? Gegen vier schläft er an deiner Schulter ein. Du bewegst dich nicht, bis es hell ist. | Am Morgen lebt ihr noch, alle beide.]]
 -> ende
 :wund
 @ lazarett | du 50 80 halb liegt luftwaffe barhaupt | arzt l

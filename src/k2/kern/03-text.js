@@ -53,7 +53,7 @@ function setze(L, t, r) {
   for (let v = null; v !== t;) { v = t; t = t.replace(EINSATZ, (_, c, a, b) => wenn(c.trim(), k) ? a.trim() : (b || '').trim()); } // von innen nach außen
   return t.replace(/\$([A-Za-z]+)\((\w+)\)/g, (_, f, p) => { const w = FUER[f.toLowerCase()][mannVon(L, wer(p)) ? 0 : 1]; return f[0] < 'a' ? w[0].toUpperCase() + w.slice(1) : w; })
     .replace(/\$(\w+)(?:\.(name))?/g, (_, p, voller) => {
-      if (p === 'datum') return datumText(L.d); if (p === 'jahr') return L.d.slice(0, 4); if (p === 'alter') return String(alter(L, L.held)); if (p === 'ort') return L.wo || STN[L.stn]?.ort || '';
+      if (p === 'datum') return datumText(L.d); if (p === 'jahr') return L.d.slice(0, 4); if (p === 'alter') return String(alter(L, L.held)); if (p === 'ort') return L.wo || ortStn(L);
       const q = wer(p); if (!q) throw new Error('Unbekannt im Text: $' + p); return voller ? nameVon(L, q) : L.leute[q]?.vor || LEUTE[q].vor;
     }).replace(/ {2,}/g, ' ').replace(/ ([.,!?])/g, '$1').trim();
 }

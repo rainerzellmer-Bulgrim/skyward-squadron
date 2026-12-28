@@ -191,6 +191,8 @@ const grenze = (k, v) => k === 'bez' ? Math.max(-5, Math.min(5, v)) : Math.max(0
      wahr verborgene Wahrheiten · ges gesehene Szenen · verp versäumte Szenen · weg [[station, datum, held]] · erben [[wer, datum, grund]] */
 const STN = {}, SZ = {}, AKTE = {}; // geladene Stationen, Szenen und Akte
 const WAHR = {}; // Wahrheit -> { f: Frage, wenn: nur dann am Ende verraten, a: { antwort: [gewicht, Text] } }
+/* Wo die Station gerade ist. 'orte' an der Station: [[ab Datum, Ort], …], wenn sie umzieht, während man dort ist. */
+const ortStn = L => { const s = STN[L.stn] || {}; let o = s.ort || ''; for (const [ab, n] of s.orte || []) if (L.d >= ab) o = n; return o; };
 
 function neuesLeben(saat) {
   const L = { v: 1, saat: saat | 0, r: saat | 0, d: '1910-05-01', akt: 0, stn: 'start', da: 1, zug: 0, nach: null, held: 'hannes', ehe: null,
@@ -201,7 +203,7 @@ function neuesLeben(saat) {
 }
 /* Faktenbuch: Die erste Eintragung zählt, spätere bringen nur neue Zeugen und Beweisstücke. */
 function merke(L, n, { o, z, b } = {}) {
-  const f = L.buch[n] ??= { d: L.d, o: o || L.wo || STN[L.stn]?.ort || '', h: L.held };
+  const f = L.buch[n] ??= { d: L.d, o: o || L.wo || ortStn(L), h: L.held };
   if (z?.length) f.z = [...new Set([...(f.z || []), ...z])];
   if (b) f.b = b;
 }
@@ -329,7 +331,7 @@ function setze(L, t, r) {
   for (let v = null; v !== t;) { v = t; t = t.replace(EINSATZ, (_, c, a, b) => wenn(c.trim(), k) ? a.trim() : (b || '').trim()); } // von innen nach außen
   return t.replace(/\$([A-Za-z]+)\((\w+)\)/g, (_, f, p) => { const w = FUER[f.toLowerCase()][mannVon(L, wer(p)) ? 0 : 1]; return f[0] < 'a' ? w[0].toUpperCase() + w.slice(1) : w; })
     .replace(/\$(\w+)(?:\.(name))?/g, (_, p, voller) => {
-      if (p === 'datum') return datumText(L.d); if (p === 'jahr') return L.d.slice(0, 4); if (p === 'alter') return String(alter(L, L.held)); if (p === 'ort') return L.wo || STN[L.stn]?.ort || '';
+      if (p === 'datum') return datumText(L.d); if (p === 'jahr') return L.d.slice(0, 4); if (p === 'alter') return String(alter(L, L.held)); if (p === 'ort') return L.wo || ortStn(L);
       const q = wer(p); if (!q) throw new Error('Unbekannt im Text: $' + p); return voller ? nameVon(L, q) : L.leute[q]?.vor || LEUTE[q].vor;
     }).replace(/ {2,}/g, ' ').replace(/ ([.,!?])/g, '$1').trim();
 }
@@ -1716,7 +1718,7 @@ function setzeZeile(z) {
 function neuesBlatt(art) { if (!(art in ART)) art = 'maschine'; B.blatt = art; B.z = []; B.y = B.yz = 0; B.szene = null; B.seite = null; B.redete = B.redner = undefined; B.kippe = [(B.blaetter * 37 % 11 - 5) * .0025, (B.blaetter * 53 % 9 - 4) * .8]; B.blaetter++; B.fall = 0; snd('blatt', { v: .8 }); }
 
 /* ----- Ablauf ----- */
-const ortVon = L => L.wo || STN[L.stn]?.ort || '';
+const ortVon = L => L.wo || ortStn(L);
 function weiter() { // der nächste Schritt im Leben
   if (B.nachher) { const f = B.nachher; B.nachher = null; return f(); } // Blätter eines Einsatzes: danach geht es dort weiter
   if (B.probe) return probeEnde();
@@ -1817,7 +1819,7 @@ function raus() { B.probe = 0; B.nachher = null; B.sagt = ''; b_lies(); menue();
 /* Alle Einsätze der gebauten Akte, der Reihe nach: { id, akt, d, n Name, art }. B.pakt ist der aufgeschlagene Akt */
 const PROBEN_AKTE = 10, einsatzSzene = id => Object.values(SZ).find(s => new RegExp(`^! ${id}$`, 'm').test(s.t));
 function proben() {
-  B.m = 'warten'; Promise.all(Array.from({ length: PROBEN_AKTE + 1 }, (_, i) => k2Lade(i))).then(() => { if (B.m !== 'warten') return; B.proben = Object.entries(EINS).map(([id, E]) => ({ id, akt: einsatzSzene(id).akt, d: E.probe?.d || einsatzSzene(id).z[0], n: E.n, art: E.art })).sort((a, b) => a.d < b.d ? -1 : 1); B.m = 'proben'; }, () => fehler('Die Akten ließen sich nicht laden. Bitte die Verbindung prüfen.', proben));
+  B.m = 'warten'; Promise.all(Array.from({ length: PROBEN_AKTE + 1 }, (_, i) => k2Lade(i))).then(() => { if (B.m !== 'warten') return; B.proben = Object.entries(EINS).map(([id, E]) => ({ id, akt: einsatzSzene(id).akt, d: E.probe?.d || einsatzSzene(id).z[0], n: E.n, art: E.art, teil: E.modul === 'boden' ? 1 : /^(Handwerk|Werkbank|Wirtschaft|Aushalten)$/.test(E.art) ? 2 : 0 })).sort((a, b) => a.d < b.d ? -1 : 1); B.m = 'proben'; }, () => fehler('Die Akten ließen sich nicht laden. Bitte die Verbindung prüfen.', proben));
 }
 function probe(id = 'niemandsland', nochmal = 0) {
   B.m = 'warten'; Promise.all(Array.from({ length: PROBEN_AKTE + 1 }, (_, i) => k2Lade(i))).then(() => { if (B.m !== 'warten') return;
@@ -1829,10 +1831,13 @@ function probe(id = 'niemandsland', nochmal = 0) {
 function probeEnde() { const id = B.probe; B.m = 'blatt'; neuesBlatt('formular'); setzeZeile({ k: 'amt', t: 'Ende der Probe' }); setzeZeile({ k: 'text', t: EINS[id].schluss }); for (const z of B.z) z.s = z.n; B.wahl = ['Noch einmal', 'Eine andere Probe', 'Zurück zum Menü']; B.danach = i => { B.wahl = null; if (!i) return probe(id, 1); raus(); if (i === 1) proben(); }; }
 /* Liste der Proben: oben ein Reiter je Akt, darunter zwei Spalten mit einer Karte je Einsatz */
 const probenReiter = () => { const auf = B.pakt || PROBEN_AKTE, b = 424 / PROBEN_AKTE; return Array.from({ length: PROBEN_AKTE }, (_, i) => ({ nr: i + 1, an: i + 1 === auf, x: 28 + i * b, b: b - 5 })); }; // die Reiter zeigen nur ihre Nummer, der Titel des offenen Akts steht darunter
-const probenKarten = () => { const l = B.proben.filter(p => p.akt === (B.pakt ||= PROBEN_AKTE)), h = Math.min(66, 612 / Math.ceil(l.length / 2) - 7); return l.map((p, i) => ({ ...p, x: i % 2 ? 243 : 28, b: 209, y: 168 + (i >> 1) * (h + 7), h })); };
+/* Hat ein Akt mehr als zwanzig Einsätze, kommt eine zweite Reihe Reiter dazu: Flüge, zu Fuß, Werkbank (B.pteil), sonst wären die Karten zu klein für den Finger */
+const probenAkt = () => B.proben.filter(p => p.akt === (B.pakt ||= PROBEN_AKTE)), probenTeile = () => { const l = probenAkt(); return l.length > 20 ? ['FLÜGE', 'ZU FUSS', 'WERKBANK'].map((n, i) => ({ nr: i, n: `${n} (${l.filter(p => p.teil === i).length})`, an: i === (B.pteil || 0), x: 28 + i * 142.7, b: 138.6 })) : []; };
+const probenKarten = () => { const T = probenTeile(), l = probenAkt().filter(p => !T.length || p.teil === (B.pteil || 0)), y0 = T.length ? 212 : 168, h = Math.min(66, (780 - y0) / Math.ceil(l.length / 2) - 7); return l.map((p, i) => ({ ...p, x: i % 2 ? 243 : 28, b: 209, y: y0 + (i >> 1) * (h + 7), h })); };
 function zeigProben() {
   g.drawImage(tisch(), 0, -XT, W, H + XT + XB); schreib('‹', 24, 33, 36, 'jost', CREME, 'center'); schreib('Proben', 240, 30, 22, 'jost', CREME, 'center', 800); schreib('Einzelne Tage aus einem Leben. Nichts davon wird gespeichert.', 240, 62, 15, 'jost', '#b8a888', 'center');
   for (const k of probenReiter()) { rahmen(k.x, 82, k.b, 42, k.an ? 'rgba(143,58,38,.95)' : undefined); schreib(ROEM[k.nr], k.x + k.b / 2, 109, 17, 'jost', k.an ? CREME : '#b8a888', 'center', 800); if (k.an) schreib(`Akt ${ROEM[k.nr]}: ${AKTE[k.nr].titel}`, 240, 151, 19, 'jost', CREME, 'center', 800); }
+  for (const k of probenTeile()) { rahmen(k.x, 164, k.b, 38, k.an ? 'rgba(236,228,207,.92)' : undefined); schreib(k.n, k.x + k.b / 2, 188, 14, 'jost', k.an ? '#2a241c' : '#b8a888', 'center', 800); }
   for (const k of probenKarten()) { rahmen(k.x, k.y, k.b, k.h); let s = 17.5; for (; s > 12 && (schrift(s, 'jost', 800), g.measureText(k.n).width > k.b - 22); s -= .5); schreib(k.n, k.x + 11, k.y + k.h / 2 - 3, s, 'jost', CREME, 'left', 800); schrift(14, 'jost', 800); const platz = k.b - 30 - g.measureText(k.art).width; schrift(14, 'jost'); let m = monatText(k.d); if (g.measureText(m).width > platz) m = m.replace(/^(\p{L}{3})\p{L}{2,}/u, '$1.'); schreib(m, k.x + 11, k.y + k.h / 2 + 18, 14, 'jost', '#b8a888'); schreib(k.art, k.x + k.b - 11, k.y + k.h / 2 + 18, 14, 'jost', '#c98d6a', 'right', 800); }
 }
 
@@ -1932,7 +1937,7 @@ function tipp(x, y) {
   if (B.heft) { if (y > 62 && y < 104) { snd('tok', { v: .5 }); B.heft.n = -1; heftAuf(x < 140 ? 0 : x < 247 ? 1 : x < 347 ? 2 : 3); }
     else if (B.heft.n === 3 && B.alben.length) { const i = B.heft.z.reduce((n, q, k) => 112 + q.y - B.y <= y ? k : n, -1); if (i >= 0 && B.alben[i]?.w) { snd('tok', { v: .5 }); klappe(i); } } return; }
   if (B.m === 'menue') { const t = TASTE.menue().find(t => y >= t.y - 3 && y < t.y + t.h + 4); if (x > 60 && x < 420 && t) { snd('klack', { v: .7 }); if (t[1] !== neu) B.frage = 0; t[1](); } else B.frage = 0; return; }
-  if (B.m === 'proben') { const auf = k => x >= k.x - 3 && x < k.x + k.b + 3, r = y > 76 && y < 130 && probenReiter().find(auf), k = probenKarten().find(k => auf(k) && y >= k.y - 3 && y < k.y + k.h + 3); if (r) { snd('blatt', { v: .7 }); B.pakt = r.nr; } else if (k) { snd('klack', { v: .7 }); probe(k.id); } return; }
+  if (B.m === 'proben') { const auf = k => x >= k.x - 3 && x < k.x + k.b + 3, r = y > 76 && y < 130 && probenReiter().find(auf), q = y > 160 && y < 207 && probenTeile().find(auf), k = probenKarten().find(k => auf(k) && y >= k.y - 3 && y < k.y + k.h + 3); if (r) { snd('blatt', { v: .7 }); B.pakt = r.nr; } else if (q) { snd('blatt', { v: .6 }); B.pteil = q.nr; } else if (k) { snd('klack', { v: .7 }); probe(k.id); } return; }
   if (B.m === 'akt') { const p = B.pl; if (!p) return weiter(); if (!p.fertig) return; if (!p.p.riss || p.offen >= 1) { B.pl = null; return weiter(); } B.riss = 1; return; }
   if (B.m !== 'blatt' && B.m !== 'ende') return;
   if (y < 52 && x > 410 && B.m === 'blatt' && !B.probe) { snd('blatt', { v: .7 }); B.neu = 0; return heftAuf(0); }

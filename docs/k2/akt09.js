@@ -414,13 +414,15 @@ ug41: { n: 'Versteck', zeit: '1940-07..1941-06-21', ort: 'Berlin', bei: 'berlin 
 arbeiter: Es werden bald mehr, die weg müssen. Ihr Hängeboden ist gut. Aber Sie müssen da sein. Jeden Tag, vielleicht jahrelang.
 {wenn frei.demj & held = hannes}> In deiner Jackentasche steckt die andere Möglichkeit, ein Einberufungsbefehl zu den Transportfliegern, Ziel Osten. Das Werk könnte Einspruch erheben. Du müsstest darum bitten, heute noch.
 ?? Bist du da?` },
-ostv: { n: 'Vorbereitung Ost', zeit: '1941-02..1941-07-20', ort: 'Warschau', bei: 'front2 soldat osten', tuer: 'Die Verlegung nach Osten annehmen.', ruf: 'Polen, viele Flugzeuge, kein Grund. Mit Russland haben wir einen Vertrag, sagt jeder, ohne gefragt zu werden.', dann: 'wissen +1', weiter: 'jost kost demj sugef strf', t: `
+ostv: { n: 'Vorbereitung Ost', zeit: '1941-02..1941-06-21', ort: 'Warschau', bei: 'front2 soldat osten', tuer: 'Die Verlegung nach Osten annehmen.', ruf: 'Polen, viele Flugzeuge, kein Grund. Mit Russland haben wir einen Vertrag, sagt jeder, ohne gefragt zu werden.', dann: 'wissen +1', weiter: 'jost kost demj strf', t: `
 @ land | me109 24 66 s70 boden steht | me109 48 70 s80 boden steht | he111 76 62 s90 boden steht | meister l schuerze | du r
 > Jede Woche kommen neue Flugzeuge. Bald stehen auf den Wiesen bei Warschau so viele, dass die Lerchen fortziehen. Offiziell ist es ein Manöver. Der Schlachter im Dorf weiß es besser:
 meister: Wann geht es denn los gegen die Russen? Ich brauche mehr Därme für die Wurst.`, weg: `
 @ zelt abend | offizier l +brief | du mr | flieger r weit
-> Seit dem 22. Juni 1941 wisst ihr es. Um drei Uhr fünfzehn seid ihr über die Grenze geflogen, und die russischen Maschinen standen in Reihen auf dem Gras, wie auf einem Foto. In den ersten Wochen kommt niemand dazu, sich etwas dabei zu denken.
-offizier: Das Geschwader wird geteilt. Jäger gehen nach Smolensk, Kampfflieger nach Orscha. Und wer Transporter fliegen kann, versorgt die Panzer. Die sind schneller als ihr eigenes Benzin.
+> Am 21. Juni 1941 liegt auf jeder Maschine eine Zeltbahn und auf jeder Zeltbahn ein Haufen Birkenzweige. In der Nacht sind wieder Güterzüge aus Russland vorbeigefahren, mit Getreide für uns, auf die Minute pünktlich. Ihr habt am Bahndamm gestanden und nichts gesagt.
+offizier: Das Geschwader wird geteilt. Jäger an den Bug, Kampfflieger dahinter. Und wer Transporter fliegen kann, wird die Panzer versorgen.
+held: Welche Panzer?
+offizier: Die unter den Birkenzweigen, Wieland.
 > Im Zelt nebenan schreibt einer nach Hause, zu Weihnachten sei er zurück. Den Satz kennst du.
 ?? Wie ziehst du nach Osten?` },
 resf: { n: 'Résistance', zeit: '1940-07..1941-06-21', ort: 'Toulouse', bei: 'frankreich geheim', tuer: 'Nach Toulouse, zu denen, die weitermachen.', ruf: 'Vier Leute und ein Vervielfältiger gegen die Deutschen und gegen die in Vichy, die ihnen helfen. Sie können jemanden brauchen, der Flugzeuge kennt.', dann: 'ruf_grund +2, franzoesisch', weiter: 'res42 ata42', t: `
@@ -1754,36 +1756,6 @@ udet: Bleiben Sie noch. Der Kaffee ist echt.
 ?> $kind1 sagt nicht Ja und nicht Nein. Beim Einsteigen fasst $er(kind1) sich an die Stirn, wie zur Probe.
 ? Nichts. Du gibst $ihm(kind1) die Hand. {kind1.front = 1}
 ?> Sie ist warm und trocken. Erst zu Hause fällt dir ein, was du hättest sagen können.
-` },
-{ id: 'juni22', art: 'fest', zeit: '1941-06-22', bei: 'ostv', t: `
-@ flugplatz | me109 60 26 s130 g-24 | me109 84 14 s80 g-24 | du l nah haube leder
-> Viertel nach drei, Morgendämmerung. Es geht gegen die Sowjetunion. Auf den Plätzen drüben stehen die Maschinen in Reihen, blank geputzt, und an der letzten Halle hängt jemand Wäsche auf.
-?? Es hat keine Kriegserklärung gegeben. Was tust du?
-? Mitfliegen, wie alle. {nerven +1, wissen +1} -> mit
-? Dafür sorgen, dass dein Motor heute nicht anspringt. {akte +1, ruf_grund +1} -> aus
-:mit
-% heil 74, gefangen 14 kann.gefangen, wund 8, gefallen 4
-:heil
-> Fünfmal an einem Tag. Am Abend stehen die Lerchen wieder über der Wiese, und jemand sagt: bis Weihnachten.
--> ende
-:gefangen
-{dann gefangen = 1}
-@ land rauch | rotarmist l +gewehr | rotarmist 34 weit +gewehr | du r hebt wunde
-> Eine einzige Kugel, von unten, aus einem Gewehr. Du landest in einem Haferfeld, das höher ist als du.
--> ende
-:wund
-{dann verwundet +1}
-@ lazarett | du ml nah verband
-> Der Motor kocht, und du kochst mit. Du kommst bis zum eigenen Platz und nicht weiter.
--> ende
-:gefallen
-{dann stirbt held Osten}
-@ land rauch flach | bruch 60 90 s110
-> Am ersten Tag, vor dem Frühstück.
--> ende
-:aus
-@ flugplatz | me109 60 66 s120 boden steht | meister l kinn | du r
-> Der Wart sieht dich an, sieht die Zündkerzen an und schreibt „Feuchtigkeit“. Um Mittag springt der Motor wieder an.
 ` },
 { id: 'ames_zeuge', art: 'fest', zeit: '1939-10-10..1939-12-15', bei: 'ata', wenn: 'geborgen', t: `
 @ amt | herr l barhaupt | herr ml kinn barhaupt | tommy m weit schirm | du r
