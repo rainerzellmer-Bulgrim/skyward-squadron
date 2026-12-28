@@ -241,8 +241,8 @@ szenen: [
 :gefangen
 {wenn bei.osten}@ land rauch | he111 66 70 s150 steht kaputt boden | rotarmist l +gewehr | rotarmist 34 weit +gewehr | du r hebt
 {wenn !bei.osten}@ meer | boot 50 78 s130 | schiff 76 50 s50 | du 46 50 weit sitzt | landser 56 50 weit sitzt
-{dann gefangen = 1}
 > [bei.osten ? Ein Rübenfeld, weit hinter der Front. Ihr lauft im Nebel nach Westen, zwei Tage lang. Am dritten Morgen gibt es keinen Nebel. | Wasser, Schlauchboot, dann ein Kutter mit einem Mann, der euch Tee gibt.]
+{dann gefangen = 1}
 -> ende
 :gefallen
 @ meer nacht | he111 56 44 s150 n-24 r20 brennt
@@ -339,15 +339,17 @@ szenen: [
 ` },
 { id: 'fz_erde2', zeit: '1941-06-22..1945-04', bei: 'erde2', oft: 3, held: 'alle', t: `
 @ schnee nacht | landser l nah muede | du r nah helm luftwaffe
-> [war.fz_erde2 >= 3 ? Das Loch habt ihr von denen geerbt, die gestern darin saßen. Ein Löffel steckt noch in der Wand. | [war.fz_erde2 >= 2 ? Ein anderes Loch, dieselbe Kälte. Zum Wärmen verbrennt ihr die Leitpfosten der Straße. | [bei.straf ? Zwischen den Minen liegt ihr in Löchern, die ihr mit dem Kochgeschirr gegraben habt. Kälte, Läuse, Brot mit Eis darin. | Sie haben dich zur Infanterie geschickt. Kälte, Läuse, Brot mit Eis darin. Was oben fliegt, geht dich nichts mehr an.]]] Neben dir im Loch hockt ein Junge, der seit gestern nichts gegessen hat. Du hast noch einen Kanten Brot.
+> [war.fz_erde2 >= 3 ? Das Loch habt ihr von denen geerbt, die gestern darin saßen. Ein Löffel steckt noch in der Wand. | [war.fz_erde2 >= 2 ? Ein anderes Loch, dieselbe Kälte. Zum Wärmen verbrennt ihr die Leitpfosten der Straße. | [bei.straf ? Zwischen den Minen liegt ihr in Löchern, die ihr mit dem Kochgeschirr gegraben habt. Kälte, Läuse, Brot mit Eis darin. | [stn = kess ? Tagsüber weist du Flugzeuge ein, nachts fehlen Leute im Graben. Man hat dir ein Gewehr gegeben und ein Loch gezeigt. Kälte, Läuse, Brot mit Eis darin. | Sie haben dich zur Infanterie geschickt. Kälte, Läuse, Brot mit Eis darin. Was oben fliegt, geht dich nichts mehr an.]]]] Neben dir im Loch hockt ein Junge, der seit gestern nichts gegessen hat. Du hast noch einen Kanten Brot.
 ?? Was machst du mit dem Brot?
 ? Mit dem Jungen teilen. -> teilen
 ? Es behalten. Morgen gibt es vielleicht keines. -> behalten
 :teilen
 {dann ruf_truppe +1}
+> Er isst es in kleinen Stücken und hält die Mütze darunter, damit nichts in den Schnee fällt.
 % heil 86, wund 6, tot 8
 :behalten
 {dann nerven +1}
+> Du isst es mit dem Rücken zu ihm. Er sieht nicht hin. Er sieht so genau nicht hin, dass du es merkst.
 % heil 90, wund 5, tot 5
 :heil
 @ schnee abend | landser ml weit sitzt | du 48 weit sitzt helm luftwaffe | kiste 74 88 s80
