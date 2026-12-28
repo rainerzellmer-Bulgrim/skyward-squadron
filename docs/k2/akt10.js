@@ -169,8 +169,17 @@ einsaetze: {
     { g: .8, aus: 'morgen', w: 'tueren_baer, tueren_versprochen, tueren_zuhause, tueren_brief, tueren_tor, tueren_baruch', zahl: { heil: 3, tueren: 5 }, t: 'Dreimal klopfen, Pause, einmal. Die Baers kommen zu dritt unter der Kegelbahn unter, das hattest du ihnen versprochen. Für die Letzten gibt es keinen Platz mehr, also nimmst du sie mit zu dir. Du sagst ihnen nicht, wie eng es ist.' },
     { g: .7, aus: 'morgen', w: 'tueren_baruch, tueren_strasse, tueren_simon', zahl: { heil: 0, tueren: 4 }, t: 'Es ist sechs, und ihr steht noch auf der Straße, als die Lastwagen einbiegen. „Gehören Sie zusammen?“, fragt der in Schwarz. „Nein“, sagt eine Stimme neben dir. „Der hat uns nach der Uhrzeit gefragt.“' },
     { g: .8, aus: 'gefasst', w: '', zahl: { heil: 0, tueren: 1 }, t: 'Nach der ersten Tür steht der Luftschutzwart im Flur und leuchtet dir ins Gesicht. Ob du hier wohnst, will er wissen. Du wohnst nicht hier.' } ] },
+  rosen: { modul: 'boden', n: 'Rosenstraße', art: 'Einsatz zu Fuß', wahl: ['Selbst hinübergehen.', 'Nur erzählen lassen.'], laedt: 'Das Haus hat vier Stockwerke, und hinter jedem Fenster ist es dunkel …', probe: { stn: 'vers', hat: 'verheiratet' }, schluss: 'Im Leben von Hannes Wieland kommt am Samstag jemand aus dieser Tür, und jemand anders nicht.', meldet: 'rosen_schluessel rosen_karte rosen_da rosen_alte rosen_sand rosen_fenster rosen_aufbrechen rosen_gehoert rosen_hand rosen_geholt',
+    raffer: [
+      { g: 2, aus: 'steht', w: 'rosen_schluessel, rosen_da, rosen_fenster, rosen_gehoert, rosen_geholt', zahl: { stehen: 21 }, t: 'Du fragst nach dem Wohnungsschlüssel, weil man nach Dora nicht fragen darf. Der Schlüssel kommt heraus, mit einem roten Faden darum. Zweimal räumt die Polizei die Straße, zweimal ist sie eine Viertelstunde später wieder voll. In der Nacht fallen Bomben, die Wachen sind im Keller, und du redest mit Dora durch ein Gitter. Am Morgen steht ein Lastwagen in der Straße, und unter der Plane ist etwas mit drei Beinen. Ihr bleibt stehen.' },
+      { g: 1.2, aus: 'steht', w: 'rosen_karte, rosen_da, rosen_alte, rosen_sand, rosen_fenster, rosen_hand', zahl: { stehen: 17 }, t: 'Auf der Rückseite der Kartoffelkarte steht mit Bleistift: „Stehen geht. D.“ Darum bleibst du. In der Nacht wirfst du Sand auf den Brandstab vor der verschlossenen Tür, hilfst einer alten Frau auf und hältst durch ein Gitter Doras Hand. Am Morgen wird mit Schüssen gedroht. Es ist die längste Dreiviertelminute, die du je gestanden hast.' },
+      { g: .8, aus: 'leer', w: 'rosen_schluessel, rosen_da, rosen_fenster, rosen_aufbrechen', zahl: { stehen: 4 }, t: 'Du willst in der Bombennacht die Tür aufbrechen, und Dora sagt dir durch das Gitter, warum das nichts nützt. Am Morgen steht ein Lastwagen da, und einer sagt „zum letzten Mal“. Erst geht eine, dann gehen zwei. Zuletzt gehst du auch.' },
+      { g: .6, aus: 'mit', w: 'rosen_karte, rosen_da', zahl: { stehen: 0 }, t: 'Sie ist da drin, das weißt du jetzt, denn sie hat dir auf die Kartoffelkarte geschrieben. Als die Polizei die Straße räumt, gehst du nicht schnell genug zur Seite. Zwei Mann nehmen dich in die Mitte.' },
+    ] },
 },
 fakten: {
+  rosen_schluessel: 'An der Tür der Rosenstraße hast du nach dem Wohnungsschlüssel gefragt. Er kam mit einem roten Faden aus Doras Mantel zurück.', rosen_karte: 'Dora hat dir aus der Rosenstraße auf die Kartoffelkarte geschrieben: „Stehen geht.“', rosen_da: 'Du hast erfahren, dass Dora in der Rosenstraße 2 war.', rosen_alte: 'In der Bombennacht vom 1. März 1943 hast du in der Rosenstraße einer alten Frau aufgeholfen, die auf dem Pflaster betete.', rosen_sand: 'Du hast den Brandstab vor der verschlossenen Tür der Rosenstraße mit Sand gelöscht.', rosen_fenster: 'Während draußen Bomben fielen, hast du mit Dora durch ein vergittertes Fenster gesprochen.', rosen_aufbrechen: 'Du wolltest die Tür in der Rosenstraße aufbrechen. Dora hat Nein gesagt.', rosen_gehoert: 'Dora hat euch drinnen gehört. Sie haben gezählt, wie viele ihr wart.', rosen_hand: 'Du hast durch das Gitter Doras Hand gehalten, bis der Angriff vorbei war.', rosen_geholt: 'Du hast die Frauen aus den Seitenstraßen zurück vor das Haus geholt.',
+  rosen_leer: 'Als mit Schüssen gedroht wurde, hat sich die Rosenstraße geleert. Am Nachmittag standen alle wieder da.', rosen_mit: 'Du bist in der Rosenstraße festgenommen worden, für eine Nacht.', rosen_gesagt: 'Du hast Frau Kutzner gesagt, dass man ihren Mann fortgebracht hat.', rosen_verschwiegen: 'Du hast Frau Kutzner nicht gesagt, dass man ihren Mann fortgebracht hat.',
   lene_zettel43: 'Lene hat der Gestapo beim Essen von den Lippen gelesen: Am 27. Februar 1943 holen sie alle.', tueren_marcus: 'In der Nacht vor der Fabrikaktion hast du Edith Marcus und ihren Sohn Peter zu einem Versteck gebracht.', tueren_baer: 'In der Nacht vor der Fabrikaktion hast du die drei Baers unter einer Kegelbahn versteckt.', tueren_wolff: 'In der Nacht vor der Fabrikaktion hast du das Ehepaar Wolff zu einem Versteck gebracht.', tueren_levy: 'In der Nacht vor der Fabrikaktion hast du Kurt Levy zu einem Versteck gebracht.', tueren_levyallein: 'Kurt Levy ist in der Nacht vor der Fabrikaktion allein losgegangen, weil du ihn gewarnt hast.',
   tueren_baruch: 'Die Schwestern Hanna und Ilse Baruch sind am Morgen der Fabrikaktion mit der ersten Bahn entkommen.', tueren_tor: 'Du hast zwei Schwestern versprochen, um sechs am Tor von Osram auf ihre Mutter zu warten.', tueren_brief: 'Der Justizrat Löwenherz hat dir einen Brief an seine Tochter in Haifa gegeben.', tueren_simon: 'Du hast Dr. Frieda Simon gewarnt. Sie ist trotzdem zum Dienst gegangen, ins Jüdische Krankenhaus.', tueren_karte: 'Das Ehepaar Wolff ist geblieben, falls noch eine Karte kommt.', tueren_versprochen: 'Du hast den Baers versprochen, dass sie zusammenbleiben.',
   tueren_strasse: 'Am 27. Februar 1943 um sechs hat jemand gesagt, er kenne dich nicht, und dich damit gerettet.', tueren_zuhause: 'In der Nacht vor der Fabrikaktion hast du die Letzten mit zu dir genommen.', tueren_britz: 'Du bist in der Nacht vor der Fabrikaktion mit einer Frau und ihrem Kind zu Fuß bis Britz gegangen.', tueren_keinplatz: 'In der Nacht vor der Fabrikaktion hast du jemandem gesagt, dass du keinen Platz mehr weißt.', tueren_schupo: 'Der Wachtmeister Grabowski hat dich in der Nacht vor der Fabrikaktion gesehen und weggesehen.', tueren_verloren: 'In der Nacht vor der Fabrikaktion ist jemand gefasst worden, der dir nachgegangen ist.', tueren_gefasst: 'In der Nacht vor der Fabrikaktion hat dich ein Luftschutzwart erwischt. In der Akte steht: Kohlenklau.', tueren_mutter: 'Am Morgen der Fabrikaktion hast du einer Frau auf dem Lastwagen gesagt, dass ihre Töchter fort sind.',
@@ -1226,17 +1235,54 @@ meister (ruft): Dann aber schnell!
 ? Die Vorhänge schließen. {wissen +1, schuld +2}
 ?> Am Morgen ist er fort. Im Haus redet keiner davon, und daran merkst du, dass alle dasselbe gesehen haben.
 ` },
-{ id: 'rosenstrasse', art: 'fest', zeit: '1943-02-28..1943-03-05', wenn: 'ehe = dora & dora.lebt & !dora.fort & !dora.versteckt & !bei.haft & bei.berlin', gew: 5, t: `
-@ strasse abend | frau l ruft mantel | dame ml ruft | alte m ruft mantel | ss 90 weit | du r ruft
-> Dora ist in der Rosenstraße 2, mit den anderen, die mit Nichtjuden verheiratet sind. Man will sie deportieren. Vor dem Haus stehen Frauen, erst hundert, dann viel mehr, und ein paar Männer. 
-frau (ruft): Gebt uns unsere Männer wieder!
-held (ruft): Und meine Frau!
-?? Seit Tagen rufen sie. Dann stellt die SS ein Maschinengewehr auf. Was tust du?
-? Stehen bleiben und weiterrufen. {rosenstrasse ~dora #foto, dora.bez +3, akte +1, ruf_grund +2} -> frei
-? In Uniform hineingehen und nach ihr verlangen. {rosenstrasse ~dora, dora.bez +2, akte +2} -> frei
-:frei
-@ strasse | dora ml froh mantel | du r
-> Nach einer Woche geht die Tür auf. Sie trägt noch denselben Mantel. Sie sagt, sie habe deine Stimme erkannt, du rufst wie auf dem Flugplatz.
+{ id: 'rosenstrasse', art: 'fest', zeit: '1943-03-01', wenn: 'ehe = dora & dora.lebt & !dora.fort & !dora.versteckt & !bei.haft & bei.berlin', gew: 5, t: `
+@ strasse abend | kutzner43 l mantel | winkler43 40 fern | alte 30 fern mantel | du r mantel
+> Am Samstag, dem 27. Februar 1943, haben sie in ganz Berlin die jüdischen Arbeiter von den Maschinen weg verhaftet. Dora ist nicht von der Schicht gekommen. Eine Frau, die du nicht kanntest, hat dir gesagt, wo sie sein könnte: Rosenstraße 2, gleich hinter dem Hackeschen Markt. Dort halten sie die fest, die mit einem Nichtjuden verheiratet sind, zweitausend Leute.
+> Vor dem Haus stehen Frauen. Gestern hast du eine Stunde lang am Rand gestanden. Heute ist Montag, und du gehst wieder hin. Du hast keinen Plan. Die Frauen haben auch keinen. Sie gehen nur nicht weg.
+! rosen
+:steht
+{dann rosenstrasse ~dora #foto, dora.bez +3, akte +1, ruf_grund +2, nerven +1}
+@ strasse rauch | kutzner43 l mantel | winkler43 ml mantel | du r mantel
+> „Abtreten“, hat er gesagt, und die Plane ist zugeblieben. Der Lastwagen fährt rückwärts aus der Straße. Keiner jubelt. Es ist eher ein Gemurmel, wie in einer Kirche, wenn der Pfarrer hinausgegangen ist.
+kutzner43: War das jetzt ein Maschinengewehr oder nicht?
+held: Ich weiß es nicht.
+kutzner43: Ich weiß es auch nicht. Aber ich werde es erzählen, das können Sie mir glauben.
+-> warten
+:leer
+{dann rosenstrasse ~dora, rosen_leer, dora.bez +2, akte +1, ruf_grund +1, schuld +1}
+@ strasse rauch | kutzner43 l mantel | du r mantel
+> Um elf Uhr vormittags ist die Rosenstraße so leer wie an jedem Dienstag. Die vier mit den Karabinern stehen noch eine Weile da und bewachen das Pflaster.
+> Um eins kommt Frau Kutzner um die Ecke, mit einer Tüte, als wäre sie einkaufen gewesen. Dann Frau Jahn. Um drei sind es wieder so viele wie am Morgen, und du stehst auch da.
+kutzner43: Man muss ja auch mal essen.
+-> warten
+:mit
+{dann rosenstrasse ~dora, rosen_mit, dora.bez +2, akte +3, ruf_grund +2, nerven +2}
+@ amt nacht +gitter | kriminaler r | du l
+> Eine Nacht auf dem Revier. Sie wollen wissen, wer euch geschickt hat. Du sagst, niemand. Das ist die einzige Antwort, die sie nicht aufschreiben können, und sie fragen elfmal.
+> Am Morgen lassen sie dich gehen. Du gehst zwei Straßen weit, bis vor das Haus.
+kutzner43: Da sind Sie ja. Wir haben Ihren Platz freigehalten.
+-> warten
+:warten
+@ strasse | dora ml mantel muede | du r mantel
+> Sie stehen bis zum Ende der Woche. Dann kommen die ersten aus der Tür, einzeln, mit einem Zettel in der Hand, und kneifen die Augen zu, weil es draußen hell ist. Dora kommt am Samstag. Sie trägt noch denselben Mantel[hier.rosen_schluessel ? , und am Futter fehlt ein Faden].
+dora: Vierzig in einem Zimmer, und ein Abort für das ganze Stockwerk. Einer hat uns abends vorgelesen. Aus dem Telefonbuch. Etwas anderes war nicht da.
+{wenn hier.rosen_fenster}dora: Und du bist wirklich verrückt.
+{wenn !hier.rosen_fenster}dora: Dich habe ich gehört. Du rufst wie auf dem Flugplatz.
+> Dann wird sie leise. Gestern früh haben sie fünfundzwanzig geholt, sagt sie, und nicht nach Hause. Auf einen Lastwagen. Einer davon war Georg Kutzner.
+> Drüben steht seine Frau, ganz vorn, und winkt dir zu.
+?? Frau Kutzner hat die ganze Woche neben dir gestanden, und sie weiß es noch nicht. Was tust du?
+? Hinübergehen und es ihr sagen. {rosen_gesagt, nerven +1, folge kutzner46 1946-02..1948}
+?> Sie hört zu und nickt, als hättest du ihr den Weg erklärt. Dann stellt sie sich wieder hin. „Gut“, sagt sie. „Dann bleibe ich eben noch.“
+? Mit Dora nach Hause gehen. Sie erfährt es früh genug. {rosen_verschwiegen, schuld +1, folge kutzner46 1946-02..1948}
+?> An der Ecke drehst du dich um. Sie hat ihren Platz nicht verlassen. Sie steht auf den Zehenspitzen, weil wieder jemand aus der Tür kommt.
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Rund zweitausend Menschen waren in der Rosenstraße 2 bis 4 eingesperrt, die meisten Männer, weil sie mit Nichtjuden verheiratet waren. Vom Abend des 27. Februar 1943 an standen Angehörige davor, fast nur Frauen, einige Hundert, die ständig wechselten, etwa eine Woche lang. Die Polizei schickte sie weg, sie wichen in Seitenstraßen aus und kamen zurück. Es war die einzige große öffentliche Kundgebung dieser Art in Deutschland. In der Nacht zum 2. März war ein schwerer Luftangriff, und die Hedwigskirche brannte aus.
+> Ob geschossen werden sollte und ob ein Maschinengewehr da stand, ist umstritten. Einzelne Zeuginnen erzählen davon, andere Belege gibt es nicht. Eine Zeugin erinnert sich an laute Rufe, eine andere eher an ein Gemurmel. Umstritten ist auch, ob der Protest der Grund war, dass die meisten freikamen, oder ob ihre Deportation zu dieser Zeit gar nicht vorgesehen war. Die Frauen konnten das nicht wissen. Elsa Holzer, die dabei war, sagte Jahrzehnte später dem Historiker Nathan Stoltzfus sinngemäß, hätten sie es vorher ausgerechnet, wäre keine hingegangen.
+> Fünfundzwanzig Männer wurden nach Auschwitz-Monowitz gebracht und nach einigen Wochen zurückgeholt. Von den anderen, die bei der Fabrikaktion verhaftet wurden und keinen nichtjüdischen Angehörigen hatten, kamen Tausende in den ersten Märztagen nach Auschwitz. Für sie stand niemand auf der Straße.
+> Erfunden sind Dora und du, Frau Kutzner und alle anderen Namen, der Schlüssel, die Karte und das Gespräch am Fenster.
 ` },
 { id: 'letzter_platz', ort: 'Gumrak', art: 'fest', zeit: '1943-01-19..1943-01-22', bei: 'stal', t: `
 @ schnee schnee | ju52 66 58 s150 boden steht | feldwebel43 l +buch | soldat 28 weit muede verband | soldat 40 weit muede verband | du r leder pelzmuetze

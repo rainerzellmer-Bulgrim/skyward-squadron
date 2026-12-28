@@ -20,6 +20,7 @@ const LUEGE = f => `
 `;
 K2.akt({ nr: 13, titel: 'Der Fragebogen', zeit: '1945-06..1955', frage: 'Bemerkungen',
 fakten: {
+  posten_schein: 'Du hast für den Wachtmeister unterschrieben, der in der Rosenstraße an der Tür stand.', posten_tuer: 'Du hast aufgeschrieben, dass der Wachtmeister Rautenberg die Tür der Rosenstraße bewacht hat.', posten_beides: 'Du hast über den Wachtmeister Rautenberg beides aufgeschrieben, den Schlüssel und die Tür.',
   tueren_zuletzt: 'Auf einer Karteikarte im Jüdischen Krankenhaus steht, wer die Verschwundenen zuletzt gesehen hat: du.', tueren_hut: 'Die Tochter des Justizrats in Haifa weiß jetzt, dass ihr Vater den Hut aufhatte.', peter_zeuge: 'Du hast Peter Marcus bezeugt, dass er zwei Jahre lang verborgen gelebt hat.',
   mitja_wieder: 'Du hast den Rotarmisten von Cholm in Berlin wiedergesehen.',
   zucker_gesagt: 'Du hast einer Frau aus Leningrad gesagt, dass du am 8. September 1941 über ihrer Stadt warst.', zucker_weg: 'Du hast einer Frau aus Leningrad gesagt, du seist im Osten gewesen.', lettau_zahl: 'In Lettaus Buch steht eine Fußnote mit deiner Frage.', hoffer_gast: 'Hoffer, der Leutnant mit dem Brot, hat nach zwölf Jahren Gefangenschaft bei dir gewohnt.',
@@ -1762,5 +1763,22 @@ peter55: Ich soll beweisen, dass mich keiner gesehen hat.
 ? Genau das, was das Amt hören will. {peter_zeuge}
 ?> „Verborgen vom 27. Februar 1943 bis 2. Mai 1945, aus eigener Kenntnis bestätigt.“ Er liest es und faltet es zusammen. „So klingt es, als wäre es ein Beruf gewesen“, sagt er.
 > An der Tür dreht er sich um. Er schläft heute ohne Mantel, sagt er. Meistens.
+` },
+{ id: 'kutzner46', art: 'folge', zeit: '1946-02..1948', wenn: 'rosenstrasse & !bei.haft & !bei.fern', ort: 'Berlin', t: `
+@ kueche +tisch | kutzner43 l nah | georg46 ml seite muede | du r nah
+> Frau Kutzner hat dich in der Schlange vor der Kartenstelle erkannt, von hinten, am Stehen. Jetzt sitzt du in ihrer Küche. Neben ihr sitzt Georg. Er ist zurückgekommen, noch im Frühjahr 1943, einer von fünfundzwanzig.
+georg46: Monowitz. Das ist Auschwitz, der Teil mit der Fabrik. Ein paar Wochen, dann hat einer unsere Namen vorgelesen, und wir durften wieder nach Berlin fahren. Vorher haben wir unterschrieben, dass wir nichts gesehen haben.
+georg46: In dem Zug hin waren tausend. In dem Zug zurück waren wir.
+{wenn rosen_gesagt}kutzner43: Sie haben es mir damals gesagt. Alle anderen haben auf den Boden geschaut.
+{wenn rosen_verschwiegen}kutzner43: Sie haben es an dem Samstag gewusst, nicht wahr? Ich habe Ihr Gesicht gesehen. Ich habe mir gedacht, wenn ich nicht frage, stimmt es nicht.
+> Auf dem Tisch liegt ein Brief. Der Wachtmeister Rautenberg, der damals an der Tür stand, will wieder zur Polizei und braucht jemanden, der für ihn unterschreibt. Georg will nicht. Frau Kutzner sagt, er habe ihr dreimal ein Paket hineingetragen.
+georg46: Und dreimal die Tür wieder zugemacht.
+?? Beide sehen dich an. Du hast mit ihm geredet, damals. Was schreibst du?
+? „Er hat hineingetragen und herausgeholt, worum man ihn bat.“ {posten_schein}
+?> Es ist wahr. Im Sommer steht er am Alexanderplatz und regelt den Verkehr. Er grüßt dich mit zwei Fingern, und du grüßt zurück, bevor du dich entschieden hast.
+? „Er hat die Tür bewacht.“ {posten_tuer, wissen +1}
+?> Das ist auch wahr. Er bekommt die Stelle nicht. Frau Kutzner räumt deine Tasse ab, bevor sie leer ist, und Georg bringt dich zur Tür und gibt dir lange die Hand.
+? Beides, in zwei Sätzen, und keinen dritten dazu. {posten_beides, wissen +1}
+?> Das Amt schreibt zurück, es brauche eine Aussage und nicht zwei. Du schickst denselben Brief noch einmal. Was sie damit gemacht haben, erfährst du nie.
 ` },
 ] });
