@@ -7,6 +7,9 @@
    sand { eimer [[x, y], …], brenn (Sekunden bis das Haus Feuer fängt) }: Brandbomben auf der Straße. Anweisung stab x y Haus: Eine fällt und brennt; wer Sand trägt, löscht sie. Bedingungen: geloescht n · verbrannt n.
    ruf { knopf, worte [..], r, arg, fremd [Trupp, …] }: laut rufen (E.ruf). Wer in r Punkten steht, wirft sich hin (S.duckt bis …). Jeder Ruf macht misstrauisch, wenn einer aus fremd ihn hört: S.arg 0 bis 1, bei 1 folgt fang. Bedingung: arg n · gerufen n.
    Wände, die sich neigen (Anweisung faellt aus 07-reihe.js), gehen auch ohne Kinderreihe.
+   Leute auf der Straße (trupps mit volk: 1): Sie gehen ihren Weg und werfen sich hin, wenn jemand ruft. Bedingungen: gewarnt n (so viele liegen rechtzeitig) · liegen n (so viele sind getroffen) · ueberflogen n · kommtan (gerade kommt ein Flugzeug).
+   Ziegenherde (trupps mit ziege: 1): siehe unten bei ziegeTick. Bedingungen: herde n (so viele nah bei Hannes) · imrudel. Anweisungen: herde folgt|frisst · scheu n (n Sekunden lang erschrocken).
+   Weitere Wörter — wann: phase id 30 0 15 (Seit dem Ereignis id läuft ein Takt von 30 Sekunden, gerade ist er zwischen 0 und 15) · staebe n (so viele Brandbomben brennen) · hatsand; tu: arg .2 (Misstrauen dazu oder weg) · lastab (legt ab, was er trägt) · heil n · fundgranaten n.
    WAFFE mit stoss: Ein Druck gibt so viele Schuss nacheinander. */
 Object.assign(WAFFE, {
   mp38: { n: 'Maschinenpistole 38', mag: 32, takt: .11, stoss: 4, laden: 2, streu: [.3, .055], ruhig: .55, weite: 470, laut: 640, w: 1, ton: 'pistole' }, // 32 Schuss im Stangenmagazin

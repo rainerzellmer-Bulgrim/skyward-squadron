@@ -108,6 +108,20 @@ Elf Flüge durch die ersten Jahre der Diktatur: der Fackelzug vom Cockpit aus, m
 - „Vierte Etage“ (Berlin-Treptow, 30. Juni 1934): Ein Wagen fährt die Hausnummern ab. Willi wohnt in der Zwanzig und glaubt es nicht.
 - „Der Schatten“ (Berlin, 22. Juli 1936): Mit einem neunjährigen Mädchen vom Kaufhaus Wertheim zum Anhalter Bahnhof. Einer geht euch nach, und wer rennt, fällt auf. Man wird ihn im Fahrstuhl los, im künstlichen Gewitter vom Haus Vaterland oder mitten zwischen Turnerinnen.
 
+### Akt VIII: Generalprobe (1936 bis 1939)
+
+Zwölf Flüge zwischen Spanien und Prag: Soldaten über die Straße von Gibraltar, Madrid im November, Guernica an einem Montag, Kinder über die Pyrenäen, der Sturz auf Neuhammer und die letzten Wochen des Friedens. Fünf Werkbankspiele (ein Bericht mit Durchschlag, Papiere zur Ausreise, eine Wohnung unter Zwang verkaufen, Appell, Liverpool Street) und drei Einsätze am Boden: „Seite 350“ (Madrid, Barrikaden aus Büchern), „Montag, von unten“ (Guernica, mit einer Reihe Kinder) und „Glas“ (Berlin, 9. November 1938, im Taxi).
+
+### Akt IX: Blitz (1939 bis 1941)
+
+Fünfzehn Flüge durch die ersten beiden Kriegsjahre, je nach Leben von anderen Plätzen aus: Wieluń im Morgengrauen des ersten Tages, Brandbomben mit der Kohlenschaufel über Warschau, Fornebu mit dem letzten Benzin, am Schleppseil nach Eben-Emael, Rotterdam und die roten Leuchtkugeln, Sedan, eine Landstraße südlich von Paris, Dünkirchen, zehn Minuten über London, ein Leitstrahl nach Coventry, vier Mann in einem Bomber, der es vielleicht nicht mehr über den Kanal schafft, Überführungsflüge ohne Funk in England, Nachtjagd nach einer Stimme, ein Schüler mit Wasser im Vergaser und siebzig Sekunden auf dem Platz von Maleme. Sieben Werkbankspiele, darunter eine kleine Wirtschaftssimulation über sechs Wochen: „Eine Karte, zwei Teller“. Sechs Einsätze zu Fuß:
+
+- „Das Dach“ und „Siebzehn Meter tiefer“ (Eben-Emael, 10. Mai 1940): Hohlladungen zu den Kuppeln tragen, dann hinunter bis zu einer Stahltür, hinter der jemand spricht.
+- „À terre!“ (Straße zur Loire, 16. Juni 1940): mit drei Fremden und einem Kinderwagen unter deutschen Tieffliegern. Wer ruft, rettet Leute und verrät sich.
+- „Brandwache“ (Coventry, 14. November 1940): Sand, Wasser, Hände. Man sieht keinen Gegner.
+- „Unter den Ölbäumen“ (Kreta, 20. Mai 1941): eine Pistole und vier Schirme in vier Farben.
+- „Niemand“ (Kreta, 2. Juni 1941): nachts zwischen den Ziegen in ein Dorf, das am Morgen niemand mehr antreffen soll.
+
 ### Achselstücke (zu Fuß)
 
 Berlin, November 1918, vom Schlesischen Tor nach Treptow. An jeder Brücke stehen Leute mit roten Armbinden und Scheren und suchen Offiziere. Hier schießt keiner. Man kann durch die Höfe schleichen, im Umzug mitgehen, sich beim Bäcker anstellen oder über das Wehr, oder man trennt sie sich selbst ab und geht mitten auf der Straße. An der zweiten Brücke steht der eigene Vater.
@@ -140,7 +154,7 @@ Voraussetzung: Node.js 20 oder neuer, keine weiteren Abhängigkeiten.
 ```sh
 npm run build   # baut docs/index.html und docs/k2/ aus src/
 npm test        # Rauchtests ohne Browser
-npm run fuss    # Einsätze zu Fuß: Probespieler in dreiundfünfzig Spielweisen (-- leise 77 druckt einen Versuch, -- goole 8 spielt nur einen Einsatz)
+npm run fuss    # Einsätze zu Fuß: Probespieler in allen Spielweisen (-- leise 77 druckt einen Versuch, -- goole 8 spielt nur einen Einsatz)
 npm run flug    # Akt I bis IX: Probepilot fliegt jeden Einsatz auf jedem Weg
 npm run sim     # Kampagne II: 10.000 Zufallsleben durchspielen (-- 500 für weniger, -- --leben 4711 druckt eines)
 ```
