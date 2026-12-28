@@ -235,8 +235,15 @@ einsaetze: {
     { g: 1.2, aus: 'leise', w: 'gedeck_leise, gedeck_geuebt, gedeck_bank', zahl: { verd: 30 }, t: 'Es klingelt dreimal in dieser Nacht. Zuerst der Blockwart mit der Sammelbüchse, dann der Luftschutzwart wegen eines Lichtspalts, um fünf Uhr früh die Gestapo. Jedes Mal verschwinden Frau Perl und Manfred auf dem Hängeboden, und Lilo, die Enkelin, liegt in der Küchenbank und zählt. Du räumst Teller weg, die nicht zu dir passen. Die Herren sehen unter das Bett und in den Schrank. Dann entschuldigen sie sich für die Störung.' },
     { g: 1, aus: 'fort', w: 'gedeck_fort, gedeck_bank', zahl: { verd: 80 }, t: 'Es klingelt dreimal in dieser Nacht. Beim Blockwart steht noch ein Teller zu viel auf dem Tisch, beim Luftschutzwart hängen Kinderstrümpfe auf der Leine, und bei der Gestapo hustet Manfred auf dem Hängeboden, und du drehst schnell das Wasser auf. Gefunden wird niemand. Aber sie wollen am Nachmittag wiederkommen. Also bringst du Frau Perl, Manfred und die kleine Lilo noch vor dem Hellwerden über den Hof hinaus.' },
     { g: .8, aus: 'perl', w: 'gedeck_perl, gedeck_bank', zahl: { verd: 60 }, t: 'Es klingelt dreimal in dieser Nacht. Beim dritten Mal ist es die Gestapo, und Manfred kommt nur noch bis in den Schrank. Als der Mann die Hand am Griff hat, steht hinter ihm Frau Perl im Zimmer, im Mantel, die Handtasche über dem Arm. Sie habe sich eingeschlichen, sagt sie, der Herr wisse von nichts. Sie nehmen sie mit und suchen nicht weiter. Manfred und die kleine Lilo sind noch da.' } ] },
+  saetze43: { modul: 'flug', n: 'Drei Sätze', art: 'Werkbank', wahl: ['Mit Karel in den Keller gehen.', 'Nur erzählen lassen, was du gehört hast.'], laedt: 'Hinter der Kohle ist ein Loch in der Wand …', probe: { stn: 'lag43' },
+    schluss: 'Im Leben von Hannes Wieland kommt diese Nacht nur vor, wenn er 1943 im Lager ist.', meldet: 'saetze_weiter saetze_verstummt saetze_verraten saetze_opitz saetze_still saetze_jascha', raffer: [
+    { g: 1.2, aus: 'weiter', w: 'saetze_weiter, saetze_opitz, saetze_jascha', zahl: { wissen: 101, falsch: 0 }, t: 'In der Nacht zum 3. Februar 1943 hörst du hinter dem Kohlenkeller London, mit Kopfhörern, anderthalb Minuten lang. Der Kampf um Stalingrad ist zu Ende, 91.000 Deutsche sind gefangen, Paulus lebt. Am Tag gibst du jedem, dem du traust, einen Satz, flüsternd, wenn der Posten wegsieht. Dem mit den trockenen Lederschuhen sagst du nichts. Mittags meldet der Lautsprecher, dass alle gefallen sind. Abends sitzt Opitz auf der Bettkante, sein Sohn war bei der 6. Armee. Du sagst ihm die Zahl.' },
+    { g: .6, aus: 'weiter', w: 'saetze_weiter, saetze_still, saetze_jascha', zahl: { wissen: 100, falsch: 0 }, t: 'In der Nacht zum 3. Februar 1943 hörst du hinter dem Kohlenkeller London. Der Kampf um Stalingrad ist zu Ende, 91.000 Deutsche sind gefangen, Paulus lebt. Am Tag gibst du jedem, dem du traust, einen Satz. Mittags meldet der Lautsprecher, dass alle gefallen sind. Abends sitzt Opitz auf der Bettkante, sein Sohn war bei der 6. Armee. Du weißt die Zahl. Du sagst sie ihm nicht, weil du ihm nichts versprechen kannst.' },
+    { g: .8, aus: 'verstummt', w: 'saetze_verstummt, saetze_opitz', zahl: { wissen: 13, falsch: 1 }, t: 'In der Nacht zum 3. Februar 1943 hörst du hinter dem Kohlenkeller London, aber der Störsender ist lauter. Du bringst nur eine Zahl mit hinauf: 91.000 Gefangene bei Stalingrad. Am Tag sieht der Posten fast immer her, und du sagst sie nur wenigen. Mittags meldet der Lautsprecher, dass alle gefallen sind. Abends sitzt Opitz auf der Bettkante, sein Sohn war bei der 6. Armee. Ihm sagst du die Zahl.' },
+    { g: .8, aus: 'verraten', w: 'saetze_verraten, saetze_still', zahl: { wissen: 30, falsch: 0 }, t: 'In der Nacht zum 3. Februar 1943 hörst du hinter dem Kohlenkeller London. Der Kampf um Stalingrad ist zu Ende, 91.000 Deutsche sind gefangen, Paulus lebt. Den ersten Satz gibst du morgens Jupp Hellwig, dem Buchdrucker. Den zweiten gibst du einem, der freundlich fragt und trockene Lederschuhe trägt. Abends steht der ganze Block fünf Stunden lang in der Kälte, und dann nehmen sie Hellwig mit. Opitz, dessen Sohn bei der 6. Armee war, sagst du an diesem Abend nichts mehr.' } ] },
 },
 fakten: {
+  saetze_weiter: 'Du hast in Buchenwald drei Sätze aus London weitergegeben, am Tag, an dem der Lautsprecher log.', saetze_verstummt: 'Du hast in Buchenwald London gehört, und fast keiner hat es von dir erfahren.', saetze_verraten: 'In Buchenwald hat dein Satz den Falschen erreicht, und Jupp Hellwig wurde geholt.', saetze_opitz: 'Du hast Opitz am Abend der Sondermeldung gesagt, dass es Gefangene aus Stalingrad gibt.', saetze_still: 'Du hast Opitz nicht gesagt, dass es Gefangene aus Stalingrad gibt.', saetze_jascha: 'Du hast einem Jungen von der Wolga gesagt, dass der Kampf um Stalingrad zu Ende ist.',
   gedeck_leise: 'Eine Nacht lang hast du 1942 Frau Perl, Manfred und Lilo versteckt, und niemand hat sie gefunden.', gedeck_fort: 'Eine Nacht lang hast du 1942 Frau Perl, Manfred und Lilo versteckt und sie noch im Dunkeln über den Hof hinausgebracht.', gedeck_perl: 'In deiner Wohnung ist Frau Perl aus ihrem Versteck gekommen, damit man Manfred und Lilo nicht findet.', gedeck_geuebt: 'Du hast mit Lilo geübt, wie man in zwölf Sekunden in einer Küchenbank verschwindet.', gedeck_bank: 'Lilo hat in deiner Küchenbank gelegen und bis zwanzig gezählt, immer wieder.',
   karam_platte: 'Was General von Brühn beim Billard über Dünaburg erzählt hat, liegt in London auf einer Schallplatte.', karam_teil: 'Von dem, was General von Brühn über Dünaburg erzählt hat, liegt in London die Hälfte auf einer Schallplatte.', karam_leer: 'General von Brühn hat dir von Dünaburg erzählt, und auf der Platte in London hört man fast nur Billardkugeln.', karam_name: 'Du hast den General gefragt, wer die Erschießungen befohlen hat, und er hat einen Namen genannt.', karam_verdacht: 'Oberst Rahn ist aufgefallen, dass der Ball des Generals immer unter derselben Lampe lag.', karam_selbst: 'In Trent Park hast du laut gesagt, was du gesehen hast, in Richtung der Lampe.', karam_geflogen: 'In Trent Park hast du gesagt, du seist nur geflogen.', karam_gewarnt: 'In Trent Park hast du dem General das Mikrofon in der Lampe gezeigt.',
   minna_weiter: 'In Bowmanville hat Paul Kortmann die Minna zu Ende gespielt, nachdem er auf der Bühne vom Tod seiner Eltern gelesen hatte.', minna_vorhang: 'In Bowmanville hast du mitten im dritten Akt den Vorhang zugezogen.', minna_glatt: 'Als Souffleur in Bowmanville hast du fast kein falsches Wort geflüstert.', minna_fluestern: 'Du hast Paul Kortmann den richtigen Text zugeflüstert, als er seinen Brief vorlas.', minna_ausreden: 'Du hast Paul Kortmann seinen Brief zu Ende lesen lassen, vor hundertachtzig Mann.', minna_hand: 'Du hast Franziska ein Zeichen gegeben, und sie hat Kortmanns Hand genommen.', minna_dunkel: 'Du hast das Licht heruntergedreht, als Paul Kortmann seinen Brief las.',
@@ -2217,6 +2224,45 @@ mann42: Ich habe die Tür vom Schrank schon aufgemacht. Von innen. Ich wollte ja
 > Im Oktober 1942 fuhren aus Berlin Züge mit Alten nach Theresienstadt und Züge nach Riga. In Riga wurden Hunderte gleich nach der Ankunft erschossen. Wer sich dem entziehen wollte, musste untertauchen. In Berlin versuchten das mehrere Tausend Menschen, etwa 1.700 von ihnen erlebten die Befreiung. Die meisten brauchten dafür nicht einen Helfer, sondern zehn oder zwanzig, oft für jede Woche einen anderen.
 > Der Opfersonntag hieß bis zum Krieg Eintopfsonntag. Was man an diesem Tag am Essen sparte, sollte man dem Winterhilfswerk spenden. Gesammelt wurde an der Wohnungstür.
 > Frau Perl, Manfred, Lilo, Fräulein Wendt, die Wohnung und die drei Besuche sind erfunden. Dass Menschen aus dem Versteck traten, um andere zu schützen, ist in vielen Berichten überliefert.
+` },
+{ id: 'saetze43', ort: 'Buchenwald', art: 'fest', zeit: '1943-02-03', bei: 'lag43', wenn: 'held = hannes', t: `
+@ lager nacht schnee | karel43 l halb | du r halb haeftling barhaupt
+> Karel ist Elektriker aus Pilsen und repariert, was die SS kaputt macht. Er hat dich drei Wochen lang angesehen, bevor er das erste Mal etwas sagte. Heute sagt er mehr.
+karel43: Du bist Flieger. Ihr lernt Wetter auswendig, stimmt das? Einmal hören, dann sitzt es?
+held: Früher ja.
+karel43: Unser Mann, der das sonst macht, liegt im Revier. Mit Fleckfieber hört man alles Mögliche. Ich brauche heute Nacht einen, der nur hört, was gesagt wird.
+> Auf das Hören steht hier nicht das Zuchthaus wie draußen. Hier steht darauf nichts, was jemand aufgeschrieben hätte.
+! saetze43
+:weiter
+{dann ruf_grund +2, nerven +1, wissen +2}
+@ lager nacht schnee | du mr halb haeftling barhaupt
+{wenn saetze_jascha}> Vor dem Einschlafen hörst du drüben einen singen, ganz leise, ein Lied von der Wolga. Einer sagt, er soll still sein. Dann sagt ein anderer, lass ihn.
+{wenn !saetze_jascha}> Vor dem Einschlafen sagst du dir die drei Sätze noch einmal vor. Es sind jetzt nicht mehr deine.
+{wenn hier.falsch >= 1}> Einer deiner Sätze ist falsch angekommen, und einer glaubt nun, morgen sei der Krieg vorbei. Karel sagt, das sei das Gefährlichste, was man einem hier geben könne: ein Datum.
+-> danach
+:verstummt
+{dann nerven +2, wissen +1}
+@ lager nacht schnee | du mr halb haeftling barhaupt
+> Drei Tage später haben es alle. Ein Lastwagenfahrer hat es einem Schreiber gesagt, der Schreiber einem Koch. Bis dahin sind es achtzig Gerüchte geworden, und in keinem stimmt die Zahl.
+-> danach
+:verraten
+{dann schuld +2, nerven +3, akte +1, verwundet +1}
+@ lager nacht schnee | karel43 l halb | du r halb haeftling barhaupt
+> Du hast dir auf dem Platz zwei Zehen erfroren. Hellwigs Löffel liegt noch auf dem Bord. Er hat seinen Namen hineingeritzt, sehr sauber, spiegelverkehrt, wie man setzt.
+held: Das war mein Satz.
+karel43: Das war ihr Bunker. Verwechsle das nicht. Aber sieh dir nächstes Mal die Schuhe an.
+> Jupp Hellwig kommt nicht zurück. In der Schreibstube steht „Herzschwäche“.
+-> danach
+:danach
+{dann folge opitz49 1949-03..1950}
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> In Buchenwald gab es einen heimlichen Empfänger für Kurzwelle. Der polnische Ingenieur und Funkamateur Gwidon Damazyn, seit 1941 im Lager, baute ihn im Sommer 1942 aus einem Kleinempfänger um. Häftlinge hörten damit Feindsender ab. Am 8. April 1945 ging über einen ebenfalls selbst gebauten Sender ein Hilferuf an die amerikanische Armee.
+> Am 3. Februar 1943 meldete der deutsche Rundfunk um die Mittagszeit den Untergang der 6. Armee, so, als lebte keiner mehr. „Sie starben, damit Deutschland lebe“, hieß es im Wehrmachtbericht. Von den rund 91.000 Gefangenen sagte er nichts. Die BBC hatte sie schon gemeldet. An welchem Tag zum ersten Mal, haben wir nicht gefunden, im Spiel ist es die Nacht davor. Nur etwa 6.000 von ihnen kamen zurück, die letzten 1955.
+> In Buchenwald starben rund 56.000 Menschen, die größte Gruppe waren Bürger der Sowjetunion. Tausende sowjetische Kriegsgefangene wurden dort in einem umgebauten Pferdestall erschossen. Zeugen Jehovas hätten das Lager mit einer Unterschrift verlassen können, fast alle lehnten ab.
+> Karel, Hellwig, Wenzel, Kersten, Jascha, Lemoine und Opitz sind erfunden, ebenso der Keller und Hannes’ Anteil. Wo der Empfänger im Februar 1943 stand, wissen wir nicht.
 ` },
 ] });
 })();

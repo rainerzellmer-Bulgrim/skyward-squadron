@@ -22,6 +22,7 @@ const LUEGE = f => `
 `;
 K2.akt({ nr: 13, titel: 'Der Fragebogen', zeit: '1945-06..1955', frage: 'Bemerkungen',
 fakten: {
+  opitz_ja: 'Du hast Opitz gesagt, dass du ihm die Zahl auch dann genannt hättest, wenn du die zweite gekannt hättest.', opitz_nein: 'Du hast Opitz gesagt, dass du geschwiegen hättest, wenn du gewusst hättest, wie wenige zurückkommen.', opitz_warum: 'Du hast Opitz erklärt, warum du damals geschwiegen hast.', opitz_leugnet: 'Du hast Opitz gesagt, du hättest damals nichts gewusst.',
   gedeck_angst: 'Du hast Lilo gesagt, dass ihr nur eine Nacht bleiben konntet, weil du Angst hattest.', gedeck_grund: 'Du hast Lilo die Gründe aufgezählt, warum sie nur eine Nacht bleiben konnte.', gedeck_handschuh: 'Lilo trägt die Handschuhe ihrer Großmutter.',
   karam_zeuge: 'Du hast unterschrieben, was General von Brühn dir in Trent Park erzählt hat.', karam_schweig: 'Du hast nicht unterschrieben, was General von Brühn dir in Trent Park erzählt hat.', karam_eingestellt: 'Das Verfahren gegen General von Brühn wurde eingestellt.',
   minna_geflustert: 'Du hast Paul Kortmann zehn Jahre später noch einmal das eine Wort zugeflüstert.', minna_ruf: 'Du hast Paul Kortmann sein Wort quer durch einen vollen Saal zugerufen.', minna_buch: 'Paul Kortmann hat den Satz, bei dem der Vorhang fiel, in deiner Küche zu Ende gesagt.',
@@ -2116,6 +2117,41 @@ lilo47: Warum durften wir nur eine Nacht bleiben?
 ?> Sie nickt langsam. „Das hat sonst noch keiner gesagt“, sagt sie. „Alle sagen, es ging nicht.“ Dann trinkt sie den Kaffee aus, der keiner ist, und bleibt bis zum Abend.
 ? Ihr die Gründe aufzählen: der Blockwart, die Kohlen, die Marken. {gedeck_grund, schuld +1}
 ?> Sie hört zu bis zum Ende. Es sind gute Gründe, jeder einzelne. „Ja“, sagt sie höflich. „So war es überall.“ An der Tür sagt sie danke für die eine Nacht, und du hörst an ihren Schritten, dass sie auf der Treppe die Kanten benutzt, wo das Holz nicht nachgibt.
+` },
+{ id: 'opitz49', ort: 'Berlin', art: 'folge', zeit: '1949-03..1950', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
+@ bahnhof regen | opitz49 l halb | du r halb
+> Am Bahnhof steht jeden Dienstag eine Reihe von Leuten mit Schildern, wenn ein Zug mit Heimkehrern kommt. Auf den Schildern kleben Fotos. „Wer kennt ihn?“, und darunter ein Name und eine Feldpostnummer. Der Mann am Ende der Reihe trägt seines so, dass kein Regen auf das Bild fällt.
+opitz49: Wieland. Buchenwald. Unteres Bett.
+{wenn saetze_opitz}-> gesagt
+{wenn saetze_still}-> stumm
+-> gesagt
+:gesagt
+> Auf dem Foto ist ein junger Mann mit einem Akkordeon. Emil Opitz, zuletzt gesehen in Stalingrad, Januar 1943.
+opitz49: Einundneunzigtausend waren es am Anfang. Ich habe mitgezählt. Es sind bis heute keine sechstausend zurückgekommen.
+> Er sagt es ohne Vorwurf, wie einer, der sein Leben lang Listen geführt hat. Dann nimmt er die Mütze ab und fragt.
+opitz49: Hätten Sie es mir auch gesagt, wenn Sie die zweite Zahl schon gekannt hätten?
+?? Er wartet seit sechs Jahren. Er hätte auch sechs Jahre trauern können. Was antwortest du?
+? „Ja. Es war die Wahrheit, und Sie hatten ein Recht darauf.“ {opitz_ja, nerven -1}
+?> Er denkt lange nach. „Gut“, sagt er. „Dann war es nicht aus Mitleid. Aus Mitleid hätte ich es nicht haben wollen.“ Der Zug fährt ein, und er hebt das Schild hoch über den Kopf.
+? „Nein. Ich hätte geschwiegen.“ {opitz_nein, schuld +1}
+?> „Dann bin ich froh, dass Sie es nicht wussten“, sagt er. „Ich bin wegen dieser Zahl am Leben geblieben, wissen Sie. Im April fünfundvierzig wollten sie uns hinaustreiben, und ich habe gedacht: Einer muss doch da sein, wenn er kommt.“
+-> zug
+:stumm
+> Auf dem Foto ist ein junger Mann mit einem Akkordeon. Emil Opitz, zuletzt gesehen in Stalingrad, Januar 1943.
+opitz49: Karel hat es mir erzählt. Nach der Befreiung, beim Brot. Sie haben an dem Abend gewusst, dass es Gefangene gibt. Und ich habe zwei Jahre lang um einen Toten geweint, der vielleicht keiner war.
+> Er sagt es leise. Es ist auch keine Frage. Aber er wartet.
+?? Was sagst du ihm?
+? „Ich konnte Ihnen nicht versprechen, dass er dabei ist.“ {opitz_warum, schuld -1}
+?> „Das hätte ich auch nicht verlangt“, sagt er. „Ich hätte nur gern gewusst, dass ich noch warten darf.“ Dann hält er dir das Schild hin, damit er sich den Regen vom Gesicht wischen kann, und du hältst es, bis der Zug kommt.
+? „Ich habe nichts gewusst.“ {opitz_leugnet, schuld +2}
+?> Er sieht dich an, wie man einen ansieht, der im unteren Bett gelegen und jede Nacht gehört hat, was oben los war. „Ja“, sagt er. „Das sagen jetzt viele.“
+-> zug
+:zug
+{wenn datum > 1949-05-10}@ bahnhof regen | opitz49 l halb +brief | heimkehrer 46 weit | heimkehrer 58 weit
+{wenn datum <= 1949-05-10}@ bahnhof regen | opitz49 l halb | emil49 44 halb
+{wenn datum <= 1949-05-10}> Es steigen vierzig Männer aus. Der dreiunddreißigste bleibt vor dem Schild stehen und liest seinen eigenen Namen. Er muss ihn zweimal lesen. Er hat keine guten Schuhe mehr, er hat Lappen und Draht.
+{wenn datum <= 1949-05-10}emil49: Vater. Das Foto ist ja furchtbar.
+{wenn datum > 1949-05-10}> Es steigen vierzig Männer aus. Opitz hält jedem das Foto hin, jedem einzeln, und jeder sieht es sich lange an, aus Höflichkeit. Dann schüttelt er den Kopf. Am nächsten Dienstag steht Opitz wieder da.
 ` },
 ] });
 })();
