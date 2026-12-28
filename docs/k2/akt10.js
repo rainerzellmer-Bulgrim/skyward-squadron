@@ -151,8 +151,20 @@ einsaetze: {
     { g: .5, aus: 'erfroren', w: 'sechzig_wahrheit', zahl: {}, t: 'Auf dem Platz musst du liegen bleiben, solange die Leuchtkugel brennt. Dann kommt noch eine. Der Schnee wird weich und warm, und das ist kein gutes Zeichen.' },
     { g: .7, aus: 'verwundet', w: 'sechzig_klavier', zahl: {}, t: 'Zwischen dem Brunnen und dem Panzer geht das Licht an. Es ist nur ein Schlag, links oben. Du wunderst dich, wie höflich er dich hinsetzt.' },
     { g: .5, aus: 'gefangen', w: 'sechzig_klavier', zahl: {}, t: 'Sie liegen seit einer Stunde hinter der Mauer, in weißen Hemden, und warten auf einen wie dich. Einer hält dir den Mund zu. Seine Handschuhe riechen nach Machorka.' } ] },
+  behaelter: { modul: 'boden', n: 'Zwischen den Linien', art: 'Einsatz zu Fuß', wahl: ['Selbst mit dem Schlitten hinausgehen.', 'Die Nacht nur erzählen lassen.'], laedt: 'Einundvierzig Grad unter null. Der Behälter liegt hinter deiner ausgebrannten Ju …', probe: { stn: 'demj' },
+    schluss: 'Im Leben von Hannes Wieland kommt diese Nacht am 5. Februar 1942, wenn er als Transportflieger im Osten ist.', meldet: 'behaelter_hand behaelter_pistole behaelter_fort behaelter_leer behaelter_verband behaelter_haelfte behaelter_vergraben behaelter_munition behaelter_handschuh behaelter_alles', raffer: [
+    { g: 1.6, aus: 'zurueck', w: 'behaelter_hand, behaelter_haelfte, behaelter_vergraben', zahl: {}, t: 'Auf der anderen Seite des Trichters liegt ein junger Rotarmist mit demselben Schlitten und derselben Sorge: Der Deckel ist unten. „Anna und Marta baden“, sagt er. Es ist alles, was von fünf Jahren Deutsch übrig ist. Ihr dreht den Behälter zusammen um und teilt. Die Munition vergrabt ihr im Schnee. Auf dem Rückweg stehst du im Licht der Leuchtkugeln, und drüben schießt keiner.' },
+    { g: 1, aus: 'zurueck', w: 'behaelter_hand, behaelter_verband, behaelter_munition', zahl: {}, t: 'Einer allein bekommt den Behälter nicht herum, also dreht ihr ihn zu zweit, du und ein Junge mit Pelzmütze, der nur einen deutschen Satz kann. Er nimmt das Brot, du nimmst das Verbandzeug. Von den zwei Kästen Munition nimmt jeder einen. Dabei seht ihr euch nicht an.' },
+    { g: .9, aus: 'zurueck', w: 'behaelter_pistole, behaelter_handschuh', zahl: {}, t: 'Du ziehst die Pistole, und der Junge auf der anderen Seite des Trichters dreht den Behälter allein um, mit bloßen Händen am Metall. Du nimmst alles. Ein Paar Handschuhe wirfst du ihm hin. Danach schießen sie auf jeden Schatten, bis du hinter der Schneemauer bist.' },
+    { g: .5, aus: 'zurueck', w: 'behaelter_pistole, behaelter_alles', zahl: {}, t: 'Du ziehst die Pistole und lässt den Jungen auf der anderen Seite arbeiten. Vier Pakete, drei Säcke, zwei Kästen, alles auf deinen Schlitten. Seine Fäustlinge liegen noch im Schnee, als du gehst. „Anna badet“, sagt er. „Marta badet.“' },
+    { g: .8, aus: 'zurueck', w: 'behaelter_fort, behaelter_leer', zahl: {}, t: 'Der Behälter liegt auf dem Deckel, und auf der anderen Seite des Trichters liegt ein Rotarmist. Ihr seht euch lange an. Dann kriechst du rückwärts. Der Schlitten ist auf dem Heimweg so leicht, dass er dir in die Fersen fährt.' },
+    { g: .4, aus: 'erfroren', w: '', zahl: {}, t: 'Hinter dem Wrack ist Windschatten, da setzt du dich hin, nur bis die Leuchtkugel aus ist. Dann brennt noch eine. Der Schnee ist weich, und es wird ganz warm.' },
+    { g: .5, aus: 'verwundet', w: 'behaelter_pistole', zahl: {}, t: 'Auf halbem Weg wird es hell, und du liegst einen Augenblick zu spät. Den Schlitten finden sie am Morgen. Er steht so, dass man ihn von beiden Seiten sieht, und keiner holt ihn.' },
+    { g: .4, aus: 'gefangen', w: 'behaelter_hand, behaelter_haelfte', zahl: {}, t: 'Ihr habt gerade geteilt, da stehen zwei in Schneehemden hinter dir. Mitja redet auf sie ein, sehr schnell. Du verstehst kein Wort, nur einmal deinen halben Satz: „Umdrehen.“ Sie nehmen dich trotzdem mit. Aber keiner schlägt dich.' } ] },
 },
 fakten: {
+  behaelter_hand: 'Vor Cholm hast du mit einem Rotarmisten einen Abwurfbehälter umgedreht, den keiner von euch allein heben konnte.', behaelter_pistole: 'Vor Cholm hast du einen jungen Rotarmisten mit der Pistole für dich arbeiten lassen.', behaelter_fort: 'Vor Cholm lag ein Behälter zwischen dir und einem Rotarmisten. Du bist zurückgekrochen.', behaelter_leer: 'Du bist in Cholm mit leerem Schlitten zurückgekommen.', behaelter_verband: 'Vor Cholm hast du das Verbandzeug genommen, und der Russe das Brot.', behaelter_haelfte: 'Vor Cholm habt ihr zu zweit alles in zwei Hälften geteilt.',
+  behaelter_vergraben: 'Vor Cholm liegen sechshundert Schuss im Boden, die ein Rotarmist und du zusammen vergraben habt.', behaelter_munition: 'Vor Cholm hat jeder von euch einen Kasten Munition mitgenommen.', behaelter_handschuh: 'Du hast dem Jungen vor Cholm Handschuhe hingeworfen.', behaelter_alles: 'Du hast dem Jungen vor Cholm nichts gelassen.', behaelter_gesagt: 'Du hast in Cholm erzählt, wer dir beim Heben geholfen hat.', behaelter_verschwiegen: 'In Cholm steht in den Akten, der halbe Behälter sei beim Aufschlag zerstört worden.',
   sechzig_klavier: 'In Stalingrad hast du ein Klavier verheizt, das einer Klavierlehrerin gehörte.', sechzig_holz_genommen: 'In Stalingrad hast du einer Familie das letzte Holz genommen.', sechzig_anton: 'In Stalingrad hast du einem Jungen ohne Schuhe Brot gegeben.', sechzig_frau: 'In Stalingrad hast du einer russischen Familie Brot gelassen.', sechzig_geheizt: 'In Stalingrad hast du einer russischen Familie den Ofen geheizt.', sechzig_zwei: 'In deinem Keller in Stalingrad sind in einer Nacht zwei Mann erfroren, während du Brot geholt hast.', sechzig_leer: 'Du bist in Stalingrad ohne Brot zurückgekommen.',
   sechzig_wahrheit: 'Du hast Anton Huber gesagt, dass kaum noch ein Flugzeug landet.', sechzig_wahr: 'Du hast der Frau gesagt, dass ihr Klavier verbrannt ist.', sechzig_luege: 'Du hast der Frau gesagt, ihr Klavier stehe noch. Es war verbrannt.', sechzig_gehoert: 'Praskowja Andrejewna hat in Stalingrad durch die Mauern gehört, wie jemand auf ihrem Klavier Schumann spielt.', sechzig_ehrlich: 'Die Frau hat dir gesagt, welches Brett man aus einem Klavier nehmen kann, ohne dass es verstummt.',
   sechzig_zehn: 'Du hast in Stalingrad drei Portionen Brot erlogen.', sechzig_unterschrift: 'Ein Zahlmeister wollte in Stalingrad nicht unterschreiben, dass zwölf Mann nichts mehr bekommen.', sechzig_abgabe: 'Zwei Portionen Brot sind in Stalingrad an einer Feuertonne liegen geblieben.', sechzig_brief: 'Ein Feldgendarm hat dir in Stalingrad einen Brief an seine Frau mitgegeben.', sechzig_liste: 'In deinem Keller in Stalingrad haben die gegessen, die auf der Liste standen.', sechzig_gleich: 'In deinem Keller in Stalingrad ist das Brot in gleiche Teile geschnitten worden, mit einer Klaviersaite.', sechzig_kranke: 'In deinem Keller in Stalingrad haben zuerst die mit Fieber gegessen.', zehen: 'Dir fehlen seit Stalingrad zwei Zehen.',
@@ -1534,5 +1546,67 @@ held: Neunzehn. Achtzehn, ohne mich.
 > In den Kellern derselben Stadt lebten Tausende Einwohner. Viele waren aus ihren eigenen Häusern vertrieben worden, man hat ihnen Vorräte und Kleidung genommen, und die meisten sind verschleppt worden oder gestorben. Am Ende zählte man in der zerstörten Stadt rund zehntausend. Von den etwa hunderttausend deutschen Gefangenen kamen fünf- bis sechstausend zurück.
 > Der Brunnen mit den Kindern und dem Krokodil stand am Bahnhof. Das Klavier, der Keller, Praskowja Andrejewna, Lüdtke, Anton Huber und die beiden Feldgendarmen sind erfunden.
 > In der Gedenkhalle von Wolgograd läuft heute Musik, wenn man an den Namen der gefallenen Rotarmisten vorbeigeht. Es ist die „Träumerei“ von Robert Schumann.` },
+{ id: 'behaelter', ort: 'Cholm', art: 'fest', zeit: '1942-02-05', bei: 'demj', wenn: 'held = hannes & !bei.haft', t: `
+@ schnee | ju52 50 40 s120 | rauch 62 60 s90 | du mr pelzmuetze | flieger l muede
+> Cholm am Lowat, dreieinhalbtausend Mann in einer Kleinstadt, ringsum eingeschlossen. Am Dienstag bist du mit einer Ju hineingeflogen. Der Landeplatz liegt vor der eigenen Linie, zweihundert Meter lang, und beide Seiten sehen zu. Du hast noch die Tür aufgemacht. Dann haben sie sie dir unter den Händen zerschossen.
+> Seitdem landet keiner mehr. Sie werfen ab, aus dreihundert Metern, durch Wolken.
+@ keller nacht | wessel42 l | du r pelzmuetze sitzt
+> Im Keller an der Straße nach Norden liegen dreiundzwanzig Verwundete und dazwischen fünf Leute aus der Stadt, denen das Haus gehört. Unterarzt Wessel ist sechsundzwanzig. Er hat heute Abend den letzten Vorhang zerschnitten.
+wessel42: Von fünf Behältern sind zwei bei uns heruntergekommen und zwei beim Russen. Einer liegt dazwischen, gleich hinter Ihrer Maschine. Sie kennen die Dinger. Sie wissen, wie man die aufbekommt.
+held: Wenn der Deckel oben liegt.
+wessel42: Dann hoffen wir, dass er oben liegt.
+! behaelter
+:zurueck
+@ keller nacht | wessel42 l | du r pelzmuetze sitzt muede
+{wenn hier.behaelter_leer}{dann nerven +1}
+{wenn hier.behaelter_leer}> Wessel sieht auf den leeren Schlitten und dann auf deine Hände. Er nimmt die Hände zuerst. „Morgen hängt noch die Gardine vom Klassenzimmer“, sagt er.
+{wenn hier.behaelter_leer}held: Der Deckel lag unten.
+{wenn hier.behaelter_leer}> Von dem anderen, der davorlag, sagst du nichts. Du denkst die halbe Nacht daran, ob er es noch einmal versucht hat.
+{wenn hier.behaelter_leer}-> spaeter
+{wenn hier.behaelter_hand}{dann nerven -1, folge mitja45 1945-06..1946-10}
+{wenn hier.behaelter_pistole}{dann schuld +1, nerven +1, folge mitja45 1945-06..1946-10}
+> Wessel packt aus, als wäre es ein Geburtstag. Er riecht an den Binden. Er zählt sie laut, und ein paar von denen auf dem Boden zählen mit.
+{wenn hier.behaelter_munition}> Den Kasten Munition stellt er an die Tür, weit weg vom Verbandzeug. Am Morgen holt ihn einer. Am Morgen schießt das Maschinengewehr an der Schneemauer wieder, lange, und von drüben antwortet eins.
+{wenn hier.behaelter_munition}{dann schuld +1}
+{wenn hier.behaelter_alles | hier.behaelter_handschuh}> In dem einen Sack klebt etwas Braunes am Tragegriff. Wessel sieht es, denn er sieht so etwas immer. „Das ist Haut“, sagt er. Du siehst nach, ob es deine ist.
+{wenn hier.behaelter_pistole}-> spaeter
+wessel42: Das ist ein halber Behälter. Wo ist der Rest?
+?? Er fragt leise. Zwischen den Pritschen sitzt ein Feldwebel und schreibt für die Division auf, was hereinkommt. Was sagst du?
+? „Beim Aufschlag kaputtgegangen.“ {behaelter_verschwiegen}
+?> Wessel sieht dich an. Dann diktiert er laut, zum Feldwebel hinüber: „Behälter beschädigt, Inhalt zur Hälfte verloren.“ Und leise, ohne dich anzusehen: „Wie heißt er?“ „Mitja“, sagst du.
+? „Den hat der, der mir beim Heben geholfen hat.“ {behaelter_gesagt, akte +1}
+?> Der Feldwebel hört auf zu schreiben. Wessel sagt sehr schnell: „Fieber. Er hat Fieber, das sehen Sie doch.“ Er legt dir die Hand auf die Stirn, und sie ist eiskalt. Der Feldwebel schreibt trotzdem etwas auf.
+-> spaeter
+:spaeter
+@ schnee nacht | ju52 50 28 s80 | wessel42 l | du r pelzmuetze
+> Am 8. Februar fliegt noch einmal eine Maschine Verwundete aus, für lange Zeit die letzte. Wessel braucht einen vorn, der den Platz kennt. So kommst du heraus. Er bleibt. Er winkt nicht, er hat beide Hände voll.
+-> nachwort
+:erfroren
+{dann verwundet +1, nerven +1}
+@ keller nacht | wessel42 l | du m liegt verband
+> Ewald von der Schneemauer hat dich geholt, an den Füßen, wie einen Schlitten. Wessel reibt dir die Hände mit Schnee ein, weil man das so gelernt hat, und hört dann damit auf, weil er etwas anderes gelesen hat.
+wessel42: Die Finger bleiben dran. Fragen Sie mich nicht, warum.
+> Den Behälter hat am Morgen keiner mehr gesehen. Nur die Schleifspur, und sie geht nach Norden.
+-> spaeter
+:verwundet
+{dann verwundet +1, nerven +1}
+@ keller nacht | wessel42 l | du m liegt verband
+> Er verbindet dich mit einem Vorhang, auf dem Mohnblumen sind. Es sind schöne Mohnblumen, sagt er, die Lehrerin hat sie selbst gestickt, und du blutest an den richtigen Stellen.
+-> spaeter
+:gefangen
+{dann gefangen = 1, nerven +2}
+{wenn hier.behaelter_hand}{dann folge mitja45 1945-06..1946-10}
+@ schnee nacht | rotarmist l | russe ml | du r pelzmuetze
+> Ihr geht über den Fluss, der so fest ist wie eine Straße. Im ersten Haus hinter der Linie ist es warm. Ein Offizier fragt dich auf Deutsch nach deinem Verband, und auf dem Tisch steht ein Teller Suppe, und er sagt nicht, für wen.
+{wenn hier.behaelter_hand}> Mitja steht an der Tür. Er sagt etwas zu dem Offizier, und der Offizier schreibt es nicht auf. Dann schiebt er dir den Teller hin.
+{wenn !hier.behaelter_hand}> Du siehst ihn zu lange an. Der Offizier isst sie selbst, langsam, und fragt dabei weiter.
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Cholm war vom 21. Januar bis zum 5. Mai 1942 eingeschlossen, bei bis zu 46 Grad Kälte. Der Landeplatz lag unter Beschuss vor der eigenen Linie. Am 3. Februar gingen dort drei Ju 52 verloren, bis zum 8. wurden noch über fünfhundert Verwundete ausgeflogen, danach kam Nachschub nur noch aus der Luft und mit Lastenseglern.
+> Die Stadt hatte vor dem Krieg rund sechstausend Einwohner. Viele saßen in denselben Kellern wie die Soldaten, und um sie hat sich keine der beiden Seiten in ihren Berichten viel gekümmert.
+> Deutsch war in sowjetischen Schulen die häufigste Fremdsprache. An „Anna und Marta baden“ erinnern sich in Russland heute noch viele.
+> Mitja, Unterarzt Wessel, Ewald, die Landung am 3. Februar und dieser Behälter sind erfunden. Dass Soldaten beider Seiten einander an solchen Stellen in Ruhe gelassen haben, ist vielfach erzählt und fast nie aufgeschrieben worden.` },
 ] });
 })();

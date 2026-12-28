@@ -20,6 +20,7 @@ const LUEGE = f => `
 `;
 K2.akt({ nr: 13, titel: 'Der Fragebogen', zeit: '1945-06..1955', frage: 'Bemerkungen',
 fakten: {
+  mitja_wieder: 'Du hast den Rotarmisten von Cholm in Berlin wiedergesehen.',
   zucker_gesagt: 'Du hast einer Frau aus Leningrad gesagt, dass du am 8. September 1941 über ihrer Stadt warst.', zucker_weg: 'Du hast einer Frau aus Leningrad gesagt, du seist im Osten gewesen.', lettau_zahl: 'In Lettaus Buch steht eine Fußnote mit deiner Frage.', hoffer_gast: 'Hoffer, der Leutnant mit dem Brot, hat nach zwölf Jahren Gefangenschaft bei dir gewohnt.',
   pjotr_bleibt: 'Pjotr hat sich 1946 bei euch vor der Rückführung versteckt.', pjotr_fort: 'Pjotr ist 1946 mit dem Zug in die Sowjetunion zurückgefahren, mit deinen Handschuhen.', liste_gesagt: 'Du hast der Mutter von Werner Fromm gesagt, dass er nicht wiederkommt.', rauch_rand: 'In einigen Exemplaren von Skorzenys Erinnerungen steht am Rand, wie es war.',
   halina_feuer: 'Halinas Feuerzeug liegt bei dir.', karte_gelesen: 'Der Navigator, der Lenes Haus kannte, hat bei ihr in der Küche gesessen.',
@@ -1681,5 +1682,30 @@ luedtke55: Lüdtke. Keller elf. Ich habe Ihnen etwas mitzubringen.
 ?> Es ist still. Zwei Minuten und vierzig Sekunden, er zählt sie mit dem Zeigefinger auf dem Tisch, und du hörst jeden Ton.
 ? Ihn fragen, wie die anderen hießen. {wissen +1, nerven -1}
 ?> Er weiß alle Namen, auch die Vornamen, in der Reihenfolge, in der sie gelegen haben. Du schreibst mit. Es dauert nicht lange. Neunzehn Namen sind schnell geschrieben.
+` },
+{ id: 'mitja45', ort: 'Berlin', art: 'folge', zeit: '1945-06..1946-10', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern & !bei.ausland', t: `
+@ strasse | mitja45 l | rotarmist ml | du r
+> Sie sperren die Straße und kontrollieren Papiere, wie jede Woche. Zwölf Mann stehen an der Hauswand, du bist der siebte. Der Leutnant ist jung und müde und hat den linken Ärmel voller Orden.
+mitja45: Umdrehen!
+> Er sagt es seltsam, in drei Teilen, wie ein Wort, das man einmal von jemandem bekommen hat. Du drehst dich um, bevor du nachgedacht hast. Alle anderen auch. Aber du siehst ihn dabei an.
+{wenn behaelter_hand}?? Er hat zwei gesunde Hände und dieselben Ohren. Er sieht über dich hinweg, zum nächsten. Was tust du?
+{wenn behaelter_pistole}?? An seiner rechten Hand fehlen [behaelter_handschuh ? zwei | vier] Finger. Er sieht über dich hinweg, zum nächsten. Was tust du?
+? „Anna und Marta baden“, sagst du. -> satz
+? Nichts. Du zeigst deine Papiere wie die anderen. -> still
+:satz
+{wenn behaelter_hand}{dann nerven -3, mitja_wieder, ruf_grund +1}
+{wenn behaelter_hand}> Der Soldat neben ihm hebt die Maschinenpistole, weil er glaubt, es sei eine Beleidigung. Der Leutnant drückt sie ihm mit einem Finger wieder hinunter.
+{wenn behaelter_hand}mitja45: Anna badet.
+{wenn behaelter_hand}held: Marta badet.
+{wenn behaelter_hand}> Dann lacht er, mitten auf der Straße, bis ihm die Mütze rutscht. Elf Männer stehen an einer Wand und verstehen kein Wort. Zum Schluss gibt er dir einen Laib Brot, bricht ihn vorher durch und behält die Hälfte.
+{wenn behaelter_pistole}{dann nerven +1, mitja_wieder}
+{wenn behaelter_pistole}> Es wird sehr still. Er kommt zu dir, ganz nah, und zieht mit der linken Hand seine Pistole. Er hält sie so, wie man sie jemandem zeigt, den man an etwas erinnern will.
+{wenn behaelter_pistole}mitja45: Du drehst. Ich sehe zu.
+{wenn behaelter_pistole}> Er hat den Satz drei Jahre lang behalten, Wort für Wort. Du drehst dich um, mit dem Gesicht zur Wand. Hinter dir passiert lange nichts. Dann hörst du seine Stiefel, und sie gehen weg.
+{wenn behaelter_pistole & behaelter_handschuh}> Als du dich umdrehst, liegt auf dem Pflaster ein Paar Handschuhe. Deutsche, Größe neun, sehr oft gestopft.
+-> ende
+:still
+> Er sieht das Bild an, dann dich, dann noch einmal das Bild. „Flieger?“, fragt er. „Früher“, sagst du. Er gibt dir die Karte zurück und geht zum Achten.
+> Drei Häuser weiter fällt dir ein, dass du es ihm hättest sagen können. Du gehst zurück. Die Straße ist schon wieder offen.
 ` },
 ] });

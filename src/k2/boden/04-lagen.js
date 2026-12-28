@@ -25,7 +25,7 @@ function zaehlHoert(S, x, y) { const Z = S.z, m = Z && S.leute.find(q => q.id ==
 /* Feuer auf eine Stelle: erst wenn sich dort jemand zeigt, die erste Garbe liegt daneben */
 function schussTick(S, dt) {
   S.D.schuss.forEach((q, i) => {
-    const s = S.sz[i], h = S.held; if (q.wenn && !wahrheit(S, q.wenn)) { s.m = s.n = 0; return; }
+    const s = S.sz[i], h = S.held; if (!offen_(S, q)) { s.m = s.n = 0; return; }
     const drin = m => m.x > q.x0 && m.x < q.x1 && m.y > q.y0 && m.y < q.y1 && m.hoch > 12, wen = !q.immer && !h.tot && (drin(h) ? h : gaeste(S).find(drin)); s.r = Math.max(0, s.r - dt); s.m = wen ? s.m + dt : Math.max(0, s.m - dt * 1.6);
     if ((q.immer || s.m > (q.vor ?? .55)) && !s.n && !s.r) { s.n = q.n || 7; s.e++; s.t = 0; }
     if (!s.n || (s.t -= dt) > 0) return; s.t = q.takt || .1; if (!--s.n) s.r = (q.ruhe || 2.4) * (.8 + zuf(S) * .4);

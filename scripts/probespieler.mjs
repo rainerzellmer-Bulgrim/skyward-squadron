@@ -315,7 +315,18 @@ const SECH43 = ({ holz = 'klavier', gibt = 0, umweg = 1, stur = 0, deckt = 1 } =
   if (h.y < 2064) { an(...(umweg ? [96, 2090] : [450, 2090]), 12); return 1; } if (h.y < 2230) { an(454, 2240, 10); return 1; } an(500, 2390, 14); return 1;
 };
 const SZ43 = Object.fromEntries(Object.entries({ klavier: {}, dach: { holz: 'dach' }, gibt: { gibt: 1, umweg: 0 }, stur: { stur: 1 } }).map(([k, o]) => [k, { ein: 'sechzig', je: SECH43(o), weg: [[500, 2390]], wahl: { anton: 'sechzig_wahrheit', praskowja: k === 'dach' ? 'sechzig_ehrlich' : 'sechzig_wahr', ausgabe: k === 'gibt' ? 'brot10_ sechzig_zehn' : 'brot7_', streife: k === 'gibt' ? 'sechzig_brief' : 'sechzig_abgabe', teilen: 'sechzig_gleich' }, soll: k === 'stur' ? '' : 'keller' }]));
-export const LAGEN = { sechzig: SZ43, niemand: NI41, oliven: OL40, brandwache: BR40, strasse: ST40, dach: DA, werk: WE, glas: GL, hundert: HUNDERT, dorf: DORF, minute: MINUTE, licht: LICHT, etage: ETAGE, schatten: SCHATTEN, seite350: SEITE350, montag: MO };
+/* „Zwischen den Linien“ (Cholm 1942): hand (dreht zu zweit um), pistole, leer (kriecht zurück), stur (geht aufrecht durchs Licht und lässt die Dose aus) */
+const CHO42 = ({ wie = 'hand', stur = 0 } = {}) => (S, E, geh, dist) => {
+  const h = S.held, w = S.w, k = S.ka, s = S.sl, such = S.such_ ??= wegsucher(S, 10), auf = () => { if (h.liegt && S.t - (S.au_ || -9) > .4) { E.runter = 1; S.au_ = S.t; } }, an = (x, y, r = 14, v = .8) => { if (dist(x, y) < r) return 1; auf(); geh(...such(x, y), v); return 0; }, tu = () => { if (h.liegt) auf(); else if (!S.tut) E.arbeit = 1; }, seil = () => { if (!s.an && dist(s.x, s.y) < 60 && S.t - (S.sl_ || -9) > .5) { E.egon = 1; S.sl_ = S.t; } };
+  const hell = S.lichter.some(q => q.art === 'leucht'), offen = h.y > 480 && h.y < 1480, gef = w.behaelter_pistole || !w.behaelter_hand, inrauch = h.x > 500 && h.x < 756 && h.y > 1136 && h.y < 1230; if (!stur && offen && hell && gef && !S.tut && k.w > .2 && !inrauch) { if (!h.liegt && S.t - (S.au_ || -9) > .4) { E.runter = 1; S.au_ = S.t; } return 1; }
+  if (!stur && k.bei === 'dose' && k.w < .97) return 1; if (!stur && inrauch && hell && gef) { auf(); return 1; }
+  if (w.voll_ || w.behaelter_fort) { if (w.voll_ && !s.an) { if (an(s.x, s.y, 40)) seil(); return 1; } if (!stur && h.y < 1180 && k.w < .5 && !S.getan.dose) { if (an(640, 1196, 14)) tu(); return 1; } if (h.y < 1420) { an(455, 1440, 14); return 1; } an(...(h.y < 1530 ? [455, 1560] : h.y < 1600 ? [452, 1700] : [452, 1790]), 12); return 1; }
+  if (!s.an && !S.hin_) { if (an(s.x, s.y + 40, 14)) seil(); return 1; } if (h.y > 1520) { an(455, 1480, 12); return 1; }
+  if (!stur && !S.getan.dose && h.y > 1100) { if (an(640, 1196, 14)) tu(); return 1; }
+  S.hin_ = 1; if (S.war.gehtnicht !== undefined && S.war.mitja === undefined) return 1; if (an(470, 690, 14)) { if (!S.getan.zusammen) tu(); else if (!w.voll_) an(s.x, s.y, 30); } return 1;
+};
+const CH42 = Object.fromEntries(Object.entries({ hand: {}, pistole: { wie: 'pistole' }, leer: { wie: 'fort' }, stur: { stur: 1, wie: 'pistole' } }).map(([k, o]) => [k, { ein: 'behaelter', je: CHO42(o), weg: [[452, 1660]], wahl: { mitja: 'behaelter_' + (o.wie || 'hand'), teilen: 'behaelter_haelfte behaelter_vergraben', nehmen: 'behaelter_alles', parole: k === 'leer' ? 'behaelter_ewald' : 'behaelter_berlin' }, soll: k === 'stur' ? '' : 'zurueck' }]));
+export const LAGEN = { behaelter: CH42, sechzig: SZ43, niemand: NI41, oliven: OL40, brandwache: BR40, strasse: ST40, dach: DA, werk: WE, glas: GL, hundert: HUNDERT, dorf: DORF, minute: MINUTE, licht: LICHT, etage: ETAGE, schatten: SCHATTEN, seite350: SEITE350, montag: MO };
 export function lage(F, { ein, weg, wahl = {}, saat = 1, stur = 0, bis = 700, tempo = .8, beiBild, je } = {}) {
   const S = F.neuerEinsatz(F.EINSAETZE[ein], saat), dt = 1 / 30, h = S.held, dist = (x, y) => Math.hypot(x - h.x, y - h.y); let i = 0, w = 0, fest = 0, lx = h.x, ly = h.y, liegt = 0;
   while (!S.aus && S.t < bis) {
