@@ -106,6 +106,7 @@ export function pruefeDaten(K) {
     }
     if (s.art === 'tag' && !s.wahl) sagt('Kalendertag ohne Text für die Auswahl', wo);
   }
+  for (const S of Object.values(K.STN)) if (S.auftakt) folgen.add(S.auftakt);
   for (const [id, s] of Object.entries(K.SZ)) if (s.art === 'folge' && !folgen.has(id)) sagt('wird von keiner Szene gezündet', 'Szene ' + id);
   for (const f of gefragt) if (!gesetzt.has(f) && !(f in K.LEUTE)) sagt('Tatsache wird gefragt, aber nie gesetzt: ' + f, 'Faktenbuch');
   for (const [f, wo] of gesetzt) { if (!K.FAKTEN[f]) sagt('Tatsache ohne Text im Logbuch: ' + f, wo); if (!gefragt.has(f)) hinweis.push(`Tatsache „${f}“ (${wo}) wird bisher nirgends abgefragt`); }

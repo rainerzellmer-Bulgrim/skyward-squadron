@@ -41,7 +41,6 @@ EINSAETZE.strasse = {
     { id: 'spricht', wann: ['nah 440 1340 210', 'nicht sperre_'], tu: ['sag lustig Herr Wieland, fragen Sie die Herren doch, ob hier ein Zug geht!', 'arg +.25', 'tipp akzent'] },
     { id: 'sperre', wann: ['nah 410 1372 66', 'nicht sperre_'], tu: ['merk sperre_', 'blatt sperre'] },
     { id: 'umweg', wann: ['oben 1290', 'nicht sperre_'], tu: ['merk sperre_', 'merk strasse_umweg', 'arg +.4', 'sag gend Hé! Vous là-bas! Halte!'] },
-    { id: 'fest', wann: ['merk strasse_fest'], tu: ['aus gefasst'] },
     { id: 'offen', wann: ['merk sperre_', 'oben 1240'], tu: ['punkt', 'rein v4', 'merk stuka_', 'ziel Kein Baum mehr. Bis zur Brücke', 'ende 330 bis zur Brücke', 'sag lustig Ab hier sind wir auf dem Teller.'] },
     { id: 'bombe1', wann: ['oben 960'], tu: ['bombe 640 720 3.4', 'bombe 470 640 4.2', 'sag held Bomben! In den Graben!'] }, { id: 'bombe2', wann: ['oben 740'], tu: ['bombe 250 470 3', 'bombe 610 420 3.8'] },
     { id: 'rad', wann: ['oben 600'], tu: ['rein pion', 'fort lustig', 'rein lustig2', 'ziel Über die Brücke, bevor sie gesprengt wird', 'ende 40 über die Loire', 'sag pion Dernier passage! In einer halben Minute geht sie hoch! Courez!'] },
@@ -95,7 +94,7 @@ gend40: Papiere.
 > Du hast einen Lagerausweis aus Colombes. Darauf steht: ressortissant ennemi, feindlicher Ausländer. Die Straße ist voll von Gerüchten über Deutsche in Nonnenkleidern, die den Fliegern winken.
 gend40: Sie sagen ja nichts, Monsieur. Von wo sind Sie?
 ?? Der Gendarm will hören, wie du sprichst. Hinter ihm steht ein Soldat mit dem Gewehr. Wie kommst du an ihm vorbei?
-? Die Wahrheit sagen: Deutscher, aus Berlin, auf der Flucht vor den Deutschen. {strasse_wahr} -> wahr
+? Die Wahrheit sagen: Deutscher, aus Berlin, auf der Flucht vor den Deutschen. {flucht_wahr} -> wahr
 {wenn strasse_fuhre}? Nichts sagen und auf Madame Perrin zeigen, die oben auf dem Karren sitzt. -> perrin
 {wenn !strasse_fuhre}? Odile auf den Arm nehmen und nichts sagen. -> odile
 ? Auf Französisch lügen: Elsässer, aus Straßburg. -> luege

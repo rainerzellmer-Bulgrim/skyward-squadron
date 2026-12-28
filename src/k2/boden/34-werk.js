@@ -1,11 +1,11 @@
-/* ===== Einsatz „Siebzehn Meter tiefer“, Eben-Emael, 10. Mai 1940, gegen sechs Uhr =====
+/* ===== Einsatz „Siebzehn Meter tiefer“, Eben-Emael, 10. Mai 1940, am Vormittag =====
    Belegt: Durch die aufgesprengten Scharten stiegen Trupps in die Werke Maastricht 1 und 2 und schossen in die Treppenhäuser hinunter. Unten verschloss die Besatzung den Zugang: zwei schwere Stahltüren, dahinter eiserne Träger in Nuten, zwischen den Türen Sandsäcke. An den Türen sprengten die Deutschen mit Hohlladungen.
    Weiter hinein kamen sie nicht, die Festung ergab sich erst am 11. Mai gegen 12.30 Uhr, als draußen das Pionierbataillon 51 stand. In den Gängen saßen etwa 750 Mann. (Wikipedia „Battle of Fort Eben-Emael“, tracesofwar.com „Bunker Maastricht 1“.)
    Erfunden: Hannes, Kluge, Noack, der Kanonier Jules Remacle und sein Bruder Lambert, das Gespräch durch die Tür und der Takt der Träger. Für das Werk 26 ist nicht überliefert, dass jemand hinabstieg.
    Drei Teile der Karte: Geschützraum (unten), Treppenhaus, Gang mit der Stahltür (oben). An der Tür kann man HORCHEN: Fünfzehn Sekunden lang setzen sie dahinter Träger ein, fünfzehn holen sie neue. Der Zünder braucht zwölf. Wer die Tür sprengt und wann, ist seine Sache; dass die zweite Tür hält, steht fest. */
 const liegt40_ = (id, x, y, a, o = {}) => ({ id, waffe: 'k98', tracht: 'belg40m', fried: 1, fix: 1, liegt: 1, lage: 'liegt', x, y, a, ...o });
 EINSAETZE.werk = {
-  id: 'werk', name: 'Siebzehn Meter tiefer', ort: 'Fort Eben-Emael, im Innern', wann: '10. Mai 1940, gegen sechs Uhr', mond: [.34, .34, 9], schwer: 'verwundet',
+  id: 'werk', name: 'Siebzehn Meter tiefer', ort: 'Fort Eben-Emael, im Innern', wann: '10. Mai 1940, am Vormittag', mond: [.34, .34, 9], schwer: 'verwundet',
   zonen: [[0, 0, 620, 640], [0, 700, 620, 1260], [0, 1320, 620, 1900]],
   fuer: L => ({ ...L.wenn('kalle.lebt & kalle_gelehrt') && { kalle_: 1 }, ...L.hat('dach_ruf') && { gerufen_: 1 } }),
   karte: {
@@ -92,7 +92,7 @@ EINSAETZE.werk = {
   rufe: { kamwund: ['noack: Aua. Schon wieder ich.'], kamaus: ['kluge: Einer liegt! Verbinden!'], wund: ['kluge: Wieland, du blutest!'], gefallen: ['noack: Der ist hin.'] },
   szenen: {
     jules: `
-@ keller nacht +schutt | jules40 m sitzt trauer | du l kniet
+@ keller nacht +schutt | jules40 m sitzt traurig | du l kniet
 > Es ist ein Kanonier, vielleicht zwanzig, mit einem Splitter in der Schulter. Er hält beim Verbinden so still, als dürfte er sonst nicht mehr mitmachen.
 jules40: Remacle, Jules. Aus Lüttich. Mein Großvater war Deutscher. Er hat es nie gern gesagt.
 {wenn gerufen_}jules40: Jemand hat „weg“ gerufen, durch das Loch. Da sind sie alle gelaufen. Alle bis auf mich, ich war zu langsam.

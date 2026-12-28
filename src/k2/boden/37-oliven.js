@@ -94,7 +94,7 @@ bauer41: Germanós.
 > Es geht ganz leicht, er wiegt ja nichts. Die Flinte ist mit Draht geflickt, und im Lauf steckt eine einzige Patrone, für Wachteln.
 > Er setzt sich auf die Schwelle und sieht dich an, ohne ein Wort. Du nimmst ihm die Flinte weg und wirfst sie in den Brunnen. Man hört lange nichts, dann das Wasser.`,
     kalle: `
-@ dorf rauch | kalle ml sitzt verbunden nah | du mr nah
+@ dorf rauch | kalle ml sitzt verband nah | du mr nah
 kalle: Das Bein ist hin. Mach nicht so ein Gesicht, ich hab ja noch eins.
 > Er hat eine Gipsform aus dem Winter in der Brusttasche, die kleine Kuppel, die er dir schenken wollte. Sie ist nicht einmal angeschlagen. Von rechts kommen Stimmen, englische.
 kalle: Hau ab, Hannes. Du bist dreiundvierzig. Zu zweit sind wir so schnell wie eine Beerdigung.
@@ -109,7 +109,7 @@ kalle: Das hat noch nie einer geschafft.
 > Du legst zwei Äste über ihn und den Rest von einem Schirm. Er hebt die Hand, so weit es geht.
 kalle: Wenn du mit einem Sani kommst, bring auch was zu trinken mit. Und wenn nicht, dann auch.`,
     fremder: `
-@ dorf rauch | jaeger40 ml sitzt verbunden nah | du mr nah
+@ dorf rauch | jaeger40 ml sitzt verband nah | du mr nah
 > Unter der Fläche liegt ein Junge, neunzehn vielleicht. Er trägt den Sprunghelm noch, und er hält einen Stiefel in der Hand, seinen eigenen.
 jaeger40: Der Segler war voll. Zehn Mann. Ich glaub, ich bin der Einzige, der redet.
 ?? Der Junge kann kaum auftreten, und von rechts kommen englische Stimmen. Was tust du?

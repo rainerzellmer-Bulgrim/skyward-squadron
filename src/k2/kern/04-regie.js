@@ -8,6 +8,7 @@
      { art: 'weiche', wege }       wohin im Leben? Vorher spielt spiele(L, s) den Text weg der Station; steht nur ein Weg offen, ist es eben nur einer
      { art: 'erbe', tot, wer }     der Held ist tot, jemand führt die Akte weiter
      { art: 'ende' }
+   auftakt an einer Station: diese Szene (art: 'folge') spielt noch am Tag der Ankunft, vor allem anderen.
    Alles hängt nur an L (auch der Zufall). Gespeichert wird L vor dem Aufruf; nach dem Laden kommt derselbe Schritt noch einmal. */
 const EINSTIEG = { 5: 'arb werkst fabr', 6: 'bau seg plei gross', 7: 'still werk33 netz', 8: 'heim retter', 9: 'ug ug41', 10: 'ug42 vers', 11: 'vers44', 12: 'bef berl', 13: 'grab' };
 const AKTZEIT = { 1: '1910..1914-10', 2: '1914-11..1916-12', 3: '1917', 4: '1918..1919-01', 5: '1919-02..1923', 6: '1924..1932', 7: '1933..1936-07', 8: '1936-08..1939-08', 9: '1939-09..1941-06-21', 10: '1941-06-22..1943-06', 11: '1943-07..1944', 12: '1945-01..1945-05', 13: '1945-06..1955' };
@@ -94,7 +95,7 @@ function schritt(L) {
       L.d = ziel;
       if (S.akt !== L.akt) { beginneAkt(L, S.akt); return { art: 'akt', nr: S.akt }; }
       const neu = (L.weg.at(-1)?.[2] || 'hannes') !== L.held; L.stn = L.nach; L.nach = null; L.zug = 0; L.bis = spaeteres(S.z[1], plusTage(L.d, 20)); L.weg.push([S.id, L.d, L.held]); L.w.gefangen = 0;
-      wirke(L, S.dann); return { art: 'station', id: S.id, ...(neu && { neu: 1 }) };
+      wirke(L, S.dann); if (S.auftakt) L.zu.push({ d: L.d, bis: L.d, s: S.auftakt }); return { art: 'station', id: S.id, ...(neu && { neu: 1 }) };
     }
     if (L.w.gefangen) { const f = lagerVon(L); if (f) { gehe(L, f); continue; } L.w.gefangen = 0; } // Gefangennahme beendet die Station sofort
     const S = STN[L.stn], zuege = S.zuege ?? 2, rest = tagNr(L.bis) - tagNr(L.d);

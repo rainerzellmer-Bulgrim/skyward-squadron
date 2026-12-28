@@ -32,7 +32,7 @@ FLUEGE.fornebu = {
     ...FORN_ENDE, ...NOTENDE('not'),
   ],
   fuer: L => L.stn !== 'jag' ? {} : {
-    masch: 'bf110', wann: 'Dienstag, 9. April 1940, halb neun', mg: 'zerst', mild: 1, hart: .24, start: { x: -1700, y: -2900, h: 380, k: 24 }, tank: 240, leute: [{}, {}], zugleich: 2, wolken: [[-1300, -4300, 210, 420, 22], [700, -4100, 190, 460, 22]],
+    masch: 'bf110', wann: 'Dienstag, 9. April 1940, halb neun', mg: 'zerst', mild: 1, hart: .24, start: { x: -1700, y: -2900, h: 380, k: 24 }, tank: 262, leute: [{}, {}], zugleich: 2, wolken: [[-1300, -4300, 210, 420, 22], [700, -4100, 190, 460, 22]],
     andere: { zc: { m: 'bf110', x: -1620, y: -2790, h: 388, k: 24, seite: 'd', mg: 'zerst', haelt: 'nie_', auto: 'weg -700 -700 390 100 800 400 900 0 380 0 -900 380 -900 200 380', leute: [{}, {}], name: 'Staffelführung' }, zb: { m: 'bf110', x: -1790, y: -2990, h: 384, k: 24, seite: 'd', mg: 'zerst', haelt: 'nie_', auto: 'folgt du -90 -90 6', leute: [{}, {}] },
       gl0: { m: 'gladiator', x: 300, y: 1500, h: 470, k: 205, seite: 'e', mg: 'vier', kann: .34, haelt: 'nie_', heim: [2300, 6900], auto: 'jagt feind .34', leute: [{}], name: 'Gladiator' }, gl1: { m: 'gladiator', x: 420, y: 1620, h: 480, k: 205, seite: 'e', mg: 'vier', kann: .3, haelt: 'nie_', heim: [2100, 6900], auto: 'jagt feind .3', leute: [{}], name: 'Gladiator' },
       wg: { m: 'ju52k', spaeter: 1, x: -130, y: -2500, h: 200, k: 4, haelt: 'nie_', auto: 'weg -60 -1500 150 -36 -620 48 -20 -200 30', leute: [{}, {}] }, zl: { m: 'bf110', spaeter: 1, x: -260, y: -2500, h: 160, k: 6, haelt: 'nie_', auto: 'land -22 -520 3', leute: [{}, {}] } },

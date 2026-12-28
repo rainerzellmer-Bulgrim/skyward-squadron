@@ -30,6 +30,8 @@ fakten: {
   sow_name: 'Du hast im Lager im Osten einen Kameraden verraten.',
   persilschein: 'Du hast jemandem einen Persilschein geschrieben.', persil_nein: 'Du hast einen Persilschein verweigert.', itziar_antwort: 'Du hast der Lehrerin aus Guernica geantwortet.', luftbruecke: 'Du hast 1948 für Berlin Kohlen geflogen.', prozess: 'Du hast als Zeuge ausgesagt.', erzaehlt: 'Du hast deinem Kind alles erzählt.',
   dora_wieder: 'Du hast Dora wiedergesehen.', jonas_wieder: 'Du hast Jonas wiedergesehen.', harlow_wieder: 'Du hast Harlow wiedergesehen.', bemerkung: 'Du hast unter „Bemerkungen“ etwas geschrieben.', leer_abgegeben: 'Du hast „Bemerkungen“ leer gelassen.',
+  wielun_gesagt: 'Du hast vor der Kammer den Namen Wieluń buchstabiert.', wielun_weg: 'Du hast vor der Kammer gesagt, man könne Wieluń weglassen.', roske_heft: 'Bei dir liegt Roskes Heft: alles, was er nach hinten gesehen hat.', harms_aussage: 'Du hast mit Harms beschworen, dass über Rotterdam rote Leuchtkugeln standen.',
+  arkwright_brief: 'Du hast Tom Arkwrights Mutter geschrieben, wie er gestorben ist.', schirm46: 'Fred aus Moabit hat den Regenschirm seines Vaters wieder.', niemand_brief: 'Aus Kreta kam 1946 ein Paket für den Mann, der Niemand heißt.', fingerhut45: 'Du hast den Fingerhut, mit dem Anders seinen Motor stottern ließ.', helga_name: 'Das Mädchen Helga hat ihren richtigen Namen wieder.',
 },
 stationen: {
 spr: { n: 'Spruchkammer', zeit: '1946-03..1955', ort: 'Berlin', bei: 'bogen gericht', tuer: 'Nach Hause und den Fragebogen ausfüllen.', ruf: '131 Fragen: Wer waren Sie, was haben Sie getan? Danach urteilt eine Kammer aus Nachbarn.', zuege: 3, t: `
@@ -1085,6 +1087,250 @@ hanna47: Großmutter hat sich verrechnet. In Schanghai ist sie jeden Abend darau
 -> ende
 :loeffel
 > Sie dreht ihn um und liest das W. „Wolffs, zweiter Stock“, sagt sie. „Die sind nicht nach Schanghai gefahren.“ Sie steckt den Löffel ein. Es ist jetzt der einzige von zwölf, von dem jemand weiß, wem er gehört hat.
+` },
+{ id: 'wielun46', ort: 'Vor der Kammer', art: 'folge', zeit: '1946-03..1950', bei: 'bogen', wenn: 'held = hannes & hannes.lebt', t: `
+@ amt +schreibtisch | beamter l +buch | schreiber ml | du r mantel
+> Der Beisitzer liest deinen Lebenslauf vor, und ein Schreiber tippt mit. Es geht schnell, bis er zum September 1939 kommt.
+beamter: Einsatzort am 1. September. Hier steht … Wie spricht man das aus?
+> Vor ihm liegt eine Karte von Polen. Er fährt mit dem Finger die Grenze entlang, zweimal. Dann klappt er sie zu.
+beamter: Den Ort finde ich nicht. War das etwas Größeres?
+{wenn wielun_spital | wielun_ort}> Sechzehntausend Leute, ein Marktplatz, eine Kirche. Du weißt noch, wie breit der Abstand zwischen zwei Dächern war.
+{wenn wielun_acker | wielun_bombe}> Du hast nicht hineingeworfen. Du bist nur darübergeflogen und hast zugesehen, wie es die anderen taten.
+?? In diesem Saal hat noch nie jemand von dieser Stadt gehört. Man könnte es dabei lassen. Was sagst du?
+? „W, i, e, l, u, ń. Mit einem Strich über dem n.“ {wielun_gesagt, schuld -1, nerven +1}
+?> Der Schreiber hat auf seiner Maschine keinen Strich für das n. Er malt ihn mit der Feder darüber. Dann fragt er leise, was dort war. Du sagst es ihm, und er schreibt es auf, obwohl es niemand verlangt hat.
+? „Nein. Lassen Sie es weg.“ {wielun_weg, luegen +1}
+?> Er streicht die Zeile, sehr gerade, mit dem Lineal. So steht der Krieg in deiner Akte: Er beginnt am 2. September.
+` },
+{ id: 'roske46', ort: 'Berlin', art: 'folge', zeit: '1946-04..1951', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern & !bei.england', t: `
+@ strasse | roske46 l nah +eimer | du r mantel
+> Auf einer Leiter vor einem Schaufenster steht ein Mann und putzt. Er putzt es von außen, geht hinein und putzt es von innen. Dann sieht er dich in der Scheibe.
+roske46: Herr Wieland. Ich mache jetzt Fenster. Nach vorn und nach hinten.
+> Es ist Roske, der elf Monate lang mit dem Rücken zu dir gesessen hat. Aus der Jacke zieht er ein Heft mit Wachstuchdeckel. Er hat aufgeschrieben, was er hinten gesehen hat, jedes Mal, mit Uhrzeit. Vorn stehen die Orte. Du kennst sie alle. Du hast sie nur nie so lange angesehen.
+{wenn wielun_spital}> Auf der ersten Seite steht: Wieluń. Weiß. Alle in Weiß.
+{wenn wielun_ort}> Auf der ersten Seite steht: Wieluń. Zwei Häuser. Der Schornstein hat am längsten gestanden.
+{wenn duenk_zerst}> Auf einer der letzten steht: Zerstörer. Vier Minuten.
+{wenn duenk_dampfer}> Auf einer der letzten steht: Dampfer mit Rädern. Das linke drehte sich noch.
+roske46: Ich habe jetzt einen Sohn. Der findet alles. Können Sie es nehmen? Sie waren ja dabei. Nur eben andersherum.
+?? Er hält dir das Heft hin. Was tust du?
+? Es nehmen und lesen. {roske_heft #bordbuch, schuld -1, nerven +2}
+?> Du brauchst drei Abende. Es ist dasselbe Jahr, das du auch geflogen bist, nur von der Seite, auf der es liegen blieb. Am vierten Abend legst du dein eigenes Bordbuch daneben. Sie passen genau zusammen.
+? „Geben Sie es lieber Ihrem Sohn. Wenn er groß ist.“ {wissen +1, ruf_grund +1}
+?> Er denkt darüber nach und wischt dabei über eine Stelle, die längst sauber ist. „Mit achtzehn“, sagt er dann. „Vorher soll er erst einmal glauben, dass ich Fenster putze.“
+` },
+{ id: 'cello46', ort: 'Berlin', art: 'folge', zeit: '1946-05..1951', wenn: 'minen_halt & held = hannes & hannes.lebt & !bei.haft & !bei.fern & !bei.england', t: `
+@ kirche | cello46 l nah barhaupt | cello 34 86 s70 | alter_ 70 weit sitzt | frau 78 weit sitzt kopftuch | du r mantel sitzt
+> In einer Kirche ohne Dach spielt jemand Bach, für ein Brikett Eintritt. Das Plakat war aus Packpapier, den Namen kanntest du nicht. Die Hände kennst du. Sie haben im Winter 1939 neben dir in der Erde nach Minen getastet.
+> Er spielt die sechste Zugabe, da sieht er auf und sieht dich. Er spielt weiter. Aber an einer Stelle, ganz leise, klopft er mit dem Fuß: zwölf Schläge, und beim zehnten zieht er den Kopf ein.
+> Danach kommt er zu dir, mit dem Cello unter dem Arm. Eine Saite fehlt. Sie ist nicht mehr zu bekommen.
+cello46: Heute hatte ich im zweiten Satz ein Sechzehntel zu viel. Haben Sie es gehört?
+? „Ja.“ {ruf_truppe +1, nerven -1}
+?> Er strahlt. „Endlich“, sagt er. „Seit sieben Jahren spiele ich falsch, und keiner sagt Halt.“
+? „Nein.“ {nerven -1}
+?> „Sie lügen schlecht“, sagt er zufrieden. „Sie haben genau da gezuckt.“ Dann schenkt er dir das Brikett, mit dem du bezahlt hast.
+` },
+{ id: 'harms46', ort: 'Berlin', art: 'folge', zeit: '1946-04..1950', wenn: 'rott_buch & held = hannes & hannes.lebt & !bei.haft & !bei.fern & !bei.england', t: `
+@ klasse | harms46 l nah barhaupt +buch | du r mantel
+> Harms, dein Beobachter, unterrichtet wieder Latein, in einem Klassenzimmer mit Pappe in den Fenstern. An der Tafel steht: Urbs antiqua fuit. Es war einmal eine alte Stadt. Er legt ein Bordbuch auf das Pult.
+harms46: Die Holländer schreiben auf, wie das war, am 14. Mai. Alle, die sie von uns gefragt haben, sagen, es habe keine roten Leuchtkugeln gegeben. Oder man habe sie nicht sehen können.
+> Er schlägt die Seite auf. Seine Schrift ist klein und sehr gerade. Rote Leuchtkugeln, steht da, mit Uhrzeit.
+{wenn rott_wurf}harms46: Wenn wir das hinschicken, steht auch da, was wir eine Minute später getan haben.
+{wenn rott_feld | rott_ab}harms46: Es hilft keinem mehr. Aber dann steht wenigstens irgendwo, dass man sie sehen konnte.
+?? Es braucht zwei Unterschriften, deine und seine. Unterschreibst du?
+? Ja. {harms_aussage, schuld -1, ruf_truppe -1}
+?> Aus Rotterdam kommt nach fünf Wochen eine Antwort, vier Zeilen, sehr höflich. Man danke für die Auskunft. Man habe sie zu den anderen gelegt. Darunter hat jemand mit der Hand geschrieben: Meine Straße hieß Hoogstraat.
+? Nein. „Lass die Toten schlafen, Harms.“ {schuld +1}
+?> „Die schlafen nicht“, sagt er. „Ich unterrichte hinter diesem Fenster, ich höre sie jeden Tag um halb zwei.“ Er schickt das Buch allein ab.
+` },
+{ id: 'remacle46', ort: 'Lüttich', art: 'folge', zeit: '1946-06..1950', wenn: 'werk_verband & held = hannes & hannes.lebt & !bei.haft', t: `
+= brief
+@ stube +tisch | du ml nah +brief
+~ Monsieur, ich habe Ihren Namen vom Roten Kreuz. Ich bin der Kanonier, dem Sie auf der Treppe von Eben-Emael die Schulter verbunden haben. Die Schulter ist gut. Sie sagt mir das Wetter voraus.
+{wenn werk_lambert}~ Lambert ist Bäcker geworden, in unserer Straße. Er erzählt jedem, der es hören will, dass ein Deutscher durch eine Stahltür mit ihm gesprochen hat. Man glaubt ihm nicht. Könnten Sie es ihm bitte schriftlich geben? Er möchte es in den Laden hängen.
+{wenn werk_gewarnt & !werk_lambert}~ Lambert, mein Bruder, stand hinter der Tür. Jemand hat gerufen: Geht weg. Zwei Minuten. Er sagt, es sei Ihre Stimme gewesen, er habe sie am nächsten Tag im Hof wiedererkannt. Er ist jetzt Bäcker. Er sagt, zwei Minuten sind sehr lang, wenn man Brot im Ofen hat, und sehr kurz sonst.
+{wenn werk_tot}~ Lambert, mein Bruder, stand hinter der Tür. Er war siebzehn. Ich habe Sie oben gefragt, ob Sie ihn gesehen haben, und Sie haben gesagt, es sei dunkel gewesen. Das glaube ich Ihnen. Ich möchte nur wissen, ob Sie davor etwas gehört haben. Hat jemand geklopft?
+{wenn !werk_gewarnt & !werk_tot}~ Lambert, mein Bruder, ist am nächsten Tag mit den anderen herausgekommen. Er war drei Wochen lang böse, weil niemand auf ihn geschossen hat. Er war siebzehn. Jetzt ist er Bäcker und nicht mehr böse.
+~ Jules Remacle
+{wenn werk_tot}?? Er wartet seit sechs Jahren auf diese Antwort. Was schreibst du ihm?
+{wenn !werk_tot}?? Ein Blatt Papier hast du noch. Was schreibst du zurück?
+{wenn werk_tot}? Die Wahrheit. {schuld -1, nerven +2} -> wahr
+{wenn werk_tot}? „Es ging sehr schnell. Er hat nichts gemerkt.“ {nerven +1} -> gnade
+{wenn !werk_tot}? Dass es stimmt, was sein Bruder erzählt, und wie laut er gerufen hat. {schuld -1} -> ladens
+{wenn !werk_tot}? Dass du dich über die Schulter freust. {nerven -1} -> schulter
+:wahr
+> Du schreibst drei Seiten und schickst sie ab. Es kommt keine Antwort. Aber jedes Jahr im Mai kommt eine Postkarte ohne Text, vorn darauf ein Hügel, auf dem Kühe stehen.
+-> ende
+:gnade
+> Er antwortet mit einem einzigen Satz: Danke, meine Mutter hat es gelesen. Von sich selbst schreibt er nichts.
+-> ende
+:ladens
+> Im Herbst kommt ein Foto. In einer Bäckerei in Lüttich hängt zwischen dem Kreuz und der Preistafel dein Brief, unter Glas. Davor steht ein dicker Mann mit weißen Armen und zeigt darauf.
+-> ende
+:schulter
+> Er schreibt zurück, es werde regnen. Am Donnerstag regnet es in Berlin. Du fängst an, dich danach zu richten.
+` },
+{ id: 'maurice46', ort: 'Post aus Frankreich', art: 'folge', zeit: '1946-05..1951', wenn: 'held = hannes & hannes.lebt & !bei.haft', t: `
+= brief
+@ kueche +tisch | odile46 l +brief | kaefig 66 60 s50
+~ Cher Monsieur, ich lerne Deutsch in der Schule, weil ich wissen will, was Sie damals auf der Straße gesagt haben, wenn Sie nicht rufen durften. Ich kann jetzt schon alle schlimmen Wörter.
+~ Maurice lebt. Er ist für einen Kanarienvogel hundert Jahre alt. Er hat seit Paris nicht gesungen, vier Jahre lang. Am 25. August 1944 haben um Mitternacht die Glocken geläutet, und da hat er angefangen, mitten in der Nacht, und erst zum Frühstück wieder aufgehört.
+{wenn strasse_lustig}~ Herr Lustig ist bei uns im Dorf geblieben. Er hat vier Jahre in Großmutters Scheune gewohnt, und wenn einer Zahnweh hatte, ist er im Dunkeln hingegangen. Ohne Bohrer, nur mit der Zange. Niemand hat ihn verraten. Großmutter sagt, ein Dorf mit guten Zähnen verrät keinen Zahnarzt.
+{wenn strasse_ohne}~ Nach Herrn Lustig haben wir gesucht. Er ist nach Paris zurückgegangen, zu Fuß, mit dem Kinderwagen. Im Juli 1942 hat ihn die Polizei geholt, mit den anderen Juden. Der Kinderwagen stand noch im Hof, mit dem Bohrer. Großmutter hat ihn abgeholt. Er steht bei uns, falls doch noch jemand kommt.
+{wenn !strasse_lustig & !strasse_ohne}~ Herrn Lustig haben wir auf der Straße verloren und nie wiedergefunden. Großmutter sieht jedem Kinderwagen nach.
+~ Odile Perrin
+?? Unten auf dem Blatt ist noch Platz. Odile hat hineingeschrieben: Bitte antworten Sie auf Deutsch, ich muss üben. Was schreibst du?
+? Alles, was du damals auf der Straße nicht sagen durftest. {nerven -1, schuld -1}
+?> Du brauchst vier Seiten. Sie schickt sie zurück, mit roter Tinte. Du hast elf Kommas vergessen, und unter dem letzten Satz steht: Sehr gut.
+? Drei Zeilen über das Wetter. {nerven +1}
+?> Sie antwortet, das Wetter habe sie verstanden. Ob es noch etwas anderes gebe. Du lässt den Brief lange liegen, und dann schreibst du doch noch einen.
+` },
+{ id: 'kaffee47', ort: 'Post aus New York', art: 'folge', zeit: '1947-01..1951', held: 'alle', wenn: 'bar_papier & !bei.haft', t: `
+@ kueche +tisch | kiste 40 80 s60 | du r nah +brief
+> Ein Paket aus New York, zehn Pfund, dreimal verschnürt. Darin sind zwei Dosen Kaffee, ein Paar Damenhandschuhe und ein Brief ohne Anrede.
+~ [held = hannes ? Sie | Der Pilot mit Ihrem Namen] hatte in Lissabon zwölf Minuten Zeit und hat eine davon mir gegeben. Meine Mutter ist am 28. Juni 1940 über die Grenze gekommen, zwei Tage bevor das Papier nicht mehr galt. Sie hat in New York noch sechs Jahre gelebt. Sie hat jeden Tag über den Kaffee geschimpft.
+~ Von denen, die mit ihr in der Sybelstraße gewohnt haben, hat keiner ein Papier bekommen. Ich habe nachgefragt. Das Haus steht noch.
+~ Ich weiß nicht, wie man sich für so etwas bedankt. Der Kellner hat gesagt, mit Zucker.
+?? Ganz unten liegt noch eine Tüte. Zwei Pfund Zucker, das ist auf dem schwarzen Markt eine Monatsmiete. Was machst du damit?
+? Kaffee kochen für das ganze Haus, mit Zucker. {ruf_truppe +1, nerven -2}
+?> Es dauert genau zwölf Minuten, dann ist alles ausgetrunken. Im Treppenhaus riecht es noch am nächsten Tag danach, und Leute aus dem Nebenhaus bleiben vor der Tür stehen.
+? Den Zucker verkaufen und zur Sybelstraße gehen. {geld +2, wissen +1}
+?> An der Haustür sind sieben Klingelschilder neu. Ein Mann macht auf und fragt, ob du von der Wohnungsverwaltung kommst. Nein, sagst du. Du wolltest nur sehen, wie es ist, wenn jemand aufmacht.
+` },
+{ id: 'fred46', ort: 'Berlin', art: 'folge', zeit: '1946-03..1949', held: 'alle', wenn: 'bar_brief & !bei.haft & !bei.fern', t: `
+@ treppe | fred46 l nah schiff | du r nah
+> Vor der Tür steht ein amerikanischer Soldat mit einem Berliner Gesicht. Er spricht Deutsch wie jemand, der es sechs Jahre lang nur geträumt hat.
+fred46: Ich suche den Flieger aus Lissabon. Ich bin Fred. Eigentlich Friedrich. Ich habe ihm im Juni 1940 einen Brief mitgegeben, an meine Eltern in Moabit.
+{wenn held != hannes}> Du sagst ihm, wer du bist und dass Hannes tot ist. Er nimmt das Käppi ab und will gehen. Dann fällt ihm etwas ein, und er bleibt.
+> Er zieht ein Formular vom Roten Kreuz aus der Tasche. Fünfundzwanzig Wörter durfte man damals schreiben. Sein Vater hat zweiundzwanzig gebraucht: Brief erhalten. Flieger brachte ihn. Haben ihm Schirm geschenkt. Mutter lacht wieder. Iss ordentlich. Wir reisen bald. Bleib wo du bist. Vater.
+fred46: Das ist vom November 1941. Danach kam keiner mehr. Ich weiß, wohin sie gereist sind. Ich wollte nur wissen, ob das mit dem Lachen stimmt.
+?? Hinter dir in der Ecke steht der Schirm, schwarz, mit einem Griff aus Horn. Was tust du?
+? Ihm den Schirm geben. {schirm46, nerven -1, ruf_grund +1}
+?> Er spannt ihn auf, im Treppenhaus, das bringt Unglück. Er bleibt eine Weile darunter stehen. Dann sagt er, er rieche nach Pfeife, und das stimmt. Dabei hat in dieser Wohnung nie jemand Pfeife geraucht.
+? Ihm erzählen, was er für ein Gesicht gemacht hat, der Vater, im Treppenhaus. {nerven +1, wissen +1}
+?> [held = hannes ? Du erzählst es ihm zweimal, wie er im Stehen gelesen hat und sich dann doch setzen musste. | Hannes hat es oft erzählt, du kannst es auswendig: wie er im Stehen gelesen hat und sich dann doch setzen musste.] Fred will wissen, auf welcher Stufe. Ihr geht hin und seht nach. Es ist die vierte.
+` },
+{ id: 'arkwright46', ort: 'Post aus Whitby', art: 'folge', zeit: '1946-04..1952', wenn: 'wasser_name & held = hannes & hannes.lebt & !bei.haft', t: `
+@ stube abend +tisch | du ml nah +brief
+> Church Street 14, Whitby, Wolle und Knöpfe. Du hast die Adresse durch den ganzen Krieg getragen, ohne sie ein einziges Mal aufzuschreiben. Jetzt nimmt die Post wieder Briefe nach England an.
+{wenn wasser_allein}?? Arkwrights Mutter hat damals ein Telegramm bekommen, dass er tot ist. Wie es war, stand nicht darin. Du weißt es. Schreibst du ihr?
+{wenn wasser_beide}?? Ob er noch lebt, weißt du nicht. Der Krieg hat danach noch fünf Jahre gedauert. Was schreibst du?
+{wenn wasser_allein}? Ja. Alles, auch was er gepfiffen hat. {arkwright_brief #brief, schuld -2, nerven +1} -> mutter
+{wenn wasser_allein}? Nein. Du schreibst nur die Adresse auf einen Umschlag. {schuld +1} -> umschlag
+{wenn wasser_beide}? „Sie sitzen auf meinem Handschuh. Leben Sie noch?“ {nerven -1} -> tom
+{wenn wasser_beide}? Nichts. Du kaufst dir ein Paar Handschuhe. {geld -1} -> nichts
+:mutter
+@ kaufhaus | edith46 l nah barhaupt +brief
+> Nach drei Wochen kommt ein weiches Paket. Handschuhe, grau, sehr dick, mit einem Muster, das es nur in Whitby gibt.
+~ Ich habe Ihren Brief dem Pfarrer gegeben, damit er ihn mir vorliest, ich konnte die Brille nicht finden. Er hat bis zur Hälfte gelesen. Dann habe ich die Brille doch gefunden.
+~ Er hat also gewusst, dass jemand da ist. Das wollte ich immer nur wissen. An den Mustern erkennt man bei uns, aus welchem Haus einer kommt, wenn ihn das Meer bringt. Tragen Sie sie.
+-> ende
+:umschlag
+> Der Umschlag liegt in der Schublade bei den anderen. Er ist frankiert. Manchmal nimmst du ihn heraus und wunderst dich, wie leicht er ist.
+-> ende
+:tom
+@ kaufhaus | tom46 l nah barhaupt lacht +brief
+> Nach drei Wochen kommt ein weiches Paket. Ein linker Handschuh, ohne den rechten.
+~ [wasser_england ? Ich bin danach noch zwei Jahre geflogen und dann Lehrer geworden. | Ich war danach vier Jahre lang euer Gast, in Schlesien. Die Suppe war dünn, die Bibliothek erstaunlich gut.] Mutter glaubt noch immer, ich hätte in einem Büro gesessen. Ich verkaufe jetzt Knöpfe. Den rechten bekommen Sie, wenn Sie ihn abholen.
+{wenn wasser_pfeife}~ PS: Sie haben damals den Kopf geschüttelt, und ich habe nicht gepfiffen. Meine Frau fragt mich bis heute, warum. Ich glaube, es war einfach zu kalt, um allein gerettet zu werden.
+{wenn wasser_pfiff}~ PS: Haben Sie die Pfeife noch? Ich pfeife jetzt sonntags Fußball und könnte sie brauchen. Nein, behalten Sie sie.
+-> ende
+:nichts
+> Es sind gute Handschuhe, aus Leder. Sie werden nie richtig warm.
+` },
+{ id: 'finch46', ort: 'Post aus Coventry', art: 'folge', zeit: '1946-02..1951', wenn: 'brand_leute & held = hannes & hannes.lebt & !bei.haft & !bei.england', t: `
+@ hof | kiste 40 84 s70 | du r nah mantel +brief
+> Der Postbote trägt das Paket nicht hinauf. Er lässt es im Hof stehen und reibt sich den Rücken. Es ist so groß wie ein Schuhkarton und wiegt vierzehn Kilo.
+{wenn brand_wahr}~ An den Mann aus Berlin, der mich ausgegraben hat.
+{wenn brand_luege}~ An den Holländer in Berlin.
+{wenn !brand_wahr & !brand_luege}~ An den Herrn mit den drei blutigen Fingern.
+~ Ich höre, bei Ihnen sieht es jetzt aus wie bei uns. Ich bin wieder im Geschäft, Eisenwaren, neues Dach. Bei Ihnen soll man keinen Nagel bekommen. Anbei fünftausend Stück, drei Zoll. Bezahlen können Sie mich, wenn Sie das nächste Mal vorbeikommen. Bitte bei Tag und durch die Tür.
+~ Sie haben sich Zeit gelassen, junger Mann. Aber Sie sind gekommen.
+~ H. Finch
+> Um dich herum steht schon das halbe Haus. In Berlin klopfen sie seit einem Jahr krumme Nägel gerade, abends, auf der Türschwelle.
+?? Fünftausend gerade Nägel. Was machst du damit?
+? Sie im Hof verteilen, jedem eine Handvoll. {ruf_truppe +2}
+?> Eine Woche lang hämmert die ganze Straße. Jemand fragt, woher sie sind. Aus Coventry, sagst du. Eine Weile hämmert dann niemand. Dann fängt einer wieder an.
+? Einen davon über die Tür schlagen und die anderen gut verkaufen. {geld +2}
+?> An dem Nagel hängt seitdem ein Löffel, das versteht kein Besuch. Vom Rest kaufst du Glas für zwei Fenster.
+` },
+{ id: 'socke47', ort: 'Berlin', art: 'folge', zeit: '1946-11..1951', wenn: 'zimmer_socke & held = hannes & hannes.lebt & !bei.haft & !bei.fern & !bei.england', t: `
+@ kueche +tisch | horcher47 l nah barhaupt | du r nah
+> Ein Herr in englischem Zivil steht in deiner Küche. Er spricht wie jemand aus Charlottenburg, der lange fort war. Er setzt sich nicht hin. Er bittet dich, etwas zu sagen, irgendetwas.
+held: Was denn zum Beispiel?
+> Er macht die Augen zu und lacht.
+horcher47: Ja. Das ist er. Verzeihen Sie. Ich habe Sie drei Wochen lang gehört und nie gesehen. Ich saß im Keller, mit den Kopfhörern. Und dann war auf einmal alles sehr weit weg. Wie durch Wolle.
+> Er legt eine Socke auf den Tisch, Größe dreiundvierzig, gestopft. Er hat sie damals behalten dürfen. Beweismittel, hat er dem Major gesagt.
+horcher47: Wissen Sie, was an dem Tag war? Ich hatte Nachricht aus Berlin. Meine Mutter. Ich saß da unten und sollte aufschreiben, was Deutsche reden. Und einer von euch hat mir das Zuhören erspart.
+?? Er hat die Hand noch auf der Socke. Was sagst du?
+? „Kaffee?“ {nerven -1, ruf_truppe +1}
+?> Er bleibt bis in die Nacht. Er kennt dich besser als die meisten, er weiß, dass du im Schlaf Vergaser zerlegst. Du erfährst, wie seine Mutter hieß. Elsa.
+? „Und was haben wir sonst so geredet?“ {wissen +2}
+?> Er sagt es dir, drei Stunden lang, fast wörtlich. Es ist sehr viel über Essen dabei. Und einmal hat Haberl nachts gefragt, was mit den Juden sei, die man fortbringt. Es hat keiner geantwortet. Auch das steht auf der Platte: vier Sekunden Stille.
+` },
+{ id: 'rezept47', ort: 'Post aus Toulouse', art: 'folge', zeit: '1946-10..1951', held: 'alle', wenn: 'rezept_gekocht & !bei.haft', t: `
+@ kueche +tisch | ferrand40 l nah froh +zeitung | du r nah
+> Madame Ferrand aus Toulouse schickt eine Seite aus einer Zeitung und dazu einen Zettel, auf dem nur drei Ausrufezeichen stehen. Es ist die Kochseite. Die Leser haben das beste Familienrezept der Region gewählt.
+~ Erster Preis: Madame B. aus Valence, Huhn im Teig. Das Rezept brachte ihr Mann im Winter 1941 von einer Dienstreise mit. Er war bei der Eisenbahnpolizei und wollte nie sagen, von wem er es hatte.
+> Darunter stehen die Zutaten. Du kennst sie noch. So viele Eier, so viele Hühner, so viele Tassen Mehl. Am Rand hat Madame Ferrand mit Bleistift dazugeschrieben: Jäger. Bomber. Transporter.
+?? In Valence backt sonntags jemand den Flugplatz Francazal, mit einem Orden aus Papier darüber. Was tust du?
+? Ihr schreiben, was sie da backt. {wissen +1, nerven -1}
+?> Sie antwortet auf einer Postkarte. Sie habe sich immer gewundert, warum es für vierzehn Personen sei. Ihr Mann lese die Karte gerade zum dritten Mal und habe rote Ohren.
+? Es nachkochen. {geld -1, nerven -1}
+?> Du bekommst ein halbes Huhn und zwei Eier zusammen. Es wird ein sehr kleiner Flugplatz. Er schmeckt etwas trocken.
+` },
+{ id: 'anders45', ort: 'Berlin', art: 'folge', zeit: '1945-07..1950', wenn: 'stott_gelernt & held = hannes & hannes.lebt & !bei.haft & !bei.fern & !bei.england', t: `
+@ strasse +schutt | anders45 l nah barhaupt | du r mantel
+> Ein junger Mann ohne linken Arm wartet vor deinem Haus. In der rechten Hand hält er etwas sehr Kleines. Er sagt immer noch Herr Hauptmann.
+anders45: Dreimal, Herr Hauptmann. Bei Smolensk, bei Radom und zuletzt an der Mosel, Weihnachten vierundvierzig. Jedes Mal eine schöne Wiese. Ich hatte sie mir vorher ausgesucht.
+> Es ist ein Fingerhut. Er gehörte der Kantinenwirtin von Gatow.
+anders45: Beim dritten Mal stand in den Papieren schon wieder „Kondenswasser“. Da ist einer von der Division gekommen und hat alle Wasserberichte des Geschwaders nebeneinandergelegt. Es waren neun. Den Wart haben sie erschossen, der war aus Bottrop. Mich nicht, ich lag schon im Lazarett.
+?? Er stellt den Fingerhut auf die Mauer zwischen euch. Er hat ihn seitdem keinem gezeigt. Was sagst du zu ihm?
+? „Das habe ich Ihnen nicht beigebracht. Die Rechnung kommt zu mir.“ {fingerhut45, schuld +2, nerven +1}
+?> „Nein“, sagt er. „Sie haben gesagt: Einmal geht das. Oder zweimal.“ Ihr seht euch den Fingerhut an. Nach einer Weile fängt es an zu regnen, und er läuft voll.
+? „Wie hieß der Wart?“ {fingerhut45, wissen +1, nerven +1}
+?> „Gerhard Kowalke.“ Er sagt es, als hätte er die ganze Zeit darauf gewartet, dass jemand fragt. Ihr schreibt zusammen einen Brief nach Bottrop. Den schwierigsten Satz schreibt er selbst, mit der rechten Hand. Er war Linkshänder.
+` },
+{ id: 'helga46', ort: 'Berlin', art: 'folge', zeit: '1946-02..1950', held: 'alle', wenn: 'marken_kind & !bei.haft & !bei.fern', t: `
+@ kueche +tisch | helga46 ml nah sitzt | beamtin46 l +buch | du r nah
+> Helga hat den Krieg überlebt, zuletzt auf einem Bauernhof hinter Nauen. Sie ist elf und isst sehr schnell. Heute sitzt eine Frau von der Jüdischen Gemeinde in der Küche. Sie sucht Kinder, die einmal anders hießen.
+beamtin46: Weißt du noch, wie du früher geheißen hast?
+helga46: Helga. Ich bin aus Stettin.
+> Sie sagt es genauso, wie ihr es geübt habt, Abend für Abend, im Winter 1940. Die Frau sieht dich an. Du bist der einzige Mensch, der den anderen Namen noch weiß. Du hast ihn damals einmal gehört, an der Tür.
+?? Das Mädchen sieht auf ihren Teller. Sie hat fünf Jahre gebraucht, um Helga zu werden. Was tust du?
+? Ihr den Namen sagen, jetzt. {helga_name, nerven +1, schuld -1}
+?> „Miriam“, sagst du. Sie kaut weiter. Dann holt sie aus der Schublade den Löffel, mit dem sie gekommen ist, und dreht ihn um. Hinten sind zwei Buchstaben eingeritzt. Den ersten hat sie nie verstanden.
+? Ihr den Namen aufschreiben, für später. {helga_name, wissen +1}
+?> Der Umschlag liegt zwei Tage lang neben ihrem Teller. Am dritten Morgen ist er offen. „Darf ich beide?“, fragt sie.
+` },
+{ id: 'manolis46', ort: 'Post aus Kreta', art: 'folge', zeit: '1946-05..1952', wenn: 'kreta_gewarnt & held = hannes & hannes.lebt & !bei.haft', t: `
+@ amt | postler46 l schirm +brief | kiste 44 84 s60 | du r mantel
+{wenn niemand_name}> Ein Paket aus Griechenland liegt seit drei Wochen auf dem Postamt. Man hat dich gerufen, weil auf dem Zettel im Paket das Wort „Tempelhof“ steht und du der einzige Flieger im Bezirk bist. Die Anschrift lautet: An Niemand. Berlin.
+{wenn !niemand_name}> Ein Paket aus Griechenland liegt seit drei Wochen auf dem Postamt. Man hat dich gerufen, weil auf dem Zettel im Paket das Wort „Tempelhof“ steht und du der einzige Flieger im Bezirk bist. Die Anschrift lautet: An Giannis, den Deutschen mit den Ziegen.
+postler46: Zustellen kann ich das so nicht. Sind Sie das?
+{wenn niemand_name}?? In der Dienstvorschrift steht, dass sich der Empfänger ausweisen muss. Als Niemand. Was sagst du ihm?
+{wenn !niemand_name}?? In der Dienstvorschrift steht, dass sich der Empfänger ausweisen muss. Was sagst du ihm?
+? Die ganze Geschichte. {niemand_brief, nerven -2} -> auf
+?> Er hört zu, bis die Schlange hinter dir auf die Straße reicht. Dann stempelt er: „Empfänger persönlich bekannt“.
+? „Fragen Sie die Ziegen.“ {niemand_brief, nerven -1} -> auf
+?> Er überlegt, ob das eine Beleidigung ist. Dann riecht er an dem Paket, und es überzeugt ihn.
+:auf
+@ kueche +tisch | flasche 40 70 s50 | du r nah +brief
+> Eine Flasche Öl, grün wie ein Teich, ein Käse und ein Brief. Den Brief hat der Lehrer geschrieben, auf Deutsch, mit einem Wörterbuch.
+{wenn niemand_alle}~ Wir waren einundvierzig in der Höhle. Jetzt sind wir vierundfünfzig. Ich schreibe Ihnen die Namen der neuen Kinder auf. Es ist ein Giannis dabei, und eines wollte seine Mutter Oútis nennen, aber der Pope hat es verboten.
+{wenn !niemand_alle}~ Von denen, die in dieser Nacht mit Ihnen gegangen sind, leben alle bis auf einen, der alt war. Von denen, die geblieben sind, stehen die Namen auf dem Stein. Manólis sagt, Sie sollen kommen und den Stein ansehen. Und danach essen.
+{wenn niemand_pistole}~ Ihre Pistole hat Manólis im Mai 1945 in den Brunnen geworfen, zu seiner alten Flinte. Er sagt, sie sollen das unter sich ausmachen.
+~ Er fragt, ob man bei Ihnen weiß, wer es war. Er sagt, hier wissen es alle: Niemand.
+` },
+{ id: 'kiwi46', ort: 'Post aus Neuseeland', art: 'folge', zeit: '1946-03..1952', wenn: 'maleme_nz & held = hannes & hannes.lebt & !bei.haft', t: `
+@ stube +tisch | kiste 40 80 s60 | du r nah +brief
+> Das Paket war vier Monate unterwegs. Fünf Dosen Butter, ein Fruchtkuchen aus Blech, jedenfalls klingt er so, und eine Fotografie: ein Mann mit einem Hut und ungefähr zweihundert Schafen.
+~ Dear Pilot, das Rote Kreuz hat ein Jahr gebraucht, bis es Sie hatte. Ich bin der mit dem Loch im Bauch, ganz hinten. Ich habe Sie gefragt, ob es weit ist, und Sie haben den Daumen gehoben. Das war gelogen, aber es hat geholfen.
+~ Der Junge neben mir hieß Seppi, aus Garmisch. Er hat mir die ganze Zeit die Flasche gehalten. Dabei hatte er selbst keine Hand mehr frei, die andere war weg. Wissen Sie, ob er noch lebt? Ich hätte zweihundert Schafe und niemanden, der melken kann.
+?? Du weißt, dass er in Athen im Lazarett lag, mehr nicht. Was tust du?
+? Nach Garmisch schreiben, an alle, die Josef heißen. {wissen +1, nerven -1}
+?> Es sind sechsundzwanzig. Der einundzwanzigste schreibt zurück, mit links. Zwei Jahre später bekommst du eine Fotografie: zwei Männer mit Hut und ungefähr dreihundert Schafen.
+? Die Butter öffnen und zurückschreiben: Es war gar nicht so weit. {nerven -2}
+?> Er antwortet nach acht Monaten. Von ihm aus gesehen, schreibt er, sei alles weit. Man gewöhne sich daran, zu winken.
 ` },
 { id: 'itziar_brief', art: 'folge', zeit: '1946..1952', wenn: 'itziar.lebt', t: `
 = brief

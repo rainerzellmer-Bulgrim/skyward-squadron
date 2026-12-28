@@ -434,7 +434,7 @@ function tu(S, a) {
     case 'zaehl': if (r[0] === 'halt') S.z.halt = n[1]; else if (r[0] === 'an') S.z.an = 1; else if (r[0] === 'aus') S.z.an = 0; else S.z.n = Math.min(S.D.zaehl.bis - 1, S.z.n + n[0]); break; case 'kommt': kommt(S, r[0], n[1], n[2]); break; case 'brennt': brennt(S, n[0]); break; case 'mond': S.mond_ = n[0]; break;
     case 'zug': if (r[0] === 'hin') { for (const m of gaeste(S)) if (abst(m, S.held) < 330) m.hin = [n[1] + (m.nr % 5 - 2) * 13, n[2] + (m.nr % 3 - 1) * 13]; } else S.gfolgt = r[0] === 'folgt' ? 1 : 0; break; case 'egon': if (r[0] === 'da') S.egon.da = 1; else { S.egon.fort = 1; S.held.zieht = 0; } break;
     case 'hinlegen': case 'auf': for (const m of S.leute) if (m.trupp === rest) { m.liegt = w === 'hinlegen' ? 1 : 0; if (m.liegt) { m.a += zuf2(S) * .9; m.pfad = null; m.zustand = 'wacht'; } } break;
-    case 'losreissen': reisstLos(S, kindVon(S, n[0]), n[1], n[2]); break; case 'ohnesie': for (const m of losKinder(S)) m.fort = 1; break; case 'bombe': S.bomben.push({ art: 'granate', x: n[0], y: n[1], z: 0, t: 0, lunte: n[2] || 2.6 }); fx(S, 'heult', n[0], n[1]); break; case 'aufsehen': S.wa.auf = klemm(/^[+-]/.test(r[0]) ? S.wa.auf + n[0] : n[0], 0, 1); delete S.w.halt_; break; case 'folger': folgerLos(S); break; case 'gast': S.wa.gast = r[0] === 'an' ? 1 : 0; S.wa.duck = S.wa.gast; S.wa.luft = 1; break; case 'vornsitz': S.wa.vorn = 1; break; case 'wagen': S.held.a = n[0] * Math.PI / 180; S.wa.v = 0; break; case 'licht': S.wa.licht = r[0] === 'an' ? 1 : 0; break; case 'schlag': for (const m of kinder_(S)) m.mut = Math.max(0, (m.mut ?? .85) - n[0] * (S.lied.an ? .5 : 1) * (.7 + zuf(S) * .6)); fx(S, 'schlag', S.held.x, S.held.y, { k: n[0] }); break; case 'faellt': (S.neigt ??= []).push({ r: n.slice(0, 4), h: n[4], t: n[5], T: n[5] }); fx(S, 'knackt', (n[0] + n[2]) / 2, (n[1] + n[3]) / 2); break;
+    case 'losreissen': reisstLos(S, kindVon(S, n[0]), n[1], n[2]); break; case 'ohnesie': for (const m of losKinder(S)) m.fort = 1; break; case 'bombe': S.bomben.push({ art: 'granate', x: n[0], y: n[1], z: 0, t: 0, lunte: n[2] || 2.6 }); fx(S, 'heult', n[0], n[1]); break; case 'aufsehen': S.wa.auf = klemm(/^[+-]/.test(r[0]) ? S.wa.auf + n[0] : n[0], 0, 1); delete S.w.halt_; break; case 'folger': folgerLos(S); break; case 'gast': S.wa.gast = r[0] === 'an' ? 1 : 0; S.wa.duck = S.wa.gast; S.wa.luft = 1; break; case 'vornsitz': S.wa.vorn = 1; break; case 'wagen': S.held.a = n[0] * Math.PI / 180; S.wa.v = 0; break; case 'licht': S.wa.licht = r[0] === 'an' ? 1 : 0; break; case 'schlag': for (const m of kinder_(S)) m.mut = Math.max(0, (m.mut ?? .85) - n[0] * (S.lied?.an ? .5 : 1) * (.7 + zuf(S) * .6)); fx(S, 'schlag', S.held.x, S.held.y, { k: n[0] }); break; case 'faellt': (S.neigt ??= []).push({ r: n.slice(0, 4), h: n[4], t: n[5], T: n[5] }); fx(S, 'knackt', (n[0] + n[2]) / 2, (n[1] + n[3]) / 2); break;
     case 'flieh': for (const m of S.leute) if (m.trupp === rest && da(m)) m.zustand = 'flieht'; break;
     case 'stuerz': hebe(S, [n[0], n[1], n[2], n[3], n[4] || 20, 1, STOFF.schutt], 1); fx(S, 'stuerz', (n[0] + n[2]) / 2, (n[1] + n[3]) / 2, { b: n[2] - n[0], h: n[3] - n[1] }); break;
     case 'kam': { const m = S.kam.find(q => q.id === r[0]); if (r[1] === 'weg') m.fort = 1; else { m.fort = 0; m.px = n[1]; m.py = n[2]; if (r[3] === 'gleich') { m.x = n[1]; m.y = n[2]; } if (r[4]) m.a0 = n[4]; } break; }
@@ -3956,14 +3956,14 @@ held: Die schießen nicht mehr.
 kluge40: Wenn da nachher einer rauskommt, Wieland, dann ist das deiner.`,
   },
 };
-/* ===== Einsatz „Siebzehn Meter tiefer“, Eben-Emael, 10. Mai 1940, gegen sechs Uhr =====
+/* ===== Einsatz „Siebzehn Meter tiefer“, Eben-Emael, 10. Mai 1940, am Vormittag =====
    Belegt: Durch die aufgesprengten Scharten stiegen Trupps in die Werke Maastricht 1 und 2 und schossen in die Treppenhäuser hinunter. Unten verschloss die Besatzung den Zugang: zwei schwere Stahltüren, dahinter eiserne Träger in Nuten, zwischen den Türen Sandsäcke. An den Türen sprengten die Deutschen mit Hohlladungen.
    Weiter hinein kamen sie nicht, die Festung ergab sich erst am 11. Mai gegen 12.30 Uhr, als draußen das Pionierbataillon 51 stand. In den Gängen saßen etwa 750 Mann. (Wikipedia „Battle of Fort Eben-Emael“, tracesofwar.com „Bunker Maastricht 1“.)
    Erfunden: Hannes, Kluge, Noack, der Kanonier Jules Remacle und sein Bruder Lambert, das Gespräch durch die Tür und der Takt der Träger. Für das Werk 26 ist nicht überliefert, dass jemand hinabstieg.
    Drei Teile der Karte: Geschützraum (unten), Treppenhaus, Gang mit der Stahltür (oben). An der Tür kann man HORCHEN: Fünfzehn Sekunden lang setzen sie dahinter Träger ein, fünfzehn holen sie neue. Der Zünder braucht zwölf. Wer die Tür sprengt und wann, ist seine Sache; dass die zweite Tür hält, steht fest. */
 const liegt40_ = (id, x, y, a, o = {}) => ({ id, waffe: 'k98', tracht: 'belg40m', fried: 1, fix: 1, liegt: 1, lage: 'liegt', x, y, a, ...o });
 EINSAETZE.werk = {
-  id: 'werk', name: 'Siebzehn Meter tiefer', ort: 'Fort Eben-Emael, im Innern', wann: '10. Mai 1940, gegen sechs Uhr', mond: [.34, .34, 9], schwer: 'verwundet',
+  id: 'werk', name: 'Siebzehn Meter tiefer', ort: 'Fort Eben-Emael, im Innern', wann: '10. Mai 1940, am Vormittag', mond: [.34, .34, 9], schwer: 'verwundet',
   zonen: [[0, 0, 620, 640], [0, 700, 620, 1260], [0, 1320, 620, 1900]],
   fuer: L => ({ ...L.wenn('kalle.lebt & kalle_gelehrt') && { kalle_: 1 }, ...L.hat('dach_ruf') && { gerufen_: 1 } }),
   karte: {
@@ -4050,7 +4050,7 @@ EINSAETZE.werk = {
   rufe: { kamwund: ['noack: Aua. Schon wieder ich.'], kamaus: ['kluge: Einer liegt! Verbinden!'], wund: ['kluge: Wieland, du blutest!'], gefallen: ['noack: Der ist hin.'] },
   szenen: {
     jules: `
-@ keller nacht +schutt | jules40 m sitzt trauer | du l kniet
+@ keller nacht +schutt | jules40 m sitzt traurig | du l kniet
 > Es ist ein Kanonier, vielleicht zwanzig, mit einem Splitter in der Schulter. Er hält beim Verbinden so still, als dürfte er sonst nicht mehr mitmachen.
 jules40: Remacle, Jules. Aus Lüttich. Mein Großvater war Deutscher. Er hat es nie gern gesagt.
 {wenn gerufen_}jules40: Jemand hat „weg“ gerufen, durch das Loch. Da sind sie alle gelaufen. Alle bis auf mich, ich war zu langsam.
@@ -4145,7 +4145,6 @@ EINSAETZE.strasse = {
     { id: 'spricht', wann: ['nah 440 1340 210', 'nicht sperre_'], tu: ['sag lustig Herr Wieland, fragen Sie die Herren doch, ob hier ein Zug geht!', 'arg +.25', 'tipp akzent'] },
     { id: 'sperre', wann: ['nah 410 1372 66', 'nicht sperre_'], tu: ['merk sperre_', 'blatt sperre'] },
     { id: 'umweg', wann: ['oben 1290', 'nicht sperre_'], tu: ['merk sperre_', 'merk strasse_umweg', 'arg +.4', 'sag gend Hé! Vous là-bas! Halte!'] },
-    { id: 'fest', wann: ['merk strasse_fest'], tu: ['aus gefasst'] },
     { id: 'offen', wann: ['merk sperre_', 'oben 1240'], tu: ['punkt', 'rein v4', 'merk stuka_', 'ziel Kein Baum mehr. Bis zur Brücke', 'ende 330 bis zur Brücke', 'sag lustig Ab hier sind wir auf dem Teller.'] },
     { id: 'bombe1', wann: ['oben 960'], tu: ['bombe 640 720 3.4', 'bombe 470 640 4.2', 'sag held Bomben! In den Graben!'] }, { id: 'bombe2', wann: ['oben 740'], tu: ['bombe 250 470 3', 'bombe 610 420 3.8'] },
     { id: 'rad', wann: ['oben 600'], tu: ['rein pion', 'fort lustig', 'rein lustig2', 'ziel Über die Brücke, bevor sie gesprengt wird', 'ende 40 über die Loire', 'sag pion Dernier passage! In einer halben Minute geht sie hoch! Courez!'] },
@@ -4199,7 +4198,7 @@ gend40: Papiere.
 > Du hast einen Lagerausweis aus Colombes. Darauf steht: ressortissant ennemi, feindlicher Ausländer. Die Straße ist voll von Gerüchten über Deutsche in Nonnenkleidern, die den Fliegern winken.
 gend40: Sie sagen ja nichts, Monsieur. Von wo sind Sie?
 ?? Der Gendarm will hören, wie du sprichst. Hinter ihm steht ein Soldat mit dem Gewehr. Wie kommst du an ihm vorbei?
-? Die Wahrheit sagen: Deutscher, aus Berlin, auf der Flucht vor den Deutschen. {strasse_wahr} -> wahr
+? Die Wahrheit sagen: Deutscher, aus Berlin, auf der Flucht vor den Deutschen. {flucht_wahr} -> wahr
 {wenn strasse_fuhre}? Nichts sagen und auf Madame Perrin zeigen, die oben auf dem Karren sitzt. -> perrin
 {wenn !strasse_fuhre}? Odile auf den Arm nehmen und nichts sagen. -> odile
 ? Auf Französisch lügen: Elsässer, aus Straßburg. -> luege
@@ -4419,7 +4418,7 @@ bauer41: Germanós.
 > Es geht ganz leicht, er wiegt ja nichts. Die Flinte ist mit Draht geflickt, und im Lauf steckt eine einzige Patrone, für Wachteln.
 > Er setzt sich auf die Schwelle und sieht dich an, ohne ein Wort. Du nimmst ihm die Flinte weg und wirfst sie in den Brunnen. Man hört lange nichts, dann das Wasser.`,
     kalle: `
-@ dorf rauch | kalle ml sitzt verbunden nah | du mr nah
+@ dorf rauch | kalle ml sitzt verband nah | du mr nah
 kalle: Das Bein ist hin. Mach nicht so ein Gesicht, ich hab ja noch eins.
 > Er hat eine Gipsform aus dem Winter in der Brusttasche, die kleine Kuppel, die er dir schenken wollte. Sie ist nicht einmal angeschlagen. Von rechts kommen Stimmen, englische.
 kalle: Hau ab, Hannes. Du bist dreiundvierzig. Zu zweit sind wir so schnell wie eine Beerdigung.
@@ -4434,7 +4433,7 @@ kalle: Das hat noch nie einer geschafft.
 > Du legst zwei Äste über ihn und den Rest von einem Schirm. Er hebt die Hand, so weit es geht.
 kalle: Wenn du mit einem Sani kommst, bring auch was zu trinken mit. Und wenn nicht, dann auch.`,
     fremder: `
-@ dorf rauch | jaeger40 ml sitzt verbunden nah | du mr nah
+@ dorf rauch | jaeger40 ml sitzt verband nah | du mr nah
 > Unter der Fläche liegt ein Junge, neunzehn vielleicht. Er trägt den Sprunghelm noch, und er hält einen Stiefel in der Hand, seinen eigenen.
 jaeger40: Der Segler war voll. Zehn Mann. Ich glaub, ich bin der Einzige, der redet.
 ?? Der Junge kann kaum auftreten, und von rechts kommen englische Stimmen. Was tust du?
@@ -4520,7 +4519,7 @@ EINSAETZE.niemand = {
   rufe: { verloren: ['manolis: Panagía mou.'], entkommen: ['held: Weiter. Langsam.'] },
   szenen: {
     bekannt: `
-@ dorf nacht +zaun | bauer41 l nah alt lampe | du r nah
+@ dorf nacht +zaun | bauer41 l nah alt haelt +lampe | du r nah
 > Es ist der alte Mann mit der Vogelflinte. Er erkennt dich, bevor du etwas sagst. Diesmal hat er nur eine Öllampe.
 bauer41: Esý.
 > Du. So viel verstehst du. Er macht die Tür nicht zu. Er wartet.
@@ -4533,7 +4532,7 @@ bauer41: Esý.
 :geste
 > Einen Augenblick lang glaubt er, du meinst es selbst. Dann schaut er auf deine leeren Hände, und du siehst, wie er es begreift.`,
     fremd: `
-@ dorf nacht +zaun | bauer41 l nah alt lampe | du r nah
+@ dorf nacht +zaun | bauer41 l nah alt haelt +lampe | du r nah
 > Ein alter Mann macht auf, eine Handbreit. Dahinter siehst du eine Lampe und eine Vogelflinte. Er sieht deine Stiefel, und die Tür geht wieder zu.
 > Du legst die Hand dazwischen. Es tut weh.
 ?? Er hat Angst vor dir, und er hat recht damit. Du kannst kein Griechisch. Wie sagst du ihm, dass sie am Morgen kommen?
@@ -4550,7 +4549,7 @@ bauer41: Esý.
 :geste
 > Er hebt die Hände. Er glaubt, du meinst es selbst, jetzt, hier. Erst als du ihm deine leeren Taschen umdrehst, begreift er, dass du nicht drohst.`,
     flinte: `
-@ dorf nacht +zaun | bauer41 l nah alt lampe | du r nah
+@ dorf nacht +zaun | bauer41 l nah alt haelt +lampe | du r nah
 > Es ist der alte Mann, dem du die Flinte in den Brunnen geworfen hast. Er erkennt dich sofort. Er spuckt dir auf die Stiefel, sehr genau.
 ?? Er hat keinen Grund, dir zu glauben. In vier Stunden sind sie hier. Was tust du?
 ? Ihm deine Pistole geben, mit dem Griff voran. {versteht_, niemand_pistole} -> pistole

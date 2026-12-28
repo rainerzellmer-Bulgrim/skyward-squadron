@@ -71,7 +71,7 @@ EINSAETZE.niemand = {
   rufe: { verloren: ['manolis: Panagía mou.'], entkommen: ['held: Weiter. Langsam.'] },
   szenen: {
     bekannt: `
-@ dorf nacht +zaun | bauer41 l nah alt lampe | du r nah
+@ dorf nacht +zaun | bauer41 l nah alt haelt +lampe | du r nah
 > Es ist der alte Mann mit der Vogelflinte. Er erkennt dich, bevor du etwas sagst. Diesmal hat er nur eine Öllampe.
 bauer41: Esý.
 > Du. So viel verstehst du. Er macht die Tür nicht zu. Er wartet.
@@ -84,7 +84,7 @@ bauer41: Esý.
 :geste
 > Einen Augenblick lang glaubt er, du meinst es selbst. Dann schaut er auf deine leeren Hände, und du siehst, wie er es begreift.`,
     fremd: `
-@ dorf nacht +zaun | bauer41 l nah alt lampe | du r nah
+@ dorf nacht +zaun | bauer41 l nah alt haelt +lampe | du r nah
 > Ein alter Mann macht auf, eine Handbreit. Dahinter siehst du eine Lampe und eine Vogelflinte. Er sieht deine Stiefel, und die Tür geht wieder zu.
 > Du legst die Hand dazwischen. Es tut weh.
 ?? Er hat Angst vor dir, und er hat recht damit. Du kannst kein Griechisch. Wie sagst du ihm, dass sie am Morgen kommen?
@@ -101,7 +101,7 @@ bauer41: Esý.
 :geste
 > Er hebt die Hände. Er glaubt, du meinst es selbst, jetzt, hier. Erst als du ihm deine leeren Taschen umdrehst, begreift er, dass du nicht drohst.`,
     flinte: `
-@ dorf nacht +zaun | bauer41 l nah alt lampe | du r nah
+@ dorf nacht +zaun | bauer41 l nah alt haelt +lampe | du r nah
 > Es ist der alte Mann, dem du die Flinte in den Brunnen geworfen hast. Er erkennt dich sofort. Er spuckt dir auf die Stiefel, sehr genau.
 ?? Er hat keinen Grund, dir zu glauben. In vier Stunden sind sie hier. Was tust du?
 ? Ihm deine Pistole geben, mit dem Griff voran. {versteht_, niemand_pistole} -> pistole

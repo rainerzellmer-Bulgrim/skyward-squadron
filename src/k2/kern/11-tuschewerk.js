@@ -8,7 +8,7 @@
      @ werkstatt | august ml seite ohr | du r +lampe | motor 50 60 */
 const HUETE = 'stroh fes schieber schirm feld schiff haube haube0 zylinder homburg damenhut melone kopftuch schwester baske pelzmuetze helm pickel tellerhelm adrian verband barhaupt'.split(' ');
 const MIENEN = 'ernst froh zorn angst traurig muede lacht ruft spricht zu schlaf'.split(' ');
-const DINGE = 'eis faehnchen brief umschlag zeitung hut schluessel kanne lampe glas spritze koffer kamera schere gewehr buch kerze pinsel propeller geige stock flasche handschuh'.split(' ');
+const DINGE = 'eis faehnchen brief umschlag zeitung hut schluessel kanne lampe glas spritze koffer kamera schere gewehr buch kerze pinsel propeller geige stock flasche handschuh eimer'.split(' ');
 const PLATZ = { l: 17, ml: 34, m: 50, mr: 66, r: 83 }, WETTER = 'mondlos nacht abend regen schnee rauch brand birken fahne'.split(' ');
 /* Was sie tragen: [bis Jahr, Kleid und Hut], der letzte Eintrag gilt weiter */
 const MODE = {
@@ -32,6 +32,11 @@ function aussehen(L, p, d, nr = 0) {
 }
 /* Sachen im Bild: Bezugspunkt unten in der Mitte, Größe s in Prozent */
 const SACHE = {
+  cello: (k, s) => an(k, 0, 0, s, () => { // an einen Stuhl gelehnt, eine Saite fehlt
+    k.save(); k.rotate(.16); koerper(k, [[-26, -8], [-34, -26], [-22, -44], [-28, -64], [-12, -80], [12, -80], [28, -64], [22, -44], [34, -26], [26, -8], [0, -2]], .6, 2.6); strich(k, [[0, -78], [1, -138]], 7, 'gleich'); koerper(k, rund(0, -142, 7, 7, 8), .8, 1.8); for (const q of [-5, 1, 6]) strich(k, [[q * .6, -132], [q, -26]], 1, 'gleich', HL); strich(k, [[-10, -40], [10, -40]], 3, 'gleich', PAP); for (const q of [-14, 14]) strich(k, [[q, -34], [q * .8, -44], [q, -54]], 1.8, 'gleich', PAP); strich(k, [[0, -4], [0, 12]], 2, 'spitz'); k.restore(); }),
+  kaefig: (k, s) => an(k, 0, 0, s, () => { // Vogelbauer mit einem Kanarienvogel
+    quader(k, -30, -8, 60, 8, .7, 2); for (let i = 0; i < 9; i++) { const x = -27 + i * 6.75; strich(k, [[x, -8], [x, -54], [x * .62, -74], [0, -82]], 1.5, 'gleich'); } strich(k, [[-28, -40], [28, -40]], 1.6, 'gleich'); koerper(k, rund(0, -87, 5, 5, 8), 0, 1.8); strich(k, [[-20, -26], [20, -26]], 2.4, 'gleich'); koerper(k, [[-10, -28], [-20, -20], [-6, -26], [4, -28], [9, -36], [6, -43], [-1, -42], [-6, -36]], .06, 2); flaeche(k, rund(5, -39, 1.3, 1.3, 6)); strich(k, [[9, -38], [14, -37]], 2, 'spitz'); }),
+  flasche: (k, s) => an(k, 0, 0, s, () => { koerper(k, [[-15, 0], [-16, -46], [-7, -60], [-6, -82], [6, -82], [7, -60], [16, -46], [15, 0]], .7, 2.4); strich(k, [[-9, -8], [-10, -44]], 3, 'an', HL); quader(k, -5, -90, 10, 9, .3, 1.8); }),
   schildkroete: (k, s) => an(k, 0, 0, s, () => { // Riesenschildkröte von der Seite, Kopf nach links
     for (const [x, w] of [[-52, 15], [44, 16]]) { koerper(k, [[x - w, -34], [x - w - 2, -8], [x - w + 2, 0], [x + w, 0], [x + w - 1, -10], [x + w - 3, -36]], .5, 2.2); for (let i = 0; i < 4; i++) strich(k, [[x - w + 4 + i * 7, -3], [x - w + 5 + i * 7, 0]], 2, 'gleich'); }
     koerper(k, [[-66, -44], [-88, -56], [-104, -74], [-122, -78], [-134, -68], [-130, -58], [-112, -54], [-98, -40], [-78, -26], [-62, -28]], .34, 2.3); flaeche(k, rund(-121, -69, 2.6, 2.6, 7)); strich(k, [[-133, -63], [-120, -61], [-112, -62]], 1.6); for (let i = 0; i < 5; i++) strich(k, [[-96 + i * 7, -58 + i * 6], [-90 + i * 7, -44 + i * 5]], 1.2);
