@@ -159,8 +159,19 @@ einsaetze: {
     { g: .4, aus: 'erfroren', w: '', zahl: {}, t: 'Hinter dem Wrack ist Windschatten, da setzt du dich hin, nur bis die Leuchtkugel aus ist. Dann brennt noch eine. Der Schnee ist weich, und es wird ganz warm.' },
     { g: .5, aus: 'verwundet', w: 'behaelter_pistole', zahl: {}, t: 'Auf halbem Weg wird es hell, und du liegst einen Augenblick zu spät. Den Schlitten finden sie am Morgen. Er steht so, dass man ihn von beiden Seiten sieht, und keiner holt ihn.' },
     { g: .4, aus: 'gefangen', w: 'behaelter_hand, behaelter_haelfte', zahl: {}, t: 'Ihr habt gerade geteilt, da stehen zwei in Schneehemden hinter dir. Mitja redet auf sie ein, sehr schnell. Du verstehst kein Wort, nur einmal deinen halben Satz: „Umdrehen.“ Sie nehmen dich trotzdem mit. Aber keiner schlägt dich.' } ] },
+  tueren: { modul: 'boden', n: 'Von Tür zu Tür', art: 'Einsatz zu Fuß', wahl: ['Selbst mit dem Zettel losgehen.', 'Die Nacht nur erzählen lassen.'], laedt: 'Zwei Uhr früh. Sieben Namen auf einem Zettel, und an jeder Tür klebt ein Stern …', probe: { stn: 'vers' },
+    schluss: 'Im Leben von Hannes Wieland kommt diese Nacht am 26. Februar 1943, wenn er in Berlin Verfolgte versteckt.', meldet: 'tueren_marcus tueren_baer tueren_wolff tueren_levy tueren_levyallein tueren_baruch tueren_tor tueren_brief tueren_simon tueren_karte tueren_versprochen tueren_strasse tueren_zuhause tueren_britz tueren_keinplatz tueren_schupo tueren_verloren', raffer: [
+    { g: 1.6, aus: 'morgen', w: 'tueren_marcus, tueren_baer, tueren_levy, tueren_baruch, tueren_tor, tueren_brief, tueren_simon, tueren_schupo', zahl: { heil: 6, tueren: 7 }, t: 'Bis sechs klopfst du an sieben Türen. Edith Marcus und ihr Sohn schlafen beim Sargtischler hinter der Wand, Kurt Levy hinter den Kohlen, die drei Baers auf der Kegelbahn. Zwei Schwestern trennen sich die Sterne vom Mantel und fahren mit der ersten Bahn. Der alte Justizrat gibt dir einen Brief mit und bleibt. Ein Polizist sieht euch, und dann sieht er weg.' },
+    { g: 1.2, aus: 'morgen', w: 'tueren_marcus, tueren_wolff, tueren_baruch, tueren_brief, tueren_keinplatz', zahl: { heil: 4, tueren: 5 }, t: 'Du hast sechs Plätze und mehr Menschen als Plätze. Edith Marcus und ihr Sohn kommen beim Sargtischler unter, das Ehepaar Wolff unter der Kegelbahn. Um halb sechs steht noch jemand neben dir, und du weißt keine Tür mehr. Man gibt dir zum Abschied die Hand.' },
+    { g: 1.1, aus: 'morgen', w: 'tueren_marcus, tueren_levyallein, tueren_karte, tueren_simon, tueren_brief', zahl: { heil: 2, tueren: 5 }, t: 'An einer Tür glaubt man dir sofort. An einer anderen wartet eine Frau auf Post von ihrer Schwester und will nicht fort, solange keine kommt. Eine Ärztin zieht sich die Schuhe an und geht zum Dienst. Edith Marcus und ihr Sohn schlafen in dieser Nacht hinter einer Wand, beim Sargtischler.' },
+    { g: .8, aus: 'morgen', w: 'tueren_baer, tueren_versprochen, tueren_zuhause, tueren_brief, tueren_tor, tueren_baruch', zahl: { heil: 3, tueren: 5 }, t: 'Dreimal klopfen, Pause, einmal. Die Baers kommen zu dritt unter der Kegelbahn unter, das hattest du ihnen versprochen. Für die Letzten gibt es keinen Platz mehr, also nimmst du sie mit zu dir. Du sagst ihnen nicht, wie eng es ist.' },
+    { g: .7, aus: 'morgen', w: 'tueren_baruch, tueren_strasse, tueren_simon', zahl: { heil: 0, tueren: 4 }, t: 'Es ist sechs, und ihr steht noch auf der Straße, als die Lastwagen einbiegen. „Gehören Sie zusammen?“, fragt der in Schwarz. „Nein“, sagt eine Stimme neben dir. „Der hat uns nach der Uhrzeit gefragt.“' },
+    { g: .8, aus: 'gefasst', w: '', zahl: { heil: 0, tueren: 1 }, t: 'Nach der ersten Tür steht der Luftschutzwart im Flur und leuchtet dir ins Gesicht. Ob du hier wohnst, will er wissen. Du wohnst nicht hier.' } ] },
 },
 fakten: {
+  lene_zettel43: 'Lene hat der Gestapo beim Essen von den Lippen gelesen: Am 27. Februar 1943 holen sie alle.', tueren_marcus: 'In der Nacht vor der Fabrikaktion hast du Edith Marcus und ihren Sohn Peter zu einem Versteck gebracht.', tueren_baer: 'In der Nacht vor der Fabrikaktion hast du die drei Baers unter einer Kegelbahn versteckt.', tueren_wolff: 'In der Nacht vor der Fabrikaktion hast du das Ehepaar Wolff zu einem Versteck gebracht.', tueren_levy: 'In der Nacht vor der Fabrikaktion hast du Kurt Levy zu einem Versteck gebracht.', tueren_levyallein: 'Kurt Levy ist in der Nacht vor der Fabrikaktion allein losgegangen, weil du ihn gewarnt hast.',
+  tueren_baruch: 'Die Schwestern Hanna und Ilse Baruch sind am Morgen der Fabrikaktion mit der ersten Bahn entkommen.', tueren_tor: 'Du hast zwei Schwestern versprochen, um sechs am Tor von Osram auf ihre Mutter zu warten.', tueren_brief: 'Der Justizrat Löwenherz hat dir einen Brief an seine Tochter in Haifa gegeben.', tueren_simon: 'Du hast Dr. Frieda Simon gewarnt. Sie ist trotzdem zum Dienst gegangen, ins Jüdische Krankenhaus.', tueren_karte: 'Das Ehepaar Wolff ist geblieben, falls noch eine Karte kommt.', tueren_versprochen: 'Du hast den Baers versprochen, dass sie zusammenbleiben.',
+  tueren_strasse: 'Am 27. Februar 1943 um sechs hat jemand gesagt, er kenne dich nicht, und dich damit gerettet.', tueren_zuhause: 'In der Nacht vor der Fabrikaktion hast du die Letzten mit zu dir genommen.', tueren_britz: 'Du bist in der Nacht vor der Fabrikaktion mit einer Frau und ihrem Kind zu Fuß bis Britz gegangen.', tueren_keinplatz: 'In der Nacht vor der Fabrikaktion hast du jemandem gesagt, dass du keinen Platz mehr weißt.', tueren_schupo: 'Der Wachtmeister Grabowski hat dich in der Nacht vor der Fabrikaktion gesehen und weggesehen.', tueren_verloren: 'In der Nacht vor der Fabrikaktion ist jemand gefasst worden, der dir nachgegangen ist.', tueren_gefasst: 'In der Nacht vor der Fabrikaktion hat dich ein Luftschutzwart erwischt. In der Akte steht: Kohlenklau.', tueren_mutter: 'Am Morgen der Fabrikaktion hast du einer Frau auf dem Lastwagen gesagt, dass ihre Töchter fort sind.',
   behaelter_hand: 'Vor Cholm hast du mit einem Rotarmisten einen Abwurfbehälter umgedreht, den keiner von euch allein heben konnte.', behaelter_pistole: 'Vor Cholm hast du einen jungen Rotarmisten mit der Pistole für dich arbeiten lassen.', behaelter_fort: 'Vor Cholm lag ein Behälter zwischen dir und einem Rotarmisten. Du bist zurückgekrochen.', behaelter_leer: 'Du bist in Cholm mit leerem Schlitten zurückgekommen.', behaelter_verband: 'Vor Cholm hast du das Verbandzeug genommen, und der Russe das Brot.', behaelter_haelfte: 'Vor Cholm habt ihr zu zweit alles in zwei Hälften geteilt.',
   behaelter_vergraben: 'Vor Cholm liegen sechshundert Schuss im Boden, die ein Rotarmist und du zusammen vergraben habt.', behaelter_munition: 'Vor Cholm hat jeder von euch einen Kasten Munition mitgenommen.', behaelter_handschuh: 'Du hast dem Jungen vor Cholm Handschuhe hingeworfen.', behaelter_alles: 'Du hast dem Jungen vor Cholm nichts gelassen.', behaelter_gesagt: 'Du hast in Cholm erzählt, wer dir beim Heben geholfen hat.', behaelter_verschwiegen: 'In Cholm steht in den Akten, der halbe Behälter sei beim Aufschlag zerstört worden.',
   sechzig_klavier: 'In Stalingrad hast du ein Klavier verheizt, das einer Klavierlehrerin gehörte.', sechzig_holz_genommen: 'In Stalingrad hast du einer Familie das letzte Holz genommen.', sechzig_anton: 'In Stalingrad hast du einem Jungen ohne Schuhe Brot gegeben.', sechzig_frau: 'In Stalingrad hast du einer russischen Familie Brot gelassen.', sechzig_geheizt: 'In Stalingrad hast du einer russischen Familie den Ofen geheizt.', sechzig_zwei: 'In deinem Keller in Stalingrad sind in einer Nacht zwei Mann erfroren, während du Brot geholt hast.', sechzig_leer: 'Du bist in Stalingrad ohne Brot zurückgekommen.',
@@ -1157,14 +1168,20 @@ maass: [wahr.maass = ja ? Ihr Wasserhahn soll morgen früh repariert werden. Um 
 ? Es vergessen. Es könnte eine Falle sein. {maass_warnung ~maass, akte +1}
 ?> [wahr.maass = ja ? Um sechs klopft es. Sie finden an diesem Morgen nichts, aber sie sehen sich alles an, sogar den Wasserhahn. | Am Morgen steht an der Ecke ein Wagen, den in der Straße keiner kennt. Er steht drei Tage dort.]
 ` },
-{ id: 'lene_liest', art: 'fest', zeit: '1943-02-10..1943-02-26', bei: 'berlin', held: 'alle', wenn: 'lene.da & lene_liest & lene.hilft & held != lene', t: `
+{ id: 'lene_liest', art: 'fest', zeit: '1943-02-10..1943-02-24', bei: 'berlin', held: 'alle', wenn: 'lene.da & lene_liest & lene.hilft & held != lene', t: `
 @ kueche nacht +tisch | lene l +zeitung | du r
-> Lene hat im Café am Kurfürstendamm zwei Männern von der Gestapo beim Essen zugesehen, durch die Scheibe, von der Straße aus. Sie liest von den Lippen. Sie schreibt es dir auf die Zeitung: „Samstag früh. Sie holen alle Juden aus den Betrieben. Mit Möbelwagen.“
-?? Bis dahin ist nicht mehr viel Zeit. Was tust du?
-? Von Tür zu Tür gehen und es weitersagen, noch heute Nacht. {gewarnt43 ~lene, ruf_grund +2, gerettet +2, lene.bez +1}
-?> Bis vier Uhr früh sind es vierzehn Türen. An neun macht jemand auf, an sechs glaubt man euch.
-? Fragen, ob sie sich nicht irrt. {lene.bez -2}
-?> Sie nimmt dir die Zeitung weg und geht allein los. Am Samstag stehen die Möbelwagen vor den Fabriken.
+> Lene hat im Café am Kurfürstendamm zwei Männern von der Gestapo beim Essen zugesehen, durch die Scheibe, von der Straße aus. Sie liest von den Lippen. Sie schreibt es dir auf die Zeitung: „Samstag, der 27. Sie holen alle Juden aus den Betrieben. Auf einen Schlag, mit Lastwagen.“
+?? Sie hält dir den Bleistift hin. „Wen kennst du?“, heißt das. Was tust du?
+? Anfangen, Namen aufzuschreiben. {lene_zettel43 ~lene, lene.bez +1} -> namen
+? Fragen, ob sie sich nicht irrt. {lene.bez -2} -> irrt
+:namen
+{wenn bei.versteck}> Es werden sieben Namen, dann vierzehn. Lene nimmt die in Wilmersdorf, du nimmst den Rest, wenn du weißt, wo man die Leute unterbringt. Bis dahin sagst du es jedem, den du triffst.
+{wenn bei.versteck}-> ende
+{dann gewarnt43 ~lene, ruf_grund +2, gerettet +2}
+> In dieser Nacht geht ihr von Tür zu Tür. Bis vier Uhr früh sind es vierzehn Türen. An neun macht jemand auf, an sechs glaubt man euch.
+-> ende
+:irrt
+> Sie nimmt dir die Zeitung weg und geht allein los. Am Samstag stehen die Lastwagen vor den Fabriken.
 ` },
 { id: 'stern_ehe', art: 'fest', zeit: '1941-09-19..1941-10', bei: 'berlin', wenn: 'ehe = dora & dora.da', t: `
 @ stube +tisch | dora ml seite +zeitung | du r
@@ -1606,4 +1623,67 @@ wessel42: Die Finger bleiben dran. Fragen Sie mich nicht, warum.
 > Die Stadt hatte vor dem Krieg rund sechstausend Einwohner. Viele saßen in denselben Kellern wie die Soldaten, und um sie hat sich keine der beiden Seiten in ihren Berichten viel gekümmert.
 > Deutsch war in sowjetischen Schulen die häufigste Fremdsprache. An „Anna und Marta baden“ erinnern sich in Russland heute noch viele.
 > Mitja, Unterarzt Wessel, Ewald, die Landung am 3. Februar und dieser Behälter sind erfunden. Dass Soldaten beider Seiten einander an solchen Stellen in Ruhe gelassen haben, ist vielfach erzählt und fast nie aufgeschrieben worden.` },
+{ id: 'tueren', art: 'fest', zeit: '1943-02-26', bei: 'vers', held: 'alle', wenn: '!bei.haft', t: `
+@ strasse abend | huebner43 l nah | du r nah
+{wenn lene_zettel43}> Lene hat es zwei Männern von den Lippen gelesen, und heute Abend, am Freitag, bekommst du die Bestätigung.
+> An der Haltestelle spricht dich ein Mann an, den du nur vom Sehen kennst: Hübner, Meister bei Osram, Parteiabzeichen am Mantel.
+huebner43: Morgen früh um sechs soll ich vierzig Frauen auf den Hof stellen. Mit Mantel. Wozu, hat mir keiner gesagt. Ich habe gefragt, und da hat man mich angesehen.
+> Er steckt dir einen Zettel zu. Sieben Namen, eine Straße in Moabit, drei Hausnummern. „Die wohnen alle beieinander. Ich kann da nicht hin. Ich habe das da am Mantel.“
+huebner43: Man sagt, Sie kennen Leute. Ich will nicht wissen, welche.
+{wenn dora.da & !dora.versteckt}> Dora weiß von nichts. Sie hat zur Strafe zwei Schichten hintereinander, bei Siemens, und kommt vor morgen früh nicht durch das Tor.
+@ stube nacht +tisch | du m +lampe
+> Bis Mitternacht hast du drei Plätze zusammen: einen Sargtischler, eine Kohlenhandlung, einen Wirt mit einer Kegelbahn. Zusammen passen sechs Menschen hinein. Auf dem Zettel stehen sieben Namen, und du weißt nicht, wer zu den Namen alles dazugehört.
+! tueren
+:morgen
+{dann nerven +1, ruf_grund +2}
+{wenn hier.tueren_strasse}> Du gehst nicht nach Hause. Du bleibst an der Ecke stehen, wo man dich hat stehen lassen.
+@ strasse | lkw 60 86 s150 | grabowski43 r | du l nah
+> Um sechs halten vier Lastwagen vor Nummer 18. Männer in Schwarz springen ab, dazu zwanzig Schutzpolizisten. Grabowski liest die Namen von seiner Liste, laut, wie ein Lehrer.
+{wenn hier.heil >= 1 | hier.tueren_baruch | hier.tueren_levyallein | hier.tueren_zuhause | hier.tueren_britz}{dann gewarnt43, gerettet +2, akte +1}
+{wenn hier.heil >= 1 | hier.tueren_baruch | hier.tueren_levyallein | hier.tueren_zuhause | hier.tueren_britz}grabowski43 (ruft): Verzogen!
+{wenn hier.heil >= 1 | hier.tueren_baruch | hier.tueren_levyallein | hier.tueren_zuhause | hier.tueren_britz}> Er ruft es noch ein paar Mal. Jedes Mal macht er einen Strich.
+{wenn hier.tueren_brief}> Der Justizrat kommt herunter, bevor sie bei ihm klopfen können. Er trägt den Hut und den Koffer. In der Haustür dreht er sich noch einmal um und macht im Treppenhaus das Licht aus.
+{wenn hier.tueren_karte}> Die Wolffs gehen Arm in Arm. Frau Wolff sagt etwas zu dem Polizisten und zeigt auf den Briefkasten.
+{wenn hier.tueren_keinplatz}{dann schuld +2, nerven +1}
+{wenn hier.tueren_keinplatz}> Und dann siehst du die, denen du die Hand gegeben hast. Sie sind nach Hause gegangen. Wohin denn sonst.
+{wenn hier.tueren_strasse}{dann schuld +1, nerven +1}
+{wenn hier.tueren_verloren}{dann schuld +1}
+{wenn hier.tueren_zuhause}{dann versteckt +1, akte +1}
+{wenn hier.tueren_zuhause}> Als du heimkommst, liegen auf dem Hängeboden mehr Menschen, als Platz haben. Keiner sagt etwas. Einer rückt.
+{wenn hier.tueren_simon}{dann folge tueren46 1946-02..1946-11}
+{wenn hier.tueren_brief}{dann folge haifa47 1946-10..1948-04}
+{wenn hier.tueren_marcus | hier.tueren_britz}{dann folge peter55 1954-09..1955-10}
+{wenn !hier.tueren_tor}-> nachwort
+@ fabrik | baruch43 l fern | lkw 56 86 s130 | du r nah
+> Du rennst die zehn Minuten bis zum Werk. Die Frauen von der Nachtschicht stehen schon auf der Ladefläche, in Kitteln, manche ohne Mantel. Ganz hinten sitzt eine mit grünem Kopftuch und hält einen Stapel gefalteter Kittel auf dem Schoß.
+?? Zwischen dir und ihr stehen zwei Posten. Sie hat dich noch nicht gesehen, und sie kennt dich nicht. Was tust du?
+? Rufen: „Hanna und Ilse sind schon weg!“ {tueren_mutter, akte +1, nerven +1} -> ruft
+? Stehen bleiben, bis sie dich ansieht, und nicken. {tueren_mutter} -> nickt
+? Umkehren. Es ändert nichts mehr. {schuld +1} -> kehrt
+:ruft
+> Der Posten fährt herum. Du sagst, das sei eine Kollegin gewesen, ihr Töchter hätten Theaterkarten. Er schreibt deinen Namen auf.
+> Auf dem Wagen hat sie den Kopf gehoben. Sie lacht, über das ganze Gesicht, und die anderen sehen sie an, als hätte sie den Verstand verloren.
+-> nachwort
+:nickt
+> Es dauert, bis sie dich findet. Du nickst. Sie runzelt die Stirn. Dann hältst du zwei Finger hoch und zeigst mit dem Daumen über die Schulter, fort, weg.
+> Sie legt den Stapel Kittel neben sich auf die Bank, streicht ihn glatt und nickt zurück. Der Wagen fährt an.
+-> nachwort
+:kehrt
+> Am Abend kommt eine Postkarte ohne Absender, in der Bahn geschrieben: „Haben Sie sie gesehen?“ Du trägst sie eine Woche mit dir herum.
+-> nachwort
+:gefasst
+{dann tueren_gefasst, akte +2, schuld +1, nerven +1}
+@ amt nacht | polizist l +brief | du r muede
+> Zoch hat dich am Kragen bis zur Wache gebracht. Ein Wachtmeister spannt einen Bogen ein.
+polizist: Was hatten Sie nachts in fremden Treppenhäusern zu suchen?
+held: Kohlen.
+> Er sieht deine Hände an, und an den Händen ist wirklich Kohle. Überall hängen Plakate mit dem Kohlenklau, einem Mann mit Sack und Katzengesicht. Er schreibt: „Kohlenklau, auf frischer Tat“, und ist beinahe froh.
+> Um sechs hältst du dich am Zellengitter fest. Die Lastwagen fahren am Fenster vorbei, einer nach dem anderen, erst leer, dann nicht mehr leer. Um zehn lassen sie dich gehen, gegen fünfzig Mark.
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Am 27. Februar 1943 verhafteten Gestapo, SS und Polizei in Berlin über achttausend jüdische Menschen, die meisten an ihren Arbeitsplätzen. Vorher warnten Kollegen, Vorarbeiter und in einem Fall sogar ein Polizist. Rund viertausend entkamen zunächst. Mehr als die Hälfte von ihnen wurde später gefasst, etwa fünfzehnhundert erlebten in Berlin versteckt das Ende. Der Stern an der Wohnungstür, das Ausgangsverbot bei Nacht und das versiegelte Papier sind belegt. Das Jüdische Krankenhaus in der Iranischen Straße arbeitete bis zum Schluss.
+> Die Häuser in der Jagowstraße, alle Bewohner, Zoch, Hübner, Grabowski und die drei Verstecke sind erfunden.
+` },
 ] });

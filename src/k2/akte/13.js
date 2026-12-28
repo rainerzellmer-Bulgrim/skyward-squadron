@@ -20,6 +20,7 @@ const LUEGE = f => `
 `;
 K2.akt({ nr: 13, titel: 'Der Fragebogen', zeit: '1945-06..1955', frage: 'Bemerkungen',
 fakten: {
+  tueren_zuletzt: 'Auf einer Karteikarte im Jüdischen Krankenhaus steht, wer die Verschwundenen zuletzt gesehen hat: du.', tueren_hut: 'Die Tochter des Justizrats in Haifa weiß jetzt, dass ihr Vater den Hut aufhatte.', peter_zeuge: 'Du hast Peter Marcus bezeugt, dass er zwei Jahre lang verborgen gelebt hat.',
   mitja_wieder: 'Du hast den Rotarmisten von Cholm in Berlin wiedergesehen.',
   zucker_gesagt: 'Du hast einer Frau aus Leningrad gesagt, dass du am 8. September 1941 über ihrer Stadt warst.', zucker_weg: 'Du hast einer Frau aus Leningrad gesagt, du seist im Osten gewesen.', lettau_zahl: 'In Lettaus Buch steht eine Fußnote mit deiner Frage.', hoffer_gast: 'Hoffer, der Leutnant mit dem Brot, hat nach zwölf Jahren Gefangenschaft bei dir gewohnt.',
   pjotr_bleibt: 'Pjotr hat sich 1946 bei euch vor der Rückführung versteckt.', pjotr_fort: 'Pjotr ist 1946 mit dem Zug in die Sowjetunion zurückgefahren, mit deinen Handschuhen.', liste_gesagt: 'Du hast der Mutter von Werner Fromm gesagt, dass er nicht wiederkommt.', rauch_rand: 'In einigen Exemplaren von Skorzenys Erinnerungen steht am Rand, wie es war.',
@@ -1707,5 +1708,59 @@ mitja45: Umdrehen!
 :still
 > Er sieht das Bild an, dann dich, dann noch einmal das Bild. „Flieger?“, fragt er. „Früher“, sagst du. Er gibt dir die Karte zurück und geht zum Achten.
 > Drei Häuser weiter fällt dir ein, dass du es ihm hättest sagen können. Du gehst zurück. Die Straße ist schon wieder offen.
+` },
+{ id: 'tueren46', art: 'folge', bei: 'berlin', held: 'alle', t: `
+@ lazarett | simon43 l nah | du r nah
+> Das Jüdische Krankenhaus in der Iranischen Straße steht noch, mit Pappe in den Fenstern. Dr. Simon hat dich über den Suchdienst gefunden. Sie heißt wieder Ärztin. Auf ihrem Schreibtisch stehen Kästen voller Karteikarten.
+simon43: Auf jeder Karte steht vorn ein Name. Hinten schreiben wir, was wir wissen. Meistens schreiben wir nichts. Sie waren in der Nacht in der Jagowstraße. Setzen Sie sich.
+> Sie geht die Karten durch, eine nach der anderen.
+{wenn tueren_marcus | tueren_britz}simon43: Marcus, Edith und Peter. Leben. Elf Verstecke in sechsundzwanzig Monaten. Der Junge hat bei uns lesen gelernt, voriges Jahr. Er war acht.
+{wenn tueren_baer}simon43: Baer, Grete und Mirjam. Leben. Martin Baer hat im März 44 am Bahnhof Zoo ein Mann erkannt, der früher sein Kunde war. Er hat keinen Namen genannt, dreimal vierundzwanzig Stunden lang. Deshalb zwei Karten hier und eine im anderen Kasten.
+{wenn tueren_wolff}simon43: Wolff, Herbert und Lore. Im Mai 43 ist sie nach Hause gegangen, nur auf den Flur, um nach der Post zu sehen. Er ist ihr nachgegangen. Theresienstadt. Dann steht da ein Zug nach Osten.
+{wenn tueren_karte}simon43: Wolff, Herbert und Lore. Transport am 2. März 43. Mehr haben wir nicht.
+{wenn tueren_levy | tueren_levyallein}simon43: Levy, Kurt. Der hat noch im Juli an den Krankenhauszaun geschrieben, mit Kohle: „Lebe noch, sagt der Mann vor der Wand.“ Im August nichts mehr.
+{wenn tueren_baruch}simon43: Baruch, Hanna und Ilse. Stockholm. Die Karte haben sie selbst ausgefüllt, sehen Sie. Unter „Mutter“ haben sie ein Fragezeichen gemacht.
+{wenn tueren_mutter}held: Die Mutter wusste, dass sie weg sind. Ich war am Tor. Das können Sie ihnen schreiben.
+simon43: Löwenherz, Justizrat. Theresienstadt, Mai 43. Das hat uns einer erzählt, der neben ihm gelegen hat. Er habe bis zuletzt mit Sie angeredet werden wollen.
+{wenn tueren_strasse | tueren_keinplatz | tueren_verloren}-> letzte
+> Sie macht den Kasten zu.
+?? „Und bei Ihnen?“, fragt sie. „Es gibt eine Karte für die Leute, die an der Tür waren. Was soll ich daraufschreiben?“
+? „Nichts. Ich habe geklopft, mehr nicht.“
+?> „Mehr nicht“, sagt sie und schreibt es genau so hin.
+? „Dass es sechs Plätze waren und nicht sieben.“
+?> Sie schreibt lange. Dann dreht sie die Karte zu dir um. Da steht: „Sechs.“
+-> ende
+:letzte
+> Eine Karte legt sie quer. „Hier fehlt etwas“, sagt sie. „Zuletzt gesehen, wann, wo, von wem.“
+?? Du weißt es. Sie weiß nicht, dass du es weißt. Was sagst du?
+? „27. Februar, sechs Uhr früh, Jagowstraße. Von mir.“ {tueren_zuletzt, schuld -1, nerven +1}
+?> Sie schreibt es hin und fragt nicht weiter. „Danke“, sagt sie. „Für die Verwandten ist das viel. Sie glauben nicht, wie viel ein Ort und eine Uhrzeit sind.“
+? „Das weiß ich nicht mehr.“ {schuld +1}
+?> Sie sieht dich einen Augenblick an, wie man ein Röntgenbild ansieht. Dann legt sie die Karte in den Kasten zurück, zu den anderen, auf denen hinten nichts steht.
+` },
+{ id: 'haifa47', art: 'folge', bei: 'berlin', held: 'alle', t: `
+@ stube +tisch | du m +umschlag
+> Der Brief des Justizrats lag drei Jahre unter der Zeitung in der Schublade. Erst jetzt nimmt die Post etwas nach Haifa an. Die Marke hast du ausgelegt, wie er es wollte.
+> Nach zwei Monaten kommt Antwort. Die Tochter heißt Miriam und schreibt ein Deutsch, das man in Berlin nicht mehr spricht. Der Vater habe ihr in dem Brief die Abfahrtszeiten der Dampfer aufgeschrieben, von 1939. Und einen Satz: „Ich hätte auf dich hören sollen, aber ich war im Recht.“
+> Sie hat eine einzige Frage. Sie hat sie unterstrichen: „Hatte er den Hut auf?“
+?? Du siehst ihn noch in der Haustür stehen. Was schreibst du ihr?
+? „Ja. Und er hat das Licht ausgemacht.“ {tueren_hut}
+?> Im Frühjahr kommt ein Paket mit Orangen. Auf dem Zettel steht nur: „Das sieht ihm ähnlich.“
+? Alles, was du von der Nacht noch weißt, auch das mit den sechs Plätzen. {tueren_hut, schuld -1}
+?> Es werden elf Seiten. Sie schreibt zurück, sie habe sie den Kindern vorgelesen, und die Kinder hätten gefragt, warum der Großvater nicht gelogen habe wie alle.
+` },
+{ id: 'peter55', art: 'folge', bei: 'berlin', held: 'alle', t: `
+@ treppe | peter55 l nah | du r nah
+> Es klopft zweimal, wartet und klopft nicht noch einmal. Draußen steht ein junger Mann mit Aktentasche. Er ist achtzehn, und du erkennst ihn an der Art, wie er im Mantel dasteht.
+peter55: Peter Marcus. Sie haben mich einmal in ein Bett mit Dach gelegt.
+{wenn tueren_britz}peter55: Und davor getragen. Neun Kilometer, sagt meine Mutter.
+> Er will Architekt werden. Für das Stipendium verlangt das Amt einen Zeugen, dass er von 1943 bis 1945 „tatsächlich verborgen“ gelebt hat und nicht „lediglich abwesend“ war.
+peter55: Ich soll beweisen, dass mich keiner gesehen hat.
+?? Er legt das Formular auf das Treppengeländer. Da ist eine Zeile für dich. Was schreibst du hinein?
+? „Ich habe ihn gesehen. Er schlief im Mantel.“ {peter_zeuge}
+?> Das Amt schickt das Blatt zurück: Es fehle die Dauer des Schlafens. Peter hat es sich eingerahmt. Das Stipendium bekommt er trotzdem, mit einem anderen Formular.
+? Genau das, was das Amt hören will. {peter_zeuge}
+?> „Verborgen vom 27. Februar 1943 bis 2. Mai 1945, aus eigener Kenntnis bestätigt.“ Er liest es und faltet es zusammen. „So klingt es, als wäre es ein Beruf gewesen“, sagt er.
+> An der Tür dreht er sich um. Er schläft heute ohne Mantel, sagt er. Meistens.
 ` },
 ] });

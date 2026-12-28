@@ -12,6 +12,7 @@
      wann: zeit 5 · seit id 4 · oben 2000 (Hannes ist nördlich davon) · unten 2000 · nah egon 40 · nah x y r · egonnah x y r · egonoben 200 · merk name · nicht name · ruhig · fertig trupp (tot oder geflohen) · war anlass (einmal gemeldet) · zieht · mitnah x y r · folgt (der Begleiter geht mit) · winde n (läuft gerade) · getan arbeit · tut arbeit, nichttut arbeit (er ist gerade dabei) · fertige n (so viele Arbeiten sind getan) · gesehen (jemand jagt dich) · zahl n · heil n · gefolge n · fort wer (weggebracht) · gefolgenah x y r (siehe 04-lagen.js)
      tu:   sag wer Text · ziel Text · tipp Text · punkt (hier geht es nach einem Scheitern weiter) · blatt name (Szene) · merk name · vergiss name · rein trupp · leucht x0 y0 x y Dauer · granate x y · geh trupp x y · stoer an|aus · mit folgt|wartet|weg · mitgeh x y (danach wartet er) · lampe n an|aus · fort trupp · frieden trupp|alle (niemand sucht mehr, auch wer erst noch kommt) · tracht wer name · winde n aus · lass arbeit (er hört damit auf und fängt später von vorn an) · last trupp (zieht eine Zeltbahn hinter sich her) · ende y Text oder ende x,y Text (neues Ziel für die Meterzahl) · setz x y · zaehl an|aus|+20|halt 15 · kommt gruppe x y · zug folgt|wartet|hin x y · brennt n · hinlegen|auf trupp · flieh trupp (gibt auf und läuft zurück) · egon da · mond n · aus heim|gefangen
    Weitere Wörter stehen oben in 05-spitzel.js (Beschatter), 06-buecher.js (Bücherwand), 07-reihe.js (Kinder) und 08-wagen.js (Wagen). Allgemein seit 1936: wann traegt (er hat etwas im Arm) · gestapelt n · waffe name; tu schlag x (ein naher Einschlag, macht der Reihe Angst) · flieh trupp · kam id x y [gleich] [Blick] oder kam id weg (Kamerad geht an ein anderes Fenster).
+   Seit 1943: wann dabei gruppe (jemand aus der Gruppe geht noch mit); tu bring gruppe x y (nur diese Gruppe geht dorthin und ist in Sicherheit) · nochmal arbeit (die Arbeit steht wieder bereit) · mitgefangen gruppe (einer ist gefasst, die anderen bleiben bei ihm).
    Szenen setzen Tatsachen; die gelten als Merker (merk). Ins Logbuch kommen nur die, die einen Satz in fakten haben. Was vorher und nachher geschieht, steht in der Akte (Zeile „! name“, siehe kern/03-text.js). */
 function wahrheit(S, c) {
   const [w, ...r] = c.split(' '), h = S.held, e = S.egon, n = r.map(Number);
@@ -25,6 +26,7 @@ function wahrheit(S, c) {
     case 'seiten': return S.bw.reduce((s, w) => s + seitenVon(w), 0) >= n[0]; case 'wand': return S.bw[n[0]].b.length >= n[1]; case 'steckt': return S.steckt >= n[0]; case 'traegt': return !!h.traegt; case 'gestapelt': return (S.gestapelt || 0) >= n[0]; case 'waffe': return h.waffe === r[0];
     case 'aufsehen': return S.wa.auf >= n[0]; case 'platt': return !!S.wa.platt; case 'liegtfest': return !!S.wa.platt && !S.wa.ersatz; case 'steht': return (S.wa.steht || 0) > (n[0] || .5); case 'dunkel': return !S.wa.licht; case 'abseits': return abseits_(S, n[0]);
     case 'los': return losKinder(S).length >= n[0]; case 'reihe': return !losKinder(S).length; case 'gesungen': return !!S.w.gesungen_; case 'unterlaub': return unterLaub(S);
+    case 'dabei': return gaeste(S).some(m => m.gruppe === r[0] && !m.hin);
     default: if (GERAETWENN[w]) return !!GERAETWENN[w](S, r); throw new Error('Bedingung unbekannt: ' + c);
   }
 }
@@ -49,6 +51,7 @@ function tu(S, a) {
     case 'flieh': for (const m of S.leute) if (m.trupp === rest && da(m)) m.zustand = 'flieht'; break;
     case 'stuerz': hebe(S, [n[0], n[1], n[2], n[3], n[4] || 20, 1, STOFF.schutt], 1); fx(S, 'stuerz', (n[0] + n[2]) / 2, (n[1] + n[3]) / 2, { b: n[2] - n[0], h: n[3] - n[1] }); break;
     case 'kam': { const m = S.kam.find(q => q.id === r[0]); if (r[1] === 'weg') m.fort = 1; else { m.fort = 0; m.px = n[1]; m.py = n[2]; if (r[3] === 'gleich') { m.x = n[1]; m.y = n[2]; } if (r[4]) m.a0 = n[4]; } break; }
+    case 'bring': gaeste(S).filter(m => m.gruppe === r[0]).forEach((m, i) => m.hin = [n[1] + (i - 1) * 9, n[2]]); break; case 'mitgefangen': for (const m of gaeste(S)) if (m.gruppe === r[0]) m.fort = 1; break; case 'nochmal': delete S.getan[rest]; if (S.werk) delete S.werk[rest]; break;
     default: if (GERAETTU[w]) GERAETTU[w](S, r); else throw new Error('Anweisung unbekannt: ' + a);
   }
 }

@@ -43,7 +43,7 @@ function fliegerTick(S, dt) {
   if (F.l > 1050) { F.an = 0; F.t = D.takt[0] + zuf(S) * (D.takt[1] - D.takt[0]); }
 }
 /* Leute, die ihm nachgehen: einer hinter dem anderen in seiner Spur */
-function kommt(S, name, x, y) { S.D.gruppen[name].forEach((o, i) => neuerMensch(S, { seite: 'd', gast: 1, leise: 1, id: o.id || name + i, nr: S.leute.length, a: 1.57, t0: 4 + i * 5, ...o, x: x + (i % 3 - 1) * 15, y: y + (i / 3 | 0) * 15 })); S.gfolgt = 1; }
+function kommt(S, name, x, y) { S.D.gruppen[name].forEach((o, i) => neuerMensch(S, { seite: 'd', gast: 1, leise: 1, gruppe: name, id: o.id || name + i, nr: S.leute.length, a: 1.57, t0: 4 + i * 5, ...o, x: x + (i % 3 - 1) * 15, y: y + (i / 3 | 0) * 15 })); S.gfolgt = 1; }
 function gefolgeTick(S, dt) { // jeder geht Punkt für Punkt durch dieselbe Spur, und wo Hannes gekrochen ist, kriecht er auch
   const h = S.held, p = S.gspur, l = p.at(-1); S.gab ??= 0; if (!l || Math.hypot(l[0] - h.x, l[1] - h.y) > 9) p.push([Math.round(h.x), Math.round(h.y), h.liegt ? 1 : 0]); if (p.length > 420) { p.shift(); S.gab++; } let n = 0;
   for (const m of S.leute) { if (!m.gast || m.fort) continue; let z = null, v = 0, kriecht = 0; const kuh = m.tracht === 'kuh';
