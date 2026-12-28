@@ -51,3 +51,5 @@ function weitMach(S, w, r, n) {
   }
 }
 function weitGilt(S, w, r, n) { switch (w) { case 'echo': return (S.li?.da || 0) >= n[0]; case 'echonah': return !!S.li?.z && S.li.z.d < n[0]; case 'gerade': return (S.fu?.gut || 0) >= n[0]; case 'geklebt': return !!S.p.klebt; case 'flammaus': return S.p.kraft <= 0 && S.er.flammaus !== undefined; case 'zapfl': return (S.zapfl || 0) >= n[0]; } }
+/* Kolonnen 1941 bis 1943: reihe41 sind Menschen zu Fuß mit Gepäck; die Modelle stehen als TROSS in 10-netzz1941.js */
+Object.assign(KOL, { t34: 11, t34w: 12, reihe41: 30, lkw41: 13 });
