@@ -228,8 +228,14 @@ einsaetze: {
     { g: 1, aus: 'alles', w: 'karam_platte, karam_name, karam_selbst', zahl: { saetze: 6, punkte: 1 }, t: 'In einer der drei Lampen über dem Billard steckt ein Mikrofon. General von Brühn redet nur, wenn er sich über seinen Ball beugt, also legst du ihm den Ball immer wieder unter diese Lampe. Er erzählt von Dünaburg, vom Sommer 1941: von den Schüssen um vier Uhr früh, von den Familien, von den Zuschauern. Er sei laut geworden, sagt er. Man solle das im Wald machen, wo es keiner sieht. Dann fragt er, was du gesehen hast, und du sagst es ihm, laut und in Richtung der Lampe.' },
     { g: 1.5, aus: 'teil', w: 'karam_teil, karam_geflogen', zahl: { saetze: 3, punkte: 2 }, t: 'In einer der drei Lampen über dem Billard steckt ein Mikrofon. General von Brühn erzählt beim Spielen von Dünaburg, vom Sommer 1941, von Schüssen um vier Uhr früh und von Familien. Mal liegt sein Ball unter der richtigen Lampe, mal am anderen Ende des Tisches. Im Keller schreiben sie die Hälfte mit. Als er fragt, was du gesehen hast, sagst du, dass man von oben nicht viel sieht.' },
     { g: .8, aus: 'nichts', w: 'karam_leer, karam_gewarnt', zahl: { saetze: 1, punkte: 0 }, t: 'In einer der drei Lampen über dem Billard steckt ein Mikrofon. General von Brühn erzählt von Dünaburg, vom Sommer 1941, von Schüssen um vier Uhr früh und von Familien, aber sein Ball liegt immer am falschen Ende des Tisches. Im Keller hören sie fast nur Kugeln. Als er dich fragt, was du gesehen hast, zeigst du stumm auf die Lampe.' } ] },
+  gedeck42: { modul: 'flug', n: 'Ein Gedeck zu viel', art: 'Werkbank', wahl: ['Die drei hereinlassen.', 'Nur erzählen lassen, wie die Nacht war.'], laedt: 'Drei Menschen, fünf Verstecke und eine Klingel …', probe: { stn: 'ug42' },
+    schluss: 'Im Leben von Hannes Wieland kommt diese Nacht nur vor, wenn er 1942 in Berlin Verfolgten hilft.', meldet: 'gedeck_leise gedeck_fort gedeck_perl gedeck_geuebt gedeck_bank', raffer: [
+    { g: 1.2, aus: 'leise', w: 'gedeck_leise, gedeck_geuebt, gedeck_bank', zahl: { verd: 30 }, t: 'Es klingelt dreimal in dieser Nacht. Zuerst der Blockwart mit der Sammelbüchse, dann der Luftschutzwart wegen eines Lichtspalts, um fünf Uhr früh die Gestapo. Jedes Mal verschwinden Frau Perl und Manfred auf dem Hängeboden, und Lilo, die Enkelin, liegt in der Küchenbank und zählt. Du räumst Teller weg, die nicht zu dir passen. Die Herren sehen unter das Bett und in den Schrank. Dann entschuldigen sie sich für die Störung.' },
+    { g: 1, aus: 'fort', w: 'gedeck_fort, gedeck_bank', zahl: { verd: 80 }, t: 'Es klingelt dreimal in dieser Nacht. Beim Blockwart steht noch ein Teller zu viel auf dem Tisch, beim Luftschutzwart hängen Kinderstrümpfe auf der Leine, und bei der Gestapo hustet Manfred auf dem Hängeboden, und du drehst schnell das Wasser auf. Gefunden wird niemand. Aber sie wollen am Nachmittag wiederkommen. Also bringst du Frau Perl, Manfred und die kleine Lilo noch vor dem Hellwerden über den Hof hinaus.' },
+    { g: .8, aus: 'perl', w: 'gedeck_perl, gedeck_bank', zahl: { verd: 60 }, t: 'Es klingelt dreimal in dieser Nacht. Beim dritten Mal ist es die Gestapo, und Manfred kommt nur noch bis in den Schrank. Als der Mann die Hand am Griff hat, steht hinter ihm Frau Perl im Zimmer, im Mantel, die Handtasche über dem Arm. Sie habe sich eingeschlichen, sagt sie, der Herr wisse von nichts. Sie nehmen sie mit und suchen nicht weiter. Manfred und die kleine Lilo sind noch da.' } ] },
 },
 fakten: {
+  gedeck_leise: 'Eine Nacht lang hast du 1942 Frau Perl, Manfred und Lilo versteckt, und niemand hat sie gefunden.', gedeck_fort: 'Eine Nacht lang hast du 1942 Frau Perl, Manfred und Lilo versteckt und sie noch im Dunkeln über den Hof hinausgebracht.', gedeck_perl: 'In deiner Wohnung ist Frau Perl aus ihrem Versteck gekommen, damit man Manfred und Lilo nicht findet.', gedeck_geuebt: 'Du hast mit Lilo geübt, wie man in zwölf Sekunden in einer Küchenbank verschwindet.', gedeck_bank: 'Lilo hat in deiner Küchenbank gelegen und bis zwanzig gezählt, immer wieder.',
   karam_platte: 'Was General von Brühn beim Billard über Dünaburg erzählt hat, liegt in London auf einer Schallplatte.', karam_teil: 'Von dem, was General von Brühn über Dünaburg erzählt hat, liegt in London die Hälfte auf einer Schallplatte.', karam_leer: 'General von Brühn hat dir von Dünaburg erzählt, und auf der Platte in London hört man fast nur Billardkugeln.', karam_name: 'Du hast den General gefragt, wer die Erschießungen befohlen hat, und er hat einen Namen genannt.', karam_verdacht: 'Oberst Rahn ist aufgefallen, dass der Ball des Generals immer unter derselben Lampe lag.', karam_selbst: 'In Trent Park hast du laut gesagt, was du gesehen hast, in Richtung der Lampe.', karam_geflogen: 'In Trent Park hast du gesagt, du seist nur geflogen.', karam_gewarnt: 'In Trent Park hast du dem General das Mikrofon in der Lampe gezeigt.',
   minna_weiter: 'In Bowmanville hat Paul Kortmann die Minna zu Ende gespielt, nachdem er auf der Bühne vom Tod seiner Eltern gelesen hatte.', minna_vorhang: 'In Bowmanville hast du mitten im dritten Akt den Vorhang zugezogen.', minna_glatt: 'Als Souffleur in Bowmanville hast du fast kein falsches Wort geflüstert.', minna_fluestern: 'Du hast Paul Kortmann den richtigen Text zugeflüstert, als er seinen Brief vorlas.', minna_ausreden: 'Du hast Paul Kortmann seinen Brief zu Ende lesen lassen, vor hundertachtzig Mann.', minna_hand: 'Du hast Franziska ein Zeichen gegeben, und sie hat Kortmanns Hand genommen.', minna_dunkel: 'Du hast das Licht heruntergedreht, als Paul Kortmann seinen Brief las.',
   laut_rueber: 'Im Juni 1943 sind deutsche Soldaten durch einen Fluss zu den Russen gegangen, weil du es ihnen gesagt hast.', laut_stumm: 'Im Juni 1943 hast du über Lautsprecher zu den Deutschen gesprochen, und fast keiner kam.', laut_versprochen: 'Du hast deutschen Soldaten über Lautsprecher versprochen, sie kämen nach dem Krieg sofort nach Hause.', laut_leben: 'Du hast deutschen Soldaten über Lautsprecher versprochen, sie blieben am Leben.', laut_ehrlich: 'Du hast deutschen Soldaten über Lautsprecher gesagt, dass du ihnen nichts versprechen kannst.', laut_name: 'Du hast an der Front über Lautsprecher deinen vollen Namen gesagt.', laut_deckname: 'An der Front hast du dich nur „ein deutscher Flieger“ genannt.', laut_dorf: 'Du hast über Lautsprecher gesagt, was die Deutschen in den Dörfern getan haben.', laut_papiere: 'Du hast den Männern drüben geraten, den Helm an den Draht zu hängen, damit sie als vermisst gelten.', laut_getroffen: 'Deutsche Granaten haben deinen Lautsprecherwagen getroffen.', laut_weiss: 'Ein Sanitäter hat dir gesagt, wie viele Gefangene aus Stalingrad im Mai 1943 noch lebten.', laut_antwort: 'Du hast dem Jüngsten, der herüberkam, gesagt, was ihn erwartet.', laut_ausweich: 'Du hast dem Jüngsten, der herüberkam, nicht gesagt, was du wusstest.',
@@ -347,7 +353,7 @@ englaender: Es wird jetzt schlimmer für Ihre Leute. Wenn Sie aufhören wollen, 
 ug42: { n: 'Versteck', zeit: '1941-06-22..1942-10', ort: 'Berlin', bei: 'berlin geheim helfer versteck', tuer: 'In Berlin bleiben, bei denen im Versteck.', ruf: 'Jemand muss Brot holen für Menschen, die sich verstecken müssen. Es werden jeden Monat mehr.', dann: 'ruf_grund +1', weiter: 'vers lag43', erbe: 'vers', einstieg: 1, zuege: 3, t: `
 @ bahnhof nacht | herr 20 weit +koffer hinten geht | frau 32 weit +koffer hinten geht | kind 40 weit hinten geht | du r nah
 > Ab September müssen Juden den gelben Stern tragen. Ab Oktober fahren vom Bahnhof Grunewald Züge, mit Fahrkarten dritter Klasse, einfache Fahrt, vier Pfennig je Kilometer. [versteckt >= 1 ? Bei euch fährt niemand. Bei euch hustet nur manchmal eine Wand, hinter der offiziell niemand wohnt. | Du kennst die Zahlen, weil du jemanden bei der Reichsbahn kennst.]`, weg: `
-@ kueche nacht +tisch | abbott l | arbeiter l | du mr | kasulke r fern
+@ kueche nacht +tisch | arbeiter l | du mr | kasulke r fern
 > Im Oktober 1942 weißt du, wohin die Züge fahren. Ein Lokführer hat es erzählt, an der Theke, und dann sehr lange auf seine Hände gesehen. Die Leute, die man abholt, werden ermordet, alle, auch die Kinder.
 arbeiter: Im Winter wollen sie die Letzten aus den Fabriken holen. Goebbels hat es Hitler versprochen: Berlin ohne Juden. Wer jetzt niemanden versteckt, braucht damit nicht mehr anzufangen.
 > Es kostet Brotmarken, Schlaf, vielleicht den Kopf. In deiner Küche tropft der Hahn. [held = lene ? Ihr seht beide hin. | Ihr hört beide zu.]` },
@@ -2174,5 +2180,40 @@ bruehn43: Nach dem Essen, Wieland? Eine Partie Karambolage. Der Tisch ist franz�
 > Ein wirklicher General, Heinrich Kittel, kam im Winter 1944 nach Trent Park. Er erzählte dort von Massenerschießungen bei Dünaburg, die er 1941 gesehen hatte. Auf der Abschrift empört er sich vor allem darüber, dass alles so öffentlich geschah. Aufhalten hätte er es können, sagen die Historiker Sönke Neitzel und Harald Welzer, versucht hat er es nicht.
 > In Dünaburg, heute Daugavpils in Lettland, ermordeten deutsche Kommandos und lettische Helfer 1941 fast alle Juden der Stadt und der Umgebung. Chef der Einsatzgruppe A war Walter Stahlecker, er starb im März 1942.
 > Von Brühn, Rahn, Arnold, der Tisch und diese Partie sind erfunden, ebenso der Wortlaut.
+` },
+{ id: 'gedeck42', ort: 'Berlin', art: 'fest', zeit: '1942-10-11', bei: 'ug42', wenn: 'held = hannes', t: `
+{wenn versteckt >= 1}@ stube nacht +tisch | du mr
+{wenn versteckt >= 1}> Bei dir ist heute Platz. Wer sonst über deiner Küche wohnt, ist für zwei Nächte in der Laube in Britz, weil hier die Kohlen geliefert werden und fremde Männer durchs Haus gehen.
+@ treppe nacht | wendt42 l halb | du r halb hemd barhaupt
+> Es ist fünf Uhr früh, als es kratzt, nicht klopft. Fräulein Wendt ist Fürsorgerin und bringt sonst Brotmarken. Heute bringt sie Menschen.
+wendt42: Drei. Nur bis morgen. Sagen Sie nein, wenn Sie müssen, Herr Wieland, das haben heute schon vier gesagt, und es waren alles gute Leute.
+> Hinter ihr auf der Treppe steht ein Kind und hält sich selbst den Mund zu.
+! gedeck42
+:leise
+{dann gerettet +3, ruf_grund +2, nerven +1}
+@ kueche +tisch | du mr halb hemd
+> Als sie weg sind, setzt du dich an den Tisch und merkst, dass du flüsterst, obwohl niemand da ist. Auf der Bank liegt ein Strumpf. Du wäschst ihn und hängst ihn nicht auf.
+-> danach
+:fort
+{dann gerettet +3, akte +1, nerven +2}
+@ kueche +tisch | du mr halb hemd
+> Am Nachmittag kommen sie wirklich wieder. Sie finden einen Mann, der seine Speisekammer streicht. „Am Montag?“, fragt der eine. „Der Pinsel war noch nass“, sagst du. Dir fällt auf, wie gut du inzwischen lügst.
+-> danach
+:perl
+{dann gerettet +2, akte +1, schuld +1, nerven +3}
+@ kueche +tisch | mann42 l halb traurig | lilo42 45 halb | du r halb hemd
+> Sie hat ihre Handtasche mitgenommen. Auf dem Bett liegt ein Paar Handschuhe, Leder, sehr oft geflickt. Lilo zieht sie an. Sie passen ihr nicht, noch lange nicht.
+mann42: Ich habe die Tür vom Schrank schon aufgemacht. Von innen. Ich wollte ja hinaus. Und dann hat sie so mit der Hand gemacht, hinter dem Rücken: bleib.
+> Um sieben kommt Fräulein Wendt. Für Manfred gibt es einen Platz in Brandenburg, für Lilo einen in Weißensee.
+-> danach
+:danach
+{dann folge gedeck47 1946-03..1950}
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Im Oktober 1942 fuhren aus Berlin Züge mit Alten nach Theresienstadt und Züge nach Riga. In Riga wurden Hunderte gleich nach der Ankunft erschossen. Wer sich dem entziehen wollte, musste untertauchen. In Berlin versuchten das mehrere Tausend Menschen, etwa 1.700 von ihnen erlebten die Befreiung. Die meisten brauchten dafür nicht einen Helfer, sondern zehn oder zwanzig, oft für jede Woche einen anderen.
+> Der Opfersonntag hieß bis zum Krieg Eintopfsonntag. Was man an diesem Tag am Essen sparte, sollte man dem Winterhilfswerk spenden. Gesammelt wurde an der Wohnungstür.
+> Frau Perl, Manfred, Lilo, Fräulein Wendt, die Wohnung und die drei Besuche sind erfunden. Dass Menschen aus dem Versteck traten, um andere zu schützen, ist in vielen Berichten überliefert.
 ` },
 ] });

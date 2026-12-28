@@ -20,6 +20,7 @@ const LUEGE = f => `
 `;
 K2.akt({ nr: 13, titel: 'Der Fragebogen', zeit: '1945-06..1955', frage: 'Bemerkungen',
 fakten: {
+  gedeck_angst: 'Du hast Lilo gesagt, dass ihr nur eine Nacht bleiben konntet, weil du Angst hattest.', gedeck_grund: 'Du hast Lilo die Gründe aufgezählt, warum sie nur eine Nacht bleiben konnte.', gedeck_handschuh: 'Lilo trägt die Handschuhe ihrer Großmutter.',
   karam_zeuge: 'Du hast unterschrieben, was General von Brühn dir in Trent Park erzählt hat.', karam_schweig: 'Du hast nicht unterschrieben, was General von Brühn dir in Trent Park erzählt hat.', karam_eingestellt: 'Das Verfahren gegen General von Brühn wurde eingestellt.',
   minna_geflustert: 'Du hast Paul Kortmann zehn Jahre später noch einmal das eine Wort zugeflüstert.', minna_ruf: 'Du hast Paul Kortmann sein Wort quer durch einen vollen Saal zugerufen.', minna_buch: 'Paul Kortmann hat den Satz, bei dem der Vorhang fiel, in deiner Küche zu Ende gesagt.',
   ruf_fragebogen: 'Uli Maurer hat in seinen Fragebogen geschrieben, dass er übergelaufen ist, und du hast es bezeugt.', ruf_fragebogen_nein: 'Uli Maurer hat in seinen Fragebogen geschrieben, er sei gefangen genommen worden.', ruf_heinz: 'Heinz Kadur lag 1943 drüben im Graben und hat dich gehört. Er ist nicht gekommen.',
@@ -2094,5 +2095,24 @@ arnold48: Ich darf nichts sagen. Mein Leben lang nicht. Aber Ihnen hat er es auc
 > Er nimmt das Blatt wieder an sich, faltet es und steckt es ein. „Das ist die Frage“, sagt er. „Ich habe sie mir in dem Keller auch jeden Abend gestellt.“ An der Tür gibt er dir die Hand. Man merkt, dass er es sich vorher überlegt hat.
 :ende
 > Es dauert bis 1996, ehe die Protokolle freigegeben werden. Da spielt in Trent Park schon lange keiner mehr Billard.
+` },
+{ id: 'gedeck47', ort: 'Berlin', art: 'folge', zeit: '1946-03..1950', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
+{wenn gedeck_perl}@ kueche +tisch | lilo47 l halb +handschuh | du r halb
+{wenn !gedeck_perl}@ kueche +tisch | lilo47 l halb | perl47 44 halb | du r halb
+> Es kratzt an der Tür. Nicht klopfen, kratzen. Draußen steht ein Mädchen, das du nicht kennst. Es sieht nicht dich an, sondern den Fußboden im Flur.
+lilo47: Hier knarrt nichts. Dann ist es die falsche Wohnung.
+> Es ist eine andere Wohnung, sagst du, die alte gibt es nicht mehr. Da lacht sie, erleichtert, und kommt herein, und über die dritte Diele macht sie trotzdem einen großen Schritt.
+{wenn gedeck_perl}> Ihre Großmutter ist in Theresienstadt gestorben, im Januar 1943, das weiß sie vom Roten Kreuz. Manfred lebt in Haifa und wickelt Spulen. Er hustet nicht mehr. Lilo ist bei der Friseurin in Weißensee geblieben, sie hat ihren Namen behalten und die Handschuhe. Jetzt passen sie.
+{wenn gedeck_perl}{dann gedeck_handschuh}
+{wenn !gedeck_perl}> Frau Perl setzt sich auf den einzigen Stuhl. Sie gibt wieder Klavierstunden, in einem Zimmer ohne Klavier, auf einem Küchentisch, auf den sie Tasten gemalt hat. Sie waren zusammen in siebzehn Wohnungen, Lilo und sie. Manfred haben sie im Februar 1944 am Bahnhof Zoo erkannt, jemand, der mit ihm in der Schule war. Er ist nicht zurückgekommen.
+{wenn gedeck_geuebt}> „Zwölf Sekunden“, sagt Lilo. „Ich habe das überall gemacht. In Britz waren es neun. Ich kann es immer noch nicht hören, wenn es klingelt, ohne zu zählen.“
+{wenn !gedeck_geuebt}> „Ich weiß noch, wie es in Ihrer Bank gerochen hat“, sagt Lilo. „Nach Kartoffeln und nach Schuhcreme. Ich habe jede Kartoffel einzeln gezählt.“
+> Dann dreht sie die Tasse in der Hand und fragt, was sie den ganzen Weg hierher fragen wollte.
+lilo47: Warum durften wir nur eine Nacht bleiben?
+?? Sie fragt es nicht böse. Sie will es nur wissen. Was antwortest du?
+? „Weil ich Angst hatte.“ {gedeck_angst, schuld -1, nerven -1}
+?> Sie nickt langsam. „Das hat sonst noch keiner gesagt“, sagt sie. „Alle sagen, es ging nicht.“ Dann trinkt sie den Kaffee aus, der keiner ist, und bleibt bis zum Abend.
+? Ihr die Gründe aufzählen: der Blockwart, die Kohlen, die Marken. {gedeck_grund, schuld +1}
+?> Sie hört zu bis zum Ende. Es sind gute Gründe, jeder einzelne. „Ja“, sagt sie höflich. „So war es überall.“ An der Tür sagt sie danke für die eine Nacht, und du hörst an ihren Schritten, dass sie auf der Treppe die Kanten benutzt, wo das Holz nicht nachgibt.
 ` },
 ] });
