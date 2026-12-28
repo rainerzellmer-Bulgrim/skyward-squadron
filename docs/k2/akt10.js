@@ -198,8 +198,28 @@ einsaetze: {
       { g: .9, aus: 'foto', w: 'campo_ruhig, campo_pistole, campo_patrone, campo_foto', zahl: { mal: 0 }, t: 'Du zeigst dem General die Pistole und dann das Hotel, und er geht. Er ruft, wie er soll. Jeder da oben sieht, warum er ruft, und trotzdem schießt keiner. Vor der Tür winkt der Fotograf, und du stellst dich dazu, in die zweite Reihe.' },
       { g: .7, aus: 'segler', w: 'campo_geladen, campo_pistole, campo_zurueck, campo_traeger', zahl: { mal: 1 }, t: 'Du zeigst dem General die Pistole, und ein ganz junger Carabiniere sieht sie auch und lädt durch. Es fällt kein Schuss. Danach steckst du sie weg und schämst dich, ohne zu wissen, vor wem. Als unten am Hang einer nach einem Sanitäter ruft, gehst du hinunter, und der Junge, der auf dich gezielt hat, hängt mit einem anderen eine Hoteltür aus und kommt dir nach.' },
       { g: .5, aus: 'liegen', w: 'campo_geladen', zahl: { mal: 2 }, t: 'Du bist gerannt, weil man im Krieg rennt. Oben lädt einer durch und dann noch einer, und auf einmal liegen alle auf dem Bauch, ihr und sie, das Gesicht im Gras. Nur der General steht noch, dreht sich im Kreis und ruft. Es fällt kein Schuss.' } ] },
+  kalt41: { modul: 'flug', n: 'Minus vierzig', art: 'Werkbank', wahl: ['Selbst an die Kurbel gehen.', 'Die drei Morgen nur erzählen lassen.'], laedt: 'Das Thermometer am Hallentor hört bei vierzig auf …', probe: { stn: 'jost' },
+    schluss: 'Im Leben von Hannes Wieland kommen diese drei Morgen im Dezember 1941, wenn er an der Ostfront fliegt.', meldet: 'kalt_laeuft kalt_steht kalt_brot kalt_name kalt_nichts kalt_posten kalt_deckel kalt_gefangener kalt_handbuch', raffer: [
+    { g: 1.5, aus: 'laeuft', w: 'kalt_laeuft, kalt_brot, kalt_name, kalt_deckel, kalt_gefangener', t: 'Ein Gefangener aus dem Schneekommando zeigt dir mit den Händen, was man tun muss: abends Benzin in das warme Öl, kurz laufen lassen, zudecken. Er heißt Timofej Sorokin und war Mechaniker. Du gibst ihm dein Brot, als der Posten am anderen Ende steht. Am nächsten Morgen springt der Motor an, und Timofej ist nicht mehr da. In den Deckel deiner Werkzeugkiste hat er eine Tabelle geritzt, mit einem Nagel. Am dritten Morgen fragt der Hauptmann, woher du das kannst, und du sagst den Namen.' },
+    { g: 1.2, aus: 'laeuft', w: 'kalt_laeuft, kalt_brot, kalt_handbuch', t: 'Ein Gefangener aus dem Schneekommando zeigt dir mit den Händen, was man tun muss: abends Benzin in das warme Öl, kurz laufen lassen, zudecken. Du gibst ihm dein Brot und fragst nicht, wie er heißt. Am nächsten Morgen springt der Motor an, und der Mann ist nicht mehr da. Als der Hauptmann fragt, woher du das kannst, sagst du: aus dem Handbuch. Es steht dort wirklich.' },
+    { g: 1, aus: 'laeuft', w: 'kalt_laeuft, kalt_nichts, kalt_handbuch', t: 'Ein Gefangener aus dem Schneekommando zeigt dir mit den Händen, was man tun muss: abends Benzin in das warme Öl, kurz laufen lassen, zudecken. Dabei sieht er die ganze Zeit auf das Brot in deiner Werkzeugkiste. Du siehst es und sagst nichts. Am nächsten Morgen springt der Motor an, und der Mann ist nicht mehr da. Dem Hauptmann sagst du, es stehe im Handbuch. Es steht dort wirklich.' },
+    { g: .8, aus: 'steht', w: 'kalt_steht, kalt_name, kalt_posten, kalt_gefangener', t: 'Ein Gefangener aus dem Schneekommando zeigt dir, wie man Benzin ins warme Öl gibt. Er heißt Timofej Sorokin. Als du ihm dein Brot hinhältst, sieht der Posten her und nimmt es ihm aus der Hand, und nicht nur das Brot fällt in den Schnee. Am nächsten Morgen fehlt er. In der dritten Nacht wird es sechsundvierzig Grad kalt, du rätst die Menge und rätst zu wenig. Trotzdem hängt am Mittag der Zettel in jeder Halle. Du hast gesagt, von wem es ist.' } ] },
+  tonnen42: { modul: 'flug', n: 'Dreihundert Tonnen', art: 'Wirtschaft', wahl: ['Die vier Wochen selbst durchrechnen.', 'Nur erzählen lassen, wie es ausging.'], laedt: 'Zahlmeister Wrede spitzt zwei Bleistifte, einen für jede Spalte …', probe: { stn: 'stal' },
+    schluss: 'Im Leben von Hannes Wieland kommen diese vier Wochen vor dem 19. Dezember 1942, wenn er Nachschub nach Stalingrad fliegt.', meldet: 'tonnen_wahr tonnen_schoen tonnen_dorf tonnen_keindorf tonnen_brot tonnen_leer tonnen_bruch', raffer: [
+    { g: 1.3, aus: 'wahr', w: 'tonnen_wahr, tonnen_keindorf', zahl: { tonnen: 74, gramm: 120, verlust: 24 }, t: 'Vier Wochen lang verteilst du zehn Zehntel Fracht auf Benzin, Munition und Brot, und immer fehlt das, was du weggelassen hast. Im Durchschnitt kommen am Tag 74 Tonnen an. Wenn der Stab anruft, sagst du 74. Am Abend steht dort 120. Einmal liegt ein Formular da, mit dem du einem Dorf das Mehl nehmen könntest. Du unterschreibst es nicht.' },
+    { g: 1.2, aus: 'schoen', w: 'tonnen_schoen, tonnen_dorf, tonnen_brot', zahl: { tonnen: 88, gramm: 175, verlust: 29 }, t: 'Vier Wochen lang verteilst du zehn Zehntel Fracht auf Benzin, Munition und Brot. Als der Mehlzug ausbleibt, holst du elf Tonnen aus der Mühle eines Dorfes, unterschrieben und abgezeichnet. Am Telefon sagst du die Zahl, die geladen wurde. Von der, die ankommt, will niemand etwas wissen. Mit deiner Zahl beweisen sie im Stab, dass es geht.' },
+    { g: .9, aus: 'schoen', w: 'tonnen_schoen, tonnen_keindorf, tonnen_leer, tonnen_bruch', zahl: { tonnen: 91, gramm: 70, verlust: 37 }, t: 'Du lässt alles fliegen, bei jedem Wetter, und jeden Abend streicht Wrede Maschinen durch. Drinnen sinkt die Ration auf siebzig Gramm, denn der Stab verlangt Benzin und Granaten für den Ausbruch, den er am Abend wieder verbietet. Am Telefon sagst du, was geladen wurde. Es klingt besser.' },
+    { g: .7, aus: 'wahr', w: 'tonnen_wahr, tonnen_dorf, tonnen_brot', zahl: { tonnen: 79, gramm: 160, verlust: 22 }, t: 'Du nimmst Brot, wo du es bekommst, auch aus der Mühle eines Dorfes, elf Tonnen, der Winter von zweihundert Leuten. Du unterschreibst, und die Alte mit dem Schlüssel sagt, du solltest aufschreiben, wie viel. Am Telefon sagst du jeden Abend die richtige Zahl. Es ändert nichts, aber sie ist richtig.' } ] },
+  waage42: { modul: 'flug', n: 'Wem?', art: 'Werkbank', wahl: ['Das Brot selbst teilen.', 'Nur erzählen lassen.'], laedt: 'Matz legt den Laib auf den Tisch, mit beiden Händen, und acht Männer rücken näher …', probe: { stn: 'sugef' },
+    schluss: 'Im Leben von Hannes Wieland kommen diese Abende nur vor, wenn er 1941 in sowjetische Gefangenschaft gerät.', meldet: 'waage_gerecht waage_streit waage_kolb waage_kolbtot waage_laut waage_leise waage_still waage_anna', raffer: [
+    { g: 1.3, aus: 'gerecht', w: 'waage_gerecht, waage_anna, waage_leise, waage_kolb', zahl: { abw: 3 }, t: 'Du teilst jeden Abend einen Laib in acht Stücke. Eine Waage aus einem Stock und zwei Konservendeckeln, ein Stein als Gewicht, und am Ende dreht sich einer zur Wand und sagt zu jedem Stück einen Namen. Dem kranken Fähnrich Kolb stiehlt jemand sein Brot. Unter der Decke von Hauptmann Riedl findest du den Holzspan, der darin steckte. Du gibst ihn ihm draußen, allein. Am nächsten Abend gibt jeder dem Jungen eine Scheibe.' },
+    { g: 1, aus: 'gerecht', w: 'waage_gerecht, waage_anna, waage_still, waage_kolbtot', zahl: { abw: 4 }, t: 'Du teilst jeden Abend einen Laib in acht Stücke, auf einer Waage aus einem Stock und zwei Konservendeckeln. Am Ende dreht sich einer zur Wand und sagt zu jedem Stück einen Namen. Dem kranken Fähnrich Kolb stiehlt jemand sein Brot. Der Holzspan daraus liegt unter der Decke von Hauptmann Riedl. Du wirfst ihn in den Ofen und sagst nichts. Kolb stirbt am zwanzigsten Februar.' },
+    { g: .9, aus: 'streit', w: 'waage_streit, waage_anna, waage_laut, waage_kolb', zahl: { abw: 17 }, t: 'Du teilst den Laib in acht Stücke, und an einem Abend ist eins zu groß. Es geht um einen Bissen, und sie reden bis in den März davon. Dem kranken Fähnrich Kolb stiehlt jemand sein Brot. Den Holzspan daraus findest du bei Hauptmann Riedl und legst ihn auf den Tisch. In der Nacht verliert Riedl ein Auge. Danach gibt jeder dem Jungen eine Scheibe ab.' } ] },
 },
 fakten: {
+  waage_gerecht: 'In Jelabuga hast du das Brot für acht Mann geteilt, und keiner hat sich beschwert.', waage_streit: 'In Jelabuga hast du das Brot einmal schief geteilt. Sie haben noch im März davon gesprochen.', waage_kolb: 'Fähnrich Kolb hat den Winter in Jelabuga überlebt, weil jeder ihm etwas von seinem Brot gab.', waage_kolbtot: 'Fähnrich Kolb ist im Februar 1942 in Jelabuga gestorben, neunzehn Jahre alt.', waage_laut: 'Du hast vor allen gesagt, dass Hauptmann Riedl das Brot gestohlen hat.', waage_leise: 'Hauptmann Riedl hat in Jelabuga Brot gestohlen. Du hast es nur ihm gesagt.', waage_still: 'Du weißt, wer in Jelabuga das Brot gestohlen hat, und hast es niemandem gesagt.', waage_anna: 'Eine Dolmetscherin hat dir gezeigt, wie viel Brot ihre Mutter in Leningrad bekam.',
+  tonnen_wahr: 'Du hast dem Stab gemeldet, was wirklich in Stalingrad ankam.', tonnen_schoen: 'Du hast dem Stab gemeldet, was geladen wurde. Was ankam, war weniger.', tonnen_dorf: 'Im Dezember 1942 hast du dem Dorf Kowylnaja elf Tonnen Mehl genommen und dafür unterschrieben.', tonnen_keindorf: 'Du hast dem Dorf Kowylnaja sein Mehl gelassen.', tonnen_brot: 'Mitte Dezember 1942 bekam im Kessel jeder Mann noch wenigstens hundertfünfzig Gramm Brot am Tag.', tonnen_leer: 'Mitte Dezember 1942 bekam im Kessel jeder Mann weniger als achtzig Gramm Brot am Tag.', tonnen_bruch: 'In vier Wochen kamen von deinem Platz über dreißig Maschinen nicht zurück.',
+  kalt_laeuft: 'Im Dezember 1941 sprang deine Maschine bei sechsundvierzig Grad Kälte an, mit Benzin im Öl.', kalt_steht: 'Im Dezember 1941 blieb deine Maschine bei sechsundvierzig Grad Kälte stehen.', kalt_brot: 'Du hast einem Gefangenen aus dem Schneekommando dein Brot gegeben.', kalt_name: 'Der Gefangene, der dir gezeigt hat, wie man einen Motor bei vierzig Grad Kälte anlässt, hieß Timofej Sorokin.', kalt_nichts: 'Ein Gefangener hat dir geholfen und dabei auf dein Brot gesehen. Du hast es gemerkt.', kalt_posten: 'Der Posten hat gesehen, wie du einem Gefangenen Brot geben wolltest.', kalt_deckel: 'Den Deckel deiner Werkzeugkiste hast du aufgehoben. Darin ist eine Tabelle eingeritzt.', kalt_gefangener: 'Du hast dem Hauptmann gesagt, dass das Verfahren von einem Gefangenen kam.', kalt_handbuch: 'Du hast dem Hauptmann gesagt, das Verfahren stehe im Handbuch.',
   campo_ruhig: 'Auf dem Gran Sasso bist du neben dem General Soleti hinaufgegangen, so langsam, dass keiner den Finger krumm gemacht hat.', campo_geladen: 'Auf dem Gran Sasso hat ein junger Carabiniere vor dir durchgeladen. Geschossen hat er nicht.', campo_pistole: 'Du hast den General Soleti mit der Pistole vor dir hergehen lassen.', campo_worte: 'Der General Soleti hat dir zwei Wörter Italienisch beigebracht: Non sparate, nicht schießen.',
   campo_patrone: 'Du hast vor dem Hotel auf dem Gran Sasso eine Patrone eingesteckt, die einem Carabiniere aus dem Gewehr gefallen war.', campo_zurueck: 'Du hast dem jungen Carabiniere seine Patrone zurückgegeben, ohne das Gewehr dazu.', campo_foto: 'Du stehst auf dem Bild vor dem Hotel, zweite Reihe, halb verdeckt.', campo_traeger: 'Auf dem Gran Sasso hast du mit zwei Carabinieri einen Verletzten auf einer Hoteltür zur Seilbahn getragen.',
   geige_zwoelf: 'Bei Welikije Luki gingen am 18. Februar 1942 zwölf Menschen an deinem roten Faden über eine verminte Straße, und alle kamen an.', geige_elf: 'Bei Welikije Luki gingen am 18. Februar 1942 zwölf Menschen an deinem roten Faden über eine verminte Straße, und elf kamen an.', geige_weniger: 'Bei Welikije Luki gingen am 18. Februar 1942 zwölf Menschen an deinem roten Faden über eine verminte Straße, und mehrere kamen nicht an.',
@@ -1929,5 +1949,108 @@ kreidler42: Heb du sie auf. Ich verlier hier draußen alles, zuletzt die Finger.
 > Seit dem Frühjahr 1941 gab es die Bewährungstruppe 500 für verurteilte Soldaten. Dass sie bei Welikije Luki Minen räumte, ist nicht belegt.
 > In jeder Geige steht zwischen Decke und Boden ein Stäbchen aus Fichte. Es heißt Stimmstock oder Stimme, auf Französisch âme, die Seele. In Mittenwald baut man seit über dreihundert Jahren Geigen.
 > Kreidler, Leutnant Ott, Mohr, Behnke, die zwölf und ihr Dorf und Hannes' Weg sind erfunden. Dass jemand Minen nach dem Klang gesucht hat, auch.` },
+{ id: 'kalt41', art: 'fest', zeit: '1941-12-10', bei: 'jost kost', t: `
+@ zelt nacht schnee | werkm41 l muede | du mr nah pelzmuetze
+> Seit neun Tagen fliegt hier niemand mehr. Die Russen fliegen. Ihre Maschinen kommen morgens aus dem Nebel und sind wieder weg, bevor bei euch der erste Motor hustet.
+werkm41: Achtunddreißig Grad. Das Öl ist Talg. Ich habe Batterien im Bett und Zündkerzen im Hemd, und den Motor kann ich mir nicht auch noch ins Bett legen.
+@ schnee | rotarmist 24 weit lumpen barhaupt | timo41 40 weit | rotarmist 56 weit lumpen barhaupt hinten | wache 82 weit +gewehr
+> Das Rollfeld räumen zwölf Gefangene. Vor drei Wochen waren es dreißig. Sie schlafen hinter dem Platz in einem Schuppen ohne Dach, und sie bekommen einen halben Liter Suppe am Tag, in der man lesen kann, was auf dem Boden der Dose steht. Ihre Mäntel tragen jetzt eure Posten.
+> Man kann das wissen, wenn man morgens hinsieht. Die meisten sehen morgens auf das Thermometer.
+werkm41: Um sechs an der Maschine. Wir kurbeln, bis sie läuft oder bis uns die Arme abfallen.
+! kalt41
+:laeuft
+{dann ruf_truppe +1}
+@ stube nacht | du mr nah muede
+{wenn kalt_deckel}> Am Abend nimmst du den Kistendeckel heraus und liest noch einmal, was da eingeritzt ist. Minus dreißig, minus vierzig, minus fünfzig. Unten zwei Buchstaben. Er muss es am ersten Tag gemacht haben, in der Zeit, in der du dachtest, er friert.
+{wenn !kalt_deckel}> Am Abend zählst du die Finger nach, die er dir gezeigt hat. Fünf. Für die zweite Nacht hast du geraten, und du hast richtig geraten. Er hätte es gewusst.
+> Morgen fliegen vierzig Maschinen, die ohne ihn am Boden geblieben wären. Sie fliegen dorthin, wo er zu Hause war. Du suchst nach einem Satz, in dem beides vorkommt, und findest keinen.
+-> danach
+:steht
+{dann nerven +1}
+@ stube nacht | du mr nah muede
+> Deine eigene Maschine steht, und auf dem Platz laufen vierzig andere, mit Benzin im Öl, nach dem Zettel, der jetzt in jeder Halle hängt. Es ist seine Tabelle. Nur dass keiner mehr da ist, der sie dir erklärt.
+> Morgen fliegen sie wieder. Sie fliegen dorthin, wo er zu Hause war.
+-> danach
+:danach
+{wenn kalt_posten}{dann schuld +1}
+{wenn kalt_posten}> Das Brot hat der Posten selbst gegessen, im Stehen. Du hast nicht gefragt, ob der Mann deswegen am nächsten Morgen nicht mehr da war. Du hast ausgerechnet, dass es sich nicht feststellen lässt.
+{wenn kalt_nichts}{dann schuld +1}
+{wenn kalt_nichts}> Dein Brot hast du am Abend gegessen. Es war genug, dass etwas davon übrig geblieben wäre.
+{wenn kalt_gefangener}> Den Hauptmann hat es einen Augenblick lang gestört, was du gesagt hast. Man sah, dass er überlegte, ob man sich bei so jemandem bedanken müsste. Dann hat das Telefon geläutet.
+{wenn kalt_brot | kalt_name | kalt_deckel}{dann folge timofej49 1949-05..1951}
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Der Dezember 1941 war an der Ostfront einer der kältesten des Jahrhunderts, an vielen Tagen standen die deutschen Flugzeuge still. Dass man abends Benzin in das warme Öl gibt, steht schon im Handbuch der Me 109 vom Mai 1941. In mehreren Erinnerungen heißt es, ein sowjetischer Gefangener habe es den Deutschen gezeigt. Beweisen lässt sich das nicht. Die Mengen im Spiel sind gerundet.
+> Von den etwa 3,3 Millionen sowjetischen Soldaten, die 1941 in deutsche Gefangenschaft kamen, waren bis zum Frühjahr 1942 rund zwei Millionen tot, die meisten verhungert, erfroren oder erschossen. Die Rationen für Gefangene, die nicht arbeiteten, wurden im Oktober 1941 absichtlich so gekürzt, dass man davon nicht leben konnte. Insgesamt starben etwa drei Millionen.
+> Der Platz, der Hauptmann und Timofej Sorokin sind erfunden. In jedem Ausgang ist Timofej am zweiten Morgen fort. Das ist keine Strafe für eine falsche Antwort, sondern das, was in diesem Winter gewöhnlich war.
+` },
+{ id: 'tonnen42', ort: 'Tazinskaja', art: 'fest', zeit: '1942-11-27', bei: 'stal', t: `
+@ zelt nacht schnee | bommel42 l +glas | du mr liegt muede
+> Neununddreißig Fieber. Bommel hat dir drei Decken gebracht und einen Schnaps, und die Maschine fliegt heute ein anderer. Am Nachmittag steht ein Zahlmeister vor deinem Feldbett und sieht dich an, als wolle er dich inventarisieren.
+wrede42: Können Sie sitzen? Können Sie rechnen? Dann stehen Sie auf.
+@ zelt nacht +tisch | wrede42 l nah +buch | du r muede
+> Der Tisch der Einsatzleitung ist eine Tür auf zwei Kisten. Darauf liegen eine Karte, ein Telefon und Wredes Heft. Es hat zwei Spalten. Über der einen steht „geladen“, über der anderen „angekommen“.
+wrede42: Bei Demjansk waren es hunderttausend Mann, und es hat gerade so gereicht. Hier sind es dreimal so viele, und es ist weiter und kälter. Ich habe das nach oben geschrieben. Man hat mir geantwortet, Demjansk beweise das Gegenteil.
+{wenn demj_ja}> In der Antwort ist ein Satz unterstrichen: „Es geht. Ein Flugzeugführer.“ Du kennst den Flugzeugführer.
+> Du sollst entscheiden, was hineinfliegt und wer fliegt, und jeden Abend dem Stab eine Zahl sagen. Vier Wochen lang, bis der andere wieder gesund ist.
+! tonnen42
+:wahr
+{dann wissen +1, ruf_truppe +1, akte +1}
+-> danach
+:schoen
+{dann wissen +1, schuld +1}
+-> danach
+:danach
+@ zelt nacht +tisch | wrede42 l nah +buch | du r
+> Am 18. Dezember klappt Wrede das Heft zu. Im Durchschnitt waren es §tonnen Tonnen am Tag. Drüben wiegt ein Mann im Durchschnitt noch dreiundfünfzig Kilo, das hat ein Arzt herausgeschrieben, der es sonst niemandem sagen konnte.
+{wenn hier.tonnen_dorf}{dann schuld +1}
+{wenn hier.tonnen_dorf}> Im Heft liegt ein Durchschlag: Kowylnaja, elf Tonnen Weizenmehl, darunter dein Name. „Wollen Sie den?“, fragt Wrede. „Das Original ist schon in Berlin.“
+{wenn hier.tonnen_keindorf}{dann ruf_grund +1}
+{wenn hier.tonnen_keindorf}> Hinten im Heft steht: Kowylnaja, nichts vorgefunden. „Das ist die einzige falsche Zahl, die ich je geschrieben habe“, sagt Wrede. „Sie sieht ganz gut aus.“
+{wenn hier.tonnen_bruch}{dann nerven +1}
+wrede42: Morgen soll klares Wetter sein. Da fliegt alles. Sie auch, das Fieber ist abgeschafft.
+{dann folge zahlen51 1951-02..1954}
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Göring versprach fünfhundert Tonnen am Tag, die 6. Armee brauchte dreihundert. In einundsiebzig Tagen kamen rund 8.300 Tonnen an, im Durchschnitt etwa 94 am Tag, wenn man nur bis Anfang Januar rechnet, danach viel weniger. Verloren gingen 495 Maschinen. Die Brotration sank von dreihundert auf hundert und zuletzt auf sechzig Gramm, und nicht jeder bekam sie. Dass eine Ladung aus Majoran und Pfeffer bestand, wird in mehreren Büchern erzählt.
+> Die Wehrmacht ernährte sich im Osten aus dem Land. Dass dabei viele Millionen Menschen verhungern würden, stand schon im Mai 1941 in den Planungen, bevor der Krieg gegen die Sowjetunion begann. Im Kessel selbst wurden sowjetische Kriegsgefangene am Ende nicht mehr verpflegt. In einem Lager bei Gumrak lebten bei der Befreiung noch wenige von mehreren tausend.
+> Die Zahlen für die einzelnen Wochen sind vereinfacht. Wrede, das Dorf Kowylnaja und Hannes am Telefon sind erfunden. Eine richtige Zahl hätte nichts geändert: Die richtigen Zahlen kannte man in Hitlers Hauptquartier.
+` },
+{ id: 'waage42', ort: 'Jelabuga', art: 'fest', zeit: '1942-02-03', bei: 'sugef', t: `
+@ lager schnee nacht | rotarmist 24 weit +gewehr | du mr muede pelzmuetze
+> Ein ehemaliges Kloster an der Kama, tausend Gefangene. Stube 14 hat zwei Pritschen übereinander, einen Ofen, einen Tisch und acht Mann. Es gibt dreimal am Tag etwas Heißes und einmal am Tag etwas Wichtiges.
+@ scheune nacht +tisch | matz42 l nah | sanner42 46 weit | riedl42 58 weit | du r nah muede
+> Matz trägt den Laib herein, wie man ein Kind hereinträgt. Ein Laib, acht Mann, für vierundzwanzig Stunden. Gestern hat Riedl geschnitten, der ist Hauptmann. Heute sagt niemand etwas, aber alle sehen dich an.
+matz42: Er hat gelernt, einen Kolben auf ein Hundertstel einzupassen. Das reicht mir.
+riedl42: Von mir aus. Ein Offizier muss auch abgeben können.
+! waage42
+:gerecht
+{dann ruf_truppe +1, nerven +1}
+-> danach
+:streit
+{dann nerven +2}
+-> danach
+:danach
+{wenn hier.waage_kolb}{dann gerettet +1}
+{wenn hier.waage_kolb}@ scheune nacht +tisch | kolb42 l nah lacht | du r nah
+{wenn hier.waage_kolb}> Ende März darf Kolb wieder hinaus. Er stellt sich in die Sonne, an die Südwand, und zählt etwas an den Fingern ab. Sieben Scheiben, sagt er. Er wisse genau, wer ihm welche gegeben habe. Eine war dicker als die anderen, die sei von Riedl gewesen.
+{wenn hier.waage_kolbtot}{dann nerven +1, schuld +1}
+{wenn hier.waage_kolbtot}@ friedhof schnee | sanner42 l muede | du mr muede pelzmuetze
+{wenn hier.waage_kolbtot}> Der Boden ist einen Meter tief gefroren, sie warten mit dem Begraben bis April. Dr. Sanner gibt dir das Foto aus Kolbs Rock. Auf der Rückseite steht eine Adresse in Berlin, Schönhauser Allee. Ihr teilt jetzt durch sieben.
+{wenn hier.waage_anna}@ treppe nacht | anna42 l ernst +lampe | du r
+{wenn hier.waage_anna}> Im März trägt Anna Lwowna ein schwarzes Band am Ärmel. Sie übersetzt weiter, jedes Wort richtig, auch die unhöflichen. Einmal fragst du, ob ihre Mutter gut unterrichtet habe. „Bei mir war sie streng“, sagt sie. „Bei den Dativen.“
+{dann folge wem50 1949-10..1953}
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> In Jelabuga an der Kama lag ein Lager für deutsche Gefangene, in dem im April 1942 ein gefangener Hauptmann öffentlich gegen Hitler sprach. In der belagerten Stadt Leningrad bekamen Alte, Kinder und Angestellte vom 20. November bis zum 25. Dezember 1941 am Tag 125 Gramm Brot, und mehr als die Hälfte davon war Beimischung. Im Februar 1942 stieg die Menge wieder. Bis dahin waren Hunderttausende gestorben. Die Wehrmacht ließ die Stadt nach Plan hungern.
+> Zur selben Zeit starben in deutschen Lagern sowjetische Gefangene in einer Zahl, die man sich nicht vorstellen kann: bis zum Frühjahr 1942 rund zwei Millionen, die meisten an Hunger und Kälte.
+> Wie viel Brot es in diesem Winter in Jelabuga gab, ist für dieses Spiel angenommen. Auch die Waage, die Frage „Wem?“, die acht Männer und Anna Lwowna sind erfunden.
+` },
 ] });
 })();

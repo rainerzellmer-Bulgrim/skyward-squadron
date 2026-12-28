@@ -20,6 +20,9 @@ const LUEGE = f => `
 `;
 K2.akt({ nr: 13, titel: 'Der Fragebogen', zeit: '1945-06..1955', frage: 'Bemerkungen',
 fakten: {
+  wem_brot: 'Kolb aus Jelabuga ist Bäcker geworden. An deinem Tisch hat er sich zur Wand gedreht und Namen gesagt.', wem_mutter: 'Du hast Kolbs Mutter erzählt, dass ihr Sohn gehungert hat und dass man ihm sein Brot stahl.', wem_mutter_leicht: 'Du hast Kolbs Mutter gesagt, ihr Sohn sei an einer Lungenentzündung gestorben, warm und satt.', riedl_gesagt: 'Du hast vor zweihundert Heimkehrern gesagt, wer in Jelabuga das Brot gestohlen hat.', riedl_geschwiegen: 'Du hast Hauptmann Riedl über Kameradschaft reden lassen.',
+  zahlen_richtig: 'In dem Buch über die Luftbrücke steht seit 1951 eine Fußnote von dir, mit der richtigen Zahl.', zahlen_steht: 'In dem Buch über die Luftbrücke steht eine Zahl, die du gemeldet hast und die nicht stimmt.', zahlen_dorf: 'Du hast einem Historiker den Namen des Dorfes Kowylnaja gesagt.',
+  timofej_zettel: 'Im Treptower Park hast du 1949 einen Namen unter den Stein gelegt, der auf keinem Stein steht.', timofej_deckel: 'Der Kistendeckel aus dem Dezember 1941 liegt im Sockel der Blumenschale im Treptower Park.', timofej_behalten: 'Den Kistendeckel hast du behalten.',
   nello_gewusst: 'Du hast Nello gesagt, dass du es im Segler erfahren hast und trotzdem geflogen bist.', nello_befehl: 'Du hast Nello gesagt, dass es ein Befehl war. Er kannte den Satz.', nello_bild: 'Nello hat das Bild vom Gran Sasso zerschnitten. Dein Gesicht hat er dir geschenkt.', nello_tuer: 'Im Hotel auf dem Gran Sasso hängt die Tür von Zimmer 214 wieder in den Angeln.',
   geige_zurueckgeschickt: 'Du hast Kreidler den Stimmstock nach Mittenwald geschickt.', geige_hingebracht: 'Du hast Kreidler den Stimmstock selbst nach Mittenwald gebracht.', geige_neu: 'Du hast für Kreidlers Geige einen Stimmstock geschnitten, krumm und zu lang, und er hat gepasst.', geige_verloren: 'Du hast Kreidler geschrieben, dass der Stimmstock im Lager geblieben ist.',
   mond_wahr: 'Du hast Lotte aus Mannheim geschrieben, dass ihre Mutter nicht zurückkommt.', mond_zettel: 'Du hast Lotte aus Mannheim nur geschrieben, was auf dem Zettel ihrer Mutter stand.',
@@ -1874,5 +1877,132 @@ nello47: Ich will nur etwas fragen. Ich bin zwei Tage gefahren für die Frage.
 @ stube +tisch | du m +brief lacht
 > Im Sommer kommt eine Ansichtskarte vom Gran Sasso. Das Hotel soll wieder hergerichtet werden, und er hat dort nach Arbeit gefragt und sie bekommen. Das Erste, was er repariert hat, war eine Zimmertür, die all die Jahre an der Bergstation gelehnt hat. „214“, steht auf der Karte. „Sie schließt wieder. Wer drin schläft, muss es ja nicht wissen.“
 {dann nello_tuer, nerven -1}
+` },
+{ id: 'timofej49', ort: 'Berlin', art: 'folge', zeit: '1949-05..1951', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
+@ friedhof birken | oberst49 r weit | du l mantel
+> Im Treptower Park, wo du als Junge Drachen hast steigen lassen, steht seit dem Mai 1949 ein Soldat aus Bronze, zwölf Meter hoch, mit einem Kind auf dem Arm. Unter dem Rasen liegen siebentausend sowjetische Soldaten, die im Frühjahr 1945 in Berlin gefallen sind.
+{wenn kalt_deckel}> Du hast ein Stück Holz unter dem Mantel, den Deckel einer Werkzeugkiste. Du weißt nicht genau, was du damit vorhast.
+{wenn !kalt_deckel & kalt_name}> Du hast einen Zettel in der Tasche, darauf steht ein Name. Du weißt nicht genau, was du damit vorhast.
+{wenn !kalt_deckel & !kalt_name}> Du weißt nicht genau, was du hier suchst. Einen, von dem du nur die Hände kennst.
+@ friedhof birken | oberst49 l nah ernst | du r mantel
+> Ein alter sowjetischer Oberst geht die Kränze ab und liest die Schleifen. Er spricht Deutsch, langsam, als prüfte er jedes Wort auf Rost.
+oberst49: Sie suchen jemanden?
+{wenn kalt_name}held: Timofej Sorokin. Mechaniker bei der Luftwaffe, bei Ihrer. Winter einundvierzig.
+{wenn !kalt_name}held: Einen Mechaniker. Winter einundvierzig. Ich weiß nicht, wie er hieß.
+oberst49: Gefallen?
+held: Gefangen.
+> Der Oberst sieht sich um. Es ist niemand in der Nähe, nur der Bronzesoldat.
+oberst49: Das sagen Sie hier besser nicht. Bei uns gibt es keine Gefangenen. Es gibt Gefallene, und es gibt Verräter.
+{wenn kalt_deckel}> Du holst den Deckel heraus. Er setzt die Brille auf und fährt mit dem Finger die Striche entlang, minus dreißig, minus vierzig, minus fünfzig. „Kaltstart“, sagt er. „Das haben wir so gemacht.“ Dann liest er die zwei Buchstaben unten, und dann nimmt er die Mütze ab, ganz kurz, als wäre ihm warm.
+oberst49: Mein Sohn war auch bei der Luftwaffe. Bei Kiew. Vermisst, haben wir gesagt. Wir haben immer gesagt: vermisst.
+?? Er geht drei Schritte zur Seite und liest sehr gründlich eine Kranzschleife. Was machst du?
+{wenn kalt_deckel}? Den Deckel unter die Blumen legen. {timofej_deckel, nerven -2} -> deckel
+{wenn kalt_deckel}? Ihn wieder einstecken. {timofej_behalten} -> behalten
+{wenn kalt_name}? Den Namen aufschreiben und unter einen Stein legen. {timofej_zettel, nerven -1} -> zettel
+? Ihm die Hand geben und gehen. {} -> gehen
+:deckel
+> Du schiebst ihn unter die Schale mit den Stiefmütterchen, die Striche nach unten, damit es nicht hineinregnet. Als du dich umdrehst, liest der Oberst noch immer dieselbe Schleife.
+oberst49: Bei minus fünfzig sieben Liter. Er hat es genau genommen.
+-> ende
+:behalten
+> Er liegt in der Werkstatt über dem Schraubstock. Wenn einer fragt, sagst du: eine Tabelle. Wenn einer noch einmal fragt, sagst du mehr.
+-> ende
+:zettel
+> Du schreibst ihn in deutschen Buchstaben, andere kannst du nicht. Der Oberst kommt zurück, nimmt dir den Stift ab und schreibt ihn noch einmal darunter, richtig, mit dem Vatersnamen frei gelassen. „Falls jemand sucht“, sagt er. Dann legt er selbst den Stein darauf.
+-> ende
+:gehen
+> Er hält deine Hand einen Augenblick länger, als man muss. Hinter euch fahren sie eine Schulklasse vor. Die Lehrerin sagt, dass hier jeder Name bekannt sei.
+-> ende
+:ende
+` },
+{ id: 'zahlen51', ort: 'Berlin', art: 'folge', zeit: '1951-02..1954', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
+@ stube +tisch | historiker51 l nah +buch | du r
+> Er ist höchstens dreißig, hat einen Arm zu wenig und eine Mappe zu viel. Er schreibt an der Universität ein Buch über die Luftbrücke nach Stalingrad, und in den Akten hat er vier Meldungen mit deinem Namen gefunden.
+{wenn tonnen_wahr}historiker51: Alle anderen Plätze melden damals über hundert. Sie melden eine Woche lang vierundsiebzig und eine Woche lang dreiundneunzig. Entweder waren Sie der schlechteste Platz von allen oder der einzige, der zählen konnte.
+{wenn tonnen_schoen}historiker51: Ich habe Ihre Zahlen zusammengerechnet, und dann habe ich zusammengerechnet, was drüben quittiert wurde. Es fehlen im Monat vierhundert Tonnen. Wo sind die geblieben, Herr Wieland?
+> Er fragt nicht unfreundlich. Er hat selbst drinnen gelegen, bis zum Dreikönigstag, dann hat ihn eine Maschine mitgenommen. Den Arm haben sie dabehalten.
+?? Er legt einen Bleistift neben die Mappe. Was sagst du ihm?
+{wenn tonnen_schoen}? „Das eine war geladen, das andere ist angekommen. Schreiben Sie das hin, mit meinem Namen.“ {zahlen_richtig, schuld -1, nerven -1} -> richtig
+{wenn tonnen_schoen}? „Das ist lange her. Ich erinnere mich nicht.“ {zahlen_steht, schuld +1} -> steht
+{wenn tonnen_wahr}? „Wir hatten einen Zahlmeister mit zwei Spalten. Schreiben Sie den hinein, er hieß Wrede.“ {zahlen_richtig, nerven -1} -> wrede
+{wenn tonnen_wahr}? „Ich habe gemeldet, was da war. Es hat nichts geändert.“ {zahlen_richtig} -> nichts
+:richtig
+> Er schreibt es auf, in einem Zug, und streicht nichts durch. „Wissen Sie, dass bisher jeder gesagt hat, die Zahlen seien von einem anderen?“, fragt er. „Es müssen sehr viele andere gewesen sein.“
+-> dorf
+:steht
+> Er wartet noch eine Weile, wie man auf einen Zug wartet, von dem man weiß, dass er nicht mehr fährt. Im Buch steht später die geladene Zahl, mit einer Fußnote: nach Angabe der Einsatzleitung Tazinskaja.
+-> dorf
+:wrede
+> „Zwei Spalten“, sagt er und schreibt es hin. Dann fragt er, was aus dem Zahlmeister geworden ist. [wrede_liste ? Du erzählst ihm von einer Liste mit Orden darauf. | Du weißt nur, dass man ihn in die Stadt geflogen hat, als Schützen.] Er unterstreicht den Namen zweimal.
+-> dorf
+:nichts
+> „Doch“, sagt er. „Ich weiß jetzt, dass sie es gewusst haben. Zehn Jahre lang haben mir Generale erzählt, sie hätten es nicht gewusst.“
+-> dorf
+:dorf
+{wenn !tonnen_dorf}-> ende
+historiker51: Da ist noch ein Blatt. Kowylnaja, elf Tonnen Weizenmehl. Auch Ihr Name. Was ist aus dem Dorf geworden?
+held: Das steht nicht in den Akten?
+historiker51: Nein. Darum frage ich Sie.
+?? Du hast die Alte mit dem Schlüssel nie vergessen. Was sagst du?
+? „Zweihundert Leute, ein Winter. Ich weiß es nicht. Schreiben Sie, dass ich es nicht weiß.“ {zahlen_dorf, schuld -1, nerven +1}
+?> Er schreibt es in den Text, nicht in die Fußnote. Es ist der einzige Satz auf der Seite, in dem jemand wohnt.
+? „Drüben sind Leute verhungert. Sie waren doch dort.“ {schuld +1}
+?> „Ja“, sagt er. „Ich habe davon gegessen. Ich habe mich damals auch nicht gefragt, woher es kommt.“ Er klappt die Mappe zu. „Jetzt frage ich.“
+-> ende
+:ende
+` },
+{ id: 'wem50', ort: 'Berlin', art: 'folge', zeit: '1949-10..1953', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
+{wenn waage_kolb}-> kolb
+-> mutter
+:kolb
+@ stube +tisch | kolb50 l nah lacht | du r nah
+> Er steht mit einem Laib unter dem Arm vor der Tür, siebenundzwanzig Jahre alt, mit ganz wenigen Haaren. Er ist im Herbst aus Russland gekommen. Er lernt Bäcker, in Moabit, im ersten Lehrjahr, zwischen Vierzehnjährigen.
+kolb50: Selbst gebacken. Sauerteig. Haben Sie ein Messer?
+> Du schneidest ihn auf. Du merkst es erst beim vierten Stück: Du hast nicht hingesehen und trotzdem lauter gleiche geschnitten. Da steht Kolb auf, geht zur Wand und legt die Stirn an die Tapete.
+@ stube +tisch | kolb50 l hinten | du mr traurig
+kolb50: Fragen Sie.
+held: Wem?
+kolb50: Matz.
+held: Wem?
+kolb50: Dr. Sanner.
+> Er nennt sie alle, auch die fünf, die nicht zurückgekommen sind. Zuletzt sagt er deinen Namen. Dann dreht er sich um und sieht die acht Stücke an, die vor zwei Leuten liegen.
+{dann wem_brot, nerven -2}
+-> zeitung
+:mutter
+@ stube +tisch | kolbmutter50 l nah ernst | du r nah
+> Sie hat den Hut aufbehalten. Das Rote Kreuz hat ihr eine Liste gezeigt, auf der stand, wer mit ihrem Sohn in einer Stube war. Du bist der Dritte, den sie besucht. Der Erste war nicht zu Hause, und der Zweite hat geweint.
+kolbmutter50: Ich will nur eins wissen. Hat er genug zu essen gehabt?
+?? Er wog am Ende noch achtunddreißig Kilo, und sein Brot hat ein anderer gegessen. Was sagst du ihr?
+? „Nein. Keiner von uns. Und einmal hat ihm einer seins gestohlen.“ {wem_mutter, nerven +1, schuld -1}
+?> Sie nickt langsam, mehrmals. „Danke“, sagt sie. „Die anderen haben mir gesagt, er sei satt gewesen. Ich kenne ihn doch. Er war nie satt.“ Dann nimmt sie endlich den Hut ab.
+? „Ja. Er hatte eine Lungenentzündung. Es war warm, und er hat geschlafen.“ {wem_mutter_leicht, schuld +1}
+?> Sie sieht auf deine Hände, die ein Brot schneiden, das es gar nicht gibt. „So“, sagt sie. „Warm.“ An der Tür dreht sie sich um und bedankt sich, dass du dir Mühe gegeben hast.
+{dann nerven +1}
+-> zeitung
+:zeitung
+@ kueche +tisch | du mr +zeitung
+> Eine Woche später steht in der Zeitung, dass am Sonntag die Heimkehrer aus dem Osten in einem Saal in Schöneberg zusammenkommen. Den Festvortrag hält Hauptmann a. D. Riedl. Er heißt: „Kameradschaft. Was uns am Leben hielt.“
+?? Von den Männern aus Stube 14 leben noch drei. Einer davon spricht am Sonntag. Gehst du hin?
+? Hingehen. -> saal
+? Mit der Zeitung den Ofen anmachen. {riedl_geschwiegen} -> ofen
+:saal
+@ halle +tisch | riedl50 l ruft | herr 42 weit | arbeiter 54 weit | landser 64 weit barhaupt | du r nah
+> Zweihundert Männer in zu weiten Anzügen. Auf jedem Tisch steht ein Korb mit Brot, und in jedem Korb fehlt schon etwas, denn keiner hat gewartet.
+{wenn waage_laut}> Riedl hat ein Glasauge. Er spricht gut, bis er dich sieht. Dann sucht er in seinem Manuskript eine Stelle, die nicht mehr da ist. Er sagt: „Ich habe das Wort nicht verdient, über das ich hier rede.“ Er geht vom Pult, und die Leute klatschen, weil sie glauben, das sei Bescheidenheit.
+{wenn waage_laut}{dann riedl_geschwiegen}
+{wenn waage_leise}> Er sieht dich und lässt das Blatt sinken. „Kameradschaft“, sagt er dann, ohne abzulesen, „war, dass einer etwas von mir wusste und mir trotzdem in die Augen gesehen hat. Das war schlimmer als der Hunger. Ich habe danach nie wieder gestohlen.“ Es wird sehr still. An der Wand steht ein Mann auf und geht hinaus, und es ist nicht der Einzige, der etwas in der Tasche festhält.
+{wenn waage_leise}{dann riedl_geschwiegen, nerven -1}
+{wenn !waage_still}-> ende
+> Er spricht zwanzig Minuten. Er spricht sehr gut. Einem kranken Fähnrich, sagt er, habe die ganze Stube Brot gegeben, und wer einen Kameraden bestohlen hätte, der hätte aufgehört, ein Soldat zu sein. Er weiß bis heute nicht, dass es außer ihm noch einer weiß.
+?? Er fragt, ob jemand aus jener Zeit etwas hinzufügen möchte. Was tust du?
+? Aufstehen. „Es war ein Holzspan im Brot, Herr Hauptmann. Ich habe ihn unter Ihrer Decke gefunden.“ {riedl_gesagt, nerven +1, schuld -1}
+?> Zuerst lacht jemand. Dann lacht niemand mehr. Riedl hält sich am Pult fest und wird vor allen Leuten alt. Es fühlt sich nicht an wie Gerechtigkeit. Es fühlt sich an wie Schneiden.
+? Sitzen bleiben. {riedl_geschwiegen, schuld +1}
+?> Du nimmst ein Stück Brot aus dem Korb und wiegst es in der Hand. Zweihundertsiebzig Gramm, schätzt du. Du wirst das nie wieder los.
+-> ende
+:ofen
+> Das Papier brennt gut. Von dem Vortrag hast du nur die Überschrift gelesen. Beim Abendessen schneidest du das Brot, und jemand fragt, warum du dabei nicht atmest.
+-> ende
+:ende
 ` },
 ] });
