@@ -223,8 +223,14 @@ einsaetze: {
     { g: 1.4, aus: 'weiter', w: 'minna_weiter, minna_glatt, minna_ausreden, minna_hand', zahl: { falsch: 1 }, t: 'Du sitzt mit dem Buch in einer Kiste für Dosenmilch und flüsterst, wenn einer in den Kasten sieht. Im dritten Akt zieht der Bordschütze Kortmann, der die Minna spielt, den falschen Umschlag aus dem Mieder. Er liest vor, was darin steht: Die Straße ist weg, die Eltern waren im Keller. Du klappst das Buch zu und winkst Franziska zu ihm hin. Dann fragt er, wo wir waren, und du zeigst ihm die Stelle. „Er kömmt doch gewiß?“, sagt er. So steht es bei Lessing.' },
     { g: 1, aus: 'weiter', w: 'minna_weiter, minna_fluestern', zahl: { falsch: 3 }, t: 'Du sitzt mit dem Buch in einer Kiste für Dosenmilch und flüsterst, manchmal zu früh, manchmal das falsche Wort. Im dritten Akt zieht der Bordschütze Kortmann, der die Minna spielt, den falschen Umschlag aus dem Mieder und liest den ersten Satz vor. Lieber Paul, es ist sonst keiner mehr da, der dir schreiben kann. Du flüsterst ihm die richtige Zeile zu, so lange, bis er sie sagt. Er spielt das Stück zu Ende.' },
     { g: .8, aus: 'vorhang', w: 'minna_vorhang, minna_ausreden, minna_dunkel', zahl: { falsch: 2 }, t: 'Du sitzt mit dem Buch in einer Kiste für Dosenmilch. Im dritten Akt zieht der Bordschütze Kortmann, der die Minna spielt, den falschen Umschlag aus dem Mieder und liest ihn vor, bis zum Ende. Seine Eltern sind tot. Du drehst das Licht herunter. Als er fragt, wo wir waren, ziehst du den Vorhang zu.' } ] },
+  karam43: { modul: 'flug', n: 'Karambolage', art: 'Werkbank', wahl: ['Den Stock nehmen und Billard spielen.', 'Nur erzählen lassen, was der General gesagt hat.'], laedt: 'Grünes Tuch, drei Kugeln, eine Lampe, die anders brummt …', probe: { stn: 'trent' },
+    schluss: 'Im Leben von Hannes Wieland kommt dieser Abend nur vor, wenn er im Winter 1942 Gefangener der Engländer ist.', meldet: 'karam_platte karam_teil karam_leer karam_name karam_verdacht karam_selbst karam_geflogen karam_gewarnt', raffer: [
+    { g: 1, aus: 'alles', w: 'karam_platte, karam_name, karam_selbst', zahl: { saetze: 6, punkte: 1 }, t: 'In einer der drei Lampen über dem Billard steckt ein Mikrofon. General von Brühn redet nur, wenn er sich über seinen Ball beugt, also legst du ihm den Ball immer wieder unter diese Lampe. Er erzählt von Dünaburg, vom Sommer 1941: von den Schüssen um vier Uhr früh, von den Familien, von den Zuschauern. Er sei laut geworden, sagt er. Man solle das im Wald machen, wo es keiner sieht. Dann fragt er, was du gesehen hast, und du sagst es ihm, laut und in Richtung der Lampe.' },
+    { g: 1.5, aus: 'teil', w: 'karam_teil, karam_geflogen', zahl: { saetze: 3, punkte: 2 }, t: 'In einer der drei Lampen über dem Billard steckt ein Mikrofon. General von Brühn erzählt beim Spielen von Dünaburg, vom Sommer 1941, von Schüssen um vier Uhr früh und von Familien. Mal liegt sein Ball unter der richtigen Lampe, mal am anderen Ende des Tisches. Im Keller schreiben sie die Hälfte mit. Als er fragt, was du gesehen hast, sagst du, dass man von oben nicht viel sieht.' },
+    { g: .8, aus: 'nichts', w: 'karam_leer, karam_gewarnt', zahl: { saetze: 1, punkte: 0 }, t: 'In einer der drei Lampen über dem Billard steckt ein Mikrofon. General von Brühn erzählt von Dünaburg, vom Sommer 1941, von Schüssen um vier Uhr früh und von Familien, aber sein Ball liegt immer am falschen Ende des Tisches. Im Keller hören sie fast nur Kugeln. Als er dich fragt, was du gesehen hast, zeigst du stumm auf die Lampe.' } ] },
 },
 fakten: {
+  karam_platte: 'Was General von Brühn beim Billard über Dünaburg erzählt hat, liegt in London auf einer Schallplatte.', karam_teil: 'Von dem, was General von Brühn über Dünaburg erzählt hat, liegt in London die Hälfte auf einer Schallplatte.', karam_leer: 'General von Brühn hat dir von Dünaburg erzählt, und auf der Platte in London hört man fast nur Billardkugeln.', karam_name: 'Du hast den General gefragt, wer die Erschießungen befohlen hat, und er hat einen Namen genannt.', karam_verdacht: 'Oberst Rahn ist aufgefallen, dass der Ball des Generals immer unter derselben Lampe lag.', karam_selbst: 'In Trent Park hast du laut gesagt, was du gesehen hast, in Richtung der Lampe.', karam_geflogen: 'In Trent Park hast du gesagt, du seist nur geflogen.', karam_gewarnt: 'In Trent Park hast du dem General das Mikrofon in der Lampe gezeigt.',
   minna_weiter: 'In Bowmanville hat Paul Kortmann die Minna zu Ende gespielt, nachdem er auf der Bühne vom Tod seiner Eltern gelesen hatte.', minna_vorhang: 'In Bowmanville hast du mitten im dritten Akt den Vorhang zugezogen.', minna_glatt: 'Als Souffleur in Bowmanville hast du fast kein falsches Wort geflüstert.', minna_fluestern: 'Du hast Paul Kortmann den richtigen Text zugeflüstert, als er seinen Brief vorlas.', minna_ausreden: 'Du hast Paul Kortmann seinen Brief zu Ende lesen lassen, vor hundertachtzig Mann.', minna_hand: 'Du hast Franziska ein Zeichen gegeben, und sie hat Kortmanns Hand genommen.', minna_dunkel: 'Du hast das Licht heruntergedreht, als Paul Kortmann seinen Brief las.',
   laut_rueber: 'Im Juni 1943 sind deutsche Soldaten durch einen Fluss zu den Russen gegangen, weil du es ihnen gesagt hast.', laut_stumm: 'Im Juni 1943 hast du über Lautsprecher zu den Deutschen gesprochen, und fast keiner kam.', laut_versprochen: 'Du hast deutschen Soldaten über Lautsprecher versprochen, sie kämen nach dem Krieg sofort nach Hause.', laut_leben: 'Du hast deutschen Soldaten über Lautsprecher versprochen, sie blieben am Leben.', laut_ehrlich: 'Du hast deutschen Soldaten über Lautsprecher gesagt, dass du ihnen nichts versprechen kannst.', laut_name: 'Du hast an der Front über Lautsprecher deinen vollen Namen gesagt.', laut_deckname: 'An der Front hast du dich nur „ein deutscher Flieger“ genannt.', laut_dorf: 'Du hast über Lautsprecher gesagt, was die Deutschen in den Dörfern getan haben.', laut_papiere: 'Du hast den Männern drüben geraten, den Helm an den Draht zu hängen, damit sie als vermisst gelten.', laut_getroffen: 'Deutsche Granaten haben deinen Lautsprecherwagen getroffen.', laut_weiss: 'Ein Sanitäter hat dir gesagt, wie viele Gefangene aus Stalingrad im Mai 1943 noch lebten.', laut_antwort: 'Du hast dem Jüngsten, der herüberkam, gesagt, was ihn erwartet.', laut_ausweich: 'Du hast dem Jüngsten, der herüberkam, nicht gesagt, was du wusstest.',
   waage_gerecht: 'In Jelabuga hast du das Brot für acht Mann geteilt, und keiner hat sich beschwert.', waage_streit: 'In Jelabuga hast du das Brot einmal schief geteilt. Sie haben noch im März davon gesprochen.', waage_kolb: 'Fähnrich Kolb hat den Winter in Jelabuga überlebt, weil jeder ihm etwas von seinem Brot gab.', waage_kolbtot: 'Fähnrich Kolb ist im Februar 1942 in Jelabuga gestorben, neunzehn Jahre alt.', waage_laut: 'Du hast vor allen gesagt, dass Hauptmann Riedl das Brot gestohlen hat.', waage_leise: 'Hauptmann Riedl hat in Jelabuga Brot gestohlen. Du hast es nur ihm gesagt.', waage_still: 'Du weißt, wer in Jelabuga das Brot gestohlen hat, und hast es niemandem gesagt.', waage_anna: 'Eine Dolmetscherin hat dir gezeigt, wie viel Brot ihre Mutter in Leningrad bekam.',
@@ -438,9 +444,10 @@ russe: Reden hier drin retten keinen. An der Front sitzen Hunderttausende, die g
 trent: { n: 'Trent Park', zeit: '1942-11..1943-06', ort: 'Cockfosters', bei: 'haft england', tuer: 'In das schöne Haus bei London.', fall: 'gefangen >= 1', wenn: 'bei.haft', ruf: 'Gefangene Offiziere, Billard und Rosen. Niemand sagt euch, warum man es euch so angenehm macht.', dann: 'abgehoert #abhoerprotokoll', weiter: 'abh', t: `
 @ salon | offizier l +stock | offizier ml +glas | du r
 {wenn !kam.pow42}> Erst ein Drahtkäfig in der Wüste, dann ein Schiff um halb Afrika herum. Eines Morgens sitzt du in einem Garten bei London und bekommst Tee.
-> Das Herrenhaus heißt Trent Park. Billard, Rosen, Whisky. In den Lampen sitzen Mikrofone. Ein General erzählt beim Billard, welche Erschießungen er bei Dünaburg gesehen hat, und stößt dabei die weiße Kugel.`, weg: `
+> Das Herrenhaus heißt Trent Park. Billard, Rosen, Whisky, und für die Generäle ein Diener. Niemand verhört euch. Niemand fragt euch überhaupt irgendetwas. Du bist vielleicht der Einzige, dem das auffällt.`, weg: `
 @ salon abend | englaender l +glas | du mr | offizier r weit
-> Im Juni 1943 weißt du von den Mikrofonen. Du hast sie nicht gesucht, eine Lampe hat gebrummt, und Lampen brummen nicht so. Du könntest es den anderen sagen. Sie würden sofort aufhören zu reden, über Tennis und über Dünaburg.
+{wenn !karam_gewarnt}> Seit dem Frühjahr weißt du von den Mikrofonen. Du hast sie nicht gesucht, eine Lampe hat gebrummt, und Lampen brummen nicht so. Du könntest es den anderen sagen. Sie würden sofort aufhören zu reden, über Tennis und über Dünaburg.
+{wenn karam_gewarnt}> Seit du auf die Lampe gezeigt hast, reden die Herren im Haus nur noch über Tennis. Für alles andere gehen sie in den Garten, unter die alte Zeder. In der Zeder hängt auch eins. Das hast du keinem gesagt.
 englaender: Schöner Abend, nicht wahr? Bleiben Sie doch noch auf ein Glas.
 > Du bleibst auf ein Glas.` },
 ata43: { n: 'Air Transport Auxiliary', zeit: '1942-11..1943-06', ort: 'White Waltham', bei: 'england', tuer: 'Bei den Überführungsfliegern bleiben.', ruf: 'Bomber vom Werk zu den Plätzen bringen, von denen sie nach Deutschland starten.', dann: 'ruf_truppe +1', weiter: 'aeu', t: `
@@ -1527,9 +1534,9 @@ rauch43: Zweihundert sollen in dem Haus sein. Wir sind im Moment keine dreißig.
 > Am 7. Oktober 1943 umstellten deutsche Truppen in Rom die Kasernen der Carabinieri und verschleppten etwa zweitausend von ihnen nach Deutschland. Hunderte kamen nicht zurück. Neun Tage später begann in Rom die Verhaftung der Juden.
 > Erfunden sind Hannes' Weg neben Soleti, Nello, Amrhein, Rauch und die Trage aus einer Zimmertür. Die Entfernungen am Hang sind verkürzt.
 ` },
-{ id: 'abhoeren', art: 'fest', zeit: '1942-12..1944-10', bei: 'trent abh', t: `
+{ id: 'abhoeren', art: 'fest', zeit: '1943-05..1944-10', bei: 'trent abh', t: `
 @ salon | offizier l kinn barhaupt | du r
-> Beim Schach fragt dein Gegenüber beiläufig, ob du im Osten etwas gesehen hast. Er zieht den Läufer. Die Lampe summt. Darin sitzt ein Mikrofon, das ahnst du längst.
+> Beim Schach fragt dein Gegenüber beiläufig, ob du im Osten etwas gesehen hast. Er zieht den Läufer. Die Lampe summt. Darin sitzt ein Mikrofon, das weißt du längst.
 ?? Unten im Keller schreiben sie jedes Wort mit. Wovon erzählst du?
 {wenn babyn_jar | babyn_jar_weg}? Von Kiew und der Schlucht, langsam und deutlich, in Richtung der Lampe. {babyn_jar_gemeldet #abhoerprotokoll, nerven -1}
 ?> Dein Gegenüber vergisst seinen Läufer. Am nächsten Tag bringt er dir unaufgefordert Papier und einen Stift.
@@ -2128,5 +2135,44 @@ major43: Kommen Sie mit an die Front, eine Nacht. Sagen Sie es ihnen mit Ihrer S
 > Schon in Stalingrad sprachen deutsche Emigranten wie Walter Ulbricht, Erich Weinert und Willi Bredel über Lautsprecher zu den Eingeschlossenen. Nach der Gründung des Nationalkomitees im Juli 1943 taten das viele Gefangene. Nur wenige Deutsche liefen darauf über.
 > Im Ultimatum vom 8. Januar 1943 versprach die Rote Armee jedem, der sich ergab, Leben, Sicherheit und nach dem Krieg die Rückkehr nach Hause. Rund 91.000 wurden in Stalingrad gefangen. Etwa 85.000 von ihnen starben, die meisten in den ersten Monaten, an Hunger, Kälte und Fleckfieber. Rund 6.000 kehrten zurück, die letzten 1956. Viele waren schon todkrank, als sie sich ergaben.
 > Dass deutsche Truppen in der Sowjetunion Dörfer mit den Bewohnern verbrannten, ist hundertfach belegt. Major Belkin, die Gefangenen, die Nacht am Fluss und alle Sätze sind erfunden.
+` },
+{ id: 'karam43', ort: 'Trent Park', art: 'fest', zeit: '1943-04-10', bei: 'trent', t: `
+@ salon | rahn43 l halb +zeitung | offizier 50 weit +glas | du r halb luftwaffe barhaupt
+> Zwölf Herren mit roten Streifen an den Hosen, und du. Du bist hier, weil du etwas von Motoren verstehst, und weil die Engländer gern hätten, dass jemand mit den Generälen über Motoren redet. Gesagt haben sie dir das nicht.
+@ salon abend | bruehn43 l nah lacht | du r nah luftwaffe barhaupt
+> Generalleutnant von Brühn wurde im November in der Wüste gefangen. Er verliert ungern, er hört schlecht, und er erzählt gern, aber nur beim Billard. Wenn er sich über seinen Ball beugt, fällt ihm immer etwas ein.
+bruehn43: Nach dem Essen, Wieland? Eine Partie Karambolage. Der Tisch ist französisch, ohne diese albernen Löcher.
+> Du bist vor ihm da. Über dem Tisch hängen drei Lampen, und eine davon brummt nicht wie die anderen.
+! karam43
+:alles
+{dann wissen +1, nerven +1}
+{wenn hier.karam_selbst}{dann schuld -1}
+@ treppe nacht | du mr halb luftwaffe barhaupt
+> In der Nacht liegst du wach und hörst dem Haus zu. Irgendwo unter dir sitzen jetzt Leute und schreiben ab, was ein General gesagt hat, der sich für einen anständigen Menschen hält. Das Schlimmste daran ist, dass er dir den ganzen Abend sympathisch war.
+-> danach
+:teil
+{dann wissen +1, nerven +1}
+@ treppe nacht | du mr halb luftwaffe barhaupt
+> In der Nacht gehst du die Stöße noch einmal durch, einen nach dem anderen. Den zweiten hättest du dünner nehmen müssen, dann wäre sein Ball unter der Lampe geblieben. Es ist ein seltsames Gefühl, bei so etwas an Billard zu denken.
+-> danach
+:nichts
+{dann nerven +2}
+@ treppe nacht | du mr halb luftwaffe barhaupt
+> Jetzt weißt du es. Er weiß es, Rahn weiß es, und unten im Keller wissen sie, wie eine Kugel klingt. Du überlegst, ob du einfach hinuntergehen und es ihnen sagen sollst. Du weißt nur nicht, wo die Tür ist.
+-> danach
+:danach
+{wenn hier.karam_gewarnt}{dann ruf_truppe +1, schuld +1}
+{wenn hier.karam_geflogen}{dann schuld +1}
+{wenn hier.karam_gewarnt}> Am nächsten Morgen reden zwölf Herren beim Frühstück über Tennis, sehr laut und sehr deutlich. Von Brühn drückt dir im Vorbeigehen die Hand. Du wäschst sie dir hinterher, ohne dass du es willst.
+{wenn hier.karam_verdacht}> Oberst Rahn spielt ab jetzt selbst mit dir, jeden Abend. Er sagt kein Wort dabei. Er legt dir nur jedes Mal den Ball unter die Lampe und sieht dich an.
+{dann folge karam48 1947-05..1951}
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> In Trent Park, einem Herrenhaus im Norden Londons, hielten die Briten ab 1942 gefangene deutsche Generäle fest und hörten sie heimlich ab. Die Mikrofone steckten in Lampen, Kaminen, Blumentöpfen, im Billardtisch und in den Bäumen im Garten. Im Keller schrieben Soldaten mit, die meisten von ihnen Juden, die aus Deutschland geflohen waren.
+> Ein wirklicher General, Heinrich Kittel, kam im Winter 1944 nach Trent Park. Er erzählte dort von Massenerschießungen bei Dünaburg, die er 1941 gesehen hatte. Auf der Abschrift empört er sich vor allem darüber, dass alles so öffentlich geschah. Aufhalten hätte er es können, sagen die Historiker Sönke Neitzel und Harald Welzer, versucht hat er es nicht.
+> In Dünaburg, heute Daugavpils in Lettland, ermordeten deutsche Kommandos und lettische Helfer 1941 fast alle Juden der Stadt und der Umgebung. Chef der Einsatzgruppe A war Walter Stahlecker, er starb im März 1942.
+> Von Brühn, Rahn, Arnold, der Tisch und diese Partie sind erfunden, ebenso der Wortlaut.
 ` },
 ] });

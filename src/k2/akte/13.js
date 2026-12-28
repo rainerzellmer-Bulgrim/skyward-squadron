@@ -20,6 +20,7 @@ const LUEGE = f => `
 `;
 K2.akt({ nr: 13, titel: 'Der Fragebogen', zeit: '1945-06..1955', frage: 'Bemerkungen',
 fakten: {
+  karam_zeuge: 'Du hast unterschrieben, was General von Brühn dir in Trent Park erzählt hat.', karam_schweig: 'Du hast nicht unterschrieben, was General von Brühn dir in Trent Park erzählt hat.', karam_eingestellt: 'Das Verfahren gegen General von Brühn wurde eingestellt.',
   minna_geflustert: 'Du hast Paul Kortmann zehn Jahre später noch einmal das eine Wort zugeflüstert.', minna_ruf: 'Du hast Paul Kortmann sein Wort quer durch einen vollen Saal zugerufen.', minna_buch: 'Paul Kortmann hat den Satz, bei dem der Vorhang fiel, in deiner Küche zu Ende gesagt.',
   ruf_fragebogen: 'Uli Maurer hat in seinen Fragebogen geschrieben, dass er übergelaufen ist, und du hast es bezeugt.', ruf_fragebogen_nein: 'Uli Maurer hat in seinen Fragebogen geschrieben, er sei gefangen genommen worden.', ruf_heinz: 'Heinz Kadur lag 1943 drüben im Graben und hat dich gehört. Er ist nicht gekommen.',
   wem_brot: 'Kolb aus Jelabuga ist Bäcker geworden. An deinem Tisch hat er sich zur Wand gedreht und Namen gesagt.', wem_mutter: 'Du hast Kolbs Mutter erzählt, dass ihr Sohn gehungert hat und dass man ihm sein Brot stahl.', wem_mutter_leicht: 'Du hast Kolbs Mutter gesagt, ihr Sohn sei an einer Lungenentzündung gestorben, warm und satt.', riedl_gesagt: 'Du hast vor zweihundert Heimkehrern gesagt, wer in Jelabuga das Brot gestohlen hat.', riedl_geschwiegen: 'Du hast Hauptmann Riedl über Kameradschaft reden lassen.',
@@ -2067,5 +2068,31 @@ kort52: … Mann. Jede Weigerung, mich zu besitzen, beteuerte mir seine Liebe.
 > Er sagt es bis zum Ende des Aufzugs, mit allen Pausen. Dann wäscht er seine Tasse ab. „So“, sagt er. „Jetzt kann ich das Stück zumachen.“
 {dann minna_buch, nerven -1, schuld -1}
 :ende
+` },
+{ id: 'karam48', ort: 'Berlin', art: 'folge', zeit: '1947-05..1951', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
+@ kueche +tisch | arnold48 l nah | du r nah
+> Er stellt sich als Mr. Arnold vor und spricht Deutsch wie jemand aus Breslau. Er war im Krieg Sergeant, sagt er, in einem Keller in Cockfosters. Er erkennt dich nicht am Gesicht. Er bittet dich, etwas zu sagen, irgendetwas.
+held: Was soll ich denn sagen?
+arnold48: Ja. Das sind Sie. Sechs Monate habe ich Sie im Ohr gehabt.
+{wenn karam_platte | karam_teil}> „Ihr Billard war sehr schlecht“, sagt er. „Vierzehn Stöße, und sein Ball lag fast immer unter der einen Lampe. Meine Kameraden haben gesagt: Zufall. Ich habe gesagt: Der Mann will, dass wir das hören.“
+{wenn karam_leer}> „Platte zweihundertsechs“, sagt er. „Ich habe sie bestimmt zehnmal abgespielt. Einmal sagt er ein Wort, das ‚Familien‘ heißen könnte. Ich will nur wissen, ob es das war.“ Du nickst. Er schreibt nichts auf. Er schließt nur kurz die Augen.
+{wenn karam_gewarnt}> „Und dann haben Sie auf die Lampe gezeigt“, sagt er. „Man hört es nicht. Man hört nur, dass von da an keiner mehr etwas sagt.“ Er sagt es ohne Vorwurf. Das macht es nicht besser.
+{wenn karam_selbst}> „Das von Ihnen habe ich auch abgeschrieben“, sagt er. „Sie waren der Einzige in dem Haus, der ‚ich‘ gesagt hat.“
+> Dann kommt er zu dem, was er will. Die Platten sind geheim, kein Gericht darf sie hören, er hat dafür unterschrieben. General von Brühn ist wieder zu Hause, in Celle, und schreibt an seinen Erinnerungen. Dünaburg kommt darin nicht vor.
+arnold48: Ich darf nichts sagen. Mein Leben lang nicht. Aber Ihnen hat er es auch erzählt, Herr Wieland, und Sie haben nichts unterschrieben.
+?? Er legt ein leeres Blatt auf den Küchentisch. Schreibst du auf, was der General gesagt hat?
+? Es aufschreiben, Satz für Satz, und deinen Namen darunter setzen. {karam_zeuge, schuld -1, nerven +1} -> zeuge
+? „Ich war dabei und habe weitergespielt. Wer bin ich denn?“ {karam_schweig, schuld +1} -> schweig
+:zeuge
+> Du brauchst bis in die Nacht. Vieles weißt du noch wörtlich, auch das mit dem warmen Wasser. Arnold liest es durch und verbessert ein Komma.
+{wenn karam_name}> Bei dem Namen Stahlecker nickt er. „Der ist tot“, sagt er. „Es sind immer die Toten, die es befohlen haben.“
+> Ein Jahr später kommt Post von der Staatsanwaltschaft. General von Brühn bestreitet das Gespräch. Ein Oberst Rahn, der dabei war, erinnert sich nur an Tennis. Das Verfahren wird eingestellt. Der Brief ist sehr höflich.
+{dann karam_eingestellt}
+> Eine Abschrift hebst du auf. Arnold auch.
+-> ende
+:schweig
+> Er nimmt das Blatt wieder an sich, faltet es und steckt es ein. „Das ist die Frage“, sagt er. „Ich habe sie mir in dem Keller auch jeden Abend gestellt.“ An der Tür gibt er dir die Hand. Man merkt, dass er es sich vorher überlegt hat.
+:ende
+> Es dauert bis 1996, ehe die Protokolle freigegeben werden. Da spielt in Trent Park schon lange keiner mehr Billard.
 ` },
 ] });
