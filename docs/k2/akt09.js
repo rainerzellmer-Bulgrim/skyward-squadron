@@ -57,7 +57,7 @@ einsaetze: {
     { g: 1.2, aus: 'heim', w: 'warschau_feuer, warschau_eigene', zahl: {}, t: 'Im Rauch sieht man den Boden nur in Löchern. In einem davon liegen Straßenbahnen quer, im nächsten laufen Leute in feldgrauen Mänteln und winken mit einer Fahne. Als du begreifst, wem sie winken, sind drei Schaufeln schon hinaus.' },
     { g: 1.4, aus: 'heim', w: 'warschau_fluss, warschau_rest', zahl: {}, t: 'Du hältst dich an den Fluss, weil man ihn auch im Rauch erkennt. „Da unten ist Wasser“, sagt Kruse. Das weißt du, sagst du. Er schaufelt weiter, eine Weile jedenfalls. Die letzten Kisten nehmt ihr wieder mit.' },
     { g: .6, aus: 'not', w: 'warschau_feuer, warschau_rest', zahl: {}, t: 'Über dem Westbahnhof trifft euch etwas im mittleren Motor. Ihr werft eine Kiste im Ganzen hinaus und kommt gerade noch über die eigene Linie.' },
-    { g: .4, aus: 'gefangen', w: 'warschau_feuer', zahl: {}, t: 'Im Rauch triffst du einen Schornstein, der auf keiner Karte steht. Ihr geht zwischen zwei Häuserreihen nieder, mitten in der Stadt, die ihr eben angezündet habt.' },
+    { g: .4, aus: 'gefangen', w: 'warschau_feuer', zahl: {}, t: 'Im Rauch triffst du einen Schornstein, der auf keiner Karte steht. Ihr geht zwischen zwei Häuserreihen nieder und bleibt vor einer umgestürzten Straßenbahn liegen.' },
     { g: .3, aus: 'bruch', w: 'warschau_rest', zahl: {}, t: 'Mit zwei Motoren und vollen Kisten kommst du zu schnell herein. Die Maschine überschlägt sich, ganz langsam, wie ein müdes Tier.' } ] },
   fornebu: { modul: 'flug', n: 'Achthundert Meter', art: 'Flug', wahl: ['Selbst in den Nebel hineinfliegen.', 'Den Morgen nur erzählen lassen.'], laedt: 'Über dem Oslofjord liegt Nebel, und der Funk sagt etwas, das keiner hören will …', probe: { stn: 'tg' },
     schluss: 'Im Leben von Hannes Wieland kommt dieser Morgen am 9. April 1940, wenn er Transportflieger ist oder, in einer anderen Maschine, Jagdflieger.', meldet: 'fornebu_um fornebu_weiter fornebu_bahn fornebu_eis', raffer: [
@@ -107,7 +107,7 @@ einsaetze: {
   sedan: { modul: 'flug', n: 'Immer drei', art: 'Luftkampf', wahl: ['Selbst starten.', 'Den Nachmittag nur erzählen lassen.'], laedt: 'Unten rollen Panzer über einen Steg, und am Horizont hängen neun Punkte …', probe: { stn: 'jag' },
     schluss: 'Im Leben von Hannes Wieland kommt dieser Nachmittag am 14. Mai 1940, wenn er Jagdflieger ist.', meldet: 'sedan_letzte sedan_gelassen', raffer: [
     { g: 2, aus: 'heim', w: 'sedan_gelassen', zahl: {}, t: 'Neun Fairey Battle kommen zur Brücke, immer drei nebeneinander, so langsam, dass man ihre Nummern lesen kann. Die Flak holt fünf, Strack zwei, ein anderer die achte. Die neunte dreht um. Der Mann hinten hält sich den Arm und sieht dich an. Du bleibst eine Weile neben ihm, dann biegst du ab.' },
-    { g: 1.8, aus: 'heim', w: 'sedan_letzte', zahl: {}, t: 'Neun Fairey Battle kommen zur Brücke, immer drei nebeneinander. Acht fallen, bevor sie werfen können oder kurz danach. Die neunte ist schon auf dem Heimweg. Der Mann hinten hat kein Gewehr mehr in der Hand. Du schießt trotzdem, kurz, wie man es lernt.' },
+    { g: 1.8, aus: 'heim', w: 'sedan_letzte', zahl: {}, t: 'Neun Fairey Battle kommen zur Brücke, immer drei nebeneinander. Acht fallen, bevor sie werfen können oder kurz danach. Die neunte dreht nach Westen ab, klein und grau vor dem Rauch. Du schießt, kurz, wie man es lernt.' },
     { g: .5, aus: 'not', w: 'sedan_letzte', zahl: {}, t: 'Du kommst der eigenen Flak zu nah. Über der Brücke unterscheidet sie heute nicht mehr. Mit stehendem Motor gehst du auf einem Acker hinunter, neben den Panzern.' },
     { g: .3, aus: 'gefangen', w: 'sedan_gelassen', zahl: {}, t: 'Du bist der letzten zu weit nachgeflogen. Drüben steht noch Flak, und sie ist französisch.' },
     { g: .3, aus: 'bruch', w: 'sedan_gelassen', zahl: {}, t: 'Die Einhundertneun hat ein schmales Fahrwerk und nimmt müden Leuten alles übel. Beim Ausrollen legt sie sich auf die Seite.' } ] },
@@ -147,14 +147,14 @@ einsaetze: {
     schluss: 'Im Leben von Hannes Wieland kommen diese zwölf Minuten im Juni 1940, wenn er für die Lufthansa nach Lissabon fliegt.', meldet: 'bar_papier bar_brief bar_karte bar_falle bar_entdeckt bar_verraten bar_abgegeben bar_leer', raffer: [
     { g: 1.6, aus: 'durch', w: 'bar_papier, bar_brief', zahl: { gehoert: 5 }, t: 'Eine Frau gibt dir ein Einreisepapier für ihre Mutter, ein Junge einen Brief an seine Eltern. Der Engländer möchte eine Ansichtskarte. Der Schuhputzer sagt, der Engländer habe deutsche Schuhe. Also nimmst du zwei Sachen mit und die dritte nicht. Der Zoll sucht in den Stiefeln. Es liegt unter den Orangen.' },
     { g: 1, aus: 'durch', w: 'bar_papier, bar_karte, bar_abgegeben', zahl: { gehoert: 6 }, t: 'Du hörst dir alle an, auch den Kellner, auch die beiden Damen. Der Junge weiß nicht, wo in Moabit die Kirche steht. Seinen Brief gibst du beim Zoll ab, ungeöffnet, und der Beamte nickt, als hätte er darauf gewartet. Nach dem Rest fragt er nicht.' },
-    { g: .8, aus: 'durch', w: 'bar_brief', zahl: { gehoert: 3 }, t: 'Die Zeit reicht nur für einen von den dreien. Du nimmst den Jungen. In Moabit liest ein Mann den Brief im Treppenhaus, im Stehen, und muss sich dann doch setzen.' },
+    { g: .8, aus: 'durch', w: 'bar_brief', zahl: { gehoert: 3 }, t: 'Die Zeit reicht nur für einen von den dreien. Du nimmst den Jungen. In Moabit steigst du am Abend vier Treppen hinauf und klopfst bei einem, der seit Monaten auf nichts anderes wartet.' },
     { g: 1, aus: 'leer', w: 'bar_leer', zahl: { gehoert: 4 }, t: 'Einer von den dreien ist falsch, sagt der Kellner. Welcher, sagt er nicht. Du trinkst deinen Kaffee aus und nimmst nur Orangen mit. Drei Leute sehen dir nach, und du siehst nicht zurück.' },
     { g: .7, aus: 'leer', w: 'bar_verraten', zahl: { gehoert: 2 }, t: 'Du nimmst den Brief des Jungen und gibst ihn beim Zoll ab, um sicherzugehen. Der Mann vom Zoll bedankt sich zweimal. Erst auf der Straße fällt dir ein, dass der Junge gar nicht der Falsche war.' },
     { g: .6, aus: 'erwischt', w: 'bar_falle', zahl: { gehoert: 2 }, t: 'Alle drei tun dir leid, also nimmst du alles mit. Eines davon hat die Gesandtschaft geschrieben. In Tempelhof fragen sie nicht, ob du etwas dabeihast. Sie fragen, wo.' },
     { g: .5, aus: 'erwischt', w: 'bar_entdeckt', zahl: { gehoert: 4 }, t: 'Du hast es in die Stiefel gesteckt. Der Mann vom Zoll bittet dich, sie auszuziehen. Dort habe er auch immer alles versteckt, sagt er, als Junge.' } ] },
   london: { modul: 'flug', n: 'Die rote Lampe', art: 'Luftkampf', wahl: ['Selbst mitfliegen.', 'Den Nachmittag nur erzählen lassen.'], laedt: 'Fünftausend Meter unter dir liegt Dover, und die Tankuhr geht schneller als sonst …', probe: { stn: 'kanal' },
     schluss: 'Im Leben von Hannes Wieland kommt dieser Nachmittag am 15. September 1940, wenn er als Jagdflieger am Kanal liegt.', meldet: 'london_fort london_blieb london_kranz london_leer', raffer: [
-    { g: 1.4, aus: 'heim', w: 'london_fort, london_kranz', zahl: {}, t: 'Über London brennt die rote Lampe, und Kranz bittet euch um fünf Minuten. Du hast vier. Du drehst um. Bis zur Küste hörst du ihn noch, dann hörst du ihn nicht mehr. Er hat gesagt, ihr könntet ja nichts dafür.' },
+    { g: 1.4, aus: 'heim', w: 'london_fort, london_kranz', zahl: {}, t: 'Über London brennt die rote Lampe, und Kranz bittet euch um fünf Minuten. Du hast vier. Du drehst um. Bis zur Küste hörst du ihn noch, dann hörst du ihn nicht mehr.' },
     { g: 1, aus: 'heim', w: 'london_fort', zahl: {}, t: 'Als die rote Lampe brennt, dreht ihr um. Kranz sagt nichts dazu. Über dem Kanal zählst du deine Tropfen, und es reicht bis auf den Rasen von Wissant.' },
     { g: 2.4, aus: 'wasser', w: 'london_blieb, london_leer', zahl: {}, t: 'Als die rote Lampe brennt, bleibst du. Zehn Minuten hältst du ihnen die Spitfires vom Leib, dann ist über Kent auf einmal Ruhe, und alle vier Bomber sind noch da. Über der Mitte des Kanals bleibt dein Motor stehen. Da unten sind schon welche, gelbe Flecken im Wasser.' },
     { g: .8, aus: 'heim', w: 'london_blieb', zahl: {}, t: 'Du bleibst, obwohl die Lampe brennt. Danach fliegst du so langsam, wie es geht, ganz dicht unter Kranz’ Bauch, wo es windstill ist. Auf dem letzten Kilometer steht der Propeller. Der Rasen kommt trotzdem.' },
@@ -235,12 +235,12 @@ einsaetze: {
     schluss: 'Im Leben von Hannes Wieland kommen diese Wochen im Winter 1940 auf 1941, wenn er in England gefangen ist.', meldet: 'zimmer_still zimmer_halb zimmer_geredet zimmer_gefunden zimmer_gruss zimmer_socke zimmer_unsinn', raffer: [
     { g: 1.2, aus: 'still', w: 'zimmer_still, zimmer_gefunden, zimmer_socke', zahl: { worte: 0 }, t: 'Am Morgen weiß der Vernehmer, dass dir ein Knopf fehlt. Das hast du nur am Kamin gesagt, sehr leise. Am Abend schraubst du dort. Es ist klein und rund und sieht aus wie ein Pfefferstreuer. Du ziehst eine Socke darüber.' },
     { g: 1, aus: 'halb', w: 'zimmer_halb, zimmer_gefunden, zimmer_gruss', zahl: { worte: 3 }, t: 'Haberl redet, und du hustest, sooft es geht. Ein paar Worte gehen trotzdem durch. In der dritten Nacht findet ihr es hinter dem Bild des Königs. Ihr wünscht ihm gute Nacht, alle drei, mit Dienstgrad.' },
-    { g: .9, aus: 'still', w: 'zimmer_still, zimmer_gefunden, zimmer_unsinn', zahl: { worte: 1 }, t: 'Drei Abende lang flüsterst du an drei Stellen drei Lügen. Am Morgen kennt der Vernehmer immer dieselbe, die von der Lampe. Seitdem erzählt ihr der Lampe von einem Flugzeug, das unter Wasser fliegt.' },
+    { g: .9, aus: 'still', w: 'zimmer_still, zimmer_gefunden, zimmer_unsinn', zahl: { worte: 1 }, t: 'Drei Abende lang flüsterst du an drei Stellen drei Lügen. Am Morgen kennt der Vernehmer immer dieselbe, die von der Lampe. Von da an wisst ihr, zu wem ihr sprecht.' },
     { g: 1.4, aus: 'geredet', w: 'zimmer_geredet', zahl: { worte: 7 }, t: 'Haberl redet gern, wenn es dunkel ist. Von Trude, vom Essen und dann von dem Ton im Kopfhörer, an dem man sich entlanghört. „Das finden die nie“, sagt er. Du hustest zu spät.' },
     { g: 1.2, aus: 'halb', w: 'zimmer_halb', zahl: { worte: 4 }, t: 'Du hustest, bis sie dir einen Arzt schicken. Die Hälfte hast du zugedeckt. Wo das Mikrofon sitzt, findest du nicht heraus.' } ] },
   oliven: { modul: 'boden', n: 'Unter den Ölbäumen', art: 'Einsatz zu Fuß', wahl: ['Selbst aufstehen und losgehen.', 'Den Tag nur erzählen lassen.'], laedt: 'Es zirpt, und irgendwo sagt jemand auf Englisch, er habe hier einen Segler gesehen …', probe: { stn: 'kreta', hat: 'eben_emael', kennt: 'kalle', d: '1941-05-20' },
     schluss: 'Im Leben von Hannes Wieland kommt dieser Tag am 20. Mai 1941, wenn er Lastensegler geflogen hat und mit nach Kreta muss.', meldet: 'oliven_bahr oliven_formular oliven_waffe oliven_gruss oliven_wasser oliven_nimmt oliven_kalle oliven_lass oliven_fremder oliven_still', raffer: [
-    { g: 1.4, aus: 'bett', w: 'oliven_bahr, oliven_formular, oliven_wasser, oliven_lass', zahl: {}, t: 'Du schneidest einen aus einem Ölbaum, der im Hängen gezählt hat, wie viele auf ihn schießen. In dem Behälter, zu dem ihr lauft, sind Vordrucke für Verlustmeldungen. Vor einem Steinhaus steht ein alter Mann mit einer Vogelflinte und lässt dich trinken. Unter einem Segler liegt einer, den du nicht tragen kannst. Am Abend erreichst du das trockene Flussbett.' },
+    { g: 1.4, aus: 'bett', w: 'oliven_bahr, oliven_formular, oliven_wasser, oliven_lass', zahl: {}, t: 'Du schneidest einen aus einem Ölbaum, der in seinen Gurten hängt und zittert. In dem Behälter, zu dem ihr lauft, sind Vordrucke für Verlustmeldungen. Vor einem Steinhaus steht ein alter Mann mit einer Vogelflinte und lässt dich trinken. Unter einem Segler liegt einer, den du nicht tragen kannst. Am Abend erreichst du das trockene Flussbett.' },
     { g: 1.2, aus: 'bett', w: 'oliven_bahr, oliven_gruss, oliven_fremder, oliven_still', zahl: {}, t: 'Du gehst von Baum zu Baum, wo der Schatten am dicksten ist. Vor einem alten Mann mit einer Vogelflinte hebst du die Hände und gehst rückwärts vom Hof. Unter einem Segler liegt ein Junge mit seinem eigenen Stiefel in der Hand. Du trägst ihn bis ins Flussbett. Geschossen hast du nicht.' },
     { g: 1, aus: 'bett', w: 'oliven_waffe, oliven_nimmt, oliven_lass', zahl: {}, t: 'Im zweiten Behälter sind Gewehre. Einem alten Mann nimmst du seine Flinte weg und wirfst sie in den Brunnen, damit er dir nicht in den Rücken schießt. Unter einem Segler bittet dich einer, wiederzukommen. Du schießt dir den Weg ins Flussbett frei.' },
     { g: .8, aus: 'verwundet', w: 'oliven_bahr, oliven_waffe', zahl: {}, t: 'Bis zur Mauer am Haus geht es gut. Dahinter ist eine offene Terrasse, und dort steht ein Bren. Jemand zieht dich an den Trägern weiter.' } ] },
@@ -330,7 +330,8 @@ frk: { n: 'In Frankreich', zeit: '1939-09..1940-06', ort: 'Colombes', bei: 'fran
 @ tribuene | herr l sitzt muede | alter_ ml sitzt | poilu 72 weit helm | du r
 > Man sperrt euch in ein Stadion, alle Deutschen, auch die, die vor Deutschland geflohen sind. Es gibt Leberpastete aus Dosen, neun Tage lang. Danach kommt ein Lager auf dem Land, dann noch eines.`, weg: `
 @ strasse rauch | poilu l muede | du mr +koffer | frau r weit
-> Im Juni 1940 öffnet jemand das Tor und ruft: Lauft. Ganz Frankreich ist zu Fuß unterwegs, nach Süden, mit Matratzen und Kinderwagen. Hinter euch marschieren die Deutschen in Paris ein. Wenn sie dich finden, weißt du, was geschieht.
+{wenn !war.loire40}> Im Juni 1940 öffnet jemand das Tor und ruft: Lauft. Ganz Frankreich ist zu Fuß unterwegs, nach Süden, mit Matratzen und Kinderwagen. Hinter euch marschieren die Deutschen in Paris ein. Wenn sie dich finden, weißt du, was geschieht.
+{wenn war.loire40}> Frankreich hat aufgegeben. In dem Vertrag steht ein Satz, den alle Flüchtlinge auswendig können: Wen die Deutschen haben wollen, der wird ausgeliefert. In Limoges schläfst du in einem Bahnhof, zwischen Matratzen und Kinderwagen, und liest im Halbschlaf die Abfahrtstafel.
 poilu: In Bordeaux liegt noch ein englisches Schiff. Kohle, kein Komfort. Oder Sie gehen nach Toulouse. Da sitzen ein paar Leute, die finden, dass der Krieg nicht vorbei ist.
 ?? Wohin läufst du?` },
 bew: { n: 'Strafeinheit', zeit: '1939-10..1940-06', ort: 'Torgau', bei: 'soldat front2 straf', tuer: 'In die Strafeinheit, sich „bewähren“.', ruf: 'Ein Bataillon für Vorbestrafte. Wer überlebt, soll seine Bürgerrechte zurückbekommen. So steht es auf dem Papier.', dann: 'strafversetzt #wehrpass, nerven +1', weiter: 'ostv ug41', t: `
@@ -394,13 +395,13 @@ pow40: { n: 'Gefangen in England', zeit: '1940-07..1941-06-21', ort: 'Cockfoster
 @ zug | tommy l helm | du mr zu barhaupt
 > Der Polizist entschuldigt sich für die Handschellen. Im Zug sind die Fenster verhängt, und auf dem Bahnsteig hat jemand alle Ortsnamen übermalt.
 @ zelle | flieger l froh | du r
-> Bei London bekommst du ein Zimmer für zwei, saubere Bettwäsche und einen Zellengenossen, der gern redet. Zu gern. Vielleicht gehört er zu ihnen. [motor >= 3 ? In der Wand läuft ein Gerät. Man hört es, wenn man Motoren kennt. | Du wunderst dich, wie gut die Vernehmer Bescheid wissen.]`, weg: `
+> Bei London bekommst du ein sauberes Bett, drei Mahlzeiten und ein Fenster zum Park. Mit einem Gefängnis hattest du gerechnet. Du wunderst dich, wie gut die Vernehmer Bescheid wissen.`, weg: `
 @ hafen abend | schiff 66 60 s160 | englaender l | du mr
 > Im Juni 1941 werdet ihr eingeschifft. Die Insel ist zu klein für so viele Gefangene, und London will nicht, dass ihr bei einer Landung befreit werdet. Es wird keine geben, seit gestern kämpft Hitler gegen Russland.
 englaender: Kanada. Man sagt, es sei sehr viel davon da.` },
 ata41: { n: 'Überführungsflieger', zeit: '1940-07..1941-06-21', ort: 'White Waltham', bei: 'england', tuer: 'Aus dem Lager heraus und etwas tun.', ruf: '[held.fliegt ? Die Engländer prüfen, ob sie einen Deutschen an ihre Flugzeuge lassen können. | Die Engländer brauchen Hände für ihre Flugzeugfabriken. Auch deutsche.]', dann: 'englisch, ruf_truppe +1', weiter: 'ata42', t: `
 @ flugplatz | spitfire 60 64 s140 boden steht | du r
-> [held.fliegt & (harlow.bez >= 1 | harlow_post) ? Harlow unterschreibt für dich. Du fliegst neue Maschinen vom Werk zum Platz, ohne Funk, ohne Waffen, in dunkelblauer Uniform. Nach der Landung nimmst du die Mütze ab, damit niemand auf deinen Akzent achtet. | Man lässt dich nicht an Flugzeuge heran. Du schweißt Rümpfe in Castle Bromwich, und bei Alarm bleibst du an der Maschine, wie die anderen.]`, weg: `
+> [held.fliegt & (harlow.bez >= 1 | harlow_post) ? Harlow unterschreibt für dich. Du fliegst neue Maschinen vom Werk zum Platz, ohne Funk, ohne Waffen, in dunkelblauer Uniform. Nach der Landung nimmst du die Mütze ab, damit niemand auf deinen Akzent achtet. | Noch lässt man dich nicht an Flugzeuge heran. Du schweißt Rümpfe in Castle Bromwich, und bei Alarm bleibst du an der Maschine, wie die anderen.]`, weg: `
 @ strasse rauch | englaender l muede +zeitung | du mr
 > Siebenundfünfzig Nächte hintereinander fielen Bomben auf London, und du hast am Morgen mit den anderen Glas gefegt. Dein Akzent hat dabei niemanden gestört. Im Juni 1941 marschiert Hitler in Russland ein, und auf einmal ist England nicht mehr allein.
 englaender: Jetzt hat er sich übernommen. Das dauert noch drei, vier Jahre. Sie bleiben doch?
@@ -443,7 +444,7 @@ offizier: Darin liegt eine polnische Reiterbrigade. Jeder eine große Bombe und 
 ?> Keiner fragt etwas. Es ist so still, dass man das Wasser vom Zeltdach tropfen hört, und draußen laufen die ersten Motoren warm.
 ! wielun
 :heim
-@ flugplatz | ju87 66 66 s140 boden steht | roske40 28 sitzt haube muede | du l nah leder barhaupt
+@ flugplatz | ju87 60 66 s140 boden steht | roske40 l sitzt haube muede | du r nah leder barhaupt
 > Um sechs steht ihr wieder auf der eigenen Wiese. In der Küche gibt es Kaffee. Es ist ein schöner Morgen, der erste von zweitausend.
 -> roske
 :not
@@ -488,7 +489,7 @@ offizier: Für den Gruppenbericht. Keine besondere Feindbeobachtung. Einwände?
 > Im Morgengrauen des 1. September 1939 griffen 29 Sturzkampfflugzeuge die Stadt Wieluń an, die weder Flak hatte noch, soweit man weiß, Soldaten. Die ersten Bomben trafen das Allerheiligen-Spital, dort starben 32 Menschen. Nach den deutschen Papieren war es 5.40 Uhr, nach den Zeugen aus der Stadt 4.40 Uhr, noch vor den ersten Schüssen auf die Westerplatte. 127 Tote sind mit Namen bekannt, polnische Historiker rechnen mit mehreren hundert.
 > Die Gruppe meldete danach, sie habe vom Feind nichts Besonderes gesehen. Roske, der Kettenführer und dieser Flug sind erfunden.
 ` },
-{ id: 'warschau', art: 'fest', zeit: '1939-09-25', bei: 'tg kg stuka', t: `
+{ id: 'warschau', ort: 'Warschau', art: 'fest', zeit: '1939-09-25', bei: 'tg kg stuka', t: `
 {wenn stn != tg}-> oben
 @ flugplatz | ju52 62 62 s170 boden steht | kruse39 l | adam39 ml helm | du r leder barhaupt
 > Seit zehn Tagen ist Warschau eingeschlossen und ergibt sich nicht. Heute soll alles fliegen, was fliegt, auch die Ju 52, mit denen man bis August Fahrgäste nach Königsberg gebracht hat. In deiner stehen Kisten voller Stäbe, jeder ein Kilo schwer. Es sind Brandbomben.
@@ -585,7 +586,7 @@ cello39: Dann hören Sie es hoffentlich vor mir.
 > Das Warndtgebiet zwischen Westwall und Maginotlinie war 1939 geräumt und auf beiden Seiten vermint. Die Wehrmacht hatte seit 1936 Sonderabteilungen für Soldaten, die als unzuverlässig galten, und stellte Anfang 1940 neue auf. Die Bewährungstruppe 500 für Verurteilte gab es erst 1941.
 > Dass eine solche Einheit hier mit der Hand Minen räumte, der Cellist und sein Takt sind erfunden.
 ` },
-{ id: 'fornebu', art: 'fest', zeit: '1940-04-09', bei: 'tg jag', t: `
+{ id: 'fornebu', ort: 'Vor Oslo', art: 'fest', zeit: '1940-04-09', bei: 'tg jag', t: `
 {wenn stn = jag}-> zerst
 @ flugplatz nacht | ju52 64 62 s170 boden steht | imhof40 l helm | soldat 36 weit helm +gewehr | soldat 45 weit helm +gewehr | du r leder haube
 > Bis gestern stand auf deinem Marschbefehl „Übung“. Um vier Uhr früh steht darauf Oslo. Zuerst springen Fallschirmjäger und nehmen den Flugplatz Fornebu, zwanzig Minuten später landest du mit siebzehn Infanteristen. Die meisten sind noch nie geflogen. Einer hat gefragt, ob man dabei sitzen darf.
@@ -646,7 +647,7 @@ herr: Entschuldigen Sie. Was haben wir Ihnen getan?
 > Die Fallschirmjäger, die Fornebu nehmen sollten, kehrten am 9. April 1940 im Nebel um. Der Befehl galt auch für die Transporter hinter ihnen. Hauptmann Wagner hielt ihn für eine Finte, flog weiter und fiel im Anflug. Dann landeten einige Zerstörer, weil ihr Benzin zu Ende war, und die Besatzungen hielten den Platz mit ihren Bordwaffen, bis Verstärkung kam. Einer von ihnen rollte über das Ende der Bahn hinaus in einen Garten.
 > Norwegen hatte dort sieben Doppeldecker, fünf davon waren einsatzbereit. Mehrere landeten nach dem Kampf auf zugefrorenen Seen. Imhof, Brandes, der alte Herr und diese Landung sind erfunden.
 ` },
-{ id: 'schlepp40', art: 'fest', zeit: '1940-05-10', bei: 'll', t: `
+{ id: 'schlepp40', ort: 'Köln-Ostheim', art: 'fest', zeit: '1940-05-10', bei: 'll', t: `
 @ halle nacht | segler 62 72 s150 boden steht | kluge40 l helm | noack40 ml helm | du r luftwaffe barhaupt
 > Köln, halb vier Uhr früh. Zum ersten Mal dürft ihr den Namen aussprechen: Eben-Emael. Sechs Monate lang war es nur „das Objekt“, aus Gips, mit Kuppeln zum Abheben. Es ist ein belgisches Fort, so groß wie ein Stadtteil, und seine Kanonen reichen bis zu den Brücken, die das Heer heute braucht. Siebenhundertfünfzig Mann sitzen darin. Ihr seid nicht einmal hundert und kommt auf das Dach.
 kluge40: Auf dem Zettel stehen elf Segler. Wir sind der zwölfte. Der steht nirgends, damit sich hinterher keiner wundert.
@@ -687,7 +688,7 @@ noack40 (angst): Herr Wieland? Haben Sie eigentlich Angst?
 # Was davon stimmt
 > Elf Lastensegler mit 85 Mann starteten am 10. Mai 1940 vor Tagesanbruch in Köln, geführt von Leuchtfeuern am Boden. Einem riss das Seil, es war der des Kommandeurs. Ein zweiter klinkte zu früh aus. Neun landeten um 5.25 Uhr deutscher Zeit auf dem Fort, lautlos, das hatte es noch nie gegeben. Den zwölften Segler mit Kluge, Noack und Hannes gab es nicht.
 ` },
-{ id: 'dach', art: 'fest', zeit: '1940-05-10', bei: 'll', wenn: '!war.schlepp40 | schlepp_dach | schlepp_genau | schlepp_wiese', t: `
+{ id: 'dach', ort: 'Eben-Emael', art: 'fest', zeit: '1940-05-10', bei: 'll', wenn: '!war.schlepp40 | schlepp_dach | schlepp_genau | schlepp_wiese', t: `
 @ huegel nacht | segler 70 66 s130 boden steht | kanone 26 80 s80 | kluge40 40 helm zeigt | noack40 54 weit helm | du l nah helm
 {wenn schlepp_genau}> Dreißig Schritte bis zur Scharte. Das Dach ist eine Wiese, neunhundert Meter lang, und in der Wiese stecken Kuppeln wie Pilze.
 {wenn !schlepp_genau}> Das Dach ist eine Wiese, neunhundert Meter lang, und in der Wiese stecken Kuppeln wie Pilze. Unter dem Gras sitzen siebenhundertfünfzig Belgier.
@@ -724,7 +725,7 @@ kluge40: Sie waren der Pilot.
 > Auf Eben-Emael wurden zum ersten Mal im Krieg Hohlladungen eingesetzt. In weniger als einer halben Stunde waren die meisten Geschütze ausgeschaltet, die auf die Brücken hätten schießen können. Eines feuerte danach weiter und musste ein zweites Mal genommen werden. Zwei der großen Kuppeln waren Attrappen aus Blech, für die man eigens Leute eingeteilt hatte. Sechs Deutsche fielen, 23 Belgier.
 > Das Gespräch am Schacht ist erfunden. In die Schächte hat man geworfen.
 ` },
-{ id: 'werk40', art: 'fest', zeit: '1940-05-10', bei: 'll', wenn: 'eben_emael & !dach_wunde', t: `
+{ id: 'werk40', ort: 'Eben-Emael', art: 'fest', zeit: '1940-05-10', bei: 'll', wenn: 'eben_emael & !dach_wunde', t: `
 @ keller nacht +schutt | kluge40 l helm | noack40 ml helm +lampe | du r helm
 > Hinter der gesprengten Wand geht eine Treppe hinunter, siebzehn Meter tief, hundert und ein paar Stufen. Unten beginnt das eigentliche Fort, eine Stadt aus Gängen. Von dort hört man etwas schleifen, Eisen auf Beton.
 kluge40: Die bauen eine Tür zu. Wenn sie zu ist, kommen sie heute Nacht aus zehn Löchern wieder heraus. Also machen wir sie vorher auf.
@@ -785,7 +786,7 @@ kluge40: Trocknet schnell hier oben. Das macht der Wind.
 ? „Lass dich an eine Schule versetzen.“ {eben_emael ~kalle, kalle.vorsichtig = 1}
 ?> Er antwortet, darüber denke er nach. Das ist mehr, als du in seinem Alter getan hast.
 ` },
-{ id: 'rotterdam', art: 'fest', zeit: '1940-05-14', bei: 'kg', t: `
+{ id: 'rotterdam', ort: 'Rotterdam', art: 'fest', zeit: '1940-05-14', bei: 'kg', t: `
 @ flugplatz | he111 64 64 s150 boden steht | oberst l | harms40 ml haube | du r leder haube
 > Am fünften Tag des Feldzugs hält Rotterdam noch immer. Mitten in der Stadt, auf einer Insel im Strom, sitzen seit dem ersten Morgen deutsche Luftlandetruppen und kommen nicht weiter. Gleichzeitig wird verhandelt. Vierundfünfzig Bomber sollen starten, ob verhandelt wird oder nicht.
 oberst: Wenn die Holländer aufgeben, steigen von der Insel rote Leuchtkugeln auf. Dann wird nicht geworfen.
@@ -827,7 +828,7 @@ oberst: Dann haben Sie sie nicht gesehen.
 > Am 14. Mai 1940 wurde in Rotterdam verhandelt, als 54 Bomber die Stadt erreichten. Von der Maasinsel stiegen rote Leuchtkugeln auf, um den Angriff abzubrechen. Die südliche Gruppe unter Oberstleutnant Höhne sah sie, nachdem ihre ersten drei Maschinen geworfen hatten, und drehte ab. Die andere sah sie nicht oder zu spät. Rund 850 Menschen starben, 80.000 verloren ihre Wohnung. Am selben Abend kapitulierten die Niederlande. Die Uhrzeiten hier sind holländische Zeit.
 > Harms, der Oberst und das Bordbuch sind erfunden.
 ` },
-{ id: 'sedan40', art: 'fest', zeit: '1940-05-14', bei: 'jag', t: `
+{ id: 'sedan40', ort: 'Sedan', art: 'fest', zeit: '1940-05-14', bei: 'jag', t: `
 @ flugplatz | me109 64 64 s140 boden steht | strack40 l leder barhaupt froh | du r leder barhaupt
 > Bei Sedan ist seit gestern die Maas überschritten. Das ganze Panzerkorps fährt über einen Steg auf Kähnen, Wagen hinter Wagen. Wenn dieser Steg versinkt, ist der Feldzug vielleicht zu Ende. Das wissen auch die Engländer, und darum kommt heute alles, was sie in Frankreich haben.
 > Leutnant Strack fliegt seit einer Woche als dein Rottenflieger. Er ist einundzwanzig, trägt einen Schal, den seine Schwester gestrickt hat, und sagt Du zu dir, weil er das für Fliegerart hält.
@@ -881,7 +882,7 @@ strack40: Zwei davon sind meine! Du musst nur unterschreiben, dass du es gesehen
 ? Es ins Archiv geben. Es stimmt ja nicht mehr. {schuld +1, nerven +1}
 ?> Dort bekommt es eine Nummer. In die Spalte „Bemerkungen“ schreibt jemand: Gebäude nicht mehr vorhanden.
 ` },
-{ id: 'lupe', art: 'fest', zeit: '1940-05-20..1940-06-08', bei: 'auf', t: `
+{ id: 'lupe', ort: 'An der Maas', art: 'fest', zeit: '1940-05-20..1940-06-08', bei: 'auf', t: `
 @ klasse +tisch | tille40 l nah +buch | du r leder barhaupt
 > Die Bildstelle sitzt in einem Schulhaus an der Maas, an der Tafel steht noch eine Rechenaufgabe. Du hast heute Mittag eine Straße in Nordfrankreich fotografiert, und sie war voll bis zum Horizont. Sonderführer Tille wertet das Bild aus. Er war bis vor einem Jahr Briefmarkenhändler.
 > Er hat acht Kringel gemalt und an jeden etwas geschrieben: Lkw, Marschgruppe, Geschütz, getarnt. In zwanzig Minuten holt der Kradmelder das Bild ab. Was am Rand steht, liest danach die Stukagruppe.
@@ -923,7 +924,7 @@ tille40: Eine Kolonne, vier Kilometer lang! Sie müssen nur noch gegenzeichnen.
 > Luftbilder wurden unter der Lupe ausgewertet, und was am Boden stand, erkannte man vor allem an seinem Schatten. Im Mai und Juni 1940 flohen in Belgien und Frankreich acht bis zehn Millionen Menschen vor der Front. Deutsche Flugzeuge haben viele dieser Straßen angegriffen, manche für Marschkolonnen gehalten, andere nicht.
 > Tille und dieses Bild sind erfunden.
 ` },
-{ id: 'duenkirchen40', art: 'fest', zeit: '1940-06-01', bei: 'stuka', t: `
+{ id: 'duenkirchen40', ort: 'Vor Dünkirchen', art: 'fest', zeit: '1940-06-01', bei: 'stuka', t: `
 @ zelt +tisch | offizier l zeigt | roske40 ml barhaupt | du r leder barhaupt
 > Seit fünf Tagen holen die Engländer ihre Armee vom Strand bei Dünkirchen, mit allem, was schwimmt: Zerstörer, Fähren, Ausflugsdampfer. Zwei Tage lang war Nebel. Heute ist der Himmel klar.
 offizier: Die Schiffe sind das Ziel. Alles, was an der Mole liegt, und alles, was ablegt.
@@ -948,7 +949,7 @@ roske40: Herr Wieland, eine Frage. Wenn so ein Schiff voll ist, ganz voll, bis a
 -> roske
 :gefangen
 {dann nerven +2, wissen +1}
-@ meer rauch | tommy l helm +gewehr | tommy 34 weit helm | du r hebt leder barhaupt
+@ strand rauch | tommy l helm +gewehr | tommy 34 weit helm | du r hebt leder barhaupt
 > Ihr liegt im Sand, zwischen denen, auf die ihr eben gezielt habt. Drei Tage bleibt ihr dort, in einem Loch in den Dünen, und seht zu, wie sie in langen Reihen ins Wasser hinausgehen, bis zur Brust. Kommt ein Stuka, liegt ihr alle zusammen flach. Am vierten Juni sind sie fort, und ihr nicht. Für euch war auf den Schiffen kein Platz.
 -> zahl
 :roske
@@ -970,7 +971,7 @@ roske40: Herr Wieland, eine Frage. Wenn so ein Schiff voll ist, ganz voll, bis a
 > Der 1. Juni 1940 war der schlimmste Tag vor Dünkirchen. Sturzkampfflieger und Bomber versenkten vier Zerstörer und mehrere große Transporter, darunter den Raddampfer „Brighton Queen“ mit französischen und algerischen Soldaten an Bord. In den Tagen davor und danach hatte schlechtes Wetter die Luftwaffe behindert. Insgesamt wurden rund 338.000 Mann nach England gebracht.
 > Roske, die Mole im Spiel und dieser Flug sind erfunden.
 ` },
-{ id: 'landstrasse', art: 'fest', zeit: '1940-06-14..1940-06-18', bei: 'jag stuka', t: `
+{ id: 'landstrasse', ort: 'Südlich von Paris', art: 'fest', zeit: '1940-06-14..1940-06-18', bei: 'jag stuka', t: `
 @ flugplatz abend | [stn = stuka ? ju87 | me109] 64 64 s140 boden steht | offizier l +brief | strack40 ml leder barhaupt | du r leder barhaupt
 > Paris ist besetzt. Auf allen Straßen nach Süden fährt, reitet und geht etwas, seit einer Woche schon. Von oben sieht es aus wie Fäden, die jemand aus dem Land zieht.
 offizier: Marschkolonne Richtung Loire, vier Kilometer lang, heute Mittag fotografiert. Mit Lastwagen! Wenn die über den Fluss kommen, graben sie sich drüben ein. Also kommen sie nicht hinüber.
@@ -990,7 +991,7 @@ strack40: Endlich einmal etwas, das nicht zurückschießt!
 -> abend
 :gefangen
 {dann nerven +2}
-@ strasse | poilu l +gewehr | alte 40 weit | du r hebt leder barhaupt
+@ dorf | poilu l +gewehr | alte 40 weit | du r hebt leder barhaupt
 > Der Soldat, der dich festnimmt, ist auch auf dem Weg nach Süden. Er führt dich in der Kolonne mit, zwei Tage lang, zwischen den Matratzen und den Kinderwagen. Wenn ein Flugzeug kommt, liegst du im Graben wie alle. Am dritten Tag überholen euch die deutschen Panzer, und eine alte Frau, die dir Brot gegeben hat, sieht dich an und sagt: Ah. C’était vous.
 {wenn hier.strasse_schuss}{dann landstrasse @Frankreich, schuld +3}
 {wenn hier.strasse_quer | hier.strasse_drueber}{dann landstrasse_nein}
@@ -1019,7 +1020,7 @@ strack40 (angst): Du. Waren da wirklich Kinderwagen?
 > Strack und dieser Flug sind erfunden.
 ` },
 { id: 'loire40', ort: 'An der Loire', art: 'fest', zeit: '1940-06-16', bei: 'frk', t: `
-@ strasse | alte 52 weit +koffer | frau 60 weit geht +koffer | perrin40 l nah | odile40 ml | lustig40 74 haelt | du r mantel
+@ land | alte 52 weit +koffer | frau 60 weit geht +koffer | perrin40 l nah | odile40 ml | lustig40 74 haelt | du r mantel
 > Vor sechs Tagen hat im Lager jemand das Tor aufgemacht und gerufen: Lauft! Seitdem läufst du, und ganz Frankreich läuft mit. Neben dir schiebt Herr Lustig einen Kinderwagen. Er war Zahnarzt in Breslau, dann Zahnarzt in Paris, dann zehn Monate lang im selben Lager wie du. Im Kinderwagen liegt seine Bohrmaschine.
 > Seit gestern geht ihr mit Madame Perrin und ihrer Enkelin Odile. Odile ist sieben und trägt einen Käfig mit einem Kanarienvogel.
 perrin40: Sie sind Deutscher, Monsieur. Man hört es. Reden Sie also nur, wenn es unbedingt sein muss.
@@ -1027,12 +1028,12 @@ perrin40: Sie sind Deutscher, Monsieur. Man hört es. Reden Sie also nur, wenn e
 ! strasse
 :bruecke
 {dann nerven +1, ruf_grund +1}
-@ fluss rauch | perrin40 l sitzt | odile40 36 sitzt | [hier.strasse_lustig ? lustig40 50 sitzt barhaupt | alte 90 fern] | du r mantel
+@ bach rauch | perrin40 l sitzt | odile40 36 sitzt | [hier.strasse_lustig ? lustig40 50 sitzt barhaupt | alte 90 fern] | du r mantel
 > Ihr sitzt am Südufer im Gras. Hinter euch ist die Brücke in den Fluss gefallen, mit einem Geräusch wie ein sehr großer Seufzer.
 -> bilanz
 :ufer
 {dann nerven +1}
-@ fluss rauch | perrin40 l sitzt | odile40 36 sitzt | [hier.strasse_lustig ? lustig40 50 sitzt barhaupt | alte 90 fern] | du r mantel
+@ bach rauch | perrin40 l sitzt | odile40 36 sitzt | [hier.strasse_lustig ? lustig40 50 sitzt barhaupt | alte 90 fern] | du r mantel
 > Die Brücke ist vor euch in den Fluss gefallen. Ein Fischer rudert euch hinüber, in vier Fahrten, und will nichts dafür haben. Er hat schon 1870 gerudert, sagt er, das heißt, sein Vater. Die Deutschen kämen immer zur gleichen Jahreszeit.
 -> bilanz
 :gefasst
@@ -1151,7 +1152,7 @@ offizier: Der Gegner hat noch fünfzig Jäger. Höchstens. Das hier ist der letz
 > Ihr steht wieder auf der Klippe von Wissant. In der Küche haben sie für alle gedeckt, das tun sie jeden Tag, damit niemand vorher zählen muss.
 -> kranz
 :not
-@ meer | me109 60 78 s120 boden steht | strack40 l leder barhaupt | du r leder barhaupt
+@ strand | me109 58 76 s120 boden steht | strack40 l leder barhaupt | du r leder barhaupt
 > Du bist auf den Sand hinausgeglitten, ohne einen Tropfen im Tank, und stehst bis zu den Achsen im Wasser. Es ist Ebbe. Strack kommt über den Strand gelaufen und ruft etwas, das der Wind mitnimmt. Er hat bis zuletzt mitgezählt, wie viele Minuten du noch hattest. Es waren minus zwei.
 -> kranz
 :bruch
@@ -1168,7 +1169,7 @@ offizier: Der Gegner hat noch fünfzig Jäger. Höchstens. Das hier ist der letz
 -> nachwort
 :wasser
 {dann im_wasser40, nerven +1}
-@ meer | fallschirm 72 30 s60 | me109 34 60 s110 g18 | wache 60 weit fern
+@ meer | fallschirm 72 30 s60 | me109 34 60 s110 g18 | boot 60 80 s50
 > Du bist fünfzehn Kilometer vor der französischen Küste im Wasser. Sechs andere sind es auch, das hast du von oben gesehen. Alle hatten zehn Minuten über London, und alle sind elf geblieben.
 {wenn hier.london_blieb}> Auf dem letzten Stück ist ein Bomber über dich weggezogen, ganz niedrig, und etwas Gelbes ist herausgefallen. Kranz hat sein Schlauchboot abgeworfen. Es ist zweihundert Meter neben dir aufgekommen und bläst sich gerade auf.
 -> nachwort
@@ -1188,10 +1189,10 @@ strack40: Fünfzig Jäger. Ich habe bei achtzig aufgehört zu zählen.
 > Strack, Kranz und dieser Flug sind erfunden.
 ` },
 { id: 'wasser40', ort: 'Im Kanal', art: 'fest', zeit: '1940-09-15', bei: 'kanal', wenn: 'im_wasser40 & !gefangen', t: `
-@ meer abend | boot 50 74 s110 | tom40 42 sitzt nah muede | du 60 sitzt nah leder barhaupt
+@ meer abend | boot 50 70 s90 | tom40 l sitzt nah muede | du r sitzt nah leder barhaupt
 > Das Schlauchboot ist für einen gemacht. Als du dich hineinziehst, liegt schon jemand darin. Er trägt eine gelbe Weste mit einer Trillerpfeife daran, und er ist genauso erschrocken wie du.
 tom40: I say. This one's taken.
-> Es sind neun Grad im Wasser und elf in der Luft. In einer Stunde ist es dunkel. Von beiden Küsten fahren nachts Boote aus und suchen, und jedes fischt heraus, was es findet. Kommt ein deutsches, ist er gefangen. Kommt ein englisches, bist du es. Man sieht ihm an, dass er gerade dasselbe denkt.
+> Es sind sechzehn Grad im Wasser und elf in der Luft. In einer Stunde ist es dunkel. Von beiden Küsten fahren nachts Boote aus und suchen, und jedes fischt heraus, was es findet. Kommt ein deutsches, ist er gefangen. Kommt ein englisches, bist du es. Man sieht ihm an, dass er gerade dasselbe denkt.
 held: Move over.
 ! wasser40
 :heim
@@ -1288,7 +1289,7 @@ held: Nur bei Nacht.
 ` },
 { id: 'coventry_boden', ort: 'Coventry', art: 'fest', zeit: '1940-11-14', bei: 'england', wenn: 'held = hannes & !bei.haft', t: `
 @ strasse nacht | alcott40 l helm +eimer | dennis40 38 | du r mantel
-> [held.fliegt & (harlow.bez >= 1 | harlow_post) ? Du hast am Nachmittag ein Flugzeug nach Coventry gebracht, und der letzte Zug zurück ist fort. | Dein Werk hat dich für zwei Tage nach Coventry geschickt, Rümpfe schweißen.] Der Mond ist so hell, dass man auf der Straße Zeitung lesen könnte. Um zehn nach sieben gehen die Sirenen. Dann hörst du sie.
+> [war.waltham40 | held.fliegt & (harlow.bez >= 1 | harlow_post) ? Du hast am Nachmittag ein Flugzeug nach Coventry gebracht, und der letzte Zug zurück ist fort. | Dein Werk hat dich für zwei Tage nach Coventry geschickt, Rümpfe schweißen.] Der Mond ist so hell, dass man auf der Straße Zeitung lesen könnte. Um zehn nach sieben gehen die Sirenen. Dann hörst du sie.
 > Es ist ein Ton, der an- und abschwillt. Du hast ihn selbst oft genug gemacht.
 held: Heinkel. Die Motoren laufen nicht synchron.
 alcott40: Und woher wissen Sie das?
@@ -1513,11 +1514,11 @@ fritz41: Hinein kommen wir. Das kommt jeder. Es steht ja keiner davor und kassie
 -> bilanz
 :strand
 {dann nerven +2}
-@ meer rauch | ju52 60 74 s150 boden steht | fritz41 l | du r leder barhaupt
+@ strand rauch | ju52 60 78 s150 boden steht | fritz41 l | du r leder barhaupt
 {wenn hier.maleme_strand}> Deine Ju steht bis zum Bauch im Sand und wird nie wieder irgendwohin fliegen. Zwei Tage lang sitzt ihr daneben in einem Loch, trinkt aus dem Kühler und zählt, was landet. Am dritten Tag nimmt euch einer mit zurück. Fritz hat das Steuerrad abgeschraubt. Man lasse so etwas nicht liegen, sagt er.
 -> bilanz
 :not
-@ meer | ju52 60 74 s150 boden steht | fritz41 l | du r leder barhaupt
+@ strand | ju52 60 78 s150 boden steht | fritz41 l | du r leder barhaupt
 > Ihr steht auf einer kleinen Insel, auf der es drei Häuser gibt, einen Esel und einen Mann, der euch Feigen verkauft. Er nimmt nur Drachmen. Bis zum Abend erfahrt ihr von ihm nicht, zu wem er hält. Er sagt, zu den Feigen.
 -> bilanz
 :bruch
@@ -1620,7 +1621,7 @@ lene: Die Leute hören auf zu reden, wenn sie glauben, dass du nichts hörst. Ab
 ? „Man gewöhnt sich.“ {lene.bez +1}
 ?> Sie sieht auf deinen Mund und dann auf deine Augen. Vierte Regel, zeigt sie: Lüg nicht, wenn das Licht so gut ist.
 ` },
-{ id: 'tuer', art: 'fest', zeit: '1940-09..1940-11-25', bei: 'berlin', held: 'alle', wenn: 'jonas.da | ruth.da | (dora.da & ehe != dora)', rolle: { gast: 'jude & da & !partner & !emil' }, t: `
+{ id: 'tuer', ort: 'Berlin', art: 'fest', zeit: '1940-09..1940-11-25', bei: 'berlin', held: 'alle', wenn: 'jonas.da | ruth.da | (dora.da & ehe != dora)', rolle: { gast: 'jude & da & !partner & !emil' }, t: `
 @ treppe nacht | gast l nah angst mantel | du r
 > Es klopft, zweimal kurz. $gast steht im Treppenhaus, ohne Koffer, damit niemand einen Koffer sieht. Heute war die Gestapo bei $ihm(gast). $Er(gast) war nicht zu Hause und kann nicht zurück.
 gast: Nur eine Nacht.
@@ -1635,7 +1636,7 @@ gast: Nur eine Nacht.
 @ treppe nacht | gast 34 weit hinten geht mantel
 > [held = lene ? Du legst die Hand an die Wand und spürst jede Stufe, auch die, die knarrt. | Die Schritte gehen hinunter. Du hörst jede Stufe und auch die, die knarrt.]
 ` },
-{ id: 'karte40', art: 'fest', zeit: '1941-01-20..1941-02-10', bei: 'ug41', held: 'alle', wenn: 'versteckt >= 1', rolle: { gast: '?versteckt >= 1 & da & !partner' }, t: `
+{ id: 'karte40', ort: 'Berlin', art: 'fest', zeit: '1941-01-20..1941-02-10', bei: 'ug41', held: 'alle', wenn: 'versteckt >= 1', rolle: { gast: '?versteckt >= 1 & da & !partner' }, t: `
 @ kueche nacht +tisch | du r nah
 > Hinter der Küchentür hängt ein Blatt mit sechs Strichen, einer für jede Woche seit Anfang Dezember. Heute kommt der letzte dazu. Über der Küche wohnt jemand, den es nicht mehr gibt. Wer untertaucht, bekommt keine Lebensmittelkarte, und deine reicht für einen: ein Brot in der Woche, ein Stück Fleisch so groß wie eine Hand, ein Rest Margarine.
 > Am Anfang habt ihr genau geteilt. Dann habt ihr gemerkt, dass genau zu wenig ist. Und eine Treppe tiefer wohnt Frau Kasulke, die weiß, wie viele Kartoffeln ein einzelner Mensch braucht.
@@ -1732,7 +1733,7 @@ brite40 (froh): Now we do this. Finger four. We learned it from you. It was rath
 ? Ihm sagen, wer sie euch beigebracht hat. {wissen +1, nerven +1}
 ?> „Ein Oberleutnant“, sagst du. „Er hat es sich selbst ausgedacht.“ Der Engländer fragt, ob er noch lebt. Du weißt es nicht. Er sagt, seiner auch nicht.
 ` },
-{ id: 'udet', zeit: '1940-07..1941-06', bei: 'berlin stab', wenn: 'ruf_presse >= 3 | siege >= 5', t: `
+{ id: 'udet', ort: 'Berlin', zeit: '1940-07..1941-06', bei: 'berlin stab', wenn: 'ruf_presse >= 3 | siege >= 5', t: `
 @ buero nacht +schreibtisch | udet ml +pinsel muede | du r
 > Ernst Udet, inzwischen Generalluftzeugmeister, zeichnet auf der Rückseite eines Produktionsplans Karikaturen. Auf einer bist du, mit großen Ohren. Er sieht aus wie jemand, der nicht mehr schläft.
 udet: Bleiben Sie noch. Der Kaffee ist echt.
@@ -1800,7 +1801,7 @@ doyle39 (lacht): Und sein dritter Zylinder klopfte.
 ? „Danke. Sie haben genug getan.“ {ames_buerge, nerven +1}
 ?> Er nickt. „So did you“, sagt er. Doyle übersetzt es nicht. Er zieht nur den Hut.
 ` },
-{ id: 'isle_of_man', art: 'fest', zeit: '1940-05-20..1940-06', bei: 'ata', held: 'alle', t: `
+{ id: 'isle_of_man', ort: 'Isle of Man', art: 'fest', zeit: '1940-05-20..1940-06', bei: 'ata', held: 'alle', t: `
 @ lager | herr l hebt zorn mantel barhaupt | alter_ 40 weit lacht | herr 52 weit lacht | tommy 72 weit helm lacht | du r
 > England hat auch die Deutschen eingesperrt, die vor Hitler geflohen sind, man kann ja nie wissen. Hinter dem Draht auf der Isle of Man gibt es eine Universität, ein Streichquartett und einen Mann, der jeden Morgen Hitler nachmacht, um die Leute zum Aufstehen zu bringen. Die Posten finden es komisch. Ihr auch, bis zehn Uhr.
 ?? Der Tag hat danach noch vierzehn Stunden. Was machst du mit ihnen?
@@ -1809,16 +1810,16 @@ doyle39 (lacht): Und sein dritter Zylinder klopfte.
 ? Am Zaun stehen und die Hurricanes zählen. {wissen +1}
 ?> An manchen Tagen sind es zwölf, an manchen neun. Du hoffst auf zwölf, und das überrascht dich.
 ` },
-{ id: 'stadion', art: 'fest', zeit: '1939-09-10..1939-10', bei: 'frk', held: 'alle', t: `
+{ id: 'stadion', ort: 'Colombes bei Paris', art: 'fest', zeit: '1939-09-10..1939-10', bei: 'frk', held: 'alle', t: `
 @ tribuene nacht | alter_ 38 sitzt zu tasche | du r sitzt
-> Frankreich sammelt alle Deutschen im Stadion, auch die Flüchtlinge. Neben dir schläft ein Philosoph auf seiner Aktentasche. Er lässt sie nicht einmal beim Essen los. Darin sei ein Manuskript, sagt er, es sei wichtiger als er.
+> Tausende schlafen auf den Sitzreihen des Stadions, unter freiem Himmel. Neben dir schläft ein Philosoph auf seiner Aktentasche. Er lässt sie nicht einmal beim Essen los. Darin sei ein Manuskript, sagt er, es sei wichtiger als er.
 ?? Er schreckt bei jedem Schritt hoch, weil er fürchtet, dass man sie ihm stiehlt. Was tust du?
 ? Die Tasche bewachen, damit er eine Nacht durchschlafen kann. {ruf_truppe +1}
 ?> Er schläft sieben Stunden. Am Morgen fragt er, ob du hineingesehen hast. Nein, sagst du, und er ist ein wenig enttäuscht.
 ? Ihm sagen, dass nichts wichtiger ist als er. {ruf_grund +1}
 ?> Er sieht dich freundlich an. „Das steht auch darin“, sagt er und schläft endlich ein, die Tasche im Arm.
 ` },
-{ id: 'feld_zaehlen', art: 'fest', zeit: '1940-12..1941-04', bei: 'resf', held: 'alle', t: `
+{ id: 'feld_zaehlen', ort: 'Francazal bei Toulouse', art: 'fest', zeit: '1940-12..1941-04', bei: 'resf', held: 'alle', t: `
 @ kueche +tisch | ferrand40 l schuerze | fremder 40 | du r schuerze +buch
 > Am Zaun des Flugplatzes Francazal steht ein kleines Restaurant mit einem großen Küchenfenster. Dort spülst du Teller. Madame Ferrand, der es gehört, weiß genau, wohin du dabei siehst. Sie hat dir den Platz am Fenster selbst gegeben.
 > Ein Mann aus Lyon will wissen, was auf dem Platz steht. Aber auf der Strecke dorthin sitzt Polizei im Zug und liest jeden Zettel. Also hat er sich etwas ausgedacht.
@@ -1881,7 +1882,7 @@ haberl40: Hier lässt es sich leben! Und niemand hört zu. In Oberursel, bei uns
 {wenn hier.zimmer_socke}{dann folge socke47 1946-11..1951}
 {wenn hier.zimmer_socke}> Seit einer Woche steckt das Mikrofon in deiner linken Socke. Niemand hat etwas gesagt. Nur gibt es auf einmal für alle Gefangenen im Haus neue Socken, gestrickt, Größe dreiundvierzig. Das ist deine.
 {wenn hier.zimmer_unsinn}{dann ruf_grund +1}
-{wenn hier.zimmer_unsinn}> Drei Wochen lang habt ihr der Wand von einem Flugzeug erzählt, das unter Wasser fliegt. Der vom U-Boot hat die Einzelheiten beigesteuert. Er hat dabei zum ersten Mal gelacht. In London, stellst du dir vor, zeichnet es jetzt jemand.
+{wenn hier.zimmer_unsinn}> Jeden Abend habt ihr den Zuhörern von einem Flugzeug erzählt, das unter Wasser fliegt. Der vom U-Boot hat die Einzelheiten beigesteuert. Er hat dabei zum ersten Mal gelacht. In London, stellst du dir vor, zeichnet es jetzt jemand.
 = druck
 # Was davon stimmt
 > In Trent Park bei Cockfosters hörten die Engländer ab 1939 deutsche Gefangene ab. In den Zimmern saßen versteckte Mikrofone, im Keller schnitten Zuhörer Gespräche auf Wachsplatten mit, viele von ihnen waren Emigranten aus Deutschland. Der Leitstrahl der deutschen Bomber, Deckname „Knickebein“, wurde auch dadurch verraten, dass ein Gefangener vor den Mikrofonen damit prahlte, die Engländer würden ihn nie finden. Das war schon im Frühjahr 1940.
@@ -1896,7 +1897,7 @@ haberl40: Hier lässt es sich leben! Und niemand hört zu. In Oberursel, bei uns
 ? Nichts. Du lässt eine Fleischmarke auf seinem Tisch liegen. {geld -1}
 ?> Er sieht sie nicht an und legt den Ellenbogen darauf. Dann stimmt euer Haushalt wieder.
 ` },
-{ id: 'peeters40', ort: 'Dinant', art: 'folge', zeit: '1940-05-25..1941-05', wenn: 'hannes.lebt & held = hannes & bei.soldat & bei.front2 & !bei.haft', t: `
+{ id: 'peeters40', ort: 'Dinant', art: 'folge', zeit: '1940-05-25..1941-05', wenn: 'hannes.lebt & held = hannes & bei.soldat & bei.front2 & !bei.haft & stn != kreta & stn != ostv', t: `
 @ bahnhof | alter_ l nah +stock | landser 60 weit | du r +koffer
 > Der Zug steht in Dinant und fährt nicht weiter. Auf der Bank sitzt ein alter Mann mit einem Stock und sieht in den Himmel. Seine Lippen bewegen sich. Er zählt.
 alter_: Einundsechzig heute. Wissen Sie, wie viele es 1921 waren, in ganz Deutschland? Null. Ich habe es selbst aufgeschrieben.

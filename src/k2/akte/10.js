@@ -69,7 +69,7 @@ pow42: { n: 'Trent Park und Kanada', zeit: '1941-06-22..1942-10', ort: 'Bowmanvi
 @ lager schnee +zaun | englaender l +brief | du mr
 > Im Oktober 1942 bekommst du als Einziger eine Fahrkarte zurück nach England. Die anderen sehen dich an, als hättest du etwas verkauft. Du weißt selbst nicht, warum.
 englaender: Man möchte sich in London mit Ihnen unterhalten. Nur unterhalten. Es ist ein sehr schönes Haus.` },
-ata42: { n: 'Air Transport Auxiliary', zeit: '1941-06-22..1942-10', ort: 'Hamble', bei: 'england', tuer: 'Weiter für die Engländer arbeiten.', ruf: 'Die Piloten der ATA bringen neue Flugzeuge vom Werk zur Front. Du gehörst jetzt dazu.', dann: 'kunst +1', weiter: 'ata43', t: `
+ata42: { n: 'Air Transport Auxiliary', zeit: '1941-06-22..1942-10', ort: 'Hamble', bei: 'england', tuer: 'Weiter für die Engländer arbeiten.', ruf: 'Die Piloten der ATA bringen neue Flugzeuge vom Werk zur Front. Man fragt dort nicht lange, woher einer kommt.', dann: 'kunst +1', weiter: 'ata43', t: `
 @ flugplatz | spitfire 62 62 s150 boden steht | frau l leder haube froh jung | du r
 > Frauen fliegen hier Spitfires, für weniger Geld als die Männer. Erst ab 1943 bekommen sie das gleiche. [kaethe.kennt ? Du schreibst Käthe davon und weißt, dass der Brief nicht ankommt. | ] [held.fliegt ? Du fliegst mit einem Ringbuch auf dem Knie, eine Seite je Flugzeugtyp. | Du sortierst Landkarten und kennst bald jeden Hügel zwischen Hull und Hamble.]`, weg: `
 @ messe abend +tisch | englaender l +glas | du mr | frau r leder

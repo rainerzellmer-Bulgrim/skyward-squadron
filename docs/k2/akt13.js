@@ -1189,7 +1189,7 @@ harms46: Die Holländer schreiben auf, wie das war, am 14. Mai. Alle, die sie vo
 { id: 'kaffee47', ort: 'Post aus New York', art: 'folge', zeit: '1947-01..1951', held: 'alle', wenn: 'bar_papier & !bei.haft', t: `
 @ kueche +tisch | kiste 40 80 s60 | du r nah +brief
 > Ein Paket aus New York, zehn Pfund, dreimal verschnürt. Darin sind zwei Dosen Kaffee, ein Paar Damenhandschuhe und ein Brief ohne Anrede.
-~ [held = hannes ? Sie | Der Pilot mit Ihrem Namen] hatte in Lissabon zwölf Minuten Zeit und hat eine davon mir gegeben. Meine Mutter ist am 28. Juni 1940 über die Grenze gekommen, zwei Tage bevor das Papier nicht mehr galt. Sie hat in New York noch sechs Jahre gelebt. Sie hat jeden Tag über den Kaffee geschimpft.
+~ [held = hannes ? Sie hatten in Lissabon zwölf Minuten Zeit und haben | Der Pilot mit Ihrem Namen hatte in Lissabon zwölf Minuten Zeit und hat] mir eine davon gegeben. Meine Mutter ist am 28. Juni 1940 über die Grenze gekommen, zwei Tage bevor das Papier nicht mehr galt. Sie hat in New York noch sechs Jahre gelebt. Sie hat jeden Tag über den Kaffee geschimpft.
 ~ Von denen, die mit ihr in der Sybelstraße gewohnt haben, hat keiner ein Papier bekommen. Ich habe nachgefragt. Das Haus steht noch.
 ~ Ich weiß nicht, wie man sich für so etwas bedankt. Der Kellner hat gesagt, mit Zucker.
 ?? Ganz unten liegt noch eine Tüte. Zwei Pfund Zucker, das ist auf dem schwarzen Markt eine Monatsmiete. Was machst du damit?
@@ -1211,7 +1211,7 @@ fred46: Das ist vom November 1941. Danach kam keiner mehr. Ich weiß, wohin sie 
 ? Ihm erzählen, was er für ein Gesicht gemacht hat, der Vater, im Treppenhaus. {nerven +1, wissen +1}
 ?> [held = hannes ? Du erzählst es ihm zweimal, wie er im Stehen gelesen hat und sich dann doch setzen musste. | Hannes hat es oft erzählt, du kannst es auswendig: wie er im Stehen gelesen hat und sich dann doch setzen musste.] Fred will wissen, auf welcher Stufe. Ihr geht hin und seht nach. Es ist die vierte.
 ` },
-{ id: 'arkwright46', ort: 'Post aus Whitby', art: 'folge', zeit: '1946-04..1952', wenn: 'wasser_name & held = hannes & hannes.lebt & !bei.haft', t: `
+{ id: 'arkwright46', ort: 'Berlin', art: 'folge', zeit: '1946-04..1952', wenn: 'wasser_name & held = hannes & hannes.lebt & !bei.haft', t: `
 @ stube abend +tisch | du ml nah +brief
 > Church Street 14, Whitby, Wolle und Knöpfe. Du hast die Adresse durch den ganzen Krieg getragen, ohne sie ein einziges Mal aufzuschreiben. Jetzt nimmt die Post wieder Briefe nach England an.
 {wenn wasser_allein}?? Arkwrights Mutter hat damals ein Telegramm bekommen, dass er tot ist. Wie es war, stand nicht darin. Du weißt es. Schreibst du ihr?

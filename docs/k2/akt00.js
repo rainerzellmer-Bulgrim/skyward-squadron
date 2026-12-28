@@ -249,7 +249,7 @@ szenen: [
 {dann stirbt held Feindflug}
 > Das Meer ist nachts schwarz. Man merkt den Unterschied erst beim Aufschlag.
 ` },
-{ id: 'fz_transport2', zeit: '1939-09..1945-04', bei: 'transport2', oft: 4, held: 'alle', t: `
+{ id: 'fz_transport2', zeit: '1939-09..1945-04', bei: 'transport2', oft: 4, held: 'alle', wenn: 'stn != kreta | datum >= 1941-05-23', t: `
 @ flugplatz | ju52 58 64 s170 boden steht g-30 | landser l haelt | du r
 > [war.fz_transport2 >= 3 ? Die Ladelisten schreibt jetzt ein anderer. Der alte steht seit gestern selbst auf einer. | [war.fz_transport2 >= 2 ? Zwanzigster Flug, oder dreißigster. Die Ju 52 klappert wie ein Küchenwagen. | Du fliegst Kisten hinein und Verwundete hinaus.]] Es warten immer mehr, als hineinpassen.
 ?? Wie belädst du die Maschine?
