@@ -35,7 +35,7 @@ function lichtTick(S, dt) {
   for (const q of S.lichter) { q.t += dt;
     if (q.art === 'wagen' || q.art === 'wagen2') { const w = S.wa, c = q.art === 'wagen' ? S.held : w.f, an = q.art === 'wagen' ? w.licht : c?.an; if (!c) { q.weg = 1; continue; } q.x = c.x + Math.cos(c.a) * 132; q.y = c.y + Math.sin(c.a) * 132; q.z = 58; q.k = an ? q.k0 : 0; continue; }
     if (q.art === 'lampe') { q.k = q.aus ? 0 : q.k0 * (q.fl ? .84 + .1 * Math.sin(q.t * 11 + q.x) + .06 * Math.sin(q.t * 23) : 1); continue; }
-    if (q.art === 'laterne') { const m = S.leute.find(e => e.id === q.wer); if (!m || !da(m)) { q.weg = 1; continue; } const a = m.a + .7; q.x = m.x + Math.cos(a) * 13; q.y = m.y + Math.sin(a) * 13; q.z = S.karte.z(m.x, m.y) + 15 + Math.sin(m.schritt * 3.14); q.k = q.k0 * (.95 + .05 * Math.sin(q.t * 9)); continue; }
+    if (q.art === 'laterne') { const m = q.wer === 'held' ? S.held : S.leute.find(e => e.id === q.wer); if (!m || !da(m)) { q.weg = 1; continue; } const a = m.a + .7; q.x = m.x + Math.cos(a) * 13; q.y = m.y + Math.sin(a) * 13; q.z = S.karte.z(m.x, m.y) + 15 + Math.sin(m.schritt * 3.14); q.k = q.k0 * (.95 + .05 * Math.sin(q.t * 9)); continue; }
     if (q.art === 'leucht') { const T = 1.15; if (q.t < T) { const u = q.t / T, e = 1 - (1 - u) ** 2; q.x = misch(q.x0, q.zx, e); q.y = misch(q.y0, q.zy, e); q.z = 20 + 250 * e; q.k = .05; } else { const u = (q.t - T) / q.dauer; if (!q.an) { q.an = 1; fx(S, 'leucht', q.x, q.y); } q.x += (4 + 3 * Math.sin(q.t * 1.3 + q.sw)) * dt; q.z = 270 - 150 * u * u; q.k = Math.min(1, (q.t - T) * 7) * (u > .82 ? Math.max(0, (1 - u) / .18) : 1) * (.9 + .1 * Math.sin(q.t * 31 + q.sw) * Math.sin(q.t * 17)); if (u >= 1) q.weg = 1; } }
     else { q.k = q.k0 * Math.max(0, 1 - q.t / q.dauer); if (q.t >= q.dauer) q.weg = 1; } }
   S.lichter = S.lichter.filter(q => !q.weg);
@@ -97,7 +97,7 @@ function kugelTick(S, dt) {
   S.kugeln = S.kugeln.filter(q => !q.weg);
 }
 function treffer(S, m, w, q) {
-  if (m === S.held) { if (S.t < (m.schon || 0)) return; m.schon = S.t + 1.1; m.wunden += w > 2 ? 2 : 1; m.druck = 1; fx(S, 'wund', m.x, m.y, { a: q.a }); if (m.wunden >= 4) { m.tot = 1; S.aus = S.D.schwer || (S.D.ohne ? S.D.fang || 'gefasst' : 'gefangen'); } else regie(S, 'wund'); return; }
+  if (m === S.held) { if (S.t < (m.schon || 0)) return; m.schon = S.t + 1.1; m.wunden += w > 2 ? 2 : 1; m.druck = 1; fx(S, 'wund', m.x, m.y, { a: q.a }); if (m.wunden >= 4) { m.tot = 1; S.aus = S.D.schwer2 && wahrheit(S, S.D.schwer2[0]) ? S.D.schwer2[1] : S.D.schwer || (S.D.ohne ? S.D.fang || 'gefasst' : 'gefangen'); } else regie(S, 'wund'); return; }
   if (m === S.egon) { if (S.t < (m.schon || 0)) return; m.schon = S.t + 2; m.blut = Math.max(3, m.blut - 16); fx(S, 'wund', m.x, m.y, { a: q.a }); regie(S, 'egonwund'); return; }
   if (m.kam) return kamTrifft(S, m, q);
   if (m.volk) return volkTrifft(S, m);

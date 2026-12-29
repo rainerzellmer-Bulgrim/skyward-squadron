@@ -6,6 +6,8 @@ kalender: { // Tage, an denen man nur an einem Ort sein kann: [was los ist, Frag
   '1944-07-20': ['Kurz vor ein Uhr mittags ist in Hitlers Hauptquartier eine Bombe explodiert. Die einen sagen, er ist tot. Die anderen sagen, er lebt. In Berlin versuchen Offiziere, die Regierung zu stürzen.', 'Wo bist du an diesem Nachmittag?'],
 },
 fakten: {
+  schnur_raus: 'Lene kam in der Nacht, in der das Haus brannte, durch den Keller des Nachbarhauses ins Freie.', schnur_blind: 'Lene brachte den kriegsblinden Herrn Kalinke aus dem brennenden Haus.', schnur_allein: 'Im zweiten Stock hatte jemand geklopft. Lene ging weiter.', schnur_kinder: 'Als die unterste Kerze ausging, hob Lene die Kinder ins obere Bett.', schnur_hand: 'Lene legte die Hand des Luftschutzwarts an die Wand, bis er das Klopfen spürte.', schnur_olena: 'Lene gab der Ostarbeiterin Olena die Hacke, obwohl Olena nicht im Schutzraum sein durfte.', schnur_selbst: 'Lene schlug die Kellerwand selbst ein, weil ihr keiner glaubte.',
+  noetzel_schein: 'Lene bescheinigte dem Luftschutzwart Nötzel, was er sich wünschte.', noetzel_wahr: 'Lene bescheinigte dem Luftschutzwart Nötzel genau das, was gewesen war.', noetzel_nichts: 'Lene gab dem Luftschutzwart Nötzel den Zettel leer zurück.',
   ham_ab: 'Du hast über dem brennenden Hamburg einen Bomber abgeschossen.', ham_geruch: 'Du hast das brennende Hamburg aus viertausend Metern gerochen.', ham_jagt: 'Du bist in der Hamburger Feuernacht oben geblieben, bis der Tank leer war.', ham_landet: 'Du bist in der Hamburger Feuernacht in Stade gelandet, um löschen zu fahren.',
   herta_kind: 'Du hast im Juli 1943 in Hamburg ein Kind aus einem Kanal gebracht.', herta_beide: 'Du hast im Juli 1943 in Hamburg eine Frau und ein Kind aus einem Kanal geholt.', herta_gesagt: 'Du hast dem Suchdienst gesagt, was das Kind aus dem Kanal damals gerufen hat.',
   nebel_beide: 'Du hast im Dezember 1943 mit Radeke im Nebel nach einem Landeplatz gesucht.', nebel_allein: 'Du hast Radeke im Dezember 1943 springen lassen und bist allein in den Nebel gegangen.', nebel_sprung: 'Du bist im Dezember 1943 über dem Nebel mit dem Fallschirm ausgestiegen.', nebel_see: 'Du hast deine Maschine in einen See fliegen lassen, damit sie niemandem auf das Dach fällt.', nebel_radeke: 'Radeke ist dir in den Nebel gefolgt und nicht angekommen.', wilde_sau_namen: 'Du hast 1943 neunundzwanzig Namen unter einen Bericht gesetzt.',
@@ -29,6 +31,13 @@ fakten: {
   lautsprecher: 'Du hast 1944 über Lautsprecher zur eigenen Front gesprochen.', untergetaucht: 'Du hast 1944 ohne Namen in Berlin gelebt.', brot_geteilt: 'Im Lager hat jemand sein Brot mit dir geteilt.', dresden_hamburg_lene: 'Du hast Lene aus einem brennenden Haus geholt.', beutefallschirm: 'Du hast einen abgesprungenen Amerikaner vor dem Mob geschützt.', mob: 'Du hast zugesehen, wie ein abgesprungener Flieger erschlagen wurde.',
 },
 einsaetze: { // Einsätze am Akt: Schreibweise in 01.js
+  schnur: { modul: 'boden', n: 'Die Schnur', art: 'Einsatz zu Fuß', wahl: ['Selbst gehen, als Lene.', 'Nur erzählen lassen.'], laedt: 'Dritter Stock, das Dach brennt, und es ist vollkommen still …', probe: { stn: 'berlin' }, schluss: 'Im Leben von Hannes Wieland kommt diese Nacht zwischen August 1943 und Dezember 1944, wenn Lene noch in Berlin wohnt. Wen sie mitnimmt, der klingelt Jahre später bei ihr, obwohl sie die Klingel nicht hört.', meldet: 'schnur_raus schnur_blind schnur_allein schnur_kinder schnur_hand schnur_olena schnur_selbst', raffer: [
+    { g: 1.5, aus: 'raus', w: 'schnur_raus, schnur_blind, schnur_kinder, schnur_hand', t: 'Lene fühlt an jeder Tür, bevor sie sie öffnet, und geht dort, wo es kühl ist. Im zweiten Stock klopft der Fußboden. Sie bricht die Tür auf und nimmt Herrn Kalinke an der Hand: Er hört, sie sieht. Im Keller sagen alle, man müsse warten. Sie legt die Hände an die Wände, bis eine antwortet, und dann legt sie die Hand des Luftschutzwarts dorthin, und hält sie fest, bis er es auch spürt.' },
+    { g: 1.2, aus: 'raus', w: 'schnur_raus, schnur_blind, schnur_olena', t: 'Sie geht die Hintertreppe hinunter, Herrn Kalinke an der Hand. Drückt er zu, legen sich beide hin, und eine Sekunde später bebt das Haus. Im Keller geht die unterste Kerze aus. Hinter dem Kohlenverschlag zittert eine Wand, dreimal, Pause, dreimal. Davor sitzt Olena, die nicht in den Schutzraum darf. Lene gibt ihr die Hacke.' },
+    { g: .8, aus: 'raus', w: 'schnur_raus, schnur_allein, schnur_selbst', t: 'Sie läuft die Hintertreppe hinunter. Im zweiten Stock zittert der Boden, zweimal, Pause, zweimal, und sie versteht erst im Keller, was das war. Da ist die Treppe schon verschüttet. Die Wand hinter den Kohlen schlägt sie selbst ein, weil ihr keiner glaubt, dass dahinter jemand klopft.' },
+    { g: 1.1, aus: 'oben', w: '', t: 'Die Schnur kommt ohne Zug herein, das Ende ist schwarz. Die Wohnungstür ist heiß, die Stube brennt, und im Flur steht der Rauch bis zur Türklinke. Lene geht zurück ins Schlafzimmer, stellt die Laterne auf den Nachttisch und zieht den Mantel an.' },
+    { g: .6, aus: 'keller', w: 'schnur_blind, schnur_kinder', t: 'Im Keller geht die unterste Kerze aus, dann die mittlere. Lene hebt die Kinder ins obere Bett. An der Wand hinter den Kohlen klopft jemand, das fühlt sie, aber der Luftschutzwart sagt, man habe zu warten. Als auch die letzte Kerze ausgeht, legt sie sich auf den Boden, das Gesicht an die Fugen.' },
+  ] },
   stanniol43: { modul: 'flug', n: 'Stanniol', art: 'Flug', wahl: ['Selbst fliegen.', 'Die Nacht nur erzählen lassen.'], laedt: 'Vier Tonnen Silberpapier, ein Radio und ein Feuer, das man bis Lübeck sieht …', probe: { stn: 'wild' },
     schluss: 'Im Leben von Hannes Wieland kommt diese Nacht am 27. Juli 1943, wenn er die „Wilde Sau“ fliegt, Nachtjäger ist oder am Tag gegen die Amerikaner.', meldet: 'ham_ab ham_geruch ham_jagt ham_landet', raffer: [
     { g: 1.4, aus: 'heim', w: 'ham_ab, ham_geruch, ham_jagt', zahl: { ab: 1 }, t: 'Du suchst sie nicht am Himmel, du suchst sie vor dem Feuer. Schwarze Kreuze auf Rot, eines nach dem anderen. Einer fällt in das, was er geworfen hat. In viertausend Metern riecht es nach Holz, dann nach Teer, dann nach etwas, das du nicht aufschreibst.' },
@@ -936,18 +945,54 @@ luedecke43: Neunzehn Kilo Grünzeug braucht sie im Winter jeden Tag. Ich kriege 
 # Was davon stimmt
 > In den Nächten um den 22. November 1943 wurden große Teile des Berliner Zoos zerstört, auch das Aquarium. Von rund viertausend Tieren lebten nach der Schlacht um Berlin noch 91. Sultanine und Lüdecke sind erfunden.
 ` },
-{ id: 'lene_keller', ort: 'Berlin', zeit: '1943-08..1944-12', bei: 'berlin rv wild stab44', held: 'alle', wenn: 'lene.da & held != lene', t: `
-@ treppe brand | du ml hinten
-> Lene hört die Sirene nicht. Sie hat eine Schnur um das Handgelenk, die durch das Schlüsselloch in den Flur führt. Wenn Alarm ist, zieht jemand daran. Heute zieht niemand, denn der Flur brennt. Du stehst unten auf der Straße.
-?? Sie schläft da oben. Was tust du?
+{ id: 'lene_keller', ort: 'Berlin', zeit: '1943-08..1944-12', bei: 'berlin rv wild stab44', held: 'alle', wenn: 'lene.da & held != lene', gew: 1.4, t: `
+@ stube nacht | lene ml nachthemd | bett 78 84 s120
+> Lene hört die Sirene nicht. Darum schläft sie mit einer Schnur um das Handgelenk. Die Schnur läuft durch das Schlüsselloch in das Treppenhaus und ein Stockwerk tiefer, zu Herrn Kalinke. Er ist seit dem Ersten Weltkrieg blind, und er hört alles. Wenn Alarm ist, zieht er dreimal.
+@ strasse nacht brand | glut 50 24 s70 | feuerwehr44 l hinten | du r
+> Heute Nacht hat er gezogen. Dann ist die Schnur gerissen, denn sie brennt. Du stehst unten auf der Straße und zählst die Fenster ab. Drittes von links, dritter Stock. Dahinter bewegt sich ein Licht.
+! schnur
+:raus
+@ strasse nacht rauch | glut 74 20 s60 | lene ml mantel | du r
+> Jemand tippt dir auf die Schulter. Sie steht hinter dir, schwarz im Gesicht, eine Laterne in der Hand. Sie ist nicht durch die Haustür gekommen, sondern aus der Haustür von nebenan.
+lene: Worauf wartest du?
+{wenn schnur_blind}@ strasse nacht rauch | kalinke43 ml +stock | lene m nah | du r
+{wenn schnur_blind}kalinke43: Ist es noch da? Unser Haus? Nein, sagen Sie nichts. Man hört es ja.
+{wenn schnur_allein}> Sie sieht die Leute durch, die nach ihr aus dem Keller kommen, einen nach dem anderen. Herr Kalinke ist nicht dabei. Sie hat den Rest der Schnur noch um das Handgelenk.
+{wenn schnur_kinder}> Zwei Kinder in Decken gehen vorbei. Das kleinere winkt ihr zu, mit der ganzen Hand, wie man jemandem winkt, der nichts hört.
+{wenn schnur_olena}noetzel43: Die Ostarbeiterin ist mit durchgekommen. Das haben Sie gesehen, ja? Ich habe das nicht genehmigt.
+{wenn schnur_olena}> Olena sitzt auf dem Bordstein und hält die Hacke fest. Bis es hell wird, traut sich keiner, sie ihr abzunehmen.
+{wenn schnur_hand}> Der Luftschutzwart kommt als Letzter. Er sieht auf seine rechte Hand, als gehörte sie ihm nicht.
+{wenn schnur_selbst}> Ihre Hände bluten durch die Handschuhe. Als du sie nehmen willst, zieht sie sie weg. Sie braucht sie zum Reden.
+{wenn schnur_blind}{dann folge kalinke51 1950..1954}
+{wenn schnur_olena | schnur_hand}{dann folge noetzel46 1946-03..1948}
+{dann dresden_hamburg_lene ~lene, lene.bez +2, nerven +1}
+-> nachwort
+:oben
+@ strasse nacht brand | glut 46 28 s110 | feuerwehr44 l zeigt | du r
+> Das Licht hinter dem Fenster bewegt sich nicht mehr. Es steht jetzt still, in der Höhe, in der ein Nachttisch steht. Der Mann von der Feuerwehr sagt, die Leiter sei in Schöneberg.
+?? Sie ist da oben, und sie wartet darauf, dass jemand kommt. Was tust du?
 ? Hinauflaufen. {dresden_hamburg_lene ~lene, lene.bez +3, lene.schuld +2, nerven +1} -> hoch
 ? Auf die Feuerwehr warten. {schuld +2, stirbt lene Luftangriff, nerven +2} -> warten
 :hoch
-@ stube brand | lene ml nachthemd | du r
+@ stube nacht rauch | glut 8 50 s60 | lene ml mantel | du r
 > Sie sitzt angezogen auf dem Bett, die Schnur in der Hand. Sie hat gewusst, dass jemand kommt. Sie hat nur nicht gewusst, dass du es bist.
--> ende
+-> nachwort
 :warten
 > Die Feuerwehr kommt um fünf. Da steht das Haus nicht mehr.
+-> nachwort
+:keller
+@ keller nacht +schutt | noetzel43 l liegt | lene ml sitzt | du r nah +lampe
+> Du weißt, dass es im Keller von nebenan eine dünne Stelle gibt, weil in jedem Haus der Straße eine ist. Zu dritt schlagt ihr sie von außen ein, ein Feuerwehrmann, ein Junge mit Helm und du. Dahinter ist es dunkel. Dann greift eine Hand durch das Loch und hält deinen Ärmel fest.
+> Lene hat auf dem Boden gelegen, das Gesicht an der Wand, da kam noch Luft durch die Fugen. Die beiden Alten von der hintersten Bank wachen nicht mehr auf.
+{wenn schnur_kinder}> Die Kinder leben. Sie lagen oben im Bett, da, wo sie sie hingelegt hat.
+{dann dresden_hamburg_lene ~lene, lene.bez +2, lene.schuld +1, nerven +2}
+{wenn schnur_blind}{dann folge kalinke51 1950..1954}
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Wo Häuser aneinanderstanden, gab es im Luftschutzkeller einen Durchbruch zum Nachbarn, nur dünn zugemauert, damit man ihn im Ernstfall einschlagen konnte. Eine Kerze auf dem Türrahmen zeigte, ob noch genug Luft da war; drei Kerzen in drei Höhen sind unsere Vereinfachung. Zwangsarbeitern aus der Sowjetunion verbot eine Ordnung vom September 1942 den Schutzraum.
+> Das Haus, Herr Kalinke, der Luftschutzwart, Olena und diese Nacht sind erfunden. Rund 15.000 gehörlose Menschen wurden zwischen 1933 und 1945 zwangsweise unfruchtbar gemacht, viele hatte die eigene Schule gemeldet.
 ` },
 { id: 'schutzbrief', zeit: '1943-07..1944-12', held: 'alle', bei: 'versteck', wenn: 'versteckt >= 1', gew: 1, t: `
 @ stube nacht | junge_ l sitzt | du r

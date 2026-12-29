@@ -15,7 +15,7 @@ const vonVorn = () => { const S = neuerEinsatz(A.D, Math.random() * 1e9 | 0); Ob
 /* ----- Ablauf eines Bildes ----- */
 function zeig(dt) {
   const S = A.S; A.ms = misch(A.ms, dt * 1000, .04); A.n++; sparen(); const jetzt = performance.now(); if (A.n > 12 && jetzt - A.jetzt > 1200 && !A.szeneAn && !S.aus) { A.pause = 1; A.finger = {}; } A.jetzt = jetzt; // Das Handy war weg: anhalten
-  dt = Math.min(dt, 1 / 20); A.uhr = (A.uhr || 0) + dt; lp('b_wind', 'wind', { v: .55 + .2 * Math.sin(A.uhr * .23), lp: 420, r: .7 }); if (A.D.tarn) hafenton(S); else lp('b_front', 'grollen', { v: .55 + .3 * Math.sin(A.uhr * .11), lp: 700 });
+  dt = Math.min(dt, 1 / 20); A.uhr = (A.uhr || 0) + dt; const taub_ = !!S.si; /* Lene hört nichts, also ist es still */ if (!taub_) lp('b_wind', 'wind', { v: .55 + .2 * Math.sin(A.uhr * .23), lp: 420, r: .7 }); if (taub_) ; else if (A.D.tarn) hafenton(S); else lp('b_front', 'grollen', { v: .55 + .3 * Math.sin(A.uhr * .11), lp: 700 });
   if (!A.pause && !A.szeneAn && !A.ende) {
     const E = eingabe(), lupe = !A.D.ohne && S.held.zielt && S.held.puls > 0 && S.leute.some(m => m.ki && m.sicht > .3 && !m.tot && !m.fort) ? .5 : 1; A.lupe = misch(A.lupe ?? 1, lupe, Math.min(1, dt * 9)); let d = dt * A.lupe;
     for (let i = 0, n = Math.max(1, Math.ceil(d / .02)); i < n; i++) { tick(S, E, d / n); for (const k of KANTEN) E[k] = 0; }
@@ -45,9 +45,9 @@ function bild(S, dt) {
   const Z = zoneVon(S, h.x, h.y) || [0, 0, K.w, K.h], in_ = (v, a, b) => a > b ? (a + b) / 2 : klemm(v, a, b), kx = in_(zx, Z[0] + w / 2, Z[2] - w / 2), ky = in_(zy, Z[1] + o - 30, Z[3] - (hh - o) + 90); if (A.sprung) { A.sprung = 0; A.k.x = kx; A.k.y = ky; } A.k.x += (kx - A.k.x) * Math.min(1, dt * 4.5); A.k.y += (ky - A.k.y) * Math.min(1, dt * 4.5); A.bebt = Math.max(0, A.bebt - dt * 2.2); const bx = Math.sin(A.uhr * 71) * A.bebt * 7, by = Math.cos(A.uhr * 83) * A.bebt * 7, x0 = A.k.x - w / 2 + bx, y0 = A.k.y - o + by;
   g.save(); g.translate(0, -XT); A.boden.zeig(g, S, x0, y0, w, hh, W, VH()); g.restore();
   g.save(); g.translate(240, 400); g.scale(A.zoom, A.zoom); g.translate(-A.k.x - bx, -A.k.y - by); const da_ = (x, y, r = 60) => x > x0 - r && x < x0 + w + r && y > y0 - r && y < y0 + hh + r;
-  spuren(S); if (S.bw) buecherBild(S); if (S.D.tuecher) tuecherBild(S); if (S.heb) truemmerBild(S); if (S.lied) reiheBild(S); if (S.gt || S.eb) geraetBild(S); if (S.ka || S.sl) kaltBild(S); if (S.me) mengeBild(S); if (S.lf) mondBild(S); if (S.mi) minenBild(S); if (S.ru) ruheBild(S); strahlBild(S); dinge(S); for (const q of S.laut) if (!q.eigen || q.r > 60) ring(S, q);
+  spuren(S); if (S.bw) buecherBild(S); if (S.D.tuecher) tuecherBild(S); if (S.heb) truemmerBild(S); if (S.lied) reiheBild(S); if (S.gt || S.eb) geraetBild(S); if (S.ka || S.sl) kaltBild(S); if (S.me) mengeBild(S); if (S.lf) mondBild(S); if (S.mi) minenBild(S); if (S.ru) ruheBild(S); if (S.si) stilleBild(S); strahlBild(S); dinge(S); for (const q of S.laut) if (!q.eigen || q.r > 60) ring(S, q);
   for (const m of S.leute) if (m.tot && da_(m.x, m.y) && (m.ki || m === h)) figur(S, m); if (S.egon.da && !S.egon.fort) figur(S, S.egon); if (S.mit && !S.mit.fort) figur(S, S.mit); if (S.kam) for (const m of S.kam) if (!m.fort && da_(m.x, m.y)) figur(S, m); if (S.gspur) for (const m of S.leute) if ((m.gast || m.los) && !m.fort && da_(m.x, m.y)) figur(S, m); for (const m of S.leute) if (m.ki && da(m) && m.sicht > .02 && da_(m.x, m.y)) figur(S, m); if (S.wa) wagenSzene(S); else if (!h.tot) figur(S, h);
-  if (S.D.zugbahn) hochbahn(S); zielkegel(S); geschosse(S, dt); teilchen(S, dt); leuchten(S); lagenOben(S, dt, da_); if (S.lf) mondOben(S); if (S.ru) ruheOben(S); g.restore(); if (S.D.zonen) lagenRand(S); if (S.bw) buecherZeichen(S); if (S.lied) reiheZeichen(S, dt); if (S.gt || S.D.ruf) geraetZeichen(S); if (S.D.schnee) kaltOben(S, dt); koepfe(S); rufe(S);
+  if (S.D.zugbahn) hochbahn(S); zielkegel(S); geschosse(S, dt); teilchen(S, dt); leuchten(S); lagenOben(S, dt, da_); if (S.lf) mondOben(S); if (S.ru) ruheOben(S); if (S.si) stilleOben(S, dt); g.restore(); if (S.D.zonen) lagenRand(S); if (S.bw) buecherZeichen(S); if (S.lied) reiheZeichen(S, dt); if (S.gt || S.D.ruf) geraetZeichen(S); if (S.D.schnee) kaltOben(S, dt); if (S.si) stilleZeichen(S); koepfe(S); if (S.si) lippenLesen_(S); rufe(S);
 }
 /* Die Hochbahn: drei gelbe Wagen mit hellen Fenstern fahren über den Viadukt, solange man sie hört */
 function hochbahn(S) {
@@ -96,8 +96,8 @@ function zielkegel(S) {
 function geschosse(S, dt) { for (const q of S.kugeln) { const c = Math.cos(q.a), s = Math.sin(q.a), n = g.createLinearGradient(q.x - c * 46, q.y - s * 46, q.x, q.y); n.addColorStop(0, 'rgba(246,226,176,0)'); n.addColorStop(1, 'rgba(250,234,196,.9)'); g.strokeStyle = n; g.lineWidth = 1.7; g.beginPath(); g.moveTo(q.x - c * 46, q.y - s * 46); g.lineTo(q.x, q.y); g.stroke(); } }
 /* Aus Ereignissen werden Teilchen und Töne */
 function fxAus(S) {
-  for (const f of S.fx) { TONFX[f.art]?.(S, f); const T = A.teile, R = Math.random, l = hell(S, f.x, f.y, boden(S, f) + 15), auf = (n, o) => { for (let i = 0; i < n; i++) T.push(o(i)); }, d = Math.hypot(f.x - S.held.x, f.y - S.held.y);
-    if (S.lied) reiheFx(S, f, auf, R); if (S.wa) wagenFx(S, f, auf, R);
+  for (const f of S.fx) { if (!S.si) TONFX[f.art]?.(S, f); const T = A.teile, R = Math.random, l = hell(S, f.x, f.y, boden(S, f) + 15), auf = (n, o) => { for (let i = 0; i < n; i++) T.push(o(i)); }, d = Math.hypot(f.x - S.held.x, f.y - S.held.y);
+    if (S.lied) reiheFx(S, f, auf, R); if (S.wa) wagenFx(S, f, auf, R); if (S.si) stilleFx(S, f, auf, R);
     if (f.art === 'schritt' || f.art === 'kriech') { const m = S.leute.find(q => q.id === f.wer); if (m && (m.sicht === undefined || m.sicht > .3)) { const q = f.art === 'kriech' ? 0 : m.letzt % 2 ? 4 : -4; A.spuren.push([f.x - Math.sin(m.a) * q, f.y + Math.cos(m.a) * q, m.a]); if (A.spuren.length > (S.D.schnee ? 640 : 260)) A.spuren.shift(); } }
     else if (f.art === 'schuss') { T.push({ a: 'feuer', x: f.x, y: f.y, w: f.a, t: 0, d: .07, g: f.w === 'p08' || f.w === 'webley' ? .8 : 1.15 }); auf(3, () => ({ a: 'rauch', x: f.x, y: f.y, vx: Math.cos(f.a) * 26 + (R() - .5) * 14, vy: Math.sin(f.a) * 26 + (R() - .5) * 14, r: 3, w: 12, t: 0, d: .8 + R() * .5, l })); if (f.wer === 'held') A.bebt = Math.max(A.bebt, .22); }
     else if (f.art === 'dreck' || f.art === 'splitter') auf(6, () => { const a = f.a + Math.PI + (R() - .5) * 1.7, v = 30 + R() * 90; return { a: 'korn', x: f.x, y: f.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 1 + R() * 1.6, t: 0, d: .3 + R() * .3, l, h: f.art === 'splitter' }; });
@@ -186,7 +186,7 @@ function tafel(S) { if (!S.aus) { g.fillStyle = 'rgba(12,12,13,.72)'; g.fillRect
 function ab(x, y, id = 0, art = 'touch', taste = 0) {
   const F = A.finger, S = A.S; A.touch = art !== 'mouse'; if (A.touch) A.maus = null; if (A.pause || A.ende > .9) { const q = tafelZeilen(S).find(q => y >= q.y - 4 && y < q.y + 58 && x > 80 && x < 400); if (q) { snd('klack', { v: .7 }); q.f(); } return; }
   if (A.szeneAn || A.ende) return; if (x > 420 && y < oben() + 52) { A.pause = 1; A.finger = {}; snd('klack', { v: .6 }); return; }
-  const b = knoepfe().find(b => x >= b.x - 3 && x <= b.x + b.w + 3 && y >= b.y - 8); if (b) { if (b.k === 'wurf') F.wurf = { id, x: 0, y: 0, x0: x, y0: y, an: 0 }; else A.E[b.k] = 1; snd('tok', { v: .4 }); return; }
+  const b = knoepfe().find(b => x >= b.x - 3 && x <= b.x + b.w + 3 && y >= b.y - 8); if (b) { if (b.k === 'wurf') F.wurf = { id, x: 0, y: 0, x0: x, y0: y, an: 0 }; else A.E[b.k] = 1; if (!S.si) snd('tok', { v: .4 }); return; }
   if (art === 'mouse') { A.maus = [x, y]; if (taste === 2) { F.ziel = null; return; } F.ziel = { id, x, y, x0: x, y0: y, maus: 1 }; return; }
   if (x < 240 ? !F.geh || F.geh.id === id : !!F.ziel && !F.geh) F.geh = { id, x0: x, y0: y, x, y }; else if (!F.ziel) F.ziel = { id, x0: x, y0: y, x, y };
 }

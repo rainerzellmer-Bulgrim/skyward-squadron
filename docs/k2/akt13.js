@@ -1724,6 +1724,30 @@ mitja45: Umdrehen!
 > Er sieht das Bild an, dann dich, dann noch einmal das Bild. „Flieger?“, fragt er. „Früher“, sagst du. Er gibt dir die Karte zurück und geht zum Achten.
 > Drei Häuser weiter fällt dir ein, dass du es ihm hättest sagen können. Du gehst zurück. Die Straße ist schon wieder offen.
 ` },
+{ id: 'noetzel46', ort: 'Berlin', art: 'folge', zeit: '1946-03..1948', wenn: 'lene.da & held != lene & !bei.haft & !bei.fern & !bei.england', held: 'alle', t: `
+@ kueche | noetzel46 l +hut | lene m sitzt | du r nah
+> Es klingelt nicht, es klopft, und zwar so fest, dass Lene es im Tisch spürt. Vor der Tür steht Herr Nötzel, der im alten Haus Luftschutzwart war. Er trägt den guten Mantel und hält ein Formular in der Hand.
+noetzel46: Fräulein Wieland. Ich muss vor die Kommission, wegen der Partei. Man braucht jemanden, der einen kennt. Es müsste nur dastehen, dass ich in jener Nacht eine Ostarbeiterin in den Schutzraum gelassen habe. Olena hieß sie.
+{wenn schnur_olena}> Lene liest es ihm vom Mund ab. Dann lacht sie, kurz und ohne Ton. Einen Meter vor dem Schutzraum hat das Mädchen gesessen, bei den Kohlen. Hineingelassen hat es keiner. Heraus ist es gekommen, weil es die Wand eingeschlagen hat, hinter der Herr Nötzel nichts hören wollte.
+{wenn schnur_hand & !schnur_olena}> Lene liest es ihm vom Mund ab. Einen Meter vor dem Schutzraum hat das Mädchen gesessen, bei den Kohlen, und Herr Nötzel hatte es dort hingesetzt. Aber die Wand hat er mit eingeschlagen, als er sie erst einmal gespürt hatte. Beides ist wahr.
+?? Sie schiebt dir das Formular hin. „Du schreibst schöner“, sagt sie. „Was schreiben wir?“
+? Was er haben will. Er hat zwei Kinder und keine Arbeit. {noetzel_schein, ruf_grund -1, geld +1}
+?> Er liest es zweimal und faltet es sehr klein. Am nächsten Tag steht ein Sack Briketts vor der Tür. Lene heizt damit und sagt drei Tage lang nichts, auch nicht mit den Händen.
+? Was gewesen ist, Satz für Satz. {noetzel_wahr, ruf_grund +1}
+?> Es werden elf Zeilen. Herr Nötzel liest sie im Stehen, und bei der sechsten setzt er sich. „Wenn ich das abgebe“, sagt er, „nehmen sie mich nicht.“ Er gibt es ab. Sie stufen ihn als Mitläufer ein, mit einer Geldbuße. Er hat es Lene geschrieben, auf einer Postkarte, ohne Anrede.
+? Nichts. Das Blatt bleibt leer. {noetzel_nichts}
+?> Lene gibt ihm das Formular zurück, wie es ist. Dann nimmt sie seine rechte Hand, legt sie flach auf den Küchentisch und klopft von unten dagegen, dreimal, Pause, dreimal. Er zieht sie weg, als wäre der Tisch heiß.
+` },
+{ id: 'kalinke51', ort: 'Berlin', art: 'folge', zeit: '1950..1954', wenn: 'lene.da & held != lene & !bei.haft & !bei.fern & !bei.england', held: 'alle', t: `
+@ treppe | kalinke43 ml +stock | lene m nah | du r
+> Lene hat eine Wohnung in einem Neubau bekommen, zwei Zimmer und ein Bad, das warm wird. An der Tür ist ein Klingelknopf, und darunter hängt eine Schnur aus dem Schlüsselloch. Herr Kalinke wohnt jetzt im selben Haus, im Erdgeschoss, wegen der Stufen. Er zieht dreimal.
+kalinke43: Der Hausverwalter sagt, die Schnur muss weg. Das sehe unordentlich aus. Ich habe ihm gesagt, mir ist das noch nicht aufgefallen.
+lene: Was hört man?
+> Das fragt sie ihn jeden Abend, und er sagt es ihr. Eine Straßenbahn. Oben übt einer Trompete, und zwar schlecht. Es regnet, aber nur auf der Hofseite.
+kalinke43: Und jetzt Sie. Was sieht man?
+> Lene geht ans Fenster. Sie sagt ihm die Farben der Vorhänge gegenüber, von links nach rechts. Beim vierten Fenster legt sie ihm eine Hand auf den Arm und drückt zu, denn unten auf der Straße zündet jemand einen Knallfrosch an, und sie hat es zuerst gesehen.
+> Er zieht den Kopf ein, sie auch. Dann knallt es. Beide lachen, und du bist der Einzige im Zimmer, der erschrocken ist.
+` },
 { id: 'tueren46', art: 'folge', bei: 'berlin', held: 'alle', t: `
 @ lazarett | simon43 l nah | du r nah
 > Das Jüdische Krankenhaus in der Iranischen Straße steht noch, mit Pappe in den Fenstern. Dr. Simon hat dich über den Suchdienst gefunden. Sie heißt wieder Ärztin. Auf ihrem Schreibtisch stehen Kästen voller Karteikarten.
