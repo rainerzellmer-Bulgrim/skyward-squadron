@@ -39,4 +39,17 @@ export const wege43 = ({ F, RAD, weit, gas, zu, runter, heimkehr, notfeld, neben
   stern44: Z([['zwei', ['heim'], ['st_zwei', 'st_heim'], 'zwei'], ['rest', ['heim'], ['st_rest', 'st_leise'], 'rest']], (S, n) => { const w = S.w, p = S.p; if (S.wahlk?.length) return wahl(S, { x: 0, y: 0 }, n === 'zwei' ? 'ja' : 'nein'); if (p.boden && !w.oben) return gas(S, 1, { x: lage(-dk_(p, 90 * RAD) * 3, -1, 1), y: p.v > p.m.vs * 1.22 ? .5 : 0 }); if (w.vorm_ || p.boden) return gross(S, 4700, 30, 270, 900, 60); if (w.vorn_) return n === 'rest' && p.h > 140 ? gas(S, 0, { ...zu(S, 4200, 30, 60) }) : zu(S, 3600, 30, 420); if (S.andere.n0 && !w.nweg_) return kurs(S, 90 + 60 * Math.sin(S.t * .5), 70, 1); return kurs(S, 90, w.oben ? 420 : 200); }),
   };
 };
-export const hand43 = () => ({});
+/* Dreißig Stunden: übt viel und ruft schnell | gibt immer, was befohlen ist, und ruft nicht | redet sich mit Motoren heraus */
+const dreier43 = (S, wie) => {
+  const u = S.t - S.phT, da = Object.keys(S.p || {}).filter(k => S.p[k].st === 'da'), soll = [4, 5, 6, 6][S.wo];
+  if (S.endet) return {}; if (S.ph === 'plan') { const f = da.filter(k => S.p[k].fliegt), will = wie === 'befehl' ? soll : wie === 'motor' ? 1 : [2, 1, 1, 1][S.wo];
+    if (f.length < Math.min(will, da.length) && S.h > 0) { const k = da.filter(k => !S.p[k].fliegt).sort((a, b) => S.p[b].geuebt + S.p[b].u * .3 - S.p[a].geuebt - S.p[a].u * .3)[0]; return { flieg: k }; }
+    if (S.h > 0 && (wie !== 'befehl')) { for (const f of ['a', 'u', 'l']) for (const k of da) if (S.p[k][f] < 2) return { uebt: k + '-' + f }; } return { fertig: 1 }; }
+  if (S.ph === 'tel') return S.antw_ ? { weiter: 1 } : { sagt: wie === 'befehl' || S.zwang === S.wo ? 'alle' : wie === 'motor' && !S.ertappt ? 'motor' : 'wahr' };
+  if (S.ph === 'luft') { if (wie === 'befehl') return {}; const a = S.m.ang.find(a => !a.fer && u > a.t + .75); return a ? { ruf: a.k } : {}; }
+  if (S.ph === 'brief') return S.schr_ ? { weiter: 1 } : { schreib_: wie === 'befehl' ? 'vordruck' : 'zahl' };
+  return { weiter: 1 };
+};
+export const hand43 = () => ({
+  dreissig44: { uebt: { soll: ['viele', 'wenige'], w: ['dreissig_gemeldet', 'dreissig_viele', 'dreissig_polczyk'], f: S => dreier43(S, 'uebt') }, motor: { soll: ['viele', 'wenige'], w: ['dreissig_motor', 'dreissig_ertappt'], f: S => dreier43(S, 'motor') }, befehl: { soll: ['wenige', 'keiner', 'viele'], w: ['dreissig_alle', 'dreissig_vordruck'], f: S => dreier43(S, 'befehl') } },
+});

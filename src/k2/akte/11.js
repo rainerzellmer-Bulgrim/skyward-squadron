@@ -23,6 +23,7 @@ fakten: {
   nebel_beide: 'Du hast im Dezember 1943 mit Radeke im Nebel nach einem Landeplatz gesucht.', nebel_allein: 'Du hast Radeke im Dezember 1943 springen lassen und bist allein in den Nebel gegangen.', nebel_sprung: 'Du bist im Dezember 1943 über dem Nebel mit dem Fallschirm ausgestiegen.', nebel_see: 'Du hast deine Maschine in einen See fliegen lassen, damit sie niemandem auf das Dach fällt.', nebel_radeke: 'Radeke ist dir in den Nebel gefolgt und nicht angekommen.', wilde_sau_namen: 'Du hast 1943 neunundzwanzig Namen unter einen Bericht gesetzt.',
   edna_gelesen: 'Du hast im März 1944 den Namen „Edna May“ an einem Bomber gelesen.', edna_flaeche: 'Du hast der „Edna May“ in die Fläche geschossen. Sechs von sieben sind ausgestiegen.', edna_rumpf: 'Du hast der „Edna May“ in die Mitte geschossen.', edna_lass: 'Du hast die „Edna May“ nach Hause fliegen lassen.', edna_zettel: 'Du hast einen Zettel mit dem Namen „Edna May“ und einer Uhrzeit aufgehoben.', edna_grab: 'Durch deinen Zettel hat ein Grab bei Gießen einen Namen bekommen.',
   schwein_werfer: 'Du hast bei Schweinfurt Raketen in einen Bomberpulk geschossen.', schwein_vorn: 'Du hast deinen Schwarm bei Schweinfurt von vorn in die Bomber geführt.', schwein_hinten: 'Du hast deinen Schwarm bei Schweinfurt von hinten in die Bomber geführt.', schwein_zilken: 'Zilken ist an seinem vierten Tag brennend abgesprungen.', schwein_schuss: 'Du hast auf einen Bomber geschossen, der die Räder ausgefahren hatte.', schwein_raeder: 'Du bist neben einem Bomber hergeflogen, der die Räder ausgefahren hatte, bis alle draußen waren.',
+  dreissig_viele: 'Im Herbst 1944 hatten sechs Neue in deiner Gruppe dreißig Stunden Benzin. Im November lebten noch mindestens vier.', dreissig_wenige: 'Von den sechs Neuen im Herbst 1944 waren im November nur noch wenige da.', dreissig_keiner: 'Von den sechs Neuen im Herbst 1944 lebte im November keiner mehr.', dreissig_gemeldet: 'Du hast der Division gesagt, warum du weniger Maschinen meldest, als befohlen war.', dreissig_motor: 'Du hast der Division Motorschäden gemeldet, die es nicht gab, damit die Neuen nicht fliegen mussten.', dreissig_ertappt: 'Ein Prüfer hat sich deine Motorschäden angesehen und keine gefunden.', dreissig_alle: 'Du hast die Neuen losgeschickt, weil es befohlen war.', dreissig_polczyk: 'Der Gefreite Polczyk aus Kattowitz hat den Herbst 1944 überlebt.', dreissig_mueck: 'Der Gefreite Mückenhaupt, der auf dem Telefonbuch von Dortmund saß, hat den Herbst 1944 überlebt.', dreissig_zahl: 'Du hast den Eltern geschrieben, wie viele Übungsstunden ihr Sohn hatte.', dreissig_vordruck: 'Den Eltern der gefallenen Neuen hast du den Vordruck geschickt.',
   gej_flak: 'Die eigene Flak hat dich im Mai 1944 getroffen.', gej_deckt: 'Du hast deinen Rottenflieger im Mai 1944 beim Landen gedeckt.', gej_zuerst: 'Du bist im Mai 1944 vor deinem Rottenflieger gelandet.', gej_kahle: 'Kahle ist im Mai 1944 in einem Kohlfeld gelandet.', gej_kahle_tot: 'Kahle ist im Mai 1944 beim Landen abgeschossen worden.', gej_bahn: 'Du bist im Mai 1944 auf einer Autobahn gelandet.', gej_lockt: 'Du hast drei Mustangs hinter dir hergezogen, damit dein Rottenflieger landen kann.',
   nor_strand: 'Du bist am 6. Juni 1944 den Strand entlanggeflogen und hast geschossen.', nor_zaehlt: 'Du hast am 6. Juni 1944 Schiffe gezählt.', nor_gezaehlt: 'Du hast am 6. Juni 1944 achthundert Schiffe gemeldet, dann war der Bleistift ab.', nor_hinrichs: 'Hinrichs hat seine Maschine am 6. Juni 1944 zwischen die Landungsboote gesetzt und die Hände gehoben.',
   praefektur: 'Du bist am 24. August 1944 über das besetzte Paris geflogen.', ten_hof: 'Du hast einen Zettel in den Hof der Pariser Polizeipräfektur geworfen.', ten_dach: 'Dein Zettel für die Pariser Polizeipräfektur ist auf einem Dach gelandet.', ten_ampullen: 'Ein Beutel Morphium ist heil im Garten des Hôtel-Dieu angekommen.', ten_scherben: 'Ein Beutel Morphium ist vor dem Hôtel-Dieu auf dem Pflaster zersprungen.', ten_heim: 'Du hast das Morphium für das Hôtel-Dieu wieder mit nach Hause gebracht.',
@@ -135,6 +136,12 @@ einsaetze: { // Einsätze am Akt: Schreibweise in 01.js
     { g: .7, aus: 'heim', w: 'schwein_hinten, schwein_zilken, schwein_schuss', zahl: { ab: 1 }, t: 'Zilken brennt, und Hoppe schreit, bis er springt. Als eine Viertelstunde danach eine Boeing vor dir die Räder ausfährt, siehst du sie sehr genau. Du schießt trotzdem.' },
     { g: .5, aus: 'not', w: 'schwein_werfer, schwein_vorn', zahl: { ab: 0 }, t: 'Ihr fliegt von vorn hinein, und in den zwei Sekunden trifft jemand deinen Kühler. Zwanzig Kilometer schaffst du noch, dann kocht der Motor.' },
     { g: .3, aus: 'bruch', w: 'schwein_hinten, schwein_zilken', zahl: { ab: 0 }, t: 'Zilken springt, brennend. Du siehst zu lange hin. Das Rübenfeld ist weicher, als es aussah.' } ] },
+  dreissig44: { modul: 'flug', n: 'Dreißig Stunden', art: 'Wirtschaft', wahl: ['Die Stunden selbst verteilen.', 'Nur erzählen lassen, wie es ausging.'], laedt: 'Sechs Neue, vier Wochen, dreißig Stunden Benzin. Der Kleinste hat ein Telefonbuch dabei …', probe: { stn: 'rv' },
+    schluss: 'Im Leben von Hannes Wieland kommen diese Wochen im Herbst 1944, wenn er als Jäger gegen die amerikanischen Bomber fliegt.', meldet: 'dreissig_viele dreissig_wenige dreissig_keiner dreissig_gemeldet dreissig_motor dreissig_ertappt dreissig_alle dreissig_polczyk dreissig_mueck dreissig_zahl dreissig_vordruck', raffer: [
+    { g: 1.2, aus: 'viele', w: 'dreissig_viele, dreissig_gemeldet, dreissig_polczyk, dreissig_mueck, dreissig_zahl', zahl: { leben: 4, geuebt: 17 }, t: 'Dreißig Stunden Benzin für sechs Neue, für vier Wochen. Siebzehn davon verübst du mit ihnen: landen, umsehen, abspringen. Der Division sagst du es am Telefon, und sie zieht es dir ab. Von den Maschinen, die befohlen sind, meldest du immer die Hälfte. Am Ende leben vier. An die Eltern der beiden anderen schreibst du, wie viele Stunden ihre Söhne hatten.' },
+    { g: 1, aus: 'wenige', w: 'dreissig_wenige, dreissig_motor, dreissig_ertappt, dreissig_alle, dreissig_mueck, dreissig_vordruck', zahl: { leben: 3, geuebt: 12 }, t: 'Zwölf Stunden verübst du mit den Neuen, und der Division meldest du dafür Motorschäden. Beim dritten Motorschaden schickt sie einen Ingenieur mit einem Stethoskop. Er hört sich alles an und bleibt am Startplatz stehen, bis sechs Maschinen in der Luft sind. Drei kommen zurück. Für die anderen gibt es einen Vordruck.' },
+    { g: 1, aus: 'wenige', w: 'dreissig_wenige, dreissig_alle, dreissig_polczyk, dreissig_vordruck', zahl: { leben: 1, geuebt: 4 }, t: 'Die Division befiehlt vier Maschinen, dann fünf, dann sechs, und du meldest vier, dann fünf, dann sechs. Zum Üben bleiben vier Stunden, alle in der ersten Woche. Im November sitzt von den Neuen noch einer am Tisch. Er heißt Polczyk und sieht sich um, sogar beim Essen.' },
+    { g: .7, aus: 'keiner', w: 'dreissig_keiner, dreissig_alle, dreissig_vordruck', zahl: { leben: 0, geuebt: 0 }, t: 'Jede Stunde Benzin geht in den Einsatz, genau wie befohlen. Am 2. November fliegen die letzten beiden, mit halb leeren Tanks. In der Baracke liegt danach ein Telefonbuch von Dortmund auf einem Bett. Du unterschreibst den sechsten Vordruck, und im Kasten liegen noch genug.' } ] },
   gejagt44: { modul: 'flug', n: 'Die Gejagten', art: 'Flug', wahl: ['Selbst landen.', 'Nur erzählen lassen.'], laedt: 'Sieben Minuten Benzin, vier Mustangs und ein Rottenflieger mit neun Stunden …', probe: { stn: 'rv' },
     schluss: 'Im Leben von Hannes Wieland kommt dieser Tag am 24. Mai 1944, wenn er als Jäger gegen die amerikanischen Bomber fliegt.', meldet: 'gej_flak gej_deckt gej_zuerst gej_kahle gej_kahle_tot gej_bahn gej_lockt', raffer: [
     { g: 1.2, aus: 'heim', w: 'gej_deckt, gej_kahle', zahl: { ab: 0 }, t: 'Sie warten über dem Platz, silbern, zu viert. Du schickst Kahle zuerst hinunter und stellst dich dazwischen. Er landet quer über die Startbahn, durch einen Zaun und in ein Kohlfeld. Dann landest du, mit dem letzten Rest und ohne nach hinten zu sehen.' },
@@ -464,6 +471,51 @@ platzwart44: Morgen kommen zwei Neue. Der eine hat hundertsechs Stunden, der and
 # Was davon stimmt
 > Seit Anfang 1944 begleiteten amerikanische Mustangs die Bomber bis nach Berlin. Im Frühjahr durften sie die Verbände verlassen und die deutschen Jäger suchen, wo sie sie fanden, auch bei Start und Landung. Allein von Januar bis Mai 1944 verlor die deutsche Jagdwaffe über zweitausend Piloten. Die Neuen kamen mit immer weniger Stunden an die Front, am Ende mit etwa einem Drittel dessen, was ein Amerikaner geflogen hatte.
 > Autobahnen dienten gegen Kriegsende wirklich als Behelfsplätze, und ab Herbst 1943 durften dort Radfahrer fahren. Kahle, der Junge und Hannes' Landungen sind erfunden.
+` },
+{ id: 'dreissig', art: 'fest', zeit: '1944-09-04..1944-09-18', bei: 'rv', t: `
+@ flugplatz | behnke44 l salut | mueck44 ml +buch | siebert44 44 weit | du r leder barhaupt
+> Der Kommandeur ist im August gefallen und sein Vertreter neun Tage danach. Seit Montag führst du die Gruppe, weil du der Älteste bist, der noch da ist. Vor der Baracke stehen sechs Neue, der Größe nach. Der Kleinste hat ein Telefonbuch unter dem Arm.
+behnke44: Sechs Mann zur Stelle, Herr Hauptmann. Ich habe durchgezählt.
+> Flugzeuge hast du genug. Unter den Bäumen stehen vierzig, und die Farbe riecht noch. Was fehlt, ist das Benzin. Einmal in der Woche kommt ein Tankwagen, und jedes Mal ist weniger darin. Davon sollen die sechs lernen, wie man das hier überlebt. Und davon sollen sie es tun.
+> Die Division ruft an, bevor du ihre Namen weißt.
+! dreissig44
+:viele
+{dann vergeht 1944-11-08}
+{dann gerettet +2, ruf_truppe +2, nerven +1}
+{wenn hier.dreissig_mueck}@ messe abend | mueck44 l lacht barhaupt | du r leder barhaupt
+{wenn !hier.dreissig_mueck}@ messe abend | platzwart44 l | du r leder barhaupt
+> Es ist November, und am Tisch der Neuen sitzen immer noch Neue. In der Gruppe erzählt man sich, das gebe es sonst nirgends. Man erzählt es leise, denn dahinter stecken Stunden, für die es keinen Beleg gibt.
+-> folgen
+:wenige
+{dann vergeht 1944-11-08}
+{dann schuld +1, nerven +2}
+@ messe abend | platzwart44 l | du r leder barhaupt muede
+> Es ist November. Der Platzwart hat die Stühle am Tisch der Neuen enger gestellt, damit es nicht so aussieht. Dann hat er sie wieder auseinandergestellt, weil am Montag die Nächsten kommen.
+-> folgen
+:keiner
+{dann vergeht 1944-11-08}
+{dann schuld +3, nerven +3}
+@ stube +betten | platzwart44 l haelt +buch | du r leder barhaupt muede
+> Es ist November. Der Platzwart räumt die Stube der Neuen aus. Sechs Koffer, sechs Paar Schuhe, ein Telefonbuch.
+platzwart44: Wohin damit, Herr Hauptmann? Der Post kann ich das nicht geben. Da steht ja jeder drin.
+-> folgen
+:folgen
+{wenn hier.dreissig_gemeldet}{dann akte +1, ruf_partei -1}
+{wenn hier.dreissig_ertappt}{dann akte +2}
+{wenn hier.dreissig_zahl}{dann akte +1, schuld -1}
+{wenn hier.dreissig_vordruck}{dann luegen +1}
+{wenn hier.dreissig_gemeldet}> Bei der Division hängt ein Zettel mit deinem Namen, darauf steht „schwierig“. Er hängt über dem Tisch, an dem das Benzin verteilt wird.
+{wenn hier.dreissig_ertappt}> Der Prüfer hat drei Seiten über deine Motoren geschrieben. Auf der dritten steht das Wort „Wehrkraft“.
+{wenn hier.dreissig_zahl}> Ein Brief von dir ist geöffnet worden, bevor er ankam. Du weißt es, weil dich seitdem ein Herr aus Soest freundlich grüßt.
+> An der Wand hängt noch das Fernschreiben vom großen Schlag. Zweitausend Jäger an einem Tag. Jemand hat mit Bleistift daruntergeschrieben: „Und wer fliegt sie?“
+{dann folge telefonbuch46 1946-04..1949, folge polczyk47 1946-09..1949}
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> Neue deutsche Jagdflieger hatten 1944 noch 111 Flugstunden, davon zwanzig auf der Maschine, mit der sie in den Kampf mussten. Schuld war vor allem das Benzin. Seit dem 12. Mai 1944 griffen die Amerikaner die Werke an, die es aus Kohle machten. Im April lieferten diese Werke 175.000 Tonnen Flugbenzin, im Juli 30.000 und im September 5.000. Zugleich baute die Industrie mehr Jäger als je zuvor.
+> Um die Werke zu reparieren und unter die Erde zu verlegen, setzte das Regime 350.000 Menschen ein, darunter etwa 100.000 Häftlinge aus Konzentrationslagern. Viele starben daran. Jeder Tropfen, der in diesem Spiel verteilt wird, kam auch von ihnen.
+> Die Angriffe vom 12. und 28. September, vom 7. Oktober und vom 2. November 1944 haben stattgefunden. Den „Großen Schlag“ mit zweitausend Jägern plante Adolf Galland, der General der Jagdflieger, und er sparte dafür Maschinen und Benzin. Hitler verbrauchte beides für die Offensive in den Ardennen und für den Angriff am Neujahrsmorgen. Die sechs Neuen, der Prüfer und die Rechnung mit den Stunden sind erfunden. Wer in Oberschlesien wohnte, konnte 1941 wirklich durch ein Formular Deutscher und Soldat werden.
 ` },
 { id: 'lichtdom', ort: 'Brandenburg-Briest', art: 'fest', zeit: '1943-12-16', bei: 'wild', t: `
 @ flugplatz nacht rauch | radeke43 l | du r leder haube | me109 60 60 s130 boden steht

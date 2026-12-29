@@ -42,6 +42,7 @@ fakten: {
   mitja_wieder: 'Du hast den Rotarmisten von Cholm in Berlin wiedergesehen.',
   zucker_gesagt: 'Du hast einer Frau aus Leningrad gesagt, dass du am 8. September 1941 über ihrer Stadt warst.', zucker_weg: 'Du hast einer Frau aus Leningrad gesagt, du seist im Osten gewesen.', lettau_zahl: 'In Lettaus Buch steht eine Fußnote mit deiner Frage.', hoffer_gast: 'Hoffer, der Leutnant mit dem Brot, hat nach zwölf Jahren Gefangenschaft bei dir gewohnt.',
   pjotr_bleibt: 'Pjotr hat sich 1946 bei euch vor der Rückführung versteckt.', pjotr_fort: 'Pjotr ist 1946 mit dem Zug in die Sowjetunion zurückgefahren, mit deinen Handschuhen.', liste_gesagt: 'Du hast der Mutter von Werner Fromm gesagt, dass er nicht wiederkommt.', rauch_rand: 'In einigen Exemplaren von Skorzenys Erinnerungen steht am Rand, wie es war.',
+  telefon_punkt: 'Mückenhaupt hat von deiner Küche aus die Eltern der anderen angerufen.', telefon_still: 'Du hast Mückenhaupt geraten, die Eltern der anderen nicht anzurufen.', telefon_mutter: 'Du hast der Mutter von Mückenhaupt erzählt, dass er auf ihrem Telefonbuch saß.', telefon_wahr: 'Du hast der Mutter von Mückenhaupt gesagt, dass es zu wenig war und dass du es gewusst hast.', polczyk_papier: 'Du hast Polczyk ein Papier geschrieben, damit er in Schottland bleiben darf.', polczyk_bruder: 'Der Bruder von Polczyk war bei dir, in englischer Uniform.',
   halina_feuer: 'Halinas Feuerzeug liegt bei dir.', karte_gelesen: 'Der Navigator, der Lenes Haus kannte, hat bei ihr in der Küche gesessen.',
   klopse: 'Lorenz hat dir das Rezept für Königsberger Klopse gesetzt. Kapern erst zum Schluss.',
   hanna_wahr: 'Du hast Hanna Liebrecht erzählt, wie ihr Vater am 10. November 1938 aus deinem Wagen gestiegen ist.', hanna_schuld: 'Du hast Hanna Liebrecht gesagt, dass du in jener Nacht hättest Gas geben können.', fahrgeld_stimmt: 'Hanna Liebrecht hat dir nach neun Jahren die zwei Mark gebracht, die ihre Großmutter dir zu wenig gegeben hatte.', fahrgeld_zurueck: 'Hanna Liebrecht wollte dir nach neun Jahren zwei Mark nachzahlen. Du hast sie nicht genommen.', loeffel_wolff: 'Du hast Hanna Liebrecht den Löffel der Familie Wolff gegeben.',
@@ -2662,6 +2663,63 @@ kahlev46: Hat er einen Fehler gemacht, Herr Wieland?
 ?> Er sieht dich lange an. Dann faltet er den Brief, sehr genau, auf den alten Kanten. „Das werde ich meiner Frau nicht sagen“, sagt er. „Aber ich danke Ihnen, dass Sie es mir sagen.“ Unten im Hof steht er noch eine Weile und sucht etwas in seinen Taschen, das er nicht findet.
 ? „Nein. Es war die Maschine. Sie zieht nach links.“ {luegen +1, gerettet +1}
 ?> „Die Maschine“, sagt er. Er atmet aus, und erst jetzt merkst du, dass er es seit der Haustür nicht getan hat. „Sie glauben nicht, was Sie meiner Frau damit geben.“ Du glaubst es. Das ist das Schlimme daran.
+` },
+{ id: 'telefonbuch46', ort: 'Berlin', art: 'folge', zeit: '1946-04..1949', wenn: 'held = hannes & hannes.lebt & war.dreissig & !bei.haft & !bei.fern', t: `
+# Das Telefonbuch
+{wenn dreissig_mueck}-> da
+{wenn !dreissig_mueck}-> mutter
+:da
+@ treppe | mueck46 l nah lacht +buch | du r
+> Vor der Tür steht ein sehr junger Mann mit einem Paket unter dem Arm, und du musst zu ihm hinaufsehen. Das verwirrt euch beide.
+mueck46: Ich bin noch gewachsen, Herr Hauptmann. Im Lager, bei Steckrüben. Der Arzt sagt, das gibt es nicht.
+> In dem Paket ist das Telefonbuch von Dortmund. In den Umschlag hat sich die Schnalle eines Fallschirmgurts eingedrückt.
+mueck46: Meine Mutter hat es gleich wiedererkannt. Ich habe angefangen anzurufen, bei A. Ungefähr bei jeder dritten Nummer geht einer hin. Ich mache einen Punkt, wenn noch jemand da ist. Ich bin jetzt bei K.
+> Hinten hat er fünf Nummern dazugeschrieben, die nicht nach Dortmund gehören. Es sind die Eltern der anderen fünf aus seiner Stube.
+?? „Die habe ich noch nicht angerufen“, sagt er. „Was sagt man denn da, wenn einer abnimmt?“
+? „Dass du mit ihm geflogen bist. Und dann hältst du den Mund und hörst zu.“ {ruf_truppe +1, nerven -1, telefon_punkt}
+?> Er ruft von deiner Küche aus an, ein Ferngespräch, das du dir nicht leisten kannst. Es dauert vierzig Minuten. Er sagt dreimal „ja“ und einmal „mit Kartoffeln“. Danach macht er einen Punkt.
+? „Nichts. Lass sie. Die haben das Klingeln schon einmal gehört.“ {nerven +1, telefon_still}
+?> Er denkt darüber nach. Dann streicht er die fünf Nummern nicht durch, er macht nur eine Klammer darum. „Falls sie einmal anrufen“, sagt er, „dann weiß ich wenigstens, wer dran ist.“
+-> ende
+:mutter
+@ stube +tisch | mueckm46 l sitzt haelt +brief | du r
+> Sie ist Schaffnerin bei der Straßenbahn in Dortmund und hat zwei freie Tage. Einen davon hat sie im Zug gestanden. Sie heißt Mückenhaupt, und sie ist sehr klein.
+{wenn dreissig_zahl}> Sie legt deinen Brief auf den Tisch. Er ist so oft gefaltet worden, dass er aus vier Teilen besteht.
+{wenn dreissig_zahl}mueckm46: Sie haben geschrieben, wie viele Stunden er zum Üben hatte. Bei uns fährt einer sechs Wochen mit, bevor er allein eine Straßenbahn anfassen darf. Und die fällt nicht herunter. Ich wollte nur wissen, ob Sie das auch gedacht haben.
+{wenn !dreissig_zahl}> Sie legt ein Blatt auf den Tisch, auf dem deine Unterschrift steht.
+{wenn !dreissig_zahl}mueckm46: „In vorbildlicher Pflichterfüllung.“ Das haben Brinkmanns im zweiten Stock auch. Wort für Wort. Ich verteile den ganzen Tag Vordrucke, Herr Wieland, ich weiß, was da nicht draufsteht. Das wollte ich Sie fragen.
+?? Sie hat die Tasche noch auf den Knien, als könnte sie gleich wieder gehen müssen. Was sagst du ihr?
+? „Er saß auf dem Telefonbuch von Dortmund. Sonst hätte er nicht hinausgesehen.“ {nerven -2, telefon_mutter}
+?> Sie sieht dich lange an. „Das war meins“, sagt sie. „Das habe ich ein halbes Jahr lang gesucht.“ Dann lacht sie, und das Lachen hört nicht auf, als es aufhören sollte. Du holst Wasser. Sie will alles noch einmal hören, von vorn.
+? „Ich habe gewusst, dass es zu wenig war. Und ich habe ihn trotzdem hinaufgelassen.“ {schuld -2, nerven +1, telefon_wahr}
+?> Sie faltet das Papier zusammen. „So“, sagt sie. „Das ist das Erste in zwei Jahren, was stimmt.“ An der Tür gibt sie dir die Hand, fest und kurz, wie jemand, der gleich wieder abklingeln muss.
+` },
+{ id: 'polczyk47', ort: 'Berlin', art: 'folge', zeit: '1946-09..1949', wenn: 'held = hannes & hannes.lebt & war.dreissig & !bei.haft & !bei.fern', t: `
+# Zwei Polczyks
+{wenn dreissig_polczyk}-> brief
+{wenn !dreissig_polczyk}-> bruder
+:brief
+@ stube | du 62 weste haelt +brief
+> Der Umschlag kommt aus Schottland, der Absender ist ein Lager. Darin liegt ein Foto: zwei Männer in derselben blauen Uniform, und auf den Schultern steht POLAND. Der eine ist Polczyk. Der andere ist auch Polczyk, nur breiter.
+> „Sehr geehrter Herr Hauptmann. Im März ist mir der Motor stehen geblieben, und zwar auf der richtigen Seite vom Rhein. Das mit der richtigen Seite hatte ich mir im Herbst überlegt, als wir das Aussteigen geübt haben. Die Engländer haben gefragt, was ich bin. Ich habe gesagt: Das kommt auf das Formular an. Vier Wochen später hatte ich eine andere Jacke an. Wir waren Tausende. Hier fragt keiner danach, weil sonst alle fragen müssten.“
+> „Mein Bruder wollte nur eins wissen, nämlich ob ich auf ihn geschossen habe. Ich habe gesagt: Ich habe mich jedes Mal umgesehen. Da hat er mir eine heruntergehauen und mich dann lange nicht losgelassen.“
+?? Nach Kattowitz können die beiden nicht zurück, und die Briten prüfen, wer bleiben darf. Er bittet dich um ein Papier, denn du warst sein Vorgesetzter. Was schreibst du?
+? Genau das: „Er hat sich bei jedem Flug umgesehen, ob er seinen Bruder trifft.“ {polczyk_papier, nerven -2}
+?> Der Beamte in Edinburgh liest es zweimal und sagt, das sei keine Kategorie. Dann stempelt er es. Im Jahr darauf bekommst du eine Dose Kekse mit einem Hirsch darauf.
+? Was Ämter gern lesen: Zwang, Datum, Dienstgrad, kein Mitglied der Partei. {polczyk_papier, wissen +1}
+?> Es wird ein gutes Papier, mit drei Durchschlägen. Es stimmt jedes Wort. Polczyk schreibt zurück, so habe ihn noch nie jemand gelobt, er habe sich fast nicht erkannt.
+-> ende
+:bruder
+@ stube | polczykb46 l nah ernst | du r
+> Der Mann in der Tür trägt die blaue Uniform der Royal Air Force, und auf der Schulter steht POLAND. Er sagt seinen Namen, und du siehst noch einmal hin. Es ist dasselbe Kinn.
+polczykb46: Sie waren sein Chef. Ich fliege Spitfire. Im Herbst vierundvierzig habe ich zwei Messerschmitts abgeschossen, eine bei Arnheim und eine an der Maas. Ich muss wissen, an welchem Tag. Und wo.
+> Du holst das Heft. Der Tag stimmt nicht, und der Ort auch nicht. Er lässt es sich zweimal zeigen und legt beim zweiten Mal den Finger darauf.
+polczykb46: Dann war ich es nicht. … Gut. Dann war ich es nicht.
+?? Er macht das Heft nicht zu. „Hat er etwas gesagt“, fragt er. „Von mir?“
+? „Er hat sich bei jedem Flug umgesehen, ob Sie es sind.“ {nerven -1, polczyk_bruder}
+?> Er nickt, als hättest du ihm die Uhrzeit gesagt. „Ich mich auch“, sagt er. Dann bleibt er noch eine Stunde sitzen, und ihr redet über Motoren.
+? Ihm die Seite aus dem Heft geben, auf der steht, was sein Bruder geübt hat. {polczyk_bruder, schuld -1}
+?> Er liest „Umsehen“, und dahinter stehen Striche. Er zählt sie. „Das hat er von mir“, sagt er. „Auf dem Fahrrad. Weil ich immer hinter ihm hergefahren bin.“
 ` },
 { id: 'kahle47', ort: 'Berlin', art: 'folge', zeit: '1946-10..1950', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
 @ strasse +schutt | kahle47s l lacht | handwagen 50 80 s90 | du r mantel
