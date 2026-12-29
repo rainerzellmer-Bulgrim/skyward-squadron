@@ -43,7 +43,7 @@ function duesenTick(S, E, dt) {
 function zapfTick(S, E, dt) {
   const D = S.D.zapf; if (!S.zapfen) return; S.zapfl ??= 0; if (E.zapft && S.zapfl < D.l) { S.zapfl = Math.min(D.l, S.zapfl + D.n * dt); S.zapft = 1; } else S.zapft = 0; S.zahl.zapf = Math.round(S.zapfl); S.tank = Math.max(0, D.s * (1 - S.zapfl / D.l)); S.tankv ||= D.s;
 }
-function schwerer(S, f) { const m = MASCHINEN[S.p.id]; S.p.m = { ...m, kg: m.kg * f, vs: m.vs * Math.sqrt(f), vmax: m.vmax * (1.02 - .06 * f), traege: m.traege * f, hart: m.hart / f, nmax_: m.nmax_ / f, p_: m.p_ / f, d0: m.d0 / f, k: m.k * f, steig: Math.max(.4, (m.steig + G * (m.d0 * m.vst ** 2 + m.k / m.vst ** 2) * m.vst / G / G) / f - (m.d0 * m.vst ** 2 / f + m.k * f / m.vst ** 2) * m.vst / G) }; S.last43 = f; } // dieselben Motoren und Flächen, nur mehr Gewicht
+function schwerer(S, f) { const m = MASCHINEN[S.p.id]; S.p.m = { ...m, kg: m.kg * f, vs: m.vs * Math.sqrt(f), vmax: m.vmax * (1.02 - .06 * f), traege: m.traege * f, hart: m.hart / f, nmax_: m.nmax_ / f, p_: m.p_ / f, ...(m.kn ? { t0: m.t0 / f } : {}), d0: m.d0 / f, k: m.k * f, steig: Math.max(.4, (m.steig + G * (m.d0 * m.vst ** 2 + m.k / m.vst ** 2) * m.vst / G / G) / f - (m.d0 * m.vst ** 2 / f + m.k * f / m.vst ** 2) * m.vst / G) }; S.last43 = f; } // dieselben Motoren und Flächen, nur mehr Gewicht
 function weitTick(S, E, dt) {
   const D = S.D; if (S.last43 && S.p.m === MASCHINEN[S.p.id] && S.last43 > 1) schwerer(S, S.last43); // nach einem Schnitt oder Zwischenstand
   if (D.roehren) roehrTick(S, dt); if (D.fuehrt) fuehrTick(S, E, dt); if (D.sporn || D.flamme) duesenTick(S, E, dt); if (D.zapf) zapfTick(S, E, dt);
