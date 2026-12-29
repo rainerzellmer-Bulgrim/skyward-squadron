@@ -20,6 +20,7 @@ const LUEGE = f => `
 `;
 K2.akt({ nr: 13, titel: 'Der Fragebogen', zeit: '1945-06..1955', frage: 'Bemerkungen',
 fakten: {
+  kurt_buerge: 'Kurt Lang hat mit den zweihundert Pfund für seinen Vater für einen Fünfzehnjährigen gebürgt.', kurt_stein: 'Kurt Lang hat seinem Vater in Weißensee einen Stein gesetzt. Ein Datum fehlt.', kurt_behalten: 'Kurt Lang hat das Geld für die Bürgschaft behalten und ist Bauer geworden.',
   erwin_gefragt: 'Du hast den Posten vom Vercors gefragt, was am Tag danach war.', erwin_getrunken: 'Der Posten vom Vercors hat dir ein Glas Wasser gebracht, und du hast nicht weiter gefragt.', diop_zeuge: 'Du hast bezeugt, dass Sergeant Diop auf dem Vercors gekämpft hat.', diop_brief: 'Du hast Sergeant Diop erklärt, warum du nicht für ihn unterschreibst.',
   paul_wahr: 'Du hast Paul geschrieben, dass ihr ihn mit Absicht zurückgelassen habt.', paul_vergessen: 'Du hast Paul geschrieben, ihr hättet ihn im Durcheinander vergessen.', uhrmacher_name: 'Du hast die alte Quittung mit deinem richtigen Namen unterschrieben.', uhrmacher_bezahlt: 'Du hast Madame Faure drei Sack Mehl aus eigener Tasche bezahlt.', tabak_bezahlt: 'Du hast den Tabak aus Saint-Martin bezahlt.', tabak_stolz: 'Du hast dem Tabakhändler geschrieben, dass du es wieder tun würdest.',
   opitz_ja: 'Du hast Opitz gesagt, dass du ihm die Zahl auch dann genannt hättest, wenn du die zweite gekannt hättest.', opitz_nein: 'Du hast Opitz gesagt, dass du geschwiegen hättest, wenn du gewusst hättest, wie wenige zurückkommen.', opitz_warum: 'Du hast Opitz erklärt, warum du damals geschwiegen hast.', opitz_leugnet: 'Du hast Opitz gesagt, du hättest damals nichts gewusst.',
@@ -1746,6 +1747,56 @@ erwin48: Sie sind der Erste, der gefragt hat.
 > Dein Zug wird ausgerufen. Auf den Bierdeckel hat er den Namen des Hofs geschrieben und darunter seinen eigenen. Du sollst ihn aufheben, sagt er, falls einmal jemand kommt, der nicht nur die mit dem Wasser hören will.
 = druck
 > Die Division, die den Vercors angriff, führte der Generalleutnant Karl Pflaum. Nach dem Krieg stand er in Lyon vor Gericht. Das Verfahren wurde abgebrochen, weil er krank war, und er kehrte ohne Urteil nach Deutschland zurück.
+` },
+{ id: 'kurt46', ort: 'Berlin', art: 'folge', zeit: '1946-03..1948', wenn: 'held = hannes & hannes.lebt & weisses_band & !bei.haft & !bei.fern', t: `
+# Zweihundert Pfund
+@ ruinen | kurt46 l nah +umschlag | auto 72 82 s110 | du r
+> Ein britischer Jeep hält, und ein Sergeant steigt aus. An der Schulter hat er das fliegende Pferd der Fallschirmjäger. Auf dem Namensschild steht Long.
+kurt46: Na? Zählen Sie noch?
+{wenn band_mitte}kurt46: Der aus der Ackerstraße. Ick hab den jesucht, wissen Se dit? Die Ackerstraße is weg.
+{wenn band_kurtweg}> Er hat im Wald gestanden, sagt er, ganz still, wie er es gelernt hat. Er hat gedacht, du zählst noch einmal. Um fünf hat er aufgehört, das zu denken. Danach hat ihn eine Bäuerin in Ede vier Wochen lang unter ihrer Küche versteckt.
+{wenn band_kurtweg}kurt46: Ick sag dit nich, damit Sie sich schämen. Ick sag dit, weil ick’s sonst keenem erzählen kann.
+{wenn band_kurt}> Er hat vier Wochen lang bei einem Bauern unter der Küche gelegen, sagt er, mit einem Funker aus Leeds, der im Schlaf sang. Im Oktober kam er über den Fluss.
+{wenn band_kurt}held: Du hättest nicht bleiben müssen.
+{wenn band_kurt}kurt46: Ick bin schon mal mit’m vollen Boot weg, und mein Vater stand am Ufer. Dit macht man nur einmal.
+{wenn band_platz}kurt46: „Ich nehme das nächste“, hat er jesagt. Wir ham in Driel jestanden bis um sieben und uff det nächste jewartet.
+{wenn band_haus}> Tansley schreibt jede Woche, sagt er. Er war in einem Lager in Schlesien, dann ist er zu Fuß durch halb Deutschland gegangen, mit der Hüfte. Er rasiert sich mit einem Pinsel aus einem Kaufhaus. Den anderen, sagt er, sollst du behalten.
+{wenn band_mit & band_alle}> Tansley hat im Mai geheiratet. Beim Tanzen, sagt Kurt, hält sich die Braut hinten an seinem Jackett fest. Keiner hat verstanden, warum die halbe Kapelle geweint hat.
+@ amt +schreibtisch | kurt46 l nah +brief | suchfrau47 40 weit | du r
+> Er sucht seinen Vater, Hermann Lang, Schuhmacher, zuletzt Kösliner Straße. Du gehst mit, weil in den Ämtern keiner weiß, wie man mit einem redet, der eine britische Uniform anhat und auf Berlinisch flucht.
+> Sie finden ihn in einem Aktenbündel der Finanzverwaltung. Sechzehn Seiten hat jeder ausfüllen müssen, ehe er abgeholt wurde, was er besitzt, bis zum letzten Topf. Hermann Lang hat fast überall einen Strich gemacht. Ein Tisch. Zwei Stühle. Ein Schusterhammer.
+> Auf Seite zwei stehen die Kinder. „Lang, Kurt, geboren 1924. Aufenthalt: England. Beruf: Landwirt.“
+kurt46: Landwirt. Ick hab Kuhscheiße jeschippt.
+> Er liest das Wort noch zweimal. Auf dem Umschlag steht ein Datum vom März 1943 und ein Ort in Oberschlesien.
+@ ruinen abend | kurt46 ml nah +buch | du r
+> Draußen zieht er ein Postsparbuch aus der Tasche. Zweihundert Pfund und vier Shilling. Er hat es bei Arnheim dabeigehabt, in Ölpapier, falls er seinen Vater unterwegs trifft.
+kurt46: Und wat macht man jetz damit?
+?? Er fragt es im Ernst, und er fragt dich, weil sonst niemand da ist, der weiß, wofür es war. Was sagst du?
+? „Such dir einen, der heute fünfzehn ist.“ {kurt_buerge, ruf_grund +2, nerven -1} -> buerge
+? „Kauf ihm einen Stein. Da steht dann sein Name.“ {kurt_stein, nerven +1} -> stein
+? „Behalt es. Er hätte gewollt, dass du was zum Anfangen hast.“ {kurt_behalten} -> behalten
+:buerge
+@ klasse | kurt46 l nah | junge46 48 +koffer ernst | du r
+> Am Schlachtensee stehen Holzbaracken, in denen jüdische Flüchtlinge aus Polen wohnen. Es gibt eine Schule darin, mit vier Lehrern und ohne Kreide. Janek ist fünfzehn. Er hat einen Onkel in Leeds, der ihn gern hätte, und keinen, der für ihn bürgt.
+junge46: Ich will arbeiten. Egal was.
+> Kurt dreht sich weg und sieht eine Weile aus dem Fenster. Dann fragt er den Jungen, ob er etwas gegen Kühe hat.
+-> druck
+:stein
+@ werkstatt | kurt46 l nah | steinmetz46 40 weit +stock | du r
+> In Weißensee stehen die Steine noch, hunderttausend und mehr. Der Steinmetz hat seine Werkstatt gleich am Tor. Er schreibt auf, was darauf soll. Name. Geboren. Dann hebt er den Bleistift und wartet auf das andere Datum.
+kurt46: Det weeß keener.
+> Der Steinmetz hat das in diesem Jahr schon oft gehört. Er sagt, dann lasse man die Stelle frei. Er mache sie nur glatt. Unter den Namen kommt noch ein Wort, das hat Kurt sich gewünscht: Schuhmacher. Es bleiben hundertzweiundachtzig Pfund übrig.
+-> druck
+:behalten
+@ ruinen abend | kurt46 l nah | du r
+> Er steckt das Buch wieder ein, in das Ölpapier und in die Brusttasche, und knöpft sie zu.
+kurt46: Ja. Zum Anfangen.
+> Vier Jahre später kommt eine Karte aus Kent. Er hat einen Hof gepachtet. Auf der Karte ist eine Kuh. Hinten steht nur ein Wort, sein Beruf.
+:druck
+= druck
+# Was davon stimmt
+> Rund zehntausend deutsche und österreichische Flüchtlinge dienten im Krieg in der britischen Armee, jeder siebte von denen, die England aufgenommen hatte. Manche kamen in dieser Uniform nach Deutschland zurück und suchten ihre Familien. Wer deportiert wurde, musste vorher auf sechzehn Seiten angeben, was er besaß, damit der Staat es einziehen und verkaufen konnte. Mehr als vierzigtausend solcher Akten aus Berlin und Brandenburg sind erhalten.
+> Im Januar 1946 richtete die amerikanische Armee am Schlachtensee ein Lager für jüdische Flüchtlinge ein. Im Herbst wohnten dort mehr als fünftausend Menschen. Kurt, sein Vater, Janek und das Sparbuch sind erfunden.
 ` },
 { id: 'diop49', art: 'folge', zeit: '1949-06..1953', wenn: 'held = hannes & hannes.lebt & vassieux_diop & !bei.haft & !bei.fern', t: `
 @ stube +tisch | du mr sitzt +brief

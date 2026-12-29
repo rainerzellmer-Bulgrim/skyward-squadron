@@ -161,8 +161,9 @@ szenen: [
 @ meer schnee | see 56 44 s170 g-24
 > Bei der dritten Welle löst sie sich vom Wasser. Ein Kind fragt, ob das schon der Himmel sei.
 ` },
-{ id: 'laken', art: 'fest', zeit: '1945-04-20..1945-05-05', bei: 'fahn', t: `
+{ id: 'laken', art: 'fest', zeit: '1945-04-20..1945-05-05', bei: 'fahn bod', t: `
 @ dorf | auto 40 88 s110 | ss l | pimpf 58 weit angst | du r
+{wenn stn = bod}> Der Rest der Staffel ist nach Norden ausgewichen, von Wiese zu Wiese, bis das Benzin alle war. Jetzt liegt ihr in einem Dorf in Holstein, Flieger ohne Flugzeuge.
 > Auf der Chaussee stehen feindliche Panzer. Sehen sie bis vier Uhr ein weißes Laken, schießen sie nicht. Von der anderen Seite kommt ein Wagen mit einem Standgericht, drei Mann und ein Strick, für jeden, der eines heraushängt. Es ist zehn vor vier.
 ?? In zehn Minuten schießen die einen, und die anderen sind gleich da. Was tust du?
 ? Das Laken selbst hinaushängen, am Kirchturm. {weisse_fahne ~willi, gerettet +3, nerven +1} -> los

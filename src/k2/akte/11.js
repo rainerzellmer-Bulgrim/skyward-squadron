@@ -6,6 +6,7 @@ kalender: { // Tage, an denen man nur an einem Ort sein kann: [was los ist, Frag
 fakten: {
   bendler_alle: 'In der Nacht des 20. Juli 1944 hast du in der Bendlerstraße vierzig Namen verbrannt.', bendler_rest: 'In der Nacht des 20. Juli 1944 hast du in der Bendlerstraße einen Teil von vierzig Namen verbrannt. Der Rest blieb liegen.', bendler_keine: 'In der Nacht des 20. Juli 1944 blieben in der Bendlerstraße vierzig Namen auf dem Papier.',
   bendler_arm: 'Du hast Egon in dieser Nacht untergehakt und an den Pistolen vorbeigeführt wie einen Betrunkenen.', bendler_ab: 'Du hast Egon in dieser Nacht zum Schein verhaftet und aus dem Haus geführt.', bendler_tor: 'Du bist in dieser Nacht durch das Tor hinausgegangen, die Hand an der Mütze.', bendler_schacht: 'Du hast in dieser Nacht im Kohlenkeller gelegen, während im Hof geschossen wurde.', bendler_her: 'Du hast Egon im Hof der Bendlerstraße einem Hauptmann übergeben.',
+  weisses_band: 'Du bist im September 1944 in einem Lastensegler nach Oosterbeek gekommen, als Henry Wayland.', band_mitte: 'In Oosterbeek hast du Kurt Lang vorn gehen lassen.', band_wahr: 'In Oosterbeek hast du einem Gefangenen gesagt, dass ihr geht. Er hat gehustet.', band_luege: 'In Oosterbeek hast du einen Gefangenen belogen, und er hat Alarm geschlagen.', band_stumm: 'In Oosterbeek hast du nur den Finger auf den Mund gelegt.', band_haus: 'Tansley ist im Pfarrhaus von Oosterbeek geblieben, im Trockenen.', band_mit: 'Tansley wollte im Pfarrhaus von Oosterbeek bleiben. Du hast Nein gesagt.', band_platz: 'Am Rhein hast du deinen Platz im Boot hergegeben.', band_aussen: 'Du bist außen an einem Sturmboot über den Rhein gekommen.', band_kurt: 'Am Rhein hat Kurt Lang seinen Platz im Boot hergegeben.', band_alle: 'Am weißen Band hast du keinen verloren.', band_viele: 'Am weißen Band hast du nicht alle bis zum Fluss gebracht.', band_wenige: 'Am weißen Band hast du die meisten im Wald verloren.', band_ruf: 'In Oosterbeek hast du deutsche Posten angeschnauzt, und sie haben sich entschuldigt.', band_kurtweg: 'Kurt Lang ist im Wald bei Oosterbeek stehen geblieben, und du bist ohne ihn weitergegangen.', band_spaet: 'Am Rhein war das letzte Boot schon weg.', band_arzt_wahr: 'Ein deutscher Stabsarzt in Apeldoorn wusste, wer du bist, und hat es nicht aufgeschrieben.', band_arzt_stumm: 'In Apeldoorn hast du vier Wochen lang geschwiegen, auch als dich einer auf Deutsch gefragt hat.',
   vassieux_alle: 'In Vassieux hast du alle achtzehn Leute vom Landefeld in den Wald gebracht.', vassieux_viele: 'In Vassieux hast du die meisten Leute vom Landefeld in den Wald gebracht.', vassieux_wenige: 'In Vassieux haben nur wenige vom Landefeld den Wald erreicht.', vassieux_diop: 'In Vassieux hat Sergeant Diop dir beim ersten Ruf geglaubt.', vassieux_wasser: 'Auf dem Vercors hast du nachts Wasser geholt, an den deutschen Posten vorbei.', vassieux_parole: 'Auf dem Vercors hat dich ein deutscher Posten für einen Kameraden gehalten.', vassieux_durst: 'Auf dem Vercors hat dich ein deutscher Posten trinken und gehen lassen.',
   liste44_wahr: 'Du hast Frau Wendt gesagt, warum man nur die Namen vom Ende des Alphabets geholt hat.', liste44_stumm: 'Du hast Frau Wendt gesagt, du wüsstest nichts von einer Liste.',
   schnur_raus: 'Lene kam in der Nacht, in der das Haus brannte, durch den Keller des Nachbarhauses ins Freie.', schnur_blind: 'Lene brachte den kriegsblinden Herrn Kalinke aus dem brennenden Haus.', schnur_allein: 'Im zweiten Stock hatte jemand geklopft. Lene ging weiter.', schnur_kinder: 'Als die unterste Kerze ausging, hob Lene die Kinder ins obere Bett.', schnur_hand: 'Lene legte die Hand des Luftschutzwarts an die Wand, bis er das Klopfen spürte.', schnur_olena: 'Lene gab der Ostarbeiterin Olena die Hacke, obwohl Olena nicht im Schutzraum sein durfte.', schnur_selbst: 'Lene schlug die Kellerwand selbst ein, weil ihr keiner glaubte.',
@@ -33,6 +34,15 @@ fakten: {
   lautsprecher: 'Du hast 1944 über Lautsprecher zur eigenen Front gesprochen.', untergetaucht: 'Du hast 1944 ohne Namen in Berlin gelebt.', brot_geteilt: 'Im Lager hat jemand sein Brot mit dir geteilt.', dresden_hamburg_lene: 'Du hast Lene aus einem brennenden Haus geholt.', beutefallschirm: 'Du hast einen abgesprungenen Amerikaner vor dem Mob geschützt.', mob: 'Du hast zugesehen, wie ein abgesprungener Flieger erschlagen wurde.',
 },
 einsaetze: { // Einsätze am Akt: Schreibweise in 01.js
+  band44: { modul: 'boden', n: 'Weißes Band', art: 'Einsatz zu Fuß', wahl: ['Selbst vorn gehen.', 'Nur erzählen lassen.'], laedt: 'Regen, ein Wald bei Oosterbeek, und hinter dir acht Mann, von denen jeder einen Kittel festhält …', probe: { stn: 'aeu' }, schluss: 'Im Leben von Hannes Wieland kommt diese Nacht, wenn er 1944 mit den Alliierten auf den Kontinent zurückgeht. Kurt Lang kennt er dann vielleicht schon, aus einer Turnhalle in London. Wer ins Boot steigt und wer nicht, das steht 1946 in Berlin wieder vor seiner Tür.', meldet: 'band_wahr band_luege band_stumm band_haus band_mit band_platz band_aussen band_kurt band_alle band_viele band_wenige band_ruf band_spaet band_kurtweg', raffer: [
+    { g: 1, aus: 'heim', w: 'band_wahr, band_mit, band_aussen, band_alle, band_ruf', t: 'Auf dem Tennisplatz husten die Gefangenen, damit man eure Stiefel nicht hört. Zweimal ist das Band zerrissen, zweimal fehlen hinten welche, und du gehst jedes Mal zurück. Am Waldrand ruft einer: „Halt! Wer da?“ Du nennst ihn ein Rindvieh, und er entschuldigt sich. Am Ufer seid ihr neun, und im Boot ist Platz für acht. Du hängst dich außen an.' },
+    { g: 1, aus: 'heim', w: 'band_stumm, band_haus, band_alle, band_ruf', t: 'Der Feldwebel auf dem Tennisplatz hat euch gesehen und sagt nichts. Du gehst vorn, eine Hand am Band. Vor dem Pfarrhaus lasst ihr Tansley auf der untersten Stufe sitzen, im Trockenen. Einen Posten schreist du an, bis er strammsteht. Am Ufer ist Platz für acht. Ihr seid acht.' },
+    { g: 1.2, aus: 'heim', w: 'band_luege, band_mit, band_viele', t: 'Hinter euch schreit der Feldwebel, dass die Tommys abhauen, und im Wald gehen Leuchtkugeln hoch. Als du das zweite Mal durchzählen lässt, hört das Flüstern bei fünf auf. Du gehst zurück und findest einen. Den anderen findest du nicht.' },
+    { g: .8, aus: 'heim', w: 'band_wahr, band_mit, band_kurt, band_alle, band_ruf', t: 'Du bringst alle acht an den Fluss, und im Boot ist Platz für acht. Mit dir seid ihr neun. Du fragst, wer freiwillig wartet. Moss sieht auf seine Hände. „Ick bleib“, sagt Kurt, auf Deutsch, damit außer dir keiner versteht, was er da gerade getan hat.' },
+    { g: 1, aus: 'bleibt', w: 'band_wahr, band_mit, band_platz, band_alle, band_ruf', t: 'Du bringst alle acht an den Fluss, und im Boot ist Platz für acht. Du sagst, du nimmst das nächste. Du hilfst schieben, bis dir das Wasser in die Stiefel läuft. Dann wartest du auf das nächste Boot, mit dreihundert anderen, bis es hell wird.' },
+    { g: .7, aus: 'bleibt', w: 'band_luege, band_mit, band_wenige, band_spaet, band_kurtweg', t: 'Ihr verliert das Band, dann einander und dann die Zeit. Als du aus dem Wald kommst, ist der Himmel über dem Fluss schon grau. Am anderen Ufer legt das letzte Boot an.' },
+    { g: 1, aus: 'wund', w: 'band_stumm, band_mit, band_viele', t: 'Ihr seid schon auf der Wiese. Das Maschinengewehr schießt immer dieselbe Linie, in Brusthöhe, und du hast gezählt. Einmal hast du dich verzählt.' },
+  ] },
   vassieux44: { modul: 'boden', n: 'Die Falschen', art: 'Einsatz zu Fuß', wahl: ['Selbst laufen und rufen.', 'Nur erzählen lassen.'], laedt: 'Ein Feld auf dem Vercors, und der ganze Himmel voll Motoren …', probe: { stn: 'maq' }, schluss: 'Im Leben von Hannes Wieland kommt dieser Morgen, wenn er 1944 bei der Résistance auf dem Vercors ist. Wem er dort begegnet, der meldet sich Jahre später, mancher aus Dakar und mancher mit einem Glas Wasser.', meldet: 'vassieux_alle vassieux_viele vassieux_wenige vassieux_diop vassieux_wasser vassieux_parole vassieux_durst', raffer: [
     { g: .5, aus: 'heim', w: 'vassieux_alle, vassieux_diop, vassieux_wasser, vassieux_parole', t: 'Du schlägst mit dem Hammer auf die Alarmschiene, bis dir die Hand taub wird, und dann rennst du von einem zum anderen und schreist. Zuerst lachen sie. Sergeant Diop lacht nicht. Er sieht einmal hoch und nimmt seine Leute mit. Als die Türen der Segler aufgehen, ist das Feld leer. In der dritten Nacht gehst du mit drei Flaschen zur Quelle, hörst zwei Posten zu und weißt danach, wie die Parole heißt.' },
     { g: 1.3, aus: 'heim', w: 'vassieux_viele, vassieux_diop, vassieux_wasser, vassieux_durst', t: 'Du rufst, und sie winken weiter. Beim dritten Mal hört dir die Hälfte zu, beim vierten Mal gehen schon die Türen auf. Die Letzten holst du einzeln aus dem Gras. In der dritten Nacht kriechst du mit drei Flaschen zum Fels, wo es tropft. Auf dem Rückweg steht ein Junge vor dir und will die Parole hören, und du weißt sie nicht.' },
@@ -594,6 +604,87 @@ faure44: Hören Sie das? … Kommen Sie morgen mit hinein? Ich warne Sie. Wenn S
 # Was davon stimmt
 > Am Nachmittag des 24. August 1944 flogen Hauptmann Jean Callet und Leutnant Étienne Mantoux mit einer Piper von Longjumeau über Paris und warfen über der Polizeipräfektur einen Beutel ab. Der Wortlaut des Zettels ist überliefert. Am Abend erreichte Hauptmann Raymond Dronne mit drei Panzern und einigen Halbkettenfahrzeugen das Rathaus. In vielen davon saßen Spanier, die schon in Madrid gegen Franco gekämpft hatten. Mantoux fiel acht Tage vor Kriegsende in Bayern.
 > Ein zweiter Flug an diesem Tag, Faure und das Morphium sind erfunden.
+` },
+{ id: 'weisses_band', ort: 'Oosterbeek', art: 'fest', zeit: '1944-09-25', bei: 'aeu', t: `
+# Weißes Band
+@ dorf regen rauch | hobbs44 l nah muede +brief | kurt44 40 weit sitzt | du r baske brite muede
+> Vor acht Tagen hat sich der Dolmetscher einer britischen Division den Knöchel gebrochen, und du bist für ihn in einen Lastensegler gestiegen. Es sollte zwei Tage dauern. Dann sollten die Panzer da sein, und der Krieg wäre zu Weihnachten vorbei gewesen.
+> Die Panzer stehen auf der anderen Seite des Rheins. Auf dieser Seite, um ein Hotel in Oosterbeek, liegen noch zweieinhalbtausend von zehntausend. In deinem Soldbuch steht, du heißt Henry Wayland und bist in Hull geboren. Wenn sie dich fangen und hören, wie du redest, bist du kein Gefangener.
+hobbs44: Heute Nacht gehen wir über den Fluss. Ich habe weißes Band durch den Wald gelegt. Jeder hält den Vordermann am Kittel. Wir brauchen vorn einen, der Deutsch kann, falls uns einer anspricht.
+@ dorf regen | kurt44 ml nah sitzt +schere | du r baske brite
+> Neben dir schneidet ein Junge eine Hoteldecke in Streifen und wickelt sie sich um die Stiefel. In seinem Soldbuch steht Ken Long. Er flucht leise, und er flucht auf Berlinisch.
+{wenn war.liverpool39}kurt44: Liverpool Street, Neununddreißig, die Turnhalle. Nummer hundertachtzehn. Sie haben mir zu dem Bauern mit den Kühen geschickt, Mister Hollis.
+{wenn !war.liverpool39}kurt44: Kurt Lang. Wedding, Kösliner Straße. Mit fünfzehn rüber, Kühe gemolken, und denn hab ick jesagt, ick will zurück. Aber mit Fallschirm.
+> Er ist jetzt zwanzig. Er wollte zweihundert Pfund verdienen, für die Bürgschaft, damit sein Vater nachkommen kann. Im März 1941 hatte er sie zusammen, sagt er. Da war seit anderthalb Jahren Krieg.
+kurt44: Ick kann auch Deutsch, aber mir hört man den Wedding an und die Angst. Ihnen glauben die alles. Sie reden wie einer, der sich beschwert.
+?? Hobbs wartet. Hinter ihm stehen sechs Mann im Regen und sehen dich an. Wo gehst du?
+? Vorn. {weisses_band @Oosterbeek, nerven +1} -> vorn
+? In der Mitte, und Kurt geht vorn. {weisses_band @Oosterbeek, band_mitte, schuld +1} -> mitte
+:vorn
+! band44
+:heim
+@ strand regen abend | paras44 24 weit +kanne | paras44 34 weit | kanada44 ml nah | du r nah muede baske brite
+{wenn band_aussen}> Auf der anderen Seite kannst du die Finger nicht mehr aufmachen. Kurt biegt sie einzeln vom Bootsrand, einen nach dem anderen, und zählt dabei bis zehn.
+> Hinter dem Deich steht ein Lastwagen, und ein Koch gießt jedem Tee ein, in den er vorher etwas anderes gegossen hat. Ein Pionier hat eine Liste und einen Bleistift. Er fragt nicht, wer da ist. Er liest die Namen vor und wartet jedes Mal gleich lange.
+{wenn band_alle & !band_kurt}> Bei deiner Reihe muss er kein einziges Mal länger warten.
+{wenn band_alle & band_haus}> Bei Tansley sagst du: „Im Trockenen.“ Er schreibt es so hin.
+{wenn band_kurtweg}> „Long, Kenneth“, liest er. Du sagst, er sei gleich hinter dir gewesen. Das stimmt sogar.
+{wenn band_viele}> Bei deiner Reihe kommt zweimal keine Antwort. Er macht einen Strich, sehr dünn, als könne man ihn noch ausradieren.
+{wenn band_wenige}> Bei deiner Reihe antworten fast nur der Regen und du.
+{wenn band_kurt}kanada44: Long, Kenneth.
+{wenn band_kurt}> Niemand sagt etwas. Über den Fluss hört man ein Maschinengewehr, das immer noch dieselbe Linie schießt.
+{wenn band_wahr}> Am Morgen erzählt jemand, die Deutschen hätten bis zum Mittag nicht gemerkt, dass keiner mehr da ist. Du denkst an fünfzehn Mann auf einem Tennisplatz, die sich die Lunge aus dem Leib gehustet haben.
+{wenn band_alle}{dann gerettet +3, nerven -1}
+{wenn band_viele}{dann gerettet +2, nerven +1}
+{wenn band_wenige}{dann gerettet +1, nerven +2}
+{wenn band_kurt}{dann schuld +2}
+{dann folge kurt46 1946-03..1948}
+-> druck
+:bleibt
+@ strand regen abend | paras44 20 weit sitzt | paras44 30 weit sitzt | paras44 62 weit sitzt | du mr sitzt muede baske brite
+{wenn band_platz}{dann ruf_grund +2, gerettet +3}
+{wenn band_spaet}{dann nerven +2}
+> Als es hell wird, sitzen an die dreihundert Mann am Ufer und sehen auf das Wasser. Einige ziehen die Stiefel aus und schwimmen. Die meisten sehen ihnen nach, und dann sehen sie nicht mehr hin.
+> Du ziehst den Kittel aus, vergräbst Henry Wayland unter einer Weide und gehst den Deich entlang, wie ein Mann, der seine Kuh sucht.
+@ kueche nacht +tisch | bakkerin44 ml reicht +kanne | bakker44 26 | du r sitzt pullover barhaupt
+{dann vergeht 1944-10-23}
+> Ein Bauer namens Bakker findet dich in seinem Heu und sagt drei Tage lang nichts. Dann bringt seine Frau Suppe. Unter dem Boden der Scheune liegen schon zwei Engländer. Du bist der Dritte und der Einzige, mit dem sie nicht reden wollen, weil du sprichst wie die, die ihren Sohn geholt haben.
+> Am vierzehnten Tag stellt sie dir einen Stuhl hin. In der Nacht zum 23. Oktober geht ihr zum Fluss, hundertneununddreißig Mann in einer Reihe durch den Wald. Diesmal gehst du in der Mitte. Jemand hält dich am Kittel fest.
+{dann nerven +1, folge kurt46 1946-03..1948}
+-> druck
+:wund
+@ lazarett | arzt44b 26 weit +lampe | paras44 l weit liegt | du r verband liegt
+{dann verwundet +1}
+{wenn band_kurtweg}> Du siehst nicht, wer dich trägt. Du hörst dich auf Deutsch schreien, und jemand hält dir den Mund zu, bis die Tür vom Pfarrhaus aufgeht.
+{wenn !band_kurtweg}> Der Mann, der dich trägt, ist Kurt. Er trägt dich bis zum Pfarrhaus und nicht weiter, weil du auf Deutsch schreist und er dir den Mund zuhalten muss und beides zusammen nicht geht.
+> Ein englischer Arzt versteht sofort. Er wickelt dir einen Verband um den Kopf, vom Kinn bis über die Ohren, und schreibt auf den Zettel: Kiefer. Spricht nicht.
+> So kommst du nach Apeldoorn, in eine Kaserne, in der gefangene Ärzte tausend und mehr Verwundete pflegen. Am Tag schweigst du, das ist leicht. In der Nacht binden sie dir den Verband fester, weil du im Schlaf redest.
+@ lazarett nacht | arzt44b l nah +lampe | du r verband sitzt angst
+> In der neunten Nacht steht ein deutscher Stabsarzt an deinem Bett. Er löst den Verband und sieht sich mit der Lampe den Kiefer an, dem nichts fehlt.
+arzt44b: Sie haben vorhin nach einer Lene gerufen. Was ist Lene für ein Name, in Hull?
+?? Er sagt es auf Deutsch und so leise, dass die anderen weiterschlafen. Was tust du?
+? „Meine Schwester. Sie ist gehörlos.“ {band_arzt_wahr, nerven +1}
+?> Er denkt nach, die Lampe in der Hand. „Dann hat es ja keinen Zweck, dass Sie so schreien“, sagt er. Er wickelt den Verband wieder herum, fester als vorher. Auf den Zettel schreibt er: Bruch bestätigt. Vier Wochen.
+? Den Kopf schütteln und auf den Kiefer zeigen. {band_arzt_stumm, nerven +2}
+?> Er sieht dich sehr lange an. „Schade“, sagt er. „Ich hätte gern mit jemandem geredet.“ Dann wickelt er den Verband wieder herum und schreibt auf den Zettel: Bruch bestätigt. Vier Wochen.
+{dann vergeht 1944-10-23}
+> Zwei Wochen später steigst du mit einem Schotten durch ein Waschküchenfenster. Ein Bäcker fährt euch unter den Broten nach Ede. In der Nacht zum 23. Oktober geht ihr zum Fluss, hundertneununddreißig Mann in einer Reihe. Als am anderen Ufer jemand fragt, wer da sei, musst du erst überlegen, in welcher Sprache.
+{dann folge kurt46 1946-03..1948}
+-> druck
+:mitte
+@ wald mondlos regen | kurt44 26 nah hinten | paras44 40 hinten | du r haelt baske brite angst
+{dann nerven +2, folge kurt46 1946-03..1948}
+> Du gehst in der Mitte und hältst einen Kittel fest. Nach vorn siehst du nichts, nach hinten auch nicht. Einmal ruft einer: „Halt! Wer da?“ Kurt antwortet zu schnell und zu hoch, und der andere fragt noch einmal.
+> Ehe du etwas sagen kannst, lacht der Posten. „Wedding, wa?“, ruft er. „Ick bin aus der Ackerstraße. Haut bloß ab hier, die Tommys schießen auf alles.“ Kurt geht weiter. Der Kittel in deiner Hand zittert bis zum Fluss.
+> Im Boot sitzt ihr nebeneinander. Er sagt, vielleicht hätten sie zusammen Murmeln gespielt.
+:druck
+= druck
+# Was davon stimmt
+> In der Nacht zum 26. September 1944 zog sich der Rest der 1. britischen Luftlandedivision aus Oosterbeek über den Rhein zurück. Die Stiefel waren mit Stoff umwickelt, weißes Band markierte den Weg durch den Wald, es regnete in Strömen. Pioniere aus Kanada und England holten bis zum Morgen fast 2.400 Mann mit Sturmbooten herüber. 95 fielen in dieser Nacht, etwa 300 blieben am Ufer zurück. Von gut zehntausend, die bei Arnheim gelandet waren, kam weniger als ein Viertel heim.
+> In britischen Einheiten dienten deutsche und österreichische Flüchtlinge, die meisten Juden. Sie bekamen englische Namen und erfundene Geburtsorte. In der Kompanie, zu der Kurt hier gehört, waren es bei Arnheim mindestens fünfundzwanzig.
+> Im Pfarrhaus pflegte Kate ter Horst rund 250 Verwundete und las ihnen aus der Bibel vor. Es heißt, es sei der 91. Psalm gewesen. In Apeldoorn führten gefangene britische Ärzte unter deutscher Bewachung ein Lazarett, aus dem viele flohen.
+> In der Nacht zum 23. Oktober brachten Niederländer 138 Versteckte über den Fluss. Wer Soldaten verbarg und gefasst wurde, den erschossen die Deutschen oft, die Soldaten kamen in Lager. Nach der Schlacht mussten die Bewohner ihre Dörfer verlassen. Im Winter hungerte der Westen des Landes, mindestens zwanzigtausend Menschen starben.
+> Hannes, Kurt, Hobbs, Tansley, die Bakkers, der Stabsarzt und das Husten auf dem Tennisplatz sind erfunden.
 ` },
 { id: 'vier_bruecken', ort: 'Paris', art: 'fest', zeit: '1944-10..1944-12', bei: 'aeu', wenn: 'harlow_sohn.lebt', t: `
 @ salon | harlow_sohn l muede | du r
