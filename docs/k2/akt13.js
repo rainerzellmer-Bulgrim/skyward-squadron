@@ -1724,6 +1724,22 @@ mitja45: Umdrehen!
 > Er sieht das Bild an, dann dich, dann noch einmal das Bild. „Flieger?“, fragt er. „Früher“, sagst du. Er gibt dir die Karte zurück und geht zum Achten.
 > Drei Häuser weiter fällt dir ein, dass du es ihm hättest sagen können. Du gehst zurück. Die Straße ist schon wieder offen.
 ` },
+{ id: 'schulter46', art: 'folge', zeit: '1946-05..1949', wenn: 'egon.lebt & !bei.haft & !bei.fern & !bei.england', t: `
+@ scheune | egon ml kittel schieber lacht +eimer | du r
+{wenn nl_beinab}> Der Knecht auf dem Hof hinter Brandenburg heißt Erich Klose und hat ein Holzbein. Die Bäuerin sagt, für einen Heimatvertriebenen melke er erstaunlich schlecht.
+{wenn !nl_beinab}> Der Knecht auf dem Hof hinter Brandenburg heißt Erich Klose. Die Bäuerin sagt, für einen Heimatvertriebenen melke er erstaunlich schlecht.
+> Er stellt den Eimer ab, als er dich sieht. Seit dem Juli vor dem Ende hat ihn niemand mehr Egon genannt.
+{wenn bendler_ab}> Du legst ihm zwei Schulterstücke auf den Melkschemel. Eines ist am Rand angesengt, da hat dir einer beim Heizen in die Tasche gesehen.
+{wenn bendler_ab}egon: Du warst sehr überzeugend. Ich habe eine Weile wirklich geglaubt, du verhaftest mich.
+{wenn bendler_ab}held: Eine Weile habe ich es auch geglaubt.
+{wenn bendler_arm}egon: Drei Türen vor der Treppe habe ich gedacht: Jetzt lässt er los. Du hast fester zugepackt. Am nächsten Tag war mein Arm blau.
+{wenn bendler_arm}held: Das war Angst.
+{wenn bendler_arm}egon: Es hat sich angefühlt wie etwas Besseres.
+> Er will nicht zurück, noch nicht. Hier fragt ihn keiner, warum es nicht geklappt hat. In der Stadt gibt es Leute, die ihn einen Verräter nennen, und andere, die ihn dafür einladen wollen. Den Kühen ist beides gleich.
+{dann egon.weg = 0, egon.bez +2, ruf_grund +1}
+= druck
+> Eine Umfrage von 1951 zum 20. Juli ergab drei fast gleich große Teile: Ein Drittel fand ihn richtig, ein Drittel lehnte ihn ab, und einem Drittel sagte das Datum nichts.
+` },
 { id: 'noetzel46', ort: 'Berlin', art: 'folge', zeit: '1946-03..1948', wenn: 'lene.da & held != lene & !bei.haft & !bei.fern & !bei.england', held: 'alle', t: `
 @ kueche | noetzel46 l +hut | lene m sitzt | du r nah
 > Es klingelt nicht, es klopft, und zwar so fest, dass Lene es im Tisch spürt. Vor der Tür steht Herr Nötzel, der im alten Haus Luftschutzwart war. Er trägt den guten Mantel und hält ein Formular in der Hand.

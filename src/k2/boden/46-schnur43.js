@@ -139,7 +139,7 @@ kalinke43: Sie sehen, ich höre. Wenn ich drücke, dann runter mit dem Kopf. Zus
 kalinke43: Natürlich. Gehen Sie. Vier Stufen, Absatz, dann neunmal zwei. Ich komme hinterher, sobald ich meine Brille habe.
 > Das ist ein alter Witz von ihm. Sie haben beide immer darüber gelacht.`,
     keller: `
-@ keller nacht +lampe | noetzel43 ml zeigt streng | mutterk43 l sitzt | lene r nah
+@ keller nacht | noetzel43 ml zeigt ernst | mutterk43 l sitzt | lene r nah
 > Hinter dir ist die Treppe nicht mehr da. Sieben Gesichter, und alle bewegen den Mund. Du musst dir einen aussuchen. Herr Nötzel trägt den Helm, also ihn.
 noetzel43: Ruhe bewahren! Die Feuerwehr weiß, dass wir hier sitzen. Vorschrift ist: sitzen bleiben, wenig sprechen, warten.
 lene: Wie lange?
@@ -155,7 +155,7 @@ lene: Und wo raus?
 :warten
 > Lene setzt sich. Der Boden unter der Bank zittert, und nach einer Weile merkt sie, dass er nicht irgendwie zittert. Dreimal, Pause, dreimal. Die anderen hören nur das Feuer. Sie steht wieder auf.`,
     wand: `
-@ keller nacht +schutt | olena43 l sitzt +eimer | lene m nah | noetzel43 r verschraenkt streng
+@ keller nacht +schutt | olena43 l sitzt +eimer | lene m nah | noetzel43 r verschraenkt zorn
 > Hinter dem Lattenzaun, bei den Kohlen, sitzt noch jemand. Ein Mädchen mit einem blauen Flicken auf der Jacke, OST steht darauf. Sie heißt Olena, sie putzt bei Nötzels. In den Schutzraum darf sie nicht, das ist verboten, also sitzt sie einen Meter davor.
 lene: Hier klopft jemand! Von drüben!
 noetzel43: Unsinn. Das würde ich hören.

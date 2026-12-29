@@ -6,6 +6,9 @@ kalender: { // Tage, an denen man nur an einem Ort sein kann: [was los ist, Frag
   '1944-07-20': ['Kurz vor ein Uhr mittags ist in Hitlers Hauptquartier eine Bombe explodiert. Die einen sagen, er ist tot. Die anderen sagen, er lebt. In Berlin versuchen Offiziere, die Regierung zu stürzen.', 'Wo bist du an diesem Nachmittag?'],
 },
 fakten: {
+  bendler_alle: 'In der Nacht des 20. Juli 1944 hast du in der Bendlerstraße vierzig Namen verbrannt.', bendler_rest: 'In der Nacht des 20. Juli 1944 hast du in der Bendlerstraße einen Teil von vierzig Namen verbrannt. Der Rest blieb liegen.', bendler_keine: 'In der Nacht des 20. Juli 1944 blieben in der Bendlerstraße vierzig Namen auf dem Papier.',
+  bendler_arm: 'Du hast Egon in dieser Nacht untergehakt und an den Pistolen vorbeigeführt wie einen Betrunkenen.', bendler_ab: 'Du hast Egon in dieser Nacht zum Schein verhaftet und aus dem Haus geführt.', bendler_tor: 'Du bist in dieser Nacht durch das Tor hinausgegangen, die Hand an der Mütze.', bendler_schacht: 'Du hast in dieser Nacht im Kohlenkeller gelegen, während im Hof geschossen wurde.', bendler_her: 'Du hast Egon im Hof der Bendlerstraße einem Hauptmann übergeben.',
+  liste44_wahr: 'Du hast Frau Wendt gesagt, warum man nur die Namen vom Ende des Alphabets geholt hat.', liste44_stumm: 'Du hast Frau Wendt gesagt, du wüsstest nichts von einer Liste.',
   schnur_raus: 'Lene kam in der Nacht, in der das Haus brannte, durch den Keller des Nachbarhauses ins Freie.', schnur_blind: 'Lene brachte den kriegsblinden Herrn Kalinke aus dem brennenden Haus.', schnur_allein: 'Im zweiten Stock hatte jemand geklopft. Lene ging weiter.', schnur_kinder: 'Als die unterste Kerze ausging, hob Lene die Kinder ins obere Bett.', schnur_hand: 'Lene legte die Hand des Luftschutzwarts an die Wand, bis er das Klopfen spürte.', schnur_olena: 'Lene gab der Ostarbeiterin Olena die Hacke, obwohl Olena nicht im Schutzraum sein durfte.', schnur_selbst: 'Lene schlug die Kellerwand selbst ein, weil ihr keiner glaubte.',
   noetzel_schein: 'Lene bescheinigte dem Luftschutzwart Nötzel, was er sich wünschte.', noetzel_wahr: 'Lene bescheinigte dem Luftschutzwart Nötzel genau das, was gewesen war.', noetzel_nichts: 'Lene gab dem Luftschutzwart Nötzel den Zettel leer zurück.',
   ham_ab: 'Du hast über dem brennenden Hamburg einen Bomber abgeschossen.', ham_geruch: 'Du hast das brennende Hamburg aus viertausend Metern gerochen.', ham_jagt: 'Du bist in der Hamburger Feuernacht oben geblieben, bis der Tank leer war.', ham_landet: 'Du bist in der Hamburger Feuernacht in Stade gelandet, um löschen zu fahren.',
@@ -31,6 +34,14 @@ fakten: {
   lautsprecher: 'Du hast 1944 über Lautsprecher zur eigenen Front gesprochen.', untergetaucht: 'Du hast 1944 ohne Namen in Berlin gelebt.', brot_geteilt: 'Im Lager hat jemand sein Brot mit dir geteilt.', dresden_hamburg_lene: 'Du hast Lene aus einem brennenden Haus geholt.', beutefallschirm: 'Du hast einen abgesprungenen Amerikaner vor dem Mob geschützt.', mob: 'Du hast zugesehen, wie ein abgesprungener Flieger erschlagen wurde.',
 },
 einsaetze: { // Einsätze am Akt: Schreibweise in 01.js
+  bendler44: { modul: 'boden', n: 'Festen Schrittes', art: 'Einsatz zu Fuß', wahl: ['Selbst gehen. Hier hilft kein Verstecken, nur Haltung.', 'Nur erzählen lassen.'], laedt: 'Bendlerstraße, Viertel vor elf in der Nacht …', probe: { stn: 'berlin' }, schluss: 'Im Leben von Hannes Wieland ist das der 20. Juli 1944, wenn er in Berlin ist und Egon ihm noch vertraut. Wie viele der vierzig Namen verbrennen, entscheidet, wer im Herbst an seiner Tür steht.', meldet: 'bendler_alle bendler_rest bendler_keine bendler_arm bendler_ab bendler_tor bendler_schacht bendler_her', raffer: [
+    { g: 1.3, aus: 'heim', w: 'bendler_alle, bendler_tor', t: 'Vier Bündel, vier Mal vom Schrank zum Ofen. Einmal schaut ein Hauptmann herein und riecht, dass es brennt, und du sagst: Liebesbriefe. Dann bist du auf dem Flur. In jeder offenen Tür steht einer mit einer Pistole. Du gehst aufrecht und langsam in der Mitte und legst an jedem die Hand an die Mütze. Hinter dir fallen Schüsse. Du drehst dich nicht um.' },
+    { g: 1, aus: 'heim', w: 'bendler_alle, bendler_schacht', t: 'Du verbrennst alles, auch das vierte Bündel, und das dauert zu lange. Als du auf den Hof kommst, rollen schon die Lastwagen des Wachbataillons durch das Tor. Einer lässt seine Scheinwerfer an. Neben der Treppe liegt eine Eisenklappe, darunter ist es schwarz.' },
+    { g: 1, aus: 'heim', w: 'bendler_rest, bendler_tor', t: 'Zwei Bündel schaffst du, dann fallen auf dem Flur die ersten Schüsse. Egon sagt, du sollst gehen. Du gehst, aufrecht und langsam, die Hand an der Mütze, an jeder Tür. Der Posten am Tor fragt nichts.' },
+    { g: .9, aus: 'mitegon', w: 'bendler_rest, bendler_arm, bendler_tor', t: 'Du hakst ihn unter, und er lässt den Kopf hängen, wie einer, der seit Stunden trinkt. Der Major mit der Brille hat mit ihm Schach gespielt. Du schiebst dich dazwischen, bis ihr vorbei seid, und Egon summt ein Lied, das es nicht gibt.' },
+    { g: .7, aus: 'mitegon', w: 'bendler_alle, bendler_ab, bendler_tor', t: 'Er reißt sich die Schulterstücke ab und legt die Hände auf den Rücken. Du gehst drei Schritte hinter ihm, die Pistole in der Hand, und brüllst jeden an, der im Weg steht. Es ist erschreckend leicht. Im Hof will ein Hauptmann ihn dir abnehmen. „Befehl vom Generaloberst“, sagst du, und niemand will den Generaloberst anrufen.' },
+    { g: .4, aus: 'gefasst', w: 'bendler_rest', t: 'Auf halbem Weg fällt hinter dir ein Schuss, und du rennst. Es sind nur vier Schritte, aber wer rennt, gehört in dieser Nacht zu den Falschen.' },
+  ] },
   schnur: { modul: 'boden', n: 'Die Schnur', art: 'Einsatz zu Fuß', wahl: ['Selbst gehen, als Lene.', 'Nur erzählen lassen.'], laedt: 'Dritter Stock, das Dach brennt, und es ist vollkommen still …', probe: { stn: 'berlin' }, schluss: 'Im Leben von Hannes Wieland kommt diese Nacht zwischen August 1943 und Dezember 1944, wenn Lene noch in Berlin wohnt. Wen sie mitnimmt, der klingelt Jahre später bei ihr, obwohl sie die Klingel nicht hört.', meldet: 'schnur_raus schnur_blind schnur_allein schnur_kinder schnur_hand schnur_olena schnur_selbst', raffer: [
     { g: 1.5, aus: 'raus', w: 'schnur_raus, schnur_blind, schnur_kinder, schnur_hand', t: 'Lene fühlt an jeder Tür, bevor sie sie öffnet, und geht dort, wo es kühl ist. Im zweiten Stock klopft der Fußboden. Sie bricht die Tür auf und nimmt Herrn Kalinke an der Hand: Er hört, sie sieht. Im Keller sagen alle, man müsse warten. Sie legt die Hände an die Wände, bis eine antwortet, und dann legt sie die Hand des Luftschutzwarts dorthin, und hält sie fest, bis er es auch spürt.' },
     { g: 1.2, aus: 'raus', w: 'schnur_raus, schnur_blind, schnur_olena', t: 'Sie geht die Hintertreppe hinunter, Herrn Kalinke an der Hand. Drückt er zu, legen sich beide hin, und eine Sekunde später bebt das Haus. Im Keller geht die unterste Kerze aus. Hinter dem Kohlenverschlag zittert eine Wand, dreimal, Pause, dreimal. Davor sitzt Olena, die nicht in den Schutzraum darf. Lene gibt ihr die Hacke.' },
@@ -666,12 +677,53 @@ egon: Da stehen vierzig Namen. Mach sie zu Asche, ehe das Tor zugeht.
 {wenn nl_bein | nl_beinab}egon (muede): Und denk nicht daran, mich zu tragen. Einmal reicht für ein Leben.
 {wenn nl_egonweg}egon (muede): Und dann geh. Diesmal ist es wirklich ein Befehl.
 ?? Unten schließen sie schon das Tor. Was tust du?
-? Sie verbrennen und durch den Kohlenkeller hinaus. {juli20 ~egon, liste_verbrannt ~egon, gerettet +2, ruf_grund +2, akte +1}
-?> Papier brennt langsam, wenn man es eilig hat. Egon zündet sich am letzten Blatt eine Zigarette an und bleibt am Schrank stehen. Vom Kohlenkeller aus hörst du Schüsse im Hof.
-? Egon mitnehmen und das Papier liegen lassen. {juli20 ~egon, egon.weg = entkommen, egon.schuld +3, akte +3, schuld +1}
-?> Ihr geht Arm in Arm durch das Tor wie zwei Betrunkene, und der Posten grüßt. Oben liegt das Papier auf dem Tisch, vierzig Namen, sehr leserlich.
-? Umdrehen und gehen, mit leeren Händen. {juli20_zuschauer, egon.bez -2}
-?> Er nickt, als hätte er damit gerechnet. Hinter dir geht das Tor zu. In der Nacht spricht Hitler im Radio, und du hast Egons Blick noch im Rücken.
+? Bleiben und die Namen verbrennen. -> haus
+? Umdrehen und gehen, mit leeren Händen. {juli20_zuschauer, egon.bez -2} -> leer
+:leer
+> Er nickt, als hätte er damit gerechnet. Hinter dir geht das Tor zu. In der Nacht spricht Hitler im Radio, und du hast Egons Blick noch im Rücken.
+-> ende
+:haus
+> Du ziehst die Tür hinter dir zu. Der Ofen ist noch warm von heute Nachmittag, da hat schon einmal jemand etwas verbrannt.
+! bendler44
+:heim
+{wenn bendler_tor}@ strasse mondlos | du m geht | wache44_ l weit
+{wenn bendler_tor}> Der Posten am Tor grüßt, und du grüßt zurück. Bis zur Brücke über den Kanal gehst du aufrecht und langsam. Auf der Brücke hältst du dich am Geländer fest, weil deine Knie erst jetzt merken, wo sie waren.
+{wenn bendler_schacht}@ keller nacht +schutt | du m kniet
+{wenn bendler_schacht}> Du liegst auf den Kohlen und wagst nicht, dich zu bewegen, weil sie dann rutschen. Oben im Hof läuft ein Motor. Einer ruft einen Satz, du verstehst nur das Wort „Deutschland“. Dann kommt die Salve, und nach einer Weile noch eine. Du zählst nicht mit. Du zählst später, in jeder Nacht, in der du nicht schläfst.
+{wenn bendler_her}> Egon hast du im Hof zurückgelassen, mit einem Hauptmann, der eine Hand an seinem Ärmel hatte. „Gut gespielt“, hat er gesagt. Du suchst den Satz seither nach einem zweiten Sinn ab.
+{wenn !bendler_her}> Egon ist in seinem Zimmer geblieben. Um halb zwei holen sie ihn dort ab. Er soll am Fenster gestanden und gefragt haben, ob es morgen wieder so heiß wird.
+{wenn !bendler_her}{dann juli20 ~egon, akte +1}
+{wenn bendler_her}{dann juli20 ~egon, egon.bez -3, schuld +3, nerven -1}
+-> papier
+:mitegon
+@ strasse mondlos | egon ml barhaupt muede | du r nah
+{wenn bendler_ab}> Erst hinter der zweiten Ecke bleibt Egon stehen. Er sieht auf deine Hand.
+{wenn bendler_ab}egon: Du kannst die Pistole jetzt einstecken.
+{wenn bendler_ab}> Du kannst es nicht, die Finger gehen nicht auf. Er macht sie dir auf, einen nach dem anderen. Dann legt er dir seine Schulterstücke in die Hand. Er braucht sie nicht mehr, und bei ihm sollen sie sie nicht finden.
+{wenn bendler_arm}> Ihr geht noch Arm in Arm, als schon längst niemand mehr zusieht. Auf der Brücke über den Kanal lässt du ihn los, und er schwankt weiter.
+{wenn bendler_arm}egon: Ich glaube, jetzt bin ich wirklich betrunken.
+> Von der Bendlerstraße her hört man Schüsse, viele auf einmal, wie ein Fensterladen, der zuschlägt. Er nimmt eine Mütze ab, die er gar nicht mehr aufhat. Am Morgen sitzt er in einem Milchwagen nach Brandenburg. Sein Bild hängt ab August in jedem Bahnhof.
+{dann juli20 ~egon, egon.weg = entkommen, egon.schuld +3, akte +2}
+-> papier
+:gefasst
+@ zelle nacht +gitter | du m sitzt gesicht
+> Sie fragen neun Tage lang, zu wem du gehörst. Sie fragen es freundlich, sie fragen es laut, und einmal fragen sie es überhaupt nicht und lassen nur das Licht an. Am zehnten Tag geben sie dir deinen Gürtel zurück.
+> Egon hat ausgesagt, er kenne dich vom Wegsehen. So hat er es gesagt, und so steht es im Protokoll: ein Bekannter, der bei allem immer weggesehen habe. Es ist das Netteste, was er dir antun konnte.
+{dann juli20 ~egon, akte +4, nerven -3, egon.schuld +2, vergeht 1944-07-30}
+:papier
+{wenn bendler_alle}> Vierzig Namen sind Asche. Vierzig Leute werden in dieser Nacht wach liegen und nie erfahren, warum es bei ihnen nicht geklopft hat.
+{wenn bendler_rest}> Nicht alle Bündel sind verbrannt. Der Rest lag am Morgen noch im Panzerschrank, sauber gelocht, nach dem Alphabet.
+{wenn bendler_keine}> Das Papier lag am Morgen noch im Panzerschrank. Vierzig Namen, sauber gelocht, sehr leserlich.
+{wenn bendler_alle}{dann liste_verbrannt ~egon, gerettet +2, ruf_grund +2}
+{wenn bendler_rest}{dann gerettet +1, ruf_grund +1, folge liste44 1944-08-20..1944-12}
+{wenn bendler_keine}{dann schuld +2}
+{wenn bendler_ab}{dann folge schulter46 1946-05..1949}
+{wenn bendler_arm}{dann folge schulter46 1946-05..1949}
+= druck
+# Was davon stimmt
+> Der Staatsstreich vom 20. Juli 1944 wurde aus der Bendlerstraße geführt. Gegen 23 Uhr gingen Offiziere, die zu Hitler hielten, mit gezogenen Pistolen in den Flur, und es wurde geschossen. Der Major Friedrich Georgi war dort und schrieb es noch am nächsten Tag auf: Aus jeder Tür habe ein Offizier auf jede Bewegung gefeuert. Er sei aufrecht, langsam und festen Schrittes den Korridor entlanggegangen, die Hand an der Mütze, und niemand habe ihn aufgehalten.
+> Kurz nach Mitternacht wurden Stauffenberg, Olbricht, Mertz von Quirnheim und Haeften im Hof erschossen, im Licht eines Lastwagens. Ludwig Beck war schon tot. Rund 700 Menschen wurden als Mitwisser verhaftet, mehr als 110 hingerichtet. Im August holte die Gestapo noch etwa 5.000 weitere, die früher einmal in der falschen Partei gewesen waren.
+> Egon, sein Panzerschrank, die vierzig Namen, der Kohlenschacht und Hannes sind erfunden. Zimmer und Hof sind vereinfacht.
 ` },
 { id: 'juli_warten', art: 'tag', zeit: '1944-07-20', bei: 'stab44 berlin', held: 'alle', wahl: 'Am Radio sitzen und warten, wer gewinnt.', t: `
 @ stube nacht +tisch | grammophon 60 92 s90 | du ml nah
@@ -681,6 +733,21 @@ egon: Da stehen vierzig Namen. Mach sie zu Asche, ehe das Tor zugeht.
 ?> Eine Weile sitzen alle noch da, die Hände im Schoß. Dann geht einer nach dem anderen, und keiner sagt, was er gehofft hat.
 ? Sitzen bleiben, bis die Marschmusik wieder anfängt. {juli20_zuschauer, nerven +1}
 ?> Gegen Morgen wird es hell wie an jedem anderen Tag. Vor dem Nebenhaus steht ein Wagen, den keiner kennt.
+` },
+{ id: 'liste44', ort: 'Berlin', art: 'folge', zeit: '1944-08-20..1944-12', bei: 'berlin', wenn: 'bendler_rest', t: `
+@ treppe | wendt44 ml +koffer | du r
+> Vor deiner Tür steht eine Frau im guten Mantel, neben sich einen Koffer mit Männerwäsche. Den nehmen sie ihr in der Prinz-Albrecht-Straße seit fünf Wochen nicht ab.
+wendt44: Man hat Sie an dem Abend gesehen, auf dem Flur. Ich verlange nichts. Ich möchte nur etwas verstehen. Im Warteraum sitzen jeden Tag dieselben Frauen. Wir haben uns bekannt gemacht. Voigt, Wagner, Weber, Wolf, Zimmer. Ich heiße Wendt.
+> Sie wartet, ob du es von allein merkst.
+wendt44: Mein Mann hatte Freunde, die heißen Albers und Brandt und Fischer. Die sitzen zu Hause. Warum holt man die Leute von hinten?
+> Du weißt, warum. Du siehst den Ofen vor dir und das Bündel, das noch im Schrank lag.
+?? Sie könnte geschickt worden sein. Sie sieht nicht so aus. Was sagst du ihr?
+? „Weil ich vorn angefangen habe.“ {liste44_wahr, akte +1, ruf_grund +1, nerven -1}
+?> Sie sagt lange nichts. Dann stellt sie den Koffer ab und gibt dir die Hand. „Dann war es wenigstens ein Anfang“, sagt sie. Bis zum ersten Treppenabsatz hält sie sich gerade.
+? „Ich weiß nichts von einer Liste.“ {liste44_stumm, schuld +2}
+?> „Von einer Liste habe ich nichts gesagt“, sagt sie. Sie nimmt den Koffer und geht hinunter, und auf jeder Stufe stößt er an.
+= druck
+> Nach dem 20. Juli 1944 verhaftete die Gestapo auch die Familien der Verschwörer. Die meisten Männer, die auf den Listen für die Zeit nach Hitler standen, hatten nicht gewusst, dass sie darauf standen. Frau Wendt ist erfunden.
 ` },
 { id: 'egon_prozess', ort: 'Berlin', art: 'fest', zeit: '1944-08..1944-11', wenn: 'egon.da & !egon.weg & egon.bez > -4 & !bei.haft & !untergetaucht', t: `
 @ gericht | egon ml anzug barhaupt muede | polizist l | du r
