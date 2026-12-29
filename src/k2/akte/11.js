@@ -8,6 +8,8 @@ fakten: {
   bendler_arm: 'Du hast Egon in dieser Nacht untergehakt und an den Pistolen vorbeigeführt wie einen Betrunkenen.', bendler_ab: 'Du hast Egon in dieser Nacht zum Schein verhaftet und aus dem Haus geführt.', bendler_tor: 'Du bist in dieser Nacht durch das Tor hinausgegangen, die Hand an der Mütze.', bendler_schacht: 'Du hast in dieser Nacht im Kohlenkeller gelegen, während im Hof geschossen wurde.', bendler_her: 'Du hast Egon im Hof der Bendlerstraße einem Hauptmann übergeben.',
   seinestrasse: 'Du bist im August 1944 am Steuer eines Lastwagens über die Seine zurückgegangen.', jabo_kreuz: 'Du hast ein rotes Kreuz auf einen Lastwagen malen lassen, in dem gesunde Männer saßen.', jabo_zweige: 'Du hast auf dem Rückzug zur Seine kein rotes Kreuz auf den Lastwagen malen lassen.', jabo_hinaus: 'Du bist unter den Ulmen hinausgefahren, damit die Jagdbomber nicht die Familie treffen.', jabo_geblieben: 'Du bist 1944 mit dem Lastwagen unter den Ulmen stehen geblieben, neben einer Familie mit drei Kindern.', jabo_wahr: 'Du hast an der Seine einen Flugmotor weggeworfen, um acht Verwundete mitzunehmen.', jabo_vorbei: 'Du hast an einer Kreuzung vor der Seine acht Verwundete liegen lassen.', jabo_schlange: 'Du hast an der Seine auf die Nacht gewartet und acht Verwundete am Ufer liegen sehen.', jabo_alle: 'Von deinen vierzehn Mann ist auf der Straße zur Seine keiner getroffen worden.', jabo_wenige: 'Auf der Straße zur Seine ist mehr als ein Drittel deiner Leute verwundet worden.', jabo_motor: 'Du hast 1944 einen Flugmotor über die Seine gerettet, den niemand mehr brauchte.', jabo_leben: 'Die Verwundeten, die du im August 1944 über die Seine gebracht hast, haben die Fahrt überlebt.', jabo_geglaubt: 'Ein englischer Flieger hat deinem falschen roten Kreuz geglaubt.', jabo_gelesen: 'Ein englischer Flieger hat das rote Kreuz auf deinem Dach gelesen und nicht geschossen.',
   grischa_weg: 'Du hast Grischa an der Seine laufen lassen.', grischa_mit: 'Du hast Grischa über die Seine mitgenommen.', kreuz_gesagt: 'Du hast einem englischen Flieger gesagt, dass dein rotes Kreuz falsch war.', kreuz_gelogen: 'Du hast einem englischen Flieger gesagt, dein rotes Kreuz sei echt gewesen.',
+  drvar: 'Du hast im Mai 1944 in Drvar einen Lastensegler mit neun Mann der Waffen-SS gelandet, die Tito suchen sollten.', haus_ohne: 'Du hast im Spital von Drvar deine Pistole abgegeben. Sie ist in einem Waschkessel gelandet.', haus_alle: 'Im Spital von Drvar haben alle den Tag überlebt, die dort im Bett lagen.', haus_viele: 'Im Spital von Drvar haben die meisten den Tag überlebt, die dort im Bett lagen.', haus_wenige: 'Im Spital von Drvar waren am Abend die meisten Betten leer.', haus_matz: 'Du hast Matz aus dem zerbrochenen Segler ins Spital von Drvar gezogen, und er hat überlebt.', haus_josip: 'Du hast in Drvar einen verwundeten Partisanen ins Haus geholt. Er heißt Josip.', pinto_gedeckt: 'Du hast in Drvar für eine jüdische Ärztin gelogen. Seitdem steht sie auf einem Zettel der SS als Frau Pichler.', pinto_stumm: 'Du hast in Drvar geschwiegen, als ein SS-Mann eine Ärztin nach ihrem Namen fragte. Sie hat ihn selbst gesagt: Pinto.',
+  drvar_mit: 'Du bist am Abend von Drvar mit den anderen zum Friedhof gelaufen.', drvar_blieb: 'Du bist am Abend von Drvar im Spital geblieben, als die Partisanen zurückkamen.', drvar_weg: 'Das Spital von Drvar ist von Granaten getroffen worden, weil aus seinen Fenstern geschossen wurde.', drvar_getragen: 'Du hast als Gefangener der Partisanen eine Trage von Drvar bis in die Wälder am Grmeč getragen.', drvar_matz: 'Du bist in Drvar bei den deutschen Verwundeten geblieben, bis die eigenen Leute kamen.', drvar_kolbe: 'Kolbe von der SS hat in Drvar gesagt, er habe dich an dem Tag nicht gesehen.',
   zweihundert: 'Du bist im Februar 1944 mit einer weißen Fahne zu einem deutschen Graben hinübergegangen.', weg_nein: 'Du bist im Februar 1944 nicht zu dem deutschen Graben hinübergegangen, aus dem dich einer beim Namen gerufen hat.', weg_wahr: 'Du hast im Graben die Wahrheit über die Gefangenschaft gesagt.', weg_schoen: 'Du hast im Graben von der Gefangenschaft nur erzählt, was auf dem Flugblatt steht.', weg_zettel: 'Du hast im Graben nichts versprochen, nur die Passierscheine hingelegt.',
   weg_ostap: 'Du hast Ostap aus Moryntsi mit herübergenommen, als Obergefreiten Otto Stapf.', weg_ostap_da: 'Du hast Ostap, der den Weg durch die Minen kannte, im deutschen Graben gelassen.', weg_ostap_tot: 'Ostap aus Moryntsi ist auf dem Feld geblieben, unter dem Namen Otto Stapf.', weg_kalina: 'Du hast dir das Wort Kalina gemerkt.', weg_himbeere: 'Du hast dem Posten die falsche Beere gesagt. Seitdem nannten sie dich Malina.', weg_alle: 'Alle, die dir über das Feld gefolgt sind, sind angekommen.', weg_krohn: 'Auch Krohn, der dich hängen wollte, ist dir über das Feld gefolgt.', weg_priebe: 'Du hast Priebe über das Feld gebracht. Sein Vater hat einmal deinen Fokker umgedreht.', weg_brief: 'Ein Arzt hat dir im Graben einen Brief an seine Frau in Husum mitgegeben.',
   brodskaja_gesagt: 'Du hast Brodskaja gesagt, dass du an jenem Montag über Kiew geflogen bist.', brodskaja_stumm: 'Du hast Brodskaja nicht gesagt, dass du an jenem Montag über Kiew geflogen bist.', stapf_luege: 'Du hast behauptet, dass du Otto Stapf aus Glogau kennst.', stapf_wahr: 'Du hast Brodskaja gesagt, wer Otto Stapf wirklich ist. Sie hat trotzdem Stapf geschrieben.',
@@ -39,6 +41,14 @@ fakten: {
   lautsprecher: 'Du hast 1944 über Lautsprecher zur eigenen Front gesprochen.', untergetaucht: 'Du hast 1944 ohne Namen in Berlin gelebt.', brot_geteilt: 'Im Lager hat jemand sein Brot mit dir geteilt.', dresden_hamburg_lene: 'Du hast Lene aus einem brennenden Haus geholt.', beutefallschirm: 'Du hast einen abgesprungenen Amerikaner vor dem Mob geschützt.', mob: 'Du hast zugesehen, wie ein abgesprungener Flieger erschlagen wurde.',
 },
 einsaetze: { // Einsätze am Akt: Schreibweise in 01.js
+  lazarett44: { modul: 'boden', n: 'Zwei Türen', art: 'Einsatz zu Fuß', wahl: ['Matz selbst hineinziehen.', 'Den Tag nur erzählen lassen.'], laedt: 'Ein Schulhaus, neun Betten, und auf jeder Seite des Hauses eine andere Armee …', probe: { stn: 'kg200' }, schluss: 'Im Leben von Hannes Wieland kommt dieser Tag im Mai 1944, wenn er Lastensegler fliegen kann und in Berlin oder bei den Sonderaufträgen sitzt. Was er im Haus getan hat, liegt nach dem Krieg auf einem Schreibtisch und steckt in einem Brief aus Haifa.', meldet: 'haus_ohne haus_alle haus_viele haus_wenige haus_matz haus_josip pinto_gedeckt pinto_stumm', raffer: [
+    { g: 1.2, aus: 'geblieben', w: 'haus_ohne, haus_viele, haus_matz, haus_josip, pinto_gedeckt', t: 'Du ziehst Betten. Erst klirrt es, dann kommen die Schüsse, und dazwischen liegt eine Sekunde, in der man ein Bett einen Meter weit bekommt. Du redest einen Maschinengewehrtrupp aus dem Haus, dann noch einen. Drei Pistolen kochen im Waschkessel. Am Abend wechselt die Tür, durch die sie kommen, und du siehst unter die Decken deiner eigenen Leute.' },
+    { g: .7, aus: 'geblieben', w: 'haus_alle, haus_matz, haus_josip, pinto_gedeckt', t: 'Bis Mittag stehen alle Betten im Flur, Kopf an Fuß, wie Boote in einem Hafen. Mittags holst du Josip von hinten herein und einen von euch von vorn, und Milka legt sie nebeneinander, weil sonst kein Platz ist. Als Kolbe geht, bleibst du stehen. Danach kommt dieselbe Durchsuchung noch einmal, nur auf Serbokroatisch.' },
+    { g: 1.1, aus: 'mit', w: 'haus_ohne, haus_viele, haus_matz, haus_josip, pinto_gedeckt', t: 'Den ganzen Tag gehst du zwischen Küche und Flur hin und her, mit Wasser, mit Laken, mit fremden Pistolen. Zweimal fällt Putz von der Decke. Gegen vier ruft Kolbe zum Abmarsch, und du läufst mit ihm über die Wiese zum Friedhof. Hinter dir macht jemand die Tür zu, damit es nicht zieht.' },
+    { g: 1, aus: 'mit', w: 'haus_viele, haus_matz, pinto_stumm', t: 'Du ziehst Matz ins Haus und dann ein Bett nach dem anderen in den Flur. Als der mit dem Foto nach dem Namen der Ärztin fragt, sagst du nichts, und das hört man sehr gut. Am Nachmittag läufst du mit Kolbe zum Friedhof und siehst dich nicht um.' },
+    { g: .7, aus: 'mit', w: 'haus_wenige, pinto_stumm', t: 'Du kommst nicht nach. Wenn du an einem Fenster fertig bist, klirrt das nächste. Aus der Küche schießt eine Stunde lang ein Maschinengewehr, und die Antwort darauf bekommen die Betten. Gegen Abend sind mehr Betten leer als belegt.' },
+    { g: .4, aus: 'getroffen', w: 'haus_wenige, pinto_stumm', t: 'Dreimal schießt jemand aus diesem Haus, und dreimal kommt eine Granate zurück. Nach der dritten hat es keine Vorderseite mehr und auch keine Hintertür.' },
+    { g: .4, aus: 'verwundet', w: 'haus_viele, haus_matz, pinto_gedeckt', t: 'Du ziehst gerade ein Bett, als es klirrt, und du bist nicht schnell genug. Danach liegst du im Flur, zwischen denen, die du selbst dort hingezogen hast.' } ] },
   weg44: { modul: 'boden', n: 'Zweihundert Schritte', art: 'Einsatz zu Fuß', wahl: ['Selbst über das Feld gehen.', 'Nur erzählen lassen.'], laedt: 'Tauwetter, ein Feld voller Minen, und hinter dir läuft ein Tango …', probe: { stn: 'bao44' }, schluss: 'Im Leben von Hannes Wieland kommt diese Nacht im Februar 1944, wenn er nach der Gefangennahme im Osten durch den Lautsprecher spricht. Was er im Graben gesagt hat, bekommt er nach dem Krieg zurück: in Husum, in Johannisthal und am Bahnhof Zoo.', meldet: 'weg_wahr weg_schoen weg_zettel weg_ostap weg_ostap_da weg_ostap_tot weg_kalina weg_himbeere weg_alle weg_krohn weg_priebe weg_brief', raffer: [
     { g: 1.2, aus: 'heim', w: 'weg_wahr, weg_ostap, weg_kalina, weg_alle, weg_krohn, weg_priebe, weg_brief', t: 'Du gehst aufrecht, die Fahne hoch, und bleibst stehen, sobald es hell wird. Priebe ruft dir den Weg zu, Stück für Stück, um ein Pferd herum und an einem Panzer vorbei. Im Graben fragen sie, wie es bei den Russen ist, und du sagst es ihnen. Danach stellt der, der dich hängen wollte, sein Gewehr an die Wand. Zurück geht ihr in deinen eigenen Stapfen, darin steht Wasser, und das glänzt. Einer sagt den ganzen Weg lang einen Namen vor sich hin, der nicht seiner ist.' },
     { g: 1, aus: 'heim', w: 'weg_schoen, weg_ostap, weg_himbeere, weg_alle, weg_priebe, weg_brief', t: 'Zweihundert Schritte, und bei jedem hörst du die Platte. Im Graben erzählst du von Brot und einem Arzt, und drei ganz Junge greifen nach ihren Rucksäcken. Zurück geht ihr in deinen Stapfen. Am russischen Draht fragt ein Posten nach der Beere, und du nimmst die falsche.' },
@@ -1188,6 +1198,91 @@ kdr44: „Angriff abgewehrt, Bahn zerstört, kommt wieder.“ Das ist ihr letzte
 > Auf dem Vercors versickert der Regen im Kalk. Die Deutschen besetzten die Wasserstellen und lauerten denen auf, die trinken wollten. Bis Mitte August starben 659 Kämpfer und 201 Einwohner. Vassieux wurde fast ganz zerstört. Am 27. Juli fanden deutsche Soldaten das Lazarett in der Höhle La Luire, ermordeten die Verwundeten und verschleppten die Schwestern.
 > Zu den Verteidigern gehörten 53 afrikanische Soldaten. Sie waren seit 1940 in deutscher Gefangenschaft, bis Widerstandskämpfer sie am 23. Juni aus einer Kaserne in Lyon holten.
 > Hannes, die achtzehn Leute auf dem Feld, das Gespräch am Trog, die Parole und der Posten sind erfunden. Das Feld ist auf wenige hundert Schritte zusammengerückt.
+` },
+{ id: 'drvar', ort: 'Drvar, Bosnien', art: 'fest', zeit: '1944-05-25', bei: 'kg200 stab44', wenn: 'held = hannes & segel >= 1', t: `
+# Zwei Türen
+@ flugplatz | segler 60 66 s150 boden steht | kolbe44 l verschraenkt | matz44 ml | du r leder haube
+> Mai 1944, ein Feldflugplatz bei Zagreb. Man hat dich ausgeliehen wie eine Leiter: Es fehlen Leute, die einen Lastensegler auf eine Wiese setzen können, und in deiner Akte steht, dass du das kannst.
+> Deine Fracht sind neun Mann von einem Bataillon der Waffen-SS. Die Hälfte ist freiwillig da, die andere Hälfte kommt aus dem Straflager und soll sich hier bewähren. Kolbe, der Gruppenführer, war einmal mehr als Gruppenführer. „Ich habe in Russland einen Befehl nicht verstanden“, sagt er. Mehr erzählt er davon nicht.
+> Neben dir sitzt Matz, dein zweiter Mann am Steuer, neunzehn Jahre alt. Er hat elf Landungen, und bei allen war gutes Wetter.
+@ zelt | such44 l reicht +umschlag | kolbe44 34 weit | du r leder haube
+> Kurz vor dem Start bekommt jeder ein Foto. Ein Mann mit breitem Gesicht und einer Mütze. Das ist Tito, der die Partisanen führt. Sein Hauptquartier liegt in den Bergen, bei einem Ort, der Drvar heißt.
+matz44: Und die Leute, die da wohnen?
+such44: Die fragen wir, wo er ist.
+@ luft | segler 50 60 s170 g8 | segler 80 40 s80 g6
+> Es sind vierunddreißig Segler. Um sieben Uhr früh löst du das Seil. Unten brennt es schon, denn die Sturzbomber waren vor euch da, und durch den Rauch siehst du die Wiese erst, als du sie schon hast.
+@ dorf brand +schutt | segler 66 76 s150 g-14 boden steht | matz44 l liegt angst verband | du r leder haube
+{dann drvar}
+> Der linke Flügel nimmt einen Birnbaum mit. Neun Mann springen heraus und laufen. Matz bleibt sitzen und sieht auf sein Bein, als gehörte es zum Flugzeug.
+> Hundert Schritte weiter steht ein Schulhaus. Aus einem Fenster neben der Tür hängt ein Bettlaken, darauf hat jemand mit Jod ein Kreuz gemalt.
+! lazarett44
+:geblieben
+{dann drvar_blieb, schuld -1, nerven +2}
+{wenn hier.haus_matz}{dann gerettet +1}
+{wenn hier.haus_alle | hier.haus_viele}{dann gerettet +3}
+@ klasse nacht | pinto44 l kniet +lampe | milka44 34 weit sitzt schlaf | du r kniet barhaupt muede
+> Die ganze Nacht schießen sie um den Friedhof, fünfhundert Schritte weiter. Dann bringen sie die nächsten herein, und wieder die nächsten. Du hältst die Lampe, du hältst Beine fest, du holst Wasser. Um drei Uhr sagt Dr. Pinto zu dir „Schere“ und nicht mehr „Herr Flieger“.
+> Gegen fünf kommen deutsche Flugzeuge, und dann hört man Motoren auf der Straße im Norden. Die Partisanen ziehen ab. Alles, was man heben kann, kommt auf Ochsenkarren und Tragen, denn sie wissen, was mit einem Spital geschieht, das dableibt.
+komesar44: Der Flieger trägt.
+pinto44: Der Flieger entscheidet das selbst. Ich habe zwei Bewacher und elf Tragen. Heute bewacht hier niemand jemanden.
+> Die deutschen Verwundeten lassen sie da, mit einem Eimer Wasser zwischen den Betten[hier.haus_matz ? . Matz liegt am nächsten dran und sieht dich an. | .]
+?? An der Hintertür steht eine Trage, an der vorn noch einer fehlt. Was tust du?
+? Du nimmst die Trage. {drvar_getragen, gerettet +1} -> tragen
+? Du bleibst bei den Deutschen, bis eure Leute da sind. {drvar_matz} -> warten
+:tragen
+@ wald | milka44 l geht | pinto44 34 weit geht +koffer | du r geht barhaupt muede
+> Es geht bergauf, vier Tage lang, nur nachts und in den Morgenstunden. Der Mann auf deiner Trage wiegt am ersten Tag sechzig Kilo und am vierten hundert. Wenn Flugzeuge kommen, legt ihr euch unter die Bäume, du neben die, die auf diese Flugzeuge schießen würden, wenn sie Patronen hätten.
+> Danach bist du Gefangener, in einem Wald, in einer Hütte mit einem Dach aus Farn. Man gibt dir so viel zu essen wie allen anderen, also wenig.
+{dann vergeht 1944-07-06, gefangen = 0}
+@ dorf | komesar44 l | offizier 34 weit | du r barhaupt mantel muede
+> Im Juli führt man dich mit verbundenen Augen an eine Straße südlich von Zagreb. Dort liegt ein Dorf, in dem beide Seiten nicht schießen, weil sie sich da gegenseitig die Gefangenen verkaufen. Du bist einen Bataillonskommandeur wert, oder jedenfalls ein Drittel davon.
+komesar44: Von der Doktorin. Sie sagt, Sie haben schon Schlimmeres getragen.
+> Es ist eine Schere. Auf der Klinge steht: Wien, Garnisongasse.
+{dann akte +1, ruf_grund +1}
+> Bei euch wirst du zwei Tage lang gefragt, was du dort gesehen hast. Bäume, sagst du.
+-> druck
+:warten
+@ klasse +schutt | matz44 l liegt muede barhaupt | such44 34 weit zorn | du r barhaupt muede
+{wenn hier.haus_matz}> Bis Mittag seid ihr allein, sechs Männer und ein Eimer. Matz fragt alle zehn Minuten, ob jemand kommt, und du sagst alle zehn Minuten ja. Um Viertel vor eins stimmt es.
+{wenn !hier.haus_matz}> Bis Mittag seid ihr allein, fünf Männer und ein Eimer. Einer fragt alle zehn Minuten, ob jemand kommt, und du sagst alle zehn Minuten ja. Um Viertel vor eins stimmt es.
+> Hinter den Panzergrenadieren kommt der mit dem Foto. Er hat seit gestern früh nicht geschlafen, und er sieht zuerst auf die leeren Betten und dann auf dich.
+such44: Hier haben gestern Banditen gelegen. Wo sind sie? Und warum leben Sie noch?
+@ klasse +schutt | kolbe44 l verband muede | such44 34 weit zorn | du r barhaupt muede
+> Kolbe lehnt an der Tür, einen Arm in der Schlinge. Von seinen neun Mann sind drei übrig.
+kolbe44: Den habe ich hierher befohlen. Zu den Verwundeten. Haben Sie sonst noch Fragen?
+{dann drvar_kolbe, akte +1, ruf_truppe +1}
+> Der mit dem Foto hat keine. Draußen fragst du Kolbe, warum. Er denkt lange nach. „Diesen Befehl hätte ich verstanden“, sagt er.
+-> druck
+:mit
+{dann drvar_mit, nerven +3, orden +1}
+{wenn hier.haus_matz}{dann gerettet +1}
+@ friedhof nacht | kolbe44 l kniet +gewehr | such44 34 weit | du r kniet barhaupt angst
+> Auf dem Friedhof liegt ihr hinter den Grabsteinen, die Lebenden und die anderen. Es kommen vier Angriffe. Beim letzten, um halb vier, sind sie schon über der Mauer. Vom Schulhaus sieht man nur ein Fenster, darin brennt die ganze Nacht Licht, und niemand schießt darauf, von keiner Seite.
+@ friedhof | such44 l +umschlag | kolbe44 34 weit verband | du r barhaupt muede
+> Am Mittag des 26. Mai kommt eine deutsche Kolonne durch. Tito ist seit gestern Vormittag fort. Gefunden haben sie eine Uniform von ihm, neu, beim Schneider. Von denen, die gestern früh gelandet sind, stehen noch etwa zweihundert.
+> Du gehst zum Schulhaus. Die Betten der Partisanen sind leer und glatt gestrichen. Im Flur liegen die deutschen Verwundeten, frisch verbunden, zwischen sich einen Eimer Wasser.
+{wenn hier.haus_matz}matz44: Sie hat gesagt, ich soll das Bein hochlegen und Ihnen ausrichten, dass Sie die Tür nicht zugemacht haben.
+{wenn hier.pinto_gedeckt}> Der mit dem Foto kommt am Nachmittag und sucht eine Frau Doktor Pichler. Er fragt im ganzen Ort nach ihr. Niemand hat den Namen je gehört, und man sieht, dass das zum ersten Mal die Wahrheit ist.
+{wenn hier.pinto_stumm}> Der mit dem Foto kommt am Nachmittag wieder. Auf seinem Zettel ist ein Name unterstrichen. Gegen Abend ist dahinter ein Haken. Du fragst nicht, was der Haken heißt, und er sagt es nicht.
+-> druck
+:getroffen
+{dann drvar_weg, nerven +4, schuld +2}
+@ ruinen | milka44 l kniet angst | kolbe44 34 weit ruft | du r kniet barhaupt muede
+> Man kann einem Haus nicht ansehen, wer aus dem Fenster schießt. Das ist kein Vorwurf an die, die geworfen haben. Es ist nur der Grund.
+> Du gräbst mit Milka, mit einem Bettbrett als Schaufel, bis Kolbe dich am Kragen nimmt und zum Friedhof zieht. Als du dich umdrehst, gräbt sie weiter. Neben ihr kniet eine Frau mit hochgekrempelten Ärmeln. Der Waschkessel steht ganz allein mitten in der Wiese und dampft.
+-> druck
+:verwundet
+{dann verwundet +1, nerven +2}
+@ friedhof | kolbe44 l | matz44 34 weit sitzt barhaupt | du r liegt verband muede
+> Wie du auf den Friedhof gekommen bist, kann dir hinterher keiner genau sagen. Kolbe meint, eine Frau mit hochgekrempelten Ärmeln habe dich auf einer Tür bis ans Gartentor gezogen und auf Deutsch gerufen: „Den hier, und zwar bald!“
+> Mit dem kleinen Flugzeug, das Tito hätte abholen sollen, bringen sie am Abend Verwundete heraus. Auf dem Platz, der für ihn gedacht war, liegst du.
+:druck
+{wenn (hier.pinto_gedeckt | hier.pinto_stumm) & !hier.drvar_weg}{dann folge milka47 1947-02..1948-06}
+{wenn hier.pinto_gedeckt | hier.drvar_blieb}{dann folge pinto50 1950-02..1952}
+= druck
+# Was davon stimmt
+> Am 25. Mai 1944 landeten bei Drvar 654 Mann des SS-Fallschirmjägerbataillons 500, gut die Hälfte davon in vierunddreißig Lastenseglern. Sie gingen mit einem Foto von Haus zu Haus und misshandelten Einwohner, um zu erfahren, wo Tito war. Er entkam am Vormittag. Am Abend wurden die Angreifer auf dem Friedhof eingeschlossen, am nächsten Mittag kam Entsatz. Etwa zweihundert waren da noch einsatzfähig. Wie viele Einwohner an diesem Tag getötet wurden, haben wir nicht zuverlässig gefunden.
+> In Drvar gab es ein Spital der Partisanen; was am 25. Mai darin geschah, ist uns nicht bekannt. Viele Ärzte der Partisanen in Bosnien waren Juden. Zagreb hatte sie 1941 zum Kampf gegen die Syphilis dorthin geschickt, und viele von ihnen gingen später in die Wälder. In der Gegend von Pisarovina bei Zagreb tauschten beide Seiten 1944 Gefangene aus. Dr. Pinto, Milka, Matz, Kolbe, das Schulhaus und Hannes' Segler sind erfunden.
 ` },
 { id: 'zweihundert', ort: 'Südlich von Korsun', art: 'fest', zeit: '1944-02-11', bei: 'bao44', wenn: 'held = hannes', t: `
 # Zweihundert Schritte

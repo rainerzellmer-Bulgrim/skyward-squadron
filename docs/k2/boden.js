@@ -219,7 +219,7 @@ function heldTick(S, E, dt) {
   const h = S.held, K = S.karte, ohne = S.D.ohne; if (h.zieht && E.zielt) laessLos(S); /* Wer zielt, braucht beide Hände */ const z = h.zieht ? S.egon : null, m = Math.min(1, Math.hypot(E.sx || 0, E.sy || 0)); if (h.tot) return; h.druck = Math.max(0, h.druck - dt * .35); h.takt = Math.max(0, h.takt - dt);
   if (E.runter) { h.liegt = !h.liegt; fx(S, 'kleid', h.x, h.y); }
   h.zielt = (E.zielt || E.schuss && h.zielt) && !z ? (h.zielt || 0) + dt : 0; h.puls = Math.max(0, h.zielt ? (h.puls ?? 2.4) - dt : Math.min(2.4, (h.puls ?? 2.4) + dt * .8)); // Atem anhalten: So lange steht die Zeit fast still
-  let v = m < .08 ? 0 : z ? (h.liegt ? 21 : 37) * (.4 + .6 * m) : h.liegt ? 30 * (.35 + .65 * m) : m > .82 ? 96 : 18 + 42 * m; if (h.traegt) v = Math.min(v, h.traegt.schwer ? 40 : 62); if (S.lied?.an) v = Math.min(v, 58); v *= 1 - .09 * h.wunden; if (S.ka) v *= kalterFuss(S); if (S.sl?.an) v = Math.min(v, S.sl.last ? 46 : 66); if (S.ha) v = haltungFuss(S, v); if (S.ba) v = bandFuss(S, v); if (S.ru && (S.ru.arm || S.ru.trage)) v = Math.min(v, S.ru.arm ? 46 : 62); if (h.zielt) v *= .32; if (h.schneidet > 0) v = 0;
+  let v = m < .08 ? 0 : z ? (h.liegt ? 21 : 37) * (.4 + .6 * m) : h.liegt ? 30 * (.35 + .65 * m) : m > .82 ? 96 : 18 + 42 * m; if (h.traegt) v = Math.min(v, h.traegt.schwer ? 40 : 62); if (S.lied?.an) v = Math.min(v, 58); v *= 1 - .09 * h.wunden; if (S.ka) v *= kalterFuss(S); if (S.sl?.an) v = Math.min(v, S.sl.last ? 46 : 66); if (S.ha) v = haltungFuss(S, v); if (S.ba) v = bandFuss(S, v); if (S.hs) v = hausFuss(S, v); if (S.ru && (S.ru.arm || S.ru.trage)) v = Math.min(v, S.ru.arm ? 46 : 62); if (h.zielt) v *= .32; if (h.schneidet > 0) v = 0;
   const a = Math.atan2(E.sy, E.sx); if (v) bewege(S, h, Math.cos(a) * v, Math.sin(a) * v, dt); else h.v *= Math.max(0, 1 - dt * 12); if (h.v < .5) h.v = 0;
   if (h.zielt) drehe(h, E.za, dt, 12); else if (v) drehe(h, z ? Math.atan2(z.y - h.y, z.x - h.x) : a, dt, 9);
   /* Haltung: liegen, geduckt gehen, laufen; beim Zielen gerade so hoch wie nötig */
@@ -234,7 +234,7 @@ function heldTick(S, E, dt) {
   else if (E.schuss && !z && h.takt <= 0 && !(h.laedt > 0)) { if (h.mag > 0) { const q = zielpunkt(S, h, h.a); h.mag--; h.takt = W.takt; feuer(S, h, h.waffe || 'p08', winkel(q.a + zuf2(S) * h.streu), q.x, q.y, q.z); if (W.stoss) h.stoss = W.stoss - 1; h.zielt = Math.min(h.zielt, .25); if (!h.mag && h.vorrat) { h.laedt = W.laden; fx(S, 'laden', h.x, h.y); } } else fx(S, 'leer', h.x, h.y); }
   if (E.wurf && h.granaten > 0 && !z) { h.granaten--; h.wurf = S.t; wirf(S, h, E.wurf.x, E.wurf.y); }
   if (E.verband && h.verband > 0) { const g = verbandFuer(S); if (g) { h.verband--; if (g === h) h.wunden--; else if (g.kam) { g.wund = 0; g.aus = 0; S.kamheil = (S.kamheil || 0) + 1; } else { g.blut = Math.min(100, g.blut + 30); g.verbunden = 1; } fx(S, 'verband', g.x, g.y); regie(S, 'verband', g); } }
-  if (E.egon) { if (!S.sl) egonRuf(S); else if (!E.arbeit || !arbeitHier(S)) schlittenRuf(S); } if (S.D.arbeit || S.bw || S.gt || S.eb || S.ka || S.lf) arbeitTick(S, E, m, dt); if (h.traegt) S.bw ? buchFallen(S) : lastAb(S); if (E.zug && S.gspur) S.gfolgt = S.gfolgt ? 0 : 1;
+  if (E.egon) { if (S.hs) { if (!E.arbeit || !arbeitHier(S)) bettRuf(S); } else if (!S.sl) egonRuf(S); else if (!E.arbeit || !arbeitHier(S)) schlittenRuf(S); } if (S.D.arbeit || S.bw || S.gt || S.eb || S.ka || S.lf || S.hs) arbeitTick(S, E, m, dt); if (h.traegt) S.bw ? buchFallen(S) : lastAb(S); if (E.zug && S.gspur) S.gfolgt = S.gfolgt ? 0 : 1;
   if (E.feuer && S.egon.mg > 0) { S.egon.feuert = !S.egon.feuert; S.egon.folgt = 0; if (h.zieht) laessLos(S); regie(S, S.egon.feuert ? 'feuer' : 'feueraus'); }
   /* Drahtschere: Wer im Draht liegt oder steht, schneidet sich durch */
   if (h.schere && K.stoff(h.x + Math.cos(a) * 9, h.y + Math.sin(a) * 9) === STOFF.draht && m > .2) { h.schneidet = (h.schneidet || 0) + dt; if (h.schneidet > .85) { const x = h.x + Math.cos(a) * 12, y = h.y + Math.sin(a) * 12; K.schneide(x, y, 16); S.schnitte.push([x, y, 16]); h.schneidet = 0; fx(S, 'schnitt', x, y); laerm(S, x, y, 60, h, 'schnitt'); } } else h.schneidet = 0;
@@ -243,7 +243,7 @@ function heldTick(S, E, dt) {
 }
 /* Arbeit mit den Händen: schneiden, heben, nachsehen. arbeit: [{ id, x, y, r, dauer, takt, laut, knopf, wenn (mehrere mit &), licht, nimmt: 1 (verbraucht eines von dem, was wurf nennt, und geht ohne nicht) }]. Alle takt Sekunden macht sie ein Geräusch, das laut weit reicht;
    flach heißt, dass er dabei liegen bleiben kann; licht heißt, dass dabei eine Taschenlampe brennt. Wer geht, wirft oder sich hinlegt, hört auf und fängt später dort wieder an */
-const arbeitHier = S => S.jb ? null : S.wa ? S.wa.platt && S.wa.ersatz ? { id: 'rad', knopf: 'RAD WECHSELN', b: 'heben', x: S.held.x, y: S.held.y } : null : S.bw && buchArbeit(S) || (S.gt || S.eb) && geraetArbeit(S) || S.ka && kaltArbeit(S) || (S.D.arbeit || []).find(q => S.getan[q.id] === undefined && (!q.nimmt || S.held.kohle > 0) && Math.hypot(q.x - S.held.x, q.y - S.held.y) < q.r && (!q.wenn || q.wenn.split(' & ').every(c => wahrheit(S, c)))) || S.me && mengeArbeit(S) || S.lf && feldArbeit(S) || S.mi && minenArbeit(S);
+const arbeitHier = S => S.jb ? null : S.wa ? S.wa.platt && S.wa.ersatz ? { id: 'rad', knopf: 'RAD WECHSELN', b: 'heben', x: S.held.x, y: S.held.y } : null : S.bw && buchArbeit(S) || (S.gt || S.eb) && geraetArbeit(S) || S.ka && kaltArbeit(S) || (S.D.arbeit || []).find(q => S.getan[q.id] === undefined && (!q.nimmt || S.held.kohle > 0) && Math.hypot(q.x - S.held.x, q.y - S.held.y) < q.r && (!q.wenn || q.wenn.split(' & ').every(c => wahrheit(S, c)))) || S.me && mengeArbeit(S) || S.lf && feldArbeit(S) || S.mi && minenArbeit(S) || S.hs && hausArbeit(S);
 function arbeitTick(S, E, m, dt) {
   const h = S.held, q = arbeitHier(S); if (E.arbeit) { S.tut = S.tut || !q ? '' : q.id; if (S.tut && !q.flach) h.liegt = 0; } if (!S.tut) return; if (!q || q.id !== S.tut || m > .3 || h.liegt && !q.flach || h.zielt) { S.tut = ''; return; }
   dt *= klammeHand(S); const a = S.werk[q.id] = (S.werk[q.id] || 0) + dt, n = Math.floor(a / q.takt); drehe(h, Math.atan2(q.y - h.y, q.x - h.x), dt, 8); if (n > Math.floor((a - dt) / q.takt)) { fx(S, q.licht ? 'kleid' : 'schnitt', q.x, q.y); if (q.laut) laerm(S, h.x, h.y, q.laut, h, 'schnitt'); }
@@ -456,7 +456,7 @@ function neuerEinsatz(D, saat = 1) {
   S.held = neuerMensch(S, { id: 'held', seite: 'd', druck: .4, mag: 8, vorrat: 8, granaten: 0, verband: 0, takt: 0, ...D.held }); if (!D.tarn) { S.held.liegt = 1; S.held.lage = 'liegt'; S.held.hoch = 6; }
   S.egon = neuerMensch(S, { id: 'egon', seite: 'd', lage: 'liegt', da: D.egon ? 1 : 0, fort: D.egon ? 0 : 1, blut: 100, mg: 0, takt: 0, a: 2.2, ...D.egon });
   for (const [x, y, z, k, r, fl] of D.lampen || []) S.lichter.push({ art: 'lampe', x, y, z, k, k0: k, r, fl, t: 0 }); if (D.ohne) { Object.assign(S.held, { mag: 0, vorrat: 0, kohle: D.ohne > 1 ? D.ohne : 3 }); if (D.winden) S.wi = D.winden.map(w => ({ an: 0, t: w[3] * .6 })); if (D.mit) { S.mit = neuerMensch(S, { seite: 'd', leise: 1, folgt: 1, ...D.mit }); S.spur = []; } }
-  buchNeu(S); lagenNeu(S); reiheNeu(S); wagenNeu(S); geraetNeu(S); kaltNeu(S); mengeNeu(S); feldNeu(S); minenNeu(S); ruheNeu(S); stilleNeu(S); haltungNeu(S); warnNeu(S); bandNeu(S); jaboNeu(S); wegNeu(S); return S;
+  buchNeu(S); lagenNeu(S); reiheNeu(S); wagenNeu(S); geraetNeu(S); kaltNeu(S); mengeNeu(S); feldNeu(S); minenNeu(S); ruheNeu(S); stilleNeu(S); haltungNeu(S); warnNeu(S); bandNeu(S); jaboNeu(S); wegNeu(S); hausNeu(S); return S;
 }
 /* Der Begleiter geht in der Spur, die Hannes gelegt hat, und legt sich hin, wenn der sich hinlegt */
 function mitTick(S, dt) {
@@ -469,12 +469,12 @@ function mitTick(S, dt) {
 const sichere = S => { const { D, karte, held, egon, mit, kam, fx: f, ...o } = S; return JSON.stringify({ ...o, punkt: 0 }); };
 function lade(D, txt) {
   const S = { D, karte: new Karte(D.karte), fx: [], ...JSON.parse(txt) }; S.held = S.leute.find(m => m.id === 'held'); S.egon = S.leute.find(m => m.id === 'egon'); if (D.mit) S.mit = S.leute.find(m => m.id === D.mit.id);
-  for (const [x, y, r, t, z] of S.neu) S.karte.senke(x, y, r, t, 0, wuerfler(z)); for (const q of S.schnitte) S.karte.schneide(...q); if (D.buecher) for (const q of D.buecher.waende) S.karte.heben([...q, D.buecher.hoch[0], 1]); for (const q of S.heb || []) S.karte.heben(q.slice(0, -1), q.at(-1)); if (D.kameraden) S.kam = D.kameraden.map(k => S.leute.find(m => m.id === k.id)); if (S.ru) ruheLade(S); if (S.wr) warnLade(S); if (S.ba) bandLade(S); return S;
+  for (const [x, y, r, t, z] of S.neu) S.karte.senke(x, y, r, t, 0, wuerfler(z)); for (const q of S.schnitte) S.karte.schneide(...q); if (D.buecher) for (const q of D.buecher.waende) S.karte.heben([...q, D.buecher.hoch[0], 1]); for (const q of S.heb || []) S.karte.heben(q.slice(0, -1), q.at(-1)); if (D.kameraden) S.kam = D.kameraden.map(k => S.leute.find(m => m.id === k.id)); if (S.ru) ruheLade(S); if (S.wr) warnLade(S); if (S.ba) bandLade(S); if (S.hs) for (const T of S.hs.st) T.l = T.l.map(m => S.leute.find(q => q.id === m.id)); return S;
 }
 
 function tick(S, E, dt) {
   if (S.aus || S.szene) return; if (S.D.brav) E.runter = E.zug = E.zielt = E.schuss = 0; if (S.lied) E.zielt = E.schuss = 0; S.t += dt; const D = S.D, h = S.held; S.taub = Math.max(0, S.taub - dt); S.mond = S.mond_ ?? misch(D.mond[0], D.mond[1], klemm(S.t / D.mond[2], 0, 1));
-  lichtTick(S, dt); if (S.wi) windeTick(S, dt); (S.wa ? wagenTick : heldTick)(S, E, dt); egonTick(S, dt); mitTick(S, dt); lagenTick(S, dt); if (S.kam) kamTick(S, dt); if (S.lied) reiheTick(S, E, dt); geraetTick(S, E, dt); if (S.ka || S.sl) kaltTick(S, dt); if (S.me) mengeTick(S, dt); if (S.lf) feldTick(S, E, dt); if (S.mi) minenTick(S, E, dt); if (S.ru) ruheTick(S, E, dt); if (S.si) stilleTick(S, E, dt); if (S.ha) haltungTick(S, E, dt); if (S.wr) warnTick(S, E, dt); if (S.ba) bandTick(S, E, dt); if (S.wg) wegTick(S, E, dt);
+  lichtTick(S, dt); if (S.wi) windeTick(S, dt); (S.wa ? wagenTick : heldTick)(S, E, dt); egonTick(S, dt); mitTick(S, dt); lagenTick(S, dt); if (S.kam) kamTick(S, dt); if (S.lied) reiheTick(S, E, dt); geraetTick(S, E, dt); if (S.ka || S.sl) kaltTick(S, dt); if (S.me) mengeTick(S, dt); if (S.lf) feldTick(S, E, dt); if (S.mi) minenTick(S, E, dt); if (S.ru) ruheTick(S, E, dt); if (S.si) stilleTick(S, E, dt); if (S.ha) haltungTick(S, E, dt); if (S.wr) warnTick(S, E, dt); if (S.ba) bandTick(S, E, dt); if (S.wg) wegTick(S, E, dt); if (S.hs) hausTick(S, E, dt);
   for (const m of S.leute) if (m.ki && da(m)) gegnerTick(S, m, dt); else if (m.tot) m.hoch += (4 - m.hoch) * Math.min(1, dt * 6);
   for (const a of S.leute) if (a.ki && da(a) && !a.fix) for (const b of S.leute) if (b !== a && b.ki && da(b)) { const d = abst(a, b); if (d < 24 && d > .1) { const s = (24 - d) * dt * 1.6; if (!S.karte.fest(a.x + (a.x - b.x) / d * s, a.y + (a.y - b.y) / d * s)) { a.x += (a.x - b.x) / d * s; a.y += (a.y - b.y) / d * s; } } }
   kugelTick(S, dt); bombeTick(S, dt); for (const q of S.laut) q.t += dt; S.laut = S.laut.filter(q => q.t < 1);
@@ -1368,6 +1368,87 @@ Object.assign(GERAETTU, {
   laesst44: (S, r) => { const m = S.ba.l.find(q => q.id === r[0]); if (m && !m.bleibt) { m.fort = 1; m.los = 0; S.ba.o = S.ba.o.filter(i => i !== m.i); if (S.ba.gez > bandAn(S).length) S.ba.gez = bandAn(S).length; } }, linien44: (S, r) => { S.ba.lan = r[0] === 'an' ? 1 : 0; }, boot44: (S, r) => { S.ba.boot = { x: +r[0], y: +r[1], u: 0 }; },
   bandzaehlt: S => { const n = bandAn(S).length; S.ba.am = n; S.w[n >= 8 ? 'acht_' : n === 7 ? 'sieben_' : 'weniger_'] = 1; if (n < 8 && !S.w.band_haus) S.w.fehlt_ = 1; if (S.ba.tot) S.w.tot_ = 1; if (bandAn(S).some(m => m.id === 'kurt44')) S.w.kurt_ = 1; if (bandAn(S).some(m => m.id === 'tansley')) S.w.tansley_ = 1; },
 });
+/* ===== ZU FUSS: Ein Haus mit zwei Türen (seit 1944) =====
+   Ein Spital zwischen den Linien. Vorn kommen die einen herein, hinten die anderen, und beide wollen an die Fenster. Schießt jemand aus dem Haus, gilt es als Stellung, und dann fallen Granaten darauf. Ohne Browser lauffähig; das Bild steht in 19-zyhausbild.js.
+     haus44 { innen [x0, y0, x1, y1], kern [x0, y0, x1, y1] (der Flur, dorthin sieht kein Fenster), raeume [[x0, y0, x1, y1], …], fenster [[x, y, seite n|s|w|o], …], kessel [x, y], pumpe [x, y], tisch [x, y], laken { n: [x, y], s: [x, y] },
+              kranke [{ id, x, y, a (wohin der Kopf zeigt), s: 'd' oder 'p', bett: 1 (sonst liegt er auf der Erde), spaeter: 1 (kommt erst mit „bringt44“) }, …], verteilt { p: n, d: n } (so viele Pistolen stecken unter den Decken, jedes Mal woanders),
+              trupps { id: { s, fenster (Nummer), weg [[x, y], …] (von draußen bis ans Fenster), leute [{ id, tracht, waffe }], will Satz, geht Satz } }, reden { d: [Sätze], p: [Sätze] } }
+   Wer Kranke vom Fenster wegzieht, in den Flur, bringt sie in Sicherheit. Dort kommt auch die Ärztin zu ihnen, solange sie Wasser hat: Es geht ihnen langsam besser. Mit jemandem zu reden, der eine Waffe hat, geht umso schneller, je mehr von seinen eigenen Verwundeten im Haus liegen.
+     wann: drin44 id · decken44 s (keine Pistole mehr unter den Decken dieser Seite) · uhraus44 · leer44 (niemand Bewaffnetes im Haus) · flur44 n · krank44 s n (so viele leben hier)
+     tu:   uhr44 Sekunden Text · feuer44 seite Sekunden (alle so viele Sekunden eine Salve, 0 ist aus) · trupp44 trupp · raus44 trupp · decken44 s (sie sehen unter jede Decke; wer noch eine Pistole hat, wird geholt; setzt fund_ und fund2_) · bringt44 id · holt44 id · wasser44 n · verstreut44 s (die Pistolen dieser Seite) · hauszaehlt
+   Meldet: hinein44, pistole44, versenkt44, wasser44, durst44, salve44, bett44 (ein Kranker ist getroffen), leer44 (ein Bett wird leer), granate44, laken44, hinaus44. */
+const HAUSN_ = { n: [0, -1], s: [0, 1], w: [-1, 0], o: [1, 0] }, imKasten_ = (q, x, y, r = 0) => x > q[0] - r && x < q[2] + r && y > q[1] - r && y < q[3] + r;
+function hausNeu(S) {
+  const D = S.D.haus44; if (!D) return; const H = S.hs = { k: D.kranke.filter(q => !q.spaeter).map(q => ({ g: 1, w: 0, u: 0, l: 0, ...q })), f: { n: 0, s: 0, w: 0, o: 0 }, fz: { n: 5, s: 5, w: 5, o: 5 }, sa: [], loch: [], st: [], z: 0, treff: 0, wa: .8, dz: 0, lk: { n: 1, s: 1 }, last: '', zieh: '', uhr: null, geholt: 0, leer: 0, kessel: 0, raus: 0, gr: null, rn: 0 };
+  streut44_(S, 'p'); return H;
+}
+/* Pistolen unter die Decken: jedes Mal andere Betten */
+function streut44_(S, s) { const l = S.hs.k.filter(q => q.s === s && !q.tabu && (q.bett || s === 'd')); for (const q of l) q.w = q.u = 0; for (let n = S.D.haus44.verteilt[s] || 0; n > 0 && l.length; n--) l.splice(zuf(S) * l.length | 0, 1)[0].w = 1; }
+const imHaus44_ = (S, q) => imKasten_(S.D.haus44.innen, q.x, q.y), imFlur44_ = (S, q) => imKasten_(S.D.haus44.kern, q.x, q.y, 6), krank44 = (S, s) => S.hs.k.filter(q => q.s === s && q.g > 0 && imHaus44_(S, q)).length;
+/* Was die Hände gerade tun können */
+function hausArbeit(S) {
+  const H = S.hs, D = S.D.haus44, h = S.held, nah = (q, r) => Math.hypot(q[0] - h.x, q[1] - h.y) < r; if (H.zieh) return null;
+  if (H.last === 'waffe') return nah(D.kessel, 84) ? { id: 'kessel_', x: D.kessel[0], y: D.kessel[1], dauer: .5, takt: .4, knopf: 'VERSENKEN', b: 'tropfen', nach: () => { H.last = ''; H.kessel++; fx(S, 'platsch44', ...D.kessel); regie(S, 'versenkt44'); } } : null;
+  if (H.last === 'eimer') return nah(D.tisch, 78) ? { id: 'tisch_', x: D.tisch[0], y: D.tisch[1], dauer: .5, takt: .4, knopf: 'WASSER HIN', b: 'tropfen', nach: () => { H.last = ''; H.wa = 1; fx(S, 'platsch44', ...D.tisch); regie(S, 'wasser44'); } } : null;
+  for (const T of H.st) { if (T.z === 'geht') continue; const m = T.l.find(m => abst(m, h) < 58 && imHaus44_(S, m)); if (m) { const n = Math.min(3, krank44(S, T.s)), o = S.w.haus_ohne ? T.s === 'p' ? .72 : 1.1 : T.s === 'p' ? 1.25 : .9; return { id: 'reden_' + T.id, x: m.x, y: m.y, dauer: (6.4 - n * 1.35) * o, takt: 1.5, knopf: 'HINAUS!', b: 'ruf', nach: () => { hinaus44_(S, T); H.raus++; regie(S, 'hinaus44'); } }; } }
+  const q = H.k.filter(q => q.g > 0 && !q.u && imHaus44_(S, q) && (q.s === 'p' || S.w.wende_) && Math.hypot(q.x - h.x, q.y - h.y) < 46).sort((a, b) => Math.hypot(a.x - h.x, a.y - h.y) - Math.hypot(b.x - h.x, b.y - h.y))[0];
+  if (q && S.w.decken_) return { id: 'decke_' + q.id + (S.w.wende_ ? 2 : ''), x: q.x, y: q.y, dauer: 1.1, takt: .5, knopf: 'UNTER DIE DECKE', b: 'hand', nach: () => { q.u = 1; if (q.w === 1) { q.w = 2; H.last = 'waffe'; fx(S, 'eisen', q.x, q.y); regie(S, 'pistole44'); } else fx(S, 'kleid', q.x, q.y); } };
+  if (nah(D.pumpe, 56) && H.wa < .8) return { id: 'pumpe_', x: D.pumpe[0], y: D.pumpe[1], dauer: 2, takt: .62, laut: 0, knopf: 'PUMPEN', b: 'tropfen', nach: () => { H.last = 'eimer'; fx(S, 'platsch44', ...D.pumpe); } };
+  for (const s of ['n', 's']) if (!H.lk[s] && nah(D.laken[s], 60)) return { id: 'laken_' + s, x: D.laken[s][0], y: D.laken[s][1], dauer: 1.8, takt: .5, knopf: 'LAKEN HOCH', b: 'heben', nach: () => { H.lk[s] = 1; fx(S, 'kleid', ...D.laken[s]); regie(S, 'laken44'); } };
+  return null;
+}
+function hinaus44_(S, T) { if (T.z === 'geht') return; T.z = 'geht'; T.i = T.weg.length - 2; const m = T.l[0], t = S.D.haus44.trupps[T.id].geht; if (t) S.rufe.push({ wer: m.id, t, zeit: S.t + .2, d: 1.4 + t.length * .06, wichtig: 1 }); }
+/* Der Griff an Bett oder Mantelkragen */
+const ziehbar44 = S => { const H = S.hs, h = S.held; return H.zieh ? H.k.find(q => q.id === H.zieh) : H.last ? null : H.k.filter(q => q.g > 0 && Math.hypot(q.x - h.x, q.y - h.y) < 52 && (S.w.betten_ || !q.bett)).sort((a, b) => Math.hypot(a.x - h.x, a.y - h.y) - Math.hypot(b.x - h.x, b.y - h.y))[0]; };
+function bettRuf(S) { const H = S.hs, q = ziehbar44(S); if (H.zieh) { H.zieh = ''; if (q) { fx(S, 'kleid', q.x, q.y); if (!q.bett && imHaus44_(S, q)) { q.bett = 1; q.stroh = 1; } } return; } if (q) { H.zieh = q.id; S.tut = ''; S.held.liegt = 0; fx(S, 'kleid', q.x, q.y); } }
+const hausFuss = (S, v) => { const H = S.hs, q = H.zieh && H.k.find(q => q.id === H.zieh); return q ? Math.min(v, q.bett ? 56 : 50) : H.last === 'eimer' ? Math.min(v, 78) : v; };
+/* Ein Schuss durchs Fenster: Linie von draußen bis zur ersten Wand */
+function quer44_(S, F, sa) {
+  const [x, y, s] = F, [nx, ny] = HAUSN_[s], o = zuf2(S) * 32, w = zuf2(S) * .2, dx = -nx * Math.cos(w) - ny * Math.sin(w), dy = -ny * Math.cos(w) + nx * Math.sin(w), X = x + ny * o, Y = y + nx * o; let l = 22; while (l < 330 && !S.karte.fest(X + dx * l, Y + dy * l)) l += 8;
+  const h = S.held, an = (q, r) => { const u = (q.x - X) * dx + (q.y - Y) * dy; return u > 0 && u < l && Math.abs((q.x - X) * dy - (q.y - Y) * dx) < r; }; fx(S, 'quer44', X, Y, { x0: X - dx * 260, y0: Y - dy * 260, x1: X + dx * l, y1: Y + dy * l }); if (S.hs.loch.length < 90) S.hs.loch.push([Math.round(X + dx * l), Math.round(Y + dy * l)]);
+  if (!h.tot && h.hoch > 9 && an(h, 11)) treffer(S, h, 1, { a: Math.atan2(dy, dx), x: h.x, y: h.y }); for (const q of S.hs.k) if (q.g > 0 && !sa.wer.includes(q.id) && an(q, 15)) { sa.wer.push(q.id); verletzt44_(S, q, .3); }
+}
+function verletzt44_(S, q, n) { q.g -= n; fx(S, 'wund', q.x, q.y, { a: 0 }); if (q.g > .02) { regie(S, 'bett44'); return; } q.g = 0; S.hs.leer++; if (S.hs.zieh === q.id) S.hs.zieh = ''; regie(S, 'leer44'); }
+function hausTick(S, E, dt) {
+  const H = S.hs, D = S.D.haus44, h = S.held, K = S.karte; if (h.tot || S.w.haus_ruhe_) return;
+  /* Ziehen: Wer gezogen wird, folgt wie an einem Seil und rutscht um die Ecken */
+  const z = H.zieh && H.k.find(q => q.id === H.zieh); if (z) { const d = Math.hypot(h.x - z.x, h.y - z.y); if (d > 34) { const s = Math.min(d - 34, 90 * dt), w = Math.atan2(h.y - z.y, h.x - z.x); for (const o of [0, .5, -.5, 1, -1, 1.4, -1.4]) { const X = z.x + Math.cos(w + o) * s, Y = z.y + Math.sin(w + o) * s; if (!K.fest(X, Y)) { z.x = X; z.y = Y; break; } } if (d > 96) H.zieh = ''; z.l += Math.min(d - 34, 90 * dt); if (z.l > 40) { z.l = 0; fx(S, z.bett ? 'schub44' : 'kriech', z.x, z.y); } const a = Math.atan2(h.y - z.y, h.x - z.x); z.a += winkel(a - z.a) * Math.min(1, dt * 6); }
+    if (!z.drin && imHaus44_(S, z)) { z.drin = 1; regie(S, 'hinein44'); } }
+  /* Wer draußen liegt und blutet, hat nicht ewig Zeit; Betten schieben sich nicht übereinander */
+  for (const q of H.k) { if (S.w.wasser_ && H.wa > 0 && q.g > 0 && q.g < .8 && H.zieh !== q.id && imFlur44_(S, q)) q.g = Math.min(.8, q.g + dt * .009); if (q.zeit && q.g > 0 && !imHaus44_(S, q)) { q.g -= dt / q.zeit; if (q.g <= 0) { q.g = 0; H.leer++; if (H.zieh === q.id) H.zieh = ''; regie(S, 'leer44'); } } if (q.id === H.zieh || !q.bett) continue; for (const p of H.k) { if (p === q || !p.bett || p.id === H.zieh) continue; const dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy); if (d > 31) continue; const s = (31 - d) * dt * 3 / (d || 1), X = q.x + (dx || .1) * s, Y = q.y + dy * s; if (!K.fest(X, Y)) { q.x = X; q.y = Y; } } }
+  if (H.uhr && H.uhr.t > 0) H.uhr.t = Math.max(0, H.uhr.t - dt);
+  /* Wasser: Der Arzt braucht es, und alle anderen auch */
+  if (S.w.wasser_) { H.wa = Math.max(0, H.wa - dt / 76); if (H.wa <= 0 && (H.dz -= dt) <= 0) { H.dz = 9; const l = H.k.filter(q => q.g > 0 && imHaus44_(S, q)); if (l.length) { const q = l[zuf(S) * l.length | 0]; q.g = Math.max(.1, q.g - .08); } regie(S, 'durst44'); } }
+  /* Bewaffnete im Haus */
+  let an = 0; for (const T of H.st) { const W = T.weg, F = D.fenster[T.f];
+    T.l.forEach((m, i) => { if (m.wart > 0) { m.wart -= dt; return; } const ziel = T.z === 'steht' ? null : W[Math.max(0, Math.min(W.length - 1, m.i))]; if (!ziel) { m.v = 0; m.lage = 'kniet'; m.hoch += (15 - m.hoch) * Math.min(1, dt * 6); drehe(m, Math.atan2(HAUSN_[F[2]][1], HAUSN_[F[2]][0]), dt, 6); return; } m.lage = 'steht'; m.hoch += (20 - m.hoch) * Math.min(1, dt * 6);
+      const letzter = T.z === 'kommt' && m.i === W.length - 1, X = ziel[0] + (letzter ? HAUSN_[F[2]][1] ? (i - .5) * 30 : 0 : 0), Y = ziel[1] + (letzter && HAUSN_[F[2]][0] ? (i - .5) * 30 : 0), d = Math.hypot(X - m.x, Y - m.y), v = Math.min(76, d * 6), a = Math.atan2(Y - m.y, X - m.x); if (d > 5) { m.x += Math.cos(a) * v * dt; m.y += Math.sin(a) * v * dt; drehe(m, a, dt, 8); m.v = v; m.weg += v * dt; m.schritt += v * dt / 25; const n = Math.floor(m.schritt); if (n !== m.letzt) { m.letzt = n; fx(S, 'schritt', m.x, m.y, { wer: m.id, v: 60, s: 0 }); } } else { m.v = 0; if (T.z === 'kommt') { if (letzter) m.da = 1; else m.i++; } else if (m.i > 0) m.i--; else m.fort = 1; } });
+    if (T.z === 'kommt' && T.l.every(m => m.da)) { T.z = 'steht'; T.s_ = 1.2; const t = D.trupps[T.id].will; if (t) S.rufe.push({ wer: T.l[0].id, t, zeit: S.t, d: 1.4 + t.length * .06, wichtig: 1 }); regie(S, 'steht_' + T.id); }
+    if (T.z === 'steht') { an++; if ((T.s_ -= dt) <= 0) { T.s_ = 1.5 + zuf(S); const [nx, ny] = HAUSN_[F[2]]; for (let i = 0; i < 3; i++) fx(S, 'schuss', F[0] - nx * 12, F[1] - ny * 12, { a: Math.atan2(ny, nx), ton: T.l[0].waffe === 'mosin' || T.l[0].waffe === 'k98' ? 'gewehr' : 'mg', w: T.l[0].waffe }); } if (H.f[F[2]]) H.fz[F[2]] -= dt * .5; }
+    for (const m of T.l) m.licht = hell(S, m.x, m.y, K.z(m.x, m.y) + m.hoch); if (T.z === 'geht' && T.l[0].i !== T.i && T.i >= 0) { for (const m of T.l) m.i = T.i; T.i = -1; } }
+  H.st = H.st.filter(T => T.l.some(m => !m.fort)); H.z = klemm(H.z + (an ? .026 * an : H.st.length ? 0 : -.022) * dt, 0, 1);
+  /* Salven: erst klirrt es, dann muss man weg sein vom Fenster */
+  for (const s of 'nswo') if (H.f[s] > 0 && (H.fz[s] -= dt * (H.lk[s] === 0 ? 1.7 : 1)) <= 0) { H.fz[s] = H.f[s] * (.8 + zuf(S) * .4); const l = D.fenster.map((q, i) => i).filter(i => D.fenster[i][2] === s), i = l[zuf(S) * l.length | 0]; H.sa.push({ i, t: 1.05, k: 5, wer: [] }); fx(S, 'glas44', D.fenster[i][0], D.fenster[i][1]); if (H.lk[s] === 1 && zuf(S) < .3) H.lk[s] = 0; }
+  for (const q of H.sa) if ((q.t -= dt) <= 0 && q.k > 0) { q.t = .13; q.k--; quer44_(S, D.fenster[q.i], q); if (q.k === 0) regie(S, 'salve44'); } H.sa = H.sa.filter(q => q.k > 0);
+  /* Gilt das Haus als Stellung, kommt eine Granate: Es pfeift, dann trifft sie den Raum, aus dem geschossen wurde */
+  if (H.z >= 1 && !H.gr) { const T = H.st.find(T => T.z === 'steht'), F = D.fenster[T ? T.f : zuf(S) * D.fenster.length | 0], R = D.raeume.find(r => imKasten_(r, F[0], F[1], 20)) || D.raeume[0]; H.gr = { t: 1.7, x: (R[0] + R[2]) / 2 + zuf2(S) * 40, y: (R[1] + R[3]) / 2 + zuf2(S) * 60, r: R }; fx(S, 'heult', H.gr.x, H.gr.y); }
+  if (H.gr && (H.gr.t -= dt) <= 0) { const G = H.gr; H.gr = null; H.z = .35; H.treff++; fx(S, 'knall', G.x, G.y, { b: 'mills', r: 60 }); blitz(S, G.x, G.y, 30, 1, 300, .2); for (const q of H.k) if (q.g > 0 && imKasten_(G.r, q.x, q.y)) verletzt44_(S, q, Math.hypot(q.x - G.x, q.y - G.y) < 70 ? .7 : .4); if (imKasten_(G.r, h.x, h.y)) treffer(S, h, Math.hypot(h.x - G.x, h.y - G.y) < 70 ? 3 : 1, { a: Math.atan2(h.y - G.y, h.x - G.x), x: G.x, y: G.y }); for (const T of H.st) if (T.z === 'steht') hinaus44_(S, T); regie(S, 'granate44'); if (H.treff >= 3) { S.w.haus_ruhe_ = 1; hauszaehlt_(S); S.aus = 'getroffen'; } }
+  /* Reden: bei jedem Takt ein anderer Satz */
+  if (S.tut.startsWith('reden_')) { const T = H.st.find(T => 'reden_' + T.id === S.tut), n = Math.floor((S.werk[S.tut] || 0) / 1.5) + 1; if (T && T.r_ !== n) { T.r_ = n; const l = D.reden[T.s], t = l[H.rn++ % l.length]; S.rufe = S.rufe.filter(q => q.wer !== 'held'); S.rufe.push({ wer: 'held', t, zeit: S.t, d: 1.45, wichtig: 1 }); } }
+}
+function hauszaehlt_(S) { const H = S.hs; for (const m of ['haus_alle', 'haus_viele', 'haus_wenige', 'haus_matz']) delete S.w[m]; const weg = H.leer + H.geholt; S.w[weg === 0 ? 'haus_alle' : weg < 4 ? 'haus_viele' : 'haus_wenige'] = 1; const m = H.k.find(q => q.id === 'matz44'); if (m && m.g > 0 && imHaus44_(S, m)) S.w.haus_matz = 1; }
+Object.assign(GERAETWENN, {
+  drin44: (S, r) => S.hs.k.some(q => q.id === r[0] && imHaus44_(S, q) && S.hs.zieh !== q.id), decken44: (S, r) => !S.hs.k.some(q => q.s === r[0] && q.w === 1 && q.g > 0) && S.hs.last !== 'waffe', uhraus44: S => !!S.hs.uhr && S.hs.uhr.t <= 0, leer44: S => !S.hs.st.some(T => T.z !== 'geht'),
+  versorgt44: S => !S.hs.k.some(q => q.g > 0 && (!imHaus44_(S, q) || S.hs.zieh === q.id)),
+  flur44: (S, r) => S.hs.k.filter(q => q.g > 0 && imFlur44_(S, q)).length >= +r[0], krank44: (S, r) => krank44(S, r[0]) >= +r[1],
+});
+Object.assign(GERAETTU, {
+  uhr44: (S, r, t) => { S.hs.uhr = { t: +r[0], n: r.slice(1).join(' ') }; }, feuer44: (S, r) => { S.hs.f[r[0]] = +r[1]; S.hs.fz[r[0]] = Math.min(S.hs.fz[r[0]], +r[1] * .5 + 1); }, wasser44: (S, r) => { S.hs.wa = +r[0]; }, verstreut44: (S, r) => streut44_(S, r[0]),
+  trupp44: (S, r) => { const D = S.D.haus44.trupps[r[0]], H = S.hs; if (H.st.some(T => T.id === r[0])) return; H.st.push({ id: r[0], s: D.s, f: D.fenster, weg: D.weg, z: 'kommt', i: 0, l: D.leute.map((o, i) => { const id = o.id + '_' + S.leute.length; return Object.assign(neuerMensch(S, { hs44: 1, seite: 'd', leise: 1, nr: S.leute.length, x: D.weg[0][0] + i * 22, y: D.weg[0][1], a: 0, i: 1, wart: i * .5, letzt: 0, ...o, gewehr: o.waffe, id })); }) }); S.D.stimmen && D.leute.forEach((o, i) => { S.D.stimmen[H.st.at(-1).l[i].id] ??= [o.n || 'Einer mit Gewehr']; }); },
+  raus44: (S, r) => { for (const T of S.hs.st) if (T.id === r[0] || r[0] === 'alle') hinaus44_(S, T); }, bringt44: (S, r) => { const q = S.D.haus44.kranke.find(q => q.id === r[0]); if (q && !S.hs.k.some(k => k.id === r[0])) S.hs.k.push({ g: 1, w: 0, u: 0, l: 0, ...q }); },
+  holt44: (S, r) => { const q = S.hs.k.find(q => q.id === r[0]); if (q && q.g > 0) { q.g = 0; S.hs.geholt++; if (S.hs.zieh === q.id) S.hs.zieh = ''; } }, hauszaehlt: S => hauszaehlt_(S),
+  decken44: (S, r) => { const H = S.hs; delete S.w.fund_; delete S.w.fund2_; const l = H.k.filter(q => q.s === r[0] && q.w === 1 && q.g > 0); for (const q of l) { q.g = 0; q.w = 2; H.geholt++; if (H.zieh === q.id) H.zieh = ''; } if (l.length) S.w.fund_ = 1; if (l.length > 1) S.w.fund2_ = 1; },
+});
 /* ===== AM STEUER, VON OBEN: ein Lastwagen unter Jagdbombern (seit 1944) =====
    Ein Opel Blitz auf offener Straße, darüber zwei bis vier Jagdbomber. Ohne Browser lauffähig; das Bild steht in 19-zjabobild.js.
      jabo { a (Richtung am Anfang), leute (so viele sitzen hinten), dach [[x0, y0, x1, y1], …] (Scheunen, in die man hineinfährt), wracks [[x, y], …] (neben ihnen hält man einen stehenden Wagen für noch eines), graben (so weit neben der Straße liegt man) }
@@ -1814,7 +1895,7 @@ const TONFX = {
   wund: () => { snd('hitP', { v: .5 }); snd('crunch', { v: .4 }); }, treffer: (S, f) => klang(S, 'crunch', f.x, f.y, { v: .4, r: 1.3, weit: 600 }), faellt: (S, f) => klang(S, 'k2_schritt', f.x, f.y, { r: .5, v: 1.2 }), dreck: (S, f) => klang(S, 'k2_schritt', f.x, f.y, { r: .62, v: .7, weit: 300 }), splitter: (S, f) => klang(S, 'k2_schnitt', f.x, f.y, { r: .7, v: .5, weit: 420 }), alarm: (S, f) => { if (S.D.ohne) klang(S, 'k2_trill', f.x, f.y, { weit: 1200, v: .9 }); },
 };
 /* Dauerton im Hafen: die Kohlenwinde, je nach Entfernung */
-function hafenton(S) { if (S.lf) feldton(S); if (S.ru) storchton(S); if (S.wr) warnTon(S); if (S.ba) bandTon(S); if (S.wg) wegTon(S); if (S.jb) jaboTon(S); else if (S.wa) { const h = S.held, W = S.wa; lp('b_wagen', 'k2_wagen', { v: A.pause ? 0 : .35 + .3 * klemm(h.v / 200, 0, 1), r: .62 + h.v / 260, lp: 700 + h.v * 9 }); if (W.f) lp('b_wagen2', 'k2_wagen', { v: A.pause || !W.f.an ? 0 : klemm(1 - Math.hypot(W.f.x - h.x, W.f.y - h.y) / 620, 0, 1) * .5, r: .95, lp: 1100 }); } if (S.lied) lp('b_bomber', 'k2_bomber', { v: A.pause ? 0 : S.w.keller_ && !S.w.nord_ ? (S.war.k4 !== undefined && !S.w.montag_keller ? 0 : .5) : S.w.brumm_ ? .7 : 0, r: 1, lp: S.w.keller_ ? 240 : 1400 }); if (S.fl) { const F = S.fl; lp('b_motor', 'k2_motor', { v: A.pause || !F.an ? 0 : klemm(1.1 - Math.abs(F.l) / 1000, 0, 1) * .9, r: F.l < 0 ? 1.06 : .92, lp: 600 + klemm(1 - Math.abs(F.l) / 900, 0, 1) * 5000 }); } if (S.brand) { let v = 0; for (const b of S.brand) { const [a, , c] = S.D.karte.kasten[b.k], y = S.D.karte.kasten[b.k][1]; v = Math.max(v, Math.min(1, b.t * .15) * klemm(1.05 - Math.hypot((a + c) / 2 - S.held.x, y - S.held.y) / 760, 0, 1)); } lp('b_feuer', 'k2_feuer', { v: A.pause ? 0 : v, lp: 500 + v * 5000 }); }  let v = 0; const q = { bahn: 0, leier: 0, ticken: 0, klavier: 0, harmonika: 0 }; (S.wi || []).forEach((w, i) => { const [x, y, r, , , art] = S.D.winden[i]; if (art in q) q[art] = Math.max(q[art], w.an ? klemm(1.15 - Math.hypot(x - S.held.x, y - S.held.y) / (r * 1.5), 0, 1) : 0); else if (w.an) { v = Math.max(v, klemm(1.1 - Math.hypot(x - S.held.x, y - S.held.y) / 1100, 0, 1)); } }); lp('b_winde', 'k2_winde', { v: A.pause ? 0 : v * .7, lp: 900 + v * 2600 }); if (S.wi?.some((_, i) => S.D.winden[i][5] in q)) for (const k in q) lp('b_' + k, 'k2_' + k, { v: A.pause ? 0 : q[k] * (k === 'harmonika' ? .34 : .75), lp: k === 'harmonika' ? 1300 : 700 + q[k] * 4200 }); }
+function hafenton(S) { if (S.lf) feldton(S); if (S.ru) storchton(S); if (S.wr) warnTon(S); if (S.ba) bandTon(S); if (S.wg) wegTon(S); if (S.hs) hausTon(S); if (S.jb) jaboTon(S); else if (S.wa) { const h = S.held, W = S.wa; lp('b_wagen', 'k2_wagen', { v: A.pause ? 0 : .35 + .3 * klemm(h.v / 200, 0, 1), r: .62 + h.v / 260, lp: 700 + h.v * 9 }); if (W.f) lp('b_wagen2', 'k2_wagen', { v: A.pause || !W.f.an ? 0 : klemm(1 - Math.hypot(W.f.x - h.x, W.f.y - h.y) / 620, 0, 1) * .5, r: .95, lp: 1100 }); } if (S.lied) lp('b_bomber', 'k2_bomber', { v: A.pause ? 0 : S.w.keller_ && !S.w.nord_ ? (S.war.k4 !== undefined && !S.w.montag_keller ? 0 : .5) : S.w.brumm_ ? .7 : 0, r: 1, lp: S.w.keller_ ? 240 : 1400 }); if (S.fl) { const F = S.fl; lp('b_motor', 'k2_motor', { v: A.pause || !F.an ? 0 : klemm(1.1 - Math.abs(F.l) / 1000, 0, 1) * .9, r: F.l < 0 ? 1.06 : .92, lp: 600 + klemm(1 - Math.abs(F.l) / 900, 0, 1) * 5000 }); } if (S.brand) { let v = 0; for (const b of S.brand) { const [a, , c] = S.D.karte.kasten[b.k], y = S.D.karte.kasten[b.k][1]; v = Math.max(v, Math.min(1, b.t * .15) * klemm(1.05 - Math.hypot((a + c) / 2 - S.held.x, y - S.held.y) / 760, 0, 1)); } lp('b_feuer', 'k2_feuer', { v: A.pause ? 0 : v, lp: 500 + v * 5000 }); }  let v = 0; const q = { bahn: 0, leier: 0, ticken: 0, klavier: 0, harmonika: 0 }; (S.wi || []).forEach((w, i) => { const [x, y, r, , , art] = S.D.winden[i]; if (art in q) q[art] = Math.max(q[art], w.an ? klemm(1.15 - Math.hypot(x - S.held.x, y - S.held.y) / (r * 1.5), 0, 1) : 0); else if (w.an) { v = Math.max(v, klemm(1.1 - Math.hypot(x - S.held.x, y - S.held.y) / 1100, 0, 1)); } }); lp('b_winde', 'k2_winde', { v: A.pause ? 0 : v * .7, lp: 900 + v * 2600 }); if (S.wi?.some((_, i) => S.D.winden[i][5] in q)) for (const k in q) lp('b_' + k, 'k2_' + k, { v: A.pause ? 0 : q[k] * (k === 'harmonika' ? .34 : .75), lp: k === 'harmonika' ? 1300 : 700 + q[k] * 4200 }); }
 /* ===== ZU FUSS: Schirm =====
    Kamera, Zeichnen, Anzeigen und Steuerung. Linker Daumen geht (Ausschlag ist das Tempo), rechter Daumen zielt, Loslassen schießt.
    Knöpfe unten am Bildrand. Am Rechner: WASD oder Pfeile, Umschalt läuft, Maus zielt, Loslassen schießt, Leertaste legt sich hin, E Egon, F Feuerschutz, G Handgranate, V Verband.
@@ -1862,9 +1943,9 @@ function bild(S, dt) {
   const Z = zoneVon(S, h.x, h.y) || [0, 0, K.w, K.h], in_ = (v, a, b) => a > b ? (a + b) / 2 : klemm(v, a, b), kx = in_(zx, Z[0] + w / 2, Z[2] - w / 2), ky = in_(zy, Z[1] + o - 30, Z[3] - (hh - o) + 90); if (A.sprung) { A.sprung = 0; A.k.x = kx; A.k.y = ky; } A.k.x += (kx - A.k.x) * Math.min(1, dt * 4.5); A.k.y += (ky - A.k.y) * Math.min(1, dt * 4.5); A.bebt = Math.max(0, A.bebt - dt * 2.2); const bx = Math.sin(A.uhr * 71) * A.bebt * 7, by = Math.cos(A.uhr * 83) * A.bebt * 7, x0 = A.k.x - w / 2 + bx, y0 = A.k.y - o + by;
   g.save(); g.translate(0, -XT); A.boden.zeig(g, S, x0, y0, w, hh, W, VH()); g.restore();
   g.save(); g.translate(240, 400); g.scale(A.zoom, A.zoom); g.translate(-A.k.x - bx, -A.k.y - by); const da_ = (x, y, r = 60) => x > x0 - r && x < x0 + w + r && y > y0 - r && y < y0 + hh + r;
-  spuren(S); if (S.bw) buecherBild(S); if (S.D.tuecher) tuecherBild(S); if (S.heb) truemmerBild(S); if (S.lied) reiheBild(S); if (S.gt || S.eb) geraetBild(S); if (S.ka || S.sl) kaltBild(S); if (S.me) mengeBild(S); if (S.lf) mondBild(S); if (S.mi) minenBild(S); if (S.ru) ruheBild(S); if (S.si) stilleBild(S); if (S.ha) haltungBild(S); if (S.wr) warnBild(S); if (S.ba) bandBild(S); if (S.wg) wegBild(S); strahlBild(S); dinge(S); for (const q of S.laut) if (!q.eigen || q.r > 60) ring(S, q);
+  spuren(S); if (S.bw) buecherBild(S); if (S.D.tuecher) tuecherBild(S); if (S.heb) truemmerBild(S); if (S.lied) reiheBild(S); if (S.gt || S.eb) geraetBild(S); if (S.ka || S.sl) kaltBild(S); if (S.me) mengeBild(S); if (S.lf) mondBild(S); if (S.mi) minenBild(S); if (S.ru) ruheBild(S); if (S.si) stilleBild(S); if (S.ha) haltungBild(S); if (S.wr) warnBild(S); if (S.ba) bandBild(S); if (S.wg) wegBild(S); if (S.hs) hausBild(S); strahlBild(S); dinge(S); for (const q of S.laut) if (!q.eigen || q.r > 60) ring(S, q);
   for (const m of S.leute) if (m.tot && da_(m.x, m.y) && (m.ki || m === h)) figur(S, m); if (S.egon.da && !S.egon.fort) figur(S, S.egon); if (S.mit && !S.mit.fort) figur(S, S.mit); if (S.kam) for (const m of S.kam) if (!m.fort && da_(m.x, m.y)) figur(S, m); if (S.gspur) for (const m of S.leute) if ((m.gast || m.los) && !m.fort && da_(m.x, m.y)) figur(S, m); for (const m of S.leute) if (m.ki && da(m) && m.sicht > .02 && da_(m.x, m.y)) figur(S, m); if (S.wa) wagenSzene(S); else if (!h.tot) figur(S, h);
-  if (S.D.zugbahn) hochbahn(S); zielkegel(S); geschosse(S, dt); teilchen(S, dt); leuchten(S); lagenOben(S, dt, da_); if (S.lf) mondOben(S); if (S.ru) ruheOben(S); if (S.si) stilleOben(S, dt); if (S.ha) haltungOben(S); if (S.wr) warnOben(S); if (S.ba) bandOben(S, dt); if (S.wg) wegOben(S, dt); if (S.jb) jaboOben(S, dt); g.restore(); if (S.D.zonen) lagenRand(S); if (S.bw) buecherZeichen(S); if (S.lied) reiheZeichen(S, dt); if (S.gt || S.D.ruf) geraetZeichen(S); if (S.D.schnee) kaltOben(S, dt); if (S.si) stilleZeichen(S); koepfe(S); if (S.si) lippenLesen_(S); rufe(S);
+  if (S.D.zugbahn) hochbahn(S); zielkegel(S); geschosse(S, dt); teilchen(S, dt); leuchten(S); lagenOben(S, dt, da_); if (S.lf) mondOben(S); if (S.ru) ruheOben(S); if (S.si) stilleOben(S, dt); if (S.ha) haltungOben(S); if (S.wr) warnOben(S); if (S.ba) bandOben(S, dt); if (S.wg) wegOben(S, dt); if (S.hs) hausOben(S, dt); if (S.jb) jaboOben(S, dt); g.restore(); if (S.D.zonen) lagenRand(S); if (S.bw) buecherZeichen(S); if (S.lied) reiheZeichen(S, dt); if (S.gt || S.D.ruf) geraetZeichen(S); if (S.D.schnee) kaltOben(S, dt); if (S.si) stilleZeichen(S); koepfe(S); if (S.si) lippenLesen_(S); rufe(S);
 }
 /* Die Hochbahn: drei gelbe Wagen mit hellen Fenstern fahren über den Viadukt, solange man sie hört */
 function hochbahn(S) {
@@ -1876,7 +1957,7 @@ const LANG_ = { mauser: 'enfield' }; // sieht von oben aus wie das englische Gew
 function figur(S, m) {
   if (m.last) zeltbahn(S, m);
   const l = klemm((m.tot ? m.licht = misch(m.licht ?? .2, hell(S, m.x, m.y, 8 + boden(S, m)), .1) : m.licht ?? .2) * 1.15 + .08, 0, 1); g.globalAlpha = m.ki && !m.tot ? m.sicht : 1; if (!m.tot) schatten(g, S, m);
-  mensch(g, m, { wer: m.tracht || (m.ki ? 'b' : m.id), l, t: S.t, tot: m.tot, waffe: m.ki ? LANG_[m.waffe] || m.waffe : S.D.ohne ? m.gewehr || 0 : m.kam ? m.aus ? 0 : 'enfield' : m.id === 'held' ? m.zieht || m.traegt || S.tut ? 0 : LANG_[m.waffe] || 'p08' : m.feuert ? 'mg14' : 0, zielt: S.D.ohne ? 0 : m.ki ? m.zustand === 'kampf' : m.kam ? m.hoch > 12 : !!m.zielt, haende: m.zustand === 'haende', haelt: m.zieht || m.traegt || m.last || m === S.held && S.tut, wurf: m.wurf ? S.t - m.wurf : 9 }); if (m.traegt) stapelBild(S, m); g.globalAlpha = 1;
+  mensch(g, m, { wer: m.tracht || (m.ki ? 'b' : m.id), l, t: S.t, tot: m.tot, waffe: m.ki ? LANG_[m.waffe] || m.waffe : S.D.ohne ? m.gewehr || 0 : m.kam ? m.aus ? 0 : 'enfield' : m.id === 'held' ? m.zieht || m.traegt || S.tut ? 0 : LANG_[m.waffe] || 'p08' : m.feuert ? 'mg14' : 0, zielt: S.D.ohne ? 0 : m.ki ? m.zustand === 'kampf' : m.kam ? m.hoch > 12 : !!m.zielt, haende: m.zustand === 'haende', haelt: m.zieht || m.traegt || m.last || m === S.held && S.hs?.zieh || m === S.held && S.tut, wurf: m.wurf ? S.t - m.wurf : 9 }); if (m.traegt) stapelBild(S, m); g.globalAlpha = 1;
   if (m === S.held && m.zieht) { const e = S.egon, a = Math.atan2(e.y - m.y, e.x - m.x); g.strokeStyle = '#0f0e0d'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(m.x + Math.cos(a) * 14, m.y + Math.sin(a) * 14); g.lineTo(e.x - Math.cos(a) * 8, e.y - Math.sin(a) * 8); g.stroke(); }
 }
 /* Was jemand hinter sich herzieht, liegt unter einer Zeltbahn */
@@ -1914,7 +1995,7 @@ function geschosse(S, dt) { for (const q of S.kugeln) { const c = Math.cos(q.a),
 /* Aus Ereignissen werden Teilchen und Töne */
 function fxAus(S) {
   for (const f of S.fx) { if (!S.si) TONFX[f.art]?.(S, f); const T = A.teile, R = Math.random, l = hell(S, f.x, f.y, boden(S, f) + 15), auf = (n, o) => { for (let i = 0; i < n; i++) T.push(o(i)); }, d = Math.hypot(f.x - S.held.x, f.y - S.held.y);
-    if (S.lied) reiheFx(S, f, auf, R); if (S.wa) wagenFx(S, f, auf, R); if (S.si) stilleFx(S, f, auf, R); if (S.ha) haltungFx(S, f, auf, R); if (S.ba) bandFx(S, f);
+    if (S.lied) reiheFx(S, f, auf, R); if (S.wa) wagenFx(S, f, auf, R); if (S.si) stilleFx(S, f, auf, R); if (S.ha) haltungFx(S, f, auf, R); if (S.ba) bandFx(S, f); if (S.hs) hausFx(S, f, auf, R);
     if (f.art === 'schritt' || f.art === 'kriech') { const m = S.leute.find(q => q.id === f.wer); if (m && (m.sicht === undefined || m.sicht > .3)) { const q = f.art === 'kriech' ? 0 : m.letzt % 2 ? 4 : -4; A.spuren.push([f.x - Math.sin(m.a) * q, f.y + Math.cos(m.a) * q, m.a]); if (A.spuren.length > (S.D.schnee ? 640 : 260)) A.spuren.shift(); } }
     else if (f.art === 'schuss') { T.push({ a: 'feuer', x: f.x, y: f.y, w: f.a, t: 0, d: .07, g: f.w === 'p08' || f.w === 'webley' ? .8 : 1.15 }); auf(3, () => ({ a: 'rauch', x: f.x, y: f.y, vx: Math.cos(f.a) * 26 + (R() - .5) * 14, vy: Math.sin(f.a) * 26 + (R() - .5) * 14, r: 3, w: 12, t: 0, d: .8 + R() * .5, l })); if (f.wer === 'held') A.bebt = Math.max(A.bebt, .22); }
     else if (f.art === 'dreck' || f.art === 'splitter') auf(6, () => { const a = f.a + Math.PI + (R() - .5) * 1.7, v = 30 + R() * 90; return { a: 'korn', x: f.x, y: f.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 1 + R() * 1.6, t: 0, d: .3 + R() * .3, l, h: f.art === 'splitter' }; });
@@ -1966,6 +2047,7 @@ function blaseBild(t, eng, name) {
 function knoepfe() {
   const S = A.S, h = S.held, e = S.egon, y = unten() - 66, o = [], nah = abst(h, e) < NAH, tut = arbeitHier(S); if (S.aus) return o; if (tut) o.push(['arbeit', S.tut ? 'AUFHÖREN' : tut.knopf, tut.b, 1]); if (S.jb) { if (!S.jb.brennt) o.push(['duck', S.jb.raus ? 'AUFSITZEN' : 'RAUS!', S.jb.raus ? 'hoch' : 'runter', S.jb.raus]); } else if (S.wa) { const W = S.wa; if (!W.gast && !S.w.leer_) o.push(['duck', W.duck ? 'KÖPFE HOCH' : 'KÖPFE RUNTER', 'koepfe', W.duck]); o.push(['lampe', W.licht ? 'LICHT AUS' : 'LICHT AN', 'lampe', !W.licht], ['hupe', 'HUPE', 'hupe', W.hupe > 0]); } else if (!S.D.brav) o.push(['runter', h.liegt ? 'AUF' : 'HINLEGEN', h.liegt ? 'hoch' : 'runter', h.liegt]); if (e.da && !e.fort) o.push(['egon', h.zieht ? 'LOSLASSEN' : nah ? `${(S.D.egon.n || 'Egon').toUpperCase()} ZIEHEN` : e.folgt ? 'BLEIB' : 'KOMM', 'egon', h.zieht || nah && !h.zieht && S.t < 60]);
   if (S.sl && (S.sl.an || Math.hypot(S.sl.x - h.x, S.sl.y - h.y) < 66 && !h.traegt)) o.push(['egon', S.sl.an ? 'LOSLASSEN' : 'ZIEHEN', 'schlitten', S.sl.an]);
+  if (S.hs) hausKnopf(S, o);
   if (S.gspur && gaeste(S).length && !S.D.brav) o.push(['zug', S.gfolgt ? 'WARTET' : 'KOMMT', 'egon', !S.gfolgt]);
   if (S.lied) o.push(['lied', S.lied.an ? 'STILL' : S.D.reihe.knopf || 'SINGEN', 'lied', S.lied.an]);
   if (S.ha) haltungKnoepfe(S, o); if (S.ba) bandKnoepfe(S, o); if (S.D.ruf && (!S.D.ruf.wenn || S.D.ruf.wenn.split(' & ').every(q => wahrheit(S, q)))) o.push(['ruf', S.D.ruf.knopf, 'ruf', 0]); if (S.mi && S.w.faden_) o.push(['klopf', 'KLOPFEN', 'horchstab', S.mi.kt > .3]); if (S.ru?.geht && S.ru.an && !S.ru.ziel && (S.ru.arm || abst(h, S.ru.g) < 58)) o.push(['egon', S.ru.arm ? 'LOSLASSEN' : 'AM ARM', 'egon', S.ru.arm]); if (S.lf?.morse) o.push(['kurz', 'KURZ', 'kurz', 0], ['lang', 'LANG', 'lang', 0]);
@@ -2204,7 +2286,7 @@ function maschine(S) {
 function lagenRand(S) { const Z = zoneVon(S, S.held.x, S.held.y); if (!Z) return; const [ax, ay] = schirm(Z[0], Z[1]), [bx, by] = schirm(Z[2], Z[3]); g.fillStyle = '#0b0b0c'; if (ay > -XT) g.fillRect(-2, -XT, W + 4, ay + XT); if (by < H + XB) g.fillRect(-2, by, W + 4, H + XB - by); if (ax > 0) g.fillRect(-2, -XT, ax + 2, VH()); if (bx < W) g.fillRect(bx, -XT, W - bx + 2, VH()); }
 /* Zählwerk, Gefolge, Blut */
 function lagenAnzeige(S) {
-  if (S.hspur) spitzelAnzeige(S); if (S.me) mengeOben(S); if (S.lf) mondZeichen(S); if (S.mi) minenOben(S); if (S.ru) ruheZeichen(S); if (S.ha) haltungAnzeige(S); if (S.wr) warnAnzeige(S); if (S.ba) bandAnzeige(S); if (S.wg) wegAnzeige(S); const o = oben(); if (S.D.zaehl?.worte) { if (S.z.an) { const n = S.z.n, r = n > 4; W2.schreib(S.D.zaehl.kopf || 'Sie sind', 466, o + 74, 13, 'jost', '#b8a888', 'right'); W2.schreib(S.D.zaehl.worte[n][0], 466, o + 94, 20 * (r ? 1 + .04 * Math.sin(S.t * 7) : 1), 'jost', S.z.halt > 0 ? '#d9b878' : r ? '#d9674a' : BLASS, 'right', 800); } } else if (S.z && (S.z.an || S.z.n)) { const n = S.z.n, r = n > 79, p = r ? 1 + .06 * Math.sin(S.t * 7) : 1; W2.schreib(String(n), 466, o + 88, 46 * p, 'jost', S.z.halt > 0 ? '#8f8a7c' : r ? '#d9674a' : BLASS, 'right', 800); W2.schreib(S.z.halt > 0 ? 'er horcht' : 'von hundert', 466, o + 104, 13, 'jost', '#b8a888', 'right'); }
+  if (S.hspur) spitzelAnzeige(S); if (S.me) mengeOben(S); if (S.lf) mondZeichen(S); if (S.mi) minenOben(S); if (S.ru) ruheZeichen(S); if (S.ha) haltungAnzeige(S); if (S.wr) warnAnzeige(S); if (S.ba) bandAnzeige(S); if (S.wg) wegAnzeige(S); if (S.hs) hausAnzeige(S); const o = oben(); if (S.D.zaehl?.worte) { if (S.z.an) { const n = S.z.n, r = n > 4; W2.schreib(S.D.zaehl.kopf || 'Sie sind', 466, o + 74, 13, 'jost', '#b8a888', 'right'); W2.schreib(S.D.zaehl.worte[n][0], 466, o + 94, 20 * (r ? 1 + .04 * Math.sin(S.t * 7) : 1), 'jost', S.z.halt > 0 ? '#d9b878' : r ? '#d9674a' : BLASS, 'right', 800); } } else if (S.z && (S.z.an || S.z.n)) { const n = S.z.n, r = n > 79, p = r ? 1 + .06 * Math.sin(S.t * 7) : 1; W2.schreib(String(n), 466, o + 88, 46 * p, 'jost', S.z.halt > 0 ? '#8f8a7c' : r ? '#d9674a' : BLASS, 'right', 800); W2.schreib(S.z.halt > 0 ? 'er horcht' : 'von hundert', 466, o + 104, 13, 'jost', '#b8a888', 'right'); }
   if (S.gspur && S.D.gruppenwort && !S.D.brav && (gaeste(S).length || S.heil && S.D.gruppenwort[1])) { const n = gaeste(S).length; W2.schreib(`${S.D.gruppenwort[0]} ${n}${S.D.gruppenwort[1] ? `, ${S.D.gruppenwort[1]} ${S.heil}` : ''}`, 14, o + 94, 14.5, 'jost', '#d9b878', 'left', 800); }
   const h = S.held; for (const m of S.leute) if (m.ki && m.blut !== undefined && !m.fort && !m.ruhig && (m.gemerkt > S.t - 3 || abst(m, h) < 260) && S.war[S.D.blutab] !== undefined) { const [x, y] = schirm(m.x, m.y); if (y < o + 70 || y > unten() - 80) continue; g.fillStyle = 'rgba(14,12,10,.75)'; g.fillRect(x - 21, y - 32, 42, 7); g.fillStyle = m.blut < 35 ? '#c04a30' : m.blut < 60 ? '#b98d52' : BLASS; g.fillRect(x - 20, y - 31, 40 * m.blut / 100, 5); }
 }
@@ -3548,6 +3630,88 @@ function wegAnzeige(S) {
 }
 function wegTon(S) { const Q = S.wg, d = Math.hypot(S.held.x - 555, S.held.y - 2745), v = Q.an && !A.pause ? klemm(1.05 - d / 3600, .2, 1) : 0; lp('b_tango', 'k2_tango44', { v: v * .8, r: 1, lp: 900 + 3400 * klemm(1 - d / 2600, 0, 1), tc: .1 }); if (S.wi?.[0]?.an && !A.pause && S.t > (A.bu44 || 0)) { A.bu44 = S.t + .9 + Math.random() * 1.1; klang(S, 'k2_buechse44', 610, 716, { weit: 1100, v: .8, rj: .08 }); } if (Q.an !== A.pl44) { A.pl44 = Q.an; if (S.t > .6) snd('k2_schnitt', { v: .35, r: .5, far: klemm(d / 2600, 0, .9) }); } }
 Object.assign(TONFX, { ruf44: () => snd('k2_kriech', { v: .4, r: 1.8 }) });
+/* ===== ZU FUSS: Bilder aus einem Spital mit zwei Türen, Drvar, Mai 1944 =====
+   Neun Eisenbetten in zwei Schulzimmern, ein Waschkessel, zwei Laken mit rotem Kreuz. Regeln in 09-zhaus.js */
+const fall44_ = { mantel: '#5d6650', arm: '#687159', hose: '#54594e', kopf: '#4e5546', haut: '#b2947a', stahl: 1, gurt: '#1f1a15', extra(k, c, INK) { for (const [x, y, w, f] of [[-5, 4, .4, '#3f4a38'], [-3, -5, -.3, '#7a6a48'], [2, 2, 1, '#3f4a38'], [-6, -1, .8, '#7a6a48']]) { k.fillStyle = c(f); k.beginPath(); k.ellipse(x, y, 2.6, 1.5, w, 0, 7); k.fill(); } } };
+const part44_ = { mantel: '#6d6248', arm: '#796d52', hose: '#4d483c', kopf: '#5a5f48', haut: '#b2947a', gurt: '#4a3626', muetze: 1, extra(k, c) { k.fillStyle = c('#a3301f'); k.beginPath(); k.arc(6.6, 0, 1.5, 0, 7); k.fill(); } };
+Object.assign(TRACHT, {
+  held44h: { mantel: '#5f6b78', arm: '#6b7785', hose: '#4e5862', kopf: '#a9a294', haut: '#b79a7c', kragen: '#c9a54a' },
+  pinto44: { mantel: '#d6cfbc', arm: '#4d4a52', hose: '#d6cfbc', kopf: '#3a3230', haut: '#c3a083', helmform: 'knoten', extra(k, c, INK, glied) { glied([[-6, -3], [-9, 0], [-6, 3]], 1.6, '#e8e2d0'); k.fillStyle = c('#8f4a3a'); k.beginPath(); k.ellipse(3.4, 3, 2.4, 1.6, .4, 0, 7); k.fill(); } },
+  milka44: { mantel: '#5e523e', arm: '#6a5d47', hose: '#7d4a3c', kopf: '#4a3324', haut: '#caa98b', klein: 1, extra: zopf_ },
+  fall44a: fall44_, fall44b: { ...fall44_, mantel: '#666a52', arm: '#71765c', kopf: '#575d4c' }, fall44c: { ...fall44_, mantel: '#58614c', arm: '#636c56', kopf: '#485040' }, such44: { ...fall44_, stahl: 0, muetze: 1, kopf: '#5a5f55' },
+  part44a: part44_, part44b: { ...part44_, mantel: '#5a6057', arm: '#666c62', kopf: '#4a3324', muetze: 0, helmform: 'knoten' }, part44c: { ...part44_, mantel: '#77705a', arm: '#837b64', hose: '#565c62' }, komesar44: { ...part44_, mantel: '#5d6154', arm: '#686c5e', kopf: '#4f5344' },
+});
+Object.assign(KASTEN, {
+  /* Der gemauerte Herd mit dem Waschkessel, darin kochen Binden */
+  kessel44(k, [a, b, c, d], { INK, voll, rand, flaeche, rund, R }) { voll(a, b, c, d, '#8d8672'); for (let y = b + 2; y < d - 4; y += 7) for (let x = a + 2 + (y % 2) * 4; x < c - 8; x += 12) voll(x, y, x + 10.6, y + 5.6, R() < .5 ? '#9a917a' : '#827a66'); rand(a, b, c, d, 2.6); const x = (a + c) / 2, y = (b + d) / 2; flaeche(k, rund(x, y, 17, 16, 18), INK); flaeche(k, rund(x, y, 14.6, 13.6, 18), '#5a5f60'); flaeche(k, rund(x, y, 12, 11, 16), '#c4c2b2'); for (let i = 0; i < 9; i++) flaeche(k, rund(x + (R() - .5) * 16, y + (R() - .5) * 14, 3.6, 1.4, 6), R() < .5 ? '#e9e4d3' : '#b3a491'); },
+  /* Ein Lehrertisch, ein Laken darüber, Schüsseln, Scheren, eine Karbidlampe */
+  optisch44(k, [a, b, c, d], { INK, voll, rand, linie, flaeche, rund }) { voll(a, b, c, d, '#d8d1bd'); for (let x = a + 9; x < c; x += 17) linie(k, x, b + 2, x + 3, d - 2, 1, 'gleich', 'rgba(60,54,44,.35)'); rand(a, b, c, d, 2.4); flaeche(k, rund(a + 16, b + 14, 8, 7, 12), INK); flaeche(k, rund(a + 16, b + 14, 6, 5, 12), '#8f4a3a'); flaeche(k, rund(a + 17, d - 11, 7, 6, 12), INK); flaeche(k, rund(a + 17, d - 11, 5.4, 4.4, 12), '#a9c0c4'); for (let i = 0; i < 4; i++) { linie(k, a + 34 + i * 8, b + 9, a + 36 + i * 8, d - 9, 2, 'gleich', INK); linie(k, a + 34 + i * 8, b + 10, a + 36 + i * 8, d - 11, .9, 'gleich', '#c8ccc9'); } flaeche(k, rund(c - 9, b + 11, 5, 5, 10), INK); flaeche(k, rund(c - 9, b + 11, 3.4, 3.4, 10), '#e8c983'); },
+  /* Handpumpe über einem Trog aus Stein */
+  pumpe44(k, [a, b, c, d], { INK, voll, rand, linie, flaeche, rund }) { voll(a - 14, d - 6, c + 14, d + 16, INK); voll(a - 12, d - 4, c + 12, d + 14, '#8f8a78'); voll(a - 8, d, c + 8, d + 10, '#5f7f86'); const x = (a + c) / 2, y = (b + d) / 2; flaeche(k, rund(x, y, 7.4, 7.4, 12), INK); flaeche(k, rund(x, y, 5.4, 5.4, 12), '#4e6a55'); linie(k, x, y, x + 1, d + 3, 5, 'gleich', INK); linie(k, x, y, x + 1, d + 2, 2.6, 'gleich', '#4e6a55'); linie(k, x, y, x - 21, y - 9, 4.4, 'gleich', INK); linie(k, x, y, x - 20, y - 8.6, 2, 'gleich', '#6d8a72'); },
+});
+Object.assign(KLANG, {
+  /* Eisenbeine auf Dielen */
+  k2_schub44: [3, .62, { b: 'sfx', g: .3, n: 3, gap: .08 }, (R, v) => { const z = tief(R, .42), f = 310 + v * 46; return t => { const e = Math.min(1, t * 14) * Math.min(1, (.62 - t) * 7), w = .5 + .5 * Math.sin(6.283 * (23 + v * 5) * t); return (Math.sin(6.283 * f * t + Math.sin(6.283 * 61 * t) * 1.6) * .34 * w + z() * .9 * w) * e; }; }],
+  k2_platsch44: [3, .7, { b: 'sfx', g: .4, n: 3, gap: .08 }, (R, v) => { const z = tief(R, .3), B = Array.from({ length: 9 }, () => [R() * .42, 420 + R() * 900, .4 + R() * .6]); return t => { let s = z() * Math.exp(-t * 7) * Math.min(1, t * 60) * 1.5; for (const [a, f, g] of B) if (t > a) s += Math.sin(6.283 * f * (t - a) * (1 + (t - a) * 2.4)) * Math.exp(-(t - a) * 34) * g * .5; return s; }; }],
+});
+Object.assign(TONFX, {
+  schub44: (S, f) => klang(S, 'k2_schub44', f.x, f.y, { v: .8, rj: .14 }), platsch44: (S, f) => klang(S, 'k2_platsch44', f.x, f.y, { v: 1, rj: .1 }), glas44: (S, f) => klang(S, 'k2_scherben', f.x, f.y, { v: 1.2, rj: .12, weit: 1300, immer: 1 }),
+  quer44: (S, f) => { snd('whiz', { v: .7, rj: .2 }); klang(S, 'k2_stein', f.x1, f.y1, { r: .8, v: .9, rj: .25 }); klang(S, 'k2_gewehr', f.x0, f.y0, { v: .55, weit: 1800, rj: .06 }); },
+});
+const hsNah_ = (x, y, r = 60) => Math.abs(x - A.k.x) < 260 + r && Math.abs(y - A.k.y) < 540 + r, DECKE44 = ['#7a4a40', '#5c6b52', '#6d6150', '#4f5c6b', '#7d6a45', '#5f5562'];
+/* Ein Bett oder eine Zeltbahn, von oben. Der Kopf liegt in Richtung a */
+function bettBild_(S, q, i) {
+  const l = klemm(hell(S, q.x, q.y, 14) * 1.15 + .1, 0, 1), c = f => TON(f, l), R = (x, y, w, h, f) => { g.fillStyle = f; g.fillRect(x, y, w, h); }, leer = q.g <= 0; g.save(); g.translate(q.x, q.y); g.rotate(q.a);
+  if (q.bett && !q.stroh) { R(-31, -15, 62, 30, '#0f0e0d'); R(-29, -13, 58, 26, c('#8d9188')); R(-27, -11, 54, 22, c('#cfc7b2')); R(26, -14, 3.4, 28, '#0f0e0d'); R(-30, -14, 3.4, 28, '#0f0e0d'); R(12, -9, 13, 18, c('#ebe5d4')); } else { g.fillStyle = 'rgba(12,11,10,.5)'; g.beginPath(); g.ellipse(1, 2, 31, 13, 0, 0, 7); g.fill(); g.fillStyle = '#0f0e0d'; g.beginPath(); g.ellipse(0, 0, 30, 12.4, 0, 0, 7); g.fill(); g.fillStyle = c(q.stroh ? '#b09a5e' : '#6e6a50'); g.beginPath(); g.ellipse(0, 0, 28, 10.6, 0, 0, 7); g.fill(); if (q.stroh) { g.strokeStyle = c('#d9c78c'); g.lineWidth = 1; for (let k = 0; k < 11; k++) { g.beginPath(); g.moveTo(-24 + k * 4.4, -7 + (k * 5) % 13); g.lineTo(-15 + k * 4.2, -8 + (k * 7) % 15); g.stroke(); } } }
+  const F = q.s === 'd' ? '#66705a' : DECKE44[i % DECKE44.length];
+  if (leer) { if (q.bett) { R(-26, -10.5, 15, 21, '#0f0e0d'); R(-25, -9.5, 13, 19, c(F)); } g.restore(); return; }
+  const atem = Math.sin(S.t * 1.7 + i) * .4; g.fillStyle = '#0f0e0d'; g.beginPath(); g.ellipse(-6, 0, 20, 9.6 + atem, 0, 0, 7); g.fill(); g.fillStyle = c(F); g.beginPath(); g.ellipse(-6, 0, 18.4, 8.2 + atem, 0, 0, 7); g.fill(); g.strokeStyle = 'rgba(12,11,10,.35)'; g.lineWidth = 1.2; for (const x of [-16, -7, 2]) { g.beginPath(); g.moveTo(x, -6); g.quadraticCurveTo(x + 3, 0, x - 1, 6); g.stroke(); }
+  if (i % 3 === 1 && q.s === 'p') { R(-24, 1, 14, 7.4, c('#cfc7b2')); }
+  g.fillStyle = '#0f0e0d'; g.beginPath(); g.arc(18, 0, 6.4, 0, 7); g.fill(); g.fillStyle = c(['#c3a083', '#b2947a', '#caa98b'][i % 3]); g.beginPath(); g.arc(18, 0, 5.1, 0, 7); g.fill(); g.fillStyle = c(['#3a2e26', '#6b5a48', '#8d8878', '#2e2824'][i % 4]); g.beginPath(); g.arc(19.4, 0, 5, -1.7, 1.7); g.fill(); if (i % 2 || q.g < .8) R(14.6, -5, 3.2, 10, c('#e6dfcc'));
+  if (q.g < .62) { g.fillStyle = c('#7e2a1f'); g.beginPath(); g.ellipse(-2, 2, 4.4, 3, .3, 0, 7); g.fill(); } g.restore();
+}
+function lakenBild_(S, [x, y], da, w) {
+  const l = klemm(hell(S, x, y, 20) * 1.2 + .15, 0, 1); g.save(); g.translate(x, y); if (!da) { g.fillStyle = '#0f0e0d'; g.beginPath(); g.ellipse(0, 6, 20, 9, .2, 0, 7); g.fill(); g.fillStyle = TON('#cfc8b6', l); g.beginPath(); g.ellipse(0, 6, 18, 7.4, .2, 0, 7); g.fill(); g.fillStyle = TON('#a3301f', l); g.beginPath(); g.ellipse(3, 5, 7, 2.6, -.3, 0, 7); g.fill(); g.restore(); return; }
+  g.strokeStyle = '#0f0e0d'; g.lineWidth = 4; g.beginPath(); g.moveTo(-28, -6); g.lineTo(28, -6); g.stroke(); const P = []; for (let i = 0; i <= 8; i++) P.push([-26 + i * 6.5, 22 + Math.sin(S.t * 2.2 + i * .9 + w) * 2.2]); g.beginPath(); g.moveTo(-26, -6); g.lineTo(26, -6); for (const p of P.slice().reverse()) g.lineTo(...p); g.closePath(); g.fillStyle = TON('#e8e2d0', l); g.fill(); g.lineWidth = 2; g.stroke(); g.fillStyle = TON('#a3301f', l); g.fillRect(-4, -2, 8, 21); g.fillRect(-11, 4.6, 22, 8); g.restore();
+}
+function hausBild(S) {
+  const H = S.hs, D = S.D.haus44; g.lineCap = g.lineJoin = 'round';
+  g.fillStyle = 'rgba(14,12,10,.8)'; for (const [x, y] of H.loch) if (hsNah_(x, y)) { g.beginPath(); g.arc(x, y, 2.3, 0, 7); g.fill(); }
+  /* Wohin gleich geschossen wird: der Streifen hinter dem Fenster */
+  for (const q of H.sa) { const [x, y, s] = D.fenster[q.i], [nx, ny] = HAUSN_[s]; let l = 22; while (l < 330 && !S.karte.fest(x - nx * l, y - ny * l)) l += 10; const p = q.k === 5 ? .1 + .1 * Math.sin(S.t * 16) : .24; g.fillStyle = `rgba(217,84,58,${p})`; g.beginPath(); for (const [u, v] of [[0, -40], [l, -56], [l, 56], [0, 40]]) g.lineTo(x - nx * u + ny * v, y - ny * u + nx * v); g.fill(); g.fillStyle = 'rgba(226,232,228,.8)'; for (let i = 0; i < 9; i++) { const u = 8 + (i * 7) % 26, v = (i * 23) % 70 - 35; g.fillRect(x - nx * u + ny * v, y - ny * u + nx * v, 3, 2); } }
+  if (H.gr) { const G = H.gr, u = klemm(H.gr.t / 1.7, 0, 1); g.strokeStyle = 'rgba(217,84,58,.85)'; g.lineWidth = 2.4; g.setLineDash([7, 6]); g.beginPath(); g.arc(G.x, G.y, 40 + u * 70, 0, 7); g.stroke(); g.setLineDash([]); g.fillStyle = `rgba(217,84,58,${.24 * (1 - u)})`; g.fillRect(G.r[0], G.r[1], G.r[2] - G.r[0], G.r[3] - G.r[1]); }
+  H.k.forEach((q, i) => { if (q.id !== H.zieh && hsNah_(q.x, q.y)) bettBild_(S, q, i); }); const z = H.k.findIndex(q => q.id === H.zieh); if (z >= 0) bettBild_(S, H.k[z], z);
+  lakenBild_(S, D.laken.n, H.lk.n, 0); lakenBild_(S, D.laken.s, H.lk.s, 2);
+  /* Wo es etwas zu tun gibt */
+  const P = .5 + .5 * Math.sin(S.t * 3), a = arbeitHier(S), ring = (x, y, u, an) => { g.strokeStyle = `rgba(236,228,207,${an ? .6 + P * .4 : .25 + P * .3})`; g.lineWidth = 1.5; g.setLineDash([3, 4]); g.beginPath(); g.arc(x, y, 17 + P * 2, 0, 7); g.stroke(); g.setLineDash([]); if (u) { g.strokeStyle = '#d9b878'; g.lineWidth = 3.4; g.beginPath(); g.arc(x, y, 21, -1.571, -1.571 + u * 6.283); g.stroke(); } };
+  if (H.last === 'waffe') ring(D.kessel[0], D.kessel[1], 0, 1); else if (H.last === 'eimer') ring(D.tisch[0], D.tisch[1], 0, 1); else { if (S.w.wasser_ && H.wa < .5) ring(...D.pumpe, 0, 0); for (const s of ['n', 's']) if (!H.lk[s]) ring(...D.laken[s], 0, 0); if (S.w.decken_) for (const q of H.k) if (q.g > 0 && !q.u && imHaus44_(S, q) && (q.s === 'p' || S.w.wende_)) ring(q.x, q.y, 0, 0); } if (a && S.tut) ring(a.x, a.y, (S.werk[a.id] || 0) / a.dauer, 1);
+}
+function hausOben(S, dt) {
+  const H = S.hs, D = S.D.haus44, h = S.held; for (const T of H.st) for (const m of T.l) if (!m.fort && !(m.wart > 0) && hsNah_(m.x, m.y)) leute43(S, m, { waffe: LANG_[m.waffe] || m.waffe, zielt: T.z === 'steht' });
+  if (H.zieh) { const q = H.k.find(q => q.id === H.zieh), a = Math.atan2(q.y - h.y, q.x - h.x); g.strokeStyle = '#0f0e0d'; g.lineWidth = 3; g.beginPath(); g.moveTo(h.x + Math.cos(a) * 12, h.y + Math.sin(a) * 12); g.lineTo(q.x - Math.cos(a) * 16, q.y - Math.sin(a) * 16); g.stroke(); }
+  if (H.last) { const x = h.x + Math.cos(h.a + .5) * 15, y = h.y + Math.sin(h.a + .5) * 15; g.save(); g.translate(x, y); g.rotate(h.a); if (H.last === 'eimer') { g.fillStyle = '#0f0e0d'; g.beginPath(); g.arc(0, 0, 7.6, 0, 7); g.fill(); g.fillStyle = '#8a8f8a'; g.beginPath(); g.arc(0, 0, 6, 0, 7); g.fill(); g.fillStyle = '#6f97a0'; g.beginPath(); g.arc(0, 0, 4.6, 0, 7); g.fill(); } else { g.fillStyle = '#0f0e0d'; g.fillRect(-5, -2.6, 13, 5.2); g.fillRect(-6, -2, 5, 9); g.fillStyle = '#5d5f60'; g.fillRect(-3.8, -1.4, 10.6, 2.8); } g.restore(); }
+  /* Kugeln quer durchs Zimmer */
+  A.quer44 = (A.quer44 || []).filter(q => (q.u += dt) < .14); for (const q of A.quer44) { const n = g.createLinearGradient(q.x0, q.y0, q.x1, q.y1); n.addColorStop(0, 'rgba(250,234,196,0)'); n.addColorStop(1, `rgba(250,234,196,${.95 - q.u * 5})`); g.strokeStyle = n; g.lineWidth = 2; g.beginPath(); g.moveTo(q.x0, q.y0); g.lineTo(q.x1, q.y1); g.stroke(); }
+  /* Wie es den Kranken geht: nur, wenn es einem schlechter geht */
+  for (const q of H.k) if (q.g > 0 && q.g < .97 && hsNah_(q.x, q.y)) { g.fillStyle = 'rgba(12,11,10,.7)'; g.fillRect(q.x - 15, q.y - 25, 30, 5); g.fillStyle = q.g < .4 ? '#d9543a' : '#d9b878'; g.fillRect(q.x - 14, q.y - 24, 28 * q.g, 3); }
+}
+function hausFx(S, f, auf, R) {
+  if (f.art === 'quer44') { (A.quer44 ??= []).push({ ...f, u: 0 }); auf(6, () => ({ a: 'korn', x: f.x1, y: f.y1, vx: (f.x - f.x1) * .3 + (R() - .5) * 90, vy: (f.y - f.y1) * .3 + (R() - .5) * 90, r: 1 + R() * 1.6, t: 0, d: .3 + R() * .3, l: .7, h: 1 })); }
+  else if (f.art === 'glas44') { auf(16, () => ({ a: 'korn', x: f.x + (R() - .5) * 50, y: f.y + (R() - .5) * 20, vx: (R() - .5) * 120, vy: (R() - .5) * 120, r: .8 + R() * 1.5, t: 0, d: .4 + R() * .3, l: 1 })); A.bebt = Math.max(A.bebt, .16); }
+  else if (f.art === 'platsch44') auf(9, () => ({ a: 'rauch', x: f.x + (R() - .5) * 14, y: f.y + (R() - .5) * 12, vx: (R() - .5) * 18, vy: -12 - R() * 16, r: 3, w: 11, t: 0, d: .9 + R() * .6, l: .9 }));
+}
+function hausKnopf(S, o) { const q = ziehbar44(S); if (q && !S.aus) o.push(['egon', S.hs.zieh ? 'LOSLASSEN' : 'ZIEHEN', 'schlitten', !!S.hs.zieh]); }
+/* Oben links: Wofür das Haus gerade gilt, darunter die Uhr. Oben rechts das Wasser */
+function hausAnzeige(S) {
+  const H = S.hs, o = oben(), y = o + 62; if (S.w.haus_ruhe_) return; if (S.w.betten_) { W2.schreib(H.z > .02 ? 'Gilt als Stellung' : 'Gilt als Spital', 14, y + 9, 13.5, 'jost', H.z > .6 ? '#e0795c' : '#b8a888', 'left', 800); g.fillStyle = 'rgba(236,228,207,.18)'; g.fillRect(134, y + 1, 96, 7); g.fillStyle = H.z > .6 ? '#d9543a' : '#d9b878'; g.fillRect(134, y + 1, 96 * H.z, 7); }
+  if (H.uhr && H.uhr.t > 0) { const s = Math.ceil(H.uhr.t); W2.schreib(`${H.uhr.n}: ${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`, 14, y + 31, 14.5, 'jost', s < 16 ? '#e0795c' : '#d9b878', 'left', 800); }
+  if (S.w.wasser_) { W2.schreib('Wasser', 466, y + 9, 13.5, 'jost', H.wa < .3 ? '#e0795c' : '#b8a888', 'right', 800); g.fillStyle = 'rgba(236,228,207,.18)'; g.fillRect(396, y + 15, 70, 6); g.fillStyle = H.wa < .3 ? '#d9543a' : '#8fb0b4'; g.fillRect(396, y + 15, 70 * H.wa, 6); }
+}
+/* Draußen wird gekämpft, mal näher, mal weiter weg; der Kessel kocht */
+function hausTon(S) {
+  if (A.pause || S.w.haus_ruhe_ && !S.w.weg_) return; if (S.t > (A.fern44 || 0)) { A.fern44 = S.t + .7 + Math.random() * 2.6; const nord = !S.w.wende_, x = 120 + Math.random() * 520, y = nord ? -300 - Math.random() * 500 : 1900 + Math.random() * 500; klang(S, ['k2_gewehr', 'k2_mg', 'k2_gewehr', 'k2_repetier'][Math.random() * 4 | 0], x, y, { v: .5, weit: 2600, rj: .08 }); }
+  if (S.t > (A.dampf44 || 0)) { A.dampf44 = S.t + .35; const [x, y] = S.D.haus44.kessel; if (hsNah_(x, y)) A.teile.push({ a: 'rauch', x: x + (Math.random() - .5) * 16, y: y - 4, vx: 6 + Math.random() * 8, vy: -14 - Math.random() * 10, r: 3, w: 15, t: 0, d: 1.8, l: .85 }); }
+}
 /* ===== Einsatz „Niemandsland“, 16. November 1916, an der Ancre =====
    Belegt: An diesem Tag fingen sechs britische Flugzeuge drei deutsche Zweisitzer ab, die britische Artillerieflieger vertreiben sollten, und schossen
    alle drei ab. Vom 16. auf den 17. November war es klar und frostig, der erste Schnee fiel in der Nacht auf den 18. (Wikipedia „Battle of the Ancre“).
@@ -8289,6 +8453,158 @@ rotarmist: Stoj! Parol!
 ?> „Krasnaja“, sagt er, das heißt rot, und es ist die richtige Antwort. Er nimmt das Gewehr herunter und fängt vor Erleichterung an zu lachen.
 ? „Rjabina.“ {weg_himbeere}
 ?> Das ist die Eberesche. Der Junge überlegt so lange, dass Brodskaja Zeit hat, aus dem Graben zu klettern und ihm das Gewehr herunterzudrücken. „Der Strauch daneben“, sagt sie zu dir. „Sie haben nicht zugehört.“`,
+  },
+};
+/* ===== Einsatz „Zwei Türen“, Drvar, 25. Mai 1944, kurz nach sieben Uhr früh =====
+   Belegt (en. und de. Wikipedia, „Rösselsprung“): Um sieben Uhr landeten 654 Mann des SS-Fallschirmjägerbataillons 500 bei Drvar, 354 davon in Lastenseglern DFS 230. Die Segler schleppten die Schleppgruppe 1 und das Luftlandegeschwader 1. Bis neun war der Ort besetzt, dann ging man mit einem Foto Titos von Haus zu Haus und schlug die Einwohner. Tito entkam gegen Viertel nach elf. Am späten Nachmittag zogen sich die Angreifer auf den Friedhof zurück, wurden dort eingeschlossen und in der Nacht mehrmals angegriffen.
+   In Drvar lag ein Spital der Partisanen, mehr als das ist nicht belegt. Viele Ärzte der Partisanen in Bosnien waren jüdisch: Zagreb hatte 1941 rund achtzig bis 142 jüdische Ärzte gegen die Syphilis nach Bosnien geschickt, viele gingen später zu den Partisanen (Wikipedia „Slavko Hirsch“; Holocaust and Genocide Studies, muse.jhu.edu/article/262552).
+   Ein Berichterstatter des Magazins „Time“ musste an diesem Tag einen verwundeten Deutschen auf einer Trage unter dem Feuer der Partisanen zum Friedhof bringen.
+   Erfunden: das Haus, Hannes als Seglerführer, Dr. Pinto, Milka, Matz, Kolbe, alle neun Kranken und der Kommissar.
+   Eine Schule mit zwei Sälen, einer Küche und einem Flur. Norden ist oben: Dort liegt der Fluss Unac, und von dort kommen die Partisanen. Die Regeln stehen in 09-zhaus.js. */
+const bett44_ = (id, x, y, a, o = {}) => ({ id, x, y, a, s: 'p', bett: 1, ...o });
+EINSAETZE.lazarett44 = {
+  id: 'lazarett44', name: 'Zwei Türen', ort: 'Drvar, Bosnien', wann: '25. Mai 1944, kurz nach sieben Uhr früh', mond: [.9, .78, 420], tag: 1, sonne: 1, ohne: 1, tarn: 1, scharf: .2, fang: 'verwundet', schwer: 'verwundet', wurf: { n: '', nie: 1 }, laut: '', zoom: .94,
+  stimmen: { pinto44: ['Dr. Pinto', 478, 600], milka44: ['Milka', 380, 500], kolbe44: ['Kolbe', 470, 1010], matz44: ['Matz', 330, 1400], josip44: ['Josip', 356, 330] },
+  haus44: {
+    innen: [104, 464, 636, 956], kern: [330, 466, 430, 954], raeume: [[104, 464, 320, 956], [440, 464, 636, 704], [440, 712, 636, 956]],
+    fenster: [[215, 464, 'n'], [535, 464, 'n'], [104, 570, 'w'], [104, 850, 'w'], [215, 956, 's'], [535, 956, 's'], [636, 550, 'o'], [636, 850, 'o']],
+    kessel: [610, 624], pumpe: [292, 404], tisch: [528, 616], laken: { n: [452, 434], s: [452, 988] },
+    kranke: [
+      bett44_('josef44', 206, 506, -1.57), bett44_('stana44', 146, 572, 3.14), bett44_('mile44', 146, 676, 3.14), bett44_('rade44', 146, 846, 3.14), bett44_('fikret44', 222, 914, 1.57), bett44_('antonio44', 286, 740, 0),
+      bett44_('dusan44', 530, 914, 1.57), bett44_('jovo44', 594, 846, 0), bett44_('marija44', 596, 744, 0, { tabu: 1 }),
+      { id: 'matz44', x: 330, y: 1400, a: -1.2, s: 'd', tabu: 1 }, { id: 'josip44', x: 356, y: 322, a: 1.4, s: 'p', tabu: 1, spaeter: 1, zeit: 90 }, { id: 'sepp44', x: 424, y: 1130, a: -1.4, s: 'd', spaeter: 1, zeit: 104 }, { id: 'ulli44', x: 306, y: 1096, a: -1.2, s: 'd', spaeter: 1, zeit: 104 },
+    ],
+    verteilt: { p: 3, d: 1 },
+    trupps: {
+      d1: { s: 'd', fenster: 0, weg: [[380, 1120], [380, 1000], [380, 712], [290, 708], [244, 620], [215, 498]], will: 'Das Fenster ist goldrichtig. MG hierher!', geht: 'Ist ja gut. Stellungswechsel, hinter die Mauer!', leute: [{ id: 'd1a', n: 'Schütze am MG', tracht: 'fall44a', waffe: 'mg14' }, { id: 'd1b', n: 'Schütze zwei', tracht: 'fall44b', waffe: 'k98' }] },
+      d2: { s: 'd', fenster: 1, weg: [[380, 1120], [380, 1000], [380, 662], [468, 662], [476, 580], [535, 498]], will: 'Von hier sieht man bis zur Höhle!', geht: 'Schon gut, schon gut. Raus hier!', leute: [{ id: 'd2a', n: 'Oberschütze', tracht: 'fall44b', waffe: 'mp40_' }, { id: 'd2b', n: 'Schütze', tracht: 'fall44a', waffe: 'k98' }] },
+      p1: { s: 'p', fenster: 4, weg: [[380, 340], [380, 440], [380, 704], [290, 708], [244, 800], [215, 922]], will: 'Ovdje! Odavde vidim groblje!', geht: 'Dobro, dobro. Idemo!', leute: [{ id: 'p1a', n: 'Partisan', tracht: 'part44a', waffe: 'bren' }, { id: 'p1b', n: 'Partisanin', tracht: 'part44b', waffe: 'k98' }] },
+      p2: { s: 'p', fenster: 5, weg: [[380, 340], [380, 440], [380, 746], [472, 746], [500, 830], [535, 922]], will: 'Prozor je dobar. Ovamo!', geht: 'U redu, doktorice. Napolje!', leute: [{ id: 'p2a', n: 'Partisan', tracht: 'part44c', waffe: 'mp40_' }, { id: 'p2b', n: 'Partisan', tracht: 'part44a', waffe: 'k98' }] },
+    },
+    reden: {
+      d: ['Nicht aus diesem Haus!', 'Hier liegen eure eigenen Leute!', 'Ihr schießt, und dann schießen die zurück. Hier herein.', 'Draußen ist eine Mauer. Nehmt die Mauer!', 'Das Laken da vorn gilt auch für euch!'],
+      p: ['Ne! Bolnica!', 'Nicht von hier. Hier liegen eure Leute!', 'Da, neun Betten. Zählt doch selbst!', 'Ne pucati! Nicht schießen!', 'Doktorka, sagen Sie es ihnen!'],
+    },
+  },
+  karte: {
+    w: 760, h: 1580, saat: 2444, wellen: [[210, 2.4], [70, 1.2], [21, .5]], wiese: [[0, 60, 760, 440], [0, 1080, 760, 1580]], weg: [[346, 60, 414, 450], [0, 1004, 760, 1066], [350, 970, 410, 1010], [350, 1066, 402, 1580]], wasser: [[0, 0, 760, 56]], segler: [[560, 1420, -.5]],
+    dielen: [[106, 466, 634, 954]], pflaster: [[442, 466, 634, 702]], stufen: [[350, 954, 410, 986], [350, 434, 410, 466]], beete: [[500, 190, 700, 330]],
+    kasten: [
+      [90, 450, 170, 466, 60, 'wand'], [170, 450, 260, 466, 11, 'fenster'], [260, 450, 350, 466, 60, 'wand'], [410, 450, 490, 466, 60, 'wand'], [490, 450, 580, 466, 11, 'fenster'], [580, 450, 650, 466, 60, 'wand'],
+      [90, 954, 170, 970, 60, 'wand'], [170, 954, 260, 970, 11, 'fenster'], [260, 954, 350, 970, 60, 'wand'], [410, 954, 490, 970, 60, 'wand'], [490, 954, 580, 970, 11, 'fenster'], [580, 954, 650, 970, 60, 'wand'],
+      [90, 466, 106, 530, 60, 'wand'], [90, 530, 106, 610, 11, 'fenster'], [90, 610, 106, 810, 60, 'wand'], [90, 810, 106, 890, 11, 'fenster'], [90, 890, 106, 954, 60, 'wand'],
+      [634, 466, 650, 510, 60, 'wand'], [634, 510, 650, 590, 11, 'fenster'], [634, 590, 650, 810, 60, 'wand'], [634, 810, 650, 890, 11, 'fenster'], [634, 890, 650, 954, 60, 'wand'],
+      [318, 466, 330, 664, 60, 'wand'], [318, 750, 330, 954, 60, 'wand'], [430, 466, 442, 630, 60, 'wand'], [430, 694, 442, 714, 60, 'wand'], [430, 778, 442, 954, 60, 'wand'], [442, 702, 634, 714, 60, 'wand'],
+      [592, 604, 630, 642, 30, 'kessel44'], [494, 596, 562, 636, 14, 'optisch44'], [446, 476, 474, 560, 40, 'schrank'], [590, 668, 632, 700, 16, 'tisch'], [122, 736, 150, 772, 34, 'ofen'],
+      [282, 388, 302, 410, 26, 'pumpe44'], [470, 1096, 700, 1108, 14, 'mauer'], [60, 1096, 280, 1108, 14, 'mauer'], [120, 150, 200, 210, 34, 'schuppen'], [560, 352, 640, 400, 22, 'holz'], [534, 1330, 566, 1510, 22, 'segler40'], [80, 1270, 130, 1320, 26, 'heu44'],
+    ],
+    laub: [[230, 250], [90, 330], [640, 150], [700, 1200], [60, 1450], [660, 1540]],
+  },
+  held: { x: 372, y: 1404, a: 2.6, tracht: 'held44h' }, lampen: [], dinge: [], gruppen: {}, stoer: { y0: 1160, y1: 1520, takt: [4.5, 7.5] },
+  trupps: {
+    haus: [{ id: 'pinto44', waffe: 'knueppel', tracht: 'pinto44', x: 478, y: 616, a: 0, fried: 1, fix: 1, bleibt: 1 }, { id: 'milka44', waffe: 'knueppel', tracht: 'milka44', x: 414, y: 486, a: 1.8, fried: 1, fix: 1, bleibt: 1 }],
+    vorn: [{ id: 'kolbe44', waffe: 'mp38', tracht: 'fall44c', x: 470, y: 1080, a: -1.57, fried: 1, fix: 1, bleibt: 1 }], hinten: [{ id: 'komesar44', waffe: 'knueppel', tracht: 'komesar44', x: 446, y: 400, a: 1.57, fried: 1, fix: 1, bleibt: 1 }],
+  },
+  ablauf: [
+    { id: 'start', wann: ['zeit .3'], tu: ['rein haus', 'rein vorn', 'stoer an', 'ziel Bring Matz ins Haus', 'ende 960 ins Haus', 'sag kolbe44 Der Kleine ist Ballast! Liegen lassen, weiter!', 'tipp matz'] },
+    { id: 's2', wann: ['seit start 5'], tu: ['sag matz44 Herr Wieland. Ist das weit?'] }, { id: 's3', wann: ['oben 1180'], tu: ['sag held Da hängt ein Laken mit einem Kreuz. Halt dich fest.'] },
+    { id: 'tuer', wann: ['drin44 matz44'], tu: ['stoer aus', 'blatt tuer'] },
+    { id: 'reg', wann: ['seit tuer .4'], tu: ['punkt', 'merk betten_', 'merk wasser_', 'feuer44 n 11', 'ziel Zieh die Betten von den Fenstern in den Flur', 'tipp betten'] },
+    { id: 'r2', wann: ['seit reg 13'], tu: ['trupp44 d1', 'sag kolbe44 Das Haus ist gut! MG ans Fenster!'] }, { id: 'r3', wann: ['war steht_d1'], tu: ['tipp reden', 'ziel Kein Schuss aus diesem Haus. Schick sie hinaus'] }, { id: 'r4', wann: ['war hinaus44'], tu: ['sag pinto44 Danke. Das war der erste heute.', 'ziel Zieh die Betten von den Fenstern in den Flur'] },
+    { id: 'r5', wann: ['war durst44'], tu: ['sag pinto44 Wasser! Ich nähe mit trockenen Händen!', 'tipp wasser'] }, { id: 'r6', wann: ['war steht_d1', 'seit r3 26', 'nicht r4x_'], tu: ['merk r4x_', 'raus44 d1'] },
+    { id: 'milka', wann: ['seit reg 40', 'war hinaus44', 'leer44', 'nicht milka_'], tu: ['merk milka_', 'blatt milka'] }, { id: 'milkb', wann: ['seit reg 70', 'leer44', 'nicht milka_'], tu: ['merk milka_', 'blatt milka'] },
+    { id: 'such0', wann: ['merk suchen_', 'nicht decken_'], tu: ['punkt', 'merk decken_', 'feuer44 n 17', 'uhr44 72 Bis sie hier suchen', 'ziel Sieh unter die Decken. Was du findest, kommt in den Kessel', 'tipp decken'] },
+    { id: 'such1', wann: ['war pistole44'], tu: ['sag held Schwer. Und geladen. Weg damit.'] }, { id: 'such2', wann: ['decken44 p', 'seit such0 3', 'nicht foto_'], tu: ['sag pinto44 Drei. Es waren drei. Jetzt atmen Sie ruhig weiter, alle.'] },
+    { id: 'foto', wann: ['seit such0 4', 'uhraus44', 'nicht foto_'], tu: ['merk foto_', 'feuer44 n 0', 'raus44 alle', 'decken44 p', 'blatt foto'] },
+    { id: 'mittag', wann: ['merk foto_', 'seit foto .5'], tu: ['punkt', 'vergiss decken_', 'feuer44 n 9', 'feuer44 w 15', 'bringt44 josip44', 'bringt44 sepp44', 'ziel Hol die Verwundeten herein. Von beiden Seiten', 'ende 340 zu Josip', 'sag milka44 Hinten liegt Josip! Und vorn liegt einer von euch!', 'tipp beide'] },
+    { id: 'm2', wann: ['seit mittag 15'], tu: ['trupp44 d2'] }, { id: 'm3', wann: ['seit mittag 24'], tu: ['bringt44 ulli44', 'sag kolbe44 Sanitäter! Hier vorn! Der Ulli!'] }, { id: 'm4', wann: ['seit mittag 38'], tu: ['trupp44 d1', 'tipp laken'] },
+    { id: 'm5', wann: ['drin44 josip44'], tu: ['sag milka44 Josip. Josip, schau mich an.', 'ende 1140 zu den anderen'] }, { id: 'm6', wann: ['seit m4 20'], tu: ['ziel Schick sie hinaus, ehe das Haus als Stellung gilt', 'feuer44 w 0'] },
+    { id: 'abend', wann: ['seit mittag 58', 'versorgt44', 'leer44', 'nicht abend_'], tu: ['merk abend_', 'feuer44 n 0', 'feuer44 w 0', 'hauszaehlt', 'blatt abmarsch'] }, { id: 'abend2', wann: ['seit mittag 96', 'nicht abend_'], tu: ['merk abend_', 'feuer44 n 0', 'feuer44 w 0', 'raus44 alle', 'hauszaehlt', 'blatt abmarsch'] },
+    { id: 'geh1', wann: ['merk geht_', 'nicht weg_'], tu: ['merk weg_', 'hauszaehlt', 'merk haus_ruhe_', 'stoer an', 'ziel Lauf. Zum Friedhof', 'ende 1530 zum Friedhof', 'sag kolbe44 Über die Wiese! Nicht stehen bleiben!'] }, { id: 'geh2', wann: ['merk weg_', 'unten 1500'], tu: ['aus mit'] },
+    { id: 'kehr', wann: ['merk bleibt_', 'nicht wende_'], tu: ['punkt', 'fort vorn', 'rein hinten', 'merk wende_', 'merk decken_', 'mond .56', 'verstreut44 d', 'feuer44 s 10', 'feuer44 o 17', 'uhr44 84 Bis die anderen suchen', 'ziel Jetzt sind es deine Leute. Sieh unter ihre Decken', 'sag pinto44 Es ist noch dasselbe Haus. Nur die Tür ist eine andere.', 'tipp kehr'] },
+    { id: 'k2', wann: ['seit kehr 11'], tu: ['trupp44 p1'] }, { id: 'k3', wann: ['seit kehr 40'], tu: ['trupp44 p2'] }, { id: 'k4', wann: ['decken44 d', 'seit kehr 5', 'nicht ilija_'], tu: ['sag matz44 Ich hab keine. Ich hab nie eine gekriegt.'] },
+    { id: 'ilija', wann: ['seit kehr 6', 'uhraus44', 'nicht ilija_'], tu: ['merk ilija_', 'feuer44 s 0', 'feuer44 o 0', 'raus44 alle', 'decken44 d', 'hauszaehlt', 'blatt ilija'] }, { id: 'aus', wann: ['merk ilija_', 'seit ilija .4'], tu: ['aus geblieben'] },
+  ],
+  tipps: {
+    matz: ['Geh zu Matz und zieh ihn (ZIEHEN). Wer zieht, ist langsam, und die Einschläge kommen näher.', 'Geh zu Matz und zieh ihn (E). Wer zieht, ist langsam, und die Einschläge kommen näher.'],
+    betten: ['Erst klirrt die Scheibe, dann kommen die Schüsse. In den Flur in der Mitte sieht kein Fenster. Betten kannst du ziehen (ZIEHEN).', 'Erst klirrt die Scheibe, dann kommen die Schüsse. In den Flur in der Mitte sieht kein Fenster. Betten kannst du ziehen (E).'],
+    reden: ['Wer aus dem Haus schießt, macht es zur Stellung. Ist der Balken oben voll, kommt eine Granate. Geh hin und rede (HINAUS!). Es geht schneller, je mehr von ihren eigenen Leuten hier liegen.', 'Wer aus dem Haus schießt, macht es zur Stellung. Ist der Balken oben voll, kommt eine Granate. Geh hin und rede (E). Es geht schneller, je mehr von ihren eigenen Leuten hier liegen.'],
+    wasser: ['Die Pumpe steht hinter dem Haus, links von der Hintertür. Das Wasser gehört auf den Tisch in der Küche.', 'Die Pumpe steht hinter dem Haus, links von der Hintertür (E). Das Wasser gehört auf den Tisch in der Küche.'],
+    decken: ['Unter drei Decken liegt eine Pistole. Sieh nach, trag sie in die Küche und versenk sie im Kessel. Eine nach der anderen.', 'Unter drei Decken liegt eine Pistole. Sieh nach (E), trag sie in die Küche und versenk sie im Kessel. Eine nach der anderen.'],
+    beide: ['Josip liegt hinter dem Haus, der andere vorn auf der Straße. Beide bluten. Du kannst nur einen auf einmal ziehen.', 'Josip liegt hinter dem Haus, der andere vorn auf der Straße. Beide bluten. Du kannst nur einen auf einmal ziehen.'],
+    laken: ['Fällt ein Laken herunter, schießen sie öfter. Häng es wieder auf, neben der Tür.', 'Fällt ein Laken herunter, schießen sie öfter. Häng es wieder auf (E), neben der Tür.'],
+    kehr: ['Jetzt wird von Süden geschossen, und die Partisanen wollen an die vorderen Fenster. Alles, was heute früh richtig war, ist es noch.', 'Jetzt wird von Süden geschossen, und die Partisanen wollen an die vorderen Fenster. Alles, was heute früh richtig war, ist es noch.'],
+  },
+  ausgaenge: ['geblieben', 'mit', 'getroffen', 'verwundet'], ende: { y: 960, t: 'ins Haus' },
+  tafel: { getroffen: ['Eine Stellung', 'Dreimal hat das Haus jemandem als Stellung gegolten. Nach dem dritten Mal steht nur noch der Flur.'], verwundet: ['Getroffen', 'Du sitzt an der Wand im Flur, und jemand schneidet dir den Ärmel auf. Wer, siehst du nicht mehr.'] },
+  zahlen: S => ({ da: S.hs.k.filter(q => q.g > 0 && imHaus44_(S, q)).length, weg: S.hs.leer, geholt: S.hs.geholt }),
+  bericht(S, w) { hauszaehlt_(S); for (const m of ['haus_alle', 'haus_viele', 'haus_wenige', 'haus_matz']) if (S.w[m]) w[m] = 1; else delete w[m]; if (S.hs.k.some(q => q.id === 'josip44' && q.g > 0 && imHaus44_(S, q))) w.haus_josip = 1; },
+  rufe: { wund: ['held: Nicht jetzt. Weiter.'], bett44: ['pinto44: Da ist einer getroffen! Weg von der Wand!', 'milka44: Es kommt durch! Es kommt durch die Fenster!'], leer44: ['pinto44: Den nicht mehr. Nimm den nächsten.', 'pinto44: Mach ihm die Augen zu. Dann komm.'], granate44: ['pinto44: Das war für die Schützen gedacht, nicht für uns!', 'held: Noch so eine, und es gibt kein Haus mehr.'], laken44: ['milka44: Es hängt. Man sieht es bis zum Fluss.'], wasser44: ['pinto44: Gut. Stell es hin.'], versenkt44: ['held: Koch schön.', 'milka44: Zwei!', 'milka44: Drei!'], steht_p1: ['pinto44: Ni jedan metak! Nicht aus meinem Haus!'], steht_d2: ['pinto44: Herr Wieland! Schon wieder!'] },
+  szenen: {
+    tuer: `
+@ klasse | pinto44 l verschraenkt ernst | milka44 ml gesicht angst | du r kniet
+> Im Flur steht eine Frau mit hochgekrempelten Ärmeln, und sie hebt die Hände nicht. Sie sieht erst Matz an, dann dich, dann deine Stiefel.
+pinto44: Nehmen Sie ihn unter den Armen, nicht am Kragen. Und dann legen Sie ihn dorthin, wo es kein Fenster gibt.
+> Sie sagt es auf Deutsch, so wie man es in Wien sagt. Hinter ihr stehen neun Betten in zwei Schulzimmern, und an der Tafel steht noch eine Rechnung mit Birnen.
+pinto44: Das hier ist ein Spital. Neun Kranke, ein Mädchen, ich. Kein Tito. Und Waffen kommen nicht über die Schwelle, das gilt für alle.
+?? Sie hält dir die offene Hand hin, wegen der Pistole an deinem Koppel. Gibst du sie her?
+? Du gibst sie ihr. {haus_ohne}
+?> Sie nimmt sie mit zwei Fingern wie eine tote Maus, hebt in der Küche den Deckel vom Waschkessel und lässt sie zwischen die kochenden Binden sinken.
+? „Die bleibt bei mir. Vorschrift.“
+?> „Dann bleibt sie unter der Jacke, wo ich sie nicht sehe“, sagt sie. „Und wenn Ihre Leute kommen, erklären Sie ihnen, warum das bei Ihnen anders ist.“
+@ klasse +schutt | milka44 l zeigt ruft | du r
+milka44: Die Fenster! Sie schießen vom Fluss her!`,
+    milka: `
+@ klasse | milka44 l ruft angst | pinto44 mr +handschuh muede | du r
+> Das Mädchen kommt vom Dachboden herunter, zwei Stufen auf einmal. Milka ist vierzehn oder fünfzehn und trägt eine Männerjacke mit einem roten Stern, den sie mit Garn selbst gestickt hat.
+milka44: Sie gehen von Haus zu Haus. Mit einem Foto. Wer es nicht kennt, kriegt den Kolben. Noch drei Häuser.
+> Dr. Pinto dreht ihr den Rücken zu und trennt dabei den Stern von der Jacke, mit derselben Schere, mit der sie die Fäden schneidet.
+pinto44: Hören Sie, Herr Flieger. Unter drei von diesen Decken liegt eine Pistole. Ich weiß es, und sie sagen mir nicht, unter welchen. Wenn Ihre Leute sie finden, bleibt von den dreien keiner im Bett.
+{dann suchen_}`,
+    foto: `
+@ klasse | such44 l reicht zorn +brief | pinto44 mr ernst | du r
+> Vier Mann. Der vorderste hält ein Foto in der Hand, so oft gefaltet, dass das Gesicht ein Kreuz hat.
+such44: Den suchen wir. Wer ihn gesehen hat, geht heute Abend heim. Wer lügt, nicht.
+> Sie schlagen jede Decke zurück. Einen heben sie samt der Matratze auf.
+{wenn !fund_}> Unter den Decken sind nur Beine, und manche Decken sind an einer Stelle flach, wo keines mehr ist. Der Vorderste ist enttäuscht. Aus dem Waschkessel steigt Dampf, und niemand sieht hin.
+{wenn fund_ & !fund2_}> Unter einer Decke ist etwas Hartes. Der es gehabt hat, kann nicht stehen, darum tragen ihn zwei Mann hinaus. Du fragst nicht wohin, und niemand sagt es.
+{wenn fund2_}> Unter einer Decke ist etwas Hartes, und unter der nächsten auch. Die sie gehabt haben, können nicht stehen, darum trägt man sie hinaus. Du fragst nicht wohin, und niemand sagt es.
+@ klasse | such44 l zeigt zorn | pinto44 mr ernst | du r
+such44: Und Sie? Woher können Sie so gut Deutsch?
+pinto44: Allgemeines Krankenhaus, Wien. Bis achtunddreißig.
+> Er hört das Jahr. Er sieht sie an, als müsste es ihr im Gesicht geschrieben stehen. Dann sieht er dich an, denn du bist der einzige Deutsche hier, der sie länger kennt als eine Minute.
+?? „Name?“, fragt er, und er fragt dich. Sie heißt Pinto, und du weißt so gut wie er, was für ein Name das ist. Was sagst du?
+? „Pichler. Frau Doktor Pichler. Sie hat gerade einem von Ihren Leuten die Lunge zugenäht.“ {pinto_gedeckt}
+?> Er schreibt „Pichler“. Das zweite stimmt, darum klingt auch das erste wahr. „Dann nähen Sie weiter“, sagt er zu ihr. Als er draußen ist, setzt sie sich zum ersten Mal an diesem Tag. „Pichler“, sagt sie. „So hieß meine Hausmeisterin.“
+? Nichts. Sie soll selbst sagen, was sie sagen will. {pinto_stumm}
+?> „Pinto“, sagt sie laut. Er schreibt es langsam auf und unterstreicht es. „Heute brauchen wir Sie noch“, sagt er. „Morgen reden wir weiter.“ Als er draußen ist, wäscht sie sich die Hände, sehr lange, und sieht dich dabei nicht an.`,
+    abmarsch: `
+@ klasse | kolbe44 l ruft muede | pinto44 ml verschraenkt ernst | du r
+> Gegen vier wird es draußen anders. Man hört es an den Rufen: Sie kommen nicht mehr näher, sie gehen vorbei, und zwar in die falsche Richtung.
+kolbe44: Abmarsch! Alles zurück zum Friedhof! Wer laufen kann, läuft, die anderen tragen wir, so weit es geht!
+{wenn haus_matz}> Matz liegt im Flur und hat die Augen offen.
+> Kolbe beugt sich über den Ersten seiner Leute, der nicht laufen kann, und greift ihm unter die Arme.
+pinto44: Wenn Sie den aufheben, ist er am Gartentor tot. Ich habe ihn genäht, ich weiß, wie lange der Faden hält.
+> Kolbe lässt los. Er sieht aus wie einer, der seit sieben Uhr früh nichts mehr entschieden hat, was gut ausgegangen ist.
+kolbe44: Dann bleiben sie. Wieland, Sie kommen mit. In einer Viertelstunde sind hier die anderen.
+?? Vorn wartet Kolbe, hinten kommen die Partisanen. Im Haus liegen jetzt Verwundete von beiden Seiten. Was tust du?
+? Du gehst mit Kolbe zum Friedhof. {geht_}
+?> Dr. Pinto nickt, als hättest du nach dem Weg gefragt. „Machen Sie die Tür zu“, sagt sie, „sonst zieht es.“
+? Du bleibst im Haus. {bleibt_}
+?> Kolbe sieht dich lange an. „Dann habe ich Sie heute nicht gesehen“, sagt er. Es ist das Freundlichste, was er sagen kann, und dann ist er fort.`,
+    ilija: `
+@ klasse abend | komesar44 l ernst | pinto44 mr muede | du r
+> Sie kommen durch die Hintertür, vier Mann und eine Frau. Der vorderste trägt eine Brille, an der ein Bügel aus Draht ist. Er hält kein Foto in der Hand. Sonst ist alles wie am Vormittag.
+> Sie schlagen jede Decke zurück.
+{wenn !fund_}> Unter den Decken sind nur Beine. Matz hält die Hände hoch, im Liegen, und kann sie nicht mehr herunternehmen, bis Milka es für ihn tut.
+{wenn fund_}> Unter einer Decke ist etwas Hartes. Der es gehabt hat, kann nicht stehen, darum tragen ihn zwei Mann hinaus. Du fragst nicht wohin, und niemand sagt es.
+komesar44: Und der da? Flieger?
+{wenn pinto_gedeckt}milka44: Der hat für die Doktorin gelogen. Ich war auf der Stiege, ich hab es gehört.
+{wenn !pinto_gedeckt}milka44: Der hat den ganzen Tag Betten gezogen.
+{wenn haus_ohne}pinto44: Seine Pistole kocht seit heute früh. Sie können nachsehen.
+{wenn !haus_ohne}pinto44: Er hat eine Pistole unter der Jacke und hat sie nicht gezogen, nicht gegen die einen und nicht gegen die anderen. Nehmen Sie sie ihm ab.
+> Der mit der Brille denkt nach. Vom Friedhof her fängt das Schießen wieder an.
+komesar44: Er ist gefangen. Aber er soll hier gefangen sein. Heute Nacht kommen noch mehr.`,
   },
 };
 /* ===== ZU FUSS: Schnittstelle ===== */

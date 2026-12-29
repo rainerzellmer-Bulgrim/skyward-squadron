@@ -22,6 +22,7 @@ const LUEGE = f => `
 `;
 K2.akt({ nr: 13, titel: 'Der Fragebogen', zeit: '1945-06..1955', frage: 'Bemerkungen',
 fakten: {
+  kolbe_genannt: 'Du hast der jugoslawischen Militärmission gesagt, wo Kolbe wohnt.', kolbe_verschwiegen: 'Du hast der jugoslawischen Militärmission nicht gesagt, wer den Mann mit dem Foto kennt.', pinto_wahr: 'Du hast Dr. Pinto geschrieben, dass du die Männer mit dem Foto selbst nach Drvar gebracht hast.', pinto_dienst: 'Du hast Dr. Pinto geschrieben, du seist nach Drvar abkommandiert gewesen.',
   husum_wahr: 'Du hast Frau Ohlsen in Husum gesagt, was auf der dritten Seite gestanden hat.', husum_leer: 'Du hast Frau Ohlsen in Husum nicht gesagt, was auf der dritten Seite gestanden hat.', priebe_geholt: 'Du hast dem alten Priebe gesagt, du hättest seinen Sohn aus dem Graben geholt.', priebe_gegangen: 'Du hast dem alten Priebe gesagt, dass sein Sohn selbst gerufen hat.', stapf_bahnhof: 'Du bist mit Ostap zum Bahnhof Zoo gegangen, zu der Frau, deren Mann er fünf Jahre lang geheißen hat.', stapf_fort: 'Du hast Ostap Geld gegeben, damit er nicht am Bahnhof steht.', stapf_brief: 'Du hast Frau Stapf geschrieben, dass in der Liste ein Fehler steht.',
   kurt_buerge: 'Kurt Lang hat mit den zweihundert Pfund für seinen Vater für einen Fünfzehnjährigen gebürgt.', kurt_stein: 'Kurt Lang hat seinem Vater in Weißensee einen Stein gesetzt. Ein Datum fehlt.', kurt_behalten: 'Kurt Lang hat das Geld für die Bürgschaft behalten und ist Bauer geworden.',
   erwin_gefragt: 'Du hast den Posten vom Vercors gefragt, was am Tag danach war.', erwin_getrunken: 'Der Posten vom Vercors hat dir ein Glas Wasser gebracht, und du hast nicht weiter gefragt.', diop_zeuge: 'Du hast bezeugt, dass Sergeant Diop auf dem Vercors gekämpft hat.', diop_brief: 'Du hast Sergeant Diop erklärt, warum du nicht für ihn unterschreibst.',
@@ -1792,6 +1793,50 @@ priebevater50: Den Leuten im Haus habe ich gesagt, er ist verwundet in Gefangens
 = druck
 # Was davon stimmt
 > Die letzten großen Transporte deutscher Kriegsgefangener kamen Ende 1949 und Anfang 1950 aus der Sowjetunion zurück. Rund zehntausend, die dort verurteilt worden waren, kamen erst 1955. Von etwa drei Millionen deutschen Gefangenen in sowjetischer Hand kam nach deutschen Schätzungen jeder Dritte nicht wieder, von den Männern aus Stalingrad vierzehn von fünfzehn. Vater und Sohn Priebe sind erfunden.
+` },
+{ id: 'milka47', ort: 'Berlin', art: 'folge', zeit: '1947-02..1949', wenn: 'held = hannes & hannes.lebt & (pinto_gedeckt | pinto_stumm) & !bei.haft & !bei.fern & !bei.england & !bei.ausland', t: `
+# Wegen ein Haus
+@ buero | milka47 l sitzt ernst +buch | tafel 60 50 s70 | du r mantel schieber
+> Jugoslawische Militärmission, Berlin. Auf der Vorladung standen zwei Zeilen Deutsch mit zwei Fehlern: Man bittet um Ihr Erscheinen wegen ein Haus. Hinter dem Schreibtisch sitzt eine Dolmetscherin in Uniform, höchstens achtzehn. Der Stern an ihrer Mütze ist aus Metall. Früher hatte sie einen aus rotem Garn.
+milka47: Setzen Sie sich, Herr Wieland. Den Gang habe ich erkannt. Sie gehen immer noch wie einer, der etwas hinter sich herzieht.
+{wenn haus_alle}milka47: Von den neun, die an dem Morgen im Bett gelegen sind, haben am Abend neun gelebt. Ich sage das gern. Ich kann es sonst von keinem Haus sagen.
+{wenn haus_viele}milka47: Es sind nicht alle geblieben an dem Tag. Aber die meisten. Fikret bäckt wieder Brot, in Petrovac, mit einem Arm.
+{wenn haus_wenige}milka47: Ich habe die Betten gezählt an dem Abend. Ich zähle sie jetzt noch manchmal, vor dem Einschlafen, und es sind immer zu wenige voll.
+{wenn haus_josip}milka47: Josip ist mein Bruder. Das habe ich Ihnen damals nicht gesagt. Er ist jetzt Lokführer.
+@ buero | milka47 l nah sitzt ernst +buch | du r nah
+milka47: Wir suchen den Mann mit dem Foto. Er war an dem Tag in elf Häusern. In vieren davon wohnt niemand mehr.
+{wenn pinto_stumm & drvar_mit}milka47: Und am nächsten Tag ist er noch einmal gekommen, mit einem Zettel. Die Frau Doktor war bei einem Bauern im Heu, sechs Kilometer weiter. Er hat genau gewusst, wie sie heißt.
+> Wie er heißt, hast du nie erfahren. Aber du kennst einen, der es weiß. Kolbe wohnt in Britz und repariert Nähmaschinen. Er hat dich im letzten Herbst auf der Straße erkannt und den Hut gezogen.
+{wenn drvar_kolbe}> Kolbe hat damals für dich gelogen. Ohne ihn wärst du an dem Tag an die Wand des Schulhauses gestellt worden.
+{wenn !drvar_kolbe}> An dem Tag hat Kolbe in dem Haus keinen Schuss abgegeben, jedenfalls nicht, solange du hingesehen hast. Was er vorher gemacht hat, in Russland, hat er dir nie erzählt.
+milka47: Haben Sie einen Namen für mich?
+?? Sie hat den Stift schon angesetzt. Sagst du ihr, wo Kolbe wohnt?
+? „Kolbe, in Britz. Der weiß, wie er heißt.“ {kolbe_genannt, nerven +1}
+?> Zwei Wochen später steht in Britz ein Schild im Fenster: Vorübergehend geschlossen. Kolbe hat den Namen gesagt, gleich am ersten Tag. Den mit dem Foto finden sie in einem Lager bei Bremen, unter dem Namen eines Toten, und in Banja Luka bekommt er seinen eigenen wieder und dann den Strick. Kolbe bekommt zwölf Jahre. 1952 lassen sie ihn heim. Er schreibt dir eine Karte: „Den Befehl hätte ich auch verstanden.“ Du drehst sie lange um und um und weißt nicht, wie er es meint.
+? „Nein. Ich habe seinen Namen nie gehört.“ {kolbe_verschwiegen, schuld +1, luegen +1}
+?> Es ist sogar wahr. Sie schreibt „Nein“ in eine Spalte, in der schon sehr viele Nein stehen. [pinto_gedeckt ? „Damals haben Sie besser gelogen“, sagt sie, ohne aufzusehen. | „Damals haben Sie auch nichts gesagt“, sagt sie, ohne aufzusehen.] Der Mann mit dem Foto ist nie gefunden worden. Vielleicht verkauft er heute irgendwo Kühlschränke. Du siehst dir seitdem Verkäufer genauer an.
+= druck
+# Was davon stimmt
+> Jugoslawien suchte nach dem Krieg Tausende Deutsche wegen Verbrechen im besetzten Land. In Berlin hatte es dafür eine Militärmission. Nach jugoslawischer Zählung bewilligten die westlichen Mächte etwa zweihundert von mehr als achtzehnhundert Anträgen. In Jugoslawien wurden viele der Ausgelieferten zum Tod oder zu langer Haft verurteilt. Milka, Kolbe und der Mann mit dem Foto sind erfunden.
+` },
+{ id: 'pinto50', ort: 'Berlin', art: 'folge', zeit: '1950-02..1953', wenn: 'held = hannes & hannes.lebt & (pinto_gedeckt | drvar_blieb) & !bei.haft & !bei.fern', t: `
+# Neun Namen
+@ stube +tisch | du r sitzt weste +brief
+> Der Brief hat eine Marke, auf der eine Amphore ist, und die Schrift daneben kannst du nicht lesen, nur den Stempel: Haifa. Drinnen ist die Schrift deutsch und sehr klein. Für eine Ärztin kann man sie gut lesen.
+pinto44: Lieber Herr Wieland. Ich bin Schulärztin geworden und sehe den Kindern in den Hals. Ihre Adresse habe ich von Milka. [haus_ohne ? Ihre Pistole habe ich beim Umzug nach Bihać gefunden, ganz unten im Kessel, unter dem Kalk. Ich habe sie in die Una geworfen. Sie war sehr sauber. | Ihre Pistole hat mir nie gefallen, das habe ich Ihnen gesagt.]
+{wenn pinto_gedeckt}pinto44: Die Frau Pichler hat mir geschrieben, die echte, aus Wien. Ich habe ihr gestanden, dass ich einen Tag lang so geheißen habe wie sie. Sie findet, das sei das Mindeste.
+> Dann kommt eine Liste. Josef, Stana, Mile, Rade, Fikret, Antonio, Dušan, Jovo, Marija. Hinter jedem Namen steht, was aus ihm geworden ist. Drei Zeilen sind leer[haus_alle ? . Sie sind erst später leer geworden, nicht an deinem Tag. | , mindestens zwei davon seit deinem Tag.]
+{wenn drvar_getragen}> Antonio war der auf deiner Trage. Er war Italiener und Kellner, und jetzt ist er es wieder, in Triest. Er lässt ausrichten, du hättest vorn getragen wie ein Ochse, und das sei in seiner Gegend ein Lob.
+@ stube nacht +tisch | du r nah sitzt weste +brief
+pinto44: Nur eines wüsste ich gern, und ich frage es ohne Zorn. Sie haben an dem Tag neun Betten von den Fenstern weggezogen. Wer hatte denn die hergebracht, die durch die Fenster geschossen haben?
+?? Du hast den ganzen Abend ein leeres Blatt vor dir. Was schreibst du ihr?
+? „Ich. Neun Mann. Um sieben Uhr früh, in meinem Segler.“ {pinto_wahr, schuld -2, nerven +1}
+?> Nach fünf Wochen kommt eine Antwort, eine einzige Zeile und ein Foto. Auf dem Foto ist ein Schulhaus mit einem neuen Dach. „Das habe ich an Ihren Stiefeln gesehen, als Sie hereingekommen sind“, steht auf der Rückseite. „Ich wollte nur wissen, ob Sie es auch wissen.“
+? „Ich war abkommandiert. Man hat mich nicht gefragt.“ {pinto_dienst, schuld +1}
+?> Nach fünf Wochen kommt eine Postkarte mit einem Hafen darauf. „Ich bin auch einmal abkommandiert worden“, schreibt sie. „1941, nach Bosnien, gegen die Syphilis, von Leuten, die gehofft haben, dass ich nicht zurückkomme. Ich habe trotzdem jeden Tag gewusst, wen ich mitbringe.“ Es ist die letzte Post von ihr.
+= druck
+# Was davon stimmt
+> Von rund achtzigtausend Juden in Jugoslawien überlebten etwa zwölftausendfünfhundert den Krieg. Mehr als die Hälfte von ihnen ging zwischen 1948 und 1952 nach Israel. Die jüdischen Ärzte, die 1941 von Zagreb nach Bosnien geschickt wurden, sind belegt: Die Quellen nennen zwischen achtzig und einhundertvierzig. Viele von ihnen gingen später zu den Partisanen. Dr. Pinto und ihre neun Kranken sind erfunden.
 ` },
 { id: 'stapf50', ort: 'Berlin', art: 'folge', zeit: '1950-02..1952', wenn: 'held = hannes & hannes.lebt & weg_ostap & !bei.haft & !bei.fern & !bei.england & !bei.ausland', t: `
 # Obergefreiter Stapf

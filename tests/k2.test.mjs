@@ -153,7 +153,7 @@ test('K2: Die Probe „Niemandsland“ läuft aus dem Menü bis zur Meldung und 
 /* Einsatz zu Fuß: Akt und Station, in denen er spielt */
 const ZUFUSS = { hundert: [5, 'fabr'], dorfweg: [5, 'balt'], minute: [5, 'zirk'], lichtaus: [6, 'pol'], etage: [7, 'lh33'], schatten: [7, 'netz'], seite350: [8, 'rep'], montag: [8, 'rep'], glas: [8, 'heim'], dach: [9, 'll'], werk: [9, 'll'], strasse: [9, 'frk'], brandwache: [9, 'ata41'], oliven: [9, 'kreta'], niemand: [9, 'kreta'],
   sechzig: [10, 'kess'], behaelter: [10, 'demj'], tueren: [10, 'vers'], rosen: [10, 'vers'], mondfeld: [10, 'res42'], geige: [10, 'strf'], campo: [10, 'sturm'],
-  schnur: [11, 'berlin'], bendler44: [11, 'berlin'], vassieux44: [11, 'maq'], band44: [11, 'aeu'], jabo44: [11, 'norm'], weg44: [11, 'bao44'] };
+  schnur: [11, 'berlin'], bendler44: [11, 'berlin'], vassieux44: [11, 'maq'], band44: [11, 'aeu'], jabo44: [11, 'norm'], weg44: [11, 'bao44'], lazarett44: [11, 'kg200'] };
 test('K2: Alle Blätter des Einsatzes lassen sich in jeder Antwort zu Ende spielen, auch die davor und danach', () => {
   const Z = {}; new Function('K2', bundleK2().boden)(Object.assign(Z, K)); let n = 0;
   for (const e in Z.boden.EINSAETZE) {
