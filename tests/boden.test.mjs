@@ -16,6 +16,7 @@ test('Zu Fuß: Drehbuch, Funde und Wege sind in sich stimmig', () => {
     if (D.wagen) for (const m of ['halt_', 'husten_', 'spiegel_', 'neben_', 'vorbei_']) geben.add(m); // setzt der Wagen selbst
     for (const q of D.arbeit || []) if (q.b === 'horchen' || q.klopf) geben.add('klopf_' + q.id);
     for (const q of D.ladung?.ziele || []) if (q.klopf) geben.add('klopf_' + q.id);
+    if (D.mob44) for (const m of ['mob_heil', 'mob_schlimm', 'mob_viele']) geben.add(m); // setzt „mobzaehlt“
     if (D.haus44) for (const m of ['fund_', 'fund2_', 'haus_matz', 'haus_alle', 'haus_viele', 'haus_wenige']) geben.add(m); // setzt „hauszaehlt“
     if (D.weg44) for (const m of ['alle_', 'manche_', 'keiner_', 'fiel_']) geben.add(m); // setzt „wegzaehlt“
     for (const m of String(D.bericht || '').matchAll(/\bw\.(\w+) = 1/g)) geben.add(m[1]);
@@ -82,10 +83,13 @@ test('Zu Fuß: Durch Berlin kommt man über die Höfe, an der Hand des Vaters od
   assert.equal(lauf('stur').filter(r => r.aus === 'heim').length, 0);
 });
 
-test('Zu Fuß: Bis hundert, Das Dorf und Eine Minute sind auf allen Wegen zu schaffen, nur nicht blindlings', () => {
-  const lauf = (k, n) => Array.from({ length: 3 }, (_, i) => lage(F, { ...LAGEN[k][n], saat: 211 * (i + 1) }));
-  for (const [k, l] of Object.entries(LAGEN)) for (const [n, o] of Object.entries(l)) { const r = lauf(k, n), a = r.map(q => q.aus); if (o.offen) assert.ok(a.every(q => q !== 'zeit'), `${k} ${n}: ${a}`); else if (o.soll) assert.ok(a.filter(q => q === o.soll).length >= 2, `${k} ${n}: ${a}`); else assert.ok(!a.some(q => ['tuer', 'dach', 'wald', 'heim', 'tisch', 'laken', 'bahn', 'zug', 'allein'].includes(q)), `${k} ${n}: ${a}`); }
-  const d = lauf('dorf', 'links')[0]; assert.ok(d.heil >= 3 && F.bericht(d.S, 'wald').w.dorf_gewarnt); const m = lauf('minute', 'junge')[0].S; assert.ok(m.w.odeon_junge && m.w.odeon_polizist && m.w.odeon_fahne && !m.w.goering_geholfen, 'zwei Binden, zwei Leute'); assert.equal(m.held.kohle, 0);
+/* Ein Test je Einsatz, damit man sie einzeln und nebeneinander laufen lassen kann: --test-name-pattern="Wege: mob" */
+const laufL = (k, n) => Array.from({ length: 3 }, (_, i) => lage(F, { ...LAGEN[k][n], saat: 211 * (i + 1) }));
+for (const [k, l] of Object.entries(LAGEN)) test(`Zu Fuß, Wege: ${k} ist auf jedem Weg zu schaffen, nur nicht blindlings`, () => {
+  for (const [n, o] of Object.entries(l)) { const a = laufL(k, n).map(q => q.aus); if (o.offen) assert.ok(a.every(q => q !== 'zeit'), `${k} ${n}: ${a}`); else if (o.soll) assert.ok(a.filter(q => q === o.soll).length >= 2, `${k} ${n}: ${a}`); else assert.ok(!a.some(q => ['tuer', 'dach', 'wald', 'heim', 'tisch', 'laken', 'bahn', 'zug', 'allein', 'lebt'].includes(q)), `${k} ${n}: ${a}`); }
+});
+test('Zu Fuß: Im Dorf wird gewarnt, am Odeonsplatz reichen zwei Binden für zwei Leute', () => {
+  const d = laufL('dorf', 'links')[0]; assert.ok(d.heil >= 3 && F.bericht(d.S, 'wald').w.dorf_gewarnt); const m = laufL('minute', 'junge')[0].S; assert.ok(m.w.odeon_junge && m.w.odeon_polizist && m.w.odeon_fahne && !m.w.goering_geholfen, 'zwei Binden, zwei Leute'); assert.equal(m.held.kohle, 0);
 });
 
 test('Zu Fuß: Wer an den Fenstern liegt, wird nicht getroffen, wer steht, schon', () => {

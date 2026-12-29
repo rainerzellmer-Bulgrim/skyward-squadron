@@ -20,7 +20,8 @@ const LUEGE = f => `
 `;
 K2.akt({ nr: 13, titel: 'Der Fragebogen', zeit: '1945-06..1955', frage: 'Bemerkungen',
 fakten: {
-  kolbe_genannt: 'Du hast der jugoslawischen Militärmission gesagt, wo Kolbe wohnt.', kolbe_verschwiegen: 'Du hast der jugoslawischen Militärmission nicht gesagt, wer den Mann mit dem Foto kennt.', pinto_wahr: 'Du hast Dr. Pinto geschrieben, dass du die Männer mit dem Foto selbst nach Drvar gebracht hast.', pinto_dienst: 'Du hast Dr. Pinto geschrieben, du seist nach Drvar abkommandiert gewesen.',
+  kolbe_genannt: 'Du hast der jugoslawischen Militärmission gesagt, wo Kolbe wohnt.', kolbe_verschwiegen: 'Du hast der jugoslawischen Militärmission nicht gesagt, wer den Mann mit dem Foto kennt.', apfel_gemeldet: 'Du hast dich 1946 als Zeuge für Kleinenholte gemeldet, obwohl niemand wusste, dass du dort warst.', apfel_vorbei: 'Du bist 1946 an dem Aushang vorbeigegangen, der nach Zeugen für Kleinenholte gesucht hat.', apfel_einer: 'Du hast vor dem Militärgericht in Dachau nur Bökamp genannt.', apfel_alle: 'Du hast vor dem Militärgericht in Dachau jeden genannt, der unter dem Apfelbaum stand.', apfel_keiner: 'Du hast vor dem Militärgericht in Dachau gesagt, du hättest niemanden erkannt.', apfel_grete: 'Leo Hegemann weiß von dir, wer Grete Hülsmann war.', apfel_schweigt: 'Du hast Leo Hegemann nicht gesagt, wer in Hamm gestorben ist.', apfel_wahr: 'Du hast Leos Mutter geschrieben, wie er gestorben ist.', apfel_luege: 'Du hast Leos Mutter geschrieben, es sei schnell gegangen.', apfel_stumm: 'Du hast Leos Mutter nie geantwortet.',
+  pinto_wahr: 'Du hast Dr. Pinto geschrieben, dass du die Männer mit dem Foto selbst nach Drvar gebracht hast.', pinto_dienst: 'Du hast Dr. Pinto geschrieben, du seist nach Drvar abkommandiert gewesen.',
   husum_wahr: 'Du hast Frau Ohlsen in Husum gesagt, was auf der dritten Seite gestanden hat.', husum_leer: 'Du hast Frau Ohlsen in Husum nicht gesagt, was auf der dritten Seite gestanden hat.', priebe_geholt: 'Du hast dem alten Priebe gesagt, du hättest seinen Sohn aus dem Graben geholt.', priebe_gegangen: 'Du hast dem alten Priebe gesagt, dass sein Sohn selbst gerufen hat.', stapf_bahnhof: 'Du bist mit Ostap zum Bahnhof Zoo gegangen, zu der Frau, deren Mann er fünf Jahre lang geheißen hat.', stapf_fort: 'Du hast Ostap Geld gegeben, damit er nicht am Bahnhof steht.', stapf_brief: 'Du hast Frau Stapf geschrieben, dass in der Liste ein Fehler steht.',
   kurt_buerge: 'Kurt Lang hat mit den zweihundert Pfund für seinen Vater für einen Fünfzehnjährigen gebürgt.', kurt_stein: 'Kurt Lang hat seinem Vater in Weißensee einen Stein gesetzt. Ein Datum fehlt.', kurt_behalten: 'Kurt Lang hat das Geld für die Bürgschaft behalten und ist Bauer geworden.',
   erwin_gefragt: 'Du hast den Posten vom Vercors gefragt, was am Tag danach war.', erwin_getrunken: 'Der Posten vom Vercors hat dir ein Glas Wasser gebracht, und du hast nicht weiter gefragt.', diop_zeuge: 'Du hast bezeugt, dass Sergeant Diop auf dem Vercors gekämpft hat.', diop_brief: 'Du hast Sergeant Diop erklärt, warum du nicht für ihn unterschreibst.',
@@ -1816,6 +1817,122 @@ milka47: Haben Sie einen Namen für mich?
 = druck
 # Was davon stimmt
 > Jugoslawien suchte nach dem Krieg Tausende Deutsche wegen Verbrechen im besetzten Land. In Berlin hatte es dafür eine Militärmission. Nach jugoslawischer Zählung bewilligten die westlichen Mächte etwa zweihundert von mehr als achtzehnhundert Anträgen. In Jugoslawien wurden viele der Ausgelieferten zum Tod oder zu langer Haft verurteilt. Milka, Kolbe und der Mann mit dem Foto sind erfunden.
+` },
+{ id: 'apfel46', ort: 'Dachau', art: 'folge', zeit: '1946-04..1947-10', wenn: 'held = hannes & hannes.lebt & (beutefallschirm | mob_tot | mob_nieder | mob) & !bei.haft & !bei.fern & !bei.england & !bei.ausland', t: `
+# Zwanzig Leute
+{wenn mob}-> aushang
+@ stube | postler46 l reicht +umschlag | du r nah
+> Die Vorladung ist zweisprachig. Auf Englisch heißt es, du mögest erscheinen, auf Deutsch, du hättest. Amerikanisches Militärgericht, Lager Dachau, Tor drei. Der Fall heißt „Kleinenholte–Ahlenkamp“, drei Flieger aus derselben Maschine[beutefallschirm ? , davon einer lebend. Der hat deinen Namen genannt. | . Dein Name steht auf dem Blatt, das damals der Feldwebel ausgefüllt hat.]
+-> saal
+:aushang
+@ bahnhof | schupo l weit | du r nah mantel
+> Am Bahnhof hängt zwischen den Suchmeldungen ein Zettel der Amerikaner. „Wer war im Spätsommer 1944 in Kleinenholte, Kreis Unna, Zeuge?“ Er hängt so, dass man ihn im Gehen lesen kann. Die meisten gehen dabei schneller.
+?? Es weiß niemand, dass du dort warst. Meldest du dich?
+? Du reißt einen Streifen mit der Adresse ab. {apfel_gemeldet, schuld -1} -> saal
+? Du gehst weiter, wie damals. {apfel_vorbei, schuld +1} -> vorbei
+:vorbei
+@ bahnhof abend | du r nah mantel muede
+> Eine Woche lang nimmst du einen anderen Ausgang. Dann hängt an der Stelle ein Fahrplan. In der Zeitung liest du im Herbst drei Zeilen: ein Ortsgruppenleiter, Freispruch in einem von drei Punkten, für den Mann im Apfelbaum habe sich kein Zeuge gefunden.
+-> druck
+:saal
+@ gericht fahne | boekamp46 l sitzt | haupt46 40 weit zeigt | huels46 72 weit sitzt hinten | dreyer46 86 weit sitzt hinten
+> Man verhandelt in Dachau, im Lager selbst, in einem langen Raum hinter dem Stacheldraht. Bökamp trägt eine Nummer an einer Schnur um den Hals, wie alle Angeklagten. Er ist schmäler geworden und hat einen guten Anzug an, wahrscheinlich den einzigen, den er je hatte.
+> Auf den Bänken hinten sitzt das Dorf. Sie sind gemeinsam gekommen, mit einem Lastwagen der Molkerei, und sitzen da wie bei einer Beerdigung, bei der noch nicht feststeht, wer gestorben ist.
+boekamp46: Ich war an dem Tag in Münster, bei der Kreisleitung. Dafür habe ich zwei Zeugen.
+@ gericht | haupt46 l | boekamp46 30 weit sitzt | du r nah mantel
+{wenn mob_notiz}> Du holst den Zettel aus der Brieftasche. Er ist in vier Teile zerfallen, und der Hauptmann legt sie auf seinem Tisch nebeneinander wie ein Kind sein Puzzle. „Bökamp, Friedrich.“ Dein Bleistift, sein Vorname, das Datum. Einer von den zwei Zeugen aus Münster möchte danach noch einmal nachdenken.
+{wenn mob_bericht}> Der Hauptmann legt ein Blatt auf den Tisch, einen Vordruck, das Kreuz bei „abgestürzt“. Er hält eine Lupe an den Rand. „Erschlagen, zwanzig Personen, 16.30 Uhr, Zeuge Wieland.“ Der Feldwebel hat das Original behalten. Er hat es durch die Gefangenschaft gebracht, im Futter seiner Mütze.
+{wenn mob_luege}> Der Hauptmann legt ein Blatt auf den Tisch, einen Vordruck, das Kreuz bei „abgestürzt“. „Nach Angabe des Zeugen Wieland“, liest er vor. „Sind Sie das?“ Bökamp sieht dich zum ersten Mal an, und es ist beinahe etwas Freundliches darin.
+{wenn mob}> „Und wo waren Sie?“, fragt der Hauptmann. Auf der Straße, sagst du, hundert Schritte weit weg. „Going where?“ Zum Bahnhof. Er schreibt es auf, und das Mädchen an der Schreibmaschine schreibt es auch auf, sodass es zweimal dasteht.
+{wenn !mob_notiz & !mob_bericht & !mob_luege & !mob}> Du sagst, was du gesehen hast. Bökamp sagt, er habe dich nie gesehen. So steht es dann im Protokoll, untereinander, zwei Sätze, gleich lang.
+haupt46: Herr Bökamp says he was alone against twenty. Er sagt, das Volk war es. Wer stand unter dem Baum, Mr. Wieland? Namen.
+?? Hinten im Saal hustet keiner mehr. Welche Namen nennst du?
+? „Bökamp.“ Nur den. {apfel_einer} -> einer
+? Alle, die du noch weißt. {apfel_alle} -> alle
+? „Ich habe niemanden erkannt.“ {apfel_keiner, luegen +1} -> keiner
+:einer
+@ gericht | dreyer46 l weit sitzt | huels46 34 weit sitzt gesicht | du r nah mantel
+> Man hört es auf den Bänken, so ein Geräusch, wenn viele auf einmal ausatmen. Lehrer Dreyer nickt dir zu wie einem Schüler, der das Richtige gesagt hat. Frau Hülsmann nickt nicht.
+> Das Gericht braucht vierzig Minuten. Lebenslang für die zwei in Ahlenkamp[beutefallschirm ? , drei Jahre für den, der lebt. | und für den im Apfelbaum.] Im Dorf heißt es von da an, Bökamp sei es gewesen. Es ist nicht falsch, und es passt für alle.
+-> gang
+:alle
+@ gericht | haupt46 l | huels46 40 weit sitzt gesicht | dreyer46 60 weit steht zorn | du r nah mantel
+> Es dauert elf Minuten. Rump, der eine Forke hatte. Wessel mit dem Hammer. Dreyer, der jetzt wieder Lehrer ist. Fräulein Tacke, den Vornamen weißt du nicht. Bei Frau Hülsmann hörst du dich selber stocken, und dann sagst du sie auch.
+dreyer46: Und Karl? Karl war zwölf! Wollen Sie den auch noch?
+> Ja, sagst du, der hatte einen Stein. Der Hauptmann streicht das Kind durch. Von den anderen werden drei angeklagt, zwei verurteilt und nach ein paar Jahren alle wieder nach Hause geschickt. In Kleinenholte bekommst du nie wieder ein Glas Wasser.
+-> gang
+:keiner
+@ gericht | haupt46 l verschraenkt | boekamp46 30 weit sitzt froh | du r nah mantel
+> „Niemanden“, wiederholt der Hauptmann. Er fragt es noch einmal auf Deutsch, für den Fall, dass es an der Sprache liegt. Dann schraubt er seine Füllfeder zu.
+{wenn beutefallschirm}haupt46: Sergeant Hegemann says you were the only man in that town. He will be surprised.
+> Verurteilt wird Bökamp trotzdem, für Ahlenkamp, dort hat einer geredet. Vor dem Tor steht das Dorf um dich herum, und Rump will dir eine Speckseite schenken. Er hat sie schon mitgebracht. Er hat also gewusst, was du sagen wirst.
+-> gang
+:gang
+{wenn mob_wessel}@ treppe | wessel46 l nah schieber | du r nah mantel
+{wenn mob_wessel}wessel46: Heinz hat geschrieben. Eine Karte, fünfundzwanzig Wörter, mehr dürfen sie nicht. Er lebt. Ich habe ihm zurückgeschrieben, was Sie zu mir gesagt haben. Und was ich dabei in der Hand gehabt habe.
+{wenn mob_huels}@ treppe | huels46 l nah | du r nah mantel
+{wenn mob_huels}huels46: Den Spaten hab ich noch. Man hat ja nur den einen. Ich denke jedes Mal daran, bei jeder Reihe Kartoffeln. Ich wollte nur, dass Sie das wissen.
+{wenn mob_tot | mob_nieder}> Draußen, am Zaun, steht auf einem Schild, wie weit es zu den Toiletten für Zeugen ist. Du gehst daran vorbei und immer weiter, bis zur Straße nach München, und erst dort fällt dir ein, dass du mit dem Zug da bist.
+:druck
+= druck
+# Was davon stimmt
+> Amerikanische Militärgerichte verhandelten von 1945 bis 1947 in Dachau 489 Fälle gegen 1.672 Angeklagte. Ein großer Teil betraf ermordete Flieger. Vor Gericht standen Ortsgruppenleiter, Polizisten, Männer der Landwacht und gewöhnliche Dorfbewohner.
+> Viele sagten aus, es sei „das Volk“ gewesen oder sie hätten die anderen nicht erkannt. Eine Reihe von Todesurteilen wurde vollstreckt, viele Strafen wurden später herabgesetzt. 1958 verließen die letzten vier Verurteilten das Gefängnis in Landsberg.
+> Der Fall Kleinenholte, Bökamp, der Hauptmann und alle Zeugen sind erfunden.
+` },
+{ id: 'apfel47', ort: 'Berlin', art: 'folge', zeit: '1947-02..1949', wenn: 'held = hannes & hannes.lebt & (mob_heil | mob_schlimm | mob_tot | mob_nieder) & !bei.haft & !bei.fern', t: `
+{wenn mob_tot | mob_nieder}-> mutter
+# Post aus Quincy
+@ stube | du 62 weste haelt +brief
+> Der Umschlag ist blau und rot gestreift. Er war über München, Dachau und zwei falsche Wielands unterwegs. Drinnen liegt ein Foto: ein junger Mann mit einer Schirmmütze vor sehr vielen Schienen.
+@ bahnhof | lok 74 60 s90 | leo47 34 froh winkt
+leo47: Dear Mr. Wieland. I work for the railroad now, the Burlington. In the yards. I know, I know. Hier in Quincy.
+> Er schreibt jede zweite Zeile auf Deutsch, und jede dritte davon ist Platt. Die Großmutter ist sechsundachtzig und fragt ihn jeden Tag, wie es daheim in Rheine aussieht. „Wat sall ick iähr säggen?“, steht da, was soll ich ihr sagen? Er hat Rheine von oben gesehen, zweimal.
+{wenn mob_schlimm}leo47: The arm is okay when it rains. When the sun shines it hurts. The doctor says it should be the other way around.
+{wenn mob_platt}leo47: You told me to talk like Grandma. I did, and some stopped, and some got worse. I think about the ones who got worse. What did I say wrong?
+{wenn mob_stumm}leo47: You told me to shut up. I was mad about that for a year. Then I had two years to think about it.
+@ stube nacht +tisch | leo47 l weit | du r nah weste +brief
+{wenn mob_huels}leo47: One word I remember. The lady with the shovel, she said it to you, and then she went home. Grete. Who was Grete?
+{wenn !mob_huels}leo47: One word I remember. The lady with the shovel, she said it all the way, over and over. Hamm. Had she somebody in Hamm?
+?? Er war über Hamm, im April 1944, er hat es dir selbst gesagt. Was antwortest du?
+? Du schreibst ihm, wer Grete war. {apfel_grete} -> grete
+? „Nichts, was Sie wissen müssen.“ {apfel_schweigt, luegen +1} -> schweigt
+:grete
+@ kueche +tisch | huels46 34 gesicht
+> Er antwortet dir nicht mehr. Im Herbst steht in einem Brief aus Kleinenholte, Frau Hülsmann habe Post aus Amerika. Sie könne es nicht lesen und wolle es sich auch nicht vorlesen lassen. Sie habe es in die Schublade zu Gretes Sachen gelegt, da liege es gut.
+-> druck
+:schweigt
+@ stube abend | du 62 weste haelt +brief
+> Zu Weihnachten kommt eine Karte mit einem Baby darauf. „We named her Margaret“, schreibt er, „we call her Gretchen. I just liked the sound of it.“ Du hast ihm gesagt, dass nichts dagegen spricht.
+-> druck
+:mutter
+# Die Mutter
+@ stube | du 62 weste haelt +brief
+> Der Umschlag ist blau und rot gestreift. Er war über München, Dachau und zwei falsche Wielands unterwegs. Die Schrift ist die einer Frau, die auf Deutsch schreiben gelernt hat und es dreißig Jahre nicht gebraucht hat.
+mutterheg47: Werter Herr. Ich bin die Mutter von Leo. Die Army hat geschrieben, er ist gefallen. Dann haben sie geschrieben, er ist gestorben. Jetzt schreiben sie, es war ein Mann von der Luftwaffe bei ihm. Das sind Sie.
+mutterheg47: War er allein? Hat er noch etwas gesagt? Meine Schwiegermutter ist aus Rheine. Sie fragt mich jeden Tag, was das für Leute waren.
+{wenn mob_platt}> Er hat etwas gesagt. „Lüe, ick häbb Duorst.“ Du hörst es, wenn du einen Wasserhahn aufdrehst.
+{wenn mob_stumm}> Er hat fast nichts gesagt. Du hattest ihm geraten, den Mund zu halten.
+?? Du hast drei Blätter angefangen. Auf einem steht nur „Liebe Frau Hegemann“. Welches schickst du ab?
+? Du schreibst, wie es war. {apfel_wahr, nerven +1} -> wahr
+? „Es ging schnell. Er hat nicht gelitten.“ {apfel_luege, luegen +1} -> luege
+? Keines. {apfel_stumm, schuld +1} -> stumm
+:wahr
+@ kirche | mutterheg47 36 haelt +brief
+> Es werden vier Seiten. Du schreibst von dem Baum, von dem Spaten und dass du auf der falschen Seite gestanden hast. Nach zwei Monaten kommt eine Karte aus Quincy. „Danke, dass Sie nicht geschrieben haben, dass es schnell ging. Das haben alle anderen geschrieben.“ Der Schwiegermutter habe sie gesagt, es seien Leute aus dem Süden gewesen.
+-> druck
+:luege
+@ stube nacht +tisch | du r nah weste gesicht
+> Du weißt, von wem du den Satz hast. Eine Frau mit einem Besen hat ihn dir auf der Dorfstraße entgegengerufen, das schreibt man allen. Es kommt ein Paket mit Kaffee, Seife und einer Männerjacke, kaum getragen. Sie passt dir. Du ziehst sie nie an.
+-> druck
+:stumm
+@ stube nacht +schreibtisch | du r nah weste
+> Der Brief liegt erst auf dem Tisch, dann unter der Zeitung, dann im Schrank. Zu Weihnachten kommt eine Karte ohne Text, nur mit der Adresse, damit du siehst, dass sie noch stimmt.
+:druck
+= druck
+# Was davon stimmt
+> Quincy am Mississippi hatte schon 1850 ein deutsches Viertel, und viele seiner Familien kamen aus dem Münsterland und aus Ostwestfalen. Die Eisenbahn, bei der man dort Arbeit fand, trägt den Namen der Stadt: Chicago, Burlington and Quincy.
+> Angehörige getöteter Flieger erfuhren oft erst durch die Verfahren in Dachau, wie ihre Söhne gestorben waren. Leo Hegemann, seine Mutter und Frau Hülsmann sind erfunden, und ob man um 1930 in Quincy noch Platt sprach, ist nicht belegt.
 ` },
 { id: 'pinto50', ort: 'Berlin', art: 'folge', zeit: '1950-02..1953', wenn: 'held = hannes & hannes.lebt & (pinto_gedeckt | drvar_blieb) & !bei.haft & !bei.fern', t: `
 # Neun Namen

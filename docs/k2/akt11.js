@@ -40,9 +40,15 @@ fakten: {
   sultanine_kohl: 'Du hast der Schildkröte Sultanine 1943 einen Lastwagen voll Kohl besorgt.', sultanine_karten: 'Du hast dem Wärter Lüdecke 1943 deine Lebensmittelkarten für die Schildkröte gegeben.',
   hamburg: 'Du hast im Juli 1943 Hamburg brennen sehen.', name_am_rumpf: 'Du hast einen Bomber abgeschossen, dessen Namen du lesen konntest.', juli20: 'Du warst am 20. Juli 1944 dabei.', juli20_zuschauer: 'Du hast am 20. Juli 1944 abgewartet.', liste_verbrannt: 'Du hast am 20. Juli 1944 eine Liste verbrannt.',
   egon_verraten: 'Du hast Egon von Rathen 1944 belastet.', egon_tot: 'Egon von Rathen wurde hingerichtet.', vassieux: 'Du warst im Juli 1944 in Vassieux.', normandie: 'Du bist am 6. Juni 1944 über den Strand geflogen.', nowotny: 'Du hast das erste Düsenjagdkommando fliegen sehen.', agentin: 'Du hast eine Agentin abgesetzt und den Ort falsch angegeben.',
-  lautsprecher: 'Du hast 1944 über Lautsprecher zur eigenen Front gesprochen.', untergetaucht: 'Du hast 1944 ohne Namen in Berlin gelebt.', brot_geteilt: 'Im Lager hat jemand sein Brot mit dir geteilt.', dresden_hamburg_lene: 'Du hast Lene aus einem brennenden Haus geholt.', beutefallschirm: 'Du hast einen abgesprungenen Amerikaner vor dem Mob geschützt.', mob: 'Du hast zugesehen, wie ein abgesprungener Flieger erschlagen wurde.',
+  lautsprecher: 'Du hast 1944 über Lautsprecher zur eigenen Front gesprochen.', untergetaucht: 'Du hast 1944 ohne Namen in Berlin gelebt.', brot_geteilt: 'Im Lager hat jemand sein Brot mit dir geteilt.', dresden_hamburg_lene: 'Du hast Lene aus einem brennenden Haus geholt.', beutefallschirm: 'Du hast einen abgesprungenen Amerikaner vor dem Mob geschützt.', mob: 'Du bist weitergegangen, als Leute aus einem Dorf einen abgesprungenen Flieger erschlagen haben.',
+  mob_tot: 'Du hast im Spätsommer 1944 einen Amerikaner aus einem Apfelbaum geschnitten, und er ist auf der Dorfstraße gestorben.', mob_nieder: 'Du hast dich 1944 in Kleinenholte vor einen Amerikaner gestellt, bis dich ein Stein umgeworfen hat. Danach haben sie ihn erschlagen.', mob_platt: 'Leo Hegemann aus Quincy hat auf der Straße von Kleinenholte Platt gesprochen, weil du es ihm geraten hast.', mob_stumm: 'Du hast Leo Hegemann gesagt, er soll in Kleinenholte kein Platt sprechen.', mob_huels: 'Frau Hülsmann hat dir den Namen ihrer Tochter gesagt und ist mit ihrem Spaten nach Hause gegangen.', mob_tewes: 'Tewes von der Landwacht ist neben euch hergegangen, was nicht verboten war.', mob_wessel: 'Der Schmied von Kleinenholte hat seinen Hammer sinken lassen, wegen seines Sohns.', mob_viele: 'In Kleinenholte sind die meisten umgekehrt, wenn man sie einzeln angesprochen hat.', mob_schlimm: 'Leo Hegemann ist in Kleinenholte schwer verletzt worden.', mob_heil: 'Leo Hegemann ist fast unverletzt durch Kleinenholte gekommen.', mob_notiz: 'Du hast den Namen des Ortsgruppenleiters Bökamp auf einem Zettel im Soldbuch.', mob_gemeldet: 'Bökamp hat dich gemeldet, weil du einen Flieger geschützt hast.', mob_bericht: 'Du hast den Feldwebel „erschlagen“ schreiben lassen, mit Bleistift, an den Rand.', mob_luege: 'Du hast gesagt, der Amerikaner in Kleinenholte sei abgestürzt.',
 },
 einsaetze: { // Einsätze am Akt: Schreibweise in 01.js
+  mob44: { modul: 'boden', n: 'Der Apfelbaum', art: 'Einsatz zu Fuß', wahl: ['Selbst zum Baum gehen.', 'Die Stunde nur erzählen lassen.'], laedt: 'Ein Dorf in Westfalen, ein Fallschirm in einem Apfelbaum, und zwanzig Leute mit dem, was gerade in der Nähe war …', probe: { stn: 'rv' }, schluss: 'Im Leben von Hannes Wieland kommt dieser Nachmittag im Spätsommer 1944, wenn er in Berlin, in der Reichsverteidigung, bei den Strahlflugzeugen oder bei den Wilden Sauen ist. Zwei Jahre später fragt ein Gericht in Dachau, wer unter dem Baum gestanden hat.', meldet: 'mob_platt mob_stumm mob_huels mob_tewes mob_wessel mob_viele mob_schlimm mob_heil mob_notiz mob_gemeldet', raffer: [
+    { g: 1.2, aus: 'lebt', w: 'mob_platt, mob_huels, mob_wessel, mob_viele, mob_heil, mob_notiz', t: 'Du schneidest ihn los, und dann gehst du rückwärts durch ein ganzes Dorf. Du redest mit jedem einzeln: nach dem Namen der Tochter, nach dem Knecht, nach dem Sohn bei Witebsk. Einer nach dem anderen hat plötzlich zu Hause zu tun. Als die Sirene geht, steht ihr zwei allein auf der Straße, und er spricht das Platt seiner Großmutter. An der Milchrampe hält ein Wagen vom Fliegerhorst.' },
+    { g: 1, aus: 'lebt', w: 'mob_stumm, mob_tewes, mob_schlimm, mob_gemeldet', t: 'Du schreist etwas von Befehl und Luftwaffe, und bis zum Spritzenhaus hilft es. Danach helfen nur noch deine Schultern. Zwei Steine sind für ihn, drei für dich. Ein alter Mann mit einer Jagdflinte geht neben euch her und schwört, dass er nichts tut. Als der Wagen kommt, müsst ihr ihn zu zweit hinaufheben.' },
+    { g: .8, aus: 'tot', w: 'mob_platt, mob_wessel', t: 'Bis zur Kirche geht es gut. Dann kommt Entwarnung, und sie kommen aus den Häusern, und es sind mehr als vorher. Er redet mit ihnen, in ihrem eigenen Platt, und ein paar bleiben stehen. Einer steht hinter ihm. Du siehst den Arm, und du bist auf der falschen Seite.' },
+    { g: .5, aus: 'nieder', w: 'mob_stumm', t: 'Du stellst dich vor ihn, und sie treffen dich, einmal, zweimal, dann hörst du auf zu zählen. Es ist keine Wut in deinem Rücken, nur Leute. Das Letzte, was du siehst, ist ein Paar Holzschuhe, sauber geputzt.' }] },
   lazarett44: { modul: 'boden', n: 'Zwei Türen', art: 'Einsatz zu Fuß', wahl: ['Matz selbst hineinziehen.', 'Den Tag nur erzählen lassen.'], laedt: 'Ein Schulhaus, neun Betten, und auf jeder Seite des Hauses eine andere Armee …', probe: { stn: 'kg200' }, schluss: 'Im Leben von Hannes Wieland kommt dieser Tag im Mai 1944, wenn er Lastensegler fliegen kann und in Berlin oder bei den Sonderaufträgen sitzt. Was er im Haus getan hat, liegt nach dem Krieg auf einem Schreibtisch und steckt in einem Brief aus Haifa.', meldet: 'haus_ohne haus_alle haus_viele haus_wenige haus_matz haus_josip pinto_gedeckt pinto_stumm', raffer: [
     { g: 1.2, aus: 'geblieben', w: 'haus_ohne, haus_viele, haus_matz, haus_josip, pinto_gedeckt', t: 'Du ziehst Betten. Erst klirrt es, dann kommen die Schüsse, und dazwischen liegt eine Sekunde, in der man ein Bett einen Meter weit bekommt. Du redest einen Maschinengewehrtrupp aus dem Haus, dann noch einen. Drei Pistolen kochen im Waschkessel. Am Abend wechselt die Tür, durch die sie kommen, und du siehst unter die Decken deiner eigenen Leute.' },
     { g: .7, aus: 'geblieben', w: 'haus_alle, haus_matz, haus_josip, pinto_gedeckt', t: 'Bis Mittag stehen alle Betten im Flur, Kopf an Fuß, wie Boote in einem Hafen. Mittags holst du Josip von hinten herein und einen von euch von vorn, und Milka legt sie nebeneinander, weil sonst kein Platz ist. Als Kolbe geht, bleibst du stehen. Danach kommt dieselbe Durchsuchung noch einmal, nur auf Serbokroatisch.' },
@@ -545,7 +551,74 @@ lohse44: Das nennen sie „Schräge Musik“. Ich habe früher in einem Tanzorch
 > In der Nacht zum 31. März 1944 flogen 795 britische Bomber nach Nürnberg, bei Mond, in einer langen geraden Linie. 95 kamen nicht zurück. Es war die verlustreichste Nacht der britischen Bomberflotte. In Nürnberg selbst fielen wenige Bomben, weil Wind und Wolken die Verbände zerstreuten.
 > Schräg eingebaute Kanonen gab es wirklich, und die Besatzungen der Bomber ahnten lange nicht, was sie traf. Auch die Namen am Rumpf gab es. „Edna May“, Lohse und Bartsch sind erfunden. Von den rund 125.000 Männern der britischen Bomberflotte fielen im ganzen Krieg mehr als 55.000.
 ` },
-{ id: 'mob', zeit: '1943-12..1944-12', bei: 'rv berlin me wild', gew: 1, held: 'alle', t: `
+{ id: 'mob', ort: 'Kleinenholte, Westfalen', zeit: '1944-08..1944-10', bei: 'rv berlin me wild', gew: 3, held: 'alle', t: `
+{wenn held != hannes}-> alt
+# Der Apfelbaum
+@ zug | landser l weit | du r nah luftwaffe schirm
+> Spätsommer 1944, eine Dienstreise nach Westfalen. Der Zug hält auf freier Strecke, denn die nächste Brücke liegt seit heute Mittag im Kanal. Der Schaffner sagt, das könne bis morgen dauern. Also gehst du zu Fuß weiter, eine Stunde über Feldwege.
+> An jedem Dorfplatz hängt ein Kasten mit derselben Zeitung. Darin steht seit Mai, was man von abgesprungenen Fliegern zu halten hat und dass die Polizei nicht dazu da ist, sie vor dem Volk zu schützen. Wer das liest, weiß Bescheid. Es steht nirgends, dass man jemanden totschlagen soll. Es steht nur da, dass nichts passieren wird.
+@ dorf | fallschirm 58 50 s100 | huels44 l geht weit | du r nah luftwaffe schirm
+> Hinter den Häusern von Kleinenholte hängt etwas Weißes über den Obstbäumen. Du hältst es für Wäsche. Dann laufen Leute an dir vorbei, und eine Frau hat einen Spaten in der Hand, mit dem sie eben noch Kartoffeln ausgemacht hat.
+?? Es sind hundert Schritte über die Wiese. Zum Bahnhof geht es geradeaus. Was tust du?
+? Du gehst ihnen nach. -> hin
+? Du gehst weiter zum Bahnhof. {mob @Kleinenholte, schuld +2} -> weg
+:hin
+! mob44
+:lebt
+{dann folge apfel46 1946-04..1947-10, folge apfel47 1947-02..1949}
+{dann beutefallschirm @Kleinenholte, gerettet +1, akte +1, ruf_grund +1}
+@ dorf abend | lkw 66 70 s110 | haberk44 l +zeitung | leo44 40 weit sitzt muede | du r nah luftwaffe schirm
+haberk44: Das ist heute der Dritte aus derselben Maschine. Die ersten zwei waren schon tot, drüben in Ahlenkamp.
+held: Abgestürzt?
+haberk44: So steht es bei mir.
+> Leo versteht „tot“, das heißt überall so ähnlich. Er fragt nach zwei Namen, nach Miller und nach Kowalski. Der Feldwebel holt zwei Blechmarken aus der Brusttasche, liest sie und nickt zweimal.
+{wenn hier.mob_schlimm}> Er blutet aus dem Haar, und ein Arm hängt anders als der andere. Auf der ganzen Fahrt hält er ihn fest, als gehörte er jemandem, dem er ihn wiederbringen muss.
+{wenn !hier.mob_schlimm}> Er hat ein paar Schrammen und nur einen Schuh. Die ganze Fahrt über schaut er auf den Fuß ohne Schuh.
+> Am Fliegerhorst muss er unterschreiben, dass er einen Gürtel, ein Messer und sieben Zigaretten abgegeben hat. Morgen kommt er nach Oberursel, dort werden alle verhört, und danach in ein Lager. Er gibt dir die Hand, und weil ihm nichts einfällt, sagt er „Moin“. Das hat seine Großmutter auch am Abend gesagt.
+@ dorf abend | huels44 l weit | du r nah luftwaffe schirm
+> Zurück zum Zug führt nur der Weg durch dasselbe Dorf. Der Schirm hängt noch im Apfelbaum. Man kann daraus drei Kleider nähen, und keiner hat ihn angerührt. Du holst ihn herunter.
+{wenn hier.mob_huels}huels44: Grete hätte sich daraus eine Bluse gemacht. Nehmen Sie ihn mit. Ich will ihn nicht im Dorf haben.
+{wenn !hier.mob_huels}> Frau Hülsmann steht am Zaun und sieht dir zu. Sie macht in der ganzen Zeit nur einmal den Mund auf, und dann sagt sie doch nichts.
+{wenn hier.mob_gemeldet}> Nach neun Tagen liegt Bökamps Meldung bei deinem Vorgesetzten: „Angehöriger der Luftwaffe schützt Terrorflieger“. Er liest sie dir vor, dann fragt er, ob du an dem Tag überhaupt in Westfalen warst. „Der Zug stand“, sagst du. „Eben“, sagt er und legt das Blatt in eine Schublade, die er abschließt. Du weißt nicht, ob er sie für dich abschließt oder für später.
+{wenn hier.mob_gemeldet}{dann akte +1}
+{wenn hier.mob_notiz}> Im Zug nimmst du den Zettel aus dem Soldbuch. „Bökamp, Friedrich, Ortsgruppenleiter, Kleinenholte.“ Es gibt im ganzen Reich keine Stelle, bei der man so einen Zettel abgeben kann. Du steckst ihn wieder ein.
+{wenn hier.mob_viele}> Vor dem Einschlafen zählst du die, die umgekehrt sind. Keiner von ihnen war danach ein anderer Mensch, sie sind nur nach Hause gegangen. Mehr war nicht nötig.
+-> druck
+:tot
+{dann folge apfel46 1946-04..1947-10, folge apfel47 1947-02..1949}
+{dann mob_tot @Kleinenholte, schuld +1, nerven +2}
+@ dorf | leo44 40 86 liegt schlaf | ott44 l geht weit | du r kniet luftwaffe schirm
+> Du kniest neben ihm, und auf einmal haben alle etwas vor. Der Briefträger hat Post auszutragen. Bauer Rump muss melken. In einer Minute ist die Straße leer, und nur die Schule hat noch ein Gesicht am Fenster.
+-> wagen
+:nieder
+{dann folge apfel46 1946-04..1947-10, folge apfel47 1947-02..1949}
+{dann mob_nieder @Kleinenholte, nerven +2}
+@ dorf | tewes44 l nah kniet | du r sitzt barhaupt luftwaffe verband
+> Als du wieder klar siehst, sitzt du an einer Hauswand, und der Alte von der Landwacht hält dir ein Taschentuch an die Stirn. Seine Flinte lehnt neben dir, geladen und unbenutzt.
+held: Wo ist er?
+tewes44: Bleiben Sie sitzen. Da müssen Sie jetzt nicht mehr hin.
+> Du gehst hin.
+-> wagen
+:wagen
+@ dorf abend | lkw 66 70 s110 | haberk44 l +zeitung | du r nah barhaupt luftwaffe muede
+> Nach einer Viertelstunde kommt ein Wagen vom Fliegerhorst. Der Feldwebel steigt aus, sieht unter die Plane, die jemand über ihn gelegt hat, und dann sieht er dich an. Er hat einen Vordruck dabei und einen Bleistift.
+haberk44: Das ist heute der Dritte aus derselben Maschine. Abgestürzt?
+?? Auf dem Vordruck stehen drei Möglichkeiten: abgestürzt, auf der Flucht erschossen, im Lazarett verstorben. Was sagst du ihm?
+? „Erschlagen. Von zwanzig Leuten, um halb fünf, und ich war dabei.“ {mob_bericht, akte +1}
+?> Er sieht auf den Vordruck, dann die Straße hinunter, dann wieder auf den Vordruck. „Dafür habe ich kein Kästchen“, sagt er. Er schreibt es mit Bleistift an den Rand, so klein, dass man es für einen Fleck halten kann.
+? „Ja. Abgestürzt.“ {mob_luege, luegen +1}
+?> „Die fallen dieses Jahr alle so schlecht“, sagt er und macht sein Kreuz in das erste Kästchen. Er wartet noch einen Augenblick, ob du etwas dazu sagst. Dann schraubt er den Bleistift zu.
+> In der Brusttasche von Leos Jacke steckt eine Karte für den Notfall, mit dem Namen seiner Mutter und einer Straße in Quincy, Illinois. Du liest sie so oft, dass du sie nicht mehr abschreiben musst.
+-> druck
+:weg
+{dann folge apfel46 1946-04..1947-10}
+@ dorf | fallschirm 24 40 s60 | du r nah luftwaffe schirm
+> Du gehst geradeaus. Hinter dir ruft jemand etwas auf Englisch, drei, vier Mal dasselbe Wort. Es ist „Please“, das hast du in der Schule gelernt. Dann hört es auf.
+> Nach zweihundert Schritten drehst du dich doch um. Der Schirm hängt noch im Baum. Er hängt nicht mehr daran.
+@ zug abend | landser l schlaf | du r nah luftwaffe schirm muede
+> Am Abend im Zug erzählt einer, in Ahlenkamp hätten sie heute auch zwei erwischt. Er sagt „erwischt“ wie bei einem Kinderspiel. Alle im Abteil sehen aus dem Fenster, und es ist draußen schon dunkel.
+-> druck
+:alt
 @ dorf | fallschirm 58 50 s90 | bauer l zorn hebt | bauer 30 zorn | ami 60 weit angst hebt barhaupt | du r
 > Ein amerikanischer Flieger hängt mit dem Schirm in einem Apfelbaum. Darunter stehen zwanzig Leute mit Schaufeln. Der Mann von der Partei hat gesagt, die Polizei werde nicht kommen. Sie sollen mit ihm machen, was sie wollen.
 ?? Er sieht dich an, weil du keine Schaufel hast. Was tust du?
@@ -553,6 +626,14 @@ lohse44: Das nennen sie „Schräge Musik“. Ich habe früher in einem Tanzorch
 ?> „Kriegsgefangener“, sagst du, so dienstlich du kannst. Es ist nur ein Wort. Erst lassen zwei die Schaufel sinken, dann alle. Den Schirm lässt er dir da.
 ? Weitergehen. {mob @Deutschland, schuld +2}
 ?> Nach fünfzig Schritten drehst du dich doch um. Er hängt nicht mehr im Baum.
+-> ende
+:druck
+= druck
+# Was davon stimmt
+> Von 1943 bis 1945 wurden in Deutschland abgesprungene Flieger der Alliierten erschlagen und erschossen, von Zivilisten, Parteileuten, Polizisten und Soldaten. Rund 225 Fälle sind einzeln nachgewiesen. Wie viele es waren, weiß niemand genau: Die Schätzungen reichen von 350 bis über tausend Tote, eine neuere Arbeit rechnet mit mindestens dreitausend Übergriffen.
+> Himmler wies die Polizei im August 1943 an, sich nicht einzumischen. Goebbels schrieb Ende Mai 1944 in der Zeitung, deutsche Polizei und Soldaten seien nicht dafür da, Flieger vor der Volkswut zu schützen, und Bormann unterrichtete die Partei. Einen Befehl zum Töten brauchte es nicht.
+> In Rüsselsheim gingen am 26. August 1944 acht gefangene Amerikaner mit zwei Bewachern durch die Stadt. Leute mit Steinen, Hämmern und Schaufeln fielen über sie her, sechs starben. Die Bewacher griffen nicht ein. Zwei Männer überlebten, weil Fliegeralarm kam.
+> Quincy in Illinois wurde zu einem guten Teil von Einwanderern aus Westfalen gebaut. Kleinenholte, Ahlenkamp, alle Leute darin, Leo Hegemann und Hannes’ Weg durch das Dorf sind erfunden.
 ` },
 { id: 'invasion', art: 'fest', zeit: '1944-06-06', bei: 'norm', t: `
 @ flugplatz | landser l +brief | hinrichs44 mr | du r leder haube
