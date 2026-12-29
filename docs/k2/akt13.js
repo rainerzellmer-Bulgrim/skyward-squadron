@@ -1750,6 +1750,39 @@ erwin48: Sie sind der Erste, der gefragt hat.
 = druck
 > Die Division, die den Vercors angriff, führte der Generalleutnant Karl Pflaum. Nach dem Krieg stand er in Lyon vor Gericht. Das Verfahren wurde abgebrochen, weil er krank war, und er kehrte ohne Urteil nach Deutschland zurück.
 ` },
+{ id: 'kreuz48', ort: 'Flugplatz Gatow', art: 'folge', zeit: '1948-08..1949-04', wenn: 'held = hannes & hannes.lebt & seinestrasse & !bei.haft & !bei.fern', t: `
+# Ein Fragezeichen
+@ flugplatz | pryce48 l nah +kanne sitzt | lader48 44 weit geht | kiste 66 82 s70 | du r mantel schieber
+> Gatow, die Luftbrücke. Alle paar Minuten landet einer mit Kohle. Heute haben sie noch Leute gebraucht, und du schleppst Säcke, für ein warmes Essen und weil du die Motoren gern hörst.
+pryce48: Sie waren Flieger. Man sieht es daran, wie Sie um die Propeller herumgehen.
+> Er heißt Pryce, kommt aus Swansea und spricht das Deutsch, das man in drei Jahren Besatzung lernt. Er hat eine Thermosflasche und zehn Minuten Zeit. Vor vier Jahren hat er Typhoon geflogen, über der Normandie. Du sagst, dass du da unten warst. Im August, auf der Straße zur Seine.
+@ flugplatz | pryce48 l nah +buch | du r mantel schieber ernst
+> Er stellt den Becher ab. Dann holt er sein Flugbuch aus der Mappe, blättert, und legt den Finger auf eine Zeile. 25. August 1944. „1 MET, Red Cross. Not attacked.“ Dahinter steht ein Fragezeichen.
+{wenn jabo_kreuz}pryce48: Ein blauer Lastwagen, mitten auf der Straße, und alle saßen ganz still. Das Kreuz war wunderschön gemalt. Wie mit dem Zirkel.
+{wenn !jabo_kreuz}pryce48: Ein blauer Lastwagen, mitten auf der Straße. Das Kreuz war braun und schief, wie mit Tee gemalt. So malt keiner, der lügt, habe ich gedacht.
+{wenn jabo_gelesen & !jabo_geglaubt}-> echt
+pryce48: Mein Freund Davies hat dem nächsten nicht mehr geglaubt. Das war auf der Waldstraße, eine Stunde später. War Ihres echt?
+?? Er fragt es sehr ruhig, und er hat den Bleistift schon in der Hand. Was sagst du?
+? „Nein. Wir waren vierzehn gesunde Männer.“ {kreuz_gesagt, nerven -1}
+?> Er sieht die Zeile lange an. Dann radiert er das Fragezeichen weg und schreibt nichts hin. „Davies hat sich den Film sechsmal angesehen“, sagt er. „Ich habe ihm immer gesagt, meiner sei echt gewesen. Einer von uns beiden muss doch recht gehabt haben.“ Er schüttet den Rest Tee auf den Beton. „Danke, dass Sie es gesagt haben“, sagt er, und es klingt, als hätte er lieber nicht gefragt.
+? „Ja. Acht Verwundete.“ {kreuz_gelogen, luegen +1, schuld +1}
+?> Er atmet aus. Er radiert das Fragezeichen weg, bläst die Krümel vom Papier und klappt das Buch zu. „Gut“, sagt er. „Das ist gut. Das schreibe ich Davies.“ Er schenkt dir die Thermosflasche. Du trägst sie den ganzen Tag mit dir herum, und getrunken hast du nichts daraus.
+-> druck
+:echt
+pryce48: War es echt?
+held: Acht Mann. Liegend.
+{wenn jabo_leben}held: Drüben waren es immer noch acht.
+@ flugplatz | pryce48 l nah hinten | du r mantel schieber
+> Er sagt nichts. Er dreht sich um und sieht den Maschinen zu. Nach einer Weile sagt er, sie hätten Leute mit Gewehren aus Sankas springen sehen. Sein Freund Davies habe danach auf jedes Kreuz geschossen, und auf der Waldstraße sei eines echt gewesen. Er selbst habe jedes Mal hinuntergesehen, sechs Sekunden länger als erlaubt. Einmal habe ihn das fast den Kopf gekostet.
+> Dann radiert er das Fragezeichen weg. Er schreibt eine Acht hin, ganz klein, und macht einen Kreis darum.
+{dann nerven -2}
+pryce48: Trinken Sie. Ich muss in vier Minuten rollen.
+:druck
+= druck
+# Was davon stimmt
+> Vom Juni 1948 bis zum Mai 1949 sperrte die Sowjetunion die Straßen, Schienen und Kanäle nach West-Berlin. Amerikaner und Briten versorgten zwei Millionen Menschen aus der Luft. In Gatow landeten vor allem die Briten. Viele der Besatzungen hatten drei Jahre vorher noch Bomben auf dieselbe Stadt geworfen. Beim Entladen halfen Tausende Berliner.
+> Pryce, Davies und das Flugbuch sind erfunden. „MET“ war die Abkürzung für Kraftfahrzeuge.
+` },
 { id: 'kurt46', ort: 'Berlin', art: 'folge', zeit: '1946-03..1948', wenn: 'held = hannes & hannes.lebt & weisses_band & !bei.haft & !bei.fern', t: `
 # Zweihundert Pfund
 @ ruinen | kurt46 l nah +umschlag | auto 72 82 s110 | du r

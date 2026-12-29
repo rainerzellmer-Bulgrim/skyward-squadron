@@ -13,6 +13,7 @@ function wagenNeu(S) { if (!S.D.wagen) return; S.wa = { v: 0, lenk: 0, licht: 1,
 const imGlas = (S, x, y) => { let q = 0; for (const [a, b, c, d, n = 1] of S.D.karte.scherben || []) if (x > a && x < c && y > b && y < d) q = Math.max(q, n); return q; };
 const vorn_ = (h, m) => { const dx = m.x - h.x, dy = m.y - h.y, c = Math.cos(h.a), s = Math.sin(h.a); return [dx * c + dy * s, dy * c - dx * s]; };
 function wagenTick(S, E, dt) {
+  if (S.jb) return jaboTick(S, E, dt);
   const h = S.held, W = S.wa, K = S.karte, m = Math.min(1, Math.hypot(E.sx || 0, E.sy || 0)), z = Math.atan2(E.sy, E.sx);
   if (E.lampe) { W.licht = W.licht ? 0 : 1; fx(S, 'schalter', h.x, h.y); } if (E.hupe) { W.hupe = .7; fx(S, 'hupe', h.x, h.y); } W.hupe = Math.max(0, (W.hupe || 0) - dt); if (E.duck && !W.gast) { W.duck = W.duck ? 0 : 1; fx(S, 'kleid', h.x, h.y); }
   /* Rad wechseln: nur im Stand */

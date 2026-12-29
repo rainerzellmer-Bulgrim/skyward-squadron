@@ -6,6 +6,8 @@ kalender: { // Tage, an denen man nur an einem Ort sein kann: [was los ist, Frag
 fakten: {
   bendler_alle: 'In der Nacht des 20. Juli 1944 hast du in der Bendlerstraße vierzig Namen verbrannt.', bendler_rest: 'In der Nacht des 20. Juli 1944 hast du in der Bendlerstraße einen Teil von vierzig Namen verbrannt. Der Rest blieb liegen.', bendler_keine: 'In der Nacht des 20. Juli 1944 blieben in der Bendlerstraße vierzig Namen auf dem Papier.',
   bendler_arm: 'Du hast Egon in dieser Nacht untergehakt und an den Pistolen vorbeigeführt wie einen Betrunkenen.', bendler_ab: 'Du hast Egon in dieser Nacht zum Schein verhaftet und aus dem Haus geführt.', bendler_tor: 'Du bist in dieser Nacht durch das Tor hinausgegangen, die Hand an der Mütze.', bendler_schacht: 'Du hast in dieser Nacht im Kohlenkeller gelegen, während im Hof geschossen wurde.', bendler_her: 'Du hast Egon im Hof der Bendlerstraße einem Hauptmann übergeben.',
+  seinestrasse: 'Du bist im August 1944 am Steuer eines Lastwagens über die Seine zurückgegangen.', jabo_kreuz: 'Du hast ein rotes Kreuz auf einen Lastwagen malen lassen, in dem gesunde Männer saßen.', jabo_zweige: 'Du hast auf dem Rückzug zur Seine kein rotes Kreuz auf den Lastwagen malen lassen.', jabo_hinaus: 'Du bist unter den Ulmen hinausgefahren, damit die Jagdbomber nicht die Familie treffen.', jabo_geblieben: 'Du bist 1944 mit dem Lastwagen unter den Ulmen stehen geblieben, neben einer Familie mit drei Kindern.', jabo_wahr: 'Du hast an der Seine einen Flugmotor weggeworfen, um acht Verwundete mitzunehmen.', jabo_vorbei: 'Du hast an einer Kreuzung vor der Seine acht Verwundete liegen lassen.', jabo_schlange: 'Du hast an der Seine auf die Nacht gewartet und acht Verwundete am Ufer liegen sehen.', jabo_alle: 'Von deinen vierzehn Mann ist auf der Straße zur Seine keiner getroffen worden.', jabo_wenige: 'Auf der Straße zur Seine ist mehr als ein Drittel deiner Leute verwundet worden.', jabo_motor: 'Du hast 1944 einen Flugmotor über die Seine gerettet, den niemand mehr brauchte.', jabo_leben: 'Die Verwundeten, die du im August 1944 über die Seine gebracht hast, haben die Fahrt überlebt.', jabo_geglaubt: 'Ein englischer Flieger hat deinem falschen roten Kreuz geglaubt.', jabo_gelesen: 'Ein englischer Flieger hat das rote Kreuz auf deinem Dach gelesen und nicht geschossen.',
+  grischa_weg: 'Du hast Grischa an der Seine laufen lassen.', grischa_mit: 'Du hast Grischa über die Seine mitgenommen.', kreuz_gesagt: 'Du hast einem englischen Flieger gesagt, dass dein rotes Kreuz falsch war.', kreuz_gelogen: 'Du hast einem englischen Flieger gesagt, dein rotes Kreuz sei echt gewesen.',
   weisses_band: 'Du bist im September 1944 in einem Lastensegler nach Oosterbeek gekommen, als Henry Wayland.', band_mitte: 'In Oosterbeek hast du Kurt Lang vorn gehen lassen.', band_wahr: 'In Oosterbeek hast du einem Gefangenen gesagt, dass ihr geht. Er hat gehustet.', band_luege: 'In Oosterbeek hast du einen Gefangenen belogen, und er hat Alarm geschlagen.', band_stumm: 'In Oosterbeek hast du nur den Finger auf den Mund gelegt.', band_haus: 'Tansley ist im Pfarrhaus von Oosterbeek geblieben, im Trockenen.', band_mit: 'Tansley wollte im Pfarrhaus von Oosterbeek bleiben. Du hast Nein gesagt.', band_platz: 'Am Rhein hast du deinen Platz im Boot hergegeben.', band_aussen: 'Du bist außen an einem Sturmboot über den Rhein gekommen.', band_kurt: 'Am Rhein hat Kurt Lang seinen Platz im Boot hergegeben.', band_alle: 'Am weißen Band hast du keinen verloren.', band_viele: 'Am weißen Band hast du nicht alle bis zum Fluss gebracht.', band_wenige: 'Am weißen Band hast du die meisten im Wald verloren.', band_ruf: 'In Oosterbeek hast du deutsche Posten angeschnauzt, und sie haben sich entschuldigt.', band_kurtweg: 'Kurt Lang ist im Wald bei Oosterbeek stehen geblieben, und du bist ohne ihn weitergegangen.', band_spaet: 'Am Rhein war das letzte Boot schon weg.', band_arzt_wahr: 'Ein deutscher Stabsarzt in Apeldoorn wusste, wer du bist, und hat es nicht aufgeschrieben.', band_arzt_stumm: 'In Apeldoorn hast du vier Wochen lang geschwiegen, auch als dich einer auf Deutsch gefragt hat.',
   vassieux_alle: 'In Vassieux hast du alle achtzehn Leute vom Landefeld in den Wald gebracht.', vassieux_viele: 'In Vassieux hast du die meisten Leute vom Landefeld in den Wald gebracht.', vassieux_wenige: 'In Vassieux haben nur wenige vom Landefeld den Wald erreicht.', vassieux_diop: 'In Vassieux hat Sergeant Diop dir beim ersten Ruf geglaubt.', vassieux_wasser: 'Auf dem Vercors hast du nachts Wasser geholt, an den deutschen Posten vorbei.', vassieux_parole: 'Auf dem Vercors hat dich ein deutscher Posten für einen Kameraden gehalten.', vassieux_durst: 'Auf dem Vercors hat dich ein deutscher Posten trinken und gehen lassen.',
   liste44_wahr: 'Du hast Frau Wendt gesagt, warum man nur die Namen vom Ende des Alphabets geholt hat.', liste44_stumm: 'Du hast Frau Wendt gesagt, du wüsstest nichts von einer Liste.',
@@ -34,6 +36,14 @@ fakten: {
   lautsprecher: 'Du hast 1944 über Lautsprecher zur eigenen Front gesprochen.', untergetaucht: 'Du hast 1944 ohne Namen in Berlin gelebt.', brot_geteilt: 'Im Lager hat jemand sein Brot mit dir geteilt.', dresden_hamburg_lene: 'Du hast Lene aus einem brennenden Haus geholt.', beutefallschirm: 'Du hast einen abgesprungenen Amerikaner vor dem Mob geschützt.', mob: 'Du hast zugesehen, wie ein abgesprungener Flieger erschlagen wurde.',
 },
 einsaetze: { // Einsätze am Akt: Schreibweise in 01.js
+  jabo44: { modul: 'boden', n: 'Jagdbomber', art: 'Am Steuer, von oben', wahl: ['Selbst fahren.', 'Den Nachmittag nur erzählen lassen.'], laedt: 'Ein Lastwagen, dreißig Kilometer bis zur Seine, und ein Himmel ohne eine einzige Wolke …', probe: { stn: 'norm' }, schluss: 'Im Leben von Hannes Wieland kommt dieser Nachmittag, wenn er 1944 bei den Jägern in Nordfrankreich ist. Was auf dem Dach gestanden hat, fragt ihn 1948 ein englischer Flieger, zwischen zwei Säcken Kohle.', meldet: 'jabo_kreuz jabo_zweige jabo_hinaus jabo_geblieben jabo_wahr jabo_vorbei jabo_schlange jabo_alle jabo_wenige jabo_motor jabo_leben jabo_geglaubt jabo_gelesen', raffer: [
+    { g: 2, aus: 'faehre', w: 'jabo_kreuz, jabo_hinaus, jabo_vorbei, jabo_schlange, jabo_geglaubt, jabo_motor, jabo_alle', t: 'Das Kreuz auf dem Dach ist mit dem Zirkel gezogen. Beim ersten Mal steht ihr offen auf der Straße, die Hände auf den Knien, und die Maschine zieht hoch, ohne zu schießen. An der Kreuzung hält euch ein Stabsarzt an, mit acht Mann auf einem Heuwagen. Er hebt die Plane. Danach fahrt ihr weiter, und bis zur Fähre redet keiner.' },
+    { g: 2, aus: 'faehre', w: 'jabo_kreuz, jabo_geblieben, jabo_wahr, jabo_gelesen, jabo_leben, jabo_alle', t: 'Unter den Ulmen bleibt ihr stehen, neben einem Karren mit drei Kindern. Danach ist es still, und dann ruft eine Frau drei Namen. An der Kreuzung liegen acht Mann auf einem Heuwagen. Du lässt den Motor in den Graben kippen. Von da an stimmt das Kreuz. Im Wald über der Seine hört einer mitten im Schießen auf.' },
+    { g: 2, aus: 'faehre', w: 'jabo_zweige, jabo_hinaus, jabo_wahr, jabo_gelesen, jabo_leben', t: 'Ihr fahrt von Baum zu Baum, halbe Apfelbäume auf dem Dach. Als eine Familie unter denselben Ulmen steht, fahrt ihr wieder hinaus. An der Kreuzung nimmt ein Arzt zwei Bettlaken und eine Flasche Jod, und aus dem Lastwagen wird ein Sanka. Beim nächsten Mal steht ihr offen auf der Straße und seht dem Flieger entgegen. Er sieht zurück.' },
+    { g: 2, aus: 'zufuss', w: 'jabo_zweige, jabo_geblieben, jabo_vorbei, jabo_wenige', t: 'Der Dritte trifft den Tank. Ihr liegt im Graben und seht zu, wie der Wagen brennt, und die Äpfel auf dem Dach platzen in der Hitze, einer nach dem anderen. Am Abend seid ihr zu Fuß in einem Wald voller stehender Wagen, und neun von euch gehen, und die anderen werden getragen.' },
+    { g: 1, aus: 'zufuss', w: 'jabo_kreuz, jabo_hinaus, jabo_vorbei, jabo_geglaubt', t: 'Zweimal glauben sie dem Kreuz. Beim zweiten Mal fliegt er so tief, dass du seine Brille siehst, und er sieht unter die Plane. Beim dritten Mal kommt er von hinten. Als der Wagen brennt, steht auf dem Dach das Kreuz noch eine ganze Weile, bis die Plane nachgibt.' },
+    { g: 1, aus: 'gefangen', w: 'jabo_zweige, jabo_hinaus, jabo_vorbei, jabo_wenige', t: 'Auf der offenen Straße siehst du den Schatten zu spät. Es klingt, als würfe jemand Kies gegen das Blech. Dann liegst du neben dem Wagen und wunderst dich, dass der Himmel auf einmal so still ist.' },
+  ] },
   band44: { modul: 'boden', n: 'Weißes Band', art: 'Einsatz zu Fuß', wahl: ['Selbst vorn gehen.', 'Nur erzählen lassen.'], laedt: 'Regen, ein Wald bei Oosterbeek, und hinter dir acht Mann, von denen jeder einen Kittel festhält …', probe: { stn: 'aeu' }, schluss: 'Im Leben von Hannes Wieland kommt diese Nacht, wenn er 1944 mit den Alliierten auf den Kontinent zurückgeht. Kurt Lang kennt er dann vielleicht schon, aus einer Turnhalle in London. Wer ins Boot steigt und wer nicht, das steht 1946 in Berlin wieder vor seiner Tür.', meldet: 'band_wahr band_luege band_stumm band_haus band_mit band_platz band_aussen band_kurt band_alle band_viele band_wenige band_ruf band_spaet band_kurtweg', raffer: [
     { g: 1, aus: 'heim', w: 'band_wahr, band_mit, band_aussen, band_alle, band_ruf', t: 'Auf dem Tennisplatz husten die Gefangenen, damit man eure Stiefel nicht hört. Zweimal ist das Band zerrissen, zweimal fehlen hinten welche, und du gehst jedes Mal zurück. Am Waldrand ruft einer: „Halt! Wer da?“ Du nennst ihn ein Rindvieh, und er entschuldigt sich. Am Ufer seid ihr neun, und im Boot ist Platz für acht. Du hängst dich außen an.' },
     { g: 1, aus: 'heim', w: 'band_stumm, band_haus, band_alle, band_ruf', t: 'Der Feldwebel auf dem Tennisplatz hat euch gesehen und sagt nichts. Du gehst vorn, eine Hand am Band. Vor dem Pfarrhaus lasst ihr Tansley auf der untersten Stufe sitzen, im Trockenen. Einen Posten schreist du an, bis er strammsteht. Am Ufer ist Platz für acht. Ihr seid acht.' },
@@ -604,6 +614,69 @@ faure44: Hören Sie das? … Kommen Sie morgen mit hinein? Ich warne Sie. Wenn S
 # Was davon stimmt
 > Am Nachmittag des 24. August 1944 flogen Hauptmann Jean Callet und Leutnant Étienne Mantoux mit einer Piper von Longjumeau über Paris und warfen über der Polizeipräfektur einen Beutel ab. Der Wortlaut des Zettels ist überliefert. Am Abend erreichte Hauptmann Raymond Dronne mit drei Panzern und einigen Halbkettenfahrzeugen das Rathaus. In vielen davon saßen Spanier, die schon in Madrid gegen Franco gekämpft hatten. Mantoux fiel acht Tage vor Kriegsende in Bayern.
 > Ein zweiter Flug an diesem Tag, Faure und das Morphium sind erfunden.
+` },
+{ id: 'seinestrasse', ort: 'Zwischen Brionne und Rouen', art: 'fest', zeit: '1944-08-25', bei: 'norm', t: `
+# Jagdbomber
+@ dorf rauch | landser 24 weit geht muede | landser 32 weit geht verband | pferd 66 84 s90 | grischa44 ml nah | du r nah luftwaffe muede
+> Es gibt keine Staffel mehr. Es gibt vier Maschinen in Beauvais und eine Straße voller Leute, die nach Osten wollen. Was hinter euch liegt, heißt seit einer Woche nur noch „der Kessel“. Wer herausgekommen ist, redet nicht darüber. Er riecht danach.
+> Du führst einen Lastwagen. Darin sitzen vierzehn Mechaniker auf einem Flugmotor, den ihr aus einem Wrack gezogen habt. Der Befehl kommt vom Geschwader und hat drei Unterschriften: Rückführung unbedingt.
+@ dorf | grischa44 l nah ohr | puetz44 40 weit +eimer | du r nah luftwaffe
+> Auf dem linken Kotflügel sitzt Grischa. Er war Lehrer in Poltawa und ist seit drei Jahren gefangen. Im ersten Winter sind in seinem Lager neun von zehn gestorben. Danach hat man ihn gefragt, ob er Reifen wechseln will.
+> Er hört einen Motor, ehe ihn ein anderer hört. Darum darf er vorn sitzen. Runterfallen darf er auch.
+grischa44: Herr Hauptmann. Von oben: Was sieht man zuerst?
+> Das kannst du ihm sagen. Du bist oft genug oben gewesen. Zuerst den Staub. Dann, was sich bewegt. Und zuletzt erst, was es ist.
+{dann seinestrasse @Normandie}
+! jabo44
+:faehre
+@ hafen nacht | boot 60 80 s130 | landser 22 weit sitzt | arzt44c 36 weit +lampe | du r nah luftwaffe muede
+{wenn jabo_wahr}{dann gerettet +2, nerven -1}
+{wenn jabo_wahr}> Drüben steht ein Arzt mit einer Lampe und zählt die Tragen. Dann geht er um den Wagen herum und leuchtet auf das Dach. „Das ist seit Falaise der erste, bei dem es stimmt“, sagt er.
+{wenn jabo_leben}> Zwei kommen noch in der Nacht auf den Tisch. Einer von den acht hat die ganze Fahrt über deinen Ärmel festgehalten. Den Knopf hat er jetzt noch.
+{wenn jabo_wahr & !jabo_leben}> Nicht alle acht muss man noch hineintragen. Der Arzt sagt, das liege nicht an der Fahrt. Er sagt es ein wenig zu schnell.
+{wenn jabo_schlange}{dann schuld +2, nerven +1}
+{wenn jabo_schlange}> Als ihr endlich an der Reihe seid, liegen die Türen noch neben der Rampe. Auf dreien hat jemand die Decke hochgezogen. Pütz sieht nicht hin. Er sieht so nicht hin, dass man genau weiß, wo sie liegen.
+{wenn jabo_motor}> Am nächsten Tag ladet ihr den Motor in Beauvais ab. Der Werkmeister hebt die Plane, liest das Schild und sagt, von denen habe er drei. Was ihm fehle, sei Benzin. Der Motor bleibt auf dem Hof liegen, bis die Engländer kommen.
+-> ulmen
+:zufuss
+@ wald nacht | landser 24 weit geht | landser 34 weit hebt | grischa44 ml geht | du r nah luftwaffe muede geht
+{dann nerven +2}
+> Ihr geht durch den Wald hinunter, an Wagen vorbei, die Stoßstange an Stoßstange stehen und in denen keiner mehr sitzt. In einem spielt noch ein Radio. Pütz trägt den Farbeimer. Keiner fragt ihn, warum.
+> Über die Fähre kommen nur Räder und Tragen. Ihr bindet Scheunentore an leere Benzinfässer und stoßt euch ab. Neben euch schwimmen Pferde. Am anderen Ufer zählst du, und diesmal zählst du laut.
+{wenn jabo_alle}> Vierzehn. Du zählst noch einmal, weil es nicht sein kann.
+{wenn jabo_wenige}> Es dauert nicht lange.
+-> ulmen
+:gefangen
+@ lazarett | landser 26 weit liegt verband | kanada44 l nah reicht | du r verband liegt
+{dann gefangen = 1, verwundet +1, nerven +1}
+> Die Kanadier finden dich am nächsten Vormittag. Einer schneidet dir die Jacke auf, sieht sich an, was darunter ist, und pfeift durch die Zähne. Dann malt er dir mit einem Kopierstift ein M auf die Stirn, für Morphium.
+> Der Sanka, in den sie dich schieben, hat ein Kreuz auf dem Dach. Du fragst, ob es echt ist. Er versteht dich nicht. Er sagt: „Sure, sure.“
+-> namen
+:ulmen
+@ wald nacht | grischa44 l nah ernst | du r nah luftwaffe muede
+> Am Ufer kommt Grischa zu dir. Er hat seine Decke schon gerollt.
+grischa44: Die Engländer sind morgen hier. Wenn sie mich in dieser Jacke finden, geben sie mich zurück. Zu Hause bin ich dann einer, der den Deutschen Reifen gewechselt hat.
+{wenn jabo_wahr}grischa44: Heute hat das Kreuz gestimmt. An so einem Tag kann man vielleicht fragen.
+?? Er sieht nicht zur Straße, er sieht in den Wald. Wer einen Gefangenen laufen lässt, wird erschossen, und er fragt dich trotzdem. Was sagst du?
+? „Zieh die Jacke aus und geh.“ {grischa_weg, ruf_grund +1, akte +1}
+?> Du gibst ihm dein Hemd, dein Brot und die Karte von der Straße, auf der ihr heute gewesen seid. Er faltet sie so, dass man Rouen nicht mehr sieht. In die Meldung schreibst du: Bei Luftangriff verschollen. Pütz unterschreibt als Zeuge, ohne zu lesen.
+? „Bleib bei uns. Allein schießt dich jeder ab, der dich sieht.“ {grischa_mit, nerven +1}
+?> Er nickt, als hätte er es gewusst. Im Mai 1945 steht er in einer Reihe auf einem Bahnhof in Thüringen, vor einem Zug mit grünen Zweigen und einem Bild von Stalin an der Lokomotive. Er dreht sich noch einmal um. Er hört etwas, ehe es ein anderer hört.
+:namen
+{wenn jabo_geblieben}{dann schuld +2}
+{wenn jabo_geblieben}> Von der Familie unter den Ulmen weißt du nichts. Du hast drei Namen gehört, Jeanne, Paul und Simone. Antworten hast du zwei gehört.
+{wenn jabo_hinaus}{dann ruf_grund +1}
+{wenn jabo_hinaus}> Pütz hat nach hinten gesehen, als ihr unter den Ulmen hinausgefahren seid. Er sagt, das kleinste Kind habe noch gewinkt, als der Erste schon im Sturz war.
+{wenn jabo_vorbei}{dann schuld +1}
+{wenn jabo_kreuz & !jabo_wahr}{dann schuld +2}
+{wenn jabo_kreuz & !jabo_wahr}> Auf der Waldstraße stand ein ausgebrannter Sanka mit einem richtigen Kreuz. Du weißt nicht, ob er vor euch dort stand oder euretwegen. Man könnte es ausrechnen. Du rechnest es nicht aus.
+{wenn jabo_geglaubt | jabo_gelesen}{dann folge kreuz48 1948-08..1949-04}
+= druck
+# Was davon stimmt
+> Nach dem Kessel von Falaise ging der Rest der deutschen Truppen in Nordfrankreich über die Seine zurück, unterhalb von Rouen auf Fähren, Kähnen und Flößen. Viele schwammen. Am Kai von Rouen standen danach Hunderte ausgebrannter Wagen. Die Landstraßen nannte man „Jabo-Rennstrecken“, nach den Jagdbombern.
+> Britische Flieger meldeten im August 1944, die Deutschen hätten auf fast jede Art von Fahrzeug rote Kreuze gemalt, und man wisse nicht mehr, worauf man schießen dürfe. Unter diesem Zeichen dürfen nach dem Genfer Abkommen nur Verwundete, Kranke und ihre Pfleger fahren. Wer es missbraucht, nimmt es denen weg, die es brauchen.
+> Eine Typhoon trug vier Kanonen und acht Raketen. Von den Raketen traf nur etwa jede fünfundzwanzigste einen Panzer. Die Fahrer liefen trotzdem weg.
+> Mehr als drei Millionen sowjetische Kriegsgefangene ließ die Wehrmacht verhungern, erfrieren oder erschießen, die meisten im ersten Winter. Hunderttausende andere arbeiteten für sie als „Hilfswillige“, viele, weil sie sonst gestorben wären. Nach dem Krieg schickten die Westmächte sie zurück, auch gegen ihren Willen. In der Heimat galten sie als Verräter.
+> Grischa, Pütz, der Stabsarzt, die Familie und Hannes am Steuer sind erfunden.
 ` },
 { id: 'weisses_band', ort: 'Oosterbeek', art: 'fest', zeit: '1944-09-25', bei: 'aeu', t: `
 # Weißes Band

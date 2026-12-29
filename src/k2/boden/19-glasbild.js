@@ -24,15 +24,18 @@ function wagenBild(S, c, eigen) {
 }
 function kegelBild(S, c) { g.save(); g.globalCompositeOperation = 'lighter'; g.translate(c.x, c.y); g.rotate(c.a); for (const y of [-7, 7]) { const q = g.createRadialGradient(36, y, 4, 36, y, 250); q.addColorStop(0, 'rgba(255,238,184,.4)'); q.addColorStop(.4, 'rgba(255,232,170,.13)'); q.addColorStop(1, 'rgba(255,232,170,0)'); g.fillStyle = q; g.beginPath(); g.moveTo(36, y); g.arc(36, y, 250, y < 0 ? -.32 : -.17, y < 0 ? .17 : .32); g.closePath(); g.fill(); } g.restore(); }
 function wagenSzene(S) {
+  if (S.jb) return jaboSzene(S);
   const W = S.wa, f = W.f; if (f?.an) { wagenBild(S, f, 0); kegelBild(S, f); } wagenBild(S, S.held, 1); if (W.licht) kegelBild(S, S.held);
   /* Wer herschaut: ein dünner Faden vom Auge zum Wagen, je näher am Haltruf, desto roter */
   if (W.auf > .3 && !W.gast) for (const p of S.leute) if (p.sa && p.sieht_ && da(p) && abst(p, S.held) < 250) { g.strokeStyle = `rgba(217,103,74,${(W.auf - .3) * .8})`; g.lineWidth = 1.6; g.setLineDash([5, 7]); g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(S.held.x, S.held.y); g.stroke(); g.setLineDash([]); }
   if (S.tut) { g.strokeStyle = 'rgba(236,228,207,.3)'; g.lineWidth = 5; g.beginPath(); g.arc(S.held.x, S.held.y, 50, 0, 7); g.stroke(); g.strokeStyle = '#d9b878'; g.beginPath(); g.arc(S.held.x, S.held.y, 50, -1.57, -1.57 + 6.283 * W.rad); g.stroke(); }
 }
 function wagenFx(S, f, auf, R) {
+  if (S.jb) return jaboFx(S, f, auf, R);
   if (f.art === 'glas') auf(3 + f.v / 40, () => { const a = R() * 7, v = 20 + R() * f.v * .5; return { a: 'korn', x: f.x + (R() - .5) * 40, y: f.y + (R() - .5) * 30, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 1 + R() * 1.4, t: 0, d: .25 + R() * .3, l: 1, h: 1 }; }); else if (f.art === 'platzt' || f.art === 'rempel') { A.bebt = Math.max(A.bebt, f.art === 'platzt' ? .8 : .5); auf(8, () => ({ a: 'rauch', x: f.x, y: f.y, vx: (R() - .5) * 30, vy: (R() - .5) * 30, r: 5, w: 18, t: 0, d: .7, l: .4, z: .2 })); }
 }
 function wagenAnzeige(S) {
+  if (S.jb) return jaboAnzeige(S);
   const W = S.wa, y = oben() + 60, balken = (x, w, u, f) => { g.fillStyle = 'rgba(236,228,207,.22)'; g.fillRect(x, y + 4, w, 8); g.fillStyle = f; g.fillRect(x, y + 4, w * klemm(u, 0, 1), 8); }, wort = (t, x, f = '#b8a888') => W2.schreib(t, x, y + 13, 14.5, 'jost', f, 'left', 800);
   wort('Reifen', 14); balken(66, 56, W.platt ? 0 : W.reif, W.reif < .3 ? '#c04a30' : BLASS); if (W.ersatz) { g.strokeStyle = BLASS; g.lineWidth = 3; g.beginPath(); g.arc(134, y + 8, 5, 0, 7); g.stroke(); } if (W.platt) wort('platt', 66, '#d9674a');
   wort('Auffallen', 154); balken(226, 70, W.auf, W.auf > .55 ? '#d9674a' : '#d9b878'); if (W.duck || W.gast || W.luft < .98) { wort('Luft', 310); balken(344, 60, W.luft, W.luft < .3 ? '#c04a30' : '#d9b878'); }

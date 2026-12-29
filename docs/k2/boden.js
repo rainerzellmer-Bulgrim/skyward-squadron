@@ -243,7 +243,7 @@ function heldTick(S, E, dt) {
 }
 /* Arbeit mit den Händen: schneiden, heben, nachsehen. arbeit: [{ id, x, y, r, dauer, takt, laut, knopf, wenn (mehrere mit &), licht, nimmt: 1 (verbraucht eines von dem, was wurf nennt, und geht ohne nicht) }]. Alle takt Sekunden macht sie ein Geräusch, das laut weit reicht;
    flach heißt, dass er dabei liegen bleiben kann; licht heißt, dass dabei eine Taschenlampe brennt. Wer geht, wirft oder sich hinlegt, hört auf und fängt später dort wieder an */
-const arbeitHier = S => S.wa ? S.wa.platt && S.wa.ersatz ? { id: 'rad', knopf: 'RAD WECHSELN', b: 'heben', x: S.held.x, y: S.held.y } : null : S.bw && buchArbeit(S) || (S.gt || S.eb) && geraetArbeit(S) || S.ka && kaltArbeit(S) || (S.D.arbeit || []).find(q => S.getan[q.id] === undefined && (!q.nimmt || S.held.kohle > 0) && Math.hypot(q.x - S.held.x, q.y - S.held.y) < q.r && (!q.wenn || q.wenn.split(' & ').every(c => wahrheit(S, c)))) || S.me && mengeArbeit(S) || S.lf && feldArbeit(S) || S.mi && minenArbeit(S);
+const arbeitHier = S => S.jb ? null : S.wa ? S.wa.platt && S.wa.ersatz ? { id: 'rad', knopf: 'RAD WECHSELN', b: 'heben', x: S.held.x, y: S.held.y } : null : S.bw && buchArbeit(S) || (S.gt || S.eb) && geraetArbeit(S) || S.ka && kaltArbeit(S) || (S.D.arbeit || []).find(q => S.getan[q.id] === undefined && (!q.nimmt || S.held.kohle > 0) && Math.hypot(q.x - S.held.x, q.y - S.held.y) < q.r && (!q.wenn || q.wenn.split(' & ').every(c => wahrheit(S, c)))) || S.me && mengeArbeit(S) || S.lf && feldArbeit(S) || S.mi && minenArbeit(S);
 function arbeitTick(S, E, m, dt) {
   const h = S.held, q = arbeitHier(S); if (E.arbeit) { S.tut = S.tut || !q ? '' : q.id; if (S.tut && !q.flach) h.liegt = 0; } if (!S.tut) return; if (!q || q.id !== S.tut || m > .3 || h.liegt && !q.flach || h.zielt) { S.tut = ''; return; }
   dt *= klammeHand(S); const a = S.werk[q.id] = (S.werk[q.id] || 0) + dt, n = Math.floor(a / q.takt); drehe(h, Math.atan2(q.y - h.y, q.x - h.x), dt, 8); if (n > Math.floor((a - dt) / q.takt)) { fx(S, q.licht ? 'kleid' : 'schnitt', q.x, q.y); if (q.laut) laerm(S, h.x, h.y, q.laut, h, 'schnitt'); }
@@ -456,7 +456,7 @@ function neuerEinsatz(D, saat = 1) {
   S.held = neuerMensch(S, { id: 'held', seite: 'd', druck: .4, mag: 8, vorrat: 8, granaten: 0, verband: 0, takt: 0, ...D.held }); if (!D.tarn) { S.held.liegt = 1; S.held.lage = 'liegt'; S.held.hoch = 6; }
   S.egon = neuerMensch(S, { id: 'egon', seite: 'd', lage: 'liegt', da: D.egon ? 1 : 0, fort: D.egon ? 0 : 1, blut: 100, mg: 0, takt: 0, a: 2.2, ...D.egon });
   for (const [x, y, z, k, r, fl] of D.lampen || []) S.lichter.push({ art: 'lampe', x, y, z, k, k0: k, r, fl, t: 0 }); if (D.ohne) { Object.assign(S.held, { mag: 0, vorrat: 0, kohle: D.ohne > 1 ? D.ohne : 3 }); if (D.winden) S.wi = D.winden.map(w => ({ an: 0, t: w[3] * .6 })); if (D.mit) { S.mit = neuerMensch(S, { seite: 'd', leise: 1, folgt: 1, ...D.mit }); S.spur = []; } }
-  buchNeu(S); lagenNeu(S); reiheNeu(S); wagenNeu(S); geraetNeu(S); kaltNeu(S); mengeNeu(S); feldNeu(S); minenNeu(S); ruheNeu(S); stilleNeu(S); haltungNeu(S); warnNeu(S); bandNeu(S); return S;
+  buchNeu(S); lagenNeu(S); reiheNeu(S); wagenNeu(S); geraetNeu(S); kaltNeu(S); mengeNeu(S); feldNeu(S); minenNeu(S); ruheNeu(S); stilleNeu(S); haltungNeu(S); warnNeu(S); bandNeu(S); jaboNeu(S); return S;
 }
 /* Der Begleiter geht in der Spur, die Hannes gelegt hat, und legt sich hin, wenn der sich hinlegt */
 function mitTick(S, dt) {
@@ -698,6 +698,7 @@ function wagenNeu(S) { if (!S.D.wagen) return; S.wa = { v: 0, lenk: 0, licht: 1,
 const imGlas = (S, x, y) => { let q = 0; for (const [a, b, c, d, n = 1] of S.D.karte.scherben || []) if (x > a && x < c && y > b && y < d) q = Math.max(q, n); return q; };
 const vorn_ = (h, m) => { const dx = m.x - h.x, dy = m.y - h.y, c = Math.cos(h.a), s = Math.sin(h.a); return [dx * c + dy * s, dy * c - dx * s]; };
 function wagenTick(S, E, dt) {
+  if (S.jb) return jaboTick(S, E, dt);
   const h = S.held, W = S.wa, K = S.karte, m = Math.min(1, Math.hypot(E.sx || 0, E.sy || 0)), z = Math.atan2(E.sy, E.sx);
   if (E.lampe) { W.licht = W.licht ? 0 : 1; fx(S, 'schalter', h.x, h.y); } if (E.hupe) { W.hupe = .7; fx(S, 'hupe', h.x, h.y); } W.hupe = Math.max(0, (W.hupe || 0) - dt); if (E.duck && !W.gast) { W.duck = W.duck ? 0 : 1; fx(S, 'kleid', h.x, h.y); }
   /* Rad wechseln: nur im Stand */
@@ -1367,6 +1368,95 @@ Object.assign(GERAETTU, {
   laesst44: (S, r) => { const m = S.ba.l.find(q => q.id === r[0]); if (m && !m.bleibt) { m.fort = 1; m.los = 0; S.ba.o = S.ba.o.filter(i => i !== m.i); if (S.ba.gez > bandAn(S).length) S.ba.gez = bandAn(S).length; } }, linien44: (S, r) => { S.ba.lan = r[0] === 'an' ? 1 : 0; }, boot44: (S, r) => { S.ba.boot = { x: +r[0], y: +r[1], u: 0 }; },
   bandzaehlt: S => { const n = bandAn(S).length; S.ba.am = n; S.w[n >= 8 ? 'acht_' : n === 7 ? 'sieben_' : 'weniger_'] = 1; if (n < 8 && !S.w.band_haus) S.w.fehlt_ = 1; if (S.ba.tot) S.w.tot_ = 1; if (bandAn(S).some(m => m.id === 'kurt44')) S.w.kurt_ = 1; if (bandAn(S).some(m => m.id === 'tansley')) S.w.tansley_ = 1; },
 });
+/* ===== AM STEUER, VON OBEN: ein Lastwagen unter Jagdbombern (seit 1944) =====
+   Ein Opel Blitz auf offener Straße, darüber zwei bis vier Jagdbomber. Ohne Browser lauffähig; das Bild steht in 19-zjabobild.js.
+     jabo { a (Richtung am Anfang), leute (so viele sitzen hinten), dach [[x0, y0, x1, y1], …] (Scheunen, in die man hineinfährt), wracks [[x, y], …] (neben ihnen hält man einen stehenden Wagen für noch eines), graben (so weit neben der Straße liegt man) }
+   Der Daumen gibt Richtung und Tempo an, der Wagen folgt schwer und langsam. Von oben sieht man zuerst Staub, dann Bewegung, dann alles andere: Wer rast, ist nach zwei Sekunden entdeckt, wer still steht, vielleicht gar nicht, wer unter Bäumen steht, nie.
+   Ist man entdeckt (S.jb.blick = 1), richtet sich einer an der Straße aus und stürzt. Er zielt vor den Wagen: Wer dann bremst oder von der Straße fährt, den verfehlt er. RAUS (E.duck) schickt alle in den Graben, der Wagen bleibt stehen.
+   Auf dem Dach ist Platz für Zweige oder für ein rotes Kreuz, nicht für beides. Ein Kreuz kann der Flieger nur lesen, wenn der Wagen langsam im Freien steht. Sitzen darunter gesunde Männer (kein echt), glaubt er es zweimal; dann fliegt er so tief vorbei, dass er unter die Plane sieht.
+   Ist das Kreuz echt, liest es im Wald einer erst, als er schon schießt (kurz44): Die Garbe endet vor dem Wagen.
+     wann: gelesen44 n · entdeckt44 · frei44 (keiner am Himmel) · kreist44 · deckung44 (unter Bäumen, und er steht) · strahl44 n (n Angriffe geflogen) · brennt44 · tr44 x (Zustand höchstens x)
+     tu:   luft44 von bis zahl raketen grund (alle von bis bis Sekunden kommen zahl Maschinen; grund ist, wie schnell sie einen stehenden Wagen im Freien finden) · luft44 aus · kommt44 (sofort) · sturz44 (sofort einer herunter) · kreuz44 · echt44 (acht Verwundete hinten) · zweige44 · leute44 n · wagen44 x y Grad (stellt ihn hin) · dreht44 (sie drehen ab) · stell44 wer x y (steht nach der Szene woanders) · spaet44 TEXT (es vergeht Zeit, das Bild wird dunkel)
+   Meldet: kreist, sturz, gelesen, geschossen, drueber, weg44, raus44, drauf44, brennt44. */
+const JBUG = [[54, 0], [52, 17], [52, -17], [26, 20], [26, -20], [0, 20], [0, -20], [-26, 20], [-26, -20], [-54, 20], [-54, -20], [-54, 0]], JV = 186;
+function jaboNeu(S) {
+  const D = S.D.jabo; if (!D) return; S.held.a = D.a ?? -1.571; S.held.wagen = 1; S.wa = { v: 0, lenk: 0, licht: 0, reif: 1, steht: 9, km: 0 };
+  S.jb = { hp: 1, heil: D.leute, da: D.leute, lieg: 0, p: 0, raus: 0, zweige: 0, kreuz: 0, echt: 0, gelesen: 0, blick: 0, deck: 0, staub: 0, n: 0, l: { z: 'aus', t: 0, von: 12, bis: 16, zahl: 2, rak: 0, g: .1 }, fl: [], rk: [], w: 0, d: 2, m: [] };
+}
+/* Wie viel vom Wagen unter Laub oder unter einem Dach steht, 0 bis 1 */
+function deck44(S, X = S.held.x, Y = S.held.y, a = S.held.a) {
+  const L = S.karte.D.laub || [], D = S.D.jabo.dach || [], c = Math.cos(a), s = Math.sin(a); let n = 0;
+  for (const [u, w] of [[46, 0], [22, 12], [22, -12], [-6, 12], [-6, -12], [-34, 12], [-34, -12], [-52, 0]]) { const x = X + c * u - s * w, y = Y + s * u + c * w; if (D.some(q => x > q[0] && x < q[2] && y > q[1] && y < q[3]) || L.some(q => Math.abs(q[1] - y) < q[2] * 1.1 && Math.hypot(q[0] - x, q[1] - y) < q[2] * 1.06)) n++; }
+  return n / 8;
+}
+const aufWeg44 = (S, x, y) => (S.D.karte.fahrweg || []).find(w => vonLinie(w.p, x, y) < w.b / 2 + 6);
+function fahr44(S, E, dt) {
+  const h = S.held, W = S.wa, J = S.jb, K = S.karte, m = J.brennt ? 0 : Math.min(1, Math.hypot(E.sx || 0, E.sy || 0)), z = Math.atan2(E.sy, E.sx), weg = aufWeg44(S, h.x, h.y);
+  if (E.duck && !J.brennt) { J.raus = J.raus ? 0 : 1; if (J.raus) { fx(S, 'raus44', h.x, h.y); regie(S, 'raus44'); } else fx(S, 'drauf44', h.x, h.y); }
+  const max = (weg ? JV : 84) * (.42 + .58 * J.hp), halt = J.raus || J.p > .04; let soll = m < .08 || halt ? 0 : max * (.16 + .84 * m), q = soll ? winkel(z - h.a) : 0, rueck = 0;
+  if (Math.abs(q) > 2.3 && W.v < 30) { rueck = 1; soll = -Math.min(46, max); q = winkel(z - h.a - Math.PI); } else if (Math.abs(q) > .8) soll = Math.min(soll, 84);
+  /* Wer im Weg steht, wird nicht überfahren */
+  const leute = S.leute.filter(p => p !== h && da(p) && !p.tot && Math.abs(p.x - h.x) < 170 && Math.abs(p.y - h.y) < 170); for (const p of leute) { const [vor, seit] = vorn_(h, p); if (Math.abs(seit) < 29 && (rueck ? vor < 0 && vor > -84 : vor > 0 && vor < 76 + Math.max(0, W.v) * .5)) { soll = Math.abs(vor) < 78 ? 0 : klemm(soll, -20, 20); if (W.v > 120 && !p.schreck) { p.schreck = 1; fx(S, 'bremse', h.x, h.y); } } }
+  W.v += klemm(soll - W.v, -dt * (Math.abs(soll) < Math.abs(W.v) || soll * W.v < 0 ? 138 : 50), dt * (Math.abs(soll) < Math.abs(W.v) || soll * W.v < 0 ? 138 : 50)); W.steht = Math.abs(W.v) < 5 ? W.steht + dt : 0;
+  W.lenk += klemm(klemm(q * 1.8, -1, 1) - W.lenk, -dt * 3.4, dt * 3.4); const a0 = h.a; h.a = winkel(h.a + W.lenk * W.v / (92 + Math.max(0, Math.abs(W.v) - 90) * .5) * dt);
+  const x0 = h.x, y0 = h.y, Z = zoneVon(S, x0, y0) || [0, 0, K.w, K.h]; let x = h.x + Math.cos(h.a) * W.v * dt, y = h.y + Math.sin(h.a) * W.v * dt, fest = 1, stoss = 0;
+  for (let i = 0; i < 6 && fest; i++) { fest = 0; let px = 0, py = 0; const c = Math.cos(h.a), s = Math.sin(h.a); for (const [u, w] of JBUG) { const X = x + c * u - s * w, Y = y + s * u + c * w; if (X < Z[0] + 4 || Y < Z[1] + 4 || X > Z[2] - 4 || Y > Z[3] - 4 || K.fest(X, Y)) { fest = 1; px += x - X; py += y - Y; } } if (fest) { stoss = 1; const l = Math.hypot(px, py) || 1; x += px / l * 1.6; y += py / l * 1.6; } }
+  if (fest) { x = x0; y = y0; h.a = a0; W.v *= Math.max(0, 1 - dt * 12); } h.x = x; h.y = y; if (stoss) { if (Math.abs(W.v) > 74 && S.t > (W.st || 0)) { W.st = S.t + 1.3; J.hp = Math.max(.2, J.hp - .06); fx(S, 'rempel', h.x + Math.cos(h.a) * 50, h.y + Math.sin(h.a) * 50, { v: Math.abs(W.v) }); regie(S, 'rempel'); } W.v *= Math.max(0, 1 - dt * 3); }
+  h.v = Math.abs(W.v); W.km += h.v * dt; h.lage = 'steht'; h.hoch = 24; h.liegt = 0; h.licht = .9; h.auffaellig = 0; for (const p of leute) { const [vor, seit] = vorn_(h, p); if (Math.abs(vor) > 62 || Math.abs(seit) > 30) continue; const s = seit < 0 ? -1 : 1; bewege(S, p, -Math.sin(h.a) * s * 90, Math.cos(h.a) * s * 90, dt); if (p.posten) p.posten = [p.x, p.y]; }
+  /* Staub: auf dem Feldweg mehr als auf der Straße */
+  J.staub = klemm(J.staub + (klemm(h.v / JV, 0, 1) * (weg && !weg.sand ? .55 : 1) - J.staub) * dt * (h.v > 40 ? 1.6 : .7), 0, 1); if ((J.st = (J.st || 0) - dt * h.v) <= 0 && h.v > 30) { J.st = 26; fx(S, 'staub44', h.x - Math.cos(h.a) * 56, h.y - Math.sin(h.a) * 56, { k: J.staub }); }
+  /* Raus und wieder drauf */
+  const vor = J.p, still = Math.abs(W.v) < 12; if (J.raus && still) J.p = Math.min(1, J.p + dt / .95); else if (!J.raus) J.p = Math.max(0, J.p - dt / 2.1); if (vor > 0 && !J.p) regie(S, 'drauf44'); if (!vor && J.p) { const n = Math.min(13, J.da), g_ = S.D.jabo.graben || 78; J.m = [...Array(n)].map((_, i) => { const s = i % 2 ? 1 : -1, u = -80 + (i >> 1) * 27 + zuf2(S) * 6, w = s * (g_ + zuf2(S) * 13); return { x: h.x + Math.cos(h.a) * u - Math.sin(h.a) * w, y: h.y + Math.sin(h.a) * u + Math.cos(h.a) * w, u, s, i, a: h.a + s * 1.57 + zuf2(S) * .8 }; }).filter(q => !K.fest(q.x, q.y)); }
+}
+/* ----- Am Himmel ----- */
+function luft44(S, dt) {
+  const J = S.jb, L = J.l, h = S.held, W = S.wa, auf = z => { L.z = z; L.t = 0; }; J.deck = deck44(S); const D = J.deck, still = h.v < 6, wr = still && (S.D.jabo.wracks || []).some(q => Math.hypot(q[0] - h.x, q[1] - h.y) < 104), offen = (1 - D) * (wr ? .35 : 1); L.t += dt; J.wrack = wr;
+  if (L.z === 'aus') { J.blick = Math.max(0, J.blick - dt * .3); return; }
+  if (L.z === 'still') { J.blick = Math.max(0, J.blick - dt * .4); if (L.t > L.p) { L.w0 = zuf(S) * 6.283; L.dr = zuf(S) < .5 ? .34 : -.34; L.k = 13 + zuf(S) * 3.5; L.tief = L.nk ? 1 : .8; L.nk = 1; auf('kreis'); fx(S, 'kreis44', h.x, h.y); regie(S, 'kreist', L); } return; }
+  if (L.z === 'kreis') {
+    L.w = L.w0 + L.dr * L.t; L.r = 1.3 - 1.02 * Math.sin(Math.PI * klemm(L.t / L.k, 0, 1)); const nah = klemm(1.32 - L.r, 0, 1) * L.tief, rate = offen > .2 ? offen * (L.g + .6 * klemm(h.v / JV, 0, 1) ** 1.3 + J.staub * .34) * (J.zweige ? .62 : 1) : h.v > 34 ? .07 : -.34;
+    J.blick = klemm(J.blick + (rate > 0 ? rate * nah : rate) * dt, 0, 1); if (J.blick >= 1) { L.nr = 0; sturz44(S); } else if (L.t > L.k) { L.p = L.von + zuf(S) * (L.bis - L.von); auf('still'); regie(S, 'weg44'); }
+    return;
+  }
+  if (L.z === 'sturz') {
+    if (L.t > L.T - 1.45 && !L.ziel) { const vor = L.T - L.t + .2; L.ziel = [h.x + Math.cos(h.a) * W.v * vor, h.y + Math.sin(h.a) * W.v * vor]; }
+    if (J.kreuz && !L.las && L.t > L.T - .75 && D < .3 && h.v < 44) { const n = J.echt ? 9 : 2; if (J.gelesen < n) { L.las = 1; if (J.echt && S.w.wald_ && !J.kurz) J.kurz = L.kurz = 1; } }
+    if (L.t > L.T) { L.nr++; J.n++; const [x, y] = L.ziel, o = { a: L.a, x, y, l: -110, las: L.las }; J.fl.push({ ...o, l: -620, t: 0 }); if (L.las) { J.gelesen++; if (L.kurz) { L.f = { ...o, l: -340 }; L.s = 0; fx(S, 'feuer44', h.x, h.y, { a: L.a }); } regie(S, L.kurz ? 'kurz44' : 'gelesen'); fx(S, 'tief44', h.x, h.y, { a: L.a }); } else { L.f = o; L.s = 0; L.rn = L.rak && (L.nr === 1 || zuf(S) < .5) ? L.rak : 0; fx(S, 'feuer44', h.x, h.y, { a: L.a }); regie(S, 'geschossen'); } auf('feuer'); }
+    return;
+  }
+  if (L.z === 'feuer') {
+    const f = L.f, c = Math.cos(L.a), s = Math.sin(L.a); if (f && (!L.las || L.kurz)) {
+      f.l += dt * 640; L.s -= dt; while (L.s <= 0 && f.l < (L.kurz ? -92 : 250)) { L.s += .032; for (const q of [-13, 13]) einschlag44(S, f.x + c * (f.l + zuf2(S) * 16) - s * (q + zuf2(S) * 9), f.y + s * (f.l + zuf2(S) * 16) + c * (q + zuf2(S) * 9)); }
+      if (L.rn && L.t > .14 + (L.rak - L.rn) * .16) { const w = 40 + zuf(S) * 105, u = zuf(S) * 6.283; J.rk.push({ x: f.x + Math.cos(u) * w * .8, y: f.y + Math.sin(u) * w * 1.25, a: L.a, t: 0 }); L.rn--; }
+    }
+    if (L.t > 1.5) { regie(S, 'drueber'); const noch = L.nr < L.zahl && !J.brennt && !L.las && (offen > .4 && (J.blick = .82) || J.blick > .9 && D < .9); L.f = null; L.kurz = 0; if (noch) sturz44(S); else { J.blick = Math.min(J.blick, .35); L.p = L.von + zuf(S) * (L.bis - L.von); auf('still'); regie(S, 'weg44'); } }
+  }
+}
+/* Einer richtet sich an der Straße aus und kommt herunter */
+function sturz44(S) {
+  const J = S.jb, L = J.l, h = S.held, w = L.w ?? 0, ab = q => Math.abs(winkel(q - (w + Math.PI))); L.a = winkel((ab(h.a) < ab(h.a + Math.PI) ? h.a : h.a + Math.PI) + zuf2(S) * .1); L.z = 'sturz'; L.t = 0; L.T = L.nr ? 2.7 : 3.3; L.ziel = null; L.las = 0; fx(S, 'sturz44', h.x, h.y, { a: L.a, T: L.T }); regie(S, 'sturz');
+}
+function wund44(S, n, wie = '') { const J = S.jb; for (let i = 0; i < n; i++) if (J.lieg && zuf(S) < .3) { J.lieg--; S.w.jabo_liegend = 1; } else if (J.heil > 0 && J.da > 0) { J.heil--; } S.er.wund44 = S.t; fx(S, 'getroffen44', S.held.x, S.held.y); regie(S, 'wund44'); }
+function schaden44(S, n) { const J = S.jb, h = S.held; if (J.brennt) return; J.hp = Math.max(0, J.hp - n); if (J.hp <= 0) { J.brennt = S.t; J.raus = 1; S.wa.v = 0; if (J.p < .5) wund44(S, 2); fx(S, 'brand44', h.x, h.y); regie(S, 'brennt44'); } }
+function einschlag44(S, x, y) {
+  const J = S.jb, h = S.held, [vor, seit] = vorn_(h, { x, y }), drin = J.p < .5; fx(S, 'einschlag44', x, y); if (Math.abs(vor) < 55 && Math.abs(seit) < 21) { fx(S, 'blech44', x, y); schaden44(S, .028); if (drin && zuf(S) < .17) wund44(S, 1); if (drin && zuf(S) < .055) treffer(S, h, 1, { a: 0, x, y }); return; }
+  if (!drin) for (const q of J.m) if (!q.wund && Math.hypot(q.x - x, q.y - y) < 11 && zuf(S) < .3) { q.wund = 1; wund44(S, 1); }
+}
+function einschlagRk44(S, q) {
+  const J = S.jb, h = S.held, { x, y } = q, z = S.karte.z(x, y) + 5; S.taub = 1.8; blitz(S, x, y, z + 24, 1.3, 420, .32); fx(S, 'knall', x, y, { gross: 1 }); const r = 26 + zuf(S) * 9; S.neu.push([x, y, r, r * .4, S.r]); S.karte.senke(x, y, r, r * .4, 0, wuerfler(S.r)); S.karte.stand++;
+  const d = Math.hypot(x - h.x, y - h.y), drin = J.p < .5; if (d < 118) { schaden44(S, .62 * (1 - d / 118) + .06); if (drin) { if (d < 80) wund44(S, 1 + (zuf(S) < .5 ? 1 : 0)); if (d < 64 && zuf(S) < .5) treffer(S, h, 1, { a: 0, x, y }); } } if (!drin) for (const m of J.m) if (!m.wund && Math.hypot(m.x - x, m.y - y) < 34) { m.wund = 1; wund44(S, 1); }
+  regie(S, 'rakete44');
+}
+function jaboTick(S, E, dt) {
+  const J = S.jb; fahr44(S, E, dt); luft44(S, dt); for (const f of J.fl) { f.t += dt; f.l += dt * 2300; } J.fl = J.fl.filter(f => f.l < 2100); for (const q of J.rk) { q.t += dt; if (q.t > .3 && !q.weg) { q.weg = 1; einschlagRk44(S, q); } } J.rk = J.rk.filter(q => !q.weg);
+}
+Object.assign(GERAETWENN, {
+  gelesen44: (S, r) => S.jb.gelesen >= +(r[0] || 1), entdeckt44: S => S.jb.blick >= .6, frei44: S => ['still', 'aus'].includes(S.jb.l.z), kreist44: S => S.jb.l.z === 'kreis', deckung44: S => S.jb.deck > .8 && S.held.v < 8, strahl44: (S, r) => S.jb.n >= +(r[0] || 1), brennt44: S => !!S.jb.brennt, tr44: (S, r) => S.jb.hp <= +r[0],
+});
+Object.assign(GERAETTU, {
+  luft44: (S, r) => { const L = S.jb.l; if (r[0] === 'aus') { L.z = 'aus'; L.t = 0; return; } [L.von, L.bis, L.zahl, L.rak, L.g] = [+r[0], +r[1], +(r[2] || 2), +(r[3] || 0), +(r[4] || .1)]; if (L.z === 'aus') { L.z = 'still'; L.t = 0; L.p = L.von * .6; } }, kommt44: S => { const L = S.jb.l; if (['still', 'aus'].includes(L.z)) { L.z = 'still'; L.t = 0; L.p = .2; } }, sturz44: S => { const L = S.jb.l; if (['still', 'aus', 'kreis'].includes(L.z)) { L.nr = 0; L.w ??= 0; S.jb.blick = 1; sturz44(S); } }, dreht44: S => { const L = S.jb.l; if (L.z !== 'aus') { L.z = 'still'; L.t = 0; L.p = L.von; S.jb.blick = 0; } },
+  stell44: (S, r) => { const m = S.leute.find(q => q.id === r[0]); if (m) { m.x = +r[1]; m.y = +r[2]; if (m.posten) m.posten = [m.x, m.y]; } }, spaet44: (S, r) => { S.spaet = r.join(' '); fx(S, 'spaet44', S.held.x, S.held.y); }, kreuz44: S => { S.jb.kreuz = 1; S.jb.zweige = 0; }, echt44: S => { const J = S.jb; J.kreuz = J.kreuz || 2; J.echt = 1; J.zweige = 0; J.lieg = 8; J.da = Math.min(J.da, 7); }, zweige44: S => { S.jb.zweige = 1; S.jb.kreuz = 0; }, leute44: (S, r) => { S.jb.da = Math.min(S.jb.heil, +r[0]); }, wagen44: (S, r) => { const h = S.held; h.x = +r[0]; h.y = +r[1]; h.a = +r[2] / 57.2958; S.wa.v = 0; S.jb.p = 0; S.jb.raus = 0; },
+});
 /* ===== ZU FUSS: Bild des Geländes =====
    Der Boden ist eine lavierte Zeichnung, die im Bild beleuchtet wird: Mond (vorgerechnet), Leuchtkugeln und Mündungsfeuer (je Bildpunkt, mit Schatten aus dem
    Höhenfeld). Vier Kacheln gehen an die Grafikkarte: Höhe und Neigung, Mondlicht und Verdeckung, die Tuschezeichnung der Dinge (Draht, Stümpfe, Bretter, Wrack)
@@ -1660,7 +1750,7 @@ const TONFX = {
   wund: () => { snd('hitP', { v: .5 }); snd('crunch', { v: .4 }); }, treffer: (S, f) => klang(S, 'crunch', f.x, f.y, { v: .4, r: 1.3, weit: 600 }), faellt: (S, f) => klang(S, 'k2_schritt', f.x, f.y, { r: .5, v: 1.2 }), dreck: (S, f) => klang(S, 'k2_schritt', f.x, f.y, { r: .62, v: .7, weit: 300 }), splitter: (S, f) => klang(S, 'k2_schnitt', f.x, f.y, { r: .7, v: .5, weit: 420 }), alarm: (S, f) => { if (S.D.ohne) klang(S, 'k2_trill', f.x, f.y, { weit: 1200, v: .9 }); },
 };
 /* Dauerton im Hafen: die Kohlenwinde, je nach Entfernung */
-function hafenton(S) { if (S.lf) feldton(S); if (S.ru) storchton(S); if (S.wr) warnTon(S); if (S.ba) bandTon(S); if (S.wa) { const h = S.held, W = S.wa; lp('b_wagen', 'k2_wagen', { v: A.pause ? 0 : .35 + .3 * klemm(h.v / 200, 0, 1), r: .62 + h.v / 260, lp: 700 + h.v * 9 }); if (W.f) lp('b_wagen2', 'k2_wagen', { v: A.pause || !W.f.an ? 0 : klemm(1 - Math.hypot(W.f.x - h.x, W.f.y - h.y) / 620, 0, 1) * .5, r: .95, lp: 1100 }); } if (S.lied) lp('b_bomber', 'k2_bomber', { v: A.pause ? 0 : S.w.keller_ && !S.w.nord_ ? (S.war.k4 !== undefined && !S.w.montag_keller ? 0 : .5) : S.w.brumm_ ? .7 : 0, r: 1, lp: S.w.keller_ ? 240 : 1400 }); if (S.fl) { const F = S.fl; lp('b_motor', 'k2_motor', { v: A.pause || !F.an ? 0 : klemm(1.1 - Math.abs(F.l) / 1000, 0, 1) * .9, r: F.l < 0 ? 1.06 : .92, lp: 600 + klemm(1 - Math.abs(F.l) / 900, 0, 1) * 5000 }); } if (S.brand) { let v = 0; for (const b of S.brand) { const [a, , c] = S.D.karte.kasten[b.k], y = S.D.karte.kasten[b.k][1]; v = Math.max(v, Math.min(1, b.t * .15) * klemm(1.05 - Math.hypot((a + c) / 2 - S.held.x, y - S.held.y) / 760, 0, 1)); } lp('b_feuer', 'k2_feuer', { v: A.pause ? 0 : v, lp: 500 + v * 5000 }); }  let v = 0; const q = { bahn: 0, leier: 0, ticken: 0, klavier: 0, harmonika: 0 }; (S.wi || []).forEach((w, i) => { const [x, y, r, , , art] = S.D.winden[i]; if (art in q) q[art] = Math.max(q[art], w.an ? klemm(1.15 - Math.hypot(x - S.held.x, y - S.held.y) / (r * 1.5), 0, 1) : 0); else if (w.an) { v = Math.max(v, klemm(1.1 - Math.hypot(x - S.held.x, y - S.held.y) / 1100, 0, 1)); } }); lp('b_winde', 'k2_winde', { v: A.pause ? 0 : v * .7, lp: 900 + v * 2600 }); if (S.wi?.some((_, i) => S.D.winden[i][5] in q)) for (const k in q) lp('b_' + k, 'k2_' + k, { v: A.pause ? 0 : q[k] * (k === 'harmonika' ? .34 : .75), lp: k === 'harmonika' ? 1300 : 700 + q[k] * 4200 }); }
+function hafenton(S) { if (S.lf) feldton(S); if (S.ru) storchton(S); if (S.wr) warnTon(S); if (S.ba) bandTon(S); if (S.jb) jaboTon(S); else if (S.wa) { const h = S.held, W = S.wa; lp('b_wagen', 'k2_wagen', { v: A.pause ? 0 : .35 + .3 * klemm(h.v / 200, 0, 1), r: .62 + h.v / 260, lp: 700 + h.v * 9 }); if (W.f) lp('b_wagen2', 'k2_wagen', { v: A.pause || !W.f.an ? 0 : klemm(1 - Math.hypot(W.f.x - h.x, W.f.y - h.y) / 620, 0, 1) * .5, r: .95, lp: 1100 }); } if (S.lied) lp('b_bomber', 'k2_bomber', { v: A.pause ? 0 : S.w.keller_ && !S.w.nord_ ? (S.war.k4 !== undefined && !S.w.montag_keller ? 0 : .5) : S.w.brumm_ ? .7 : 0, r: 1, lp: S.w.keller_ ? 240 : 1400 }); if (S.fl) { const F = S.fl; lp('b_motor', 'k2_motor', { v: A.pause || !F.an ? 0 : klemm(1.1 - Math.abs(F.l) / 1000, 0, 1) * .9, r: F.l < 0 ? 1.06 : .92, lp: 600 + klemm(1 - Math.abs(F.l) / 900, 0, 1) * 5000 }); } if (S.brand) { let v = 0; for (const b of S.brand) { const [a, , c] = S.D.karte.kasten[b.k], y = S.D.karte.kasten[b.k][1]; v = Math.max(v, Math.min(1, b.t * .15) * klemm(1.05 - Math.hypot((a + c) / 2 - S.held.x, y - S.held.y) / 760, 0, 1)); } lp('b_feuer', 'k2_feuer', { v: A.pause ? 0 : v, lp: 500 + v * 5000 }); }  let v = 0; const q = { bahn: 0, leier: 0, ticken: 0, klavier: 0, harmonika: 0 }; (S.wi || []).forEach((w, i) => { const [x, y, r, , , art] = S.D.winden[i]; if (art in q) q[art] = Math.max(q[art], w.an ? klemm(1.15 - Math.hypot(x - S.held.x, y - S.held.y) / (r * 1.5), 0, 1) : 0); else if (w.an) { v = Math.max(v, klemm(1.1 - Math.hypot(x - S.held.x, y - S.held.y) / 1100, 0, 1)); } }); lp('b_winde', 'k2_winde', { v: A.pause ? 0 : v * .7, lp: 900 + v * 2600 }); if (S.wi?.some((_, i) => S.D.winden[i][5] in q)) for (const k in q) lp('b_' + k, 'k2_' + k, { v: A.pause ? 0 : q[k] * (k === 'harmonika' ? .34 : .75), lp: k === 'harmonika' ? 1300 : 700 + q[k] * 4200 }); }
 /* ===== ZU FUSS: Schirm =====
    Kamera, Zeichnen, Anzeigen und Steuerung. Linker Daumen geht (Ausschlag ist das Tempo), rechter Daumen zielt, Loslassen schießt.
    Knöpfe unten am Bildrand. Am Rechner: WASD oder Pfeile, Umschalt läuft, Maus zielt, Loslassen schießt, Leertaste legt sich hin, E Egon, F Feuerschutz, G Handgranate, V Verband.
@@ -1710,7 +1800,7 @@ function bild(S, dt) {
   g.save(); g.translate(240, 400); g.scale(A.zoom, A.zoom); g.translate(-A.k.x - bx, -A.k.y - by); const da_ = (x, y, r = 60) => x > x0 - r && x < x0 + w + r && y > y0 - r && y < y0 + hh + r;
   spuren(S); if (S.bw) buecherBild(S); if (S.D.tuecher) tuecherBild(S); if (S.heb) truemmerBild(S); if (S.lied) reiheBild(S); if (S.gt || S.eb) geraetBild(S); if (S.ka || S.sl) kaltBild(S); if (S.me) mengeBild(S); if (S.lf) mondBild(S); if (S.mi) minenBild(S); if (S.ru) ruheBild(S); if (S.si) stilleBild(S); if (S.ha) haltungBild(S); if (S.wr) warnBild(S); if (S.ba) bandBild(S); strahlBild(S); dinge(S); for (const q of S.laut) if (!q.eigen || q.r > 60) ring(S, q);
   for (const m of S.leute) if (m.tot && da_(m.x, m.y) && (m.ki || m === h)) figur(S, m); if (S.egon.da && !S.egon.fort) figur(S, S.egon); if (S.mit && !S.mit.fort) figur(S, S.mit); if (S.kam) for (const m of S.kam) if (!m.fort && da_(m.x, m.y)) figur(S, m); if (S.gspur) for (const m of S.leute) if ((m.gast || m.los) && !m.fort && da_(m.x, m.y)) figur(S, m); for (const m of S.leute) if (m.ki && da(m) && m.sicht > .02 && da_(m.x, m.y)) figur(S, m); if (S.wa) wagenSzene(S); else if (!h.tot) figur(S, h);
-  if (S.D.zugbahn) hochbahn(S); zielkegel(S); geschosse(S, dt); teilchen(S, dt); leuchten(S); lagenOben(S, dt, da_); if (S.lf) mondOben(S); if (S.ru) ruheOben(S); if (S.si) stilleOben(S, dt); if (S.ha) haltungOben(S); if (S.wr) warnOben(S); if (S.ba) bandOben(S, dt); g.restore(); if (S.D.zonen) lagenRand(S); if (S.bw) buecherZeichen(S); if (S.lied) reiheZeichen(S, dt); if (S.gt || S.D.ruf) geraetZeichen(S); if (S.D.schnee) kaltOben(S, dt); if (S.si) stilleZeichen(S); koepfe(S); if (S.si) lippenLesen_(S); rufe(S);
+  if (S.D.zugbahn) hochbahn(S); zielkegel(S); geschosse(S, dt); teilchen(S, dt); leuchten(S); lagenOben(S, dt, da_); if (S.lf) mondOben(S); if (S.ru) ruheOben(S); if (S.si) stilleOben(S, dt); if (S.ha) haltungOben(S); if (S.wr) warnOben(S); if (S.ba) bandOben(S, dt); if (S.jb) jaboOben(S, dt); g.restore(); if (S.D.zonen) lagenRand(S); if (S.bw) buecherZeichen(S); if (S.lied) reiheZeichen(S, dt); if (S.gt || S.D.ruf) geraetZeichen(S); if (S.D.schnee) kaltOben(S, dt); if (S.si) stilleZeichen(S); koepfe(S); if (S.si) lippenLesen_(S); rufe(S);
 }
 /* Die Hochbahn: drei gelbe Wagen mit hellen Fenstern fahren über den Viadukt, solange man sie hört */
 function hochbahn(S) {
@@ -1773,7 +1863,7 @@ function fxAus(S) {
 }
 function teilchen(S, dt) {
   A.teile = A.teile.filter(p => (p.t += dt) < p.d); for (const p of A.teile) { const u = p.t / p.d; if (p.vx !== undefined) { p.x += p.vx * dt; p.y += p.vy * dt; const f = Math.exp(-dt * (p.a === 'korn' ? 3.4 : 1.4)); p.vx *= f; p.vy *= f; }
-    if (p.a === 'rauch') { const v = 60 + 150 * klemm(p.l, 0, 1), q = p.dunkel ? v * .55 : v; g.fillStyle = `rgba(${q | 0},${q * .98 | 0},${q * .93 | 0},${(1 - u) * (p.z || .32)})`; g.beginPath(); g.arc(p.x, p.y, p.r + p.w * Math.sqrt(u), 0, 7); g.fill(); }
+    if (p.a === 'rauch') { const v = 60 + 150 * klemm(p.l, 0, 1), q = p.dunkel ? v * .55 : v; g.fillStyle = p.f ? `rgba(${p.f},${(1 - u) * (p.z || .32)})` : `rgba(${q | 0},${q * .98 | 0},${q * .93 | 0},${(1 - u) * (p.z || .32)})`; g.beginPath(); g.arc(p.x, p.y, p.r + p.w * Math.sqrt(u), 0, 7); g.fill(); }
     else if (p.a === 'korn') { g.fillStyle = p.rot ? '#6e231a' : p.h ? '#a08c6c' : u < .25 && p.l > .35 ? '#6b6457' : '#191715'; const s = p.r * (1 - u * .5); g.fillRect(p.x - s, p.y - s, s * 2, s * 2); }
     else if (p.a === 'blatt') { g.save(); g.translate(p.x, p.y); g.rotate(p.w + p.t * 3); g.globalAlpha = Math.min(1, (1 - u) * 2); g.fillStyle = TON('#e6dcc2', klemm(p.l + .2, 0, 1)); g.fillRect(-p.r, -p.r * .7 * Math.abs(Math.cos(p.t * 5)) - .4, p.r * 2, p.r * 1.4 * Math.abs(Math.cos(p.t * 5)) + .8); g.globalAlpha = 1; g.restore(); }
     else if (p.a === 'feuer') { g.save(); g.translate(p.x, p.y); g.rotate(p.w); g.scale(p.g, p.g); for (const [f, s] of [['rgba(214,140,70,.8)', 1.25], ['#fdf3d6', .8]]) { g.fillStyle = f; g.beginPath(); for (const [x, y] of [[-3, -3], [9, -5], [7, -2], [22, 0], [7, 2], [9, 5], [-3, 3]]) g.lineTo(x * s, y * s); g.fill(); } g.restore(); }
@@ -1810,7 +1900,7 @@ function blaseBild(t, eng, name) {
 
 /* ----- Anzeigen und Knöpfe ----- */
 function knoepfe() {
-  const S = A.S, h = S.held, e = S.egon, y = unten() - 66, o = [], nah = abst(h, e) < NAH, tut = arbeitHier(S); if (S.aus) return o; if (tut) o.push(['arbeit', S.tut ? 'AUFHÖREN' : tut.knopf, tut.b, 1]); if (S.wa) { const W = S.wa; if (!W.gast && !S.w.leer_) o.push(['duck', W.duck ? 'KÖPFE HOCH' : 'KÖPFE RUNTER', 'koepfe', W.duck]); o.push(['lampe', W.licht ? 'LICHT AUS' : 'LICHT AN', 'lampe', !W.licht], ['hupe', 'HUPE', 'hupe', W.hupe > 0]); } else if (!S.D.brav) o.push(['runter', h.liegt ? 'AUF' : 'HINLEGEN', h.liegt ? 'hoch' : 'runter', h.liegt]); if (e.da && !e.fort) o.push(['egon', h.zieht ? 'LOSLASSEN' : nah ? `${(S.D.egon.n || 'Egon').toUpperCase()} ZIEHEN` : e.folgt ? 'BLEIB' : 'KOMM', 'egon', h.zieht || nah && !h.zieht && S.t < 60]);
+  const S = A.S, h = S.held, e = S.egon, y = unten() - 66, o = [], nah = abst(h, e) < NAH, tut = arbeitHier(S); if (S.aus) return o; if (tut) o.push(['arbeit', S.tut ? 'AUFHÖREN' : tut.knopf, tut.b, 1]); if (S.jb) { if (!S.jb.brennt) o.push(['duck', S.jb.raus ? 'AUFSITZEN' : 'RAUS!', S.jb.raus ? 'hoch' : 'runter', S.jb.raus]); } else if (S.wa) { const W = S.wa; if (!W.gast && !S.w.leer_) o.push(['duck', W.duck ? 'KÖPFE HOCH' : 'KÖPFE RUNTER', 'koepfe', W.duck]); o.push(['lampe', W.licht ? 'LICHT AUS' : 'LICHT AN', 'lampe', !W.licht], ['hupe', 'HUPE', 'hupe', W.hupe > 0]); } else if (!S.D.brav) o.push(['runter', h.liegt ? 'AUF' : 'HINLEGEN', h.liegt ? 'hoch' : 'runter', h.liegt]); if (e.da && !e.fort) o.push(['egon', h.zieht ? 'LOSLASSEN' : nah ? `${(S.D.egon.n || 'Egon').toUpperCase()} ZIEHEN` : e.folgt ? 'BLEIB' : 'KOMM', 'egon', h.zieht || nah && !h.zieht && S.t < 60]);
   if (S.sl && (S.sl.an || Math.hypot(S.sl.x - h.x, S.sl.y - h.y) < 66 && !h.traegt)) o.push(['egon', S.sl.an ? 'LOSLASSEN' : 'ZIEHEN', 'schlitten', S.sl.an]);
   if (S.gspur && gaeste(S).length && !S.D.brav) o.push(['zug', S.gfolgt ? 'WARTET' : 'KOMMT', 'egon', !S.gfolgt]);
   if (S.lied) o.push(['lied', S.lied.an ? 'STILL' : S.D.reihe.knopf || 'SINGEN', 'lied', S.lied.an]);
@@ -1824,7 +1914,7 @@ function anzeigen(S, dt) {
   const h = S.held, e = S.egon, o = oben(); const hg = S.D.sonne && !S.D.brav || S.D.kopf ? 138 : 96; let q = g.createLinearGradient(0, o, 0, o + hg); q.addColorStop(0, `rgba(10,11,13,${hg > 96 ? .9 : .82})`); if (hg > 96) q.addColorStop(.55, 'rgba(10,11,13,.72)'); q.addColorStop(1, 'rgba(10,11,13,0)'); g.fillStyle = q; g.fillRect(0, -XT, W, o + hg + XT);
   if (A.wund > 0) { A.wund -= dt * .9; q = g.createRadialGradient(240, 400, 200, 240, 400, 560); q.addColorStop(0, 'rgba(110,30,20,0)'); q.addColorStop(1, `rgba(110,30,20,${.75 * A.wund})`); g.fillStyle = q; g.fillRect(0, -XT, W, VH()); } if (h.wunden) { q = g.createRadialGradient(240, 400, 260, 240, 400, 580); q.addColorStop(0, 'rgba(20,6,5,0)'); q.addColorStop(1, `rgba(40,10,8,${.17 * h.wunden + .05 * Math.sin(S.t * 5)})`); g.fillStyle = q; g.fillRect(0, -XT, W, VH()); }
   /* Ziel und Weg */
-  W2.schrift(17, 'jost', 800); W2.schreib(S.ziel, 14, o + 25, Math.min(17, 17 * 424 / Math.max(1, g.measureText(S.ziel || '').width)), 'jost', BLASS, 'left', 800); const m = Math.max(0, Math.round((S.ende ? Math.hypot(S.ende.x === undefined ? 0 : h.x - S.ende.x, h.y - S.ende.y) : h.y - A.D.ende.y) / 18)); W2.schreib(m > 2 ? S.wa ? `noch ${(m * S.D.wagen.km[S.w.wald_ ? 1 : 0]).toFixed(1).replace('.', ',')} Kilometer` : `noch ${m} Meter` : (S.ende || A.D.ende).t, 14, o + 45, 15, 'jost', '#b8a888');
+  W2.schrift(17, 'jost', 800); W2.schreib(S.ziel, 14, o + 25, Math.min(17, 17 * 424 / Math.max(1, g.measureText(S.ziel || '').width)), 'jost', BLASS, 'left', 800); const m = Math.max(0, Math.round((S.ende ? Math.hypot(S.ende.x === undefined ? 0 : h.x - S.ende.x, h.y - S.ende.y) : h.y - A.D.ende.y) / 18)); W2.schreib(m > 2 ? S.wa && !S.jb ? `noch ${(m * S.D.wagen.km[S.w.wald_ ? 1 : 0]).toFixed(1).replace('.', ',')} Kilometer` : `noch ${m} Meter` : (S.ende || A.D.ende).t, 14, o + 45, 15, 'jost', '#b8a888');
   g.strokeStyle = BLASS; g.lineWidth = 3; g.beginPath(); g.moveTo(449, o + 15); g.lineTo(449, o + 33); g.moveTo(458, o + 15); g.lineTo(458, o + 33); g.stroke();
   /* Patronen, Wunden, Egon */
   if (S.wa) wagenAnzeige(S); else if (S.lied) reiheAnzeige(S); else if (S.D.ohne) { const y = o + 60, laut = getoese(S, h.x, h.y), D = S.D; if (!D.brav && D.wurf?.n !== '') W2.schreib(D.wurf?.n || 'Kohle', 14, y + 13, 14.5, 'jost', '#b8a888', 'left', 800); if (!D.brav && D.wurf?.n !== '') for (let i = 0; i < 4; i++) { g.fillStyle = i < h.kohle ? D.wurf?.nie ? '#d9d0bb' : '#0d0c0b' : 'rgba(236,228,207,.14)'; g.strokeStyle = i < h.kohle ? '#b8a888' : 'rgba(236,228,207,.25)'; g.lineWidth = 1.2; g.beginPath(); for (const [a, r] of [[0, 5], [1.1, 6], [2.3, 5], [3.3, 6], [4.4, 5], [5.3, 6]]) g.lineTo((D.wurf ? 84 : 66) + i * 15 + Math.cos(a) * r, y + 8 + Math.sin(a) * r); g.closePath(); g.fill(); g.stroke(); } if (D.mg || D.schuss) for (let i = 0; i < 4; i++) { g.fillStyle = i < 4 - h.wunden ? BLASS : '#a5361f'; g.beginPath(); g.arc(164 + i * 12, y + 8, 4, 0, 7); g.fill(); } W2.schreib(laut ? D.laut ?? 'Die Winde läuft: Man hört dich kaum' : S.leute.some(m => m.ki && da(m) && m.zustand === 'kampf') ? D.flucht || 'Gesehen! Lauf ins Dunkle' : '', D.brav ? 14 : D.mg || D.schuss ? 218 : D.wurf ? 156 : 142, y + 13, 14.5, 'jost', laut ? '#d9b878' : '#d9674a', 'left', 800); }
@@ -1838,7 +1928,7 @@ function anzeigen(S, dt) {
   /* Daumen */
   const F = A.finger; if (F.geh) { const { x0, y0, x, y } = F.geh, l = Math.hypot(x - x0, y - y0); g.strokeStyle = 'rgba(236,228,207,.3)'; g.lineWidth = 2; g.beginPath(); g.arc(x0, y0, 50, 0, 7); g.stroke(); g.beginPath(); g.arc(x0, y0, 42, 0, 7); g.globalAlpha = l > 42 ? .9 : .25; g.stroke(); g.globalAlpha = 1; g.fillStyle = 'rgba(236,228,207,.4)'; g.beginPath(); g.arc(x, y, 19, 0, 7); g.fill(); }
   if (F.ziel && !F.ziel.maus) { const { x0, y0, x, y } = F.ziel; g.strokeStyle = 'rgba(226,120,84,.5)'; g.lineWidth = 2; g.beginPath(); g.arc(x0, y0, 16, 0, 7); g.stroke(); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x, y); g.stroke(); g.fillStyle = 'rgba(226,120,84,.55)'; g.beginPath(); g.arc(x, y, 15, 0, 7); g.fill(); }
-  if (A.blende > 0) { g.fillStyle = `rgba(12,12,13,${Math.min(1, A.blende)})`; g.fillRect(0, -XT, W, VH()); if (A.blende > .5 && S.t < 2) { g.globalAlpha = klemm(A.blende * 2 - 1, 0, 1); W2.schreib(A.D.ort, 240, 380, 32, 'jost', BLASS, 'center', 800); W2.schreib(A.D.wann, 240, 412, 19, 'jost', '#b8a888', 'center'); g.globalAlpha = 1; } }
+  if (A.blende > 0) { g.fillStyle = `rgba(12,12,13,${Math.min(1, A.blende)})`; g.fillRect(0, -XT, W, VH()); if (A.blende > .5 && S.t < 2) { g.globalAlpha = klemm(A.blende * 2 - 1, 0, 1); W2.schreib(A.D.ort, 240, 380, 32, 'jost', BLASS, 'center', 800); W2.schreib(A.D.wann, 240, 412, 19, 'jost', '#b8a888', 'center'); g.globalAlpha = 1; } else if (A.blende > .5 && S.spaet) { g.globalAlpha = klemm(A.blende * 2 - 1, 0, 1); W2.schrift(23, 'jost', 800); W2.umbruch(S.spaet, 400).forEach((t, i) => W2.schreib(t, 240, 388 + i * 30, 23, 'jost', BLASS, 'center', 800)); g.globalAlpha = 1; } }
   if (A.ende) { g.fillStyle = `rgba(12,12,13,${klemm(A.ende / 1.2, 0, A.D.tafel?.[S.aus] ? .82 : 1)})`; g.fillRect(0, -XT, W, VH()); }
 }
 /* Tafel bei Pause und nach der Gefangennahme */
@@ -2353,15 +2443,18 @@ function wagenBild(S, c, eigen) {
 }
 function kegelBild(S, c) { g.save(); g.globalCompositeOperation = 'lighter'; g.translate(c.x, c.y); g.rotate(c.a); for (const y of [-7, 7]) { const q = g.createRadialGradient(36, y, 4, 36, y, 250); q.addColorStop(0, 'rgba(255,238,184,.4)'); q.addColorStop(.4, 'rgba(255,232,170,.13)'); q.addColorStop(1, 'rgba(255,232,170,0)'); g.fillStyle = q; g.beginPath(); g.moveTo(36, y); g.arc(36, y, 250, y < 0 ? -.32 : -.17, y < 0 ? .17 : .32); g.closePath(); g.fill(); } g.restore(); }
 function wagenSzene(S) {
+  if (S.jb) return jaboSzene(S);
   const W = S.wa, f = W.f; if (f?.an) { wagenBild(S, f, 0); kegelBild(S, f); } wagenBild(S, S.held, 1); if (W.licht) kegelBild(S, S.held);
   /* Wer herschaut: ein dünner Faden vom Auge zum Wagen, je näher am Haltruf, desto roter */
   if (W.auf > .3 && !W.gast) for (const p of S.leute) if (p.sa && p.sieht_ && da(p) && abst(p, S.held) < 250) { g.strokeStyle = `rgba(217,103,74,${(W.auf - .3) * .8})`; g.lineWidth = 1.6; g.setLineDash([5, 7]); g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(S.held.x, S.held.y); g.stroke(); g.setLineDash([]); }
   if (S.tut) { g.strokeStyle = 'rgba(236,228,207,.3)'; g.lineWidth = 5; g.beginPath(); g.arc(S.held.x, S.held.y, 50, 0, 7); g.stroke(); g.strokeStyle = '#d9b878'; g.beginPath(); g.arc(S.held.x, S.held.y, 50, -1.57, -1.57 + 6.283 * W.rad); g.stroke(); }
 }
 function wagenFx(S, f, auf, R) {
+  if (S.jb) return jaboFx(S, f, auf, R);
   if (f.art === 'glas') auf(3 + f.v / 40, () => { const a = R() * 7, v = 20 + R() * f.v * .5; return { a: 'korn', x: f.x + (R() - .5) * 40, y: f.y + (R() - .5) * 30, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 1 + R() * 1.4, t: 0, d: .25 + R() * .3, l: 1, h: 1 }; }); else if (f.art === 'platzt' || f.art === 'rempel') { A.bebt = Math.max(A.bebt, f.art === 'platzt' ? .8 : .5); auf(8, () => ({ a: 'rauch', x: f.x, y: f.y, vx: (R() - .5) * 30, vy: (R() - .5) * 30, r: 5, w: 18, t: 0, d: .7, l: .4, z: .2 })); }
 }
 function wagenAnzeige(S) {
+  if (S.jb) return jaboAnzeige(S);
   const W = S.wa, y = oben() + 60, balken = (x, w, u, f) => { g.fillStyle = 'rgba(236,228,207,.22)'; g.fillRect(x, y + 4, w, 8); g.fillStyle = f; g.fillRect(x, y + 4, w * klemm(u, 0, 1), 8); }, wort = (t, x, f = '#b8a888') => W2.schreib(t, x, y + 13, 14.5, 'jost', f, 'left', 800);
   wort('Reifen', 14); balken(66, 56, W.platt ? 0 : W.reif, W.reif < .3 ? '#c04a30' : BLASS); if (W.ersatz) { g.strokeStyle = BLASS; g.lineWidth = 3; g.beginPath(); g.arc(134, y + 8, 5, 0, 7); g.stroke(); } if (W.platt) wort('platt', 66, '#d9674a');
   wort('Auffallen', 154); balken(226, 70, W.auf, W.auf > .55 ? '#d9674a' : '#d9b878'); if (W.duck || W.gast || W.luft < .98) { wort('Luft', 310); balken(344, 60, W.luft, W.luft < .3 ? '#c04a30' : '#d9b878'); }
@@ -3171,6 +3264,101 @@ function haltungAnzeige(S) {
 }
 Object.assign(TONFX, { gruss44: (S, f) => klang(S, 'k2_kriech', f.x, f.y, { v: .8, r: 1.5 }), halt44: (S, f) => klang(S, 'k2_repetier', f.x, f.y, { v: .9, r: 1.5 }), flur44: (S, f) => klang(S, 'k2_pistole', f.x, f.y, { v: .8, weit: 1400, rj: .06, laut: 1 }) });
 function haltungFx(S, f, auf, R) { if (f.art !== 'flur44') return; A.bebt = Math.max(A.bebt, .25); A.teile.push({ a: 'blitz', x: f.x, y: f.y, g: .42, t: 0, d: .09 }); A.schuss44 = { x: f.x, y: f.y, x1: f.x1, y1: f.y1, t: S.t }; auf(6, () => ({ a: 'korn', x: f.x1, y: f.y1, vx: (R() - .5) * 90, vy: (R() - .5) * 90, r: 1 + R() * 2, t: 0, d: .5, l: .7, h: 1 })); }
+/* ===== Bild und Ton: ein Lastwagen unter Jagdbombern, Sommer 1944 =====
+   Opel Blitz 3,6 (6,02 × 2,27 m) und Hawker Typhoon (Spannweite 12,7 m, Kinnkühler, je zwei Kanonen im Flügel, vier Raketenschienen darunter) von oben, 18 Punkte sind ein Meter. Regeln in 09-zjabo.js. */
+const lw44_ = { mantel: '#5b6672', arm: '#66727e', hose: '#4c5560', haut: '#b2947a', kopf: '#505a66', gurt: '#1f1a15' }, fg44_ = { mantel: '#5f6655', arm: '#6a715f', hose: '#454a42', haut: '#b79a7c', kopf: '#565c4d', gurt: '#2a2018' };
+const verb44_ = (k, c, INK) => { k.fillStyle = INK; k.beginPath(); k.arc(0, 0, 6.2, 0, 7); k.fill(); k.fillStyle = c('#ded6c2'); k.beginPath(); k.arc(0, 0, 5, 0, 7); k.fill(); k.strokeStyle = c('#a99f8a'); k.lineWidth = .9; for (const y of [-2, 1.4]) { k.beginPath(); k.moveTo(-4, y); k.lineTo(4, y + 1); k.stroke(); } };
+const armkreuz44_ = (k, c, INK) => { k.fillStyle = INK; k.fillRect(1, -12, 7, 5.4); k.fillStyle = c('#e2dac4'); k.fillRect(1.7, -11.3, 5.6, 4); k.fillStyle = c('#a5301f'); k.fillRect(3.7, -10.9, 1.5, 3.2); k.fillRect(2.8, -10, 3.3, 1.4); };
+Object.assign(TRACHT, {
+  fahrer44: { ...lw44_, muetze: 1 }, mann44: lw44_, mann44b: { ...lw44_, mantel: '#2b2c2e', arm: '#36383a', kopf: '#6b5138' }, grischa44: { mantel: '#6d6548', arm: '#786f50', hose: '#565039', haut: '#b79a7c', kopf: '#3a2e22', gurt: '#2a2018' },
+  landser44c: { ...fg44_, stahl: 1 }, landser44d: { ...fg44_, mantel: '#6a6a54', arm: '#75755e' }, verw44: { ...fg44_, extra: verb44_ }, verw44b: { ...fg44_, mantel: '#6b6a58', kopf: '#6a5138' }, sani44: { ...fg44_, stahl: 1, extra: armkreuz44_ }, arzt44c: { ...fg44_, mantel: '#c9c2ae', arm: '#d3ccb8', muetze: 1, extra: armkreuz44_ },
+  gend44: { ...fg44_, stahl: 1, extra(k, c, INK) { k.fillStyle = INK; k.beginPath(); k.arc(5.6, 0, 4.4, -1.7, 1.7); k.fill(); k.fillStyle = c('#c9c4b2'); k.beginPath(); k.arc(5.4, 0, 3.4, -1.6, 1.6); k.fill(); } },
+});
+/* Ein Wagen von oben, die Nase nach oben im Blatt: Motorhaube, Führerhaus, Pritsche. f: Farben, art: plane, offen, brand */
+function wagen44_(k, [a, b, c, d], { INK, R, voll, rand, linie, flaeche, rund }, art, f = '#6b6a4c') {
+  const m = (a + c) / 2, tot = art === 'brand', q = tot ? '#2a2622' : f, t = tot ? '#1c1916' : '#4f4f3a'; for (const y of [b + 12, d - 34, d - 16]) for (const x of [a - 2.5, c - 4.5]) voll(x, y - 8, x + 7, y + 8, INK);
+  flaeche(k, [[m - 13, b], [m + 13, b], [m + 17, b + 8], [m + 17, b + 27], [m - 17, b + 27], [m - 17, b + 8]], INK); flaeche(k, [[m - 11, b + 2], [m + 11, b + 2], [m + 13, b + 9], [m + 13, b + 26], [m - 13, b + 26], [m - 13, b + 9]], q); linie(k, m, b + 3, m, b + 25, 1.4, 'gleich', INK); voll(a + 3, b + 26, c - 3, b + 46, INK); voll(a + 5, b + 28, c - 5, b + 44, q); voll(a + 6, b + 28, c - 6, b + 32, tot ? '#0c0b0a' : '#8b979c');
+  voll(a - 1, b + 48, c + 1, d + 1, INK); if (tot) { voll(a + 2, b + 51, c - 2, d - 2, '#12100e'); for (let y = b + 58; y < d - 4; y += 12) linie(k, a + 1, y, m, y - 3 + R() * 6, 2, 'gleich', '#4a3b30'); for (let i = 0; i < 9; i++) flaeche(k, rund(a + 6 + R() * (c - a - 12), b + 54 + R() * (d - b - 62), 2 + R() * 4, 2 + R() * 3, 7), R() < .5 ? '#6d5a4a' : '#3a2e26'); flaeche(k, rund(m, (b + d) / 2, (c - a) * .95, (d - b) * .62, 18), 'rgba(12,10,9,.34)'); return; }
+  if (art === 'plane') { voll(a + 1, b + 50, c - 1, d - 1, t); for (let y = b + 60; y < d - 4; y += 13) { linie(k, a + 1, y, c - 1, y, 1.7, 'gleich', 'rgba(16,15,11,.7)'); voll(a + 3, y + 2, c - 3, y + 5, 'rgba(230,224,190,.13)'); } voll(m, b + 50, c - 1, d - 1, 'rgba(12,11,8,.2)'); } else { voll(a + 1, b + 50, c - 1, d - 1, '#5d4c35'); for (let x = a + 7; x < c - 4; x += 7) linie(k, x, b + 51, x, d - 2, 1, 'gleich', 'rgba(16,13,9,.6)'); for (const [x, y, w, h, z] of [[a + 5, b + 54, 15, 18, '#6f6748'], [m, b + 58, 14, 13, '#4e5442'], [a + 6, d - 24, 20, 16, '#7a6a48']]) { voll(x - 1.5, y - 1.5, x + w + 1.5, y + h + 1.5, INK); voll(x, y, x + w, y + h, z); } } rand(a, b + 49, c, d, 2.2);
+}
+const kreuzAuf44_ = (voll, INK, x, y, s) => { voll(x - s, y - s, x + s, y + s, INK); voll(x - s + 1.5, y - s + 1.5, x + s - 1.5, y + s - 1.5, '#e2dac4'); voll(x - s * .24, y - s * .72, x + s * .24, y + s * .72, '#a5301f'); voll(x - s * .72, y - s * .24, x + s * .72, y + s * .24, '#a5301f'); };
+Object.assign(KASTEN, {
+  wrack44(k, q, o) { wagen44_(k, q, o, 'brand'); }, sanka44(k, q, o) { wagen44_(k, q, o, 'brand'); kreuzAuf44_(o.voll, o.INK, (q[0] + q[2]) / 2, q[1] + 78, 15); o.linie(k, q[0] + 4, q[1] + 70, q[2] - 2, q[1] + 92, 5, 'gleich', 'rgba(12,10,9,.75)'); o.linie(k, q[0] + 10, q[1] + 96, q[2] - 8, q[1] + 66, 3.4, 'gleich', 'rgba(12,10,9,.6)'); },
+  steht44(k, q, o) { wagen44_(k, q, o, q[6] === 1 ? 'offen' : 'plane', q[6] === 2 ? '#5b6672' : q[6] === 1 ? '#7a7450' : '#66684a'); if (q[6] === 1) for (let i = 0; i < 9; i++) o.linie(k, q[0] - 3 + o.R() * 46, q[1] + 4 + o.R() * 34, q[0] + o.R() * 46, q[1] + 10 + o.R() * 38, 3, 'spitz', o.R() < .5 ? '#5d6b3c' : '#46542e'); },
+  karren44b(k, [a, b, c, d], { INK, voll, rand, linie, flaeche, rund, brett }) { const m = (a + c) / 2; for (const x of [a - 5, c + 1]) for (const y of [b + 14, d - 30]) { voll(x - 1, y, x + 5, y + 24, INK); voll(x + .6, y + 2, x + 3.4, y + 22, '#6a4e31'); } brett(a, b + 4, c, d, '#7a5f42', 5, 1); for (const [x, y, w, h, f] of [[a + 4, b + 10, 34, 40, '#c9bea2'], [a + 7, b + 46, 26, 14, '#8a4a3a'], [a + 5, b + 62, 15, 20, '#4d5a5a'], [a + 23, b + 64, 14, 16, '#6d5236']]) { voll(x - 1.6, y - 1.6, x + w + 1.6, y + h + 1.6, INK); voll(x, y, x + w, y + h, f); } for (let y = b + 15; y < b + 48; y += 7) linie(k, a + 5, y, a + 37, y, 1, 'gleich', 'rgba(90,60,50,.6)'); rand(a, b + 4, c, d, 2.4);
+    /* davor das Pferd */ flaeche(k, rund(m, b - 26, 9.5, 24, 16), INK); flaeche(k, rund(m, b - 26, 7.6, 22, 16), '#8a6a48'); flaeche(k, rund(m, b - 55, 5, 10, 12), INK); flaeche(k, rund(m, b - 55, 3.6, 8.4, 12), '#7a5c3e'); linie(k, m, b - 46, m, b - 10, 1.8, 'gleich', '#3a2a1c'); for (const s of [-1, 1]) linie(k, m + s * 11, b - 40, m + s * 12, b + 6, 2.2, 'gleich', INK); },
+  gaul44(k, [a, b, c, d], { INK, flaeche, rund, linie }) { const x = (a + c) / 2, y = (b + d) / 2; for (const [u, v] of [[-8, 14], [4, 17], [10, -2]]) linie(k, x, y, x + u * 1.7, y + v, 4, 'gleich', INK); flaeche(k, rund(x, y, 20, 12, 18), INK); flaeche(k, rund(x - .6, y - .8, 18, 10, 18), '#5d4735'); flaeche(k, rund(x - 22, y - 7, 9, 5.4, 12), INK); flaeche(k, rund(x - 22, y - 7.4, 7.4, 4, 12), '#543f2f'); },
+  heu44(k, [a, b, c, d], { INK, R, flaeche, rund, linie }) { const x = (a + c) / 2, y = (b + d) / 2; linie(k, x, b - 26, x, b + 8, 3.4, 'gleich', INK); flaeche(k, rund(x, y, (c - a) * .62, (d - b) * .55, 18), INK); flaeche(k, rund(x, y, (c - a) * .57, (d - b) * .52, 18), '#b39a5e'); for (let i = 0; i < 90; i++) { const w = R() * 6.28, r = Math.sqrt(R()), u = x + Math.cos(w) * r * (c - a) * .54, v = y + Math.sin(w) * r * (d - b) * .5, z = R() * 3; linie(k, u, v, u + Math.cos(z) * 7, v + Math.sin(z) * 7, 1.1, 'gleich', R() < .5 ? '#d6c188' : '#7d6a3c'); } for (let i = 0; i < 4; i++) { const v = b + 14 + i * 24; flaeche(k, [[a + 7, v], [a + 38, v + 2], [a + 37, v + 14], [a + 8, v + 12]], INK); flaeche(k, [[a + 8.4, v + 1.4], [a + 36.6, v + 3.4], [a + 35.6, v + 12.6], [a + 9.4, v + 10.6]], i % 2 ? '#7d7a68' : '#6b6e5e'); flaeche(k, rund(a + 9, v + 7, 4, 4, 9), '#ded6c2'); } },
+  milch44(k, [a, b, c, d], { INK, brett, flaeche, rund }) { brett(a, b, c, d, '#7a5f42', 6, 0); for (let i = 0; i < 4; i++) { const x = a + 8 + i * 11.4, y = (b + d) / 2; flaeche(k, rund(x, y, 6, 6, 12), INK); flaeche(k, rund(x, y, 4.8, 4.8, 12), '#9aa09c'); flaeche(k, rund(x - .8, y - .8, 2.4, 2.4, 9), '#cfd2c8'); } },
+  scheunw44(k, [a, b, c, d], { INK, voll, linie }) { voll(a - 2, b - 2, c + 2, d + 2, INK); voll(a, b, c, d, '#6d5136'); const q = c - a > d - b; for (let t = 4; t < (q ? c - a : d - b); t += 9) q ? linie(k, a + t, b, a + t, d, 1.3, 'gleich', '#3a2a1c') : linie(k, a, b + t, c, b + t, 1.3, 'gleich', '#3a2a1c'); },
+  /* Ein Lastkahn mit Bohlendeck, darauf ein paar Wagen */
+  faehre44(k, [a, b, c, d], o) { const { INK, flaeche, brett, rand, linie } = o, m = (a + c) / 2; flaeche(k, [[a + 14, b - 6], [c - 14, b - 6], [c + 4, b + 18], [c + 4, d], [a - 4, d], [a - 4, b + 18]], INK); flaeche(k, [[a + 16, b - 3], [c - 16, b - 3], [c, b + 20], [c, d - 3], [a, d - 3], [a, b + 20]], '#4b4a42'); brett(a + 8, b + 12, c - 8, d - 4, '#8a7352', 8, 0); rand(a + 8, b + 12, c - 8, d - 4, 2.4); wagen44_(k, [a + 18, b + 20, a + 56, b + 124], o, 'plane', '#66684a'); wagen44_(k, [c - 56, b + 26, c - 18, b + 130], o, 'offen', '#5b6672'); for (const x of [a + 2, c - 2]) linie(k, x, d - 6, x, d + 40, 3, 'gleich', '#a08c66'); linie(k, m, b - 5, m, b + 10, 3, 'gleich', INK); },
+});
+const P44_ = (l, f, s, w = 2) => { g.beginPath(); l.forEach(q => g.lineTo(...q)); g.closePath(); if (f) { g.fillStyle = f; g.fill(); } if (s) { g.strokeStyle = s; g.lineWidth = w; g.stroke(); } }, KR_ = (x, y, r, f) => { g.fillStyle = f; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+/* Der eigene Wagen, die Nase nach rechts (+x) */
+function lkwBild44(S) {
+  const h = S.held, J = S.jb, W = S.wa, w = !!J.brennt, zitter = J.p < .5 && !w ? Math.sin(S.t * 44) * .35 : 0; g.save(); g.translate(h.x, h.y); g.save(); g.translate(9, 12); g.rotate(h.a); g.fillStyle = 'rgba(8,8,9,.42)'; g.fillRect(-55, -21, 92, 42); g.fillRect(30, -15, 25, 30); g.restore(); g.rotate(h.a); g.translate(0, zitter);
+  for (const [x, y] of [[-34, -19], [-34, 19], [39, -17], [39, 17]]) { g.save(); g.translate(x, y); if (x > 0) g.rotate(W.lenk * .5); g.fillStyle = INK_; g.fillRect(-9, -3.6, 18, 7.2); g.restore(); }
+  const F = w ? '#2c2824' : '#5b6672', F2 = w ? '#211d1a' : '#4c5560'; P44_([[24, -17], [46, -15], [54, -11], [54, 11], [46, 15], [24, 17]], F, INK_, 2.4); P44_([[28, -9], [52, -8], [52, 8], [28, 9]], F2, INK_, 1.2); g.strokeStyle = 'rgba(214,220,228,.28)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(29, 0); g.lineTo(52, 0); g.stroke(); for (const y of [-14, 14]) { KR_(51, y, 3.4, INK_); KR_(51.4, y, 2.2, '#3a4048'); }
+  g.fillStyle = F; g.fillRect(3, -18, 22, 36); g.strokeStyle = INK_; g.lineWidth = 2.2; g.strokeRect(3, -18, 22, 36); g.fillStyle = w ? '#0d0c0b' : '#8b979c'; g.fillRect(20.5, -15.5, 4, 31); g.fillStyle = 'rgba(214,220,228,.14)'; g.fillRect(6, -15, 13, 30);
+  /* Pritsche mit Plane, darunter die Bügel */
+  g.fillStyle = INK_; g.fillRect(-56, -21.4, 58, 42.8); g.fillStyle = w ? '#14110f' : '#676650'; g.fillRect(-54.4, -19.8, 54.8, 39.6); for (let x = -46; x < 0; x += 11) { g.fillStyle = 'rgba(16,15,11,.55)'; g.fillRect(x, -19.8, 1.7, 39.6); g.fillStyle = 'rgba(236,230,200,.12)'; g.fillRect(x + 2.4, -19.8, 3.4, 39.6); } g.fillStyle = 'rgba(12,11,8,.2)'; g.fillRect(-54.4, 4, 54.8, 15.8);
+  if (w) { for (const [x, y, r] of [[-40, -6, 9], [-16, 7, 11], [-28, 2, 8]]) KR_(x, y, r, 'rgba(8,7,6,.8)'); }
+  else if (J.kreuz) { const jod = J.kreuz === 2; g.save(); g.translate(-27, 0); if (jod) g.rotate(.06); g.fillStyle = INK_; g.fillRect(-17, -17, 34, 34); g.fillStyle = jod ? '#d8d0ba' : '#ece5d2'; g.fillRect(-15.6, -15.6, 31.2, 31.2); if (jod) { g.strokeStyle = 'rgba(90,80,64,.5)'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, -15); g.lineTo(1, 15); g.stroke(); } g.fillStyle = jod ? '#8d4426' : '#b2301e'; g.fillRect(-4.2, -12, 8.4, 24); g.fillRect(-12, -4.2, 24, 8.4); g.restore(); }
+  else if (J.zweige) for (let i = 0; i < 26; i++) { const x = -53 + (i * 37 % 100) * .74, y = -18 + (i * 53 % 37), r = 7 + i * 7 % 5; g.save(); g.translate(x, y); g.rotate(i * 1.7); for (const [f, s] of [['#1b2114', 1.25], [i % 3 ? '#4d5f34' : '#65753f', 1]]) { g.fillStyle = f; g.beginPath(); g.ellipse(0, 0, r * s, r * .52 * s, 0, 0, 7); g.fill(); } g.fillStyle = 'rgba(166,178,110,.5)'; g.fillRect(-r * .7, -.6, r * 1.4, 1.2); if (i % 6 === 0) KR_(r * .4, 1.6, 2, '#a5462e'); g.restore(); }
+  for (let i = 0; i < Math.round((1 - J.hp) * 11); i++) { g.fillStyle = '#0d0c0b'; g.beginPath(); g.arc(-50 + i * 47 % 98, -15 + i * 29 % 31, 1.7, 0, 7); g.fill(); }
+  g.restore(); if (J.p < .4 && !w) { /* Grischa auf dem Kotflügel */ const c = Math.cos(h.a), s = Math.sin(h.a), l = S.jb.l, z = l.z === 'kreis' || l.z === 'sturz' ? l.w : h.a + Math.sin(S.t * .7) * 1.1; g.save(); g.translate(h.x + c * 33 - s * 17, h.y + s * 33 + c * 17); g.rotate(z); mensch(g, { v: 0, schritt: 0, lage: 'kniet' }, { wer: 'grischa44', l: .95, t: S.t }); g.restore(); }
+}
+/* Wer herausgesprungen ist: im Laufen, dann flach im Graben */
+function leuteBild44(S) {
+  const J = S.jb, h = S.held; if (!J.p) return; const hin = J.raus, u = klemm(J.p * 1.25, 0, 1); for (const q of J.m) { if (q.i >= J.heil && !q.wund) continue; const sx = h.x + Math.cos(q.a) * 10, sy = h.y + Math.sin(q.a) * 10, x = misch(misch(sx, h.x + Math.cos(h.a) * q.u * .7, .8), q.x, u), y = misch(misch(sy, h.y + Math.sin(h.a) * q.u * .7, .8), q.y, u), liegt = u >= 1; g.save(); g.translate(x, y); g.rotate(liegt ? q.a : hin ? Math.atan2(q.y - h.y, q.x - h.x) : Math.atan2(h.y - q.y, h.x - q.x)); mensch(g, { v: liegt ? 0 : 100, schritt: S.t * 9 + q.i, lage: liegt ? 'liegt' : 'steht' }, { wer: q.i === 2 ? 'grischa44' : q.i === 0 ? 'fahrer44' : q.i % 3 ? 'mann44' : 'mann44b', l: .9, t: S.t }); g.restore(); }
+}
+function jaboSzene(S) { leuteBild44(S); lkwBild44(S); const J = S.jb; if (J.lieg && J.p < 1 && S.w.wahr_) { const h = S.held; g.save(); g.translate(h.x, h.y); g.rotate(h.a); g.fillStyle = '#ded6c2'; for (let i = 0; i < 4; i++) g.fillRect(-59, -15 + i * 8.6, 4, 5.4); g.restore(); } }
+/* Typhoon von oben: Flügel, Rumpf, Leitwerk. f gesetzt: nur der Schatten */
+function typhoon44_(f, blitzt) {
+  const fl = [[26, -9], [31, -40], [24, -92], [14, -112], [2, -114], [-10, -100], [-17, -44], [-19, -9], [-19, 9], [-17, 44], [-10, 100], [2, 114], [14, 112], [24, 92], [31, 40], [26, 9]], r = [[82, -5], [86, 0], [82, 5], [72, 12], [30, 12], [-20, 9], [-86, 3.4], [-92, 0], [-86, -3.4], [-20, -9], [30, -12], [72, -12]], l = [[-66, -4], [-62, -34], [-70, -42], [-82, -38], [-87, -4], [-87, 4], [-82, 38], [-70, 42], [-62, 34], [-66, 4]];
+  if (f) { for (const p of [fl, r, l]) P44_(p, f); return; }
+  P44_(l, '#4b5140', INK_, 2.4); P44_(fl, '#4b5140', INK_, 2.6); g.save(); g.beginPath(); fl.forEach(q => g.lineTo(...q)); g.clip(); g.fillStyle = '#6b6f6a'; for (const [x, y, a, b] of [[0, -84, 30, 17], [16, -34, 20, 15], [-4, 42, 26, 16], [18, 88, 22, 16]]) { g.beginPath(); g.ellipse(x, y, a, b, .5, 0, 7); g.fill(); } g.restore();
+  for (const y of [-76, 76]) { KR_(4, y, 14.5, '#2b3a55'); KR_(4, y, 6, '#8f2b1f'); } for (const y of [-36, -29, 29, 36]) { g.fillStyle = INK_; g.fillRect(28, y - 1.6, 19, 3.2); } for (const y of [-62, -54, -47, 47, 54, 62]) { g.fillStyle = INK_; g.fillRect(20, y - 2, 15, 4); g.fillStyle = '#8a8c80'; g.fillRect(22, y - 1, 11, 2); }
+  P44_(r, '#565b49', INK_, 2.6); g.fillStyle = '#6b6f6a'; g.fillRect(-52, -5.4, 26, 10.8); g.fillStyle = '#a9b5ac'; g.fillRect(-60, -5.6, 8, 11.2); P44_([[18, -7], [2, -7.4], [-14, -4.6], [-14, 4.6], [2, 7.4], [18, 7]], '#93a3aa', INK_, 1.8); g.strokeStyle = INK_; g.lineWidth = 1.5; for (const x of [10, 0]) { g.beginPath(); g.moveTo(x, -7); g.lineTo(x, 7); g.stroke(); } KR_(5, 0, 3.6, '#3a2f26'); g.strokeStyle = 'rgba(226,220,200,.4)'; g.lineWidth = 2; g.beginPath(); g.ellipse(86, 0, 5, 38, 0, 0, 7); g.stroke();
+  if (blitzt) for (const y of [-36, -29, 29, 36]) if (Math.random() < .7) P44_([[46, y - 3], [70 + Math.random() * 14, y], [46, y + 3]], '#ffe9b4');
+}
+const DACH44_ = {}; function dachBild44([a, b, c, d]) { return DACH44_[a] ??= (() => { const w = c - a + 40, h = d - b + 40, o = W2.leinwand(w, h), k = W2.stift(o), R = wuerfler(a); k.fillStyle = INK_; k.fillRect(0, 0, w, h); k.fillStyle = '#8a5a42'; k.fillRect(3, 3, w - 6, h - 6); for (let y = 5; y < h - 5; y += 8) for (let x = 4 + (y % 16 ? 0 : 6); x < w - 14; x += 12) { k.fillStyle = ['#94624a', '#7d503a', '#9c6d50', '#845640'][R() * 4 | 0]; k.fillRect(x, y, 11, 7); } k.fillStyle = 'rgba(12,9,7,.28)'; k.fillRect(3, h / 2, w - 6, h / 2 - 3); k.fillStyle = INK_; k.fillRect(3, h / 2 - 2, w - 6, 4); return o; })(); }
+/* Über allem: Scheunendächer, Schatten und Maschinen, die Raketen, der Pfeil am Rand */
+function jaboOben(S, dt) {
+  const J = S.jb, h = S.held, L = J.l; for (const q of S.D.jabo.dach || []) if (Math.abs(q[1] - A.k.y) < 700 && Math.abs(q[0] - A.k.x) < 500) { const drin = h.x > q[0] - 40 && h.x < q[2] + 40 && h.y > q[1] - 20 && h.y < q[3] + 20; g.globalAlpha = drin ? .5 : .97; g.drawImage(dachBild44(q), q[0] - 20, q[1] - 20); g.globalAlpha = 1; }
+  /* Kreist einer dicht über euch, läuft sein Schatten über das Feld */
+  if (L.z === 'kreis' && L.r < .62) { const x = h.x + Math.cos(L.w) * L.r * 620, y = h.y + Math.sin(L.w) * L.r * 620; g.save(); g.translate(x, y); g.rotate(L.w + (L.dr > 0 ? 1.57 : -1.57)); g.scale(.72, .72); g.globalAlpha = klemm((.62 - L.r) * 3.4, 0, .5); typhoon44_('rgb(8,9,10)'); g.restore(); g.globalAlpha = 1; }
+  /* Im Sturz: sein Schatten rennt auf den Wagen zu, und eine Furche zeigt, wohin er zielt */
+  if (L.z === 'sturz') { const u = klemm(L.t / L.T, 0, 1), c = Math.cos(L.a), s = Math.sin(L.a), z = L.ziel || [h.x, h.y], w = (1 - u) * 1250 + 380, x = z[0] - c * w, y = z[1] - s * w; g.save(); g.translate(x, y); g.rotate(L.a); g.scale(.7 + u * .3, .7 + u * .3); g.globalAlpha = .2 + u * .3; typhoon44_('rgb(8,9,10)'); g.restore(); g.globalAlpha = 1;
+    if (L.ziel) { g.save(); g.translate(z[0], z[1]); g.rotate(L.a); g.setLineDash([16, 13]); g.lineDashOffset = -S.t * 170; g.strokeStyle = `rgba(217,103,74,${.3 + .3 * Math.sin(S.t * 16)})`; g.lineWidth = 3; for (const q of [-19, 19]) { g.beginPath(); g.moveTo(-110, q); g.lineTo(250, q); g.stroke(); } g.setLineDash([]); g.restore(); } }
+  for (const q of J.rk) { const u = q.t / .3, c = Math.cos(q.a), s = Math.sin(q.a), w = (1 - u) * 620, x = q.x - c * w, y = q.y - s * w - (1 - u) * 40; g.strokeStyle = 'rgba(226,220,206,.75)'; g.lineCap = 'round'; g.lineWidth = 7; g.beginPath(); g.moveTo(x - c * 90, y - s * 90); g.lineTo(x - c * 12, y - s * 12); g.stroke(); g.strokeStyle = '#ffdf98'; g.lineWidth = 5; g.beginPath(); g.moveTo(x - c * 22, y - s * 22); g.lineTo(x - c * 8, y - s * 8); g.stroke(); g.strokeStyle = INK_; g.lineWidth = 5; g.beginPath(); g.moveTo(x - c * 8, y - s * 8); g.lineTo(x + c * 18, y + s * 18); g.stroke(); }
+  for (const f of J.fl) { const c = Math.cos(f.a), s = Math.sin(f.a), hoch = f.las ? .9 : 1, x = f.x + c * f.l, y = f.y + s * f.l, st = klemm(f.l / 1200, 0, 1), B = f.las ? Math.sin(f.t * 15) * .34 : f.l > 300 ? st * .5 : 0; g.save(); g.translate(x + 60 + st * 60, y + 74 + st * 70); g.rotate(f.a); g.scale(hoch, hoch * Math.cos(B)); g.globalAlpha = .42 * (1 - st * .6); typhoon44_('rgb(8,9,10)'); g.restore(); g.globalAlpha = 1; g.save(); g.translate(x, y - st * 40); g.rotate(f.a); g.scale(1.16 + st * .5, (1.16 + st * .5) * Math.cos(B)); typhoon44_('', !f.las && f.l < 200); g.restore(); }
+}
+/* Was Grischa hört, Zustand, wie sehr man auffällt */
+function jaboAnzeige(S) {
+  const J = S.jb, L = J.l, h = S.held, y = oben() + 60, balken = (x, w, u, f) => { g.fillStyle = 'rgba(236,228,207,.22)'; g.fillRect(x, y + 4, w, 8); g.fillStyle = f; g.fillRect(x, y + 4, w * klemm(u, 0, 1), 8); }, wort = (t, x, f = '#b8a888', al = 'left') => W2.schreib(t, x, y + 13, 14.5, 'jost', f, al, 800);
+  balken(64, 52, J.hp, J.hp < .35 ? '#c04a30' : BLASS); wort('Gesehen', 130); balken(194, 78, J.blick, J.blick > .55 ? '#d9674a' : '#d9b878'); wort('Wagen', 14); W2.schreib(J.lieg ? `${Math.min(J.da, J.heil)} Mann, ${J.lieg} Liegende` : `${J.heil} Mann`, 14, y + 34, 14.5, 'jost', J.heil < 14 ? '#d9b878' : '#b8a888', 'left', 800);
+  const X = 432, Y = oben() + 92, r = 34, rot = L.z === 'sturz' || L.z === 'feuer'; g.fillStyle = 'rgba(16,15,14,.72)'; g.beginPath(); g.arc(X, Y, r + 5, 0, 7); g.fill(); g.strokeStyle = rot && Math.sin(S.t * 14) > 0 ? '#d9674a' : 'rgba(236,228,207,.5)'; g.lineWidth = 2; g.stroke(); g.strokeStyle = 'rgba(236,228,207,.16)'; g.lineWidth = 1; g.beginPath(); g.arc(X, Y, r * .5, 0, 7); g.stroke(); KR_(X, Y, 3, J.deck > .8 ? '#8fa06a' : BLASS);
+  let w = null; if (L.z === 'kreis') w = [L.w, Math.min(1, L.r)]; else if (L.z === 'sturz') w = [L.a + Math.PI, 1 - klemm(L.t / L.T, 0, 1) * .9]; if (w) { const a = X + Math.cos(w[0]) * w[1] * r, b = Y + Math.sin(w[0]) * w[1] * r; g.save(); g.translate(a, b); g.rotate(rot ? w[0] + Math.PI : w[0] + (L.dr > 0 ? 1.57 : -1.57)); P44_([[8, 0], [2, 2], [1, 8], [-2, 8], [-2, 2], [-7, 4], [-7, -4], [-2, -2], [-2, -8], [1, -8], [2, -2]], rot ? '#d9674a' : '#e6decb'); g.restore(); }
+  /* Der Pfeil am Bildrand: Von dort kommt er */
+  if (L.z === 'sturz') { const c = -Math.cos(L.a), s = -Math.sin(L.a), t = Math.min(210 / Math.abs(c || 1e-6), 300 / Math.abs(s || 1e-6)), x = 240 + c * t, y_ = 400 + s * t, p = .5 + .5 * Math.sin(S.t * 15); g.save(); g.translate(x, y_); g.rotate(L.a); P44_([[-26, -24], [26, 0], [-26, 24], [-13, 0]], `rgba(192,74,48,${.55 + p * .45})`, INK_, 3); g.restore(); }
+}
+function jaboFx(S, f, auf, R) {
+  const T = A.teile; if (f.art === 'staub44') { const n = f.k > .5 ? 2 : 1; auf(n, () => ({ a: 'rauch', x: f.x + (R() - .5) * 34, y: f.y + (R() - .5) * 34, vx: 10 + (R() - .5) * 16, vy: (R() - .5) * 16, r: 9, w: 30 + f.k * 26, t: 0, d: 1.5 + f.k * 2.4, l: 1, z: .12 + f.k * .24, f: '196,178,140' })); }
+  else if (f.art === 'einschlag44') { auf(3, () => { const a = R() * 7, v = 40 + R() * 120; return { a: 'korn', x: f.x, y: f.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 1.2 + R() * 2, t: 0, d: .3 + R() * .3, l: .8, h: R() < .5 }; }); if (R() < .5) T.push({ a: 'rauch', x: f.x, y: f.y, vx: 6, vy: -16, r: 6, w: 17, t: 0, d: .8, l: 1, z: .34, f: '188,170,134' }); A.bebt = Math.max(A.bebt, .4); }
+  else if (f.art === 'blech44') T.push({ a: 'feuer', x: f.x, y: f.y, w: R() * 6, t: 0, d: .09, g: .8 }); else if (f.art === 'tief44') A.bebt = Math.max(A.bebt, .8); else if (f.art === 'feuer44') A.bebt = Math.max(A.bebt, .5);
+  else if (f.art === 'rempel') { A.bebt = Math.max(A.bebt, .6); auf(7, () => ({ a: 'blatt', x: f.x, y: f.y, vx: (R() - .5) * 90, vy: (R() - .5) * 90, r: 2.4, w: R() * 6, t: 0, d: 1.2, l: .3 })); }
+  else if (f.art === 'spaet44') { A.sprung = 1; A.blende = 3.6; A.spuren.length = 0; T.length = 0; }
+}
+function jaboTon(S) {
+  const h = S.held, J = S.jb, L = J.l, aus = A.pause || A.ende || A.szeneAn, nah = L.z === 'kreis' ? klemm(1.3 - L.r, 0, 1) * .42 : L.z === 'sturz' ? .4 + .6 * klemm(L.t / L.T, 0, 1) : L.z === 'feuer' ? klemm(1 - L.t * .7, 0, 1) : 0;
+  lp('b_wagen', 'k2_wagen', { v: aus || J.raus || J.brennt ? 0 : .34 + .3 * klemm(h.v / JV, 0, 1), r: .46 + h.v / 330, lp: 520 + h.v * 7 }); lp('b_jabo', 'k2_bomber', { v: aus ? 0 : nah, r: L.z === 'sturz' ? 1.7 + .7 * (L.t / L.T) ** 2 : L.z === 'feuer' ? 2.2 - Math.min(.9, L.t) : 1.55, lp: 500 + nah * 3400 });
+}
+Object.assign(TONFX, {
+  kreis44: () => 0, staub44: () => 0, spaet44: () => 0, sturz44: () => snd('k2_heult', { v: .3, r: 1.1, far: .3 }), feuer44: S => { for (const t of [0, .09, .2]) setTimeout(() => A && !A.pause && snd('k2_mg', { v: .9, r: .72 + t, x: 240 }), t * 1000); }, tief44: () => snd('boomL', { v: .35, r: 1.6, x: 240 }), einschlag44: (S, f) => { if (S.t - (S.jb.ek || 0) > .07) { S.jb.ek = S.t; klang(S, 'k2_stein', f.x, f.y, { v: .7, rj: .3, weit: 900 }); } }, blech44: (S, f) => klang(S, 'k2_stein', f.x, f.y, { v: .8, r: 1.8, rj: .3 }),
+  brand44: (S, f) => klang(S, 'boomM', f.x, f.y, { v: .8, weit: 1600 }), getroffen44: () => 0, raus44: () => snd('k2_kriech', { v: 1, r: .8 }), drauf44: () => snd('k2_stein', { v: .7, r: .7 }),
+});
 /* ===== ZU FUSS: Bilder aus Vassieux, Juli 1944 =====
    Eine Landebahn von Hand, Leute, die dem Himmel winken, und Segler mit dem falschen Kreuz. Regeln in 09-warnen.js */
 const maq_ = { mantel: '#6b5a44', arm: '#c9bfa4', hose: '#3f4650', haut: '#c09a78', kopf: '#1f2530', baske: 1 };
@@ -7689,6 +7877,155 @@ kanada44: Acht. Keinen mehr, sonst gehen wir alle schwimmen.
   },
 };
 Object.assign(GERAETTU, { husten44: S => { S.ba.hust = S.t; for (const e of S.leute) if (e.ki) e.wach = .55; fx(S, 'husten44', 260, 2660); } });
+/* ===== Einsatz „Jagdbomber“, zwischen Brionne und der Seine, 25. August 1944 =====
+   Belegt: Nach dem Kessel von Falaise zogen sich die Deutschen über die Seine zurück, unterhalb von Rouen auf Fähren, Kähnen und Flößen, unter ständigen Luftangriffen. Die Straßen hießen „Jabo-Rennstrecken“. Eine britische Meldung vom 21. August 1944 sagt, auf fast jeder Art von Fahrzeug sei ein rotes Kreuz gemalt.
+     Die Raketen der Typhoon trafen selten ein einzelnes Fahrzeug, bei Panzern nur etwa vier von hundert; die Fahrer liefen trotzdem weg. Rouen wurde am 30. August frei.
+   Erfunden: das Bergungskommando, Hannes am Steuer, Grischa, der Maler Pütz, der Stabsarzt, die Familie unter den Ulmen und dieser Nachmittag.
+   Drei Straßenstücke nebeneinander auf einer Karte (links, Mitte, rechts), dazwischen vergehen Stunden. Alle Entfernungen sind echt. Regeln für Wagen und Himmel in 09-zjabo.js.
+   Die Entscheidung auf dem Dach dreht das Spiel um: Mit Zweigen versteckt man sich, mit einem Kreuz muss man offen stehen, damit es jemand liest. */
+const W44A = [[230, 3490], [230, 3200], [180, 2900], [250, 2560], [290, 2260], [262, 1960], [264, 1620], [262, 1260], [290, 900], [230, 520], [230, 20]], W44B = [[700, 3490], [700, 2700], [690, 2050], [700, 1640], [712, 1000], [700, 20]], W44C = [[1170, 3490], [1170, 3060], [1120, 2640], [1210, 2200], [1230, 1800], [1160, 1420], [1170, 1060], [1170, 260]];
+const xAuf44 = (w, y) => { for (let i = 1; i < w.length; i++) { const [ax, ay] = w[i - 1], [bx, by] = w[i]; if (y <= ay && y >= by) return ax + (bx - ax) * (ay - y) / (ay - by || 1); } return w.at(-1)[0]; };
+/* Bäume zu beiden Seiten, von y0 hinauf bis y1 */
+const allee44 = (w, l, ab = 66, r = 60) => l.flatMap(([y0, y1], j) => { const o = []; for (let y = y0, i = 0; y > y1; y -= 74, i++) for (const s of [-1, 1]) o.push([Math.round(xAuf44(w, y - s * 14) + s * (ab + (i * 7 + j * 5) % 9)), y - s * 14, r + (i * 5 + j * 3 + (s > 0 ? 2 : 0)) % 8, (i + j + (s > 0 ? 1 : 0)) % 3]); return o; });
+const BAUM44 = [...allee44(W44A, [[3450, 3230], [2790, 2590], [2200, 2010], [1080, 900], [330, 10]]), ...allee44(W44B, [[3440, 3260], [2700, 2500], [1730, 1540], [700, 560], [190, 10]], 74, 66), ...allee44(W44C, [[3460, 3180], [3000, 2700], [2560, 2300], [2140, 1960], [1800, 1430]], 80, 66), [1010, 690, 62, 0], [1010, 610, 64, 1], [1080, 650, 60, 2], [1010, 530, 60, 0], [1076, 566, 62, 1]];
+/* was sonst noch grün ist: Apfelbäume abseits der Straße, Waldrand rechts */
+const GRUEN44 = [[60, 3340, 40, 1], [70, 3180, 38, 0], [400, 3380, 42, 2], [404, 3220, 38, 1], [54, 2480, 40, 0], [60, 2380, 38, 2], [410, 2060, 40, 1], [52, 1980, 42, 0], [408, 1000, 40, 2], [60, 860, 38, 1], [404, 760, 36, 0], ...[3400, 3270, 3120, 2960, 2830, 2690, 2540, 2400, 2260, 2110, 1980, 1840, 1700, 1560, 1440].flatMap((y, i) => [[966 + i * 13 % 24, y, 56, i % 3], [1376 - i * 11 % 22, y - 50, 54, (i + 1) % 3]])];
+const l44_ = (x, y, a, tracht, o = {}) => ({ waffe: 'knueppel', tracht, x, y, a, weich: 1, fried: 1, fix: 1, schwenk: .2, ...o });
+EINSAETZE.jabo44 = {
+  id: 'jabo44', name: 'Jagdbomber', ort: 'Zwischen Brionne und der Seine', wann: '25. August 1944, ab zwei Uhr nachmittags', mond: [.94, .84, 235], tag: 1, sonne: 1, ohne: 1, tarn: 1, scharf: .5, wer: 'Hannes', schwer: 'gefangen', fang: 'gefangen', wurf: { nie: 1, n: '' }, zoom: .84, laut: '',
+  zonen: [[0, 0, 462, 3500], [470, 0, 932, 3500], [940, 0, 1400, 3500]],
+  jabo: { a: -1.571, leute: 14, graben: 80, posten: 'grischa44', dach: [[24, 1420, 196, 1610], [786, 1060, 912, 1262]], wracks: [[620, 2230], [790, 2100], [612, 1990], [630, 940], [1276, 2060]] },
+  karte: {
+    w: 1400, h: 3500, saat: 8244, wellen: [[210, 4], [70, 1.8], [21, .7]], wiese: [[0, 0, 466, 3500], [466, 2440, 936, 3500], [466, 0, 936, 300], [936, 420, 1400, 3500]], stoppel: [[474, 1760, 612, 2430], [776, 1300, 930, 2400], [474, 320, 610, 1480], [780, 320, 930, 1040]],
+    fahrweg: [{ p: W44A, b: 88, sand: 1 }, { p: [[262, 1524], [110, 1516]], b: 84, sand: 1 }, { p: W44B, b: 104 }, { p: [[474, 1640], [930, 1640]], b: 62, sand: 1 }, { p: [[712, 1160], [850, 1160]], b: 66, sand: 1 }, { p: W44C, b: 128 }],
+    trichter: [[560, 2320, 30, 11], [846, 1900, 34, 12], [560, 860, 32, 11], [838, 760, 30, 11], [1050, 1240, 34, 12], [1300, 1000, 30, 11], [1290, 640, 32, 11]], wasser: [[940, 0, 1400, 214]], dielen: [[1108, 190, 1232, 300]],
+    laub: [...BAUM44, ...GRUEN44],
+    kasten: [...BAUM44.map(([x, y]) => [x - 7, y - 7, x + 7, y + 7, 44, 'stamm']), ...GRUEN44.map(([x, y]) => [x - 5, y - 5, x + 5, y + 5, 40, 'stamm']),
+      /* links: Mauer, Gatter, die Scheune ist nach rechts offen */
+      [18, 1412, 200, 1422, 40, 'scheunw44'], [18, 1608, 200, 1618, 40, 'scheunw44'], [14, 1412, 24, 1618, 40, 'scheunw44'], [330, 1480, 440, 1590, 60, 'haus'], [40, 2700, 150, 2790, 60, 'haus'], [330, 480, 380, 500, 14, 'milch44'],
+      /* Mitte: ausgebrannte Wagen, ein Karren unter den Ulmen, das Heu, die Scheune nach links offen */
+      [586, 2172, 632, 2286, 30, 'wrack44'], [772, 2040, 816, 2154, 30, 'wrack44'], [594, 1930, 640, 2044, 30, 'wrack44'], [610, 888, 656, 1000, 30, 'wrack44'], [656, 2120, 690, 2160, 12, 'gaul44'], [796, 2560, 838, 2650, 26, 'karren44b'], [600, 1580, 646, 1690, 26, 'heu44'],
+      [776, 1052, 920, 1062, 40, 'scheunw44'], [776, 1260, 920, 1270, 40, 'scheunw44'], [910, 1052, 920, 1270, 40, 'scheunw44'],
+      /* rechts: die Schlange, der Sanka, Kisten am Kai */
+      [1214, 2330, 1256, 2440, 32, 'steht44'], [1236, 2180, 1278, 2292, 32, 'steht44', 1], [1254, 2004, 1298, 2116, 32, 'sanka44'], [1262, 1840, 1304, 1952, 32, 'steht44', 2], [1240, 1690, 1282, 1800, 32, 'steht44'], [1204, 1540, 1246, 1650, 32, 'steht44', 1],
+      [1290, 420, 1334, 530, 32, 'steht44', 2], [1290, 300, 1334, 408, 32, 'steht44'], [960, 270, 1030, 330, 22, 'kiste40'], [1040, 258, 1080, 290, 18, 'kiste40'], [1106, 20, 1234, 190, 20, 'faehre44'], [1240, 296, 1284, 330, 20, 'bude'],
+    ],
+  },
+  held: { x: 230, y: 3330, a: -1.571, tracht: 'fahrer44', druck: 0, verband: 2 }, lampen: [], gruppen: {}, dinge: [],
+  trupps: {
+    winkt: [l44_(330, 1290, 2.6, 'verw44', { id: 'winkt44', schwenk: .5 }), l44_(352, 1316, 2.8, 'verw44b')],
+    familie: [l44_(800, 2718, 2.6, 'alter', { id: 'alter44', weich: 0 }), l44_(834, 2712, 3, 'fluecht40b', { weich: 0 }), l44_(806, 2746, 2.7, 'odile40', { klein: 1, weich: 0 }), l44_(830, 2744, 2.9, 'odile40', { klein: 1, weich: 0 }), l44_(862, 2722, 3.1, 'fluecht40d', { weich: 0 })],
+    arzt: [l44_(716, 1540, 1.57, 'arzt44c', { id: 'arzt44c', weich: 0 }), l44_(660, 1700, -.6, 'sani44', { weich: 0 }), l44_(592, 1560, .4, 'sani44', { weich: 0 })],
+    schlange: [l44_(1190, 2392, 3, 'landser44c'), l44_(1196, 2226, 3.2, 'landser44d'), l44_(1214, 2150, 2.9, 'landser44c', { id: 'schlange44' }), l44_(1240, 1900, 3.1, 'landser44d'), l44_(1222, 1740, 3, 'landser44c'), l44_(1184, 1600, 3.3, 'landser44d')],
+    kai: [l44_(1130, 330, 1.57, 'gend44', { id: 'gend44', weich: 0 }), l44_(1214, 322, 1.7, 'gend44', { weich: 0 }), l44_(1062, 330, .8, 'landser44c'), l44_(1010, 360, .2, 'verw44', { weich: 0 }), l44_(984, 384, .4, 'verw44b', { weich: 0 }), l44_(1022, 396, -.2, 'verw44', { weich: 0 })],
+  },
+  ablauf: [
+    /* ----- links: hinter Brionne ----- */
+    { id: 'start', wann: ['zeit .3'], tu: ['blatt dach', 'rein winkt', 'ziel Nach Norden, zur Seine', 'ende 60 bis zum Waldrand'] },
+    { id: 'kr', wann: ['merk jabo_kreuz', 'seit start .1'], tu: ['kreuz44', 'tipp kreuz'] }, { id: 'zw', wann: ['merk jabo_zweige', 'seit start .1'], tu: ['zweige44', 'tipp zweige'] },
+    { id: 'los', wann: ['seit start .2'], tu: ['luft44 9 13 2 0 .07', 'tipp fahren', 'sag grischa44 Ich sitze auf dem Kotflügel. Ich höre. Du fährst.'] },
+    { id: 'erste', wann: ['war kreist'], tu: ['tipp himmel'] }, { id: 'erster', wann: ['war sturz'], tu: ['tipp sturz'] }, { id: 'staub', wann: ['seit los 9'], tu: ['sag puetz44 Herr Hauptmann, wir ziehen Staub wie ein Komet.'] },
+    { id: 'gerufen', wann: ['nah 264 1330 190', 'merk jabo_kreuz'], tu: ['sag winkt44 Sanka! Hier! Halt! Hierher!'] }, { id: 'gerufen2', wann: ['seit gerufen 3'], tu: ['sag puetz44 Nicht hinsehen. Fahren Sie. Fahren Sie doch.'] },
+    { id: 'scheune', wann: ['oben 1900'], tu: ['punkt', 'sag grischa44 Links ist Scheune. Tor offen.'] },
+    { id: 'gelesen', wann: ['gelesen44 1'], tu: ['sag grischa44 Er hat gelesen. Er hat die Hand gehoben. Ich habe Gesicht gesehen.'] }, { id: 'gelesen2', wann: ['gelesen44 2', 'nicht jabo_wahr'], tu: ['sag grischa44 Der war ganz tief. Der hat unter die Plane gesehen.', 'tipp plane'] },
+    { id: 'schaden', wann: ['tr44 .6'], tu: ['sag puetz44 Der Kühler! Wir verlieren Wasser!'] },
+    /* ----- Mitte: die Rennstrecke ----- */
+    { id: 'mitte', wann: ['oben 66'], tu: ['spaet44 Zwei Stunden später, hinter Bourgtheroulde', 'luft44 aus', 'wagen44 700 3390 -90', 'rein familie', 'rein arzt', 'fort winkt', 'ziel Über die Hochfläche, von Baum zu Baum', 'ende 60 bis zum Wald', 'punkt'] },
+    { id: 'mitte2', wann: ['seit mitte 3'], tu: ['luft44 7 10 2 2 .15', 'sag puetz44 Das ist sie. Die Rennstrecke. Hier hat’s vorige Woche die halbe Division erwischt.'] },
+    { id: 'ulmen', wann: ['nah 700 2610 74', 'steht .4'], tu: ['blatt ulmen'] }, { id: 'ulmen0', wann: ['seit mitte 1', 'oben 2540', 'nicht ulmen_'], tu: ['merk ulmen_'] },
+    { id: 'raus', wann: ['merk jabo_hinaus', 'seit ulmen .1'], tu: ['merk ulmen_', 'kommt44', 'tipp hinaus', 'sag alter44 Merci. Allez! Vite!'] }, { id: 'bleibt', wann: ['merk jabo_geblieben', 'seit ulmen .1'], tu: ['merk ulmen_', 'sturz44'] },
+    { id: 'karren', wann: ['merk jabo_geblieben', 'seit bleibt 4.4'], tu: ['sag alter44 Jeanne! Paul! Simone!', 'sag puetz44 Fahren Sie. Bitte, Herr Hauptmann. Fahren Sie jetzt.'] },
+    { id: 'wrack', wann: ['seit mitte 1', 'oben 2330'], tu: ['tipp wrack', 'sag grischa44 Halt neben den toten Autos. Von oben sind alle gleich.'] },
+    { id: 'kreuzung', wann: ['nah 700 1660 74'], tu: ['punkt', 'blatt arzt'] },
+    { id: 'wahr', wann: ['merk jabo_wahr', 'nicht wahr_'], tu: ['merk wahr_', 'echt44', 'fort arzt', 'tipp echt', 'sag arzt44c Fahren Sie langsam. Jedes Loch ist ein Schrei.'] }, { id: 'voll', wann: ['merk jabo_vorbei', 'nicht voll_'], tu: ['merk voll_', 'stell44 arzt44c 640 1556', 'sag arzt44c Name! Ihr Name, Herr Hauptmann!'] },
+    { id: 'heu', wann: ['seit mitte 1', 'oben 1420'], tu: ['sag grischa44 Rechts noch eine Scheune. Dann lange nichts.'] }, { id: 'nichts', wann: ['seit mitte 1', 'oben 1010'], tu: ['luft44 6 9 2 3 .16'] },
+    /* ----- rechts: hinunter zum Fluss ----- */
+    { id: 'rechts', wann: ['seit mitte .5', 'oben 66'], tu: ['spaet44 Halb acht, der Wald über der Seine', 'luft44 aus', 'wagen44 1170 3390 -90', 'merk wald_', 'rein schlange', 'rein kai', 'fort familie', 'fort arzt', 'ziel Durch den Wald, hinunter zur Fähre', 'ende 1170,350 bis zur Fähre', 'punkt'] },
+    { id: 'rechts2', wann: ['seit rechts 3'], tu: ['luft44 8 12 2 2 .08', 'sag puetz44 Da steht alles. Links vorbei, sonst stehen wir morgen noch.'] },
+    { id: 'sanka', wann: ['nah 1230 2130 150'], tu: ['sag schlange44 Das war einer mit Kreuz. Mit einem richtigen. Die schießen jetzt auf alles.'] }, { id: 'sanka2', wann: ['seit sanka 3.4', 'merk jabo_kreuz', 'nicht jabo_wahr'], tu: ['sag grischa44 Warum glauben sie nicht mehr? … Ach so.'] },
+    { id: 'kurz', wann: ['war kurz44'], tu: ['sag grischa44 Er hat aufgehört. Mitten im Schießen hat er aufgehört.'] },
+    { id: 'hang', wann: ['seit rechts 1', 'oben 1660'], tu: ['punkt', 'luft44 6 9 3 3 .2', 'sag grischa44 Gleich kommt Hang. Kein Baum. Oben sind drei Stück.', 'tipp hang'] },
+    { id: 'kai', wann: ['nah 1170 350 80', 'nicht kai_'], tu: ['merk kai_', 'dreht44', 'blatt faehre'] },
+    { id: 'hinueber', wann: ['merk jabo_wahr', 'merk kai_', 'seit kai .1'], tu: ['luft44 aus', 'echt44', 'sag gend44 Tragen zuerst! Fahren, fahren, fahren!'] }, { id: 'hinueber2', wann: ['seit hinueber 2.6'], tu: ['aus faehre'] },
+    { id: 'warten', wann: ['merk jabo_schlange', 'seit kai .1'], tu: ['spaet44 Ihr wartet auf die Nacht', 'wagen44 1044 610 -90', 'ziel Warten, bis es dunkel ist', 'ende 1044,610 bis unter die Kastanien', 'luft44 3 4 2 2 .3'] },
+    { id: 'warten2', wann: ['seit warten 3.4'], tu: ['kommt44', 'sag grischa44 Sie kommen für die Fähre. Nicht für uns. Aber sie kommen.', 'tipp warten'] }, { id: 'warten3', wann: ['seit warten 9'], tu: ['sturz44'] }, { id: 'warten4', wann: ['seit warten 24'], tu: ['kommt44'] },
+    { id: 'warten5', wann: ['seit warten 46', 'frei44'], tu: ['luft44 aus', 'aus faehre'] }, { id: 'warten6', wann: ['seit warten 62'], tu: ['aus faehre'] },
+    { id: 'brennt', wann: ['brennt44'], tu: ['luft44 aus', 'ziel Weg vom Wagen', 'sag puetz44 Weg da! Der Tank! Weg!'] }, { id: 'brennt2', wann: ['seit brennt 3.6'], tu: ['aus zufuss'] },
+  ],
+  tipps: {
+    fahren: ['Linker Daumen: lenken und Gas geben. Je weiter gezogen, desto schneller, und desto mehr Staub. Nach hinten gezogen setzt der Wagen zurück.', 'W A S D: lenken und Gas geben, mit Umschalt schneller. Je schneller, desto mehr Staub.'],
+    zweige: ['Unter Bäumen sieht euch keiner. Im Freien sieht man zuerst den Staub, dann die Bewegung.', 'Unter Bäumen sieht euch keiner. Im Freien sieht man zuerst den Staub, dann die Bewegung.'],
+    kreuz: ['Ein Kreuz hilft nur, wenn es jemand lesen kann: Stürzt einer, dann im Freien stehen bleiben. Unter Bäumen liest er nichts.', 'Ein Kreuz hilft nur, wenn es jemand lesen kann: Stürzt einer, dann im Freien stehen bleiben. Unter Bäumen liest er nichts.'],
+    himmel: ['Der Kreis oben rechts ist, was Grischa hört: ihr in der Mitte, sie außen herum. Je näher, desto besser sehen sie.', 'Der Kreis oben rechts ist, was Grischa hört: ihr in der Mitte, sie außen herum. Je näher, desto besser sehen sie.'],
+    sturz: ['Er zielt dorthin, wo ihr gleich sein werdet. Hart bremsen oder von der Straße. Oder RAUS, dann liegen alle im Graben.', 'Er zielt dorthin, wo ihr gleich sein werdet. Hart bremsen oder von der Straße. Oder Leertaste: alle raus in den Graben.'],
+    plane: ['Zweimal hat das Kreuz geholfen. Ein drittes Mal wird es keiner glauben.', 'Zweimal hat das Kreuz geholfen. Ein drittes Mal wird es keiner glauben.'],
+    hinaus: ['Weg von den Ulmen, damit sie euch sehen und nicht die da.', 'Weg von den Ulmen, damit sie euch sehen und nicht die da.'],
+    wrack: ['Wer still neben einem Wrack steht, sieht von oben aus wie eines.', 'Wer still neben einem Wrack steht, sieht von oben aus wie eines.'],
+    echt: ['Jetzt stimmt das Kreuz. Die Verwundeten können nicht in den Graben springen. Stürzt einer, dann steht offen und still, damit er es lesen kann.', 'Jetzt stimmt das Kreuz. Die Verwundeten können nicht in den Graben springen. Stürzt einer, dann steht offen und still, damit er es lesen kann.'],
+    hang: ['Bis zu den Kastanien unten steht kein Baum mehr. Wartet am Waldrand, bis sie wegfliegen, dann Vollgas.', 'Bis zu den Kastanien unten steht kein Baum mehr. Wartet am Waldrand, bis sie wegfliegen, dann Vollgas.'],
+    warten: ['Unter den Kastanien sieht man euch nicht. Aber sie treffen, was sie nicht sehen. RAUS!', 'Unter den Kastanien sieht man euch nicht. Aber sie treffen, was sie nicht sehen. Leertaste: raus!'],
+  },
+  ausgaenge: ['faehre', 'zufuss', 'gefangen'], ende: { y: 60, t: 'bis zum Waldrand' },
+  tafel: { zufuss: ['Ausgebrannt', 'Ihr steht am Straßenrand und seht zu. Dann nimmt jeder, was er tragen kann.'], gefangen: ['Getroffen', 'Du siehst den Himmel, sehr blau und jetzt ganz leer. Jemand sagt auf Englisch, du sollst liegen bleiben.'] },
+  zahlen: S => ({ heil: S.jb.heil, liegend: S.jb.lieg, treffer: S.jb.n }),
+  bericht(S, w, aus) { const J = S.jb; if (J.heil >= 14) w.jabo_alle = 1; else if (J.heil < 9) w.jabo_wenige = 1; if (aus === 'faehre' && !w.jabo_wahr) w.jabo_motor = 1; if (w.jabo_wahr && J.lieg >= 6) w.jabo_leben = 1; if (J.gelesen) { if (w.jabo_wahr) w.jabo_gelesen = 1; else w.jabo_geglaubt = 1; } },
+  stimmen: { grischa44: 'Grischa', puetz44: 'Pütz', winkt44: 'Am Straßenrand', alter44: 'Der alte Mann', arzt44c: 'Der Stabsarzt', schlange44: 'Aus der Schlange', gend44: 'Feldgendarm' },
+  rufe: { wund44: ['puetz44: Den Reimers hat es!', 'puetz44: Verband! Wer hat Verband?', 'puetz44: Weiter! Er lebt! Weiter!'], raus44: ['puetz44: Alles raus!', 'puetz44: In den Graben!'], drauf44: ['puetz44: Alle drauf!', 'puetz44: Aufsitzen, aufsitzen!'], rempel: ['puetz44: Vorsicht, Herr Hauptmann. Den Wagen brauchen wir noch.'] },
+  szenen: {
+    dach: `
+@ gut | puetz44 l nah reicht +eimer | grischa44 30 weit | du r nah luftwaffe
+> Der Lastwagen steht unter Apfelbäumen. Auf der Ladefläche liegt ein Sternmotor, den ihr aus einem Wrack geholt habt, darauf sitzen vierzehn Mann. Zur Seine sind es dreißig Kilometer, und am Himmel ist seit dem Morgen immer jemand.
+puetz44: Weiß hab ich noch. Rot auch. Damit hab ich sonst die Striche auf die Leitwerke gemalt, Herr Hauptmann. Einen für jeden.
+> Gefreiter Pütz ist der Maler der Staffel. Er sieht zum Dach hinauf.
+puetz44: Ein Kreis und zwei Balken, das ist in fünf Minuten trocken. Die anderen machen es auch.
+?? Unter einem roten Kreuz dürfen nur Verwundete fahren. Ihr habt keinen einzigen. Was kommt auf das Dach?
+? Ein rotes Kreuz. {jabo_kreuz}
+?> Er malt es sehr ordentlich, mit einer Schnur als Zirkel. Keiner der vierzehn sagt etwas dazu. Einer hält ihm den Eimer.
+? Zweige, so viel draufgeht. {jabo_zweige}
+?> Ihr schneidet halbe Apfelbäume ab, mit den Äpfeln daran. Der Bauer steht in der Tür und zählt die Äste. Pütz schraubt den Deckel wieder auf die Farbe und sieht fast erleichtert aus.`,
+    ulmen: `
+@ dorf | handwagen 78 86 s110 | alter44 l nah | frau 26 weit | kind 34 weit | kind 40 weit | du r nah luftwaffe
+> Unter den Ulmen steht schon jemand: ein Karren mit Matratzen, ein alter Mann, eine Frau, drei Kinder. Der Alte sieht nicht dich an. Er sieht in den Himmel und dann auf euren Lastwagen.
+alter44: Monsieur. Partez, je vous en prie. Sie suchen nicht uns.
+{wenn loire_}> Du kennst das. Vor vier Jahren hast du selbst auf so einer Straße gelegen, zwischen solchen Karren.
+{wenn oben_}> Du kennst das. Vor vier Jahren bist du über so eine Straße geflogen, und unten standen solche Karren.
+?? Unter diesen Bäumen ist Platz für beide. Aber wo ihr steht, wird geschossen. Was tust du?
+? Wieder hinausfahren, in die Sonne. {jabo_hinaus}
+?> Du legst den Gang ein. Auf der Ladefläche sagt keiner etwas. Das kleinste Kind winkt, weil es noch bei jedem Auto winkt.
+? Stehen bleiben und den Motor abstellen. {jabo_geblieben}
+?> Der Alte sieht dich noch eine Weile an. Dann nimmt er das Pferd am Halfter und versucht zu wenden. Der Karren ist lang, und der Weg ist schmal.`,
+    arzt: `
+@ dorf | handwagen 30 84 s130 | arzt44c l nah hebt | landser 30 weit liegt verband | landser 42 weit liegt verband | du r nah luftwaffe
+> An der Kreuzung steht ein Stabsarzt mitten auf der Straße, beide Arme oben. Hinter ihm ein Heuwagen ohne Pferde, darauf liegen acht Mann unter Decken.
+{wenn jabo_kreuz}arzt44c: Endlich! Ich habe seit Mittwoch keinen Sanka mehr gesehen. Acht Liegende, zwei davon müssen heute noch auf den Tisch.
+{wenn jabo_kreuz}> Er geht um den Wagen herum und hebt die Plane. Er sieht vierzehn gesunde Männer und einen Flugmotor. Er lässt die Plane wieder fallen, ganz vorsichtig, als wäre jemand dahinter eingeschlafen.
+{wenn !jabo_kreuz}arzt44c: Halten Sie. Bitte. Acht Liegende, zwei davon müssen heute noch auf den Tisch. Ich habe seit Mittwoch keinen Sanka mehr gesehen, und wenn, dann saßen Leute mit Gewehren darin.
+> Für acht Tragen müsste der Motor herunter, und die Hälfte von euch müsste laufen. Auf dem Zettel an der Kiste steht: Rückführung unbedingt.
+?? Er sieht auf die Uhr, nicht auf dich. Was tust du?
+? „Motor runter. Sieben Mann gehen zu Fuß.“ {jabo_wahr}
+?> Der Motor fällt in den Graben und bleibt liegen wie ein totes Tier. [jabo_kreuz ? Pütz sieht zum Dach hinauf. „Na also“, sagt er, „jetzt stimmt es wenigstens.“ | Für das Kreuz nimmt der Arzt zwei Bettlaken und eine Flasche Jod. Es wird mehr braun als rot, aber es ist ein Kreuz.]
+? „Wir haben Befehl. Wir sind voll.“ {jabo_vorbei}
+?> Er tritt zur Seite und nimmt dabei die Hacken zusammen, so genau, dass es keine Höflichkeit ist. Im Spiegel siehst du ihn noch lange. Er schreibt sich etwas auf den Ärmel.`,
+    faehre: `
+@ hafen abend rauch | gend44 l nah helm | boot 70 80 s120 | landser 34 weit | landser 44 weit liegt verband | du r nah luftwaffe
+> Die Fähre ist ein Kahn mit einer Rampe. Davor stehen zweihundert Wagen und zwei Feldgendarmen mit blanken Blechschildern vor der Brust. Verwundete zuerst, dann Panzer, dann der Rest. Der Rest wartet seit gestern.
+{wenn !jabo_wahr}-> pruefen
+gend44: Sanka! Durchlassen! Macht Platz, ihr Hammel!
+> Er hebt die Plane, sieht hinein und lässt sie wieder los. Dann legt er zwei Finger an den Helm. Er meint nicht dich.
+-> ende
+:pruefen
+{wenn jabo_kreuz}gend44: Plane auf.
+{wenn jabo_kreuz}> Er leuchtet hinein. Dann leuchtet er dir ins Gesicht. „Der vierte heute“, sagt er. „Dafür gibt es ein Kriegsgericht. Wenn es noch eines gäbe.“
+{wenn !jabo_kreuz}gend44: Was haben Sie da? Einen Motor? Hinten anstellen. Morgen, übermorgen.
+> Neben der Rampe liegen acht Mann auf Türen, die jemand aus einem Haus gehoben hat. Bei ihnen steht keiner.
+?? Mit denen auf der Ladefläche wärt ihr in fünf Minuten drüben. Der Motor müsste ins Wasser. Was tust du?
+? „Motor in die Seine. Nehmt die Türen gleich mit.“ {jabo_wahr}
+?> Es gibt einen großen Platsch, und irgendwo lacht einer. Die acht sind schwerer als der Motor, sagt Pütz, obwohl das nicht stimmen kann. Eine Tür hat noch die Klinke.
+? Mit dem Motor in der Schlange warten, bis es dunkel ist. {jabo_schlange}
+?> Ihr stellt euch unter die Kastanien am Hang. Von dort sieht man die acht auf ihren Türen, solange das Licht reicht.`,
+  },
+  fuer: L => ({ ...L.wenn('strasse_fuhre | strasse_lustig | strasse_ohne | strasse_wasser') ? { loire_: 1 } : L.wenn('strasse_schuss | strasse_nein | strasse_quer | strasse_drueber | strasse_gemeldet') ? { oben_: 1 } : {} }),
+};
 /* ===== ZU FUSS: Schnittstelle ===== */
 /* Was am Ende in die Geschichte geht: Tatsachen und Zahlen für die Meldung. Was ein Einsatz daraus macht, steht bei ihm (bericht) */
 function bericht(S, aus = S.aus) {
