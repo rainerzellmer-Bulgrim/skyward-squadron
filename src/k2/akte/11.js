@@ -6,6 +6,7 @@ kalender: { // Tage, an denen man nur an einem Ort sein kann: [was los ist, Frag
 fakten: {
   bendler_alle: 'In der Nacht des 20. Juli 1944 hast du in der Bendlerstraße vierzig Namen verbrannt.', bendler_rest: 'In der Nacht des 20. Juli 1944 hast du in der Bendlerstraße einen Teil von vierzig Namen verbrannt. Der Rest blieb liegen.', bendler_keine: 'In der Nacht des 20. Juli 1944 blieben in der Bendlerstraße vierzig Namen auf dem Papier.',
   bendler_arm: 'Du hast Egon in dieser Nacht untergehakt und an den Pistolen vorbeigeführt wie einen Betrunkenen.', bendler_ab: 'Du hast Egon in dieser Nacht zum Schein verhaftet und aus dem Haus geführt.', bendler_tor: 'Du bist in dieser Nacht durch das Tor hinausgegangen, die Hand an der Mütze.', bendler_schacht: 'Du hast in dieser Nacht im Kohlenkeller gelegen, während im Hof geschossen wurde.', bendler_her: 'Du hast Egon im Hof der Bendlerstraße einem Hauptmann übergeben.',
+  vassieux_alle: 'In Vassieux hast du alle achtzehn Leute vom Landefeld in den Wald gebracht.', vassieux_viele: 'In Vassieux hast du die meisten Leute vom Landefeld in den Wald gebracht.', vassieux_wenige: 'In Vassieux haben nur wenige vom Landefeld den Wald erreicht.', vassieux_diop: 'In Vassieux hat Sergeant Diop dir beim ersten Ruf geglaubt.', vassieux_wasser: 'Auf dem Vercors hast du nachts Wasser geholt, an den deutschen Posten vorbei.', vassieux_parole: 'Auf dem Vercors hat dich ein deutscher Posten für einen Kameraden gehalten.', vassieux_durst: 'Auf dem Vercors hat dich ein deutscher Posten trinken und gehen lassen.',
   liste44_wahr: 'Du hast Frau Wendt gesagt, warum man nur die Namen vom Ende des Alphabets geholt hat.', liste44_stumm: 'Du hast Frau Wendt gesagt, du wüsstest nichts von einer Liste.',
   schnur_raus: 'Lene kam in der Nacht, in der das Haus brannte, durch den Keller des Nachbarhauses ins Freie.', schnur_blind: 'Lene brachte den kriegsblinden Herrn Kalinke aus dem brennenden Haus.', schnur_allein: 'Im zweiten Stock hatte jemand geklopft. Lene ging weiter.', schnur_kinder: 'Als die unterste Kerze ausging, hob Lene die Kinder ins obere Bett.', schnur_hand: 'Lene legte die Hand des Luftschutzwarts an die Wand, bis er das Klopfen spürte.', schnur_olena: 'Lene gab der Ostarbeiterin Olena die Hacke, obwohl Olena nicht im Schutzraum sein durfte.', schnur_selbst: 'Lene schlug die Kellerwand selbst ein, weil ihr keiner glaubte.',
   noetzel_schein: 'Lene bescheinigte dem Luftschutzwart Nötzel, was er sich wünschte.', noetzel_wahr: 'Lene bescheinigte dem Luftschutzwart Nötzel genau das, was gewesen war.', noetzel_nichts: 'Lene gab dem Luftschutzwart Nötzel den Zettel leer zurück.',
@@ -32,6 +33,14 @@ fakten: {
   lautsprecher: 'Du hast 1944 über Lautsprecher zur eigenen Front gesprochen.', untergetaucht: 'Du hast 1944 ohne Namen in Berlin gelebt.', brot_geteilt: 'Im Lager hat jemand sein Brot mit dir geteilt.', dresden_hamburg_lene: 'Du hast Lene aus einem brennenden Haus geholt.', beutefallschirm: 'Du hast einen abgesprungenen Amerikaner vor dem Mob geschützt.', mob: 'Du hast zugesehen, wie ein abgesprungener Flieger erschlagen wurde.',
 },
 einsaetze: { // Einsätze am Akt: Schreibweise in 01.js
+  vassieux44: { modul: 'boden', n: 'Die Falschen', art: 'Einsatz zu Fuß', wahl: ['Selbst laufen und rufen.', 'Nur erzählen lassen.'], laedt: 'Ein Feld auf dem Vercors, und der ganze Himmel voll Motoren …', probe: { stn: 'maq' }, schluss: 'Im Leben von Hannes Wieland kommt dieser Morgen, wenn er 1944 bei der Résistance auf dem Vercors ist. Wem er dort begegnet, der meldet sich Jahre später, mancher aus Dakar und mancher mit einem Glas Wasser.', meldet: 'vassieux_alle vassieux_viele vassieux_wenige vassieux_diop vassieux_wasser vassieux_parole vassieux_durst', raffer: [
+    { g: .5, aus: 'heim', w: 'vassieux_alle, vassieux_diop, vassieux_wasser, vassieux_parole', t: 'Du schlägst mit dem Hammer auf die Alarmschiene, bis dir die Hand taub wird, und dann rennst du von einem zum anderen und schreist. Zuerst lachen sie. Sergeant Diop lacht nicht. Er sieht einmal hoch und nimmt seine Leute mit. Als die Türen der Segler aufgehen, ist das Feld leer. In der dritten Nacht gehst du mit drei Flaschen zur Quelle, hörst zwei Posten zu und weißt danach, wie die Parole heißt.' },
+    { g: 1.3, aus: 'heim', w: 'vassieux_viele, vassieux_diop, vassieux_wasser, vassieux_durst', t: 'Du rufst, und sie winken weiter. Beim dritten Mal hört dir die Hälfte zu, beim vierten Mal gehen schon die Türen auf. Die Letzten holst du einzeln aus dem Gras. In der dritten Nacht kriechst du mit drei Flaschen zum Fels, wo es tropft. Auf dem Rückweg steht ein Junge vor dir und will die Parole hören, und du weißt sie nicht.' },
+    { g: 1, aus: 'heim', w: 'vassieux_wenige, vassieux_wasser, vassieux_durst', t: 'Sie glauben dir erst, als geschossen wird. Du bist schon am Waldrand und drehst dich um, und da liegen sie alle flach im Gras, und keiner steht mehr auf. In der dritten Nacht holst du Wasser für die, die noch da sind. Ein Posten hält dich an. Du sagst, dass du Durst hast.' },
+    { g: .6, aus: 'durst', w: 'vassieux_viele, vassieux_diop', t: 'Die meisten kommen in den Wald. In der dritten Nacht liegst du vier Stunden lang hundert Schritte vor einem Trog und hörst das Wasser laufen. Zwei Mann sitzen davor und rauchen. Als der Himmel grau wird, kriechst du zurück.' },
+    { g: .7, aus: 'wund', w: 'vassieux_viele, vassieux_diop', t: 'Du holst die Letzten aus dem Gras, einen nach dem anderen. Beim vierten Mal schlägt dir etwas gegen die Hüfte, wie ein Hammer, und das Gras ist auf einmal sehr nah und sehr genau.' },
+    { g: .4, aus: 'wund', w: 'vassieux_wenige', t: 'Du bleibst stehen und schreist, auch als du schon weißt, dass dich keiner mehr hört. Dann liegst du selbst im Gras.' },
+  ] },
   bendler44: { modul: 'boden', n: 'Festen Schrittes', art: 'Einsatz zu Fuß', wahl: ['Selbst gehen. Hier hilft kein Verstecken, nur Haltung.', 'Nur erzählen lassen.'], laedt: 'Bendlerstraße, Viertel vor elf in der Nacht …', probe: { stn: 'berlin' }, schluss: 'Im Leben von Hannes Wieland ist das der 20. Juli 1944, wenn er in Berlin ist und Egon ihm noch vertraut. Wie viele der vierzig Namen verbrennen, entscheidet, wer im Herbst an seiner Tür steht.', meldet: 'bendler_alle bendler_rest bendler_keine bendler_arm bendler_ab bendler_tor bendler_schacht bendler_her', raffer: [
     { g: 1.3, aus: 'heim', w: 'bendler_alle, bendler_tor', t: 'Vier Bündel, vier Mal vom Schrank zum Ofen. Einmal schaut ein Hauptmann herein und riecht, dass es brennt, und du sagst: Liebesbriefe. Dann bist du auf dem Flur. In jeder offenen Tür steht einer mit einer Pistole. Du gehst aufrecht und langsam in der Mitte und legst an jedem die Hand an die Mütze. Hinter dir fallen Schüsse. Du drehst dich nicht um.' },
     { g: 1, aus: 'heim', w: 'bendler_alle, bendler_schacht', t: 'Du verbrennst alles, auch das vierte Bündel, und das dauert zu lange. Als du auf den Hof kommst, rollen schon die Lastwagen des Wachbataillons durch das Tor. Einer lässt seine Scheinwerfer an. Neben der Treppe liegt eine Eisenklappe, darunter ist es schwarz.' },
@@ -945,26 +954,62 @@ kdr44: „Angriff abgewehrt, Bahn zerstört, kommt wieder.“ Das ist ihr letzte
 ` },
 { id: 'vassieux', art: 'fest', zeit: '1944-07-21', bei: 'maq', t: `
 @ berg | segler 30 26 s90 g-24 | segler 62 18 s70 g-24 | segler 84 34 s90 g-24 | poilu 26 weit winkt | poilu 38 weit winkt | du r
-> Ihr habt hier oben eine Landebahn gebaut und wartet seit Wochen auf die Amerikaner. Die ersten Segler tauchen aus den Wolken, und die Leute winken. Du siehst die Form der Flügel. Du kennst sie, [segel >= 2 ? du hast sie geflogen. | man hat sie dir einmal gezeichnet.] Es sind nicht die Amerikaner. Es sind deutsche Lastensegler, und in jedem sitzen zehn Mann mit entsicherten Waffen.
+> Ihr habt hier oben eine Landebahn gebaut und wartet seit Wochen auf die Amerikaner. [marcel.kennt ? Marcel hat aus Bettlaken ein weißes Kreuz genäht, damit sie das Feld finden. Er ist zweiundfünfzig und näht wie ein Mechaniker, mit Draht. | Marcel, ein Mechaniker aus Clermont, hat aus Bettlaken ein weißes Kreuz genäht, damit sie das Feld finden.] Am Morgen steht der ganze Himmel voll Motoren, und die Leute winken.
+> Dann siehst du die Form der Flügel. Du kennst sie, [segel >= 2 ? du hast sie geflogen. | man hat sie dir einmal gezeichnet.] Es sind nicht die Amerikaner. Es sind deutsche Lastensegler, und in jedem sitzen zehn Mann mit entsicherten Waffen.
 ?? In einer halben Minute sind sie unten. Was tust du?
-? Die anderen warnen, schreien und mit ihnen ins Unterholz laufen. {vassieux @Vassieux ~marcel, nerven +2, gerettet +1}
-?> Einer winkt noch und lacht. Dann laufen sie alle. Drei Tage liegt ihr im Wald, ohne Wasser. Als ihr zurückkommt, ist das Dorf nicht mehr da.
+? Die anderen warnen, schreien und mit ihnen ins Unterholz laufen. {vassieux @Vassieux ~marcel, nerven +2} -> feld
+?> Achtzehn Leute stehen auf dem Feld, und jeder hat beide Arme in der Luft.
 ? Stehen bleiben und auf die Segler schießen, bevor die Türen aufgehen. {vassieux @Vassieux ~marcel, nerven +2, ruf_grund +1} -> los
--> ende
+:feld
+! vassieux44
+:heim
+@ wald mondlos | marcel ml sitzt muede | du r reicht +flasche
+{wenn vassieux_alle}> Drei Flaschen für alle, die auf dem Feld waren. Es reicht für jeden zu vier Schlucken. Marcel zählt mit, laut, und wer schluckt, hört auf ihn wie ein Kind.
+{wenn vassieux_viele}> Drei Flaschen. Es reicht für jeden zu sechs Schlucken. Marcel rechnet es vor und wird dabei immer leiser. Am Morgen vor drei Tagen hätte es nur zu vier gereicht.
+{wenn vassieux_wenige}> Drei Flaschen für eine Handvoll Leute. Zum ersten Mal seit drei Tagen kann jeder trinken, bis er nicht mehr will. Keiner trinkt viel.
+{wenn vassieux_parole}> Du hast heute Nacht einem Jungen aus deiner eigenen Armee gute Wache gewünscht, und er hat sich bedankt.
+{wenn vassieux_durst}> Du erzählst ihnen, dass dich einer gehen ließ. Odette sagt, dann sei er wohl kein Deutscher gewesen. Du sagst, doch. Das macht es für keinen von euch leichter.
+-> dorf
+:durst
+@ wald | marcel ml sitzt muede | poilu l schlaf | du r muede +flasche
+> Du kommst mit leeren Flaschen zurück, und sie sehen es schon daran, wie sie klappern. In der nächsten Nacht gehen zwei von den Studenten selbst zur Quelle. Man hört von dort zwei Schüsse, mit einer Pause dazwischen.
+{dann nerven +2, schuld +1}
+:dorf
+@ ruinen rauch | marcel ml weit | du r
+{wenn vassieux_alle}{dann gerettet +3, ruf_grund +2}
+{wenn vassieux_viele}{dann gerettet +2, ruf_grund +1}
+{wenn vassieux_wenige}{dann gerettet +1, nerven +2}
+{wenn vassieux_durst}{dann folge erwin48 1947-05..1952}
+{wenn vassieux_diop}{dann folge diop49 1949-06..1953}
+> Als ihr aus dem Wald kommt, ist das Dorf nicht mehr da. Nur der Kirchturm steht noch zur Hälfte, und auf dem Feld liegen die Segler, die Flügel gebrochen, wie weggeworfenes Spielzeug. In einem hat jemand mit Bleistift an die Wand geschrieben, wie viele Tage es noch bis zu seinem Urlaub waren.
+> Unter dem Dorf fangen die Höfe an. Dort hat keiner jemanden gewarnt.
+-> druck
 :los
-% heil 80, wund 12, gefallen 8
+% heil 80, getroffen 12, gefallen 8
 :heil
 @ ruinen
-> Drei Tage im Wald, ohne Wasser. Auf dem Rückweg ist das Dorf nicht mehr da.
--> ende
+> Du schießt, bis das Magazin leer ist, und dann läufst du wie alle anderen. Drei Tage liegt ihr im Wald, ohne Wasser. Auf dem Rückweg ist das Dorf nicht mehr da.
+-> druck
+:getroffen
 :wund
-@ keller | poilu l haelt | du r wunde muede
+@ keller | marcel l haelt | du r wunde muede
 {dann verwundet +1}
-> Marcel, oder jemand mit seinen Händen, trägt dich in eine Höhle, in der schon dreißig liegen.
--> ende
+{wenn vassieux_alle}{dann gerettet +2}
+{wenn vassieux_viele}{dann gerettet +1}
+{wenn vassieux_diop}{dann folge diop49 1949-06..1953}
+> Marcel trägt dich in eine Höhle, in der schon dreißig liegen. Es ist kühl dort, und von der Decke tropft Wasser, das keiner von euch gezählt hat. Eine Schwester verbindet dich mit Streifen aus einem Fallschirm.
+> In der fünften Nacht weckt dich Marcel und trägt dich wieder hinaus. Er sagt, die Höhle gefalle ihm nicht, sie habe nur einen Ausgang. Zwei Tage später finden die Deutschen den Eingang. Die Verwundeten hatten ein Rotkreuztuch davorgehängt.
+-> druck
 :gefallen
 {dann stirbt held Vercors}
 > Auf einer Landebahn, die ihr selbst gebaut habt.
+:druck
+= druck
+# Was davon stimmt
+> Auf der Hochebene des Vercors riefen Widerstandskämpfer am 3. Juli 1944 eine freie Republik aus und bauten bei Vassieux eine Landebahn für alliierte Flugzeuge. Am 21. Juli landeten dort deutsche Lastensegler, 22 waren in Lyon gestartet. Zwei stürzten ab, acht setzten zu weit entfernt auf. Wer am Feld arbeitete, hielt sie zuerst für die erwartete Hilfe.
+> Auf dem Vercors versickert der Regen im Kalk. Die Deutschen besetzten die Wasserstellen und lauerten denen auf, die trinken wollten. Bis Mitte August starben 659 Kämpfer und 201 Einwohner. Vassieux wurde fast ganz zerstört. Am 27. Juli fanden deutsche Soldaten das Lazarett in der Höhle La Luire, ermordeten die Verwundeten und verschleppten die Schwestern.
+> Zu den Verteidigern gehörten 53 afrikanische Soldaten. Sie waren seit 1940 in deutscher Gefangenschaft, bis Widerstandskämpfer sie am 23. Juni aus einer Kaserne in Lyon holten.
+> Hannes, die achtzehn Leute auf dem Feld, das Gespräch am Trog, die Parole und der Posten sind erfunden. Das Feld ist auf wenige hundert Schritte zusammengerückt.
 ` },
 { id: 'willi_lautsprecher', art: 'fest', zeit: '1944-02..1944-11', bei: 'bao44', t: `
 @ front nacht | landser ml hebt barhaupt angst | rotarmist l | du r

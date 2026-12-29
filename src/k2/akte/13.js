@@ -20,6 +20,7 @@ const LUEGE = f => `
 `;
 K2.akt({ nr: 13, titel: 'Der Fragebogen', zeit: '1945-06..1955', frage: 'Bemerkungen',
 fakten: {
+  erwin_gefragt: 'Du hast den Posten vom Vercors gefragt, was am Tag danach war.', erwin_getrunken: 'Der Posten vom Vercors hat dir ein Glas Wasser gebracht, und du hast nicht weiter gefragt.', diop_zeuge: 'Du hast bezeugt, dass Sergeant Diop auf dem Vercors gekämpft hat.', diop_brief: 'Du hast Sergeant Diop erklärt, warum du nicht für ihn unterschreibst.',
   paul_wahr: 'Du hast Paul geschrieben, dass ihr ihn mit Absicht zurückgelassen habt.', paul_vergessen: 'Du hast Paul geschrieben, ihr hättet ihn im Durcheinander vergessen.', uhrmacher_name: 'Du hast die alte Quittung mit deinem richtigen Namen unterschrieben.', uhrmacher_bezahlt: 'Du hast Madame Faure drei Sack Mehl aus eigener Tasche bezahlt.', tabak_bezahlt: 'Du hast den Tabak aus Saint-Martin bezahlt.', tabak_stolz: 'Du hast dem Tabakhändler geschrieben, dass du es wieder tun würdest.',
   opitz_ja: 'Du hast Opitz gesagt, dass du ihm die Zahl auch dann genannt hättest, wenn du die zweite gekannt hättest.', opitz_nein: 'Du hast Opitz gesagt, dass du geschwiegen hättest, wenn du gewusst hättest, wie wenige zurückkommen.', opitz_warum: 'Du hast Opitz erklärt, warum du damals geschwiegen hast.', opitz_leugnet: 'Du hast Opitz gesagt, du hättest damals nichts gewusst.',
   gedeck_angst: 'Du hast Lilo gesagt, dass ihr nur eine Nacht bleiben konntet, weil du Angst hattest.', gedeck_grund: 'Du hast Lilo die Gründe aufgezählt, warum sie nur eine Nacht bleiben konnte.', gedeck_handschuh: 'Lilo trägt die Handschuhe ihrer Großmutter.',
@@ -1721,6 +1722,47 @@ mitja45: Umdrehen!
 :still
 > Er sieht das Bild an, dann dich, dann noch einmal das Bild. „Flieger?“, fragt er. „Früher“, sagst du. Er gibt dir die Karte zurück und geht zum Achten.
 > Drei Häuser weiter fällt dir ein, dass du es ihm hättest sagen können. Du gehst zurück. Die Straße ist schon wieder offen.
+` },
+{ id: 'erwin48', art: 'folge', zeit: '1947-05..1952', wenn: 'held = hannes & hannes.lebt & vassieux_durst & !bei.haft & !bei.fern', t: `
+@ messe +tisch | erwin48 ml reicht +glas | du r sitzt
+> Eine Bahnhofswirtschaft, der Zug hat Verspätung. Du bestellst ein Bier. Der Kellner stellt dir ein Glas Wasser hin.
+held: Ich hatte Bier bestellt.
+erwin48: Ich weiß. Sagen Sie noch einmal was.
+> Er ist dreiundzwanzig, höchstens, und hat eine Serviette über dem Arm. Er hat dich nicht gesehen damals, es war Neumond. Er hat dich gehört.
+erwin48: „Nur Durst.“ Ich erkenne Sie an dem D.
+> Er setzt sich, obwohl er das nicht darf. Er erzählt es schnell, als hätte er es oft erzählt: der Wald, die drei Flaschen, wie er sich umgedreht hat. Es ist eine gute Geschichte. Seine Mutter mag sie sehr, und seine Verlobte auch.
+erwin48: Ich erzähle immer nur die mit dem Wasser.
+?? Er sieht auf das Glas und wartet, ob du etwas fragst. Was sagst du?
+? „Und was war am Tag danach?“ {erwin_gefragt, nerven +1, ruf_grund +1} -> danach
+? „Es war gutes Wasser.“ Und austrinken. {erwin_getrunken, nerven -1}
+?> Er lacht erleichtert und bringt dir das Bier, auf Kosten des Hauses. An der Tür drehst du dich noch einmal um. Er wischt den Tisch ab, an dem du gesessen hast, und er wischt lange.
+-> ende
+:danach
+@ messe +tisch | erwin48 ml sitzt traurig | du r sitzt
+> Er dreht das Glas, immer eine Viertelumdrehung.
+erwin48: Am Tag danach haben sie uns zu den Höfen geschickt. Ich stand am Tor. Ich habe nichts getan. Ich habe nur am Tor gestanden.
+> Er sagt den Namen des Hofs. Er weiß noch, wie der Hund hieß, weil ihn eine Frau gerufen hat. Dann ruft jemand nach dem Kellner, und er steht auf und ist wieder Kellner.
+erwin48: Sie sind der Erste, der gefragt hat.
+> Dein Zug wird ausgerufen. Auf den Bierdeckel hat er den Namen des Hofs geschrieben und darunter seinen eigenen. Du sollst ihn aufheben, sagt er, falls einmal jemand kommt, der nicht nur die mit dem Wasser hören will.
+= druck
+> Die Division, die den Vercors angriff, führte der Generalleutnant Karl Pflaum. Nach dem Krieg stand er in Lyon vor Gericht. Das Verfahren wurde abgebrochen, weil er krank war, und er kehrte ohne Urteil nach Deutschland zurück.
+` },
+{ id: 'diop49', art: 'folge', zeit: '1949-06..1953', wenn: 'held = hannes & hannes.lebt & vassieux_diop & !bei.haft & !bei.fern', t: `
+@ stube +tisch | du mr sitzt +brief
+> Ein Brief aus Dakar, die Schrift so gerade, als hätte er unter jede Zeile ein Lineal gelegt.
+@ wueste | diop44_ ml | poilu l weit
+diop44_: Monsieur, Sie haben auf dem Feld gerufen, und ich habe Ihnen geglaubt, weil Sie der Einzige waren, der Angst hatte. Ich hoffe, Sie leben.
+> Nach dem Vercors zog er mit der Armee nach Norden, bis in die Vogesen. Im Oktober hieß es, der Winter sei nichts für seine Leute. Er gab Mantel, Helm und Gewehr an einen jungen Franzosen ab. Es war Jeannot, der Student, der am Steinhaufen gestanden hatte. „Der Mantel war ihm zu groß“, schreibt Diop. „Er hat sich geschämt. Ich habe ihm gezeigt, wie man die Ärmel umschlägt.“
+> Im November brachte man ihn mit vielen anderen nach Hause, in ein Lager bei Dakar. Sie baten um den Sold, den man ihnen für die Jahre in Gefangenschaft schuldete. Am Morgen des 1. Dezember kamen Panzer, französische diesmal. Er legte sich hin, sobald er sie hörte. „Darin hatte ich Übung.“
+> Jetzt gibt es in Frankreich eine Karte für die, die im Widerstand gekämpft haben. Er braucht dafür zwei Zeugen. Jeannot hat unterschrieben. Marcel hat er nicht gefunden. Du wärst der zweite.
+?? Dem Brief liegt ein Formular bei: Name, Nationalität, Funktion im Maquis. Die Unterschrift eines Deutschen kann ihm schaden oder helfen, das weiß niemand. Was tust du?
+? Alles so ausfüllen, wie es war: Wieland, Deutscher, Sten-Schütze. {diop_zeuge, ruf_grund +2, nerven -1}
+?> Du schreibst dazu, wie er seine Leute in den Wald geführt hat, ehe der erste Segler unten war. Es wird länger als das Formular. Im nächsten Sommer kommt eine Postkarte vom Hafen in Dakar. Auf der Rückseite steht: „Sie haben gefragt, was ein Deutscher dort zu suchen hatte. Ich habe geschrieben: dasselbe wie ich.“
+? Das Formular zurückschicken und ihm einen langen Brief dazu, warum ein Franzose der bessere Zeuge ist. {diop_brief, schuld +1}
+?> Es ist ein guter Brief, und jedes Wort darin ist vernünftig. Er antwortet höflich. Er habe verstanden. Er habe in seinem Leben schon sehr viele vernünftige Briefe bekommen.
+= druck
+> Im Herbst 1944 wurden mehr als fünfzehntausend afrikanische Soldaten aus der Ersten Französischen Armee herausgezogen und durch junge Franzosen ersetzt. Man begründete es mit dem Winter. Ein anderer Grund stand nicht dabei: Frankreich wollte sich mit eigenen Leuten befreien.
+> Am 1. Dezember 1944 schossen französische Truppen im Lager Thiaroye bei Dakar auf heimgekehrte Kriegsgefangene, die ihren Sold verlangten. Die Zahl der Toten ist bis heute umstritten, die Angaben reichen von 35 bis 300. Diop, Jeannot und der Mantel sind erfunden.
 ` },
 { id: 'schulter46', art: 'folge', zeit: '1946-05..1949', wenn: 'egon.lebt & !bei.haft & !bei.fern & !bei.england', t: `
 @ scheune | egon ml kittel schieber lacht +eimer | du r

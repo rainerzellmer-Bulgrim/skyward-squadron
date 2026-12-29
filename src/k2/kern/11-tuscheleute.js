@@ -21,7 +21,7 @@ function tuKopf(k, o) {
   const ho = g.hohl || 0, wange = kl * 2.4 + (g.dick || 0) * 3.5, ey = -3 + kl * 3;
   /* Hals gehört zum Rumpf, hier nur der Kopf */
   const um = P([24, -36], [29, -22], [30, -13], [27.2, -6], [29 + wange * .4, 4], [28 + wange * .7 - ho * 2, 16], [24 + wange * .6 - ho * 2, 28], [20 + kn * 2.4, 40], [13 + kn * 3, 48.5], [3, 50], [-8 - kn * 4, 44.5], [-20 - kn * 2.5 - wange * .5, 32], [-26 - wange * .3, 16], [-29, -4], [-30, -30], [-8, -46], [12, -44]);
-  flaeche(k, um, PAP);
+  flaeche(k, um, PAP); if (g.haut) lasur(k, um, g.haut);
   /* Schatten: Seite, Augenhöhle, unter Nase und Lippe */
   innen(k, um, () => {
     lasur(k, P([-34, -40], [-13, -34], [-12, -14], [-9, 2], [-15, 14], [-9 - ho * 2, 27], [-2, 40], [6, 47], [-10, 58], [-40, 40]), .2);
@@ -147,7 +147,7 @@ function hoheit(k, x, y, s) { an(k, x, y, s, () => { strich(k, [[-7, -1], [-3, -
 function kopfSeite(k, o) {
   const { g, w, kl = 0, alt = 0, mimik = 'ernst', fein = 1 } = o, b = g.b || 1, kn = (kl ? .3 : w ? .7 : 1) * g.kn, na = (g.na || 1) * (1 - kl * .4), P = (...q) => q.map(([x, y, d]) => { const r = [x * b, y <= 4 ? y : 4 + (y - 4) * (1 - kl * .13) * (g.lg || 1)]; if (d !== undefined) r.push(d); return r; });
   const N = 41 + (na - 1) * 16, sp = ['spricht', 'ruft', 'lacht'].includes(mimik), of = sp ? mimik === 'ruft' ? 7 : 4 : 0, um = P([22, -46], [30, -34], [33.5, -20], [32.6, -12], [30.6, -7], [N - 4, 3], [N, 9.5], [N - 1, 13], [33.5, 15.4], [35.5, 20], [37, 23], [33.6, 25.4], [35.6, 28.6 + of], [32.6, 33 + of], [33.6 + kn * 3, 41 + of], [29 + kn * 2, 49 + of], [18, 50 + of * .7], [-2 - kn * 2, 40], [-10 - kn * 2, 24], [-13, 6], [-14, -30]);
-  flaeche(k, um, PAP); innen(k, um, () => { lasur(k, P([-20, -30], [2, -20], [6, 0], [2, 14], [10, 26], [16, 44], [30, 56], [-20, 56]), .22); lasur(k, P([16, -13], [31, -14], [30, -4], [20, 0]), .22); if (g.hohl) lasur(k, P([4, 14], [18, 18], [22, 32], [8, 36]), .16); });
+  flaeche(k, um, PAP); if (g.haut) lasur(k, um, g.haut); innen(k, um, () => { lasur(k, P([-20, -30], [2, -20], [6, 0], [2, 14], [10, 26], [16, 44], [30, 56], [-20, 56]), .22); lasur(k, P([16, -13], [31, -14], [30, -4], [20, 0]), .22); if (g.hohl) lasur(k, P([4, 14], [18, 18], [22, 32], [8, 36]), .16); });
   umriss(k, um.slice(0, 19), 2.1, 0); const ey = -4 + kl * 3;
   if (mimik === 'zu') strich(k, P([19, ey], [24, ey + 2.4], [28, ey + 1]), 2.2); else { flaeche(k, P([19, ey + 1], [24, ey - 3.6], [29, ey - 2.6], [28.4, ey + 2.4]), PAP); flaeche(k, P(...rund(26.6, ey - .4, 2, 3.1, 7))); strich(k, P([17, ey + 1], [22, ey - 3.6], [29.6, ey - 3]), w ? 3 : 2.4, 'ab'); }
   const zorn = mimik === 'zorn' ? 2.4 : mimik === 'traurig' || mimik === 'angst' ? -2 : 0; strich(k, P([16, ey - 9 - zorn * .4], [24, ey - 11.6], [32.4, ey - 9 + zorn]), 3.1 * (g.br || 1) * (w ? .7 : 1), 'ab');
@@ -194,7 +194,7 @@ function tuMensch(k, o) {
   k.save(); k.translate(0, 50 * (1 - bs)); k.scale(bs, bs); const M0 = MS; MS *= bs; if (o.neig) { k.translate(0, 262); k.rotate(o.neig * .5); k.translate(0, -262); }
   const lang = K.lang === 'rock' ? 0 : K.lang || 300, arm = (a, i) => { const [e, H_, typ] = a, x = i ? s - 20 : -s + 20, ss = w ? .84 : 1; glied(k, [[x, 106], [misch(x, e[0], .5) + (i ? 3 : -3), misch(106, e[1], .5)], e, [misch(e[0], H_[0], .82), misch(e[1], H_[1], .82)]], [36, 40, 33, 26].map(q => q * ss), at, 2, 1); const wi = Math.atan2(H_[1] - e[1], H_[0] - e[0]);
       if (at < 1) { strich(k, [[e[0] - 10, e[1] - 6], [e[0] + 2, e[1] - 1], [e[0] + 11, e[1] - 5]], 1.5); strich(k, [[e[0] - 8, e[1] + 4], [e[0] + 6, e[1] + 6]], 1.2); } else strich(k, [[x + (i ? -4 : 2), 108], [misch(x, e[0], .7), misch(108, e[1], .7)]], 2.4, 'spitz', 'rgba(241,233,215,.55)');
-      if (typ) hand(k, H_[0], H_[1], wi, typ, ss, o.handschuh ? 1 : 0); if (K.binde && !i) binde(k, misch(x, e[0], .55), misch(98, e[1], .55), Math.atan2(e[1] - 98, e[0] - x)); };
+      if (typ) hand(k, H_[0], H_[1], wi, typ, ss, o.handschuh ? 1 : g.haut || 0); if (K.binde && !i) binde(k, misch(x, e[0], .55), misch(98, e[1], .55), Math.atan2(e[1] - 98, e[0] - x)); };
   if (o.beine) tuBeine(k, o, K, t, h);
   if (!A[1][3]) arm(A[1], 1);
   /* Hals */
