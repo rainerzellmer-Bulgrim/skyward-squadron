@@ -20,7 +20,7 @@
      1941 bis 1943: t34 x y Grad [weiss] · schuppen (Holzlager)|moschee (Sidi Abdel Rahman)|gransasso (Hotel Campo Imperatore)|seilbahn (Bergstation)|birke|schneemauer x y Grad · Landschaft zeit wueste|steppe|hochland · wild wueste|berg: Boden ohne Felder · null 870: Meereshöhe des tiefsten Punkts, nur für die Anzeige
    kalk [[ring, x, y, r], [kreuz, x, y, r], [strich, x, y, x, y]]: weiße Zeichen im Gras */
 const GRUND = { // r Rollreibung, kipp ab dieser Fahrt über Grund überschlägt sie sich, hart: hier gibt es keine Landung
-  gras: { r: .05 }, wiese: { r: .055 }, stoppel: { r: .06 }, saat: { r: .08 }, sand: { r: .13 }, strasse: { r: .035 }, hof: { r: .04 }, schnee: { r: .09 }, heide: { r: .09 },
+  gras: { r: .05 }, wiese: { r: .055 }, stoppel: { r: .06 }, saat: { r: .08 }, sand: { r: .13 }, strasse: { r: .035 }, beton: { r: .03 }, hof: { r: .04 }, schnee: { r: .09 }, heide: { r: .09 },
   acker: { r: .16, kipp: 15 }, kartoffel: { r: .17, kipp: 14.5 }, hafer: { r: .24, kipp: 14.5 }, roggen: { r: .34, kipp: 13.5 }, schilf: { r: .4, kipp: 7 }, bahn: { r: .2, kipp: 5 },
   trichter: { r: .3, kipp: 6 }, schlamm: { r: .22, kipp: 11 }, graben: { r: 1, hart: 1 }, draht: { r: 1, hart: 1 },
   fels: { r: .6, hart: 1 }, gletscher: { r: .1 }, spalten: { r: .5, hart: 1 },
