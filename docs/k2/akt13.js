@@ -2200,5 +2200,203 @@ opitz49: Karel hat es mir erzählt. Nach der Befreiung, beim Brot. Sie haben an 
 @ klasse | mathieu43 l halb +buch
 > Er schickt dir das Heft ohne Namen. Auf der ersten Seite steht: Fang im Januar an. Und lass nichts aus.
 ` },
+{ id: 'herta46', art: 'folge', zeit: '1946-03..1949', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
+@ amt | suchfrau47 l | du r mantel +zeitung
+> An der Wand vom Roten Kreuz hängen vierhundert Gesichter. „Wer kennt mich?“, steht darüber. Unter jedem steht, was man weiß: gefunden am, gefunden wo, Muttermal am linken Knie. In der dritten Reihe, zwischen zwei Jungen mit Segelohren, hängt eins, das du kennst.
+> „Etwa vier Jahre. Gefunden am 28. Juli 1943, Hamburg, Mittelkanal. Sagt keinen Namen.“
+@ amt | frau46h l | kind46h ml | du r mantel
+{wenn herta_kind}> Es gibt eine Adresse. Die Frau vom Eisenring heißt Herta Lüders. Sie hat das Kind gesucht, das du ihr abgenommen hattest, elf Wochen lang, in jedem Heim zwischen Kiel und Celle. Es war gar nicht ihres. Sie hat es trotzdem gefunden.
+{wenn herta_beide}> Es gibt eine Adresse. Die Frau vom Eisenring heißt Herta Lüders. Sie hat das Kind behalten, das damals neben ihr im Wasser stand. Sie nennt es Hanna, weil sie nicht wusste, wie der Mann mit der rauchenden Jacke hieß, nur, dass jemand „Hannes“ gerufen hat.
+frau46h: Jetzt hat sich ein Vater gemeldet. Aus Kiel. Er hat ein Foto, das könnte jedes Kind sein. Er kommt morgen. … Sie waren doch dabei. Hat sie damals etwas gesagt? Einen Namen? Irgendetwas?
+> Du siehst das Kind an. Es sieht dich an. Damals, im Kahn, hat es die ganze Zeit dasselbe Wort gerufen. „Bommel.“ Du hast gedacht, das ist nichts.
+?? Wenn der Mann aus Kiel weiß, wer Bommel war, geht das Kind morgen mit ihm. Was sagst du ihr?
+? „Bommel. Sie hat immer nach Bommel gerufen.“ {herta_gesagt, gerettet +1, nerven +1}
+?> Der Mann aus Kiel fängt an zu weinen, bevor sie das Wort zu Ende gesagt hat. Bommel war ein Stoffhund. Er bleibt zwei Wochen, dann drei. Zu Ostern schreibt Herta, sie habe jetzt einen Mann, eine Tochter und eine Kohlenkarte für drei.
+? „Nein. Sie hat nur geweint.“ {luegen +1, schuld +1}
+?> Herta schließt die Augen. „Danke“, sagt sie. Der Mann aus Kiel fährt allein nach Hause. Sein Zettel hängt noch jahrelang an der Wand, in der dritten Reihe: „Suche Ilse, vier Jahre, hat einen Stoffhund.“ Du gehst dort nicht mehr vorbei.
+> Der Suchdienst des Roten Kreuzes hatte nach dem Krieg eine halbe Million Kinder in seiner Kartei. Manche waren so klein, dass sie ihren eigenen Namen nicht kannten.
+` },
+{ id: 'edna47', ort: 'Berlin', art: 'folge', zeit: '1946-09..1951', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern & (edna_flaeche | edna_rumpf)', t: `
+@ stube +tisch | mres47 l +brief | lohse47 ml | du r
+> Lohse hat ihn mitgebracht. Der Mann trägt britische Uniform und hat Erde unter den Fingernägeln. Er sucht seit zwei Jahren Flugzeuge, die nicht nach Hause gekommen sind. Nicht die Flugzeuge. Die, die darin saßen. Zwanzigtausend fehlen noch.
+mres47: Ich fahre durch Dörfer und frage die Totengräber. Die wissen immer alles.
+{wenn edna_rumpf}mres47: Bei Gießen liegen sieben Männer unter einem Stein. Darauf steht: „Unbekannte Flieger.“ Der Pfarrer hat Blumen gepflanzt.
+{wenn edna_flaeche}mres47: Bei Gießen liegt einer unter einem Stein. Darauf steht: „Unbekannter Flieger.“ Sechs aus einer Lancaster waren gefangen und sind längst zu Hause. Der siebte fehlt, der Pilot. Er hat festgehalten, bis die anderen draußen waren.
+{wenn edna_zettel}> Du gehst zum Schrank. Der Zettel liegt noch in der Zigarrenkiste, eine halbe Schachtel „Juno“, in Lohses Schönschrift. „Edna May, 0.41 Uhr, südlich von Gießen.“
+{wenn !edna_zettel}lohse47: Ich hab ihm gesagt, dass wir einen Namen gelesen haben. Ich weiß aber die Uhrzeit nicht mehr. Wissen Sie sie noch?
+mres47: Wissen Sie, wer Edna May ist? … Die Tochter vom Piloten. Sie war drei Tage alt, da haben sie es auf die Maschine gemalt. Er hat sie nie gesehen.
+{wenn edna_zettel}{dann edna_grab, gerettet +1}
+{wenn edna_zettel}> Er schreibt die Uhrzeit ab, zweimal, damit er sich nicht irrt. Mit der Uhrzeit weiß er, welcher Haufen Blech es war. Im Sommer bekommt der Stein bei Gießen [edna_rumpf ? sieben Namen | einen Namen], und jemand schickt dir ein Foto davon.
+?? Er hat noch eine Frage, sagt er, die steht auf keinem Formular. „Waren Sie es?“
+? „Ja.“ {edna_ja, ruf_truppe +1, nerven -1}
+?> Er nickt und schreibt nichts auf. „Ich frage das immer“, sagt er. „Von dreiundvierzig haben bisher zwei Ja gesagt.“ An der Tür gibt er dir die Hand, und danach sieht er sich die Hand an.
+? „Es war dunkel. Das wissen wir nicht.“ {luegen +1, schuld +1}
+?> „Natürlich“, sagt er. „Es war immer dunkel.“ Lohse bringt ihn zur Tür. Er kommt nicht wieder herein, um sich zu verabschieden.
+> Bis 1949 suchten britische Trupps in ganz Europa nach rund 42.000 vermissten Fliegern. Zwei Drittel fanden sie.
+` },
+{ id: 'edna48', ort: 'Berlin', art: 'folge', zeit: '1948-07..1949-04', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern & edna_lass', t: `
+@ flugplatz abend | york48 l +kanne | auto 60 70 s80 | du r mantel
+> Blockade. Alle drei Minuten landet in Gatow ein Flugzeug mit Kohle oder Trockenkartoffeln, und du stehst mit einer Schaufel in der Kette, für eine warme Suppe. Ein englischer Pilot verteilt Tee aus einer Kanne. In seiner Kabine klemmt ein Foto: sieben Männer vor einer Lancaster.
+> Du kennst die Schrift. Mit Schwung gemalt, mit einem Herz dahinter.
+york48: Edna May. Meine Tochter. … Wir haben den ganzen Mist überstanden, vierunddreißig Flüge. In der Nürnbergnacht hing uns einer fünf Minuten lang unter dem Bauch. Mein Heckschütze hat ihn gesehen, als er wegging. Ich habe ihm gesagt, er spinnt.
+?? Er lacht und schenkt dir nach. Er hat keine Ahnung. Was sagst du?
+? „Er hat nicht gesponnen.“ {edna_gesagt, nerven -2, ruf_grund +1}
+?> Der Tee läuft über den Rand. Lange sagt keiner etwas, hinter euch landet die nächste Maschine und noch eine. „Kohle“, sagt er schließlich. „Ich bringe euch Kohle.“ Er schüttelt den Kopf. Zu Weihnachten kommt ein Paket an, mit einem Kinderbild: ein Flugzeug, darunter eine Sonne, und unter der Sonne steht jemand und winkt.
+? „Danke für den Tee.“ {nerven -1}
+?> Er winkt ab. Du schaufelst bis Mitternacht. Es sind sechs Komma acht Tonnen, die er mitgebracht hat, und du trägst jede Schaufel so vorsichtig, als könnte sie hinfallen.
+` },
+{ id: 'raeder47', ort: 'Berlin', art: 'folge', zeit: '1946-10..1951', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern & (schwein_raeder | schwein_schuss)', t: `
+@ buero | brannigan47 l | du r mantel
+> Der Amerikaner von der Militärregierung blättert in deinem Fragebogen. Er hat eine lahme Schulter und liest mit dem Finger. Bei „Störmede, Oktober 1943“ bleibt der Finger stehen.
+brannigan47: Vierzehnter Oktober. Waren Sie an dem Tag oben? Da kam ein Schwarm, einer mit einer gelben Nase. Ich saß in einer Kiste, die nur noch auf zwei Motoren lief. Ich habe die Räder ausgefahren. Ein Kerl in der Messe hatte erzählt, das bedeutet etwas.
+{wenn schwein_raeder}brannigan47: Der mit der gelben Nase hat sich danebengesetzt. So nah, dass ich seine Handschuhe gesehen habe. Er hat gewartet, bis wir alle draußen waren. Ich war der Letzte. Ich habe gewinkt. Idiotisch, oder?
+{wenn schwein_schuss}brannigan47: Der mit der gelben Nase hat gewartet, bis er ganz nah war. Dann hat er geschossen. Wir waren zu zehnt. Vier sind herausgekommen. Ich weiß bis heute nicht: Hat er es nicht gewusst? Oder hat er es gewusst?
+> Auf seinem Schreibtisch liegt der Stempel. Er hat ihn noch nicht in die Hand genommen.
+?? Deine Maschine hatte eine gelbe Nase. Was sagst du?
+{wenn schwein_raeder}? „Sie haben links einen Handschuh verloren.“ {nerven -2, akte -1, brannigan_freund}
+?> Er sieht seine linke Hand an. Dann nimmt er den Stempel, stempelt und stempelt gleich noch einmal, weil er nicht hinsieht. „Mein Sohn heißt Frank“, sagt er. „Er ist ein Jahr alt. Den hätte es sonst nicht gegeben.“ Im Winter bringt er euch Kohle, auf dem Rücksitz, unter einer Decke.
+{wenn schwein_schuss}? „Er hat es gewusst.“ {raeder_ja, akte +2, nerven +1, ruf_truppe +1}
+?> Es dauert, bis er nickt. Er stempelt „Vorläufig zurückgestellt“, und du wartest noch ein halbes Jahr auf dein Papier. „Danke“, sagt er an der Tür. „Vier Jahre lang habe ich gedacht, es lag an mir. Dass ich den falschen Hebel genommen habe.“
+? „An dem Tag waren viele oben.“ {luegen +1}
+?> „Ja“, sagt er. „Viele.“ Er stempelt. Als du deinen Hut nimmst, merkst du, dass er auf deine Handschuhe sieht.
+` },
+{ id: 'kahle_vater', ort: 'Berlin', art: 'folge', zeit: '1946-04..1950', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
+@ treppe | kahlev46 l +brief | du r
+> Ein Herr mit Homburg steht vor der Tür und hat den Hut schon in der Hand, bevor du geöffnet hast. Er ist mit drei Zügen aus Soest gekommen. Lehrer, sagt er, Latein und Erdkunde. In der Innentasche hat er einen Brief, der nicht zu Ende geschrieben ist.
+kahlev46: Er schreibt: „Mein Hauptmann sagt, es ist die Maschine.“ Weiter ist er nicht gekommen. Ich wollte Sie fragen, was die Maschine war. Meine Frau denkt, er habe etwas falsch gemacht. Er war immer so leicht abgelenkt.
+> Er stellt sich gerade hin, wie vor einer Klasse, die gleich etwas Schweres hört.
+kahlev46: Hat er einen Fehler gemacht, Herr Wieland?
+?? Du bist damals vor ihm gelandet. Es steht in keinem Bericht. Was sagst du?
+? „Nein. Ich. Ich hätte oben bleiben müssen.“ {kahle_gesagt, ruf_truppe +1, nerven +1, schuld -1}
+?> Er sieht dich lange an. Dann faltet er den Brief, sehr genau, auf den alten Kanten. „Das werde ich meiner Frau nicht sagen“, sagt er. „Aber ich danke Ihnen, dass Sie es mir sagen.“ Unten im Hof steht er noch eine Weile und sucht etwas in seinen Taschen, das er nicht findet.
+? „Nein. Es war die Maschine. Sie zieht nach links.“ {luegen +1, gerettet +1}
+?> „Die Maschine“, sagt er. Er atmet aus, und erst jetzt merkst du, dass er es seit der Haustür nicht getan hat. „Sie glauben nicht, was Sie meiner Frau damit geben.“ Du glaubst es. Das ist das Schlimme daran.
+` },
+{ id: 'kahle47', ort: 'Berlin', art: 'folge', zeit: '1946-10..1950', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
+@ strasse +schutt | kahle47s l lacht | handwagen 50 80 s90 | du r mantel
+> Am Bahnhof Zoo steht einer mit einem Handwagen und verkauft Kohl, einen halben Kopf je Person, ohne Marken. Er ruft es so laut, dass zwei Polizisten es unmöglich überhören können. Sie hören es nicht. Sie haben schon einen unter dem Mantel.
+kahle47s: Herr Hauptmann! … Sehen Sie sich das an. Dieselbe Sorte. „Westfälischer Weißer.“ Ich lag eine Stunde darin, bis ich gemerkt habe, dass ich nicht tot bin. Seitdem mag ich ihn.
+> Er hat bei dem Bauern gewohnt, dem er das Feld umgepflügt hatte. Erst wollte der Bauer Geld. Dann wollte er einen Knecht. Jetzt will er einen Schwiegersohn.
+kahle47s: Ich habe es ausgerechnet. Von den Neuen, die mit mir gekommen sind, bin ich noch da. Das war's. Das ist die ganze Rechnung.
+?? Er legt dir den größten Kopf in die Arme und will kein Geld dafür. Was tust du?
+? Ihn nehmen und hinter dem Wagen stehen bleiben, bis er leer ist. {ruf_truppe +1, nerven -2}
+?> Du reichst an, er ruft. Um drei ist der Wagen leer. Eine Frau fragt, ob ihr Brüder seid. „Er ist mein Hauptmann“, sagt Kahle. „Ach Gott“, sagt sie. „Und trotzdem noch da?“
+? Bezahlen. Er soll es einmal besser haben. {geld -1, nerven -1}
+?> Er steckt den Schein in ein Marmeladenglas, auf dem „Trecker“ steht. Zwei Jahre später bekommst du ein Foto, auf dem ein Trecker zu sehen ist und dahinter ein ganzes Feld, sehr gerade. „Zieht nach links“, steht auf der Rückseite.
+` },
+{ id: 'hinrichs47', art: 'folge', zeit: '1947-08..1950', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
+@ stube +tisch | du ml +brief
+> Ein dicker Umschlag aus England, mit einem König darauf. Innen steckt eine Karte vom Ärmelkanal. Sie ist verkehrt herum gefaltet, so dass England unten liegt und Frankreich oben.
+> „Lieber Herr Hauptmann! Es hat gestimmt, was der Wart sagte: Man fliegt dorthin, wo einem keiner mehr hilft. Ich saß im Wasser bis zum Gürtel und habe die Hände so hoch gehalten, dass mir die Schultern noch wehtaten, als ich schon in Kent war. Ein Kanadier hat mir eine Zigarette in den Mund gesteckt, weil ich die Hände nicht herunternehmen wollte.“
+> „Ich habe hier Zuckerrüben gehackt, erst mit einem Aufseher, dann ohne. Der Bauer hat eine Tochter. Sie heißt Joyce. Sie findet, dass ich beim Winken komisch aussehe. Ich habe ihr nicht gesagt, woher ich das habe.“
+?? Er fragt, ob du sein Trauzeuge sein willst, in einer Dorfkirche in Kent. Was schreibst du?
+? „Ja.“ {nerven -2, geld -1}
+?> Du brauchst elf Stempel, um nach England zu dürfen. Als die Braut hereinkommt, stehen alle auf. Hinrichs hebt vor Schreck beide Hände, und die halbe Kirche lacht, und dann lacht die andere Hälfte auch.
+? „Ich komme nicht. Aber heb die Hände nicht zu hoch.“ {nerven -1}
+?> Zurück kommt ein Stück Hochzeitskuchen in einer Blechdose, hart wie ein Ziegelstein. Oben darauf sitzt ein Flugzeug aus Zucker, auf dem Bauch, zwischen zwei Booten.
+` },
+{ id: 'ampulle46', art: 'folge', zeit: '1946-02..1949', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
+@ stube +tisch | du ml +brief
+> Ein Brief aus Paris, mit Watte gepolstert. Er kommt vom Hôtel-Dieu, vom Krankenhaus neben Notre-Dame. Geschrieben hat ihn eine Schwester Agathe. Faure hat deine Adresse herausgefunden und sie gewarnt, dass du Deutscher bist.
+{wenn ten_ampullen}> „Monsieur, an dem Nachmittag lagen bei uns hundertvierzig. Wir hatten noch neun Ampullen und keinen Alkohol mehr zum Waschen, wir nahmen Cognac. Ihr Beutel fiel in die Rosen. Es waren zweihundert Stück. Ich habe eine aufgehoben, leer, damit ich es mir später glaube.“
+{wenn ten_ampullen}> In der Watte liegt sie. Ein Fingerhut aus Glas, mit abgebrochener Spitze.
+{wenn ten_scherben}> „Monsieur, an dem Nachmittag lagen bei uns hundertvierzig. Wir hatten noch neun Ampullen. Ihr Beutel fiel auf das Pflaster. Es waren zweihundert Stück, und elf davon waren ganz. Ich will, dass Sie das wissen: Elf ist mehr als neun. Ich habe es an dem Abend oft gesagt.“
+{wenn ten_scherben}> In der Watte liegt eine Scherbe, in Papier gewickelt, damit du dich nicht schneidest.
+> Darunter steht noch ein Satz, mit anderer Tinte. „In den Betten am Fenster lagen Ihre Landsleute. Die haben auch etwas davon bekommen. Der Chefarzt hat es verboten. Der Chefarzt war gerade beim Essen.“
+?? Sie fragt, ob du ihr einen Gefallen tun kannst. Einer von denen am Fenster ist gestorben, und er hat einen Brief hinterlassen, an eine Adresse in Berlin-Wedding. Was tust du?
+? Hingehen, mit dem Brief. {nerven +1, ruf_truppe +1, gerettet +1}
+?> Das Haus steht nicht mehr. An der Mauer daneben steht mit Kreide: „Familie Schulz lebt, bei Tante Frieda, Lübars.“ Du läufst bis nach Lübars. Es ist ein schöner Tag. Tante Frieda liest ihn vor, weil die Mutter es nicht kann, und dann liest sie ihn noch einmal vor.
+? Den Brief mit der Post schicken. {schuld +1}
+?> Er kommt zurück, mit einem Stempel: „Empfänger ausgebombt.“ Du legst ihn zu der Ampulle in die Schublade. Beide klirren ein wenig, wenn man sie aufmacht.
+` },
+{ id: 'lampe46', ort: 'Berlin', art: 'folge', zeit: '1946-03..1950', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern & warschau_david', t: `
+@ bahnhof abend | lampe46s l +koffer | du r mantel
+> Am Schlesischen Bahnhof sitzt eine Frau auf einem Koffer und wartet auf den Zug nach Warschau. Sie spricht Deutsch wie jemand, der es nicht mehr gern tut. Neben ihr steht eine Taschenlampe, eine kleine, mit einem Riss im Glas. Sie nimmt sie bei jedem Pfiff kurz in die Hand.
+lampe46s: Ich war in einem Lager im Emsland. Siebzehnhundert Frauen, lauter Soldaten. Ja, sehen Sie mich ruhig an. … Die Lampe? Wir haben ein Kreuz gemacht, auf dem Krasiński-Platz. Mit solchen. Ich war im rechten Arm, ganz außen.
+> Sie standen jede Nacht dort, sagt sie, und warteten auf Flugzeuge aus Italien. Man musste stillhalten, auch wenn etwas einschlug. Wenn eine umfiel, nahm die Nächste ihre Lampe dazu.
+{wenn war_platz}lampe46s: In der einen Nacht kam einer so tief, dass ich seine Räder gesehen habe. Zwölf Schirme. Es war Verbandzeug dabei und Zwieback. Den Zwieback haben wir im Dunkeln gegessen, im Stehen. Es war das Beste, was ich je gegessen habe.
+{wenn !war_platz}lampe46s: Einmal kam einer ganz nah. Man hat ihn gehört, dann war er vorbei. Wir haben die Lampen noch eine Stunde hochgehalten. Er hat uns gesucht, nicht wahr? Man hat gehört, dass er sucht.
+?? Du kennst den Piloten. Er heißt David Harlow und schläft seitdem schlecht. Was sagst du ihr?
+? „Er sieht Ihre Lampen heute noch, wenn er die Augen zumacht.“ {nerven -1, harlow_sohn.bez +1, ruf_grund +1}
+?> Sie sieht ihre Hände an, die Handflächen und dann die Rückseite. Bevor der Zug kommt, gibt sie dir die Lampe. „Schicken Sie ihm die“, sagt sie. „Sagen Sie ihm, sie geht noch.“ David stellt sie auf seinen Nachttisch. Er schreibt, dass er sie manchmal anmacht.
+? Nichts. Du bist Deutscher, und es war deine Stadt nicht. {schuld +1}
+?> Ihr wartet nebeneinander, bis der Zug kommt. Du hebst ihr den Koffer hinein. „Es stehen dort nur noch die Schornsteine, sagt man“, sagt sie. „Aber die müssen ja irgendwo anfangen.“
+` },
+{ id: 'kiesow46', ort: 'Berlin', art: 'folge', zeit: '1946-02..1950', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern & (ag_wald | ag_heim)', t: `
+@ amt | kiesow46s l nah | du r mantel
+> In der Schlange vor dem Wohnungsamt dreht sich eine Frau um. Sie trägt einen Hut mit einer Feder, die schon bessere Zeiten gesehen hat. „Nebel“, sagt sie. Sonst nichts. Du brauchst einen Moment.
+{wenn ag_wald}kiesow46s: Sie haben mich dreißig Kilometer daneben abgesetzt. Ich habe zwei Tage gebraucht, um das Dorf zu finden. Dann bin ich hineingegangen und habe gesagt, wer ich bin.
+{wenn ag_heim}kiesow46s: Der Nächste hat genauer gezielt. Er hatte keinen Nebel. Ich bin eine Woche später doch gesprungen, genau auf den Punkt. Dann bin ich in das Dorf hineingegangen und habe gesagt, wer ich bin.
+kiesow46s: Sie haben eine Nacht beraten, ob sie mich erschießen. Am Morgen hat mir eine Alte einen Kamm in die Hand gedrückt. Hundertzwölf Kinder, und alle hatten Läuse. Ich habe gekämmt, von April bis Juli. Und jeden Abend habe ich nach Berlin gefunkt: „Wald leer.“
+> Ihr Bruder war in Sachsenhausen. Deshalb hatte sie unterschrieben. Im April 1945 haben sie die Häftlinge auf die Straße getrieben, nach Nordwesten. Er kam bis kurz vor Wittstock.
+kiesow46s: Jetzt wollen sie im Magistrat wissen, wo ich 1944 war. Ich habe es ihnen gesagt. Sie glauben mir nicht. Sie brauchen einen, der es bezeugt. Einen, der geflogen ist.
+?? Wenn du das bezeugst, steht in deinen Papieren „Kampfgeschwader 200“. Was sagst du?
+? „Wo muss ich unterschreiben?“ {gerettet +1, akte +2, ruf_grund +1, ruf_truppe +1}
+?> Du bekommst zwei Vorladungen und einen Vermerk in Rot. Sie bekommt eine Stelle als Lehrerin in Weißensee, erste Klasse. In der ersten Woche schreibt sie dir eine Karte: „Einunddreißig Kinder. Alle haben Läuse. Ich weiß, wie das geht.“
+? „Ich war nie in Finow.“ {luegen +1, schuld +2}
+?> Sie nickt, als hätte sie auf dem Weg hierher schon beide Antworten geübt. „Natürlich“, sagt sie. „Der Nebel.“ Dann dreht sie sich wieder um und wartet, bis sie an der Reihe ist.
+` },
+{ id: 'faber50', ort: 'Berlin', art: 'folge', zeit: '1949-10..1953', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
+{wenn scherhorn_theater}@ strasse | faber50s l barhaupt +koffer | du r mantel
+{wenn !scherhorn_theater}@ bahnhof | faber50s l muede +koffer | heimkehrer 40 weit | du r mantel
+{wenn scherhorn_theater}> Auf dem Schild steht „Dr. med. Faber, Kassenarzt“. Er hat dich vom Fenster aus gesehen und ist auf die Straße gekommen, im Kittel. Der Koffer ist noch derselbe.
+{wenn !scherhorn_theater}> Am Ostbahnhof kommt ein Transport an, Heimkehrer aus Russland, lauter Watte und Holzkoffer. Einer hat einen ledernen. Er stellt ihn hin, und es braucht noch immer zwei, um ihn zu heben.
+{wenn scherhorn_theater}faber50s: Fünf Jahre lang habe ich Sie einen Feigling genannt, bei jeder Gelegenheit. Und dann saß im Herbst einer bei mir im Wartezimmer, mit einer Lunge aus Workuta. Er war an so einer Lampe gestanden, bei Scherhorn. Er war einer der zweiundzwanzig.
+{wenn !scherhorn_theater & raeder_gelandet}faber50s: Sie haben sie ja noch gebraucht, zum Funken. Mich haben sie nur für den Koffer gebraucht. Aber einen Arzt schickt man nicht weg. Ich hatte dreitausend Patienten, Wieland. Alle Sorten.
+{wenn !scherhorn_theater & !raeder_gelandet}faber50s: Ich bin gesprungen, mit dem Koffer am Bein. Unten standen vier Herren und haben mir aufgeholfen. Sehr höflich. Einer hat gesagt: „Guten Abend, Herr Doktor, wir haben Sie erwartet.“ Seitdem mag ich es nicht, wenn man mich erwartet.
+faber50s: Zweitausendfünfhundert Mann, und nicht einer davon war wahr. Wissen Sie, was mich am meisten ärgert? Es war so gut gemacht. Sogar das Fieber der Verwundeten haben sie gefunkt, jeden Abend, mit einer Stelle hinter dem Komma.
+?? Er sucht in der Manteltasche und zieht einen Zettel heraus. Darauf stehen neununddreißig Namen. „Das sind die, die noch hingeflogen sind“, sagt er. „Man müsste es den Familien sagen.“ Was sagst du?
+? „Geben Sie mir die Hälfte.“ {ruf_truppe +2, nerven +1, schuld -1, scherhorn_briefe}
+?> Du schreibst zwanzig Briefe. Acht Familien antworten. Eine Mutter schreibt zurück, das könne nicht sein, ihr Sohn sei bei Scherhorn gefallen, das stehe in dem Brief vom Führerhauptquartier, sie habe ihn eingerahmt.
+? „Lassen Sie ihnen die Kampfgruppe.“ {luegen +1, nerven +1}
+?> Er faltet den Zettel zusammen. „Ja“, sagt er nach einer Weile. „Es war ja auch sonst nicht viel wahr.“ Den Zettel steckt er trotzdem nicht ein. Er hält ihn dir hin, und jetzt hast du ihn.
+> Der wirkliche Heinrich Scherhorn kam Anfang der fünfziger Jahre aus der Gefangenschaft zurück. Das Ritterkreuz hat er nie in der Hand gehabt.
+` },
+{ id: 'fetzen47', art: 'folge', zeit: '1946-09..1949', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern & jul_zerrissen', t: `
+@ stube +tisch | du ml +brief
+> Ein Brief aus der Tschechoslowakei, sechs Wochen unterwegs, dreimal geöffnet. Die Frau heißt Marie Kučerová und wohnt in einem Dorf bei Theresienstadt. Sie schreibt mit einem Wörterbuch.
+> „Geehrter Herr. Am 20. Juli 1944 hat es auf unser Feld geschneit. Papier, sehr klein. Wir haben gedacht, es kommt aus der Festung. Dass einer dort die Namen hinauswirft, damit sie nicht verloren sind. Ich habe gesammelt, zwei Tage, mit meinen Mädchen. Es sind dreiundzwanzig Stück. Ein ganzer Name war nicht dabei.“
+> Sie hat sie abgeschrieben. „…enfels“. „…von Ra…“. „Oberstl…“. Und einmal: „…ieland, Hann…“.
+> „Wir haben sie in ein Glas gelegt und jeden Freitag ein Licht dazu gestellt, bis heute. Jetzt sagt man mir, es gibt beim Roten Kreuz einen Herrn Wieland, Hannes, der lebt. Ich bin so froh. Können Sie mir sagen, wer die anderen waren, und ob noch jemand lebt?“
+?? Es waren vierzig Offiziere. Einige von ihnen hatten vorher im Osten mitgemacht, wogegen sie später aufgestanden sind. Aus der Festung war keiner. Was schreibst du ihr?
+? Die Wahrheit, alle Namen, die du noch weißt. {nerven +1, ruf_grund +1, fetzen_wahr}
+?> Es dauert drei Monate, bis sie antwortet. „Ich habe lange nachgedacht“, schreibt sie. „Das Licht habe ich an das andere Fenster gestellt. Für die aus der Festung. Von denen hat uns keiner Papier geworfen.“ Die dreiundzwanzig Schnipsel liegen bei, jeder in Seidenpapier.
+? „Ich lebe. Von den anderen weiß ich nichts. Danke für das Licht.“ {luegen +1, schuld +1}
+?> Zu jedem Weihnachten kommt eine Karte, auf der ein Fenster gemalt ist, mit einer Kerze darin. Du stellst sie nie auf. Du wirfst auch keine weg.
+> Durch das Ghetto Theresienstadt gingen über 140.000 Menschen. Etwa 33.000 starben dort, 88.000 wurden in Vernichtungslager gebracht. Nur wenige von diesen kamen zurück.
+` },
+{ id: 'runge46', ort: 'Berlin', art: 'folge', zeit: '1946-05..1951', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern & (runge_frei | runge_weg)', t: `
+{wenn runge_frei}@ bach | runge46s l nah | du r mantel
+{wenn runge_weg}@ bach | paproth46 l nah | du r mantel
+> Über den Landwehrkanal legen sie eine neue Brücke, erst nur aus Holz. Die alte haben im April 1945 deutsche Pioniere gesprengt, damit niemand mehr hinüberkommt.
+{wenn runge_frei}> Der Polier steht bis zur Brust im Wasser und schimpft mit einem Balken. Dann sieht er dich und klettert heraus. Er geht einmal um dich herum, wie um etwas, das er selbst gebaut hat.
+{wenn runge_frei}runge46s: Wieland, mit „ie“. Ich hab ihn mir gemerkt, für den einen Fall. … Siebzehn hab ich gesprengt, in drei Jahren. Ich hab mir gesagt: Du baust siebzehn, dann bist du quitt. Das hier ist die vierte.
+{wenn runge_frei & br_sofort}runge46s: Von der einen träume ich. Du auch? Da war einer mit einem Laken. Ich hab gesehen, dass er winkt, und ich hab gedacht, der hört gleich auf.
+{wenn runge_frei & (br_gelogen | br_gewartet)}runge46s: Bei der einen, da haben Sie gewartet. Ich sag das meinen Lehrlingen. Ich sag: Der hat eine Brücke fünfzehn Minuten länger stehen lassen. Mehr kann eine Brücke nicht verlangen.
+{wenn runge_frei & br_bauern}runge46s: Die mit den Kühen, sind die heimgekommen? … Ich frag das jeden, der aus der Gegend kommt.
+{wenn runge_frei & (br_zuspaet | br_daneben)}runge46s: Die eine bei Borissow, die steht noch. Ihretwegen. Die zieh ich ab. Macht sechzehn.
+{wenn runge_weg}> Einer von denen, die Bretter tragen, bleibt stehen. Es ist Paproth. Er stellt sein Brett nicht ab. Er sagt es mit dem Brett auf der Schulter.
+{wenn runge_weg}paproth46: Der Feldwebel Runge ist im August geblieben, bei der Strafkompanie. Minen räumen, ohne Gerät. Ich hab es von einem, der dabei war. Ich hab gedacht, Sie wollen das wissen. Sonst hätt ich nichts gesagt.
+?? Es fehlt noch ein Mann in der Kette, die die Balken herüberreicht. Das Wasser hat sechs Grad. Was tust du?
+? Jacke ausziehen. {nerven -1, ruf_truppe +1}
+?> Du trägst bis zum Abend. Am Sonntag gehst du mit Schuhen darüber, als einer der Ersten. Sie schwankt ein wenig. In der Mitte bleibst du stehen, nur um zu sehen, wie das ist.
+? Weitergehen. Du nimmst die nächste. {schuld +1}
+?> Die nächste ist auch kaputt. Die übernächste auch. Du gehst fast bis Charlottenburg, auf der falschen Seite.
+> In den letzten zwei Kriegswochen sprengten deutsche Pioniere in Berlin eine Brücke nach der anderen. Danach fuhr man jahrelang über Stege aus Holz.
+` },
+{ id: 'schura54', ort: 'Berlin', art: 'folge', zeit: '1952-05..1955', wenn: 'held = hannes & hannes.lebt & !bei.haft & !bei.fern', t: `
+@ strasse | schura54s l nah | du r mantel | menge 52 68 s60
+> Sie steht an der Haltestelle und zählt laut die Wagen der Straßenbahn, auf Russisch. Als du an ihr vorbeigehst, hört sie auf. „Sie sind der mit dem Lautsprecher“, sagt sie. „Tante Nina hat mir ein Bild gegeben. Ich bin Schura. Ich habe damals gezählt.“
+> Sie ist mit einer Studentengruppe hier, zehn Tage, Maschinenbau. Dreimal am Tag müssen sie sich in eine Liste eintragen.
+schura54s: Ich zähle immer noch, wenn ich nervös bin. Soll ich Ihnen sagen, was ich seit gestern mache? Ich sehe mir die Männer in der Straßenbahn an. Die im richtigen Alter. Einer von denen hat vielleicht einen halben Liter von mir.
+> Sie sagt es ganz freundlich. Eine alte Frau neben euch hat es verstanden und steigt in den falschen Wagen.
+{wenn stern_gesagt}schura54s: Tante Nina sagt, Sie haben von uns erzählt, nachts, über das Feld, und einer hat „Lüge“ gerufen. Und einer hat gesagt, er soll das Maul halten. Den hätte ich gern gesehen.
+{wenn !stern_gesagt}schura54s: Tante Nina sagt, Sie haben die Geschichte bekommen und nicht erzählt. Sie sagt, Sie haben gedacht, dass die Deutschen sie glauben würden. Stimmt das?
+?? Ihre Bahn kommt. Sie fragt, ob du ein Stück mitfährst. „Dann sehen wir sie uns zusammen an“, sagt sie. Was tust du?
+? Einsteigen. {nerven +1, ruf_grund +1}
+?> Ihr fahrt bis zur Endstation und wieder zurück. Achtundvierzig Männer. Einer steht auf und bietet ihr seinen Platz an. Er zieht dabei den Hut, und sein Ärmel ist leer. Sie setzt sich. „Danke“, sagt sie auf Deutsch, und zu dir, leise, auf Russisch: „Neunundvierzig.“
+? Ihr den Ärmel hochkrempeln und deinen Arm zeigen. „Nicht meiner.“ {nerven +1, schuld +1}
+?> Sie sieht sich deinen Arm wirklich an. „Nein“, sagt sie. „Aber Sie haben das andere geflogen.“ Dann kommt ihre Bahn, und sie zählt im Einsteigen die Stufen.
+` },
 ] });
 })();
