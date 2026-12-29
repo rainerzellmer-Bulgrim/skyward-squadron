@@ -20,6 +20,7 @@ const LUEGE = f => `
 `;
 K2.akt({ nr: 13, titel: 'Der Fragebogen', zeit: '1945-06..1955', frage: 'Bemerkungen',
 fakten: {
+  husum_wahr: 'Du hast Frau Ohlsen in Husum gesagt, was auf der dritten Seite gestanden hat.', husum_leer: 'Du hast Frau Ohlsen in Husum nicht gesagt, was auf der dritten Seite gestanden hat.', priebe_geholt: 'Du hast dem alten Priebe gesagt, du hättest seinen Sohn aus dem Graben geholt.', priebe_gegangen: 'Du hast dem alten Priebe gesagt, dass sein Sohn selbst gerufen hat.', stapf_bahnhof: 'Du bist mit Ostap zum Bahnhof Zoo gegangen, zu der Frau, deren Mann er fünf Jahre lang geheißen hat.', stapf_fort: 'Du hast Ostap Geld gegeben, damit er nicht am Bahnhof steht.', stapf_brief: 'Du hast Frau Stapf geschrieben, dass in der Liste ein Fehler steht.',
   kurt_buerge: 'Kurt Lang hat mit den zweihundert Pfund für seinen Vater für einen Fünfzehnjährigen gebürgt.', kurt_stein: 'Kurt Lang hat seinem Vater in Weißensee einen Stein gesetzt. Ein Datum fehlt.', kurt_behalten: 'Kurt Lang hat das Geld für die Bürgschaft behalten und ist Bauer geworden.',
   erwin_gefragt: 'Du hast den Posten vom Vercors gefragt, was am Tag danach war.', erwin_getrunken: 'Der Posten vom Vercors hat dir ein Glas Wasser gebracht, und du hast nicht weiter gefragt.', diop_zeuge: 'Du hast bezeugt, dass Sergeant Diop auf dem Vercors gekämpft hat.', diop_brief: 'Du hast Sergeant Diop erklärt, warum du nicht für ihn unterschreibst.',
   paul_wahr: 'Du hast Paul geschrieben, dass ihr ihn mit Absicht zurückgelassen habt.', paul_vergessen: 'Du hast Paul geschrieben, ihr hättet ihn im Durcheinander vergessen.', uhrmacher_name: 'Du hast die alte Quittung mit deinem richtigen Namen unterschrieben.', uhrmacher_bezahlt: 'Du hast Madame Faure drei Sack Mehl aus eigener Tasche bezahlt.', tabak_bezahlt: 'Du hast den Tabak aus Saint-Martin bezahlt.', tabak_stolz: 'Du hast dem Tabakhändler geschrieben, dass du es wieder tun würdest.',
@@ -1747,6 +1748,70 @@ erwin48: Sie sind der Erste, der gefragt hat.
 > Dein Zug wird ausgerufen. Auf den Bierdeckel hat er den Namen des Hofs geschrieben und darunter seinen eigenen. Du sollst ihn aufheben, sagt er, falls einmal jemand kommt, der nicht nur die mit dem Wasser hören will.
 = druck
 > Die Division, die den Vercors angriff, führte der Generalleutnant Karl Pflaum. Nach dem Krieg stand er in Lyon vor Gericht. Das Verfahren wurde abgebrochen, weil er krank war, und er kehrte ohne Urteil nach Deutschland zurück.
+` },
+{ id: 'husum46', ort: 'Husum', art: 'folge', zeit: '1946-08..1949', wenn: 'held = hannes & hannes.lebt & weg_brief & !bei.haft & !bei.fern & !bei.england & !bei.ausland', t: `
+# Die dritte Seite
+@ hafen regen | ohlsen46 l | du r mantel schieber
+> Husum, britische Zone. Drei Züge, der letzte ohne Fenster. In der Brusttasche hast du seit jener Nacht vor Korsun einen Brief, in Wachstuch gewickelt. An der Tür steht noch „Dr. med. Ohlsen“, frisch geputzt. Die Frau, die aufmacht, sieht zuerst auf deine Tasche und dann erst in dein Gesicht.
+ohlsen46: Er lebt nicht mehr, oder? Sagen Sie es gleich.
+held: Das weiß ich nicht. Er ist bei seinen Verwundeten geblieben. Elf Mann. Danach hat ihn keiner mehr gesehen.
+{wenn weg_alle}ohlsen46: Es waren zwölf. Der Zwölfte hat mir geschrieben, ein Herr Behnke. Er hat jetzt Prothesen und singt wieder im Chor. Er schreibt, zwei Mann hätten ihn getragen, und ein Verrückter mit einem Bettlaken sei vorangegangen.
+@ stube +tisch | ohlsen46 l nah sitzt +brief | du r nah
+> Sie liest im Sitzen, die Brille in der Hand. Zwei Seiten kann man gut lesen. Auf der dritten ist die Tinte verlaufen. Man sieht noch den Anfang, „Im ersten Winter habe ich“, und ganz unten: „darum bleibe ich jetzt.“
+ohlsen46: Im ersten Winter war er Arzt in einem Lager für russische Gefangene. Mehr hat er mir nie gesagt. Sie haben den Brief gelesen, bevor er nass geworden ist.
+> Das hast du. Er hatte es dir erlaubt. Auf der dritten Seite hat er geschrieben, dass er jeden Morgen am Lagertor gestanden hat. Wer noch gerade stehen konnte, den schickte er nach rechts, zur Arbeit. Wer nach links kam, bekam die halbe Ration. Von denen hat im Frühjahr keiner mehr gelebt.
+?? Sie hält dir das Blatt hin, auf dem fast nichts mehr steht. Was sagst du ihr?
+? Alles, was auf der dritten Seite gestanden hat. {husum_wahr, nerven +1, schuld -1}
+?> Sie steht auf und wäscht sich die Hände, sehr lange, wie vor einer Operation. „Wie viele?“, fragt sie mit dem Rücken zu dir. Er hat geschrieben, dass er nach dem ersten Monat nicht mehr gezählt hat. Am Abend, als du gehst, hat sie das Schild von der Tür genommen. Es liegt auf dem Küchentisch, mit der Schrift nach unten. Am Morgen, vom Bahnhof aus, siehst du, dass es wieder hängt.
+? „Dass er Sie liebt. Und dass ihm der Hafen fehlt.“ {husum_leer, luegen +1}
+?> Sie sieht dich freundlich an. „Das hat er in neunzehn Jahren kein einziges Mal gesagt“, sagt sie. „Sie lügen aus Höflichkeit. Das hat er auch getan.“ Sie faltet die dritte Seite an der alten Kante und legt sie in die Schublade, in der die Spritzen liegen. Die Schublade schließt sie ab.
+= druck
+# Was davon stimmt
+> Von den etwa 5,7 Millionen sowjetischen Soldaten in deutscher Gefangenschaft starben rund 3,3 Millionen, die meisten schon bis zum Frühjahr 1942: an Hunger, Kälte und Seuchen in den Lagern, und durch Erschießungen. Auch deutsche Ärzte sortierten dort aus, wer noch arbeiten konnte. Doktor Ohlsen und seine Frau sind erfunden.
+` },
+{ id: 'priebe49', ort: 'Berlin-Johannisthal', art: 'folge', zeit: '1950-01..1950-06', wenn: 'held = hannes & hannes.lebt & weg_priebe & !bei.haft & !bei.fern & !bei.england & !bei.ausland', t: `
+# Ein Bier
+@ stube +tisch | priebevater50 l | priebe50 34 sitzt muede | du r mantel schieber
+> Johannisthal, eine Wohnung hinter den alten Flugzeughallen. Der alte Mann an der Tür erkennt dich sofort. „Der Rückenflieger“, sagt er. Er war Monteur, als du Lehrling warst. Am Tisch sitzt sein Sohn, mit dem Rücken zur Wand. Kurz vor Weihnachten ist er in Frankfurt an der Oder aus dem Zug gestiegen, nach fünf Jahren und zehn Monaten.
+priebe50: Hannes. Du bist ja noch älter geworden. Setz dich so, dass ich die Tür sehe.
+{wenn weg_krohn}priebe50: Krohn lässt dich grüßen. Wir waren zusammen in der Kohle, in Stalino. Jeden Tag ein Strich, vom ersten an, zweitausendeinhundertneununddreißig. Er sagt, wenn du ihm im Graben etwas Schönes erzählt hättest, hätte er am ersten Abend sein ganzes Brot gegessen. Und am zweiten auch.
+{wenn weg_schoen}priebe50: Von den drei Jungen ist einer wieder da. Die anderen zwei haben jeden Morgen gefragt, wann es nach Hause geht. Im ersten Frühjahr haben sie aufgehört zu fragen. Wenn du es ihnen gesagt hättest, wären sie im Graben geblieben. Dann wären sie sechs Nächte später beim Ausbruch dabei gewesen, am Fluss. Ich rechne das seit fünf Jahren hin und her, und es geht nie auf.
+{wenn weg_zettel}priebe50: Den Passierschein hat Lehmann bis neunzehnhundertsechsundvierzig aufgehoben. „Gute Behandlung, sofortige Heimkehr nach dem Krieg.“ Dann hat ihm ein Wachmann Machorka angeboten, und sie hatten beide kein Papier.
+{wenn weg_ostap_da}priebe50: Von Ostap weiß ich nichts. Ich hab in jedem Lager gefragt. Man fragt so etwas nur einmal.
+{wenn weg_ostap}priebe50: Von Otto reden wir nicht. Nicht, solange das Fenster offen ist.
+@ stube +tisch | priebevater50 l nah ernst | priebe50 34 weit sitzt | du r nah
+> Der Alte hat zugehört und drei Gläser hingestellt, aber keines eingeschenkt.
+priebevater50: Den Leuten im Haus habe ich gesagt, er ist verwundet in Gefangenschaft gekommen. Vier Familien, vier Söhne, und keiner ist wieder da. Jetzt will ich es wissen, Wieland. Hast du ihn geholt? Oder ist er gegangen?
+?? Der junge Priebe sieht auf seine Hände. Was sagst du dem Alten?
+? „Ich habe ihn geholt.“ {priebe_geholt, luegen +1, ruf_grund -1}
+?> „Dann sind wir quitt wegen dem Fokker“, sagt der Alte und schenkt ein, dir zuletzt. Noch am selben Abend erzählt er es im Treppenhaus. Am Morgen wird sein Sohn wieder gegrüßt. Zwei Wochen später steht an deiner Tür mit Kreide ein Wort, und du wischst es weg. Priebe schickt dir eine Kiste Bier und keinen Zettel dazu.
+? „Er hat mich gerufen. Zweihundert Schritte weit, und hinter ihm stand einer mit Gewehr.“ {priebe_gegangen, nerven -1}
+?> Der Alte sagt lange nichts. Dann schenkt er seinem Sohn zuerst ein. „Seit Weihnachten hat er mich nicht angesehen“, sagt Priebe später auf der Treppe zu dir. „Danke.“ Im Haus grüßt sie seitdem keiner mehr. Das Bier holen sie jetzt immer zu zweit.
+= druck
+# Was davon stimmt
+> Die letzten großen Transporte deutscher Kriegsgefangener kamen Ende 1949 und Anfang 1950 aus der Sowjetunion zurück. Rund zehntausend, die dort verurteilt worden waren, kamen erst 1955. Von etwa drei Millionen deutschen Gefangenen in sowjetischer Hand kam nach deutschen Schätzungen jeder Dritte nicht wieder, von den Männern aus Stalingrad vierzehn von fünfzehn. Vater und Sohn Priebe sind erfunden.
+` },
+{ id: 'stapf50', ort: 'Berlin', art: 'folge', zeit: '1950-02..1952', wenn: 'held = hannes & hannes.lebt & weg_ostap & !bei.haft & !bei.fern & !bei.england & !bei.ausland', t: `
+# Obergefreiter Stapf
+@ stube nacht | ostap50 l nah +brief | du r nah weste
+> Er klopft nicht, er steht nur vor der Tür, bis du sie zufällig aufmachst. Er spricht jetzt Deutsch wie ein Schlesier, denn von Schlesiern hat er es gelernt, fünf Winter lang in derselben Baracke. In seinem Entlassungsschein steht: Stapf, Otto, geboren in Glogau.
+{wenn stapf_luege}ostap50: Neunmal verhört. Immer nachts, immer wegen einem Punkt. In der Liste war hinter meinem Namen ein Punkt, und keiner hat gewusst, warum.
+{wenn stapf_wahr}ostap50: Fünf Jahre hat keiner gefragt. In der Liste stand neben meinem Namen „geprüft“, und eine Unterschrift. Die hatte so ein B, wie in einem Schulheft.
+{wenn !stapf_luege & !stapf_wahr}ostap50: Im Lazarett war ich vier Wochen stumm, wegen dem Fieber. Das hat mir das Leben gerettet. Danach konnte ich schon „jut“ sagen.
+> Nach Moryntsi kann er nie wieder. Er kann nicht einmal eine Karte schreiben. Seine Mutter weiß nicht, dass er lebt. Dann legt er dir einen Brief auf den Tisch, blaue Tinte, eine Frauenschrift.
+@ stube nacht +tisch | ostap50 l nah gesicht | du r nah +brief
+> „Lieber Otto! Dein Name hat auf der Heimkehrerliste gestanden. Ich habe es dreimal gelesen. Wir wohnen jetzt in Peine, das weißt Du ja nicht. Ich komme am Sonntag um zehn nach zwei am Bahnhof Zoo an. Den Jungen bringe ich mit. Er kennt Dich nur vom Foto. Deine Grete.“
+ostap50: Ich hab seinen Mantel getragen. Sein Buch. Seinen Geburtstag. Ich hab ihn auch begraben, ich hatte ja die Schaufel. Und jetzt kommt seine Frau.
+?? Es ist Freitagnacht. Der Name war deine Idee. Was tut ihr am Sonntag?
+? Zusammen zum Bahnhof gehen und es ihr sagen. {stapf_bahnhof, nerven +2, schuld -1}
+?> Sie sieht ihn an und dann an ihm vorbei, ob noch einer aussteigt. Er sagt es ihr selbst. Sie schlägt ihm die Handtasche ins Gesicht, zweimal. Dann setzt sie sich auf ihren Koffer und fragt, wo Otto liegt. Und da ist unter allen Menschen auf der Welt genau einer, der es weiß: hinter einer Scheune, vierzig Schritt nach Osten, unter einer Birke. „Ich hab ihm die Stiefel angelassen“, sagt Ostap. Der Junge hat die ganze Zeit seine Hand gehalten. Es hat ihm nur noch keiner gesagt, dass er loslassen kann.
+? Ihm Geld geben, damit er am Sonntag nicht mehr da ist. {stapf_fort, geld -1, schuld +2}
+?> Am Sonntag stehst du allein am Bahnsteig, hinter einer Säule. Eine Frau und ein Junge gehen von Mann zu Mann und sehen jedem ins Gesicht, auch dir. Du schüttelst den Kopf. Im Herbst kommt eine Karte aus einem belgischen Bergwerk, von einem Eduard, den du nicht kennst: „Hier fragt keiner. Jeder zweite ist ein anderer.“ In der Zeitung steht jede Woche dieselbe Suchanzeige.
+? Ihr schreiben, dass in der Liste ein Fehler steht. Otto ist tot, seit Februar 1944. {stapf_brief, nerven +1}
+?> Sie kommt nicht. Nach drei Wochen antwortet sie. „Ein Fehler unterschreibt nicht. Auf seinem Entlassungsschein ist eine Unterschrift, ich habe sie mir zeigen lassen. Otto hat das O immer von rechts angefangen. Wer auch immer das ist, sagen Sie ihm, ich will nur wissen, ob er dabei war.“ Ostap trägt den Brief ein Jahr lang mit sich herum. Dann fährt er nach Peine.
+= druck
+# Was davon stimmt
+> Wer als sowjetischer Bürger in deutschem Dienst gestanden hatte, dem drohten in der Sowjetunion Lager oder Tod. Die Westmächte lieferten bis 1946 viele von ihnen aus. Tausende lebten danach unter falschem Namen weiter. In den Zeitungen und auf den Bahnhöfen suchten Frauen noch bis in die Fünfzigerjahre mit Fotos und Listen nach ihren Männern. Ostap und die Familie Stapf sind erfunden.
 ` },
 { id: 'kreuz48', ort: 'Flugplatz Gatow', art: 'folge', zeit: '1948-08..1949-04', wenn: 'held = hannes & hannes.lebt & seinestrasse & !bei.haft & !bei.fern', t: `
 # Ein Fragezeichen

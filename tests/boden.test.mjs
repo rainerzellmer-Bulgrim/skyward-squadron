@@ -16,6 +16,7 @@ test('Zu Fuß: Drehbuch, Funde und Wege sind in sich stimmig', () => {
     if (D.wagen) for (const m of ['halt_', 'husten_', 'spiegel_', 'neben_', 'vorbei_']) geben.add(m); // setzt der Wagen selbst
     for (const q of D.arbeit || []) if (q.b === 'horchen' || q.klopf) geben.add('klopf_' + q.id);
     for (const q of D.ladung?.ziele || []) if (q.klopf) geben.add('klopf_' + q.id);
+    if (D.weg44) for (const m of ['alle_', 'manche_', 'keiner_', 'fiel_']) geben.add(m); // setzt „wegzaehlt“
     for (const m of String(D.bericht || '').matchAll(/\bw\.(\w+) = 1/g)) geben.add(m[1]);
     for (const q of D.ablauf) { for (const c of q.wann) { const [w, a] = c.split(' '); if (w === 'seit') assert.ok(marken.has(a), c); if (w === 'merk') assert.ok(geben.has(a), c); }
       for (const t of q.tu) { const [w, a] = t.split(' '); if (w === 'rein') assert.ok(D.trupps[a], t); if (w === 'blatt') assert.ok(D.szenen[a], t); if (w === 'tipp' && !t.includes(' ', 5)) assert.equal(D.tipps[a]?.length, 2, t); } }

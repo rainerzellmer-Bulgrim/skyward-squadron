@@ -8,6 +8,9 @@ fakten: {
   bendler_arm: 'Du hast Egon in dieser Nacht untergehakt und an den Pistolen vorbeigeführt wie einen Betrunkenen.', bendler_ab: 'Du hast Egon in dieser Nacht zum Schein verhaftet und aus dem Haus geführt.', bendler_tor: 'Du bist in dieser Nacht durch das Tor hinausgegangen, die Hand an der Mütze.', bendler_schacht: 'Du hast in dieser Nacht im Kohlenkeller gelegen, während im Hof geschossen wurde.', bendler_her: 'Du hast Egon im Hof der Bendlerstraße einem Hauptmann übergeben.',
   seinestrasse: 'Du bist im August 1944 am Steuer eines Lastwagens über die Seine zurückgegangen.', jabo_kreuz: 'Du hast ein rotes Kreuz auf einen Lastwagen malen lassen, in dem gesunde Männer saßen.', jabo_zweige: 'Du hast auf dem Rückzug zur Seine kein rotes Kreuz auf den Lastwagen malen lassen.', jabo_hinaus: 'Du bist unter den Ulmen hinausgefahren, damit die Jagdbomber nicht die Familie treffen.', jabo_geblieben: 'Du bist 1944 mit dem Lastwagen unter den Ulmen stehen geblieben, neben einer Familie mit drei Kindern.', jabo_wahr: 'Du hast an der Seine einen Flugmotor weggeworfen, um acht Verwundete mitzunehmen.', jabo_vorbei: 'Du hast an einer Kreuzung vor der Seine acht Verwundete liegen lassen.', jabo_schlange: 'Du hast an der Seine auf die Nacht gewartet und acht Verwundete am Ufer liegen sehen.', jabo_alle: 'Von deinen vierzehn Mann ist auf der Straße zur Seine keiner getroffen worden.', jabo_wenige: 'Auf der Straße zur Seine ist mehr als ein Drittel deiner Leute verwundet worden.', jabo_motor: 'Du hast 1944 einen Flugmotor über die Seine gerettet, den niemand mehr brauchte.', jabo_leben: 'Die Verwundeten, die du im August 1944 über die Seine gebracht hast, haben die Fahrt überlebt.', jabo_geglaubt: 'Ein englischer Flieger hat deinem falschen roten Kreuz geglaubt.', jabo_gelesen: 'Ein englischer Flieger hat das rote Kreuz auf deinem Dach gelesen und nicht geschossen.',
   grischa_weg: 'Du hast Grischa an der Seine laufen lassen.', grischa_mit: 'Du hast Grischa über die Seine mitgenommen.', kreuz_gesagt: 'Du hast einem englischen Flieger gesagt, dass dein rotes Kreuz falsch war.', kreuz_gelogen: 'Du hast einem englischen Flieger gesagt, dein rotes Kreuz sei echt gewesen.',
+  zweihundert: 'Du bist im Februar 1944 mit einer weißen Fahne zu einem deutschen Graben hinübergegangen.', weg_nein: 'Du bist im Februar 1944 nicht zu dem deutschen Graben hinübergegangen, aus dem dich einer beim Namen gerufen hat.', weg_wahr: 'Du hast im Graben die Wahrheit über die Gefangenschaft gesagt.', weg_schoen: 'Du hast im Graben von der Gefangenschaft nur erzählt, was auf dem Flugblatt steht.', weg_zettel: 'Du hast im Graben nichts versprochen, nur die Passierscheine hingelegt.',
+  weg_ostap: 'Du hast Ostap aus Moryntsi mit herübergenommen, als Obergefreiten Otto Stapf.', weg_ostap_da: 'Du hast Ostap, der den Weg durch die Minen kannte, im deutschen Graben gelassen.', weg_ostap_tot: 'Ostap aus Moryntsi ist auf dem Feld geblieben, unter dem Namen Otto Stapf.', weg_kalina: 'Du hast dir das Wort Kalina gemerkt.', weg_himbeere: 'Du hast dem Posten die falsche Beere gesagt. Seitdem nannten sie dich Malina.', weg_alle: 'Alle, die dir über das Feld gefolgt sind, sind angekommen.', weg_krohn: 'Auch Krohn, der dich hängen wollte, ist dir über das Feld gefolgt.', weg_priebe: 'Du hast Priebe über das Feld gebracht. Sein Vater hat einmal deinen Fokker umgedreht.', weg_brief: 'Ein Arzt hat dir im Graben einen Brief an seine Frau in Husum mitgegeben.',
+  brodskaja_gesagt: 'Du hast Brodskaja gesagt, dass du an jenem Montag über Kiew geflogen bist.', brodskaja_stumm: 'Du hast Brodskaja nicht gesagt, dass du an jenem Montag über Kiew geflogen bist.', stapf_luege: 'Du hast behauptet, dass du Otto Stapf aus Glogau kennst.', stapf_wahr: 'Du hast Brodskaja gesagt, wer Otto Stapf wirklich ist. Sie hat trotzdem Stapf geschrieben.',
   weisses_band: 'Du bist im September 1944 in einem Lastensegler nach Oosterbeek gekommen, als Henry Wayland.', band_mitte: 'In Oosterbeek hast du Kurt Lang vorn gehen lassen.', band_wahr: 'In Oosterbeek hast du einem Gefangenen gesagt, dass ihr geht. Er hat gehustet.', band_luege: 'In Oosterbeek hast du einen Gefangenen belogen, und er hat Alarm geschlagen.', band_stumm: 'In Oosterbeek hast du nur den Finger auf den Mund gelegt.', band_haus: 'Tansley ist im Pfarrhaus von Oosterbeek geblieben, im Trockenen.', band_mit: 'Tansley wollte im Pfarrhaus von Oosterbeek bleiben. Du hast Nein gesagt.', band_platz: 'Am Rhein hast du deinen Platz im Boot hergegeben.', band_aussen: 'Du bist außen an einem Sturmboot über den Rhein gekommen.', band_kurt: 'Am Rhein hat Kurt Lang seinen Platz im Boot hergegeben.', band_alle: 'Am weißen Band hast du keinen verloren.', band_viele: 'Am weißen Band hast du nicht alle bis zum Fluss gebracht.', band_wenige: 'Am weißen Band hast du die meisten im Wald verloren.', band_ruf: 'In Oosterbeek hast du deutsche Posten angeschnauzt, und sie haben sich entschuldigt.', band_kurtweg: 'Kurt Lang ist im Wald bei Oosterbeek stehen geblieben, und du bist ohne ihn weitergegangen.', band_spaet: 'Am Rhein war das letzte Boot schon weg.', band_arzt_wahr: 'Ein deutscher Stabsarzt in Apeldoorn wusste, wer du bist, und hat es nicht aufgeschrieben.', band_arzt_stumm: 'In Apeldoorn hast du vier Wochen lang geschwiegen, auch als dich einer auf Deutsch gefragt hat.',
   vassieux_alle: 'In Vassieux hast du alle achtzehn Leute vom Landefeld in den Wald gebracht.', vassieux_viele: 'In Vassieux hast du die meisten Leute vom Landefeld in den Wald gebracht.', vassieux_wenige: 'In Vassieux haben nur wenige vom Landefeld den Wald erreicht.', vassieux_diop: 'In Vassieux hat Sergeant Diop dir beim ersten Ruf geglaubt.', vassieux_wasser: 'Auf dem Vercors hast du nachts Wasser geholt, an den deutschen Posten vorbei.', vassieux_parole: 'Auf dem Vercors hat dich ein deutscher Posten für einen Kameraden gehalten.', vassieux_durst: 'Auf dem Vercors hat dich ein deutscher Posten trinken und gehen lassen.',
   liste44_wahr: 'Du hast Frau Wendt gesagt, warum man nur die Namen vom Ende des Alphabets geholt hat.', liste44_stumm: 'Du hast Frau Wendt gesagt, du wüsstest nichts von einer Liste.',
@@ -36,6 +39,16 @@ fakten: {
   lautsprecher: 'Du hast 1944 über Lautsprecher zur eigenen Front gesprochen.', untergetaucht: 'Du hast 1944 ohne Namen in Berlin gelebt.', brot_geteilt: 'Im Lager hat jemand sein Brot mit dir geteilt.', dresden_hamburg_lene: 'Du hast Lene aus einem brennenden Haus geholt.', beutefallschirm: 'Du hast einen abgesprungenen Amerikaner vor dem Mob geschützt.', mob: 'Du hast zugesehen, wie ein abgesprungener Flieger erschlagen wurde.',
 },
 einsaetze: { // Einsätze am Akt: Schreibweise in 01.js
+  weg44: { modul: 'boden', n: 'Zweihundert Schritte', art: 'Einsatz zu Fuß', wahl: ['Selbst über das Feld gehen.', 'Nur erzählen lassen.'], laedt: 'Tauwetter, ein Feld voller Minen, und hinter dir läuft ein Tango …', probe: { stn: 'bao44' }, schluss: 'Im Leben von Hannes Wieland kommt diese Nacht im Februar 1944, wenn er nach der Gefangennahme im Osten durch den Lautsprecher spricht. Was er im Graben gesagt hat, bekommt er nach dem Krieg zurück: in Husum, in Johannisthal und am Bahnhof Zoo.', meldet: 'weg_wahr weg_schoen weg_zettel weg_ostap weg_ostap_da weg_ostap_tot weg_kalina weg_himbeere weg_alle weg_krohn weg_priebe weg_brief', raffer: [
+    { g: 1.2, aus: 'heim', w: 'weg_wahr, weg_ostap, weg_kalina, weg_alle, weg_krohn, weg_priebe, weg_brief', t: 'Du gehst aufrecht, die Fahne hoch, und bleibst stehen, sobald es hell wird. Priebe ruft dir den Weg zu, Stück für Stück, um ein Pferd herum und an einem Panzer vorbei. Im Graben fragen sie, wie es bei den Russen ist, und du sagst es ihnen. Danach stellt der, der dich hängen wollte, sein Gewehr an die Wand. Zurück geht ihr in deinen eigenen Stapfen, darin steht Wasser, und das glänzt. Einer sagt den ganzen Weg lang einen Namen vor sich hin, der nicht seiner ist.' },
+    { g: 1, aus: 'heim', w: 'weg_schoen, weg_ostap, weg_himbeere, weg_alle, weg_priebe, weg_brief', t: 'Zweihundert Schritte, und bei jedem hörst du die Platte. Im Graben erzählst du von Brot und einem Arzt, und drei ganz Junge greifen nach ihren Rucksäcken. Zurück geht ihr in deinen Stapfen. Am russischen Draht fragt ein Posten nach der Beere, und du nimmst die falsche.' },
+    { g: 1, aus: 'heim', w: 'weg_schoen, weg_ostap_da, weg_kalina, weg_alle, weg_priebe, weg_brief', t: 'Einer im Graben kennt jede Mine, denn er hat sie legen müssen. Er ist aus dem Dorf hinter dem Wald, und für ihn gilt dein Passierschein nicht. Er zeichnet dir den Rückweg in den Lehm. Als ihr auf halbem Weg seid und die Platte aussetzt, hörst du ihn drüben husten.' },
+    { g: 1, aus: 'heim', w: 'weg_zettel, weg_ostap, weg_himbeere, weg_priebe, weg_brief', t: 'Du versprichst ihnen nichts und legst nur die Passierscheine auf eine Kiste. Zurück geht es gut, bis zum Trichter. Dann geht eine Leuchtkugel auf, und einer bleibt nicht liegen, sondern läuft. Die anderen steigen von da an noch genauer in deine Stapfen.' },
+    { g: .6, aus: 'heim', w: 'weg_wahr, weg_ostap_tot, weg_kalina, weg_krohn, weg_priebe, weg_brief', t: 'Im Graben sagst du die Wahrheit, und danach kommen weniger mit, als du gehofft hast. Auf dem Rückweg schießt das Maschinengewehr zweimal über euch weg und einmal nicht. Ostap war der Letzte in der Reihe. Er hat bis zuletzt aufgepasst, dass keiner danebentritt.' },
+    { g: .5, aus: 'allein', w: 'weg_wahr, weg_ostap_tot, weg_kalina, weg_brief', t: 'Zurück gehst du zu schnell. Du hörst sie hinter dir, dann hörst du sie nicht mehr, und du denkst, das ist die Musik. Am russischen Draht drehst du dich um.' },
+    { g: .7, aus: 'verwundet', w: '', t: 'Es wird hell, und du bleibst nicht stehen. Du denkst, die paar Schritte noch. Drüben schreit jemand: „Nicht schießen!“, und jemand anders hat schon.' },
+    { g: .5, aus: 'verwundet', w: 'weg_schoen, weg_ostap, weg_brief', t: 'Sieben Mann gehen hinter dir, in deinen Stapfen. Drüben haben sie es gemerkt. Als die Leuchtkugel steigt, rufst du: „Hinlegen!“, und alle liegen. Nur du stehst noch und siehst nach, ob alle liegen.' },
+  ] },
   jabo44: { modul: 'boden', n: 'Jagdbomber', art: 'Am Steuer, von oben', wahl: ['Selbst fahren.', 'Den Nachmittag nur erzählen lassen.'], laedt: 'Ein Lastwagen, dreißig Kilometer bis zur Seine, und ein Himmel ohne eine einzige Wolke …', probe: { stn: 'norm' }, schluss: 'Im Leben von Hannes Wieland kommt dieser Nachmittag, wenn er 1944 bei den Jägern in Nordfrankreich ist. Was auf dem Dach gestanden hat, fragt ihn 1948 ein englischer Flieger, zwischen zwei Säcken Kohle.', meldet: 'jabo_kreuz jabo_zweige jabo_hinaus jabo_geblieben jabo_wahr jabo_vorbei jabo_schlange jabo_alle jabo_wenige jabo_motor jabo_leben jabo_geglaubt jabo_gelesen', raffer: [
     { g: 2, aus: 'faehre', w: 'jabo_kreuz, jabo_hinaus, jabo_vorbei, jabo_schlange, jabo_geglaubt, jabo_motor, jabo_alle', t: 'Das Kreuz auf dem Dach ist mit dem Zirkel gezogen. Beim ersten Mal steht ihr offen auf der Straße, die Hände auf den Knien, und die Maschine zieht hoch, ohne zu schießen. An der Kreuzung hält euch ein Stabsarzt an, mit acht Mann auf einem Heuwagen. Er hebt die Plane. Danach fahrt ihr weiter, und bis zur Fähre redet keiner.' },
     { g: 2, aus: 'faehre', w: 'jabo_kreuz, jabo_geblieben, jabo_wahr, jabo_gelesen, jabo_leben, jabo_alle', t: 'Unter den Ulmen bleibt ihr stehen, neben einem Karren mit drei Kindern. Danach ist es still, und dann ruft eine Frau drei Namen. An der Kreuzung liegen acht Mann auf einem Heuwagen. Du lässt den Motor in den Graben kippen. Von da an stimmt das Kreuz. Im Wald über der Seine hört einer mitten im Schießen auf.' },
@@ -1176,7 +1189,92 @@ kdr44: „Angriff abgewehrt, Bahn zerstört, kommt wieder.“ Das ist ihr letzte
 > Zu den Verteidigern gehörten 53 afrikanische Soldaten. Sie waren seit 1940 in deutscher Gefangenschaft, bis Widerstandskämpfer sie am 23. Juni aus einer Kaserne in Lyon holten.
 > Hannes, die achtzehn Leute auf dem Feld, das Gespräch am Trog, die Parole und der Posten sind erfunden. Das Feld ist auf wenige hundert Schritte zusammengerückt.
 ` },
-{ id: 'willi_lautsprecher', art: 'fest', zeit: '1944-02..1944-11', bei: 'bao44', t: `
+{ id: 'zweihundert', ort: 'Südlich von Korsun', art: 'fest', zeit: '1944-02-11', bei: 'bao44', wenn: 'held = hannes', t: `
+# Zweihundert Schritte
+@ front mondlos schnee | panzer 78 74 s90 | rotarmist l +gewehr | brodskaja44 32 weit | du r barhaupt mantel
+> Februar 1944. Südlich von Korsun sind sechs deutsche Divisionen eingeschlossen, fast sechzigtausend Mann. Vor drei Tagen ist ein sowjetischer Offizier mit einer weißen Fahne hinübergegangen und hat ihnen die Übergabe angeboten. Er ist mit einem Nein zurückgekommen. Gestern hat ein gefangener deutscher General ins Mikrofon gesprochen. Auch darauf kam nichts.
+> Heute Nacht ist dein Abschnitt dran: zweihundert Schritte Schlamm zwischen zwei Gräben. Es taut. Am Plattenspieler im Lautsprecherwagen ist die Feder kaputt, und es gibt noch zwei Platten.
+gluschko44: Eins ist Tango. Eins ist Rede. Bei Tango sie schießen nicht.
+@ front mondlos | brodskaja44 l nah +buch | du r nah mantel barhaupt
+> Den Wagen führt Oberleutnant Brodskaja. Vor dem Krieg hat sie an der Universität in Kiew über Heine gelehrt. Sie verbessert deine Texte, und sie fängt bei den Kommas an.
+brodskaja44: „Euch geschieht nichts.“ Das streichen Sie. Im September einundvierzig hing in Kiew ein Plakat, alle Juden der Stadt, Montag, acht Uhr, mit warmer Kleidung. Meine Mutter hat gedacht, es geht zu einem Zug. Meine Schwester hat ihr den Koffer getragen. Versprechen Sie denen da drüben nur, was Sie selbst tragen können.
+{wenn !kiew_reihe}-> stimme
+> An diesem Montag bist du über Kiew geflogen. Du hast die Reihe gesehen, die nach Nordwesten hinausging, mit Koffern und Kinderwagen. Du weißt es noch, als wäre es heute früh gewesen.
+?? Brodskaja radiert schon im nächsten Satz. Sagst du es ihr?
+? „Ich war an dem Tag darüber. Ich habe sie gehen sehen.“ {brodskaja_gesagt, nerven +2, schuld -1}
+?> Sie hört auf zu radieren. „Ein brauner Koffer“, sagt sie. „Mit einem Gürtel darum.“ Du sagst, dass es sehr viele Koffer waren. Sie nickt und beugt sich wieder über das Blatt, aber sie schreibt nichts mehr. Nach einer Stunde sagt sie: „Von oben. So hat es mir noch keiner erzählt.“
+? Nichts. {brodskaja_stumm, schuld +2}
+?> Sie gibt dir das Blatt zurück. Es sind elf Kommas dazugekommen. Du liest den Text dreimal, ohne ein Wort davon zu behalten.
+:stimme
+@ graben mondlos | gluschko44 l +lampe | du mr ruft barhaupt mantel
+> Um halb zwei sprichst du. Hier spricht Hannes Wieland, Flieger, geboren in Treptow. Du sagst, wie die Front steht. Du sagst nicht, dass ihnen nichts geschieht. Dann ist es sehr still, und dann ruft drüben jemand, eine junge Stimme.
+@ graben mondlos | priebe44 l nah ruft | landser 34 weit
+priebe44: Bist du der Hannes, der den Fokker auf den Rücken gelegt hat?
+> Johannisthal, vor dem ersten Krieg. Du hättest ihn nur über den Platz rollen sollen. Davon wissen auf der Welt vielleicht noch fünf Leute.
+held: Wer fragt das?
+priebe44: Priebe! Mein Vater hat ihn wieder umgedreht! … Komm herüber und sag uns das ins Gesicht! Allein, ohne Waffe! Ich sag dir, wo die Minen liegen!
+@ front mondlos | brodskaja44 l nah | gluschko44 34 weit +stock | du r nah mantel barhaupt
+brodskaja44: Der Letzte, der hinübergegangen ist, liegt noch draußen. Das hier kann Ihnen niemand befehlen, Wieland. Ich auch nicht.
+> Gluschko hat schon ein Laken vom Feldbett gezogen und bindet es an einen Besenstiel.
+?? Drüben warten sie. Was tust du?
+? Die Fahne nehmen und hinübergehen. {zweihundert} -> geh
+? Hierbleiben und weiterreden. Mehr als reden kannst du nicht versprechen. {weg_nein, schuld +1} -> nein
+:nein
+> Priebe ruft noch zweimal deinen Namen, dann ruft er nicht mehr.
+@ front mondlos | landser ml hebt barhaupt angst | rotarmist l | du r
+> Gegen Morgen kommt einer allein herüber, die Hände oben, neunzehn Jahre alt, ohne Schuhe. Zwei sind mit ihm losgegangen. Er hat einen Brief dabei, von einem Arzt an eine Frau in Husum. „Priebe hat gesagt, einer muss ja zuerst gehen“, sagt er. „Dann ist er zuerst gegangen.“
+{dann gerettet +1, nerven +2}
+-> druck
+:geh
+! weg44
+:heim
+@ keller +tisch | gluschko44 l +kanne | priebe44 32 sitzt muede | landser 46 weit sitzt verband | du r nah barhaupt muede
+{dann gerettet +3, nerven +1}
+> Um vier sitzt ihr im Keller hinter dem Lautsprecherwagen, und Gluschko schneidet Brot. Er schneidet es dick. Priebe sieht aus wie sein Vater, nur dünner. Seine Hände hören erst nach einer Stunde auf zu zittern.
+{wenn weg_krohn}> Krohn isst nicht. Er teilt seine Scheibe in sechs Streifen und wickelt fünf davon in Zeitungspapier. Dann macht er mit dem Messer einen Strich in den Stiefelschaft. „Eins“, sagt er.
+{wenn weg_schoen}> Die Jungen essen alles auf einmal auf. Dann fragt der jüngste, ob es morgen auch so viel gibt. Gluschko sieht dich an, und du siehst in deinen Becher.
+{wenn weg_zettel}> Einer legt den nassen Passierschein vor jeden hin, der hereinkommt, auch vor die Katze.
+{wenn weg_himbeere}> Der Posten kommt herein, zeigt auf dich und sagt „Malina“, und die Russen lachen, bis sie husten. So heißt du von da an.
+{wenn !weg_alle}> Einen Becher hat Gluschko zu viel hingestellt. Keiner nimmt ihn weg.
+{wenn weg_ostap_da}> Priebe sagt, dass Ostap am Drahtverhau stehen geblieben ist, die Schaufel in der Hand, und euch nachgesehen hat, bis die Platte aus war.
+{wenn weg_ostap_tot}> Das Soldbuch von Otto Stapf ist zum zweiten Mal leer.
+{wenn !weg_ostap}-> druck
+@ keller +tisch | brodskaja44 l nah sitzt +buch | ostap44 34 weit | du r nah barhaupt
+> Brodskaja schreibt die Namen auf. Ostap macht alles richtig: Stapf, Otto, Obergefreiter, Glogau an der Oder. Sie hebt den Kopf. Sie hat acht Jahre lang Studenten aus der ganzen Ukraine das deutsche R beigebracht, und sie hört, woher er kommt, beinahe auf das Dorf genau.
+brodskaja44: Woher kennen Sie den Obergefreiten Stapf, Wieland?
+> Ein Ukrainer in deutscher Jacke, der auf diese Seite kommt, ist ein Verräter. Dafür gibt es ein Gericht, das keine zehn Minuten braucht.
+?? Sie hat den Stift noch in der Hand. Was sagst du?
+? „Aus Glogau.“ {stapf_luege, luegen +1}
+?> Sie schreibt: Glogau. Hinter den Namen macht sie einen Punkt, an eine Stelle, an die kein Punkt gehört. „Sie lügen schlecht“, sagt sie. „Das hat Ihnen offenbar niemand beigebracht. Bei uns lernen es die Kinder.“ Ostap hat den Punkt gesehen.
+? „Er hat die Minen gelegt. Und er hat uns hindurchgebracht.“ {stapf_wahr, nerven +2}
+?> Sie legt den Stift hin und fragt ihn etwas auf Ukrainisch, einen einzigen Satz: wo er im September einundvierzig war. Denn am Rand der Schlucht bei Kiew standen auch Ukrainer in deutschem Dienst. „Uman“, sagt er. „In der Grube.“ Das war die Lehmgrube, in der fünfzigtausend Gefangene unter freiem Himmel saßen. Sie sieht ihn so lange an, dass Gluschko aufhört zu kauen. Dann schreibt sie: Stapf, Otto. „Reden Sie möglichst wenig, Obergefreiter“, sagt sie.
+-> druck
+:allein
+@ graben mondlos | brodskaja44 l nah | gluschko44 34 weit | du r nah barhaupt muede
+{dann nerven +4, schuld +2}
+> Gluschko lässt die Platte laufen, bis es hell wird, immer wieder dieselbe Seite. Falls einer sich nur verlaufen hat. Um sechs liegt Nebel über dem Feld, und als er aufgeht, sieht man die Stapfen. Deine kommen hier an. Die anderen nicht.
+brodskaja44: Sie sind losgegangen, weil Sie da waren. Das ist nicht Ihre Schuld.
+> Sie überlegt einen Augenblick.
+brodskaja44: Doch. Aber es ist die bessere von zwei Sorten.
+-> druck
+:verwundet
+@ lazarett | landser l liegt verband | du r liegt verband muede
+{dann nerven +3}
+{wenn !weg_brief}> Du bist nie drüben angekommen. Wer dich hereingeholt hat, sagt man dir erst nach drei Tagen: Priebe ist mit einem Handtuch in der Luft auf das Feld gelaufen, und hinter ihm ein Arzt. Sie haben dich bis an den russischen Draht geschleift. Der Arzt ist wieder zurückgegangen. Er hatte noch zwölf im Keller.
+{wenn weg_brief}> Das Maschinengewehr hat dich vor allen anderen erwischt, denn du warst vorn. Priebe[weg_ostap ? und der, der jetzt Otto Stapf heißt, haben | hat] dich das letzte Stück an den Mantelschößen gezogen, in deinen eigenen Stapfen, nur rückwärts.
+> In der Schulter und im Bein, sagt die Ärztin. Es wird wieder. Sie hat aus dem Laken Verbandstreifen gemacht, denn das war das sauberste Stück Stoff im ganzen Dorf.
+{wenn weg_ostap}> Zwei Betten weiter liegt ein Obergefreiter mit Fieber und redet im Schlaf. Du sagst der Schwester, das sei Schlesisch.
+:druck
+{wenn weg_brief}{dann folge husum46 1946-09..1948-11}
+{wenn weg_priebe}{dann folge priebe49 1950-01-10..1950-06}
+{wenn weg_ostap}{dann folge stapf50 1950-02..1951-10}
+= druck
+# Was davon stimmt
+> Vom 24. Januar an waren zwei deutsche Korps westlich von Tscherkassy eingeschlossen. Anfang Februar forderten sowjetische Parlamentäre sie unter weißer Fahne zur Übergabe auf, die Führung lehnte ab. Kriegsgefangene vom Nationalkomitee „Freies Deutschland“ und vom Bund Deutscher Offiziere kamen an die Front, am 10. Februar auch die Generäle von Seydlitz, von Daniels und Korfes. Lautsprecherwagen, Flugblätter und Passierscheine sind belegt. In der Nacht zum 17. Februar brach der Kessel nach Westen aus. Etwa 1.450 Verwundete, die nicht gehen konnten, blieben in Schanderowka, mit Ärzten und Sanitätern, die freiwillig bei ihnen blieben. Was aus ihnen wurde, haben wir nicht sicher herausfinden können.
+> Im Kessel waren mehrere tausend sowjetische „Hilfswillige“ in deutschem Dienst, oft Gefangene, die sonst verhungert wären. In der Lehmgrube von Uman waren im August 1941 rund fünfzigtausend Gefangene eingesperrt. In der Schlucht Babyn Jar bei Kiew ermordeten Deutsche mit Hilfe ukrainischer Polizisten am 29. und 30. September 1941 mehr als dreiunddreißigtausend Juden.
+> Erfunden sind Priebe, Krohn, Doktor Ohlsen, Ostap, Brodskaja, Gluschko, sein Tango und dein Weg über das Feld.
+` },
+{ id: 'willi_lautsprecher', art: 'fest', zeit: '1944-02-12..1944-11', bei: 'bao44', wenn: '!war.zweihundert', t: `
 @ front nacht | landser ml hebt barhaupt angst | rotarmist l | du r
 > Du stehst mit einem Lautsprecher vor den deutschen Gräben und sagst ihnen, dass der Krieg verloren ist. Eine Stimme von drüben fragt, ob du der Hannes seist, der den Fokker auf den Rücken gelegt habe. Dann kommt lange nichts. Dann kommt einer herüber, die Hände oben, neunzehn Jahre alt, mit einem Brief von einem, der sich nicht getraut hat.
 ?? Hinter ihm bewegt sich noch etwas im Graben. Was tust du?
