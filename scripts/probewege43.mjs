@@ -58,7 +58,15 @@ const nadler43 = (S, wie, tut = 'archiv') => {
   if (S.voll > .84 || S.voll > .5 && !q) return { neu: 1 }; if (S.span > .66) return { wisch: 1 }; if (q && q.z !== S.stecker) return { steck: q.z }; if (wie === 'faul') return {};
   if (S.zitter && S.nadel) E.halt = q ? 1 : 0; const soll = !!q && u > q.s.t - .3; if (soll && !S.nadel) return { nadel: 1, halt: 1 }; if (!soll && S.nadel && !S.zitter) return { nadel: 1 }; return E;
 };
+/* Ohne Ton: spielt, solange die Flak laut ist | trödelt | rührt nichts an | spielt in die Stille, sodass es Frau Krause oder Mahnke hört */
+const harmoniker43 = (S, wie, tut = 'sitzen') => {
+  if (S.endet || S.ph === 'abend' || S.ph === 'vor') return { weiter: 1 }; if (S.ph === 'tuer') return S.gew ? { weiter: 1 } : { tut };
+  const u = S.t - S.phT, L = S.D.laerm, n = S.D.lied[S.i]; if (!n) return {}; const pause = { gut: .2, langsam: .85, krause: .2, frech: .2, mahnke: .2 }[wie] ?? .3; if (S.bi_ !== S.i) { S.bi_ = S.i; S.bt_ = S.t; }
+  if (S.t - S.bt_ < (S.ph === 'ohne' ? .12 : pause)) return {}; if (S.ph === 'ohne' || S.ton) return { ton: n.k }; const lang = n.l * .42 + .05, laut = L(u) > .55 && L(u + lang) > .55;
+  if (wie === 'still') return {}; if (wie === 'krause' && u < 14 && S.kra < 1.2) return { ton: n.k }; if (wie === 'frech' && u > 15 || wie === 'mahnke' && u > 33) return { ton: n.k }; return laut ? { ton: n.k } : {};
+};
 export const hand43 = () => ({
+  harmonika44: { gut: { soll: ['ganz'], w: [], f: S => harmoniker43(S, 'gut') }, krause: { soll: ['ganz'], w: ['harmonika_krause'], f: S => harmoniker43(S, 'krause') }, langsam: { soll: ['halb'], w: [], f: S => harmoniker43(S, 'langsam') }, ruehrt: { soll: ['still'], w: [], f: S => harmoniker43(S, 'still') }, gedeckt: { soll: ['klopft'], w: ['harmonika_gedeckt', 'harmonika_krause'], f: S => harmoniker43(S, 'frech') }, kreide: { soll: ['klopft'], w: ['harmonika_kreide'], f: S => harmoniker43(S, 'mahnke') }, choral: { soll: ['klopft'], w: ['harmonika_choral'], f: S => harmoniker43(S, 'mahnke', 'choral') }, fenster: { soll: ['klopft'], w: ['harmonika_fenster'], f: S => harmoniker43(S, 'mahnke', 'fenster') } },
   nadel44: { brav: { soll: ['rakete'], w: ['nadel_rakete'], f: S => nadler43(S, 'brav') }, kowno: { soll: ['kaunas'], w: ['nadel_kaunas', 'nadel_archiv'], f: S => nadler43(S, 'kowno') }, beide: { soll: ['beide'], w: ['nadel_gehoert', 'nadel_tuer'], f: S => nadler43(S, 'beide', 'tuer') }, faul: { soll: ['nichts'], w: ['nadel_gehoert', 'nadel_abschrift'], f: S => nadler43(S, 'faul', 'abschrift') } },
   dreissig44: { uebt: { soll: ['viele', 'wenige'], w: ['dreissig_gemeldet', 'dreissig_viele', 'dreissig_polczyk'], f: S => dreier43(S, 'uebt') }, motor: { soll: ['viele', 'wenige'], w: ['dreissig_motor', 'dreissig_ertappt'], f: S => dreier43(S, 'motor') }, befehl: { soll: ['wenige', 'keiner', 'viele'], w: ['dreissig_alle', 'dreissig_vordruck'], f: S => dreier43(S, 'befehl') } },
 });

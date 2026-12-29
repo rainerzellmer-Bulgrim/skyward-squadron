@@ -44,7 +44,7 @@ fakten: {
   mitja_wieder: 'Du hast den Rotarmisten von Cholm in Berlin wiedergesehen.',
   zucker_gesagt: 'Du hast einer Frau aus Leningrad gesagt, dass du am 8. September 1941 über ihrer Stadt warst.', zucker_weg: 'Du hast einer Frau aus Leningrad gesagt, du seist im Osten gewesen.', lettau_zahl: 'In Lettaus Buch steht eine Fußnote mit deiner Frage.', hoffer_gast: 'Hoffer, der Leutnant mit dem Brot, hat nach zwölf Jahren Gefangenschaft bei dir gewohnt.',
   pjotr_bleibt: 'Pjotr hat sich 1946 bei euch vor der Rückführung versteckt.', pjotr_fort: 'Pjotr ist 1946 mit dem Zug in die Sowjetunion zurückgefahren, mit deinen Handschuhen.', liste_gesagt: 'Du hast der Mutter von Werner Fromm gesagt, dass er nicht wiederkommt.', rauch_rand: 'In einigen Exemplaren von Skorzenys Erinnerungen steht am Rand, wie es war.',
-  nadel_gesagt: 'Du hast Arnold erzählt, was Kessenich über den Zug aus Breslau gesagt hat.', nadel_wetter: 'Du hast Arnold gesagt, in Zimmer 7 sei es nur um das Wetter gegangen.', nadel_koblenz: 'Du bist mit Arnold nach Koblenz gefahren, und er hat Kessenich gefragt.', nadel_bleibt: 'Du hast Arnold geraten, nicht zu Kessenich zu fahren. Er ist allein gefahren.',
+  harmonika_aelter: 'In der Dorfkirche von Britz haben sie auf eine Melodie zwei Texte gesungen, und du hast es dem Mann davor erklärt.', harmonika_zugedeckt: 'In der Dorfkirche von Britz hast du Achim noch einmal versteckt, ohne es zu wollen.', harmonika_selbst: 'Achim hat in der Dorfkirche von Britz selbst geantwortet, was er da singt.', nadel_gesagt: 'Du hast Arnold erzählt, was Kessenich über den Zug aus Breslau gesagt hat.', nadel_wetter: 'Du hast Arnold gesagt, in Zimmer 7 sei es nur um das Wetter gegangen.', nadel_koblenz: 'Du bist mit Arnold nach Koblenz gefahren, und er hat Kessenich gefragt.', nadel_bleibt: 'Du hast Arnold geraten, nicht zu Kessenich zu fahren. Er ist allein gefahren.',
   telefon_punkt: 'Mückenhaupt hat von deiner Küche aus die Eltern der anderen angerufen.', telefon_still: 'Du hast Mückenhaupt geraten, die Eltern der anderen nicht anzurufen.', telefon_mutter: 'Du hast der Mutter von Mückenhaupt erzählt, dass er auf ihrem Telefonbuch saß.', telefon_wahr: 'Du hast der Mutter von Mückenhaupt gesagt, dass es zu wenig war und dass du es gewusst hast.', polczyk_papier: 'Du hast Polczyk ein Papier geschrieben, damit er in Schottland bleiben darf.', polczyk_bruder: 'Der Bruder von Polczyk war bei dir, in englischer Uniform.',
   halina_feuer: 'Halinas Feuerzeug liegt bei dir.', karte_gelesen: 'Der Navigator, der Lenes Haus kannte, hat bei ihr in der Küche gesessen.',
   klopse: 'Lorenz hat dir das Rezept für Königsberger Klopse gesetzt. Kapern erst zum Schluss.',
@@ -2666,6 +2666,29 @@ kahlev46: Hat er einen Fehler gemacht, Herr Wieland?
 ?> Er sieht dich lange an. Dann faltet er den Brief, sehr genau, auf den alten Kanten. „Das werde ich meiner Frau nicht sagen“, sagt er. „Aber ich danke Ihnen, dass Sie es mir sagen.“ Unten im Hof steht er noch eine Weile und sucht etwas in seinen Taschen, das er nicht findet.
 ? „Nein. Es war die Maschine. Sie zieht nach links.“ {luegen +1, gerettet +1}
 ?> „Die Maschine“, sagt er. Er atmet aus, und erst jetzt merkst du, dass er es seit der Haustür nicht getan hat. „Sie glauben nicht, was Sie meiner Frau damit geben.“ Du glaubst es. Das ist das Schlimme daran.
+` },
+{ id: 'harmonika46', ort: 'Berlin', art: 'folge', zeit: '1946-12-20..1949-12', held: 'alle', wenn: 'war.schutzbrief & !bei.haft & !bei.fern', t: `
+# Zwei Texte
+@ kirche | krause43 l nah | achim46 m nah barhaupt | du r nah mantel barhaupt
+> Die Postkarte ist in einer alten, steilen Schrift geschrieben: Dorfkirche Britz, Sonntag um zehn, saubere Schuhe. Krause. In all den Freitagen am Zaun hat sie dir nie ein Wort geschrieben. Jetzt sitzt sie in der dritten Reihe, über achtzig, sehr gerade. Neben ihr dreht ein junger Mann seine Mütze in den Händen, weil er nicht weiß, ob man sie hier aufbehält. Es ist Achim.
+{wenn harmonika_fort}> Er war bei der Buchbinderin in Moabit, bis das Haus nicht mehr stand, und danach noch bei vier anderen. Die Mundharmonika hat er durch alle fünf Verstecke getragen. Seinen Vater hat er auf einer Liste gefunden. Mehr sagt er dazu nicht.
+{wenn !harmonika_fort}> Er ist bis zum Ende in der Laube geblieben, auch als du schon fort warst. Freitags kam die Kanne. Seinen Vater hat er auf einer Liste gefunden. Mehr sagt er dazu nicht.
+> [held = lene ? Dann summt das Holz der Bank unter deiner Hand, tief und lang. Die Orgel. Achim hebt den Kopf, und du liest es ihm von den Lippen. | Dann setzt die Orgel ein, und Achim hebt den Kopf.]
+achim46: Das ist doch unseres.
+krause43: Nun freut euch, lieben Christen g’mein. Das ist auch unseres. Was glaubst du, warum ich damals wach geblieben bin?
+@ kirche | krause43 l nah ruft | achim46 m nah barhaupt ruft | herr r barhaupt ernst
+> Die Gemeinde steht auf und singt. Achim steht auch auf. Es sind dieselben Töne, aber er singt einen anderen Text dazu, erst leise, dann nicht mehr. Der Mann vor euch dreht sich um. Was singt der da, fragt er dich.
+?? Was sagst du dem Mann?
+? „Dasselbe wie Sie. Nur der Text ist älter.“ {harmonika_aelter, ruf_grund +1}
+?> Er sieht in sein Gesangbuch, als müsste es dort stehen. Dort steht eine Jahreszahl, 1523. Er klappt es zu und singt den nächsten Vers auswendig, mit dem Rücken zu euch und leiser als vorher.
+? Nichts. Du [held = lene ? schlägst das Buch auf und stellst dich zwischen die beiden. | singst selbst mit, laut, den Text aus dem Buch.] {harmonika_zugedeckt, nerven +1}
+?> [held = lene ? Du bist schmal, aber es reicht, der Mann sieht nur noch dich. | Es reicht, der Mann hört nur noch dich.] Erst draußen fällt dir auf, was du da gemacht hast. Du hast ihn wieder versteckt.
+? Du siehst Achim an. Er kann selbst antworten. {harmonika_selbst}
+?> „Dasselbe wie Sie“, sagt Achim. „Ich war bloß eine Weile leise.“ Der Mann dreht sich nach vorn. Bis zum Ende des Gottesdienstes sieht er sich nicht mehr um, und beim Hinausgehen hält er Achim die Tür auf und sieht dabei auf den Boden.
+@ friedhof | krause43 l ohr | achim46 m | du r mantel
+> Auf dem Kirchhof holt Achim die Mundharmonika aus der Manteltasche. Es ist kein Flugzeug am Himmel. Er spielt es zum ersten Mal bei Tageslicht und in die Stille hinein, und beim ersten Ton zieht er noch den Kopf ein.
+> Frau Krause hält die Hand hinters Ohr.
+krause43: Lauter.
 ` },
 { id: 'stimme50', ort: 'Berlin', art: 'folge', zeit: '1949-04..1952', wenn: 'held = hannes & hannes.lebt & war.nadel & !bei.haft & !bei.fern', t: `
 # Zimmer 7

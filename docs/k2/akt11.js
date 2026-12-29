@@ -25,6 +25,8 @@ fakten: {
   nebel_beide: 'Du hast im Dezember 1943 mit Radeke im Nebel nach einem Landeplatz gesucht.', nebel_allein: 'Du hast Radeke im Dezember 1943 springen lassen und bist allein in den Nebel gegangen.', nebel_sprung: 'Du bist im Dezember 1943 über dem Nebel mit dem Fallschirm ausgestiegen.', nebel_see: 'Du hast deine Maschine in einen See fliegen lassen, damit sie niemandem auf das Dach fällt.', nebel_radeke: 'Radeke ist dir in den Nebel gefolgt und nicht angekommen.', wilde_sau_namen: 'Du hast 1943 neunundzwanzig Namen unter einen Bericht gesetzt.',
   edna_gelesen: 'Du hast im März 1944 den Namen „Edna May“ an einem Bomber gelesen.', edna_flaeche: 'Du hast der „Edna May“ in die Fläche geschossen. Sechs von sieben sind ausgestiegen.', edna_rumpf: 'Du hast der „Edna May“ in die Mitte geschossen.', edna_lass: 'Du hast die „Edna May“ nach Hause fliegen lassen.', edna_zettel: 'Du hast einen Zettel mit dem Namen „Edna May“ und einer Uhrzeit aufgehoben.', edna_grab: 'Durch deinen Zettel hat ein Grab bei Gießen einen Namen bekommen.',
   schwein_werfer: 'Du hast bei Schweinfurt Raketen in einen Bomberpulk geschossen.', schwein_vorn: 'Du hast deinen Schwarm bei Schweinfurt von vorn in die Bomber geführt.', schwein_hinten: 'Du hast deinen Schwarm bei Schweinfurt von hinten in die Bomber geführt.', schwein_zilken: 'Zilken ist an seinem vierten Tag brennend abgesprungen.', schwein_schuss: 'Du hast auf einen Bomber geschossen, der die Räder ausgefahren hatte.', schwein_raeder: 'Du bist neben einem Bomber hergeflogen, der die Räder ausgefahren hatte, bis alle draußen waren.',
+  harmonika_krause: 'Frau Krause von nebenan hat Weihnachten 1943 gehört, wie in der Laube jemand Mundharmonika spielt, und nichts gesagt.', harmonika_kreide: 'Mahnke hat an die Tür der Laube ein Kreuz aus Kreide gemacht.', harmonika_gedeckt: 'Frau Krause hat Mahnke gesagt, sie habe selbst gesungen.', harmonika_choral: 'Achims Lied zu Chanukka ist in der Bombennacht für Mahnke zu einem Choral von Luther geworden.', harmonika_fenster: 'Achim hat eine Bombennacht lang bei Frau Krause gesessen, und keiner von beiden hat etwas gesagt.',
+  harmonika_bleibt: 'Achim ist in der Laube in Britz geblieben, und freitags stand Suppe am Zaun.', harmonika_fort: 'Du hast Achim an Heiligabend 1943 zu einer Buchbinderin nach Moabit gebracht.', harmonika_dank: 'Achim hat Frau Krause das vierte Stück der Kerze in die Suppenkanne gelegt.',
   nadel_gehoert: 'Der Mann im Keller von Trent Park hat gehört, was Kessenich dir über den Zug aus Breslau erzählt hat.', nadel_kaunas: 'Was Kessenich über Kowno erzählt hat, liegt in London auf einer Schallplatte.', nadel_rakete: 'Von welchem Bahnhof die Raketen auf London kamen, hat der Mann im Keller mitgeschnitten.', nadel_zement: 'Auf einer Platte in London erzählt ein Kapitän von den Häftlingen, die in Farge Zement tragen, bis sie umfallen.', nadel_archiv: 'Die Aussage über den Zug aus Breslau liegt in einem Schrank, der geheim ist.', nadel_abschrift: 'Sergeant Arnold hat Kessenichs Worte abgeschrieben und im Schuh aus dem Haus getragen.', nadel_tuer: 'Sergeant Arnold ist aus dem Keller heraufgekommen, um Kessenichs Gesicht zu sehen.', nadel_nein: 'Du hast Kessenich gesagt, dass es nicht unter euch bleibt.', nadel_lampe: 'Du hast Kessenich auf die Lampe hingewiesen.', nadel_salz: 'Du hast mit Kessenich weiter gefrühstückt.',
   dreissig_viele: 'Im Herbst 1944 hatten sechs Neue in deiner Gruppe dreißig Stunden Benzin. Im November lebten noch mindestens vier.', dreissig_wenige: 'Von den sechs Neuen im Herbst 1944 waren im November nur noch wenige da.', dreissig_keiner: 'Von den sechs Neuen im Herbst 1944 lebte im November keiner mehr.', dreissig_gemeldet: 'Du hast der Division gesagt, warum du weniger Maschinen meldest, als befohlen war.', dreissig_motor: 'Du hast der Division Motorschäden gemeldet, die es nicht gab, damit die Neuen nicht fliegen mussten.', dreissig_ertappt: 'Ein Prüfer hat sich deine Motorschäden angesehen und keine gefunden.', dreissig_alle: 'Du hast die Neuen losgeschickt, weil es befohlen war.', dreissig_polczyk: 'Der Gefreite Polczyk aus Kattowitz hat den Herbst 1944 überlebt.', dreissig_mueck: 'Der Gefreite Mückenhaupt, der auf dem Telefonbuch von Dortmund saß, hat den Herbst 1944 überlebt.', dreissig_zahl: 'Du hast den Eltern geschrieben, wie viele Übungsstunden ihr Sohn hatte.', dreissig_vordruck: 'Den Eltern der gefallenen Neuen hast du den Vordruck geschickt.',
   gej_flak: 'Die eigene Flak hat dich im Mai 1944 getroffen.', gej_deckt: 'Du hast deinen Rottenflieger im Mai 1944 beim Landen gedeckt.', gej_zuerst: 'Du bist im Mai 1944 vor deinem Rottenflieger gelandet.', gej_kahle: 'Kahle ist im Mai 1944 in einem Kohlfeld gelandet.', gej_kahle_tot: 'Kahle ist im Mai 1944 beim Landen abgeschossen worden.', gej_bahn: 'Du bist im Mai 1944 auf einer Autobahn gelandet.', gej_lockt: 'Du hast drei Mustangs hinter dir hergezogen, damit dein Rottenflieger landen kann.',
@@ -145,6 +147,16 @@ einsaetze: { // Einsätze am Akt: Schreibweise in 01.js
     { g: 1, aus: 'wenige', w: 'dreissig_wenige, dreissig_motor, dreissig_ertappt, dreissig_alle, dreissig_mueck, dreissig_vordruck', zahl: { leben: 3, geuebt: 12 }, t: 'Zwölf Stunden verübst du mit den Neuen, und der Division meldest du dafür Motorschäden. Beim dritten Motorschaden schickt sie einen Ingenieur mit einem Stethoskop. Er hört sich alles an und bleibt am Startplatz stehen, bis sechs Maschinen in der Luft sind. Drei kommen zurück. Für die anderen gibt es einen Vordruck.' },
     { g: 1, aus: 'wenige', w: 'dreissig_wenige, dreissig_alle, dreissig_polczyk, dreissig_vordruck', zahl: { leben: 1, geuebt: 4 }, t: 'Die Division befiehlt vier Maschinen, dann fünf, dann sechs, und du meldest vier, dann fünf, dann sechs. Zum Üben bleiben vier Stunden, alle in der ersten Woche. Im November sitzt von den Neuen noch einer am Tisch. Er heißt Polczyk und sieht sich um, sogar beim Essen.' },
     { g: .7, aus: 'keiner', w: 'dreissig_keiner, dreissig_alle, dreissig_vordruck', zahl: { leben: 0, geuebt: 0 }, t: 'Jede Stunde Benzin geht in den Einsatz, genau wie befohlen. Am 2. November fliegen die letzten beiden, mit halb leeren Tanks. In der Baracke liegt danach ein Telefonbuch von Dortmund auf einem Bett. Du unterschreibst den sechsten Vordruck, und im Kasten liegen noch genug.' } ] },
+  harmonika44: { modul: 'flug', n: 'Ohne Ton', art: 'Werkbank', wahl: ['Mit Achim zusammen auf den Lärm warten.', 'Nur erzählen lassen, wie die Nacht war.'], laedt: 'Zehn Löcher, siebenundvierzig Töne, und keiner darf sie hören …', probe: { stn: 'vers44' },
+    schluss: 'Im Leben von Hannes Wieland kommt diese Nacht am 23. Dezember 1943, wenn er in Berlin untergetaucht ist.', meldet: 'harmonika_krause harmonika_kreide harmonika_gedeckt harmonika_choral harmonika_fenster', raffer: [
+    { g: 1, aus: 'ganz', w: '', zahl: { toene: 47, laut: 1 }, t: 'Um vier Uhr früh ist die Flak so laut, dass man sein eigenes Wort nicht hört. Achim spielt nur, solange es kracht, und hält den Atem an, wenn es still wird. Die letzte Zeile spielt er unter der Entwarnung, die eine Minute lang über der ganzen Stadt heult. Es sind siebenundvierzig Töne, und draußen hat sie keiner gehört.' },
+    { g: 1, aus: 'ganz', w: 'harmonika_krause', zahl: { toene: 47, laut: 14 }, t: 'Um vier Uhr früh ist die Flak so laut, dass man sein eigenes Wort nicht hört. Achim spielt, solange es kracht. Einmal ist er zu früh dran, und zwei Töne stehen ganz allein in der Nacht. Er spielt das Lied trotzdem zu Ende. Nebenan geht danach leise ein Fenster zu.' },
+    { g: .8, aus: 'halb', w: '', zahl: { toene: 31, laut: 2 }, t: 'Achim spielt nur, solange die Flak lauter ist als er. Er ist vorsichtig, und die Pausen sind lang. Als die Flugzeuge abfliegen, ist er in der vierten Zeile. Den Rest hat er im Kopf, sagt er, da sei er sowieso schöner.' },
+    { g: .4, aus: 'still', w: '', zahl: { toene: 0, laut: 0 }, t: 'Achim hat die Mundharmonika die ganze Nacht an den Lippen. Es blitzt, es kracht, das Glas auf dem Tisch wandert bis zur Kante. Er spielt nicht. „Nächstes Mal“, sagt er, als es still ist.' },
+    { g: .5, aus: 'klopft', w: 'harmonika_krause, harmonika_gedeckt', zahl: { toene: 26, laut: 45 }, t: 'Achim kommt zu früh wieder herein, und Mahnke steht vor der Tür. Ihr rührt euch nicht. Da geht nebenan eine Tür. „Das bin ich, Mahnke“, sagt Frau Krause. „Ich singe, wenn ich Angst habe.“ Sie sagt ihm auch noch, wie der Choral heißt und dass er ihn natürlich nicht kennt.' },
+    { g: .4, aus: 'klopft', w: 'harmonika_kreide', zahl: { toene: 21, laut: 5 }, t: 'Achim spielt in eine Pause hinein, und auf dem Weg ist Mahnke. Er klopft dreimal. Ihr sitzt im Dunkeln und atmet nicht. Nach einer Weile kratzt etwas über das Holz, dann geht er. Bei Tageslicht ist an der Tür ein Kreuz aus Kreide.' },
+    { g: .5, aus: 'klopft', w: 'harmonika_choral', zahl: { toene: 23, laut: 5 }, t: 'Achim spielt in eine Pause hinein, und Mahnke klopft. Das Lied ist nicht mehr zu verstecken, also bekommt es einen anderen Text, den aus der Kirche. Mahnke hört sich eine Strophe an. „Ausgebombt?“, fragt er durch die Tür. Nach den Feiertagen will er einen Schein sehen.' },
+    { g: .4, aus: 'klopft', w: 'harmonika_fenster', zahl: { toene: 21, laut: 6 }, t: 'Achim spielt in eine Pause hinein, und Mahnke klopft. Der Junge klettert hinten hinaus und steht im Grünkohl. Nebenan geht ein Fenster auf und bleibt offen, ohne dass jemand etwas sagt. Den Rest der Nacht sitzt er auf Frau Krauses Bett, unter einem Federbett, das nach Äpfeln riecht.' } ] },
   nadel44: { modul: 'flug', n: 'Die Nadel', art: 'Werkbank', wahl: ['Den Kopfhörer aufsetzen.', 'Nur erzählen lassen, was auf den Platten ist.'], laedt: 'Vier Zimmer, ein Kopfhörer, eine Nadel. Was sie nicht schneidet, hat keiner gesagt …', probe: { stn: 'abh' },
     schluss: 'Im Leben von Hannes Wieland beginnt diese Geschichte am 8. September 1944, wenn er in Trent Park gefangen sitzt.', meldet: 'nadel_gehoert nadel_kaunas nadel_rakete nadel_zement nadel_archiv nadel_abschrift nadel_tuer', raffer: [
     { g: .7, aus: 'beide', w: 'nadel_gehoert, nadel_kaunas, nadel_rakete, nadel_zement, nadel_tuer', zahl: { platten: 9, worte: 210 }, t: 'In der dritten Nacht reden zwei auf einmal. Im Billardraum sagt einer, von welchem Bahnhof die Raketen kommen. In Zimmer 7 erzählt einer von einem Zug aus Breslau. Arnold steckt um, hin und her, und bekommt von beidem genug. Danach geht er zum ersten Mal die Treppe hinauf und sieht nach, wie der Mann aussieht.' },
@@ -1604,14 +1616,57 @@ lene: Worauf wartest du?
 > Wo Häuser aneinanderstanden, gab es im Luftschutzkeller einen Durchbruch zum Nachbarn, nur dünn zugemauert, damit man ihn im Ernstfall einschlagen konnte. Eine Kerze auf dem Türrahmen zeigte, ob noch genug Luft da war; drei Kerzen in drei Höhen sind unsere Vereinfachung. Zwangsarbeitern aus der Sowjetunion verbot eine Ordnung vom September 1942 den Schutzraum.
 > Das Haus, Herr Kalinke, der Luftschutzwart, Olena und diese Nacht sind erfunden. Rund 15.000 gehörlose Menschen wurden zwischen 1933 und 1945 zwangsweise unfruchtbar gemacht, viele hatte die eigene Schule gemeldet.
 ` },
-{ id: 'schutzbrief', zeit: '1943-07..1944-12', held: 'alle', bei: 'versteck', wenn: 'versteckt >= 1', gew: 1, t: `
-@ stube nacht | junge_ l sitzt | du r
-> Ein Kohlkopf für drei, eine Kerze für die ganze Laube. Unter den Dielen ist ein Loch, darin schläft am Tag ein Junge, der hier nicht sein darf. Er hat eine Mundharmonika und darf nicht spielen. Er hält sie an die Lippen und bläst nicht hinein.
-?? Er hat seit vier Monaten keinen Ton gespielt. Wie hilfst du ihm?
-? Ihn spielen lassen, während die Bomben fallen. Da hört es niemand. {gerettet +1, ruf_grund +1, nerven -1}
-?> Er spielt ein Kinderlied, während die Flak schießt und die Fensterläden klappern. Du bewegst die Lippen mit.
-? Ihm Papier geben, damit er aufschreibt, was er spielen wird. {gerettet +1, wissen +1}
-?> Am Ende sind es neunzehn Lieder, der Reihe nach, mit Pausen zum Klatschen.
+{ id: 'schutzbrief', art: 'fest', zeit: '1943-12-23', held: 'alle', bei: 'versteck', t: `
+# Ohne Ton
+@ scheune nacht +tisch | achim43 l | du r mantel +kerze
+> Unter den Dielen der Laube ist ein Loch, und darin wohnt seit August ein Junge. Achim ist dreizehn. Sein Vater hat ihn mit einem Rucksack und einer Mundharmonika bis an den Zaun gebracht, ist umgekehrt und wurde zwei Straßen weiter angehalten. Mehr weiß Achim nicht, und er fragt auch nicht.
+> Er spielt jeden Tag eine Stunde. Er bläst nur nicht hinein. Nebenan wohnt Frau Krause, eine alte Frau, die euch nie gegrüßt hat, und auf dem Weg geht Mahnke, der in dieser Kolonie den Obmann macht.
+achim43: Heute ist das dritte Licht. Da haben wir immer gesungen.
+> Es gibt eine Kerze. Die nächste Nacht gehört ihm. Du stehst darin nur am Fenster.
+! harmonika44
+:ganz
+-> morgen
+:halb
+-> morgen
+:still
+-> morgen
+:klopft
+-> morgen
+:morgen
+@ dorf | du mr nah mantel haelt +kanne
+{wenn hier.harmonika_kreide}> Bei Tageslicht siehst du das Kreuz an der Tür. Mahnke zeichnet so die Lauben an, die sich nach den Feiertagen einer ansehen soll. Er sitzt jetzt beim Frühstück, und das Frühstück dauert an Heiligabend länger.
+{wenn hier.harmonika_choral | hier.harmonika_fenster}> Nach den Feiertagen will Mahnke einen Schein sehen, auf dem steht, dass du ausgebombt bist. Das sind vier Tage. Es gibt Leute, die für ein Pfund Butter solche Scheine schreiben. Du hast kein Pfund Butter.
+{wenn hier.harmonika_krause | hier.harmonika_fenster}> Am Zaun steht eine Kanne Suppe, in ein Tuch gewickelt. Darin stecken zwei Löffel, ein großer und ein kleiner. Frau Krause ist nirgends zu sehen. Sie weiß also nicht nur, dass hier jemand ist, sie weiß auch, wie viele.
+{wenn !hier.harmonika_krause & !hier.harmonika_fenster}> Am Zaun steht eine Kanne Suppe, in ein Tuch gewickelt. Ein Löffel steckt darin. Frau Krause ist nirgends zu sehen. Vielleicht stellt sie an Heiligabend jedem etwas hin. Vielleicht hat sie bei der letzten Bombe den Feuerschein gesehen und dahinter, am Spalt, dein Gesicht.
+achim43: Ist das gut oder schlecht?
+?? Jemand weiß von euch. Was machst du mit der Kanne?
+? Die Suppe essen und hierbleiben. {harmonika_bleibt, gerettet +1, ruf_grund +1} -> bleibt
+? Achim noch heute woanders hinbringen. {harmonika_fort, gerettet +1, nerven +1} -> fort
+? Die Kanne leer zurückstellen und etwas hineinlegen. {harmonika_dank, gerettet +1, nerven -1} -> dank
+:bleibt
+@ scheune nacht | achim43 l | du r sitzt mantel
+> Ihr esst zu zweit aus der Kanne, bis der Boden kommt. Es ist Erbsensuppe, und unten liegt ein Stück Speck, das keiner von euch allein essen will.
+{wenn hier.harmonika_kreide}> Das Kreuz wischst du mit dem Ärmel ab. Am nächsten Morgen ist es wieder da, und du wischst es wieder ab. Beim dritten Mal kommt es nicht mehr. An Mahnkes Zaun hat jemand einen Zettel gesteckt, in alter, steiler Schrift: Das da drüben ist Familie. Krause.
+{wenn hier.harmonika_choral | hier.harmonika_fenster}> Mahnke kommt am 28. Dezember nicht. An seinem Zaun steckt ein Zettel, in alter, steiler Schrift: Das da drüben ist Familie, ausgebombt in Köpenick. Krause. Du hast bis dahin nicht gewusst, dass ihr verwandt seid.
+> Von da an steht jeden Freitag eine Kanne am Zaun. Geredet wird darüber nicht.
+-> nachwort
+:fort
+@ strasse | achim43 m geht | du mr geht mantel
+> Du bringst ihn noch am Vormittag durch die halbe Stadt, zu einer Buchbinderin in Moabit, die eine Kammer hinter dem Papierlager hat. Heiligabend ist gut dafür, alle tragen Pakete und keiner sieht hoch. Im Zug legt er die Mundharmonika an die Lippen, ohne zu blasen, und eine Frau gegenüber sagt: Spiel doch, Junge.
+> Er schüttelt den Kopf. Die Kanne stellst du abends allein zurück. Am nächsten Freitag steht wieder eine da, mit einem Löffel.
+-> nachwort
+:dank
+@ dorf abend | krause43 l haelt +kanne | du mr weit mantel
+> Hineinlegen kann man nicht viel. Achim nimmt das vierte Stück der Kerze, das, mit dem man die anderen anzündet, und wickelt es in das Tuch. Als es dunkel wird, holt Frau Krause die Kanne. Sie macht das Tuch auf, sieht es lange an und steckt es ein.
+> Am Abend steht hinter ihrer Verdunkelung ein Licht. Man sieht es nur, wenn man weiß, wo der Spalt ist. Am nächsten Freitag steht wieder eine Kanne am Zaun. Geredet wird darüber nicht.
+-> nachwort
+:nachwort
+{dann folge harmonika46 1946-12-20..1949-12}
+= druck
+# Was davon stimmt
+> „Maos Zur“ ist das Lied zu den Lichtern von Chanukka. Seine bekannteste Melodie war im 15. Jahrhundert ein deutsches Volkslied. Luther machte daraus einen seiner ersten Choräle, „Nun freut euch, lieben Christen g’mein“, und die Juden in Deutschland sangen darauf ihr Lied. Seitdem gehört sie beiden. Die Griffe in dieser Nacht sind die einer gewöhnlichen Mundharmonika in C.
+> 1943 fiel das dritte Licht auf den 23. Dezember. Kurz nach Mitternacht starteten in England 379 Bomber nach Berlin.
+> In Berlin tauchten mehrere Tausend Juden unter, um den Deportationen zu entgehen. Die meisten wurden verraten oder gefasst, etwa 1.700 erlebten dort das Ende des Krieges. Einer von ihnen war Hans Rosenthal, den später jeder aus dem Fernsehen kannte. Er lebte ab März 1943 in einer Laube in Lichtenberg, versorgt von drei Frauen, und konnte nur nachts hinaus, wenn Fliegeralarm war. Achim, Frau Krause, Mahnke und die Laube in Britz sind erfunden.
 ` },
 { id: 'gasse', art: 'fest', zeit: '1944-08-24..1944-09-10', bei: 'aeu', held: 'alle', t: `
 @ strasse | frau ml sitzt traurig | poilu l +schere zorn schieber | ami 72 weit helm | du r

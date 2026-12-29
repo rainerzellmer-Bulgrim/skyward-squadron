@@ -79,7 +79,7 @@ const BEINE = ['steht', 'geht', 'sitzt', 'kniet'], GROESSE = ['nah', 'halb', 'we
 /* Bildangabe lesen. wer(name) löst Rollen auf */
 function liesBild(t, wer = p => p) {
   const teile = t.split('|').map(x => x.trim().split(/\s+/)), [o, ...rest] = teile, b = { ort: o[0], t: {}, vorn: [], hoch: 0, leute: [], sachen: [], fehler: [] };
-  if (!ORTE[b.ort]) b.fehler.push('Ort ' + b.ort); for (const q of o.slice(1)) if (q === 'mondlos') b.t.mond = 0; else if (WETTER.includes(q)) b.t[q] = 1; else if (q[0] === '+' && VORN[q.slice(1)]) b.vorn.push(q.slice(1)); else if (q === 'hoch') b.hoch = 1; else if (q === 'flach') b.hoch = -1; else b.fehler.push('Ort: ' + q);
+  if (!ORTE[b.ort]) b.fehler.push('Ort ' + b.ort); for (const q of o.slice(1)) if (q === 'mondlos') { b.t.mond = 0; b.t.nacht = 1; } else if (WETTER.includes(q)) b.t[q] = 1; else if (q[0] === '+' && VORN[q.slice(1)]) b.vorn.push(q.slice(1)); else if (q === 'hoch') b.hoch = 1; else if (q === 'flach') b.hoch = -1; else b.fehler.push('Ort: ' + q);
   for (const [n, ...w] of rest) {
     const zahl = w.filter(x => /^-?\d+$/.test(x)).map(Number);
     if (SACHE[n] || FLUG[n]) { const s = { n, x: zahl[0] ?? 50, y: zahl[1] ?? 80 }; for (const q of w) { const m = q.match(/^([sgrnh])(-?\d+)$/); if (m) s[{ s: 's', g: 'gier', r: 'roll', n: 'nick', h: 'hoch' }[m[1]]] = +m[2]; else if (['boden', 'steht', 'brennt', 'kaputt', 'vorn', 'links'].includes(q)) s[q] = 1; else if (!/^-?\d+$/.test(q)) b.fehler.push(n + ': ' + q); } b.sachen.push(s); continue; }
