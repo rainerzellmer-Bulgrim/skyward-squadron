@@ -6,7 +6,14 @@ function reichZeigen(S, dt) {
   if (S.flitter) flitterZeigen(S); kondZeigen(S, dt);
   if (S.werf?.length || S.werfspur) { const Z = [...(S.werf || []).map(q => [q.spur, 1, q]), ...(S.werfspur || []).map(q => [q.spur, lage(1 - (S.t - q.t) / 4, 0, 1)])]; g.lineCap = 'round'; for (const [P, a, q] of Z) { if (a <= 0) continue; let v = null; P.forEach(([x, y, h], i) => { const s = S2(x, y, h); if (v && s && s[2] > 4 && v[2] > 4) { g.strokeStyle = `rgba(236,230,214,${.5 * a * (.3 + .7 * i / P.length)})`; g.lineWidth = lage(260 / s[2], .8, 9); g.beginPath(); g.moveTo(v[0], v[1]); g.lineTo(s[0], s[1]); g.stroke(); } v = s; }); if (q) { const s = S2(q.x, q.y, q.h); if (s && s[2] > 4) { g.fillStyle = '#ffd9a0'; g.beginPath(); g.arc(s[0], s[1], lage(200 / s[2], 1.6, 6), 0, 7); g.fill(); } } } }
   if (D.schraeg && !p.boden && !p.bruch) spiegelZeigen(S); if (D.rakete && S.rk !== undefined && !p.bruch) { const u = S.rk; uhr(178, unten() - 48, 29, 100 * u, 0, 100, 25, 'T-STOFF', [0, 20]); }
+  if (D.rakete) raketenstrahl_(S, dt);
   if (D.werfer && S.werfn > 0 && !p.boden && S.auto.art === 'los') werfVisier(S);
+}
+/* Der Strahl des Raketenmotors: weißglühender Kern, Flamme mit Stoßkugeln, dahinter eine dicke weiße Fahne aus Wasserdampf */
+function raketenstrahl_(S, dt) {
+  const p = S.p, R = Math.random; if (!(p.an && p.kraft > 0 && S.rk > 0) || p.bruch || S.schnitt) return; const w = .35 + .65 * (S.gas || 0), v = bahn(p), P = b => { const [x, y, z] = weltBei(S, p, 0, b, -.95); return [S2(x, y, z), S2(x + Math.cos(p.k) * .5, y - Math.sin(p.k) * .5, z)]; };
+  for (const [b, r, c, al] of [[-4.9 - w, 1.2, '232,128,60', .34], [-4, 1, '246,176,92', .5], [-3.1, .8, '255,222,160', .75], [-2.5, .55, '255,250,238', 1]]) { const [o, q] = P(b); if (!o || !q) continue; const m = Math.max(1, Math.hypot(q[0] - o[0], q[1] - o[1]) * 2), rr = r * m * (.88 + .16 * Math.sin(A.uhr * 61 + b)) * (.6 + .4 * w), G = g.createRadialGradient(o[0], o[1], 0, o[0], o[1], rr); G.addColorStop(0, `rgba(${c},${al})`); G.addColorStop(.55, `rgba(${c},${al * .6})`); G.addColorStop(1, `rgba(${c},0)`); g.fillStyle = G; g.beginPath(); g.arc(o[0], o[1], rr, 0, 7); g.fill(); }
+  for (let i = 0; i < 2; i++) if (R() < dt * 70 * w) { const [x, y, z] = weltBei(S, p, (R() - .5) * .7, -9 - R() * 4, -1.9); auf_(1, () => teil(x, y, z, v[0] * .06 + (R() - .5) * 2, v[1] * .06 + (R() - .5) * 2, (R() - .5) * 2, 1, 5.5, 3 + R() * 2, [246, 243, 234], .62)); }
 }
 /* Eine brennende Stadt aus fünf Kilometern Höhe: ein Teppich aus Glut mit dunklen Straßen darin, darüber die Rauchsäule, unten rot */
 function esseTeile(S, o) {
