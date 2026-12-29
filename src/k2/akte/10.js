@@ -474,13 +474,17 @@ trent: { n: 'Trent Park', zeit: '1942-11..1943-06', ort: 'Cockfosters', bei: 'ha
 {wenn karam_gewarnt}> Seit du auf die Lampe gezeigt hast, reden die Herren im Haus nur noch über Tennis. Für alles andere gehen sie in den Garten, unter die alte Zeder. In der Zeder hängt auch eins. Das hast du keinem gesagt.
 englaender: Schöner Abend, nicht wahr? Bleiben Sie doch noch auf ein Glas.
 > Du bleibst auf ein Glas.` },
-ata43: { n: 'Air Transport Auxiliary', zeit: '1942-11..1943-06', ort: 'White Waltham', bei: 'england', tuer: 'Bei den Überführungsfliegern bleiben.', ruf: 'Bomber vom Werk zu den Plätzen bringen, von denen sie nach Deutschland starten.', dann: 'ruf_truppe +1', weiter: 'aeu', t: `
+ata43: { n: 'Air Transport Auxiliary', zeit: '1942-11..1943-06', ort: 'White Waltham', bei: 'england', tuer: 'Bei den Überführungsfliegern bleiben.', ruf: 'Bomber vom Werk zu den Plätzen bringen, von denen sie nach Deutschland starten.', dann: 'ruf_truppe +1', weiter: 'aeu maq', t: `
 @ flugplatz abend | spitfire 62 60 s130 boden steht | du l
 > Du bringst Lancasters zu Plätzen, von denen sie nach Hause fliegen. Zu dir nach Hause. [held.fliegt ? Einmal liegt im Schacht schon die Zielkarte: Berlin. | Einmal liegt auf deinem Tisch die Zielkarte: Berlin.]`, weg: `
 @ messe +tisch | englaender l +brief | du mr | frau r leder
 > Im Juni 1943 reden alle nur noch davon, wann es hinübergeht, und keiner davon, wohin genau. Man lässt dich in ein Büro kommen, in dem die Landkarte zugehängt ist.
 englaender: Wenn wir drüben sind, brauchen wir Leute, die Deutsch können und denen man trotzdem glaubt. Uniform, voller Sold. Sie wären der Erste in Ihrer Straße, der als Sieger nach Hause kommt.
-> Es sollte ein Scherz sein. Er merkt es selbst und schenkt dir Tee nach.` },
+> Es sollte ein Scherz sein. Er merkt es selbst und schenkt dir Tee nach.
+> Dann hebt er eine Ecke des Vorhangs. Darunter ist ein Stück Frankreich, ein Berg mit steilen Rändern, oben flach wie ein Tisch.
+englaender: Das hier steht in keiner Zeitung. Ein paar hundert junge Franzosen, die nicht nach Deutschland wollen. Sie möchten dort oben einmal eine Landebahn bauen. Es wäre gut, wenn einer dabei ist, der weiß, wie ihr landet.
+> Er meint mit „ihr“ die Deutschen. Er merkt es nicht.
+?? Was sagst du ihm?` },
 vers: { n: 'Fabrikaktion', zeit: '1942-11..1943-06', ort: 'Berlin', bei: 'berlin geheim helfer versteck', tuer: '[held = hannes ? Nach Berlin, in ein Werk. Und zu denen im Versteck. | Weiter verstecken, auch wenn es enger wird.]', ruf: 'Bald soll die Stadt „judenfrei“ sein, so nennen sie es. Wer noch hier ist, lebt hinter einer Wand wie deiner.', dann: 'ruf_grund +1', weiter: 'vers44 stab44 kz44', erbe: 'vers44', einstieg: 1, zuege: 3, t: `
 @ stube nacht +tisch | du ml
 > Der Winter ist lang, und die Marken reichen für [versteckt >= 1 ? einen Menschen weniger, als hier essen. | eine Person, wenn sie wenig isst.] Die Bomben sind schlimm für alle, aber wer sich versteckt, darf nicht mit den anderen in den Luftschutzkeller.`, weg: `

@@ -1730,7 +1730,7 @@ mitja45: Umdrehen!
 > Eine Bahnhofswirtschaft, der Zug hat Verspätung. Du bestellst ein Bier. Der Kellner stellt dir ein Glas Wasser hin.
 held: Ich hatte Bier bestellt.
 erwin48: Ich weiß. Sagen Sie noch einmal was.
-> Er ist dreiundzwanzig, höchstens, und hat eine Serviette über dem Arm. Er hat dich nicht gesehen damals, es war Neumond. Er hat dich gehört.
+> Er ist dreiundzwanzig, höchstens, und hat eine Serviette über dem Arm. Er hat dich nicht gesehen damals, es war stockfinster. Er hat dich gehört.
 erwin48: „Nur Durst.“ Ich erkenne Sie an dem D.
 > Er setzt sich, obwohl er das nicht darf. Er erzählt es schnell, als hätte er es oft erzählt: der Wald, die drei Flaschen, wie er sich umgedreht hat. Es ist eine gute Geschichte. Seine Mutter mag sie sehr, und seine Verlobte auch.
 erwin48: Ich erzähle immer nur die mit dem Wasser.
