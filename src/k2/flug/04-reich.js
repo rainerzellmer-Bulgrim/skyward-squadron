@@ -4,8 +4,9 @@
      rakete { s Sekunden Schub bei vollem Hebel, voll 2.05 so viel schwerer mit vollen Tanks, wagen 1 } Me 163: Der Treibstoff ist fast das halbe Gewicht. Sie wird beim Steigen leichter, dann ist Schluss, und den Rest segelt sie. wagen: Der Startwagen fällt auf Knopfdruck. Zu tief abgeworfen springt er zurück, wer ihn behält, hat keine Kufe zum Landen
      werfer { t Sekunden bis zum Zünder, r Meter } zwei Werfergranaten, 21 cm, beide auf einmal: Knopf WERFEN. Sie fliegen gerade in Richtung der Nase, der Fall ist eingerechnet, und zerlegen sich nach t Sekunden. Wer im Umkreis r fliegt, bekommt etwas ab und fällt aus dem Verband
      schraeg { wen [Namen] } Kanonen, die siebzig Grad nach oben zeigen (mg 'schraeg'): Man fliegt unter den Bomber, das Visier sitzt über dem Kopf. S.sm sagt, was gerade im Kreuz steht. Fläche trifft Tanks, Rumpf trifft Menschen und die Bomben, und dann fliegt der Schütze mit (bomben 1, solange er noch welche hat)
-     esse { x, y, r, sog, auf, boe } Feuersturm: sog m/s Wind zur Mitte hin, auf m/s Aufwind darüber
+     esse { x, y, r, sog, auf, boe } Feuersturm: sog m/s Wind zur Mitte hin, auf m/s Aufwind darüber, strom [x, y, Kurs, Höhe, Zahl] so viele Bomber ziehen dunkel davor vorbei
      dom { x, y, r, n, h } Lichtdom: n Scheinwerfer im Kreis, oben in h Metern treffen sie sich. Fängt niemanden, zeigt nur, wo der Platz ist
+     kond 1 (an einer fremden Maschine) zieht Kondensstreifen
      stoert [wer, …] deren Worte zerfallen, solange „stoer .5“ gilt (so viele Buchstaben fehlen)
    Wörter — tu: flitter 1|weg (Streifen aus Stanniol fallen) · stoer .5|weg · dom an|weg · werfer 1 (Rohre laden)|weg · rakete .6 (Rest im Tank)
      wann: brennschluss · rakrest .5 (weniger als so viel im Tank) · sprengnah 2 (so viele hat die Werfergranate erwischt) · unterihm name (du stehst schussgerecht darunter) */

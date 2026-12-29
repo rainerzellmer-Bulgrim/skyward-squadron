@@ -10,6 +10,7 @@ import { wege33, hand33, STN33 } from './probewege33.mjs';
 import { wege37, hand37, STN37 } from './probewege37.mjs';
 import { wege40, hand40, STN40 } from './probewege40.mjs';
 import { wege41, hand41, STN41 } from './probewege41.mjs';
+import { wege43, hand43, STN43 } from './probewege43.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const D = fileURLToPath(new URL('../src/k2/flug/', import.meta.url));
@@ -102,6 +103,7 @@ Object.assign(WEGE, wege26({ F, RAD, weit, gas, zu, runter, notfeld, neben, drue
 Object.assign(WEGE, wege33({ F, RAD, weit, gas, zu, runter, notfeld, neben, drueber, wirf, wegen, kampf }));
 Object.assign(WEGE, wege40({ F, RAD, weit, gas, zu, runter, heimkehr, notfeld, feldbei, neben, drueber, wirf, wegen, kampf }));
 Object.assign(WEGE, wege41({ F, RAD, weit, gas, zu, runter, heimkehr, notfeld, feldbei, neben, drueber, wirf, wegen, kampf }));
+Object.assign(WEGE, wege43({ F, RAD, weit, gas, zu, runter, heimkehr, notfeld, feldbei, neben, drueber, wirf, wegen, kampf }));
 Object.assign(WEGE, wege37({ F, RAD, weit, gas, zu, runter, heimkehr, notfeld, feldbei, neben, drueber, wirf, wegen, kampf }));
 Object.assign(WEGE, wege20({ F, RAD, weit, gas, zu, runter, notfeld, neben, drueber, wirf, wegen }));
 export const HAND = {
@@ -117,11 +119,11 @@ Object.assign(HAND, hand26({ F }));
 Object.assign(HAND, hand33({ F }));
 Object.assign(HAND, hand37({ F }));
 Object.assign(HAND, hand40({ F }));
-Object.assign(HAND, hand41({ F }));
+Object.assign(HAND, hand41({ F }), hand43({ F }));
 function werke(id, weg, saat) { const S = F.werkNeu(F.FLUEGE[id], saat, { stn: ['beese', 'rumpler'][saat % 2] }); while (!S.aus && S.t < 600) { F.werkTick(S, weg.f(S), .05); S.fx.length = 0; } return { aus: S.aus || 'NIE', t: S.t, S }; }
 export { F };
 export function flieg(id, weg, saat, laut) { if (HAND[id]) return werke(id, weg, saat);
-  const D = F.FLUEGE[id], genau = D.mg || D.schuetze || STN18[id] || STN20[id] || STN26[id] || STN33[id] || STN37[id] || STN40[id] || STN41[id], fein = genau ? 2 : 8, dt = genau ? .03 : .04, L = { stn: { gleiter: 'gleiter', meldung: 'truppe', hemmung: saat % 2 ? 'eind' : 'seej', nachtflug: 'kag', riese: 'ries', bergung: 'montf', kompass: 'seef', seekampf: 'seej', winken: 'ffwest', paket: 'ffwest', wolke: 'ffwest', garros: 'ffwest', verirrt: 'ffost', cambrai: saat % 2 ? 'schl' : 'jasta', tuecher: 'schl', voss: 'jasta', seenot: 'mjs', riss: 'boel', rot: 'richt', einundvierzig: 'richt', beute: 'jasta', zirkus: 'richt', ...STN18, ...STN20, ...STN26, ...STN33, ...STN37, ...STN40, ...STN41, fornebu: saat % 2 ? 'tg' : 'jag' }[id] || ['beese', 'fokker', 'rumpler'][saat % 3], w: { motor: saat % 6 }, hat: () => saat % 2 === 0, wahr: () => ['fluegel', 'motor', 'keiner'][saat % 3], kennt: () => saat % 2 === 0 }; let S = F.neuerFlug(D, saat, L), ziel = '', n = 0, bruch = 0; const gesagt = [];
+  const D = F.FLUEGE[id], genau = D.mg || D.schuetze || STN18[id] || STN20[id] || STN26[id] || STN33[id] || STN37[id] || STN40[id] || STN41[id] || STN43[id], fein = genau ? 2 : 8, dt = genau ? .03 : .04, L = { stn: { gleiter: 'gleiter', meldung: 'truppe', hemmung: saat % 2 ? 'eind' : 'seej', nachtflug: 'kag', riese: 'ries', bergung: 'montf', kompass: 'seef', seekampf: 'seej', winken: 'ffwest', paket: 'ffwest', wolke: 'ffwest', garros: 'ffwest', verirrt: 'ffost', cambrai: saat % 2 ? 'schl' : 'jasta', tuecher: 'schl', voss: 'jasta', seenot: 'mjs', riss: 'boel', rot: 'richt', einundvierzig: 'richt', beute: 'jasta', zirkus: 'richt', ...STN18, ...STN20, ...STN26, ...STN33, ...STN37, ...STN40, ...STN41, ...STN43, fornebu: saat % 2 ? 'tg' : 'jag' }[id] || ['beese', 'fokker', 'rumpler'][saat % 3], w: { motor: saat % 6 }, hat: () => saat % 2 === 0, wahr: () => ['fluegel', 'motor', 'keiner'][saat % 3], kennt: () => saat % 2 === 0 }; let S = F.neuerFlug(D, saat, L), ziel = '', n = 0, bruch = 0; const gesagt = [];
   /* Mitgemessen: Sinkt die Entfernung auf dem Schild schneller, als die Maschine fliegt, oder springt sie? Je Sekunde, beides soll bei 1 bleiben */
   const M = { schild: 0, ort: 0, wo: '' }; let mz = null; const messen = d => { const p = S.p; if (S.schnitt || S.szene || S.aus || !p || p.zufuss) { mz = null; return; } const o = S.zeigt?.o, d_ = o ? F.zielweit_(S) : null, z_ = o ? F.ortVon(S, o) : [0, 0]; if (!mz || mz.o !== o || Math.hypot(z_[0] - mz.z[0], z_[1] - mz.z[1]) > 2) { mz = { o, z: [...z_], d: d_, x: p.x, y: p.y, w: 0, t: 0 }; return; } mz.w += (Math.max(p.v, mz.v || 0) + Math.hypot(p.wx || 0, p.wy || 0)) * d; mz.v = p.v; mz.t += d; if (mz.t < 1) return; if (mz.w > 12) { const a = d_ !== null && mz.d !== null ? (mz.d - d_) / mz.w : 0, b = Math.hypot(p.x - mz.x, p.y - mz.y) / mz.w; if (a > M.schild) { M.schild = a; M.wo = `${S.t | 0}s ${o}`; } if (b > M.ort) { M.ort = b; M.wob = `${S.t | 0}s`; } } mz = null; };
   while (!S.aus && n++ < 60 * 52 * (8 / fein)) for (let i = 0; i < fein && !S.aus; i++) { if (S.schnitt) { if (laut) console.log('       --', S.schnitt.t); S.schnitt = null; S.pi = 0; } if (S.szene) { if (id === 'meldung') S.w['gz' + S.zahl.gz] = 1; else if (weg.wahl) S.w[weg.wahl] = 1; S.szene = ''; } const E = i ? S.E_ || {} : S.E_ = { x: 0, y: 0, ...weg.f(S) }; if (E.klappe === undefined && S.klappe && !S.p.boden && S.p.h > 25) E.klappe = 0; F.tick(S, E, dt); messen(dt); if (i === 0 && E.gas) E.gas = E.sack = E.knopf = E.pumpe = 0; if (i === 0) delete E.wahl, delete E.blatt; for (const k of ['gas', 'sack', 'knopf', 'pumpe', 'lade', 'bx', 'wahl', 'blatt', 'ruf', 'bremse']) delete E[k]; if (S.punkt) { S.punkt = 0; const t = F.sichere(S); if (n % 2 && !D.mg) { const pi = S; S = F.lade(S.D, S.K, t); } }
