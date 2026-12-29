@@ -42,6 +42,7 @@ fakten: {
   mitja_wieder: 'Du hast den Rotarmisten von Cholm in Berlin wiedergesehen.',
   zucker_gesagt: 'Du hast einer Frau aus Leningrad gesagt, dass du am 8. September 1941 über ihrer Stadt warst.', zucker_weg: 'Du hast einer Frau aus Leningrad gesagt, du seist im Osten gewesen.', lettau_zahl: 'In Lettaus Buch steht eine Fußnote mit deiner Frage.', hoffer_gast: 'Hoffer, der Leutnant mit dem Brot, hat nach zwölf Jahren Gefangenschaft bei dir gewohnt.',
   pjotr_bleibt: 'Pjotr hat sich 1946 bei euch vor der Rückführung versteckt.', pjotr_fort: 'Pjotr ist 1946 mit dem Zug in die Sowjetunion zurückgefahren, mit deinen Handschuhen.', liste_gesagt: 'Du hast der Mutter von Werner Fromm gesagt, dass er nicht wiederkommt.', rauch_rand: 'In einigen Exemplaren von Skorzenys Erinnerungen steht am Rand, wie es war.',
+  nadel_gesagt: 'Du hast Arnold erzählt, was Kessenich über den Zug aus Breslau gesagt hat.', nadel_wetter: 'Du hast Arnold gesagt, in Zimmer 7 sei es nur um das Wetter gegangen.', nadel_koblenz: 'Du bist mit Arnold nach Koblenz gefahren, und er hat Kessenich gefragt.', nadel_bleibt: 'Du hast Arnold geraten, nicht zu Kessenich zu fahren. Er ist allein gefahren.',
   telefon_punkt: 'Mückenhaupt hat von deiner Küche aus die Eltern der anderen angerufen.', telefon_still: 'Du hast Mückenhaupt geraten, die Eltern der anderen nicht anzurufen.', telefon_mutter: 'Du hast der Mutter von Mückenhaupt erzählt, dass er auf ihrem Telefonbuch saß.', telefon_wahr: 'Du hast der Mutter von Mückenhaupt gesagt, dass es zu wenig war und dass du es gewusst hast.', polczyk_papier: 'Du hast Polczyk ein Papier geschrieben, damit er in Schottland bleiben darf.', polczyk_bruder: 'Der Bruder von Polczyk war bei dir, in englischer Uniform.',
   halina_feuer: 'Halinas Feuerzeug liegt bei dir.', karte_gelesen: 'Der Navigator, der Lenes Haus kannte, hat bei ihr in der Küche gesessen.',
   klopse: 'Lorenz hat dir das Rezept für Königsberger Klopse gesetzt. Kapern erst zum Schluss.',
@@ -2663,6 +2664,44 @@ kahlev46: Hat er einen Fehler gemacht, Herr Wieland?
 ?> Er sieht dich lange an. Dann faltet er den Brief, sehr genau, auf den alten Kanten. „Das werde ich meiner Frau nicht sagen“, sagt er. „Aber ich danke Ihnen, dass Sie es mir sagen.“ Unten im Hof steht er noch eine Weile und sucht etwas in seinen Taschen, das er nicht findet.
 ? „Nein. Es war die Maschine. Sie zieht nach links.“ {luegen +1, gerettet +1}
 ?> „Die Maschine“, sagt er. Er atmet aus, und erst jetzt merkst du, dass er es seit der Haustür nicht getan hat. „Sie glauben nicht, was Sie meiner Frau damit geben.“ Du glaubst es. Das ist das Schlimme daran.
+` },
+{ id: 'stimme50', ort: 'Berlin', art: 'folge', zeit: '1949-04..1952', wenn: 'held = hannes & hannes.lebt & war.nadel & !bei.haft & !bei.fern', t: `
+# Zimmer 7
+@ kueche +tisch | arnold48 l nah ernst | du r
+{wenn !war.karam48}> Vor der Tür steht ein Mann in einem englischen Mantel und spricht Deutsch wie jemand aus Breslau. „Arnold“, sagt er. „Sie kennen mich nicht. Ich kenne Sie. Sie schlafen nur bei offenem Fenster.“
+{wenn war.karam48}> Arnold steht wieder vor der Tür, der Mann aus dem Keller in Cockfosters. Es ist derselbe Mantel. Diesmal setzt er sich, bevor du ihn dazu aufforderst.
+{wenn nadel_gehoert}-> bahnhof
+{wenn !nadel_gehoert}-> dienstbuch
+:dienstbuch
+arnold48: In meinem Dienstbuch steht: 29. November 1944, Zimmer 7, zwei Stimmen, nicht mitgehört. Eine ganze Stunde. Alle anderen Stunden habe ich. Ich bin ordentlich, Herr Wieland. Worüber haben Sie da geredet?
+> Sein Hut liegt auf dem Küchentisch, mit der Öffnung nach oben. Innen steht in goldener Schrift der Name eines Hutmachers und darunter: Breslau, Schweidnitzer Straße.
+?? Er hat den Bleistift schon in der Hand. Was sagst du ihm?
+? Alles, bis zu dem alten Herrn auf dem Bahnsteig. {nadel_gesagt, schuld -2, nerven +2}
+?> Du erzählst es so, wie Kessenich es erzählt hat. Bei „Breslau“ legt er den Bleistift hin. Er fragt nur eine einzige Sache. „Hat er gesagt, ob der Herr ‚bitte‘ gesagt hat?“ Du weißt es nicht. „Er hätte bitte gesagt“, sagt Arnold.
+? „Über das Wetter.“ {nadel_wetter, luegen +1, schuld +1}
+?> Er schreibt: Wetter. Er sieht das Wort lange an. „Eine Stunde“, sagt er. Dann bedankt er sich. Auf der Treppe bleibt er noch einmal stehen, und dann geht er doch.
+-> ende
+:bahnhof
+arnold48: Ich stand in Köln am Schalter. Vor mir kauft einer eine Fahrkarte, zweiter Klasse nach Koblenz und zurück. Ich habe nicht einmal hingesehen. Ich habe es gehört.
+{wenn nadel_tuer}> „Dann habe ich hingesehen“, sagt er. „Er hat noch dasselbe freundliche Gesicht. Er wohnt in Koblenz und ist wieder bei der Bahn. Güterabfertigung.“
+{wenn !nadel_tuer}> „Das Gesicht habe ich nie gesehen“, sagt er. „Nur die Stimme kenne ich. Ich bin ihm nachgefahren. Er wohnt in Koblenz und ist wieder bei der Bahn. Güterabfertigung. Aber Sie haben mit ihm in einem Zimmer geschlafen. Sie können sagen, ob er es ist.“
+?? „Ich will ihn nur etwas fragen“, sagt Arnold. „Allein kann ich es nicht.“ Fährst du mit nach Koblenz?
+? Mitfahren. {nadel_koblenz, geld -1, nerven +2} -> koblenz
+? „Fahren Sie nicht hin. Er hat keine Antwort für Sie.“ {nadel_bleibt, nerven +1}
+?> „Das weiß ich“, sagt er. „Ich will nur hören, wie er keine hat.“ Er fährt allein. Eine Woche später liegt eine Postkarte im Kasten, vorn das Deutsche Eck, hinten zwei Wörter: „Er war’s.“
+-> ende
+:koblenz
+@ buero +schreibtisch | kessenich50 l lacht | arnold48 m ernst | du r
+> Kessenich kommt um den Schreibtisch herum, mit beiden Händen voraus. „Wieland! Trent Park! Sie haben ja noch Haare!“ An der Wand hängt ein Fahrplan für Güterzüge. Er sucht nach Gläsern.
+arnold48: Auf dem Bahnsteig in Kowno. Der alte Herr, der Sie nach der Schule gefragt hat. Hatte er eine Brille? Der linke Bügel war mit Draht geflickt.
+> Kessenich stellt die Flasche ab. Er sieht erst dich an und dann ihn, und dann seine Hände.
+{wenn nadel_lampe}kessenich50: Die Lampe. Sie haben es mir ja gesagt, Wieland. … Ich habe doch nicht hingesehen. Es waren tausend Leute.
+{wenn !nadel_lampe}kessenich50: Woher wissen Sie davon? … Ich habe doch nicht hingesehen. Es waren tausend Leute.
+{wenn nadel_abschrift}> Arnold legt ein Blatt auf den Fahrplan, in spitzer, enger Schrift. Es ist jedes Wort. Kessenich liest es bis zum Ende. „Das dürfen Sie gar nicht haben“, sagt er. Damit hat er recht. Als Arnold es der Staatsanwaltschaft gibt, schickt sie es zurück, weil die Herkunft ungeklärt sei.
+{wenn nadel_archiv}> Arnold dürfte jetzt sagen, dass es eine Platte gibt und in welchem Schrank sie liegt. Er hat unterschrieben, dass er es nicht sagt. Man sieht, wie er es nicht sagt.
+> Auf der Straße setzt Arnold den Hut auf. „Er hat nicht nein gesagt“, sagt er.
+> Den Mann, der in Kaunas die Listen geführt hat, sucht zu dieser Zeit niemand. Er heißt Karl Jäger und arbeitet unter seinem eigenen Namen auf einem Bauernhof bei Heidelberg. Verhaftet wird er 1959.
+:ende
 ` },
 { id: 'telefonbuch46', ort: 'Berlin', art: 'folge', zeit: '1946-04..1949', wenn: 'held = hannes & hannes.lebt & war.dreissig & !bei.haft & !bei.fern', t: `
 # Das Telefonbuch

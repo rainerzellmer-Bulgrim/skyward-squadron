@@ -23,6 +23,7 @@ fakten: {
   nebel_beide: 'Du hast im Dezember 1943 mit Radeke im Nebel nach einem Landeplatz gesucht.', nebel_allein: 'Du hast Radeke im Dezember 1943 springen lassen und bist allein in den Nebel gegangen.', nebel_sprung: 'Du bist im Dezember 1943 über dem Nebel mit dem Fallschirm ausgestiegen.', nebel_see: 'Du hast deine Maschine in einen See fliegen lassen, damit sie niemandem auf das Dach fällt.', nebel_radeke: 'Radeke ist dir in den Nebel gefolgt und nicht angekommen.', wilde_sau_namen: 'Du hast 1943 neunundzwanzig Namen unter einen Bericht gesetzt.',
   edna_gelesen: 'Du hast im März 1944 den Namen „Edna May“ an einem Bomber gelesen.', edna_flaeche: 'Du hast der „Edna May“ in die Fläche geschossen. Sechs von sieben sind ausgestiegen.', edna_rumpf: 'Du hast der „Edna May“ in die Mitte geschossen.', edna_lass: 'Du hast die „Edna May“ nach Hause fliegen lassen.', edna_zettel: 'Du hast einen Zettel mit dem Namen „Edna May“ und einer Uhrzeit aufgehoben.', edna_grab: 'Durch deinen Zettel hat ein Grab bei Gießen einen Namen bekommen.',
   schwein_werfer: 'Du hast bei Schweinfurt Raketen in einen Bomberpulk geschossen.', schwein_vorn: 'Du hast deinen Schwarm bei Schweinfurt von vorn in die Bomber geführt.', schwein_hinten: 'Du hast deinen Schwarm bei Schweinfurt von hinten in die Bomber geführt.', schwein_zilken: 'Zilken ist an seinem vierten Tag brennend abgesprungen.', schwein_schuss: 'Du hast auf einen Bomber geschossen, der die Räder ausgefahren hatte.', schwein_raeder: 'Du bist neben einem Bomber hergeflogen, der die Räder ausgefahren hatte, bis alle draußen waren.',
+  nadel_gehoert: 'Der Mann im Keller von Trent Park hat gehört, was Kessenich dir über den Zug aus Breslau erzählt hat.', nadel_kaunas: 'Was Kessenich über Kowno erzählt hat, liegt in London auf einer Schallplatte.', nadel_rakete: 'Von welchem Bahnhof die Raketen auf London kamen, hat der Mann im Keller mitgeschnitten.', nadel_zement: 'Auf einer Platte in London erzählt ein Kapitän von den Häftlingen, die in Farge Zement tragen, bis sie umfallen.', nadel_archiv: 'Die Aussage über den Zug aus Breslau liegt in einem Schrank, der geheim ist.', nadel_abschrift: 'Sergeant Arnold hat Kessenichs Worte abgeschrieben und im Schuh aus dem Haus getragen.', nadel_tuer: 'Sergeant Arnold ist aus dem Keller heraufgekommen, um Kessenichs Gesicht zu sehen.', nadel_nein: 'Du hast Kessenich gesagt, dass es nicht unter euch bleibt.', nadel_lampe: 'Du hast Kessenich auf die Lampe hingewiesen.', nadel_salz: 'Du hast mit Kessenich weiter gefrühstückt.',
   dreissig_viele: 'Im Herbst 1944 hatten sechs Neue in deiner Gruppe dreißig Stunden Benzin. Im November lebten noch mindestens vier.', dreissig_wenige: 'Von den sechs Neuen im Herbst 1944 waren im November nur noch wenige da.', dreissig_keiner: 'Von den sechs Neuen im Herbst 1944 lebte im November keiner mehr.', dreissig_gemeldet: 'Du hast der Division gesagt, warum du weniger Maschinen meldest, als befohlen war.', dreissig_motor: 'Du hast der Division Motorschäden gemeldet, die es nicht gab, damit die Neuen nicht fliegen mussten.', dreissig_ertappt: 'Ein Prüfer hat sich deine Motorschäden angesehen und keine gefunden.', dreissig_alle: 'Du hast die Neuen losgeschickt, weil es befohlen war.', dreissig_polczyk: 'Der Gefreite Polczyk aus Kattowitz hat den Herbst 1944 überlebt.', dreissig_mueck: 'Der Gefreite Mückenhaupt, der auf dem Telefonbuch von Dortmund saß, hat den Herbst 1944 überlebt.', dreissig_zahl: 'Du hast den Eltern geschrieben, wie viele Übungsstunden ihr Sohn hatte.', dreissig_vordruck: 'Den Eltern der gefallenen Neuen hast du den Vordruck geschickt.',
   gej_flak: 'Die eigene Flak hat dich im Mai 1944 getroffen.', gej_deckt: 'Du hast deinen Rottenflieger im Mai 1944 beim Landen gedeckt.', gej_zuerst: 'Du bist im Mai 1944 vor deinem Rottenflieger gelandet.', gej_kahle: 'Kahle ist im Mai 1944 in einem Kohlfeld gelandet.', gej_kahle_tot: 'Kahle ist im Mai 1944 beim Landen abgeschossen worden.', gej_bahn: 'Du bist im Mai 1944 auf einer Autobahn gelandet.', gej_lockt: 'Du hast drei Mustangs hinter dir hergezogen, damit dein Rottenflieger landen kann.',
   nor_strand: 'Du bist am 6. Juni 1944 den Strand entlanggeflogen und hast geschossen.', nor_zaehlt: 'Du hast am 6. Juni 1944 Schiffe gezählt.', nor_gezaehlt: 'Du hast am 6. Juni 1944 achthundert Schiffe gemeldet, dann war der Bleistift ab.', nor_hinrichs: 'Hinrichs hat seine Maschine am 6. Juni 1944 zwischen die Landungsboote gesetzt und die Hände gehoben.',
@@ -142,6 +143,12 @@ einsaetze: { // Einsätze am Akt: Schreibweise in 01.js
     { g: 1, aus: 'wenige', w: 'dreissig_wenige, dreissig_motor, dreissig_ertappt, dreissig_alle, dreissig_mueck, dreissig_vordruck', zahl: { leben: 3, geuebt: 12 }, t: 'Zwölf Stunden verübst du mit den Neuen, und der Division meldest du dafür Motorschäden. Beim dritten Motorschaden schickt sie einen Ingenieur mit einem Stethoskop. Er hört sich alles an und bleibt am Startplatz stehen, bis sechs Maschinen in der Luft sind. Drei kommen zurück. Für die anderen gibt es einen Vordruck.' },
     { g: 1, aus: 'wenige', w: 'dreissig_wenige, dreissig_alle, dreissig_polczyk, dreissig_vordruck', zahl: { leben: 1, geuebt: 4 }, t: 'Die Division befiehlt vier Maschinen, dann fünf, dann sechs, und du meldest vier, dann fünf, dann sechs. Zum Üben bleiben vier Stunden, alle in der ersten Woche. Im November sitzt von den Neuen noch einer am Tisch. Er heißt Polczyk und sieht sich um, sogar beim Essen.' },
     { g: .7, aus: 'keiner', w: 'dreissig_keiner, dreissig_alle, dreissig_vordruck', zahl: { leben: 0, geuebt: 0 }, t: 'Jede Stunde Benzin geht in den Einsatz, genau wie befohlen. Am 2. November fliegen die letzten beiden, mit halb leeren Tanks. In der Baracke liegt danach ein Telefonbuch von Dortmund auf einem Bett. Du unterschreibst den sechsten Vordruck, und im Kasten liegen noch genug.' } ] },
+  nadel44: { modul: 'flug', n: 'Die Nadel', art: 'Werkbank', wahl: ['Den Kopfhörer aufsetzen.', 'Nur erzählen lassen, was auf den Platten ist.'], laedt: 'Vier Zimmer, ein Kopfhörer, eine Nadel. Was sie nicht schneidet, hat keiner gesagt …', probe: { stn: 'abh' },
+    schluss: 'Im Leben von Hannes Wieland beginnt diese Geschichte am 8. September 1944, wenn er in Trent Park gefangen sitzt.', meldet: 'nadel_gehoert nadel_kaunas nadel_rakete nadel_zement nadel_archiv nadel_abschrift nadel_tuer', raffer: [
+    { g: .7, aus: 'beide', w: 'nadel_gehoert, nadel_kaunas, nadel_rakete, nadel_zement, nadel_tuer', zahl: { platten: 9, worte: 210 }, t: 'In der dritten Nacht reden zwei auf einmal. Im Billardraum sagt einer, von welchem Bahnhof die Raketen kommen. In Zimmer 7 erzählt einer von einem Zug aus Breslau. Arnold steckt um, hin und her, und bekommt von beidem genug. Danach geht er zum ersten Mal die Treppe hinauf und sieht nach, wie der Mann aussieht.' },
+    { g: 1.1, aus: 'kaunas', w: 'nadel_gehoert, nadel_kaunas, nadel_zement, nadel_archiv', zahl: { platten: 8, worte: 205 }, t: 'In der dritten Nacht soll Arnold nur den Billardraum abhören. Er bleibt in Zimmer 7, weil dort jemand „Breslau“ gesagt hat. Er hält den Hebel mit beiden Händen fest, bis die Platte voll ist. Dann schreibt er das Zeichen für Verbrechen auf das Etikett und trägt sie in den eisernen Schrank.' },
+    { g: 1, aus: 'rakete', w: 'nadel_rakete', zahl: { platten: 7, worte: 170 }, t: 'In der dritten Nacht soll Arnold nur den Billardraum abhören, und das tut er. Er bekommt den Bahnhof, von dem die Raketen kommen. Die Lampe von Zimmer 7 flackert eine Stunde lang. Er schreibt es ordentlich in das Dienstbuch: zwei Stimmen, nicht mitgehört.' },
+    { g: .8, aus: 'nichts', w: 'nadel_gehoert, nadel_abschrift', zahl: { platten: 6, worte: 90 }, t: 'In der dritten Nacht hört Arnold in Zimmer 7 das Wort „Breslau“, und seine Hand zittert so, dass die Nadel aus der Rille springt. Auf der Platte ist fast nur Kratzen. Er schreibt aus dem Kopf auf, was er gehört hat, und nimmt es im Schuh mit nach Hause. Dafür kommt man vor ein Gericht.' } ] },
   gejagt44: { modul: 'flug', n: 'Die Gejagten', art: 'Flug', wahl: ['Selbst landen.', 'Nur erzählen lassen.'], laedt: 'Sieben Minuten Benzin, vier Mustangs und ein Rottenflieger mit neun Stunden …', probe: { stn: 'rv' },
     schluss: 'Im Leben von Hannes Wieland kommt dieser Tag am 24. Mai 1944, wenn er als Jäger gegen die amerikanischen Bomber fliegt.', meldet: 'gej_flak gej_deckt gej_zuerst gej_kahle gej_kahle_tot gej_bahn gej_lockt', raffer: [
     { g: 1.2, aus: 'heim', w: 'gej_deckt, gej_kahle', zahl: { ab: 0 }, t: 'Sie warten über dem Platz, silbern, zu viert. Du schickst Kahle zuerst hinunter und stellst dich dazwischen. Er landet quer über die Startbahn, durch einen Zaun und in ein Kohlfeld. Dann landest du, mit dem letzten Rest und ohne nach hinten zu sehen.' },
@@ -1621,6 +1628,45 @@ lene: Worauf wartest du?
 ?> Sie rücken zusammen, und einer schiebt dir die Marmelade hin. Am anderen Tisch schreibt jemand deinen Namen in ein Heft, für nach dem Krieg.
 ? Zu keinem. Du frühstückst im Stehen. {nerven +1}
 ?> Der Tee ist lauwarm, und beide Tische reden über dich.
+` },
+{ id: 'nadel', art: 'fest', zeit: '1944-09-08', bei: 'abh', t: `
+# Der Mann im Keller
+@ salon abend | offizier l sitzt +glas barhaupt | offizier ml barhaupt | du r
+> Um Viertel vor sieben klirren die Gläser im Schrank. Erst kommt ein Knall, und als er schon vorbei ist, ein Rauschen vom Himmel. Alle sehen zur Decke. Nur zwei Herren am Billardtisch sehen einander an, und einer lächelt.
+> Unter diesem Zimmer liegt ein Keller, in dem du nie gewesen bist. Dort sitzt ein Mann mit einem Kopfhörer. Er kennt deine Stimme, deinen Husten und das Fenster, das du nachts offen lässt. Du hast ihn nie gesehen.
+> Die nächsten Seiten gehören ihm. Du kommst darin nur als Stimme vor.
+! nadel44
+:beide
+-> morgen
+:kaunas
+-> morgen
+:rakete
+-> morgen
+:nichts
+-> morgen
+:morgen
+{dann vergeht 1944-11-30}
+@ salon +tisch | kessenich44 l lacht | du r muede
+> Du hast in dieser Nacht nicht geschlafen, denn du bist der Hauptmann aus Zimmer 7. Dein neuer Nachbar hat gut geschlafen. Er heißt Kessenich. Gestern Abend hat er dir von Kowno erzählt, von fünf Zügen mit Juden aus Deutschland, und von einem alten Herrn, der auf dem Bahnsteig wissen wollte, ob es im Lager eine Schule gibt. Jetzt köpft er ein Ei.
+{wenn hier.nadel_tuer}> Den Morgentee hat heute ein Sergeant gebracht, den hier keiner kennt. Er trug keine Schürze, und er hat Kessenich so lange angesehen, dass der Tee überlief.
+kessenich44: Was ich Ihnen da gestern erzählt habe, Wieland. Das bleibt unter uns, ja?
+?? Er hält dir das Salz hin. Was antwortest du ihm?
+? „Nein.“ {nadel_nein, schuld -1, ruf_grund +1}
+?> Er lacht, weil er es für einen Witz hält. Dann isst er weiter, aber langsamer. Von da an redet er mit dir nur noch über das Wetter, und wenn du ins Zimmer kommst, dreht er sich zur Wand.
+? „Unter uns sind noch ein paar Herren mehr“, und zur Lampe hinaufsehen. {nadel_lampe, nerven -1}
+?> Er sieht auch hinauf. Das Ei bleibt stehen. „Ach was“, sagt er. An diesem Tag hustet er zum ersten Mal, und nachts hörst du, wie er unter dem Bett nach einem Draht sucht.
+? Das Salz nehmen. {nadel_salz, schuld +1, nerven +1}
+?> Du nimmst es und sagst danke. Es ist gutes Salz. Er erzählt dir an dem Tisch noch viel, bis Weihnachten, meistens von seinen Kindern.
+{wenn hier.nadel_rakete}> Am 11. Dezember bombardiert die Royal Air Force den Bahnhof von Leiden, über den die Raketen kommen. In den Straßen daneben sterben vierundfünfzig Niederländer. Die Raketen kommen eine Weile seltener und dann wieder öfter. Im Haus erfährt das niemand, und im Keller auch nicht.
+{wenn !hier.nadel_rakete}> In London schlagen weiter Raketen ein, jeden Tag. Ob es eine weniger geworden wäre, kann keiner sagen. Der Mann im Keller denkt trotzdem darüber nach.
+{dann folge stimme50 1949-04..1952}
+-> nachwort
+:nachwort
+= druck
+# Was davon stimmt
+> In Trent Park und zwei anderen Häusern hörte der britische Geheimdienst die Gespräche deutscher Gefangener ab. Im Keller saßen vor allem Flüchtlinge aus Deutschland und Österreich, die meisten von ihnen Juden. Sie steckten sich an einem Schaltbrett in die Zimmer ein, und wenn es sich lohnte, senkten sie mit einem Hebel die Nadel auf eine Platte. Abschriften über Verbrechen bekamen eine besondere Kennzeichnung und wurden aufgehoben. Reden durften die Zuhörer darüber jahrzehntelang nicht. Freigegeben wurden die Protokolle 1996.
+> Die erste V2 auf London fiel am 8. September 1944 in Chiswick, die Regierung sprach zunächst von Gasleitungen. In New Cross tötete eine Rakete am 25. November 168 Menschen. Bei dem Angriff auf den Bahnhof von Leiden starben am 11. Dezember 54 Menschen.
+> Fünf Züge mit Juden aus Berlin, München, Frankfurt, Wien und Breslau kamen im November 1941 nach Kaunas, auf Deutsch Kowno. Ein Lager gab es für sie nicht. Am 25. und 29. November ermordete ein Kommando der SS im Neunten Fort alle 4.934 Menschen, darunter den Breslauer Lehrer und Historiker Willy Cohn mit seiner Familie. Arnold, Hollis, Kessenich und alle Gespräche in diesem Haus sind erfunden.
 ` },
 { id: 'rueckzug', art: 'fest', zeit: '1944-06-29', bei: 'ost44', t: `
 @ bach rauch | paproth44 l | storch 62 64 s120 boden steht | du r leder schiff

@@ -50,6 +50,15 @@ const dreier43 = (S, wie) => {
   if (S.ph === 'brief') return S.schr_ ? { weiter: 1 } : { schreib_: wie === 'befehl' ? 'vordruck' : 'zahl' };
   return { weiter: 1 };
 };
+/* Der Zuhörer: steckt um, wo etwas zu holen ist, wischt den Span, wechselt die Platte. wie: brav (nur der Auftrag), kowno (nur Zimmer 7), beide, faul */
+const nadler43 = (S, wie, tut = 'archiv') => {
+  const u = S.t - S.phT; if (S.endet || S.ph === 'vor' || S.ph === 'blatt') return { weiter: 1 }; if (S.ph === 'wahl') return S.gew ? { weiter: 1 } : { tut };
+  const plan = wie === 'beide' && S.na === 2 && [[9.6, 12.8, 'billard'], [12.8, 18.4, 'z7'], [18.6, 21.6, 'billard'], [21.6, 35.4, 'z7'], [35.6, 41.6, 'billard'], [41.6, 47.4, 'z7'], [47.6, 53, 'billard'], [53.4, 62, 'z7']].find(q => u >= q[0] && u < q[1]);
+  const N = S.D.naechte[S.na].spur, L = plan ? [{ z: plan[2], s: { t: plan[0], w: 1 } }] : Object.entries(N).flatMap(([z, B]) => B.map(s => ({ z, s, e: s.t + s.W.length / 2.9 }))).filter(q => q.e > u && q.s.t < u + 1.6 && (wie === 'faul' ? S.na < 2 || q.z === 'z7' : S.na < 2 ? q.s.w : wie === 'brav' ? q.s.w === 1 : wie === 'kowno' ? q.s.w === 2 : wie === 'beide' ? q.s.w : 1)).sort((a, b) => (wie === 'beide' && S.na === 2 ? b.s.w - a.s.w : 0) || a.s.t - b.s.t), q = L[0], E = {};
+  if (S.voll > .84 || S.voll > .5 && !q) return { neu: 1 }; if (S.span > .66) return { wisch: 1 }; if (q && q.z !== S.stecker) return { steck: q.z }; if (wie === 'faul') return {};
+  if (S.zitter && S.nadel) E.halt = q ? 1 : 0; const soll = !!q && u > q.s.t - .3; if (soll && !S.nadel) return { nadel: 1, halt: 1 }; if (!soll && S.nadel && !S.zitter) return { nadel: 1 }; return E;
+};
 export const hand43 = () => ({
+  nadel44: { brav: { soll: ['rakete'], w: ['nadel_rakete'], f: S => nadler43(S, 'brav') }, kowno: { soll: ['kaunas'], w: ['nadel_kaunas', 'nadel_archiv'], f: S => nadler43(S, 'kowno') }, beide: { soll: ['beide'], w: ['nadel_gehoert', 'nadel_tuer'], f: S => nadler43(S, 'beide', 'tuer') }, faul: { soll: ['nichts'], w: ['nadel_gehoert', 'nadel_abschrift'], f: S => nadler43(S, 'faul', 'abschrift') } },
   dreissig44: { uebt: { soll: ['viele', 'wenige'], w: ['dreissig_gemeldet', 'dreissig_viele', 'dreissig_polczyk'], f: S => dreier43(S, 'uebt') }, motor: { soll: ['viele', 'wenige'], w: ['dreissig_motor', 'dreissig_ertappt'], f: S => dreier43(S, 'motor') }, befehl: { soll: ['wenige', 'keiner', 'viele'], w: ['dreissig_alle', 'dreissig_vordruck'], f: S => dreier43(S, 'befehl') } },
 });

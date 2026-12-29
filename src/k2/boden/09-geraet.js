@@ -7,7 +7,7 @@
    sand { eimer [[x, y], …], brenn (Sekunden bis das Haus Feuer fängt) }: Brandbomben auf der Straße. Anweisung stab x y Haus: Eine fällt und brennt; wer Sand trägt, löscht sie. Bedingungen: geloescht n · verbrannt n.
    ruf { knopf, worte [..], r, arg, fremd [Trupp, …] }: laut rufen (E.ruf). Wer in r Punkten steht, wirft sich hin (S.duckt bis …). Jeder Ruf macht misstrauisch, wenn einer aus fremd ihn hört: S.arg 0 bis 1, bei 1 folgt fang. Bedingung: arg n · gerufen n.
    Wände, die sich neigen (Anweisung faellt aus 07-reihe.js), gehen auch ohne Kinderreihe.
-   Leute auf der Straße (trupps mit volk: 1): Sie gehen ihren Weg und werfen sich hin, wenn jemand ruft. Bedingungen: gewarnt n (so viele liegen rechtzeitig) · liegen n (so viele sind getroffen) · ueberflogen n · kommtan (gerade kommt ein Flugzeug).
+   Leute auf der Straße (trupps mit volk: 1): Sie gehen ihren Weg und werfen sich hin, wenn jemand ruft. Bedingungen: liegen n (so viele sind getroffen) · ueberflogen n · kommtan (gerade kommt ein Flugzeug).
    Ziegenherde (trupps mit ziege: 1): siehe unten bei ziegeTick. Bedingungen: herde n (so viele nah bei Hannes) · imrudel. Anweisungen: herde folgt|frisst · scheu n (n Sekunden lang erschrocken).
    Weitere Wörter — wann: phase id 30 0 15 (Seit dem Ereignis id läuft ein Takt von 30 Sekunden, gerade ist er zwischen 0 und 15) · staebe n (so viele Brandbomben brennen) · hatsand; tu: arg .2 (Misstrauen dazu oder weg) · lastab (legt ab, was er trägt) · heil n · fundgranaten n.
    WAFFE mit stoss: Ein Druck gibt so viele Schuss nacheinander. */
@@ -77,7 +77,7 @@ function ziegeTick(S, m, dt) {
 const GERAETWENN = {
   herde: (S, r) => S.leute.filter(m => m.ziege && da(m) && abst(m, S.held) < 95).length >= +r[0], imrudel: S => inMenge(S, S.held),
   /* phase id 30 0 15: Seit dem Ereignis id läuft ein Takt von 30 Sekunden, und gerade ist er zwischen 0 und 15 */
-  gewarnt: (S, r) => (S.gewarnt_ || 0) >= +r[0], liegen: (S, r) => (S.volk_ || 0) >= +r[0], ueberflogen: (S, r) => (S.fl?.n || 0) >= +r[0] && !(S.fl.an && S.fl.l < 240), kommtan: S => !!S.fl?.an && S.fl.l < -240,
+  liegen: (S, r) => (S.volk_ || 0) >= +r[0], ueberflogen: (S, r) => (S.fl?.n || 0) >= +r[0] && !(S.fl.an && S.fl.l < 240), kommtan: S => !!S.fl?.an && S.fl.l < -240,
   phase: (S, r) => S.war[r[0]] !== undefined && ((S.t - S.war[r[0]]) % +r[1]) >= +r[2] && ((S.t - S.war[r[0]]) % +r[1]) < +r[3],
   angesetzt: (S, r) => (S.gt.teile[r[0]] || 0) >= +r[1], zuendet: S => !!S.gt.zu, hatladung: S => !!S.held.traegt?.lad, geloescht: (S, r) => S.eb.gut >= +r[0], verbrannt: (S, r) => S.eb.weg >= +r[0], staebe: (S, r) => S.eb.l.filter(b => !b.aus).length >= +r[0], arg: (S, r) => S.arg >= +r[0], gerufen: (S, r) => S.rufe_ >= +r[0], hatsand: S => !!S.held.traegt?.sand,
 };
