@@ -25,7 +25,7 @@ class Netz {
   constructor() { this.f = []; this.l = []; this.m = [1, 0, 0, 0]; } // f: Punkte der Dreiecke (x y z nx ny nz r g b s), l: Linien
   /* Lage für alles Folgende: Ort und Drehung um die Hochachse (a im Uhrzeigersinn ab Nord, die Länge eines Dings liegt in y) */
   setz(x, y, z = 0, a = 0) { this.m = [Math.cos(a), Math.sin(a), x, y, z]; return this; }
-  w(p) { if (this.biege) p = this.biege(p); const [x, y, z] = p,  [c, s, X = 0, Y = 0, Z = 0] = this.m; return [X + x * c + y * s, Y - x * s + y * c, Z + z]; }
+  w(p) { if (this.biege) p = this.biege(p); const [x, y, z] = this.klein ? p.map(v => v * this.klein) : p,  [c, s, X = 0, Y = 0, Z = 0] = this.m; return [X + x * c + y * s, Y - x * s + y * c, Z + z]; }
   d(a, b, c, f, s = 0) { a = this.w(a); b = this.w(b); c = this.w(c); const n = EINS_(KREUZ([b[0] - a[0], b[1] - a[1], b[2] - a[2]], [c[0] - a[0], c[1] - a[1], c[2] - a[2]])), S = Array.isArray(s) ? s : [s, s, s]; [a, b, c].forEach((p, i) => this.f.push(p[0], p[1], p[2], n[0], n[1], n[2], f[0], f[1], f[2], S[i])); }
   v(a, b, c, d, f, s = 0) { const S = Array.isArray(s) ? s : [s, s, s, s]; this.d(a, b, c, f, [S[0], S[1], S[2]]); this.d(a, c, d, f, [S[0], S[2], S[3]]); }
   /* Tuschelinie von a nach b, dick in Bildpunkten */

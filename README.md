@@ -64,12 +64,19 @@ Europa statt Pazifik: Hannes Wieland, Sohn eines Motorenschlossers, wächst ab 1
 
 ### Akt I: Johannisthal (fliegen)
 
-1910 bis 1914, von der ersten Mitfahrt auf einem Brett zwischen Drähten bis zur Meldung in Döberitz: neun Einsätze und zwei Handwerksspiele am Motor und an den Spanndrähten. Je nach Leben kommen andere davon vor. Jeden kann man selbst spielen oder sich erzählen lassen; einzeln stehen sie im Menü unter „Proben“, dort ändert sich am eigenen Leben nichts. Geflogen wird mit echten Mustern der Zeit (Farman-Doppeldecker, Rumpler-Taube, Fokker-Spinne, Gleiter) über Johannisthal, den Müggelbergen, dem Land bis Beeskow und Döberitz im Maßstab 1:1. Gas gibt es nicht: Der Motor läuft oder steht, gelandet wird im Gleitflug.
+1910 bis 1914, von der ersten Mitfahrt auf einem Brett zwischen Drähten bis zur Meldung in Döberitz: neun Einsätze und zwei Handwerksspiele am Motor und an den Spanndrähten. Je nach Leben kommen andere davon vor. Jeden kann man selbst spielen oder sich erzählen lassen; einzeln stehen sie im Menü unter „Proben“, dort ändert sich am eigenen Leben nichts. Geflogen wird mit echten Mustern der Zeit (Farman-Doppeldecker, Rumpler-Taube, Fokker-Spinne, Gleiter) über Johannisthal, den Müggelbergen, dem Land bis Beeskow und Döberitz im Maßstab 1:1.
+
+Jede Maschine hat an Bord, was ihr Vorbild hatte. Umlaufmotoren kennen kein Gas, sie laufen oder stehen. Alle anderen haben einen stufenlosen Gashebel. Landeklappen, Radbremsen, Sturzflugbremsen, Störklappen und Bremsschirm gibt es nur dort, wo es sie gab; wer keine Klappen hat, kann seitlich abrutschen, um Höhe loszuwerden.
 
 | Aktion | Touch | Tastatur |
 | --- | --- | --- |
 | Lenken | Daumen aufsetzen und ziehen: seitlich legt quer, nach oben steigt (im Pausenmenü umkehrbar) | Pfeile oder WASD |
-| Motor an und aus | Knopf rechts unten | Leertaste |
+| Gas (alle außer Umlaufmotoren) | Hebel am linken Rand schieben, Tipp auf VOLL oder LEER stellt ihn durch | R und T, Bild auf und ab, + und − |
+| Motor an und aus (Umlaufmotoren) | Knopf rechts unten | Leertaste |
+| Landeklappen | Schalter unter dem Gashebel: links ein, rechts aus | C ein, V aus |
+| Radbremse | Knopf BREMSE halten, solange man rollt | B |
+| Sturzflugbremse, Störklappen, Bremsschirm | Knopf rechts unten | X |
+| Seitengleitflug (ohne Landeklappen) | Knopf SEITENGLITT halten | Q |
 | Schießen, Hemmung lösen (ab Akt II) | runder Knopf rechts unten halten, bei Hemmung mehrmals tippen | Leertaste, der Motor liegt dann auf M |
 | Säcke werfen, Benzin pumpen | Knopf | F |
 | Umsehen als Fluggast, laufen | Daumen ziehen | Pfeile |

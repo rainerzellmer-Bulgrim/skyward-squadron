@@ -39,6 +39,7 @@ test('Karten: Kein Weg, keine Bahn und kein Graben läuft über einen Flugplatz'
 
 test('Flüge: Der Probepilot kommt auf jedem Weg ans Ziel', async () => {
   const wege = Object.entries({ ...WEGE, ...HAND }).flatMap(([id, w]) => Object.keys(w).map(n => [id, n])), erg = await alleFliegen(wege.flatMap(([id, n]) => [1, 2, 3].map(i => [id, n, i * 31])));
+  /* Schild und Fahrt müssen zusammenpassen: Wer 250 km/h fliegt, dem darf ein Kilometer nicht in fünf Sekunden verschwinden */ for (const r of erg) if (r.M) { assert.ok(r.M.schild < 1.12, `${r.id} ${r.n}: Das Schild sinkt ${r.M.schild.toFixed(2)}-mal so schnell, wie die Maschine fliegt (${r.M.wo})`); assert.ok(r.M.ort < 2, `${r.id} ${r.n}: Die Maschine springt (${r.M.wob}, ${r.M.ort.toFixed(2)})`); }
   wege.forEach(([id, n], i) => { const gut = erg.slice(i * 3, i * 3 + 3).filter(r => r.ok).length; assert.ok(gut >= (id === 'motorprobe' ? 1 : ['lipezkflug', 'zulassung', 'kuppe'].includes(id) || FL[id].mg || FL[id].schuetze || FL[id].last ? 2 : 3), `${id} ${n}: ${gut} von 3`); });
 });
 

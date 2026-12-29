@@ -6,6 +6,8 @@
 const HOLM = (heil, wund) => (S, dt) => { const p = S.p; if (p.boden || p.bruch || p.ende || S.auto.art !== 'los') return; const u = (p.v / 48.6) ** 2 * (.5 + .5 * Math.max(1, p.n)), z = S.w.riss_ ? wund : heil; S.holm = misch_(S.holm || 0, u / z, Math.min(1, dt * 6)); if (u > z && (!S.w.riss_ || S.t - (S.war.riss1 || 0) > 9)) S.zahl[S.w.riss_ ? 'schad2' : 'schad'] = (S.zahl[S.w.riss_ ? 'schad2' : 'schad'] || 0) + dt * Math.min(S.w.riss_ ? .3 : .55, (u - z) * .7 + .1); S.knarrt = (S.knarrt || 0) - dt; if (S.holm > .8 && S.knarrt <= 0) { S.knarrt = lage(1.5 - S.holm, .28, .8); er(S, 'ton', { k: 'f_knarr' }); er(S, 'ruettelt', { u: lage((S.holm - .75) * 1.1, .08, .6) }); } };
 
 /* Nach dem Kampf ein Schnitt vor den eigenen Platz: Wer hoch darüber steht, müsste sonst minutenlang kreisen */
+/* Dasselbe für Flüge auf einer Weitkarte: Gelandet wird auf der Karte feld, eins zu eins */
+const VORMFELD = (id, wann, sprung, vorher, nachher, karte = 'feld') => VORMPLATZ(id, wann, sprung, vorher, nachher).map((e, i) => i ? { ...e, tu: ['karte ' + karte, ...e.tu] } : e);
 const VORMPLATZ = (id, wann, sprung, vorher, nachher) => [{ id, wann, tu: ['merk rueck_', 'friede an', 'sicher an', 'zeig weg', ...vorher] }, { id: id + '2', wann: ['seit ' + id + ' 7', 'luft'], tu: ['sprung ' + sprung, 'motor an', ...nachher, 'merk vorm_', 'tipp landen', 'punkt'] }];
 
 /* 1. Der Riss. Am 23. Januar 1917 brach bei der Jagdstaffel 6 einem Albatros D.III der Unterflügel, einen Tag später riss er bei Richthofen; vom 27. Januar bis 19. Februar durfte die Maschine nicht fliegen. Der Unterflügel hat nur einen Holm, und der sitzt zu weit hinten: Im Sturzflug verdreht er sich. Hannes' Flug und Tolle sind erfunden */

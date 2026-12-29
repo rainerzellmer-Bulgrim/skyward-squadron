@@ -9,6 +9,6 @@ export function alleFliegen(aufgaben, kerne = Math.min(4, availableParallelism()
 }
 if (!isMainThread) {
   const { flieg, WEGE, HAND } = await import('./probepilot.mjs');
-  parentPort.on('message', ([nr, id, n, saat]) => { const w = { ...WEGE, ...HAND }[id][n], r = flieg(id, w, saat); parentPort.postMessage([nr, { id, n, saat, aus: r.aus, t: r.t, wo: `${r.S.p?.bruchart || '-'}@${r.S.p?.x | 0},${r.S.p?.y | 0}`, ok: w.soll.includes(r.aus) && (w.w || []).every(f => r.S.w[f]) }]); });
+  parentPort.on('message', ([nr, id, n, saat]) => { const w = { ...WEGE, ...HAND }[id][n], r = flieg(id, w, saat); parentPort.postMessage([nr, { id, n, saat, aus: r.aus, t: r.t, M: r.M, wo: `${r.S.p?.bruchart || '-'}@${r.S.p?.x | 0},${r.S.p?.y | 0}`, ok: w.soll.includes(r.aus) && (w.w || []).every(f => r.S.w[f]) }]); });
   parentPort.postMessage([-1]);
 }

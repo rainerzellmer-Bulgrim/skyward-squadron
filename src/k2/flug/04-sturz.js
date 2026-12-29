@@ -19,11 +19,11 @@ function sturzHand(S, I) {
   p.nsoll = st ? lage(Math.cos(p.g) + (I.y > 0 ? I.y * 7.6 : I.y * 2.2), -1.5, p.m.nmax || 8.5) : undefined; return I;
 }
 function sturzTick(S, E, dt) {
-  const D = S.D, p = S.p, M = MASCHINEN[p.id];
+  const D = S.D, p = S.p, offen = p.sb > .4 ? 1 : 0; if (p.m.sb?.art === 'sturz' && (S.look?.offen || 0) !== offen) S.look = { ...S.look, offen };
   if (D.lastg) {
     const n = p.boden || p.bruch ? 1 : Math.max(0, p.n), steil = !p.boden && p.g < -.62; S.nz = misch_(S.nz ?? 1, n, Math.min(1, dt * 9)); if (S.t > 1) S.zahl.g = Math.max(S.zahl.g || 0, S.nz);
     if (S.schwarz > 0) { S.schwarz -= dt; if (S.schwarz <= 0) { S.schwarz = 0; S.grau = .72; er(S, 'wiederda'); } } else { S.grau = lage((S.grau || 0) + dt * (S.nz > GRAU37 ? (S.nz - GRAU37) * .19 : -.34), 0, S.abf ? .9 : 1); if (S.grau >= 1) { S.schwarz = 2.4; S.zahl.schwarz = (S.zahl.schwarz || 0) + 1; er(S, 'schwarzwird'); } }
-    if (steil && !S.brems) { S.brems = 1; p.m = { ...M, d0: M.d0 * 1.0, brems: 1 }; p.m.d0 = G / 150 ** 2; S.look = { ...S.look, offen: 1 }; er(S, 'ton', { k: 'klack' }); S.sth = p.h; S.zahl.stuerze = (S.zahl.stuerze || 0) + 1; } else if (S.brems && p.g > -.12) { S.brems = 0; p.m = M; S.look = { ...S.look, offen: 0 }; if (!p.boden) { S.zahl.tiefst = Math.round(p.h); er(S, 'abgefangen'); } }
+    if (steil && !S.brems) { S.brems = 1; if (p.m.sb && !(p.sb > .3)) er(S, 'ohnebremse'); S.sth = p.h; S.zahl.stuerze = (S.zahl.stuerze || 0) + 1; } else if (S.brems && p.g > -.12) { S.brems = 0; if (!p.boden) { S.zahl.tiefst = Math.round(p.h); er(S, 'abgefangen'); } }
     if (D.lampe) S.lampean = steil && p.h < D.lampe ? 1 : 0; if (S.abf && p.g > -.12) { S.abf = 0; er(S, 'automatfertig'); }
     if (S.autom && steil && S.saecke.length && !S.abf && S.saecke.some(s => !s.auto_)) { for (const s of S.saecke) s.auto_ = 1; S.abf = S.t; er(S, 'ton', { k: 'klack' }); er(S, 'automat'); }
   }

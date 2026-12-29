@@ -105,8 +105,25 @@ class Landkarte {
     const [x0, y0, x1, y1] = this.D.rand; if (this.frucht.includes('hocken')) for (let x = x0; x < x1; x += 17) for (let y = y0; y < y1; y += 13) { const f = this.flur(x, y); if (this.streifen(f, x, y) !== 'hocken' || this.grundOhneFeld(x, y)) continue; this.ding('hocke', x + rr(-2, 2), y + rr(-2, 2), { a: f.a }); }
     if (!this.D.meer) for (let i = 0; i < (x1 - x0) * (y1 - y0) / 52000 * (this.D.baeume ?? 1); i++) { const x = rr(x0, x1), y = rr(y0, y1); if (!this.grundOhneFeld(x, y)) this.baum(x, y, rr(.6, 1)); }
   }
+  aufs(x, y) { return [x, y]; } vom(x, y) { return [x, y]; } // wie bei der Weitkarte, hier ist Blatt gleich Welt
   grundOhneFeld(x, y) { return !!this.linie(x, y, 4) || this.fl.some(f => x > f.b[0] && x < f.b[2] && y > f.b[1] && y < f.b[3] && drin(f.p, x, y)); }
   /* Straßenstücke um einen Ort, für die Häuser an der Straße */
   strassen(x, y, r) { const o = []; for (const l of this.li) if (l.art === 'strasse' || l.art === 'weg') for (let i = 0; i + 3 < l.p.length; i += 2) if (Math.hypot(l.p[i] - x, l.p[i + 1] - y) < r) o.push([l.p[i], l.p[i + 1], l.p[i + 2] - l.p[i], l.p[i + 3] - l.p[i + 1]]); return o; }
   naechste(x, y, L) { let d = 1e9, a = 0; for (const [ax, ay, dx, dy] of L) { const t = lage(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1), 0, 1), q = Math.hypot(x - ax - dx * t, y - ay - dy * t); if (q < d) { d = q; a = Math.atan2(dx, dy) + Math.PI / 2; } } return { d, a }; }
+}
+/* Große Höhe: Gerechnet wird immer in echten Metern, auch hier. Aber eine Karte von hundert Kilometern Breite, auf der jedes Haus steht, malt kein Handy. Darum zeigt das Bild den Boden verkleinert:
+   Steht mass 10 am Flug (nicht an der Karte), dann ist ein Meter auf der gemalten Karte zehn Meter in der Welt. Wer in 5000 Metern fliegt, sieht den Boden so, wie er aus 500 aussähe, nur zieht er zehnmal langsamer vorbei, genau wie in Wirklichkeit.
+   Orte, Höhen und Wege im Flug sind echte Meter. Der Anker (anker [x, y] am Flug, später die Anweisung „anker x y“) ist der eine Punkt, an dem Karte und Flug dieselben Zahlen haben, am besten das Ziel: Eine Maschine bei Anker + 3000 ist drei Kilometer davon entfernt. Zwischen zwei Zielen gibt es einen Schnitt und einen neuen Anker. Gelandet wird nur auf Karten mit mass 1 */
+class Weitkarte {
+  constructor(K, k, ank = [0, 0]) { this.roh = K; this.k = k; this.ank = ank; this.D = K.D; this.hu = K.hu; }
+  um(ank) { return new Weitkarte(this.roh, this.k, ank); }
+  aufs(x, y) { return [this.ank[0] + (x - this.ank[0]) / this.k, this.ank[1] + (y - this.ank[1]) / this.k]; } // echte Meter → Blatt
+  vom(x, y) { return [this.ank[0] + (x - this.ank[0]) * this.k, this.ank[1] + (y - this.ank[1]) * this.k]; } // Blatt → echte Meter
+  get dinge() { return this.dl ??= this.roh.dinge.map(d => { const [x, y] = this.vom(d.x, d.y); return { ...d, x, y }; }); }
+  hoch(x, y) { return this.k * this.roh.hoch(...this.aufs(x, y)); }
+  grund(x, y) { return this.roh.grund(...this.aufs(x, y)); }
+  linie(x, y, r) { return this.roh.linie(...this.aufs(x, y), r / this.k); }
+  frei(x, y, r) { return this.roh.frei(...this.aufs(x, y), r / this.k); }
+  stoesst() { return 0; }
+  menschNah() { return 0; }
 }

@@ -1,8 +1,8 @@
 /* ===== FLIEGEN: Bild zu Sturzflug, Tier in der Kabine, Eis und Starthilfe =====
    Regeln stehen in 04-sturz.js, hier wird nur gezeigt. */
 function sturzZeigen(S, dt) {
-  const D = S.D, p = S.p;
-  if (D.lastg && !p.boden && !p.bruch && (S.brems || !(A.tippT > 0))) {
+  const D = S.D, p = S.p; /* Sturzkampfflugzeuge haben die Tafel immer, alle anderen nur, wenn es drückt */ if ((S.nz || 1) > 2.2) A.druck = A.uhr;
+  if (D.lastg && (S.brems || p.m.steil || A.uhr - (A.druck ?? -9) < 1.6) && !p.boden && !p.bruch && (S.brems || !(A.tippT > 0))) {
     const st = S.brems, w = Math.round(-p.g / RAD), v = Math.round(p.v * 3.6), n = S.nz || 1;
     if (st) { /* Wohin die Bahn zeigt: ein kleines Kreuz am Boden */ const c = Math.cos(p.g), d = p.h / Math.max(.2, -Math.sin(p.g)), X = p.x + Math.sin(p.k) * c * d, Y = p.y + Math.cos(p.k) * c * d, q = S2(X, Y, S.K.hoch(X, Y) + .5); if (q) { g.strokeStyle = 'rgba(255,250,236,.92)'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(q[0] - 15, q[1]); g.lineTo(q[0] - 5, q[1]); g.moveTo(q[0] + 5, q[1]); g.lineTo(q[0] + 15, q[1]); g.moveTo(q[0], q[1] - 15); g.lineTo(q[0], q[1] - 5); g.moveTo(q[0], q[1] + 5); g.lineTo(q[0], q[1] + 15); g.stroke(); } }
     const y = unten() - 158; W2.rahmen(116, y - 34, 248, 62, 'rgba(34,29,26,.86)'); const F = (x, a, b, c) => { W2.schreib(a, x, y - 14, 10.5, 'jost', '#b8a888', 'center', 800); W2.schreib(b, x, y + 14, 21, 'jost', c || BLASS, 'center', 800); };

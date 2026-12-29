@@ -2,7 +2,8 @@
    Schreibweise oben in 03-regie.js, 04-linie.js und 04-schlepp.js. Was vorher und nachher geschieht, steht in akte/07.js. */
 
 /* Drei Motoren mit halber Kraft: So fliegt man in Platznähe, sonst wird jede Kurve zwei Kilometer breit */
-const sachte_ = (S, kmh) => { const p = S.p, M = MASCHINEN[p.id], v = KMH(kmh); if (!p.boden && p.m.sachte !== kmh) p.m = { ...M, sachte: kmh, t1: (M.t0 - M.d0 * v * v - M.k / (v * v)) / v }; };
+/* Empfohlene Fahrt: Der Kreidestrich am Gashebel wandert dorthin, und solange niemand den Hebel angefasst hat, wandert der Hebel mit (S.gasauto). Alte Maschinen ohne Gewicht im Datenblatt drosselt der Bordwart */
+const sachte_ = (S, kmh) => { const p = S.p, M = MASCHINEN[p.id], v = KMH(kmh); if (p.m.kg) { S.reise = v; return; } if (!p.boden && p.m.sachte !== kmh) p.m = { ...gedrosselt_(M, v), sachte: kmh }; };
 
 /* 1. Das Lichtband, 30. Januar 1933. Am Abend zogen Tausende mit Fackeln durch das Brandenburger Tor und die Wilhelmstraße. Der Flug, die Fahrgäste, der dunkle Platz und Herr Sommerfeld sind erfunden.
    Vierzehn Leute stehen auf und laufen dorthin, wo es etwas zu sehen gibt: Die Maschine hängt */
