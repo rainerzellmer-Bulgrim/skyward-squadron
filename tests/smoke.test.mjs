@@ -28,7 +28,7 @@ function boot(save, ih = 800) {
   const api = `return {
     get st(){return st}, get P(){return P}, get en(){return en}, get pb(){return pb}, get eb(){return eb}, get al(){return al}, get SAVE(){return SAVE}, get RES(){return RES},
     get lvl(){return lvl}, get TER(){return TER}, get V(){return V}, get lt(){return lt}, get cy(){return cy}, set dif(v){dif=v}, get dif(){return dif}, get MG(){return MG}, get fx(){return fx}, DIF, GRPS, eraOf, datum, get ERA(){return ERA},
-    PL, EN, AL, GUNS, LEVELS, SCENES, CH, BG, MPL, MPOSE, EXB, LAY, mComp, story, mTap, newCampaign, resume, startMissionId, afterMission, startLevel, action,
+    PL, EN, AL, GUNS, LEVELS, SCENES, CH, BG, MPL, MPOSE, EXB, LAY, mComp, story, mTap, newCampaign, resume, startMissionId, afterMission, startLevel, action, STIMME_M1,
     openLog, campTap, campDown, campMove, campUp, titleTap, wahlTap, wahlR, WA, overTap, playable, endMission, sim, bg, render, spawn, hurt, guns, allyDown, Plane3D: globalThis.Plane3D, F3, MX, ownShips, shipHit, adZeit, akPlatz, signal, sigOpen, sigTS, KPRIO, TONP, tonFrame, tonBtn, get Klang(){return Klang}, mCond, mEff, replayM, pauseTap, get XT(){return XT}, get XB(){return XB}, get RPL(){return RPL}, appBack, appPause, appResume, get FN(){return FN}, get S(){return S}, feZiel, riOrt, RMOT, feGlut, get SIGO(){return SIGO}, ENDEN, film, get UEB(){return UEB}, get ZW(){return ZW}, get ZG(){return ZG}, get LZ(){return LZ}, get RI(){return RI}, get BZ(){return BZ}, zugHit, brueckeHit, zugHalt, bzWagen, get OBS(){return OBS}, riTrifft, windO, dunkel, MEV, objSet, get SW(){return SW}, swM, swWeg, klappen, get SI(){return SI}, get KO(){return KO}, koDa, koLeute, get KE(){return KE}, keK, keZahl, keTafel, keEmpf, keSprich, get GB(){return GB}, blitzNeu, gbTeil, gbDurch, gbTreffer, get GK(){return GK}, get LF(){return LF}, get OE() { return OE }, get AD() { return AD }, get KF() { return KF }, get RAD(){return RAD}, lfAus, lfPlatz, gkUm, gkWeg, gkNeu, gkTot, siHeim, siTank, siUhr, siHit, siY, get JST(){return JST}, lastAll, zgText, set st(v){st=v},
   };`;
   const fn = new Function(...Object.keys(env), bundleJs() + '\n' + api);
@@ -1003,6 +1003,30 @@ test('Mission 19: Die Namen hängen vom Weg des Spielers ab', () => {
   const namen = f => { const g = boot({ v: 1, dif: 1 }); g.SAVE.sto.f = f; g.startMissionId('m19'); letzt(g, 999, { plan: 'weg', ph: 2 }); g.lfAus(null); return g.LF.zeilen.map(z => z.n); };
   const gut = namen({ hiranolebt: 1, m7_n1: 1, m8_n1: 1, motorluege: 1, m13_kuri: 1, m13_natsume: 1, m13_iwase: 1, m18_tot: 0 }), schlecht = namen({ hiranotot: 1, m7_n1: 0, m8_n1: 0, m13_kuri: 0, m13_natsume: 0, m13_iwase: 0, m18_tot: 4 });
   for (const n of ['Hirano', 'Arai', 'Kuri', 'Natsume', 'Iwase']) { assert.ok(!gut.includes(n), n); assert.ok(schlecht.includes(n), n); } for (const l of [gut, schlecht]) { assert.ok(l.includes('Shō') && l.includes('Kenta') && l.length < 18); assert.equal(new Set(l).size, l.length, 'kein Name zweimal'); }
+});
+test('Mission 1: jede gesprochene Zeile hat eine deutsche Sprachdatei', () => {
+  const g = boot();
+  assert.ok(g.STIMME_M1 && Object.keys(g.STIMME_M1).length > 80);
+  const need = [];
+  for (const id of ['m1_vor', 'm1_nach']) {
+    let brief = 0;
+    for (const o of g.mComp(id).ops) {
+      if (o.k === 'pan') brief = o.toks[0] === 'brief' ? (id === 'm1_vor' ? 1 : 2) : 0;
+      if (o.k === 'page') brief = 0;
+      if (o.k === 'say' && o.ty === 'narr') need.push([brief === 1 ? 'akane' : brief === 2 ? 'ren' : 'narrator', brief ? 'brief' : 'narr', o.t]);
+      else if (o.k === 'say' && o.w) need.push([o.w, o.ty === 'denkt' ? 'denkt' : o.ty === 'ruft' ? 'ruft' : 'szene', o.t]);
+    }
+  }
+  const L = g.LEVELS.find(x => x.id === 'm1');
+  for (const s of L.script) if (s.say) need.push([s.say, 'funk', s.s]);
+  need.push(['funk', 'funk', 'Ziel in Sicht. Tanker, Zerstörer, eine Korvette.']);
+  need.push(['narrator', 'bericht', L.note]);
+  for (const [wer, art, text] of need) {
+    const k = wer + '|' + art + '|' + text.replace(/\s+/g, ' ').trim();
+    assert.ok(g.STIMME_M1[k], 'fehlt: ' + k);
+  }
+  assert.ok(Object.keys(g.STIMME_M1).some(k => k.startsWith('akane|brief|')));
+  assert.ok(Object.keys(g.STIMME_M1).some(k => k.startsWith('otaka|szene|')));
 });
 test('Mission 19: Asai fliegt nur mit, wenn er lebt; alter Spielstand nach Mission 18 geht weiter, nach dem Epilog ist die Kampagne beendet', () => {
   const g = boot({ v: 1, dif: 1, sto: { at: 's:ende', done: 'm18', f: { m18: 'win', m18_weg: 'schild' }, log: [] } }); g.titleTap(240, 580); assert.equal(g.st, 'manga'); assert.equal(g.MG.id, 'm19_vor'); g.startMissionId('m19'); assert.equal(g.al.length, 2);

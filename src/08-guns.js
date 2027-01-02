@@ -52,7 +52,7 @@ function tgtOf(e){if(e.tg&&flying(e.tg))return e.tg;e.tg=null;return P.dead>0?nu
 function nearT(e){let t=P.dead>0?null:P,m=t?(P.x-e.x)**2+(P.y-e.y)**2:1e12;for(const a of al)if(flying(a)){const q=(a.x-e.x)**2+(a.y-e.y)**2;if(q<m){m=q;t=a}}return t}
 
 /* Funksprüche während des Flugs, mit kleinem Holzschnitt-Porträt des Sprechers */
-function radio(w,s){RAD={w,s,life:4.6}}
+function radio(w,s){RAD={w,s,life:4.6};if(typeof stimmeFunk==='function')stimmeFunk(w,s)}
 const RPC={};
 function rPort(w){if(!CH[w]||w==='funk')return null;if(RPC[w]!==undefined)return RPC[w];const q=document.createElement('canvas');q.width=q.height=Math.round(56*DPR);const c=q.getContext('2d');if(!c||!c.setTransform)return RPC[w]=null;c._b=[DPR];mB(c);c.fillStyle=PAPER;c.fillRect(0,0,56,56);gt(c,56,56,.35,.05);head(c,CH[w],{x:28,y:27,s:12.5,ex:'ernst'});return RPC[w]=q}
 /* Nebenziele: kills (Abschüsse eines Typs), protect (der Nachzügler kommt durch); Folgen in der Geschichte über Werte m1_n1 usw. */
