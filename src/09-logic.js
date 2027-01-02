@@ -67,7 +67,7 @@ function sim(dt){
  while(st=='play'&&si<script.length&&script[si].t<=lt){const s=script[si++];if(s.say)radio(s.say,s.s);else if(s.fn)MEV[s.fn](s);else spawn(s.ty,s.x,s.o)}
  terUpdate(dt,st=='play');if(st=='play'&&TER.L&&TER.L.plume)plumes(dt);
  ev.forEach(v=>{v.t-=dt;if(v.t<=0&&!v.d){v.d=1;v.f()}});ev=ev.filter(v=>!v.d);
- shk=Math.max(0,shk-dt*30);flash=Math.max(0,flash-dt*2);warn=Math.max(0,warn-dt);banner=Math.max(0,banner-dt);if(RAD&&(RAD.life-=dt)<=0)RAD=null;
+ shk=Math.max(0,shk-dt*30);flash=Math.max(0,flash-dt*2);warn=Math.max(0,warn-dt);banner=Math.max(0,banner-dt);if(RAD&&(RAD.life-=dt)<=0){if(typeof stimmeLaeuft==='function'&&stimmeLaeuft())RAD.life=.35;else RAD=null}
  if(P.dead>0){P.dead-=dt;if(R()<dt*30)fx.push({x:P.x,y:P.y,vx:0,vy:V,life:1.4,m:1.4,r:12,k:1});if(P.dead<=0)endMission(0,'Abgeschossen')}
  else if(st=='play'){
   const sp=P.pl.sp*(P.slow||1);if(K.ArrowLeft||K.KeyA)P.tx-=sp*dt;if(K.ArrowRight||K.KeyD)P.tx+=sp*dt;if(K.ArrowUp||K.KeyW)P.ty-=sp*dt;if(K.ArrowDown||K.KeyS)P.ty+=sp*dt;

@@ -646,7 +646,7 @@ function mCond(c){if(!c)return true;return c.split('&').every(t=>{t=t.trim();con
 function mEff(e){for(let t of(e||'').split(',')){t=t.trim();if(!t)continue;let m=t.match(/^set\s+([\wäöü]+)(?:=(\S+))?$/);if(m){SF()[m[1]]=m[2]??1;continue}m=t.match(/^([\wäöü]+)([+-])(\d+)$/);if(m){SF()[m[1]]=(+SF()[m[1]]||0)+(m[2]==='+'?1:-1)*m[3];continue}m=t.match(/^([\wäöü]+)=(-?\d+)$/);if(m)SF()[m[1]]=+m[2]}}
 /* ---------- Ablauf ---------- */
 let MG=null;
-function story(id){const S0=SAVE.sto;S0.at='s:'+id;S0.snap={f:{...S0.f},n:S0.log.length};store();MG={id,...mComp(id),pc:0,page:null,prev:null,ch:null,wait:0,t:0,ff:0};st='manga';en=[];eb=[];pb=[];drag=null;if(P)P.cf=0;mPrefetch(id);mRun()}
+function story(id){if(typeof DEMO_M1!=='undefined'&&DEMO_M1&&id==='m2_vor'){if(typeof demoEnde==='function')demoEnde();return}if(typeof stimmeStop==='function')stimmeStop();const S0=SAVE.sto;S0.at='s:'+id;S0.snap={f:{...S0.f},n:S0.log.length};store();MG={id,...mComp(id),pc:0,page:null,prev:null,ch:null,wait:0,t:0,ff:0};st='manga';en=[];eb=[];pb=[];drag=null;if(P)P.cf=0;mPrefetch(id);mRun()}
 /* Weiter nach einem Neustart: Werte auf den Stand vom Szenenanfang zurücksetzen */
 function resume(){const S0=SAVE.sto;if(!S0.at)return newCampaign();const E0=endeAt();if(E0){if(E0.next)story(E0.next);else openLog();return}if(S0.snap){S0.f={...S0.snap.f};S0.log.length=S0.snap.n}if(S0.at.startsWith('m:'))mCard(S0.at.slice(2));else story(S0.at.slice(2))}
 function newCampaign(){SAVE.sto={at:null,f:{},log:[]};store();story('prolog')}
@@ -655,7 +655,7 @@ function mRun(){const M=MG;
  while(M.pc<M.ops.length){const o=M.ops[M.pc++];if(!mCond(o.c))continue;
   if(o.k==='page'){mPage(o);continue}
   if(o.k==='pan'){mPanel(o);const nx=M.ops[M.pc];if(nx&&(nx.k==='say'||nx.k==='choice')&&mCond(nx.c))continue;M.wait=1;if(M.ff)continue;return}
-  if(o.k==='say'){mSay(o);M.wait=1;if(M.ff)continue;return}
+  if(o.k==='say'){mSay(o);if(!M.ff&&typeof stimmeManga==='function')stimmeManga(o);M.wait=1;if(M.ff)continue;return}
   if(o.k==='choice'){const opts=o.o.filter(q=>mCond(q.c));if(!opts.length)continue;M.ch={o:opts,t:0};M.ff=0;return}
   if(o.k==='jump'){if(!(o.to in M.lab))throw new Error(M.id+': Marke fehlt: '+o.to);M.pc=M.lab[o.to];continue}
   if(o.k==='eff'){mEff(o.e);continue}
@@ -663,7 +663,7 @@ function mRun(){const M=MG;
   if(o.k==='scene'){story(o.id);return}
   if(o.k==='ende'){mEnd(o.id);return}}
  openLog()}
-function mTap(x,y){const M=MG;if(!M)return;if(x>W-160&&y<52-XT+SAT){M.ff=1;mRun();return}
+function mTap(x,y){const M=MG;if(!M)return;if(typeof stimmeTipp==='function'&&stimmeTipp())return;if(x>W-160&&y<52-XT+SAT){M.ff=1;if(typeof stimmeStop==='function')stimmeStop();mRun();return}
  if(M.ch){const opts=M.ch.o,y0=chY(opts.length);opts.forEach((q,i)=>{const by=y0+i*66;if(y>=by&&y<by+58&&M.ch){M.ch=null;snd('tok');mEff(q.e);SAVE.sto.log.push({c:q.t});if(q.to){if(!(q.to in M.lab))throw new Error(M.id+': Marke fehlt: '+q.to);M.pc=M.lab[q.to]}mRun()}});return}
  if(M.card){const id=M.card;M.card=null;snd('klack');startMissionId(id);return}
  if(M.endp){resume();return}
@@ -699,7 +699,7 @@ const MFONT='600 15px system-ui,sans-serif',NFONT='italic 15px Georgia,serif',LF
 function mSay(o){if(o.ty==='sfx'&&typeof tonLaut==='function')tonLaut(o.t);const M=MG,pg=M.page;if(!pg||!pg.panels.length)mPanel({toks:['weiss']});const p=pg.panels[pg.panels.length-1],[fx,fy,fw,fh]=p.free||p.bb;
  if(o.ty==='sfx'){p.bs.push({o,x:fx+fw*.55,y:fy+fh*.45,t:0});return}
  g.font=o.ty==='narr'?(p.letter||p.dark?LFONT:NFONT):MFONT;const maxw=p.dark?fw:p.letter?fw*.72:Math.min(fw-16,o.ty==='narr'?fw-16:236),lines=wrap(o.t,maxw-(o.ty==='narr'?16:26)),lh=p.letter||p.dark?27:19;
- const bw=Math.min(maxw,Math.max(...lines.map(l=>g.measureText(l).width))+(o.ty==='narr'?18:34)),bh=lines.length*lh+(o.ty==='narr'?14:22),tag=o.w&&p.o.toks[0]!==o.w;
+ const bw=Math.min(maxw,Math.max(...lines.map(l=>g.measureText(l).width))+(o.ty==='narr'?18:34)),bh=lines.length*lh+(o.ty==='narr'?14:22),tag=o.w&&(p.o.toks[0]!==o.w||(typeof stimmeSzene==='function'&&stimmeSzene()));
  let bx,by;if(p.dark&&o.ty==='narr'){bx=fx;by=fy+p.by;p.by+=bh+12}else if(p.letter){bx=fx+fw*.12;by=fy+fh*.2+p.by;p.by+=bh+4}else{by=fy+8+p.by+(tag?14:0);bx=o.ty==='narr'?fx+8:fx+(fw-bw)/2+((p.bs.length%2)?10:-10);p.by+=bh+10+(tag?14:0)+(o.ty==='narr'?0:bh*.16)}
  {const ov=o.ty==='narr'?6:8+bw*.07;bx=cl2(bx,p.bb[0]+ov,Math.max(p.bb[0]+ov,p.bb[0]+p.bb[2]-bw-ov));if(o.ty!=='narr'&&!p.bs.length)by+=bh*.1}by=Math.min(by,p.bb[1]+p.bb[3]-bh-6);p.bs.push({o,x:bx,y:by,w:bw,h:bh,lines,lh,tag,t:0})}
 function bubble(b,p,a){const o=b.o;if(o.ty==='sfx'){g.save();g.globalAlpha*=a;g.translate(b.x,b.y);g.rotate(-.18);g.scale(.8+.2*a,.8+.2*a);g.font='900 54px system-ui,sans-serif';g.textAlign='center';g.lineWidth=8;g.strokeStyle=PAPER;g.strokeText(o.t,0,0);g.fillStyle=o.red?AKA:INK;g.fillText(o.t,0,0);g.restore();return}
@@ -715,7 +715,7 @@ function bubble(b,p,a){const o=b.o;if(o.ty==='sfx'){g.save();g.globalAlpha*=a;g.
  if(hd&&o.ty!=='denkt'){const tx=hd[0],ty=hd[1],ang2=Math.atan2(ty-cy,tx-cx),bx2=cx+Math.cos(ang2)*w*.45,by2=cy+Math.sin(ang2)*h*.5,ex2=bx2+Math.cos(ang2)*Math.min(46,Math.hypot(tx-bx2,ty-by2)*.6),ey2=by2+Math.sin(ang2)*Math.min(46,Math.hypot(tx-bx2,ty-by2)*.6),nx=-Math.sin(ang2)*7,ny=Math.cos(ang2)*7;
   g.beginPath();g.moveTo(bx2+nx,by2+ny);g.lineTo(ex2,ey2);g.lineTo(bx2-nx,by2-ny);g.fill();g.beginPath();g.moveTo(bx2+nx,by2+ny);g.lineTo(ex2,ey2);g.lineTo(bx2-nx,by2-ny);g.stroke()}
  else if(hd&&o.ty==='denkt'){for(let i=1;i<=2;i++){const k=i/3;g.beginPath();g.arc(cx+(hd[0]-cx)*k*.7,y+h+(hd[1]-y-h)*k*.5+4,5-i*1.5,0,TAU);g.fill();g.stroke()}}
- if(b.tag){g.font='800 11px system-ui,sans-serif';g.fillStyle=o.ty==='funk'?AKA:INK;g.textAlign='left';if(o.ty!=='funk'){g.strokeStyle=PAPER;g.lineWidth=3.5;g.lineJoin='round';g.strokeText(((CH[o.w]||{}).n||o.w).toUpperCase(),x+4,y-6)}g.fillText((o.ty==='funk'?'FUNK · ':'')+((CH[o.w]||{}).n||o.w).toUpperCase(),x+4,y-6)}
+ if(b.tag){g.font='800 11px system-ui,sans-serif';g.fillStyle=o.ty==='funk'?AKA:INK;g.textAlign='left';const nm=((CH[o.w]||{}).n||o.w).toUpperCase(),rl=typeof stimmeSzene==='function'&&stimmeSzene()&&typeof STIMME_ROLLE!=='undefined'&&STIMME_ROLLE[o.w]?' · '+STIMME_ROLLE[o.w].toUpperCase():'';let lab=(o.ty==='funk'?'FUNK · ':'')+(o.ty==='denkt'?'GEDANKE · ':'')+nm+rl;const max=p.bb[0]+p.bb[2]-x-8;while(lab.length>4&&g.measureText(lab).width>max)lab=lab.slice(0,-1);const tx=Math.min(x+4,p.bb[0]+p.bb[2]-8-g.measureText(lab).width);if(o.ty!=='funk'){g.strokeStyle=PAPER;g.lineWidth=3.5;g.lineJoin='round';g.strokeText(lab,tx,y-6)}g.fillText(lab,tx,y-6)}
  g.font=o.ty==='ruft'?'800 16px system-ui,sans-serif':MFONT;g.fillStyle=INK;g.textAlign='center';b.lines.forEach((l,i)=>g.fillText(l,cx,y+11+b.lh*(i+.72)));g.restore()}
 /* ---------- Zeichnen der Seite ---------- */
 let MPAPER=null;
@@ -733,9 +733,10 @@ function mangaR(dt){const M=MG;if(!M)return;M.t+=dt;g.drawImage(paperBg(),0,-XT,
  if(!M.card&&!M.endp){g.strokeStyle='rgba(235,229,214,.6)';g.lineWidth=1.2;g.beginPath();g.roundRect(W-150,10,136,32,6);g.stroke();T(M.ch?'Entscheidung':'Weiter ▸▸',W-82,31,13,'#ebe5d6','center')}g.restore();
  if(M.ch){M.ch.t+=dt;const a=Math.min(1,M.ch.t/.25),opts=M.ch.o,y0=chY(opts.length);const q=g.createLinearGradient(0,y0-140,0,H+XB);q.addColorStop(0,'rgba(21,19,17,0)');q.addColorStop(.35,'rgba(21,19,17,.88)');q.addColorStop(1,'rgba(21,19,17,.96)');g.globalAlpha=a;g.fillStyle=q;g.fillRect(0,y0-140,W,H+XB-y0+140);
   T('WAS TUST DU?',W/2,y0-24,15,'#c9a56a','center');opts.forEach((o,i)=>{const by=y0+i*66+(1-a)*20;g.save();g.translate(W/2,by+29);g.rotate((i%2?.008:-.008));g.fillStyle=PAPER;g.strokeStyle=INK;g.lineWidth=3;g.fillRect(-214,-29,428,58);g.strokeRect(-214,-29,428,58);g.fillStyle=AKA;g.fillRect(-214,-29,8,58);g.font='600 16px system-ui,sans-serif';g.fillStyle=INK;g.textAlign='left';const l=wrap(o.t,380);l.slice(0,2).forEach((s,j)=>g.fillText(s,-196,(l.length>1?-6:6)+j*20));g.restore()});g.globalAlpha=1}
- else if(M.wait&&!M.card&&!M.endp&&((M.t*2|0)%2))T('▸',W-22,H+XB-SAB-14,16,M.page&&M.page.dark?PAPER:INK,'right')}
+ else if(M.wait&&!M.card&&!M.endp&&((M.t*2|0)%2))T('▸',W-22,H+XB-SAB-14,16,M.page&&M.page.dark?PAPER:INK,'right');
+ if(typeof stimmeTakt==='function')stimmeTakt(1/60);if(typeof stimmeLeiste==='function')stimmeLeiste()}
 /* Titelseite einer Mission (Kapitelanfang) und Ende eines Aktes */
-function mCard(id){const i=LEVELS.findIndex(L=>L.id===id);SAVE.sto.at='m:'+id;SAVE.sto.snap={f:{...SAVE.sto.f},n:SAVE.sto.log.length};store();if(!MG)MG={id:'',ops:[],lab:{},pc:0,page:null,t:0};MG.prev=MG.page?{pg:MG.page,t:0}:null;MG.page=null;MG.ch=null;MG.card=id;MG.cardT=0;st='manga';if(i>=0){lvl=i;terPrefetch(i);prefM(i)}}
+function mCard(id){const i=LEVELS.findIndex(L=>L.id===id);SAVE.sto.at='m:'+id;SAVE.sto.snap={f:{...SAVE.sto.f},n:SAVE.sto.log.length};store();if(!MG)MG={id:'',ops:[],lab:{},pc:0,page:null,t:0};MG.prev=MG.page?{pg:MG.page,t:0}:null;MG.page=null;MG.ch=null;MG.card=id;MG.cardT=0;st='manga';if(i>=0){lvl=i;terPrefetch(i);prefM(i)}if(id==='m1'&&typeof stimmeKarte==='function')stimmeKarte()}
 /* Schlussseiten: t Titel, s Untertitel, ls Zeilen je nach Stand der Geschichte, fuss Hinweis, next = Szene, mit der es weitergeht (fehlt: hier endet die Geschichte bisher) */
 const ENDEN={akt1:{t:'ENDE VON AKT I',s:'Weißer Reiher',fuss:'Weiter mit Akt II · 1944',next:'m6_vor',ls:f=>[f.kojiheim?'Kōji ist verwundet in Tokio, bei Akane.':'Kōji fährt mit dir nach Hause.',f.hiranolebt?'Hirano lebt. Er hinkt, und er flucht.':f.hiranotot?'Hiranos Notizbuch liegt in deiner Tasche.':'',f.code?'Der Stab hält dich für einen Lügner.':f.kojiluege?'Kōji hat für euch gelogen.':'Du hast die Schuld auf dich genommen.',f.briefwahr?'Akane weiß, wie es hier wirklich ist.':'Akane glaubt an den grünen Abendhimmel.',(f.ruf|0)>0?'Dein Ruf in der Gruppe ist gut.':(f.ruf|0)<0?'Man zählt dich zu den Glücklosen.':'Man spricht nicht über dich.']},
  m6:{t:'KIRSCHBLÜTEN',s:'Frühling 1944',fuss:'Weiter mit Mission 7 · 19. Juni 1944',next:'m7_vor',ls:f=>[f.verlobt?'Akane hat Ja gesagt. Fragen sollst du noch einmal.':'Akane kennt die Frage. Sie wartet auf dich.','Um deinen Hals hängt ein roter Faden.',f.kojifrage?'Zwischen dir und Kōji ist alles gesagt.':'Zwischen dir und Kōji liegt etwas Ungesagtes.',f.notizbuch?'Hiranos Notizbuch fährt mit.':'Hirano sitzt in Yokohama und lässt sich ausschimpfen.',f.m6_n1?'Shō hat gelernt, dass Mut nicht reicht. Vielleicht.':'Shō glaubt, dass Mut reicht.']},

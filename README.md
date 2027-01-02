@@ -8,7 +8,9 @@ Nach dem Start wählt man die Kampagne: oben Akanezora, unten die zweite Kampagn
 
 ## Spielen
 
-Die fertige Datei ist `docs/index.html`, einfach im Browser öffnen. Online über GitHub Pages: https://rainerzellmer-bulgrim.github.io/skyward-squadron/
+Die fertige Datei ist `docs/index.html`, einfach im Browser öffnen. Die Sprachausgabe von Mission 1 liegt daneben unter `docs/stimme/`; lokal deshalb über einen kleinen Server öffnen, nicht als einzelne Datei. Online über GitHub Pages: https://rainerzellmer-bulgrim.github.io/skyward-squadron/
+
+Mission 1 „Brennendes Wasser“ hat deutsche Sprachausgabe für Briefing, Funk und Nachbesprechung. Die Untertitel bleiben. `docs/index.html?demo=m1` startet nur diese Mission.
 
 ### Android-App (Testfassung)
 
@@ -101,6 +103,8 @@ Die Module in `src/` werden in Dateinamen-Reihenfolge verkettet und teilen sich 
 | `04-audio.js` | Mischpult (Web Audio): Busse, Ducking beim Funk, Hall, Kompressor; Klangbank aus dem Worker, Abspielen mit Stereo und Entfernung, Schleifen |
 | `04-klang.js` | Klangsynthese in reinem JavaScript: Motoren, Waffen, Explosionen, Überflüge, Funk, Umgebungen, Instrumente, Hallraum (läuft im Web Worker) |
 | `04-musik.js` | Adaptive Musik im Tonvorrat Miyako-bushi: Koto- und Shakuhachi-Phrasen mit viel Stille, Bordun und Taiko nach Gefahr, kurze Stinger |
+| `04-stimme-m1.js` | Verzeichnis der Sprachdateien von Mission 1, erzeugt von `scripts/stimme-m1.py` |
+| `04-stimme.js` | Spielt die deutsche Sprachausgabe von Mission 1 und zeigt Sprecher und Dienststellung |
 | `05-input.js` | Tastatur, Touch, Kanonenknopf |
 | `06-manga.js` | Manga-Seiten: Figuren, Hintergründe, Sprechblasen, Entscheidungen, Missionskarten |
 | `07-missions.js` | Titel, Logbuch, Missionsstart und -ende |

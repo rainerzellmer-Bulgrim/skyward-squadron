@@ -7,7 +7,7 @@ addEventListener('keyup',e=>{K[e.code]=0;if((e.code=='Space'||e.code=='KeyB')&&P
 const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*VH()/r.height-XT]};
 cv.addEventListener('pointerdown',e=>{au();if(typeof tonOpen!=='undefined'&&tonOpen){tonClose();return}const[x,y]=pt(e);
  if(st=='wahl')wahlTap(x,y);else if(st=='title')titleTap(x,y);else if(st=='k2'){K2.buehne.ab(x,y,e.pointerId,e.pointerType,e.button);cv.setPointerCapture(e.pointerId)}
- else if(st=='manga')mTap(x,y);else if(st=='log')campDown(x,y,e.pointerId);else if(st=='debrief')action();else if(st=='over')overTap(x,y);else if(st=='pause')pauseTap(x,y);
+ else if(st=='manga')mTap(x,y);else if(st=='log')campDown(x,y,e.pointerId);else if(st=='debrief')action();else if(st=='demoende'&&typeof demoTap==='function')demoTap();else if(st=='over')overTap(x,y);else if(st=='pause')pauseTap(x,y);
  else if(st=='play'&&P){drag={id:e.pointerId,sx:x,sy:y,px:P.tx,py:P.ty};cv.setPointerCapture(e.pointerId)}});
 cv.addEventListener('pointermove',e=>{const[x,y]=pt(e);if(st=='log')campMove(x,y,e.pointerId);else if(st=='k2')K2.buehne.zieh(x,y,e.pointerId);else if(drag&&drag.id==e.pointerId){P.tx=drag.px+(x-drag.sx)*1.15;P.ty=drag.py+(y-drag.sy)*1.15}});
 cv.addEventListener('pointerup',e=>{if(st=='k2')K2.buehne.los(...pt(e),e.pointerId);else if(st=='log'){const[x,y]=pt(e);campUp(x,y,e.pointerId)}drag=null});cv.addEventListener('pointercancel',e=>{drag=null;cdrag=null;if(st=='k2')K2.buehne.abbruch(e.pointerId)});cv.addEventListener('contextmenu',e=>{if(st=='k2')e.preventDefault()});

@@ -2874,7 +2874,7 @@ const M1={id:'m1',after:'m1_nach',before:'m1_vor',name:'Brennendes Wasser',date:
   say(24,'funk','Feindjäger, elf Uhr hoch!'),...grp(25,'f4f',2,140,200,.6),...grp(32,'f4f',3,90,150,.4),say(37,'koji','Links! Sie wollen an die Bomber.'),...grp(39,'f4f',3,100,140,.5),
   say(46,'funk','Zweimotorige von oben. Lightnings!'),...grp(48,'p38',2,120,240,.3),evt(52,'mann',{n:'Tani',k:'tani'}),...grp(56,'f4f',4,70,105,.3),evt(60,'jagd',{n:2}),...grp(64,'p38',2,100,280,.4),...grp(66,'f4u',2,160,160,.5),
   say(70,'koji','Savo voraus. Die Insel liegt da wie ein Hut im Wasser.'),...grp(77,'f4f',4,70,110,.35),...grp(84,'f4f',2,60,360,.4,{dmin:1}),evt(88,'mann',{n:'Okada',k:'okada',sonst:1}),...grp(92,'p38',3,90,150,.4),evt(95,'jagd',{n:2}),...grp(100,'f4f',3,100,140,.4),...grp(103,'f4u',2,130,220,.5,{dmin:2}),
-  say(112,'funk','Ziel in Sicht. Tanker, Zerstörer, ein Geleitboot.'),evt(112,'ziel'),say(117.4,'koji','Sie stürzen einzeln, und jedem hängt sich eine Wildcat an. Hol sie runter, bevor die Bombe fällt!'),evt(123,'kippen'),...grp(134,'f4f',2,60,360,.5,{dmin:1}),
+  say(112,'funk','Ziel in Sicht. Tanker, Zerstörer, eine Korvette.'),evt(112,'ziel'),say(117.4,'koji','Sie stürzen einzeln, und jedem hängt sich eine Wildcat an. Hol sie runter, bevor die Bombe fällt!'),evt(123,'kippen'),...grp(134,'f4f',2,60,360,.5,{dmin:1}),
   evt(176,'sammeln'),say(176.2,'koji','Sammeln über Savo. Zählt durch.'),
   evt(189,'straggler'),evt(189.2,'mann',{n:'Mori',k:'abe1',sonst:1}),...grp(193,'p38',2,120,240,.5,{tg:'strag'}),say(195.5,'koji','Mori fällt zurück. Bleib bei ihm, Ren. Ich decke von oben.'),...grp(200,'f4f',2,90,300,.5,{tg:'strag'}),...grp(206,'p38',2,140,200,.4,{from:'s',tg:'strag'}),...grp(210,'f4f',2,70,340,.4,{tg:'strag',dmin:1}),
   evt(208,'abend'),evt(219,'mann',{n:'Mori',k:'abe2',sonst:1}),say(225,'koji','Sag mal. Welche Farbe ist das da vorn? Du musst ihr doch etwas schreiben.'),say(230.4,'ren','Rot. Und ganz unten am Rand grün. Das glaubt sie mir nie.'),say(235.8,'koji','Dann schreib, ich hätte es auch gesehen. Zwei Zeugen, Ren.'),evt(242,'end')],
@@ -6281,16 +6281,16 @@ const ang=e=>Math.atan2(P.y-e.y,P.x-e.x);
 /* Gegnerfeuer: ED = Schaden des Schützen (bd), wirkt auf Spieler und Verbündete */
 let ED=8;const eShot=(x,y,a,v,k=0)=>(snd(film()?'kamera':'en50',{x,y,rj:.1}),eb.push({...(film()?{fm:1}:{}),x,y,vx:Math.cos(a)*v*DIF[dif].bv,vy:Math.sin(a)*v*DIF[dif].bv,k,d:ED*DIF[dif].dm*rr(.9,1.1)}));
 function newP(pl){return{pl,x:240,y:700,tx:240,ty:700,hp:pl.hp,hpm:pl.hp,inv:2,mg:pl.mg.ammo,ca:pl.can.ammo,mc:0,cc:0,cf:0,dead:0,tilt:0,vx:0,vy:0,kills:0,shots:0,hits:0}}
-function startLevel(){const L=LEVELS[lvl];if(typeof prefM==='function')prefM(lvl);else if(typeof setEra==='function')setEra(eraOf(L));script=expand(L);if(typeof sigClose==='function')sigClose();V=VT=L.v||70;terStart(lvl);si=0;lt=0;pb=[];eb=[];en=[];pk=[];fx=[];tx=[];ev=[];boss=null;banner=3.5;RAD=null;RES=null;home=0;ZW=ZWK=null;zgInit(L);lzInit(L);riInit(L);feInit(L);swInit(L);siInit(L);koInit(L);keInit(L);gbInit(L);uebInit(L);oeInit(L);adInit(L);kfInit(L);st='play';
+function startLevel(){if(typeof stimmeStop==='function')stimmeStop();const L=LEVELS[lvl];if(typeof prefM==='function')prefM(lvl);else if(typeof setEra==='function')setEra(eraOf(L));script=expand(L);if(typeof sigClose==='function')sigClose();V=VT=L.v||70;terStart(lvl);si=0;lt=0;pb=[];eb=[];en=[];pk=[];fx=[];tx=[];ev=[];boss=null;banner=3.5;RAD=null;RES=null;home=0;ZW=ZWK=null;zgInit(L);lzInit(L);riInit(L);feInit(L);swInit(L);siInit(L);koInit(L);keInit(L);gbInit(L);uebInit(L);oeInit(L);adInit(L);kfInit(L);st='play';
  P=newP(PL.find(p=>p.id===L.pl)||PL[0]);gkInit(L);lfInit(L);al=makeAllies(L);bzInit(L);GRPS.clear();JST.jg=JST.fl=0;SPR=null;THACH=0;wr=[];drag=null;OBJB=null;OBS=(L.objs||[]).map(o=>({...o,st:o.hidden?'verborgen':'aktiv',c:0}));
  if(L.takeoff){P.to=P.to0=3.4;P.x=P.tx=L.takeoff.x;P.y=P.ty=H-50}} // Start unter Beschuss: Ren rollt an und hebt ab
 /* Mission beenden: ok = Auftrag erfüllt, why = Grund beim Scheitern */
 function endMission(ok,why){if(st!=='play')return;const L=LEVELS[lvl],n=L.goal&&L.goal.ally?al.filter(a=>gAl(a,L.goal)):[],sh=L.goal&&L.goal.t==='ships'?ownShips():null;
  const swf=LF?lfEnde():GK?gkEnde():GB?gbEnde():KE?keEnde():KO?koEnde():SI?siEnde(why):SW?swEnde(why):OE?oeEnde():AD?adEnde():KF?kfEnde():0;objFinish();const wk=al.find(isWm);RES={ok,why,kills:P.kills,wk:wk?wk.kills:ZWK,...(al.some(a=>a.jagd)?{jg:JST.jg,fl:JST.fl,jl:al.filter(a=>a.jagd&&a.lost).length}:{}),wn:(wk&&wk.who==='koji')||ZWK!=null?'Kōji':'Rottenflieger',shots:P.shots,hits:P.hits,mg:P.mg,ca:P.ca,hp:Math.max(0,P.hp/P.hpm),allies:n.filter(a=>!a.lost).length,of:n.length,ships:sh&&sh.left,sof:sh&&sh.all,...(UEB?{ueb:UEB.d?UEB.d.p:[0,0],wer:CH[L.duell.w].n,sack:UEB.sack}:{}),...(BZ?{rows:bzRows()}:LF?{rows:lfRows()}:GK?{rows:gkRows()}:GB?{rows:gbRows()}:KE?{rows:keRows()}:KO?{rows:koRows()}:SI?{rows:siRows()}:OE?{rows:oeRows()}:AD?{rows:adRows()}:{}),obs:OBS.filter(o=>o.st!=='verborgen').map(o=>({id:o.id,t:o.t,st:o.st}))};
  if(swf)RES.f=swf;
- if(ok){SAVE.cp[lvl]=Math.max(SAVE.cp[lvl]|0,dif+1);if(!L.drill)SAVE.kills=(SAVE.kills|0)+P.kills;store();st='debrief'}
+ if(ok){SAVE.cp[lvl]=Math.max(SAVE.cp[lvl]|0,dif+1);if(!L.drill)SAVE.kills=(SAVE.kills|0)+P.kills;store();st='debrief';if(typeof stimmeBericht==='function')stimmeBericht()}
  else{eb=[];st='over'}}
-function action(){if(st=='wahl')wahlTaste('Enter');else if(st=='title')titleTap(240,580);else if(st=='debrief'){snd('klack');afterMission('win')}else if(st=='manga')mTap(240,400);else if(st=='k2')K2.buehne.tipp(240,400)}
+function action(){if(st=='wahl')wahlTaste('Enter');else if(st=='title')titleTap(240,580);else if(st=='debrief'){if(typeof stimmeTipp==='function'&&stimmeTipp())return;snd('klack');afterMission('win')}else if(st=='manga')mTap(240,400);else if(st=='k2')K2.buehne.tipp(240,400)}
 function pause(){if(st=='play')st='pause';else if(st=='pause')st='play'}
 /* ===== TON: Mischpult, Klangbank, Abspielen =====
    Klänge kommen aus 04-klang.js und werden im Hintergrund (Worker) gerendert; ein Klang, der noch fehlt, bleibt still.
@@ -6721,6 +6721,213 @@ function muFrame(dt) {
   }
   else MUS.nx = T + 1;
 }
+/* Automatisch erzeugt von scripts/stimme-m1.py. Nicht von Hand ändern. */
+const STIMME_M1={
+ "narrator|narr|Rabaul, Neubritannien. 7. April 1943, kurz vor Sonnenaufgang. Über dem Hafen raucht der Vulkan.": "stimme/m1/narrator-0417566deda0.ogg",
+ "hirano|szene|Na, Takigawa. Schon gesehen?": "stimme/m1/hirano-20641aa3fef6.ogg",
+ "narrator|narr|Auf dem Seitenleitwerk: ein weißer Reiher, frisch gemalt.": "stimme/m1/narrator-8cd827ce4887.ogg",
+ "hirano|szene|Hab ihn heute Nacht gemalt. Bei Taschenlampenlicht. Die Mücken haben mitgeholfen.": "stimme/m1/hirano-0dbf0ff20338.ogg",
+ "ren|szene|Er sieht aus, als wollte er wegfliegen.": "stimme/m1/ren-7655a131be63.ogg",
+ "hirano|szene|Soll er auch. Mit dir drin. Und dann bringst du ihn mir heil zurück.": "stimme/m1/hirano-0ed74bfe8269.ogg",
+ "koji|szene|Post aus Tokio! Und wer hat einen Brief mit rotem Himmel in der Ecke?": "stimme/m1/koji-777c7ebd3ad8.ogg",
+ "ren|denkt|Akane.": "stimme/m1/ren-111d43ba0afc.ogg",
+ "koji|szene|Lass mich lesen. Einer von uns muss ja lernen, wie Liebesbriefe gehen.": "stimme/m1/koji-9e6e208260a1.ogg",
+ "koji|szene|„… über dem Sumida war der Himmel so rot, dass die Kinder ans Fenster gelaufen sind …“": "stimme/m1/koji-caaa346cd1c4.ogg",
+ "koji|szene|Eine Lehrerin. Sie schreibt schöner als unser Kommandeur.": "stimme/m1/koji-bcf111445337.ogg",
+ "koji|denkt|Seto Akane. Fukagawa.": "stimme/m1/koji-00763dfeefdc.ogg",
+ "ren|szene|Der gehört mir.": "stimme/m1/ren-ab4c180a3d26.ogg",
+ "koji|szene|Schon gut. Ich will nur wissen, ob sie eine Schwester hat.": "stimme/m1/koji-ce11d3678fdb.ogg",
+ "akane|brief|Lieber Ren, über dem Sumida war der Himmel gestern so rot, dass die Kinder mitten im Rechnen ans Fenster gelaufen sind. Ich habe sie gelassen.": "stimme/m1/akane-4120bd1c20c8.ogg",
+ "akane|brief|Pass auf dich auf. Und schreib mir, welche Farbe der Himmel bei dir hat.": "stimme/m1/akane-9e2978babe1b.ogg",
+ "akane|brief|Deine Akane": "stimme/m1/akane-aae792437d7e.ogg",
+ "narrator|narr|Gefechtsstand. Kapitän Ōtaka vor der Karte.": "stimme/m1/narrator-c450fb505f1d.ogg",
+ "otaka|szene|Operation I-Gō. Siebenundsechzig Sturzkampfbomber gegen die Schiffe vor Guadalcanal. Wir bringen sie hin.": "stimme/m1/otaka-5ae6d61502c2.ogg",
+ "otaka|szene|Jede Wildcat, die durchkommt, kostet zwei Männer. Merken Sie sich das.": "stimme/m1/otaka-750ed603059d.ogg",
+ "koji|szene|Wir bleiben über ihnen. Wie in der Fliegerschule.": "stimme/m1/koji-0144fe134134.ogg",
+ "otaka|szene|Ihre Kanonen haben sechzig Schuss pro Seite. Sparen Sie sie für die Maschinen, die Sie treffen müssen.": "stimme/m1/otaka-c12c4cf9b67c.ogg",
+ "narrator|narr|Ren springt über dem Meer ab. Ein Zerstörer fischt ihn am Nachmittag auf, die Lippen von Salz und Sonne aufgesprungen.": "stimme/m1/narrator-a8ad0ca2651a.ogg",
+ "narrator|narr|Zwei Tage später ist er wieder in Rabaul. Von achtzehn Bombern der Gruppe sind elf zurückgekommen.": "stimme/m1/narrator-2be605b72278.ogg",
+ "narrator|narr|Rabaul, am Abend. Von achtzehn Bombern der Gruppe sind elf zurückgekommen.": "stimme/m1/narrator-794874d02294.ogg",
+ "otaka|ruft|Takigawa! Wie viele?": "stimme/m1/otaka-d9db5e038148.ogg",
+ "ren|denkt|Sieben. Ich habe sie gezählt.": "stimme/m1/ren-279b28acfb44.ogg",
+ "otaka|szene|Ich habe gefragt, wie viele Bomber Ihre Rotte verloren hat!": "stimme/m1/otaka-f0629c01d188.ogg",
+ "ren|szene|Meine Schuld, Herr Kapitän. Ich war zu langsam.": "stimme/m1/ren-2f6295069a7e.ogg",
+ "koji|szene|Bei allem Respekt. Takigawa hat zwei Wildcats von den Bombern geholt. Ich habe es gesehen.": "stimme/m1/koji-edbdf9baab87.ogg",
+ "ren|szene|Wir waren zu wenige, Herr Kapitän. Auf jeden Bomber kamen drei Wildcats.": "stimme/m1/ren-54105013f5ec.ogg",
+ "otaka|szene|Ein Offizier zählt keine Gegner. Er zählt seine Toten.": "stimme/m1/otaka-aeba0fc3e0e0.ogg",
+ "koji|szene|Er hat recht, Herr Kapitän. Wir hätten doppelt so viele sein müssen.": "stimme/m1/koji-4bf141ae846e.ogg",
+ "narrator|narr|Rabaul, am Abend. Sechs Bomber sind hinausgeflogen, sechs stehen am Rand der Bahn. Die Mechaniker gehen von einem zum anderen und fassen sie an.": "stimme/m1/narrator-4ceeee053672.ogg",
+ "narrator|narr|Rabaul, am Abend. Sechs Bomber sind hinausgeflogen. Am Rand der Bahn stehen Mechaniker und schauen nach Süden, auch als längst keiner mehr kommt.": "stimme/m1/narrator-8c2ad14ceffd.ogg",
+ "otaka|szene|Der Tanker ist verloren, sagt die Aufklärung. Gut geflogen, Takigawa. Sakaki.": "stimme/m1/otaka-665993609ea0.ogg",
+ "ren|denkt|Er sagt Tanker. Er sagt nicht, wer drin war.": "stimme/m1/ren-c37710824f3d.ogg",
+ "koji|szene|Wie eine Fackel, Ren! Die ganze Bucht!": "stimme/m1/koji-9dc57dbf1e24.ogg",
+ "ren|szene|Da schwammen welche, Kōji. Mitten darin.": "stimme/m1/ren-5946934bdb32.ogg",
+ "koji|szene|Ich weiß. Ich habe es auch gesehen. Was glaubst du, warum ich so laut rede?": "stimme/m1/koji-1f31ae1486a8.ogg",
+ "narrator|narr|Spät am Abend steht ein Bomberpilot vor der Baracke, den Arm in einer Schlinge. Leutnant Mori, Bomber drei.": "stimme/m1/narrator-a5d6b51d413c.ogg",
+ "mori|szene|Abe lebt. Er flucht schon wieder mit den Sanitätern.": "stimme/m1/mori-afe8a846e114.ogg",
+ "narrator|narr|Er verbeugt sich, stellt eine Flasche Sake auf die Stufe und geht.": "stimme/m1/narrator-6947ab1561e1.ogg",
+ "narrator|narr|Im Radio meldet Tokio zwölf versenkte Schiffe.": "stimme/m1/narrator-30933ad8a0d9.ogg",
+ "ren|denkt|Im Radio gewinnen wir jeden Tag. Ich zähle die Stimmen.": "stimme/m1/ren-6e64c6d2d12b.ogg",
+ "narrator|narr|Ren schreibt an Akane. Die Zensur liest mit.": "stimme/m1/narrator-15d6d2efd49f.ogg",
+ "ren|brief|Akane, heute sind Bomber nicht zurückgekommen. Im Radio hieß es: zwölf Schiffe. Ich habe zwei brennen sehen.": "stimme/m1/ren-f1b8667fb6a9.ogg",
+ "ren|brief|Ich weiß nicht, warum ich dir das schreibe. Vielleicht, damit es einer weiß, der nicht hier ist.": "stimme/m1/ren-481231b1f826.ogg",
+ "ren|brief|Akane, der Himmel über Rabaul wird kurz vor der Dunkelheit grün. Ich wusste nicht, dass ein Himmel grün werden kann.": "stimme/m1/ren-8999cf80bff4.ogg",
+ "ren|brief|Mal mir deinen roten dagegen.": "stimme/m1/ren-fc142439a7b4.ogg",
+ "narrator|karte|Brennendes Wasser. 7. April 1943. Guadalcanal. Bring die Sturzkampfbomber zu den Schiffen. Halte ihnen die Wildcats vom Leib.": "stimme/m1/narrator-1d3d0382aa0d.ogg",
+ "narrator|bericht|Am 7. April 1943 griffen 67 Sturzkampfbomber und 110 Zeros die Schiffe vor Guadalcanal und Tulagi an, 76 alliierte Jäger stiegen auf. Verloren gingen der Zerstörer Aaron Ward, die Korvette Moa und der brennende Tanker Kanawha. Japan verlor 21 Maschinen, die Alliierten sieben. Tokio meldete weit größere Erfolge. Die sechs Besatzungen sind erfunden.": "stimme/m1/narrator-132e59d3ce03.ogg",
+ "koji|funk|Buin liegt hinter uns. Getankt, gezählt, gebetet. Da kommen unsere Bomber.": "stimme/m1/koji-b473792cb770.ogg",
+ "koji|funk|Zwei Mann in jeder. Ōtaka sagt, man soll sich die Namen nicht merken.": "stimme/m1/koji-60f980e4b223.ogg",
+ "ren|funk|Zu spät.": "stimme/m1/ren-60cf21d211ae.ogg",
+ "funk|funk|Feindjäger, elf Uhr hoch!": "stimme/m1/funk-9a23badcd972.ogg",
+ "koji|funk|Links! Sie wollen an die Bomber.": "stimme/m1/koji-5726ad287f6d.ogg",
+ "funk|funk|Zweimotorige von oben. Lightnings!": "stimme/m1/funk-697f83fa77b8.ogg",
+ "koji|funk|Savo voraus. Die Insel liegt da wie ein Hut im Wasser.": "stimme/m1/koji-e5d98053dcd8.ogg",
+ "funk|funk|Ziel in Sicht. Tanker, Zerstörer, eine Korvette.": "stimme/m1/funk-c7aafe576887.ogg",
+ "koji|funk|Sie stürzen einzeln, und jedem hängt sich eine Wildcat an. Hol sie runter, bevor die Bombe fällt!": "stimme/m1/koji-559361f03f96.ogg",
+ "koji|funk|Sammeln über Savo. Zählt durch.": "stimme/m1/koji-07f8991b716f.ogg",
+ "koji|funk|Mori fällt zurück. Bleib bei ihm, Ren. Ich decke von oben.": "stimme/m1/koji-fc57972ee445.ogg",
+ "koji|funk|Sag mal. Welche Farbe ist das da vorn? Du musst ihr doch etwas schreiben.": "stimme/m1/koji-7abdf505b047.ogg",
+ "ren|funk|Rot. Und ganz unten am Rand grün. Das glaubt sie mir nie.": "stimme/m1/ren-f291a71766bd.ogg",
+ "koji|funk|Dann schreib, ich hätte es auch gesehen. Zwei Zeugen, Ren.": "stimme/m1/koji-000a5b6d2850.ogg",
+ "mori|funk|Mori, Bomber drei. Schöner Tag, Jäger. Bleibt in der Nähe, ja?": "stimme/m1/mori-9d36f2cc81b5.ogg",
+ "tani|funk|Tani hier. Hoshi sagt, er sieht hinten nichts. Er sagt, das macht ihm Sorgen.": "stimme/m1/tani-8e3b29ffef0a.ogg",
+ "okada|funk|Okada an Jäger. Das war knapp. Danke.": "stimme/m1/okada-49772ff25875.ogg",
+ "funk|funk|Die nächste Gruppe ist über dem Tanker.": "stimme/m1/funk-9ba89b8fc95a.ogg",
+ "koji|funk|Treffer! Das ist ein Tanker, Ren! Sieh dir das an!": "stimme/m1/koji-4f91f3660fdd.ogg",
+ "koji|funk|Das Wasser brennt. Ich wusste nicht, dass Wasser brennen kann.": "stimme/m1/koji-20dacbe38b84.ogg",
+ "ren|funk|Da unten schwimmen welche, Kōji.": "stimme/m1/ren-6f5bd1f98a45.ogg",
+ "koji|funk|… Schau nach vorn, Ren. Komm. Schau nach vorn.": "stimme/m1/koji-a34965300f45.ogg",
+ "mori|funk|Abe? … Abe, sag etwas. Hinten ist es so still.": "stimme/m1/mori-50a2b363cdfd.ogg",
+ "mori|funk|Abe hat die Augen auf. Er flucht. Er flucht wieder! Danke, Jäger.": "stimme/m1/mori-d3439d8994e0.ogg",
+ "ren|funk|Keiner antwortet.": "stimme/m1/ren-42d55d286286.ogg",
+ "ren|funk|Einer antwortet. Einer.": "stimme/m1/ren-b497bccd2366.ogg",
+ "ren|funk|Zwei. Zwei Stimmen.": "stimme/m1/ren-689a309e4c4a.ogg",
+ "ren|funk|Drei Stimmen. Es waren sechs.": "stimme/m1/ren-ec48fd8f2239.ogg",
+ "ren|funk|Vier Stimmen. Zwei fehlen.": "stimme/m1/ren-7b188624299f.ogg",
+ "ren|funk|Fünf Stimmen. Eine fehlt.": "stimme/m1/ren-f6bae635d9c3.ogg",
+ "ren|funk|Sechs Stimmen. Alle sechs. Kōji, alle sechs!": "stimme/m1/ren-abfec20a82e0.ogg",
+ "ren|funk|Nishida und Oka. Eins.": "stimme/m1/ren-691af77cffd7.ogg",
+ "ren|funk|Yano und Sugi. Eins.": "stimme/m1/ren-86a70ae301e8.ogg",
+ "ren|funk|Mori und Abe. Eins.": "stimme/m1/ren-a0fe48c9320d.ogg",
+ "ren|funk|Tani und Hoshi. Eins.": "stimme/m1/ren-3fb1d4671e35.ogg",
+ "ren|funk|Okada und Ueda. Eins.": "stimme/m1/ren-6d0c7d66ca35.ogg",
+ "ren|funk|Miki und Sano. Eins.": "stimme/m1/ren-18f9f361963c.ogg",
+ "ren|funk|Nishida und Oka. Zwei.": "stimme/m1/ren-0cbcff51de9c.ogg",
+ "ren|funk|Yano und Sugi. Zwei.": "stimme/m1/ren-9ff840c2b190.ogg",
+ "ren|funk|Mori und Abe. Zwei.": "stimme/m1/ren-55f3340a9c49.ogg",
+ "ren|funk|Tani und Hoshi. Zwei.": "stimme/m1/ren-e09c21424db4.ogg",
+ "ren|funk|Okada und Ueda. Zwei.": "stimme/m1/ren-18f398eb279f.ogg",
+ "ren|funk|Miki und Sano. Zwei.": "stimme/m1/ren-304530b4c453.ogg",
+ "ren|funk|Nishida und Oka. Drei. … Ich zähle mit.": "stimme/m1/ren-084c70670004.ogg",
+ "ren|funk|Yano und Sugi. Drei. … Ich zähle mit.": "stimme/m1/ren-cd2a17687c95.ogg",
+ "ren|funk|Mori und Abe. Drei. … Ich zähle mit.": "stimme/m1/ren-5f912329ec2f.ogg",
+ "ren|funk|Tani und Hoshi. Drei. … Ich zähle mit.": "stimme/m1/ren-7f0fa2412965.ogg",
+ "ren|funk|Okada und Ueda. Drei. … Ich zähle mit.": "stimme/m1/ren-14c73e6c1f37.ogg",
+ "ren|funk|Miki und Sano. Drei. … Ich zähle mit.": "stimme/m1/ren-b3ed248a6b03.ogg",
+ "ren|funk|Nishida und Oka. Vier.": "stimme/m1/ren-8d15aa5c2ebd.ogg",
+ "ren|funk|Yano und Sugi. Vier.": "stimme/m1/ren-bd412dc1e536.ogg",
+ "ren|funk|Mori und Abe. Vier.": "stimme/m1/ren-84e6d0f8c263.ogg",
+ "ren|funk|Tani und Hoshi. Vier.": "stimme/m1/ren-34cae3275101.ogg",
+ "ren|funk|Okada und Ueda. Vier.": "stimme/m1/ren-508b558dae19.ogg",
+ "ren|funk|Miki und Sano. Vier.": "stimme/m1/ren-6d82f979c44e.ogg",
+ "ren|funk|Nishida und Oka. Fünf.": "stimme/m1/ren-928b849cd2b6.ogg",
+ "ren|funk|Yano und Sugi. Fünf.": "stimme/m1/ren-2d6636da13b3.ogg",
+ "ren|funk|Mori und Abe. Fünf.": "stimme/m1/ren-5dff00c5005d.ogg",
+ "ren|funk|Tani und Hoshi. Fünf.": "stimme/m1/ren-2b54bcd5b055.ogg",
+ "ren|funk|Okada und Ueda. Fünf.": "stimme/m1/ren-572231c57bd5.ogg",
+ "ren|funk|Miki und Sano. Fünf.": "stimme/m1/ren-bd2de4a56f4c.ogg",
+ "ren|funk|Nishida und Oka. Sechs. Keiner mehr.": "stimme/m1/ren-02d30afbdee0.ogg",
+ "ren|funk|Yano und Sugi. Sechs. Keiner mehr.": "stimme/m1/ren-6900785b66b9.ogg",
+ "ren|funk|Mori und Abe. Sechs. Keiner mehr.": "stimme/m1/ren-dbe165543516.ogg",
+ "ren|funk|Tani und Hoshi. Sechs. Keiner mehr.": "stimme/m1/ren-77ff2bf1c8cd.ogg",
+ "ren|funk|Okada und Ueda. Sechs. Keiner mehr.": "stimme/m1/ren-f2e3fb312ce5.ogg",
+ "ren|funk|Miki und Sano. Sechs. Keiner mehr.": "stimme/m1/ren-a453943053eb.ogg",
+ "koji|funk|Der taucht weg. Dem komm ich nicht nach.": "stimme/m1/koji-c18ec4e171db.ogg",
+ "koji|funk|Einer hinter dir, Ren! Ich hab ihn.": "stimme/m1/koji-72f73c092e58.ogg",
+ "koji|funk|Halt still, ich nehm ihn dir ab.": "stimme/m1/koji-ef25aeef56a9.ogg",
+ "koji|funk|Da hängt einer an unseren Jungs. Ich geh hin.": "stimme/m1/koji-d027ad053a50.ogg",
+ "koji|funk|Ich bleib beim Nachzügler. Keiner kommt an ihn ran.": "stimme/m1/koji-2abdbad067e4.ogg",
+ "koji|funk|Ich geh an die Bomber, da hängt einer dran.": "stimme/m1/koji-66bd67e53ea6.ogg",
+ "koji|funk|Einer sitzt mir im Nacken! Ich zieh ihn vor deine Nase, Ren!": "stimme/m1/koji-c5b0d963299e.ogg",
+ "koji|funk|Meine Trommeln sind fast leer, Ren.": "stimme/m1/koji-ccbcaef7c405.ogg",
+ "koji|funk|Ich bin leer. Ich bleib an dir dran.": "stimme/m1/koji-4298f099c812.ogg",
+ "koji|funk|Der brennt.": "stimme/m1/koji-24ac979d2a56.ogg",
+ "koji|funk|Einer weniger.": "stimme/m1/koji-a69fb59a27e8.ogg",
+ "koji|funk|Sie scheren über Kreuz! Der Zweite kommt auf dich zu, Ren.": "stimme/m1/koji-cb3d84e0112c.ogg"
+};
+/* ===== STIMME: vorgerechnete deutsche Sprachausgabe für Mission 1 =====
+   Die Dateien liegen unter stimme/m1/ und sind mit Piper erzeugt, damit die App offline bleibt.
+   Schlüssel: Figur | Art | Text. Art ist szene, denkt, ruft, brief, narr, karte, bericht oder funk.
+   Im Flug bleibt der Untertitel stehen, solange der Spruch läuft. In den Manga-Seiten zeigt eine Leiste,
+   wer spricht, mit Namen und Dienststellung. Tippen während der Stimme beendet nur die Stimme. */
+const STIMME_ROLLE={
+ narrator:'',
+ ren:'Jagdflieger',
+ koji:'Rottenflieger',
+ otaka:'Kommandeur',
+ hirano:'Wart',
+ akane:'Lehrerin',
+ mori:'Bomber drei',
+ tani:'Bomber vier',
+ okada:'Bomber fünf',
+ funk:'Leitstelle',
+};
+let STIM_A=null, STIM_U=null, STIM_ON=0, STIM_PEND=null;
+const stimmeM1=()=>typeof LEVELS!=='undefined'&&LEVELS[typeof lvl==='number'?lvl:0]&&LEVELS[lvl]&&LEVELS[lvl].id==='m1';
+const stimmeSzene=()=>typeof MG!=='undefined'&&MG&&(MG.id==='m1_vor'||MG.id==='m1_nach'||MG.card==='m1');
+function stimmeKey(wer,art,text){return wer+'|'+art+'|'+String(text||'').replace(/\s+/g,' ').trim()}
+function stimmeStop(){if(STIM_A){try{STIM_A.pause()}catch(e){} STIM_A=null} STIM_ON=0}
+function stimmeLaeuft(){return !!(STIM_A&&!STIM_A.paused&&!STIM_A.ended)}
+function stimmePfad(wer,art,text){if(typeof STIMME_M1==='undefined')return null;return STIMME_M1[stimmeKey(wer,art,text)]||null}
+function stimmeSpiel(wer,art,text,opt){
+ const src=stimmePfad(wer,art,text); if(!src||typeof Audio==='undefined')return 0;
+ stimmeStop();
+ const laut=(typeof SAVE!=='undefined'&&SAVE.snd?SAVE.snd.g:0.8);
+ try{
+  const a=new Audio(src); a.preload='auto'; a.volume=Math.max(0,Math.min(1,laut*(art==='denkt'?0.72:1)));
+  STIM_A=a; STIM_ON=1; STIM_U={wer,art,text,rolle:STIMME_ROLLE[wer]||'',t:0,dauer:0};
+  a.onloadedmetadata=()=>{if(STIM_U)STIM_U.dauer=a.duration||0; if(opt&&opt.radio&&typeof RAD!=='undefined'&&RAD)RAD.life=Math.max(RAD.life,(a.duration||0)+0.7)};
+  a.onended=()=>{if(STIM_A===a){STIM_A=null;STIM_ON=0}};
+  const p=a.play(); if(p&&p.catch)p.catch(()=>{STIM_ON=0; STIM_PEND={wer,art,text,opt}});
+  return 1;
+ }catch(e){return 0}
+}
+function stimmeManga(o){
+ if(!stimmeSzene()||!o)return;
+ if(o.k==='say'&&o.ty==='narr'){
+  const brief=MG.page&&MG.page.panels.length&&MG.page.panels[MG.page.panels.length-1].letter;
+  const wer=brief?(MG.id==='m1_vor'?'akane':'ren'):'narrator';
+  stimmeSpiel(wer, brief?'brief':'narr', o.t);
+ }else if(o.k==='say'&&o.w){
+  stimmeSpiel(o.w, o.ty==='denkt'?'denkt':o.ty==='ruft'?'ruft':'szene', o.t);
+ }
+}
+function stimmeFunk(w,s){if(!stimmeM1())return; stimmeSpiel(w||'funk','funk',s,{radio:1})}
+function stimmeKarte(){if(!stimmeSzene()&&!(typeof MG!=='undefined'&&MG&&MG.card==='m1'))return; const L=LEVELS.find(x=>x.id==='m1'); if(L)stimmeSpiel('narrator','karte',`${L.name}. ${L.date}. ${L.place}. ${L.obj}`)}
+function stimmeBericht(){if(!stimmeM1())return; const L=LEVELS[lvl]; if(L&&L.note)stimmeSpiel('narrator','bericht',L.note)}
+/* Demo: nur Mission 1, ohne die übrige Kampagne. ?demo=m1 oder window.DEMO_M1 */
+const DEMO_M1=(typeof window!=='undefined'&&window.DEMO_M1_FORCE)||(typeof location!=='undefined'&&/(?:^|[?&])demo=m1(?:&|$)/.test(location.search||''));
+function demoStart(){if(!DEMO_M1)return; try{localStorage.removeItem('sq_save')}catch(e){} SAVE.sto={at:null,f:{},log:[]}; dif=0; story('m1_vor')}
+function demoEnde(){stimmeStop(); st='demoende'; MG=null}
+function demoR(){full('#100e0c'); T('DEMO',240,280,18,'#b89a5a','center'); T('Mission 1',240,330,32,'#ece6da','center'); T('Brennendes Wasser',240,368,20,'#c9a56a','center'); T('Briefing, Funk und Nachbesprechung',240,410,15,'#9a9a90','center'); T('sind gesprochen. Tippen zum Wiederholen.',240,434,15,'#9a9a90','center')}
+function demoTap(){if(st!=='demoende')return; demoStart()}
+/* true: der Tipp hat nur die Stimme beendet und die Seite bleibt stehen */
+function stimmeTipp(){if(STIM_PEND&&!stimmeLaeuft()){const p=STIM_PEND; STIM_PEND=null; stimmeSpiel(p.wer,p.art,p.text,p.opt); return true} if(!stimmeLaeuft())return false; stimmeStop(); return true}
+function stimmeTakt(dt){if(STIM_U)STIM_U.t+=dt; if(STIM_A&&STIM_A.ended){STIM_A=null;STIM_ON=0}}
+function stimmeLeiste(){
+ if(!STIM_U||!STIM_ON)return;
+ if(!stimmeSzene()&&!(typeof st!=='undefined'&&st==='debrief'&&stimmeM1()))return;
+ const u=STIM_U, name=((typeof CH!=='undefined'&&CH[u.wer]&&CH[u.wer].n)|| (u.wer==='narrator'?'Erzähler':u.wer));
+ g.font='600 14px system-ui,sans-serif';
+ const zl=wrap(u.text,430).slice(0,3), bh=36+zl.length*18, y=H+XB-SAB-8-bh;
+ g.save(); g.globalAlpha=0.94; g.fillStyle='rgba(18,16,14,.88)'; g.fillRect(10,y,460,bh);
+ g.fillStyle='#b89a5a'; g.fillRect(10,y,4,bh);
+ g.font='800 13px system-ui,sans-serif'; g.fillStyle='#c9a56a'; g.textAlign='left';
+ g.fillText((u.rolle?name+'  ·  '+u.rolle:name).toUpperCase(),22,y+18);
+ g.font='600 14px system-ui,sans-serif'; g.fillStyle='#f0eadc';
+ zl.forEach((s,i)=>g.fillText(s,22,y+40+i*18));
+ g.restore();
+}
 /* ===== EINGABE ===== */
 const K={};
 addEventListener('keydown',e=>{K[e.code]=1;au();if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
@@ -6730,7 +6937,7 @@ addEventListener('keyup',e=>{K[e.code]=0;if((e.code=='Space'||e.code=='KeyB')&&P
 const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*VH()/r.height-XT]};
 cv.addEventListener('pointerdown',e=>{au();if(typeof tonOpen!=='undefined'&&tonOpen){tonClose();return}const[x,y]=pt(e);
  if(st=='wahl')wahlTap(x,y);else if(st=='title')titleTap(x,y);else if(st=='k2'){K2.buehne.ab(x,y,e.pointerId,e.pointerType,e.button);cv.setPointerCapture(e.pointerId)}
- else if(st=='manga')mTap(x,y);else if(st=='log')campDown(x,y,e.pointerId);else if(st=='debrief')action();else if(st=='over')overTap(x,y);else if(st=='pause')pauseTap(x,y);
+ else if(st=='manga')mTap(x,y);else if(st=='log')campDown(x,y,e.pointerId);else if(st=='debrief')action();else if(st=='demoende'&&typeof demoTap==='function')demoTap();else if(st=='over')overTap(x,y);else if(st=='pause')pauseTap(x,y);
  else if(st=='play'&&P){drag={id:e.pointerId,sx:x,sy:y,px:P.tx,py:P.ty};cv.setPointerCapture(e.pointerId)}});
 cv.addEventListener('pointermove',e=>{const[x,y]=pt(e);if(st=='log')campMove(x,y,e.pointerId);else if(st=='k2')K2.buehne.zieh(x,y,e.pointerId);else if(drag&&drag.id==e.pointerId){P.tx=drag.px+(x-drag.sx)*1.15;P.ty=drag.py+(y-drag.sy)*1.15}});
 cv.addEventListener('pointerup',e=>{if(st=='k2')K2.buehne.los(...pt(e),e.pointerId);else if(st=='log'){const[x,y]=pt(e);campUp(x,y,e.pointerId)}drag=null});cv.addEventListener('pointercancel',e=>{drag=null;cdrag=null;if(st=='k2')K2.buehne.abbruch(e.pointerId)});cv.addEventListener('contextmenu',e=>{if(st=='k2')e.preventDefault()});
@@ -7385,7 +7592,7 @@ function mCond(c){if(!c)return true;return c.split('&').every(t=>{t=t.trim();con
 function mEff(e){for(let t of(e||'').split(',')){t=t.trim();if(!t)continue;let m=t.match(/^set\s+([\wäöü]+)(?:=(\S+))?$/);if(m){SF()[m[1]]=m[2]??1;continue}m=t.match(/^([\wäöü]+)([+-])(\d+)$/);if(m){SF()[m[1]]=(+SF()[m[1]]||0)+(m[2]==='+'?1:-1)*m[3];continue}m=t.match(/^([\wäöü]+)=(-?\d+)$/);if(m)SF()[m[1]]=+m[2]}}
 /* ---------- Ablauf ---------- */
 let MG=null;
-function story(id){const S0=SAVE.sto;S0.at='s:'+id;S0.snap={f:{...S0.f},n:S0.log.length};store();MG={id,...mComp(id),pc:0,page:null,prev:null,ch:null,wait:0,t:0,ff:0};st='manga';en=[];eb=[];pb=[];drag=null;if(P)P.cf=0;mPrefetch(id);mRun()}
+function story(id){if(typeof DEMO_M1!=='undefined'&&DEMO_M1&&id==='m2_vor'){if(typeof demoEnde==='function')demoEnde();return}if(typeof stimmeStop==='function')stimmeStop();const S0=SAVE.sto;S0.at='s:'+id;S0.snap={f:{...S0.f},n:S0.log.length};store();MG={id,...mComp(id),pc:0,page:null,prev:null,ch:null,wait:0,t:0,ff:0};st='manga';en=[];eb=[];pb=[];drag=null;if(P)P.cf=0;mPrefetch(id);mRun()}
 /* Weiter nach einem Neustart: Werte auf den Stand vom Szenenanfang zurücksetzen */
 function resume(){const S0=SAVE.sto;if(!S0.at)return newCampaign();const E0=endeAt();if(E0){if(E0.next)story(E0.next);else openLog();return}if(S0.snap){S0.f={...S0.snap.f};S0.log.length=S0.snap.n}if(S0.at.startsWith('m:'))mCard(S0.at.slice(2));else story(S0.at.slice(2))}
 function newCampaign(){SAVE.sto={at:null,f:{},log:[]};store();story('prolog')}
@@ -7394,7 +7601,7 @@ function mRun(){const M=MG;
  while(M.pc<M.ops.length){const o=M.ops[M.pc++];if(!mCond(o.c))continue;
   if(o.k==='page'){mPage(o);continue}
   if(o.k==='pan'){mPanel(o);const nx=M.ops[M.pc];if(nx&&(nx.k==='say'||nx.k==='choice')&&mCond(nx.c))continue;M.wait=1;if(M.ff)continue;return}
-  if(o.k==='say'){mSay(o);M.wait=1;if(M.ff)continue;return}
+  if(o.k==='say'){mSay(o);if(!M.ff&&typeof stimmeManga==='function')stimmeManga(o);M.wait=1;if(M.ff)continue;return}
   if(o.k==='choice'){const opts=o.o.filter(q=>mCond(q.c));if(!opts.length)continue;M.ch={o:opts,t:0};M.ff=0;return}
   if(o.k==='jump'){if(!(o.to in M.lab))throw new Error(M.id+': Marke fehlt: '+o.to);M.pc=M.lab[o.to];continue}
   if(o.k==='eff'){mEff(o.e);continue}
@@ -7402,7 +7609,7 @@ function mRun(){const M=MG;
   if(o.k==='scene'){story(o.id);return}
   if(o.k==='ende'){mEnd(o.id);return}}
  openLog()}
-function mTap(x,y){const M=MG;if(!M)return;if(x>W-160&&y<52-XT+SAT){M.ff=1;mRun();return}
+function mTap(x,y){const M=MG;if(!M)return;if(typeof stimmeTipp==='function'&&stimmeTipp())return;if(x>W-160&&y<52-XT+SAT){M.ff=1;if(typeof stimmeStop==='function')stimmeStop();mRun();return}
  if(M.ch){const opts=M.ch.o,y0=chY(opts.length);opts.forEach((q,i)=>{const by=y0+i*66;if(y>=by&&y<by+58&&M.ch){M.ch=null;snd('tok');mEff(q.e);SAVE.sto.log.push({c:q.t});if(q.to){if(!(q.to in M.lab))throw new Error(M.id+': Marke fehlt: '+q.to);M.pc=M.lab[q.to]}mRun()}});return}
  if(M.card){const id=M.card;M.card=null;snd('klack');startMissionId(id);return}
  if(M.endp){resume();return}
@@ -7438,7 +7645,7 @@ const MFONT='600 15px system-ui,sans-serif',NFONT='italic 15px Georgia,serif',LF
 function mSay(o){if(o.ty==='sfx'&&typeof tonLaut==='function')tonLaut(o.t);const M=MG,pg=M.page;if(!pg||!pg.panels.length)mPanel({toks:['weiss']});const p=pg.panels[pg.panels.length-1],[fx,fy,fw,fh]=p.free||p.bb;
  if(o.ty==='sfx'){p.bs.push({o,x:fx+fw*.55,y:fy+fh*.45,t:0});return}
  g.font=o.ty==='narr'?(p.letter||p.dark?LFONT:NFONT):MFONT;const maxw=p.dark?fw:p.letter?fw*.72:Math.min(fw-16,o.ty==='narr'?fw-16:236),lines=wrap(o.t,maxw-(o.ty==='narr'?16:26)),lh=p.letter||p.dark?27:19;
- const bw=Math.min(maxw,Math.max(...lines.map(l=>g.measureText(l).width))+(o.ty==='narr'?18:34)),bh=lines.length*lh+(o.ty==='narr'?14:22),tag=o.w&&p.o.toks[0]!==o.w;
+ const bw=Math.min(maxw,Math.max(...lines.map(l=>g.measureText(l).width))+(o.ty==='narr'?18:34)),bh=lines.length*lh+(o.ty==='narr'?14:22),tag=o.w&&(p.o.toks[0]!==o.w||(typeof stimmeSzene==='function'&&stimmeSzene()));
  let bx,by;if(p.dark&&o.ty==='narr'){bx=fx;by=fy+p.by;p.by+=bh+12}else if(p.letter){bx=fx+fw*.12;by=fy+fh*.2+p.by;p.by+=bh+4}else{by=fy+8+p.by+(tag?14:0);bx=o.ty==='narr'?fx+8:fx+(fw-bw)/2+((p.bs.length%2)?10:-10);p.by+=bh+10+(tag?14:0)+(o.ty==='narr'?0:bh*.16)}
  {const ov=o.ty==='narr'?6:8+bw*.07;bx=cl2(bx,p.bb[0]+ov,Math.max(p.bb[0]+ov,p.bb[0]+p.bb[2]-bw-ov));if(o.ty!=='narr'&&!p.bs.length)by+=bh*.1}by=Math.min(by,p.bb[1]+p.bb[3]-bh-6);p.bs.push({o,x:bx,y:by,w:bw,h:bh,lines,lh,tag,t:0})}
 function bubble(b,p,a){const o=b.o;if(o.ty==='sfx'){g.save();g.globalAlpha*=a;g.translate(b.x,b.y);g.rotate(-.18);g.scale(.8+.2*a,.8+.2*a);g.font='900 54px system-ui,sans-serif';g.textAlign='center';g.lineWidth=8;g.strokeStyle=PAPER;g.strokeText(o.t,0,0);g.fillStyle=o.red?AKA:INK;g.fillText(o.t,0,0);g.restore();return}
@@ -7454,7 +7661,7 @@ function bubble(b,p,a){const o=b.o;if(o.ty==='sfx'){g.save();g.globalAlpha*=a;g.
  if(hd&&o.ty!=='denkt'){const tx=hd[0],ty=hd[1],ang2=Math.atan2(ty-cy,tx-cx),bx2=cx+Math.cos(ang2)*w*.45,by2=cy+Math.sin(ang2)*h*.5,ex2=bx2+Math.cos(ang2)*Math.min(46,Math.hypot(tx-bx2,ty-by2)*.6),ey2=by2+Math.sin(ang2)*Math.min(46,Math.hypot(tx-bx2,ty-by2)*.6),nx=-Math.sin(ang2)*7,ny=Math.cos(ang2)*7;
   g.beginPath();g.moveTo(bx2+nx,by2+ny);g.lineTo(ex2,ey2);g.lineTo(bx2-nx,by2-ny);g.fill();g.beginPath();g.moveTo(bx2+nx,by2+ny);g.lineTo(ex2,ey2);g.lineTo(bx2-nx,by2-ny);g.stroke()}
  else if(hd&&o.ty==='denkt'){for(let i=1;i<=2;i++){const k=i/3;g.beginPath();g.arc(cx+(hd[0]-cx)*k*.7,y+h+(hd[1]-y-h)*k*.5+4,5-i*1.5,0,TAU);g.fill();g.stroke()}}
- if(b.tag){g.font='800 11px system-ui,sans-serif';g.fillStyle=o.ty==='funk'?AKA:INK;g.textAlign='left';if(o.ty!=='funk'){g.strokeStyle=PAPER;g.lineWidth=3.5;g.lineJoin='round';g.strokeText(((CH[o.w]||{}).n||o.w).toUpperCase(),x+4,y-6)}g.fillText((o.ty==='funk'?'FUNK · ':'')+((CH[o.w]||{}).n||o.w).toUpperCase(),x+4,y-6)}
+ if(b.tag){g.font='800 11px system-ui,sans-serif';g.fillStyle=o.ty==='funk'?AKA:INK;g.textAlign='left';const nm=((CH[o.w]||{}).n||o.w).toUpperCase(),rl=typeof stimmeSzene==='function'&&stimmeSzene()&&typeof STIMME_ROLLE!=='undefined'&&STIMME_ROLLE[o.w]?' · '+STIMME_ROLLE[o.w].toUpperCase():'';let lab=(o.ty==='funk'?'FUNK · ':'')+(o.ty==='denkt'?'GEDANKE · ':'')+nm+rl;const max=p.bb[0]+p.bb[2]-x-8;while(lab.length>4&&g.measureText(lab).width>max)lab=lab.slice(0,-1);const tx=Math.min(x+4,p.bb[0]+p.bb[2]-8-g.measureText(lab).width);if(o.ty!=='funk'){g.strokeStyle=PAPER;g.lineWidth=3.5;g.lineJoin='round';g.strokeText(lab,tx,y-6)}g.fillText(lab,tx,y-6)}
  g.font=o.ty==='ruft'?'800 16px system-ui,sans-serif':MFONT;g.fillStyle=INK;g.textAlign='center';b.lines.forEach((l,i)=>g.fillText(l,cx,y+11+b.lh*(i+.72)));g.restore()}
 /* ---------- Zeichnen der Seite ---------- */
 let MPAPER=null;
@@ -7472,9 +7679,10 @@ function mangaR(dt){const M=MG;if(!M)return;M.t+=dt;g.drawImage(paperBg(),0,-XT,
  if(!M.card&&!M.endp){g.strokeStyle='rgba(235,229,214,.6)';g.lineWidth=1.2;g.beginPath();g.roundRect(W-150,10,136,32,6);g.stroke();T(M.ch?'Entscheidung':'Weiter ▸▸',W-82,31,13,'#ebe5d6','center')}g.restore();
  if(M.ch){M.ch.t+=dt;const a=Math.min(1,M.ch.t/.25),opts=M.ch.o,y0=chY(opts.length);const q=g.createLinearGradient(0,y0-140,0,H+XB);q.addColorStop(0,'rgba(21,19,17,0)');q.addColorStop(.35,'rgba(21,19,17,.88)');q.addColorStop(1,'rgba(21,19,17,.96)');g.globalAlpha=a;g.fillStyle=q;g.fillRect(0,y0-140,W,H+XB-y0+140);
   T('WAS TUST DU?',W/2,y0-24,15,'#c9a56a','center');opts.forEach((o,i)=>{const by=y0+i*66+(1-a)*20;g.save();g.translate(W/2,by+29);g.rotate((i%2?.008:-.008));g.fillStyle=PAPER;g.strokeStyle=INK;g.lineWidth=3;g.fillRect(-214,-29,428,58);g.strokeRect(-214,-29,428,58);g.fillStyle=AKA;g.fillRect(-214,-29,8,58);g.font='600 16px system-ui,sans-serif';g.fillStyle=INK;g.textAlign='left';const l=wrap(o.t,380);l.slice(0,2).forEach((s,j)=>g.fillText(s,-196,(l.length>1?-6:6)+j*20));g.restore()});g.globalAlpha=1}
- else if(M.wait&&!M.card&&!M.endp&&((M.t*2|0)%2))T('▸',W-22,H+XB-SAB-14,16,M.page&&M.page.dark?PAPER:INK,'right')}
+ else if(M.wait&&!M.card&&!M.endp&&((M.t*2|0)%2))T('▸',W-22,H+XB-SAB-14,16,M.page&&M.page.dark?PAPER:INK,'right');
+ if(typeof stimmeTakt==='function')stimmeTakt(1/60);if(typeof stimmeLeiste==='function')stimmeLeiste()}
 /* Titelseite einer Mission (Kapitelanfang) und Ende eines Aktes */
-function mCard(id){const i=LEVELS.findIndex(L=>L.id===id);SAVE.sto.at='m:'+id;SAVE.sto.snap={f:{...SAVE.sto.f},n:SAVE.sto.log.length};store();if(!MG)MG={id:'',ops:[],lab:{},pc:0,page:null,t:0};MG.prev=MG.page?{pg:MG.page,t:0}:null;MG.page=null;MG.ch=null;MG.card=id;MG.cardT=0;st='manga';if(i>=0){lvl=i;terPrefetch(i);prefM(i)}}
+function mCard(id){const i=LEVELS.findIndex(L=>L.id===id);SAVE.sto.at='m:'+id;SAVE.sto.snap={f:{...SAVE.sto.f},n:SAVE.sto.log.length};store();if(!MG)MG={id:'',ops:[],lab:{},pc:0,page:null,t:0};MG.prev=MG.page?{pg:MG.page,t:0}:null;MG.page=null;MG.ch=null;MG.card=id;MG.cardT=0;st='manga';if(i>=0){lvl=i;terPrefetch(i);prefM(i)}if(id==='m1'&&typeof stimmeKarte==='function')stimmeKarte()}
 /* Schlussseiten: t Titel, s Untertitel, ls Zeilen je nach Stand der Geschichte, fuss Hinweis, next = Szene, mit der es weitergeht (fehlt: hier endet die Geschichte bisher) */
 const ENDEN={akt1:{t:'ENDE VON AKT I',s:'Weißer Reiher',fuss:'Weiter mit Akt II · 1944',next:'m6_vor',ls:f=>[f.kojiheim?'Kōji ist verwundet in Tokio, bei Akane.':'Kōji fährt mit dir nach Hause.',f.hiranolebt?'Hirano lebt. Er hinkt, und er flucht.':f.hiranotot?'Hiranos Notizbuch liegt in deiner Tasche.':'',f.code?'Der Stab hält dich für einen Lügner.':f.kojiluege?'Kōji hat für euch gelogen.':'Du hast die Schuld auf dich genommen.',f.briefwahr?'Akane weiß, wie es hier wirklich ist.':'Akane glaubt an den grünen Abendhimmel.',(f.ruf|0)>0?'Dein Ruf in der Gruppe ist gut.':(f.ruf|0)<0?'Man zählt dich zu den Glücklosen.':'Man spricht nicht über dich.']},
  m6:{t:'KIRSCHBLÜTEN',s:'Frühling 1944',fuss:'Weiter mit Mission 7 · 19. Juni 1944',next:'m7_vor',ls:f=>[f.verlobt?'Akane hat Ja gesagt. Fragen sollst du noch einmal.':'Akane kennt die Frage. Sie wartet auf dich.','Um deinen Hals hängt ein roter Faden.',f.kojifrage?'Zwischen dir und Kōji ist alles gesagt.':'Zwischen dir und Kōji liegt etwas Ungesagtes.',f.notizbuch?'Hiranos Notizbuch fährt mit.':'Hirano sitzt in Yokohama und lässt sich ausschimpfen.',f.m6_n1?'Shō hat gelernt, dass Mut nicht reicht. Vielleicht.':'Shō glaubt, dass Mut reicht.']},
@@ -7597,7 +7805,7 @@ function tgtOf(e){if(e.tg&&flying(e.tg))return e.tg;e.tg=null;return P.dead>0?nu
 function nearT(e){let t=P.dead>0?null:P,m=t?(P.x-e.x)**2+(P.y-e.y)**2:1e12;for(const a of al)if(flying(a)){const q=(a.x-e.x)**2+(a.y-e.y)**2;if(q<m){m=q;t=a}}return t}
 
 /* Funksprüche während des Flugs, mit kleinem Holzschnitt-Porträt des Sprechers */
-function radio(w,s){RAD={w,s,life:4.6}}
+function radio(w,s){RAD={w,s,life:4.6};if(typeof stimmeFunk==='function')stimmeFunk(w,s)}
 const RPC={};
 function rPort(w){if(!CH[w]||w==='funk')return null;if(RPC[w]!==undefined)return RPC[w];const q=document.createElement('canvas');q.width=q.height=Math.round(56*DPR);const c=q.getContext('2d');if(!c||!c.setTransform)return RPC[w]=null;c._b=[DPR];mB(c);c.fillStyle=PAPER;c.fillRect(0,0,56,56);gt(c,56,56,.35,.05);head(c,CH[w],{x:28,y:27,s:12.5,ex:'ernst'});return RPC[w]=q}
 /* Nebenziele: kills (Abschüsse eines Typs), protect (der Nachzügler kommt durch); Folgen in der Geschichte über Werte m1_n1 usw. */
@@ -9376,7 +9584,7 @@ function sim(dt){
  while(st=='play'&&si<script.length&&script[si].t<=lt){const s=script[si++];if(s.say)radio(s.say,s.s);else if(s.fn)MEV[s.fn](s);else spawn(s.ty,s.x,s.o)}
  terUpdate(dt,st=='play');if(st=='play'&&TER.L&&TER.L.plume)plumes(dt);
  ev.forEach(v=>{v.t-=dt;if(v.t<=0&&!v.d){v.d=1;v.f()}});ev=ev.filter(v=>!v.d);
- shk=Math.max(0,shk-dt*30);flash=Math.max(0,flash-dt*2);warn=Math.max(0,warn-dt);banner=Math.max(0,banner-dt);if(RAD&&(RAD.life-=dt)<=0)RAD=null;
+ shk=Math.max(0,shk-dt*30);flash=Math.max(0,flash-dt*2);warn=Math.max(0,warn-dt);banner=Math.max(0,banner-dt);if(RAD&&(RAD.life-=dt)<=0){if(typeof stimmeLaeuft==='function'&&stimmeLaeuft())RAD.life=.35;else RAD=null}
  if(P.dead>0){P.dead-=dt;if(R()<dt*30)fx.push({x:P.x,y:P.y,vx:0,vy:V,life:1.4,m:1.4,r:12,k:1});if(P.dead<=0)endMission(0,'Abgeschossen')}
  else if(st=='play'){
   const sp=P.pl.sp*(P.slow||1);if(K.ArrowLeft||K.KeyA)P.tx-=sp*dt;if(K.ArrowRight||K.KeyD)P.tx+=sp*dt;if(K.ArrowUp||K.KeyW)P.ty-=sp*dt;if(K.ArrowDown||K.KeyS)P.ty+=sp*dt;
@@ -9603,7 +9811,7 @@ function T(s,x,y,sz=20,col='#fff',al='left'){g.font=`800 ${sz}px system-ui,sans-
 function tile(t,off){const y=off%512;if(XT>0)g.drawImage(t,0,y-1024);g.drawImage(t,0,y-512);g.drawImage(t,0,y);g.drawImage(t,0,y+512)}
 const rot=(s,x,y,a,al=1,sc=1,sx=1)=>{const q=sc/(s.k||1);g.save();g.translate(x,y);g.rotate(a);g.scale(q*(Math.abs(sx)<.12?.12*Math.sign(sx||1):sx),q);g.globalAlpha=al;g.drawImage(s,-s.width/2,-s.height/2);g.restore()};
 let FDT=0;
-function render(){g.setTransform(DPR,0,0,DPR,0,XT*DPR);g.imageSmoothingQuality='high';if(st=='k2'){k2R();return}if(st=='manga'){canBtn();mangaR(FDT);return}g.save();g.clearRect(0,-XT,W,VH());if(shk>0)g.translate(rr(-shk,shk)/2,rr(-shk,shk)/2);
+function render(){g.setTransform(DPR,0,0,DPR,0,XT*DPR);g.imageSmoothingQuality='high';if(st=='k2'){k2R();return}if(st=='manga'){canBtn();mangaR(FDT);return}if(st==='demoende'&&typeof demoR==='function'){demoR();return}g.save();g.clearRect(0,-XT,W,VH());if(shk>0)g.translate(rr(-shk,shk)/2,rr(-shk,shk)/2);
  const LV=LEVELS[lvl],fly=P&&(st=='play'||st=='debrief'||st=='over'||st=='pause');if(TER.L&&fly){terDraw();drawFeuerU();drawOelU();drawAdmU();drawFlaecheU()}else{tile(S.sea,seaY);tile(S.foam,foamY);if(LV.tint){full(LV.tint)}}
  if(!((TER.C||KE)&&fly))cs.forEach(o=>g.drawImage(S.cs[o.i],o.x,o.y,380*o.k,250*o.k)); // über den Wolken keine Wolkenschatten von oben
  if(fly){
@@ -9648,7 +9856,7 @@ function hud(){canBtn();sigBtn();if(st=='wahl'){wahlR(FDT);return}if(st=='log'){
  if(RAD){const c=CH[RAD.w]||{n:'Funk'},a=Math.min(1,RAD.life*2),pt=rPort(RAD.w),y0=oy+4,tx0=pt?76:24;g.font='600 15px system-ui,sans-serif';const zl=wrap(RAD.s,pt?324:376).slice(0,3),hr=[60,60,66,82][zl.length]; // rechts bleibt Platz für den Tonknopf
  g.globalAlpha=a;g.fillStyle='rgba(12,12,11,.76)';g.beginPath();g.roundRect(12,y0,456,hr,6);g.fill();g.fillStyle='rgba(184,154,90,.7)';g.fillRect(12,y0,3,hr);
   if(pt){g.drawImage(pt,18,y0+4,52,52);g.strokeStyle='rgba(184,154,90,.8)';g.lineWidth=1.5;g.strokeRect(18,y0+4,52,52)}
-  T(RAD.n||c.n,tx0,y0+20,13,'#b89a5a');g.font='600 15px system-ui,sans-serif';g.fillStyle='#ece6da';g.textAlign='left';zl.forEach((s,i)=>g.fillText(s,tx0,y0+40+i*18));g.globalAlpha=1;oy=y0+hr+2}
+  T(RAD.n||c.n,tx0,y0+20,13,'#b89a5a');if(typeof stimmeM1==='function'&&stimmeM1()&&typeof STIMME_ROLLE!=='undefined'&&STIMME_ROLLE[RAD.w])T(STIMME_ROLLE[RAD.w],tx0+g.measureText((RAD.n||c.n)+'  ').width,y0+20,11,'#9a9a90');g.font='600 15px system-ui,sans-serif';g.fillStyle='#ece6da';g.textAlign='left';zl.forEach((s,i)=>g.fillText(s,tx0,y0+40+i*18));g.globalAlpha=1;oy=y0+hr+2}
  if(KE&&st!='debrief')keFunk(oy+4);
  g.restore();
  if(OBJB&&st=='play'&&(OBJB.life-=FDT)>0){g.globalAlpha=Math.min(1,OBJB.life*1.5);T(OBJB.s==='ok'?'NEBENZIEL ERFÜLLT':OBJB.s==='fail'?'NEBENZIEL VERFEHLT':'NEUES NEBENZIEL',240,236,15,OBJB.s==='fail'?'#b0705a':'#c9a56a','center');T(OBJB.t,240,260,18,'#ece6da','center');g.globalAlpha=1}
@@ -9673,9 +9881,9 @@ function hud(){canBtn();sigBtn();if(st=='wahl'){wahlR(FDT);return}if(st=='log'){
   rows.forEach(([a,b],i)=>{g.font='800 16px system-ui';while(g.measureText(a).width>250&&a.length>8)a=a.slice(0,-2)+'…';T(a,70,210+i*rh,16,'#cfc6b4');T(String(b),410,210+i*rh,16,'#ece6da','right')});
   g.fillStyle='rgba(184,154,90,.4)';g.fillRect(70,232+rows.length*rh-14,340,1);T('WAS WIRKLICH GESCHAH',240,268+rows.length*rh,13,'#b89a5a','center');
   g.font='italic 16px Georgia,serif';g.textAlign='center';g.fillStyle='#d6cdb8';wrap(L.note||'',380).forEach((s,i)=>g.fillText(s,240,298+rows.length*rh+i*23));T('Tippen ▸',W-24,H-30,14,'#9a9a90','right')}
- g.font='800 16px system-ui';for(const t of tx){g.globalAlpha=Math.min(1,t.life*2);T(t.s,t.x,t.y,14,t.c||'#ece6da','center')}g.globalAlpha=1}
-function frame(t){const dt0=Math.min(.033,(t-last)/1000||0),dt=st=='play'?sigTS(dt0):dt0;last=t;FDT=dt;if(st!='pause'&&st!='manga'&&st!='k2')bg(dt);if(P&&(st=='play'||st=='debrief'||st=='over'))sim(dt);render();if(typeof tonFrame==='function'){tonFrame(dt0);tonBtn()}requestAnimationFrame(frame)}
-mStyle(SAVE.mst);requestAnimationFrame(frame);
+ g.font='800 16px system-ui';for(const t of tx){g.globalAlpha=Math.min(1,t.life*2);T(t.s,t.x,t.y,14,t.c||'#ece6da','center')}g.globalAlpha=1;if(st=='debrief'&&typeof stimmeLeiste==='function')stimmeLeiste()}
+function frame(t){const dt0=Math.min(.033,(t-last)/1000||0),dt=st=='play'?sigTS(dt0):dt0;last=t;FDT=dt;if(st!='pause'&&st!='manga'&&st!='k2')bg(dt);if(P&&(st=='play'||st=='debrief'||st=='over'))sim(dt);render();if(st==='demoende'&&typeof demoR==='function')demoR();if(typeof tonFrame==='function'){tonFrame(dt0);tonBtn()}requestAnimationFrame(frame)}
+mStyle(SAVE.mst);if(typeof demoStart==='function')demoStart();requestAnimationFrame(frame);
 /* ===== ANDROID-APP: Brücke zur nativen Hülle (Capacitor, android/…/MainActivity.java) =====
    Zurück-Taste: erst Menüs schließen, im Flug pausieren, in der Pause weiterfliegen, auf Manga-Seiten und im Logbuch
    zum Titel, in der zweiten Kampagne erst in deren Menü, von dort zur Auswahl; nur in der Auswahl gibt die Funktion false zurück, dann geht die App in den Hintergrund.
@@ -9685,7 +9893,8 @@ function appBack() {
   if (SIGO > 0) { sigClose(); return true; }
   if (st === 'play' || st === 'pause') { pause(); snd('tok', { v: .5 }); return true; }
   if (st === 'k2') { snd('klack'); return K2.buehne.zurueck(); }
-  if (st === 'manga' || st === 'log') { snd('klack'); st = 'title'; return true; }
+  if (st === 'demoende') { if (typeof demoStart === 'function') demoStart(); return true; }
+  if (st === 'manga' || st === 'log') { snd('klack'); if (typeof DEMO_M1 !== 'undefined' && DEMO_M1) { if (typeof demoEnde === 'function') demoEnde(); return true; } st = 'title'; return true; }
   if (st === 'title') { snd('klack'); wahlAuf(-1); return true; }
   return st !== 'wahl';
 }

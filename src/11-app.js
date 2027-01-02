@@ -7,7 +7,8 @@ function appBack() {
   if (SIGO > 0) { sigClose(); return true; }
   if (st === 'play' || st === 'pause') { pause(); snd('tok', { v: .5 }); return true; }
   if (st === 'k2') { snd('klack'); return K2.buehne.zurueck(); }
-  if (st === 'manga' || st === 'log') { snd('klack'); st = 'title'; return true; }
+  if (st === 'demoende') { if (typeof demoStart === 'function') demoStart(); return true; }
+  if (st === 'manga' || st === 'log') { snd('klack'); if (typeof DEMO_M1 !== 'undefined' && DEMO_M1) { if (typeof demoEnde === 'function') demoEnde(); return true; } st = 'title'; return true; }
   if (st === 'title') { snd('klack'); wahlAuf(-1); return true; }
   return st !== 'wahl';
 }
